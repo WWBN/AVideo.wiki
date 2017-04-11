@@ -1,0 +1,19 @@
+This tutorial will show you how to translate youPHPTube to your idiom using google translate.
+
+First you need to access the page [url to your youPHPYube site]/locale, you can use our demo page and access <http://demo.youphptube.com/locale/>
+
+copy all lines of the first column `Crtl+C`
+
+![](http://youphptube.com/img/translation/translation1.png)
+
+Paste the content on google translate, in my case I will translate to spanish.
+
+![](http://youphptube.com/img/translation/translation2.png)
+
+Copy all translated lines back to the youPHPTube site
+
+![](http://youphptube.com/img/translation/translation3.png)
+
+All content will be automatic transformed in a PHP array, copy the translated array in a file with the translation name in locale name, in my case the file is named locale/es.php
+
+You can do the same for as many languages you want
