@@ -6,4 +6,4 @@ Just open a terminal and type the following line:
 
 Or in aditional you can add a required FFMPEG app what is needed to run YouPHPTube
 
-`sudo apt-get install apache2 mysql-server php7.0 libapache2-mod-php7.0 php7.0-mysql php7.0-curl php7.0-gd php7.0-intl php-pear php-imagick php7.0-mbstring php-gettext mysql-server mysql-client **ffmpeg**`
+`sudo apt-get install apache2 mysql-server php7.0 libapache2-mod-php7.0 php7.0-mysql php7.0-curl php7.0-gd php7.0-intl php-pear php-imagick php7.0-mbstring php-gettext mysql-server mysql-client ffmpeg`
