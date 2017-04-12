@@ -2,9 +2,9 @@
 
 **FFmpeg** is a free software project that produces libraries and programs for handling multimedia data. FFmpeg includes libavcodec, an audio/video codec library used by several other projects, libavformat (Lavf), an audio/video container mux and demux library, and the ffmpeg command line program for transcoding multimedia files.
 
-Also we will install Git to make easier for you get this repository.
+**Git** is a version control system (VCS) for tracking changes in computer files and coordinating work on those files among multiple people.
 
-To install LAMP and FFMPEG just open a terminal and type the following line:
+To install LAMP, FFMPEG and Git just open a terminal and type the following line:
 
 `sudo apt-get install apache2 mysql-server php7.0 libapache2-mod-php7.0 php7.0-mysql php7.0-curl php7.0-gd php7.0-intl mysql-server mysql-client ffmpeg git`
 
