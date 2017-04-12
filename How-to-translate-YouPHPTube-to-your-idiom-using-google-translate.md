@@ -2,9 +2,11 @@ This tutorial will show you how to translate youPHPTube to your idiom using goog
 
 If you're tired of reading for today, we've done [this tutorial in video format](http://tutorials.youphptube.com/video/how-to-translate-youphptube-to-another-language). In addition to the tutorial in the video is based on a newer version with some facilities.
 
-First you need to access the page [url to your youPHPYube site]/locale, you can use our demo page and access <http://demo.youphptube.com/locale/>
+But if you do not mind reading a little more go on reading this wiki :)
 
-copy all lines of the first column `Crtl+C`
+**First** you need to access the page [url to your youPHPYube site]/locale, you can use our demo page and access <http://demo.youphptube.com/locale/>
+
+Copy all lines of the first column `Crtl+C`
 
 ![](http://youphptube.com/img/translation/translation1.png)
 
