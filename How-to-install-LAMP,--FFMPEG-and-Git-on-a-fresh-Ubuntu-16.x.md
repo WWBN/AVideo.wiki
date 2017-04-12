@@ -10,5 +10,4 @@ To install LAMP and FFMPEG just open a terminal and type the following line:
 
 after all installations are complete
 
-`cd /var/www/html`
-`git clone https://github.com/DanielnetoDotCom/YouPHPTube.git`
+`cd /var/www/html && git clone https://github.com/DanielnetoDotCom/YouPHPTube.git`
