@@ -1,6 +1,6 @@
 This tutorial will show you how to translate youPHPTube to your idiom using google translate.
 
-If you're tired of reading for today, we've done [this tutorial in video format](http://tutorials.youphptube.com/video/how-to-translate-youphptube-to-another-language). In addition to the tutorial in the video is based on a newer version with some facilities.
+If you're tired of reading for today, we've done [this tutorial in video format](http://tutorials.youphptube.com/video/how-to-translate-youphptube-to-another-language). In addition to the tutorial in the video is based on a newer version with some facilities. It is much easier, by the way.
 
 But if you do not mind reading a little more go on reading this wiki :)
 
