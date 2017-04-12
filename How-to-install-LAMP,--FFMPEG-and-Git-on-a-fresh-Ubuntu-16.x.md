@@ -8,6 +8,6 @@ To install LAMP and FFMPEG just open a terminal and type the following line:
 
 `sudo apt-get install apache2 mysql-server php7.0 libapache2-mod-php7.0 php7.0-mysql php7.0-curl php7.0-gd php7.0-intl mysql-server mysql-client ffmpeg git`
 
-after all installations are complete
+after all installations are complete type this command line:
 
-`cd /var/www/html && git clone https://github.com/DanielnetoDotCom/YouPHPTube.git`
+`cd /var/www/html && sudo git clone https://github.com/DanielnetoDotCom/YouPHPTube.git`
