@@ -13,5 +13,5 @@ after all installations are complete type this command line:
 `cd /var/www/html && sudo git clone https://github.com/DanielnetoDotCom/YouPHPTube.git`
 
 We have a video that can explain more details with this step by step. 
-[Video Tutorial](http://tutorials.youphptube.com/video/how-to-install-youphptube-in-a-fresh-unbutu-server)
+[Video Tutorial](http://tutorials.youphptube.com/video/how-to-install-youphptube-in-a-fresh-ubuntu-server)
 Still in the video we still downloaded by Git and installed YouPHPTube
