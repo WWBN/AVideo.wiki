@@ -6,7 +6,9 @@
 
 To install LAMP, FFMPEG and Git just open a terminal and type the following line:
 
-`sudo apt-get install apache2 mysql-server php7.0 libapache2-mod-php7.0 php7.0-mysql php7.0-curl php7.0-gd php7.0-intl mysql-server mysql-client ffmpeg git`
+**Update libimage-exiftool-perl was added to deal with portrail videos**
+
+`sudo apt-get install apache2 mysql-server php7.0 libapache2-mod-php7.0 php7.0-mysql php7.0-curl php7.0-gd php7.0-intl mysql-server mysql-client ffmpeg git libimage-exiftool-perl`
 
 after all installations are complete type this command line:
 
