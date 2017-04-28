@@ -15,13 +15,13 @@ after all installations are complete type this command line:
 
 `cd /var/www/html && sudo git clone https://github.com/DanielnetoDotCom/YouPHPTube.git`
 
-If you want to be able to **download videos from other sites like Youtube, Vimeo, YouPHPTube sites and more**. You will need [youtube-dl](https://github.com/rg3/youtube-dl)
+Here you are ready to install YouPHPTube upload and play videos, but if you want to be able to **download videos from other sites like Youtube, Vimeo, YouPHPTube sites and more, directly to your site**. You will need to install [youtube-dl](https://github.com/rg3/youtube-dl)
 
-First you will need Python
+Youtube-dl depends on Pyton, so first you will need [Python](https://www.python.org/)
 
 `sudo apt-get install python`
 
-To install it right away for all UNIX users (Linux, OS X, etc.), type:
+Now to install it youtube-dl right away for all UNIX users (Linux, OS X, etc.), type:
 
 `sudo curl -L https://yt-dl.org/downloads/latest/youtube-dl -o /usr/local/bin/youtube-dl`
 `sudo chmod a+rx /usr/local/bin/youtube-dl`
@@ -33,4 +33,6 @@ If you do not have curl, you can alternatively use a recent wget:
 
 We have a video that can explain more details with this step by step. 
 [Video Tutorial](http://tutorials.youphptube.com/video/how-to-install-youphptube-in-a-fresh-ubuntu-server)
-Still in the video we still downloaded by Git and installed YouPHPTube
+
+We hope you have fun!
+If you nee help, have any question or Issue please open an Issue on [https://github.com/DanielnetoDotCom/YouPHPTube/issues](https://github.com/DanielnetoDotCom/YouPHPTube/issues)
