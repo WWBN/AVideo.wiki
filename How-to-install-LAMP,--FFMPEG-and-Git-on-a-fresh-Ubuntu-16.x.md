@@ -4,6 +4,8 @@
 
 **Git** is a version control system (VCS) for tracking changes in computer files and coordinating work on those files among multiple people.
 
+If you dont have any web server yet, take a look on this tutorial for a free one: https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Create-a-Web-Server-Video-Sharing-for-Free-in-10-minutes
+
 To install LAMP, FFMPEG and Git just open a terminal and type the following line:
 
 **Update since version 2.1** 
