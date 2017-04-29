@@ -10,4 +10,4 @@ Details to create a virtual machine that you use to host YouPHPTube you can find
 
 Details to install YouPHPTube you can find here: https://github.com/DanielnetoDotCom/YouPHPTube/wiki/How-to-install-LAMP,--FFMPEG-and-Git-on-a-fresh-Ubuntu-16.x
 
-But we will not let you like that... To help you step by step to create your free server media sharing we did a video tutorial.
+But we will not let you like that... To help you step by step to create your free server media sharing we did a [Video Tutorial](http://tutorials.youphptube.com/video/create-a-web-server-video-sharing-for-free-in-10-minutes).
