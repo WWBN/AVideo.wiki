@@ -25,13 +25,11 @@ Youtube-dl depends on Pyton, so first you will need [Python](https://www.python.
 
 Now to install youtube-dl right away for all UNIX users (Linux, OS X, etc.), type:
 
-`sudo curl -L https://yt-dl.org/downloads/latest/youtube-dl -o /usr/local/bin/youtube-dl`
-`sudo chmod a+rx /usr/local/bin/youtube-dl`
+`sudo curl -L https://yt-dl.org/downloads/latest/youtube-dl -o /usr/local/bin/youtube-dl && sudo chmod a+rx /usr/local/bin/youtube-dl`
 
 If you do not have curl, you can alternatively use a recent wget:
 
-`sudo wget https://yt-dl.org/downloads/latest/youtube-dl -O /usr/local/bin/youtube-dl`
-`sudo chmod a+rx /usr/local/bin/youtube-dl`
+`sudo wget https://yt-dl.org/downloads/latest/youtube-dl -O /usr/local/bin/youtube-dl && sudo chmod a+rx /usr/local/bin/youtube-dl`
 
 We have a video that can explain more details with this step by step. 
 [Video Tutorial](http://tutorials.youphptube.com/video/how-to-install-youphptube-in-a-fresh-ubuntu-server)
