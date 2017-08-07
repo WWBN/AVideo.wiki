@@ -1,4 +1,4 @@
-**Important: This tutorial is intended for versions 3.x or older, for version 4.x or newer go here.**
+**Important: This tutorial is intended for versions 3.x or older, for version 4.x or newer go [here](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-16.x-For-YouPHPTube-version-4.x-or-newer).**
 
 **LAMP** is short for **L**inux, **A**pache, **M**ySQL, **P**HP. This tutorial shows how you can install an Apache web server on an Ubuntu 16.x server with PHP 7 (mod_php) and MySQL. A LAMP setup is a perfect basis for your YouPHPTube.
 
