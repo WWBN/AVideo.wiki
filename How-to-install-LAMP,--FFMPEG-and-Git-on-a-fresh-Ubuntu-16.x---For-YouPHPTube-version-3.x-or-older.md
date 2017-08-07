@@ -21,7 +21,7 @@ after all installations are complete type this command line:
 
 Here you are ready to install YouPHPTube upload and play videos, but if you want to be able to **download videos from other sites like Youtube, Vimeo, YouPHPTube sites and more, directly to your site**. You will need to install [youtube-dl](https://github.com/rg3/youtube-dl)
 
-Youtube-dl depends on Pyton, so first you will need [Python](https://www.python.org/)
+Youtube-dl depends on Python, so first you will need [Python](https://www.python.org/)
 
 `sudo apt-get install python`
 
