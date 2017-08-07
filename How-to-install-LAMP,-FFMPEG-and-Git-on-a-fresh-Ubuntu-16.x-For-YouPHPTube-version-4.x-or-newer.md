@@ -1,3 +1,5 @@
+**This Tutorial will teach you how to install YouPHPTube Streamer Site what means it is the front end of YouPHPTube, you can watch it at https://demo.youphptube.com/ or https://tutorials.youphptube.com/**
+
 **LAMP** is short for **L**inux, **A**pache, **M**ySQL, **P**HP. This tutorial shows how you can install an Apache web server on an Ubuntu 16.x server with PHP 7 (mod_php) and MySQL. A LAMP setup is a perfect basis for your YouPHPTube.
 
 **FFmpeg** is a free software project that produces libraries and programs for handling multimedia data. FFmpeg includes libavcodec, an audio/video codec library used by several other projects, libavformat (Lavf), an audio/video container mux and demux library, and the ffmpeg command line program for transcoding multimedia files.
