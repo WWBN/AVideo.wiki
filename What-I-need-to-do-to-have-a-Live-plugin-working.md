@@ -4,6 +4,7 @@
 1. Install Live Plugin and Live Chat plugin
 1. Install Nginx and Nginx-RTMP, check this out: https://www.vultr.com/docs/setup-nginx-rtmp-on-ubuntu-14-04
 1. Make the chat-server.php run
+ `php /var/www/YouPHPTube/plugin/LiveChat/chat-server.php`
 1. Setup variables on Plugin manager
 1. enable nginx rtmp statistics https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/ 
 
