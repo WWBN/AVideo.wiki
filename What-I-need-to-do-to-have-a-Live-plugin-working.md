@@ -5,3 +5,22 @@
 1. Install Nginx and Nginx-RTMP, check this out: https://www.vultr.com/docs/setup-nginx-rtmp-on-ubuntu-14-04
 1. Make the chat-server.php run
 1. Setup variables on Plugin manager
+
+Modifications on Nginx configuration
+`rtmp {`
+    `server {`
+            `listen 1935;`
+            `chunk_size 4096;`
+
+            `application live {`
+                    `live on;`
+                    `record off;`
+                    `exec ffmpeg -i rtmp://localhost/live/$name -threads 1 -c:v libx264 -profile:v baseline -b:v 350K -s 640x360 -f f$`
+                    `on_publish http://192.168.25.16/YouPHPTube/plugin/Live/on_publish.php;`
+            `}`
+            `application live360p {`
+                    `live on;`
+                    `record off;`
+            `}`
+    `}`
+`}`
