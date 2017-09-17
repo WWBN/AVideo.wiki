@@ -27,3 +27,7 @@ Modifications on Nginx configuration
             }
        }
     }
+
+
+After so many hour I did with this tutorial...
+https://www.nginx.com/blog/creating-installable-packages-dynamic-modules/
