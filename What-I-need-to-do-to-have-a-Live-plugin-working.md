@@ -16,7 +16,8 @@ Modifications on Nginx configuration
             application live {
                     live on;
                     record off;
-                    exec ffmpeg -i rtmp://localhost/live/$name -threads 1 -c:v libx264 -profile:v baseline -b:v 350K -s 640x360 -f f$
+                    exec ffmpeg -i rtmp://localhost/live/$name -threads 1 -c:v libx264 -profile:v baseline -b:v 350K -s 640x360 -f flv -c:a aac -ac 1 -strict -2 -b:a 56k rtmp://localhost/live360p/$name;
+
                     on_publish http://192.168.25.16/YouPHPTube/plugin/Live/on_publish.php;
             }
             application live360p {
