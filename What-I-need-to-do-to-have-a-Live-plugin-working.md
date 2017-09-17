@@ -5,6 +5,7 @@
 1. Install Nginx and Nginx-RTMP, check this out: https://www.vultr.com/docs/setup-nginx-rtmp-on-ubuntu-14-04
 1. Make the chat-server.php run
 1. Setup variables on Plugin manager
+1. enable nginx rtmp statistics https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/ 
 
 Modifications on Nginx configuration
 
