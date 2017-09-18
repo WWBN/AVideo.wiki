@@ -13,6 +13,8 @@ Tutorial Video: https://tutorials.youphptube.com/video/how-to-update-your-youphp
 3. Install Live Plugin and Live Chat plugin
 Go to menu->plugins and turn on the switch for Live and Live Chat
 
+![Plugin Manager](https://youphptube.com/img/wiki/streamvideo/pluginManager.png)
+
 4. Setup variables on Plugin manager
 On the same screen as you turn on the switch click on the edit button of the Live Plugin. 
 On the demo site we use this code:
