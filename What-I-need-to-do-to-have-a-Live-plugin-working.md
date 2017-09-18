@@ -1,12 +1,34 @@
 
 
 1. Get YouPHPTube version 4.1 or greater
-1. Install Live Plugin and Live Chat plugin
-1. Install Nginx and Nginx-RTMP, check this out: https://www.vultr.com/docs/setup-nginx-rtmp-on-ubuntu-14-04
-1. Make the chat-server.php run
- `php /var/www/YouPHPTube/plugin/LiveChat/chat-server.php`
-1. Setup variables on Plugin manager
-1. enable nginx rtmp statistics https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/ 
+
+For new installations
+`git clone https://github.com/DanielnetoDotCom/YouPHPTube.git`
+Tutorial video: https://tutorials.youphptube.com/video/how-to-install-youphptube-in-a-fresh-ubuntu-server
+
+If you already have and need to update 
+`git pull`
+Tutorial Video: https://tutorials.youphptube.com/video/how-to-update-your-youphptube-version
+
+2. Install Live Plugin and Live Chat plugin
+Go to menu->plugins and turn on the switch for Live and Live Chat
+
+3. Setup variables on Plugin manager
+On the same screen as you turn on the switch click on the edit button of the Live Plugin. 
+On the demo site we use this code:
+`{"button_title":"LIVE","server":"rtmp://192.80.190.54/live","playerServer":"rtmp://192.80.190.54/live","stats":"http://192.80.190.54:81/stats"}`
+
+4. Install Nginx and Nginx-RTMP, I have follow this tutorial: https://github.com/arut/nginx-rtmp-module/wiki/Getting-started-with-nginx-rtmp
+
+5. Make the chat-server.php run
+Open an terminal from your webserver and type this command:
+`nohup php /[path-to-YouPHPTube]/plugin/LiveChat/chat-server.php`
+
+6. enable nginx rtmp statistics https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/ 
+
+TODO (Do not worry about this section now):
+
+Make the json transform in a html form
 
 Modifications on Nginx configuration
 
@@ -31,4 +53,3 @@ Modifications on Nginx configuration
 
 
 After so many hour I did with this tutorial...
-https://github.com/arut/nginx-rtmp-module/wiki/Getting-started-with-nginx-rtmp
