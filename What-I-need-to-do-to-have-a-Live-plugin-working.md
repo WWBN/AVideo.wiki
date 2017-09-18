@@ -17,8 +17,11 @@ Go to menu->plugins and turn on the switch for Live and Live Chat
 On the same screen as you turn on the switch click on the edit button of the Live Plugin. 
 On the demo site we use this code:
 `{"button_title":"LIVE","server":"rtmp://192.80.190.54/live","playerServer":"rtmp://192.80.190.54/live","stats":"http://192.80.190.54:81/stats"}`
+
 **server** = Where your stream will be submited, usually it is used in the publisher software
+
 **playerServer** = can be different or the same as **server** variable. It is in case you need to encode the incoming stream and send a different stream to the players
+
 **stats** = it is the stats of Nginx-RTMP, this tutorial helps: https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/
 
 5. Make the chat-server.php run
