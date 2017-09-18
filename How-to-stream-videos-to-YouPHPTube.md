@@ -7,7 +7,7 @@ We've put an app that uses your computer's webcam as a way to stream your video 
 
 **2- To broadcast from your mobile device:**
 You can use any application that broadcasts over the RTMP protocol.
-In my case I have android and I used the RTMP Camera successfully https://play.google.com/store/apps/details?id=com.miv.rtmpcamera&hl=en
+In my case I have android and I used the [RTMP Camera](https://play.google.com/store/apps/details?id=com.miv.rtmpcamera&hl=en) successfully
 
 **3- To stream directly from your computer:**
 Download any RTMP broadcaster software.
