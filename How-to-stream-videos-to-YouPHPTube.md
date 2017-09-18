@@ -1,7 +1,9 @@
 We have many ways to stream a video to your YouPHPTube
 here I will describe you 3 ways.
+
 First thing to reproduce the stream you need the flash player http://www.adobe.com/go/getflash
-After have flash player you need you need to go to the live panel by clicking on the red button on the right top.
+
+After have flash player you need to go to the live panel by clicking on the red button on the right top.
 
 **1- To broadcast from the site:**
 We've put an app that uses your computer's webcam as a way to stream your video live.
