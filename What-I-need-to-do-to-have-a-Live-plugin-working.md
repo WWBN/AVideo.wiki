@@ -52,4 +52,3 @@ Modifications on Nginx configuration
     }
 
 
-After so many hour I did with this tutorial...
