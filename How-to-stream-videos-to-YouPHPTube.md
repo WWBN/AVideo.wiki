@@ -1,0 +1,18 @@
+We have many ways to stream a video to your YouPHPTube
+here I will describe you 3 ways.
+Fist thing, you need to go to the live panel by clicking on the red button on the right top.
+
+1- To broadcast from the site:
+We've put an app that uses your computer's webcam as a way to stream your video live.
+
+2- To broadcast from your mobile device:
+You can use any application that broadcasts over the RTMP protocol.
+In my case I have android and I used the RTMP Camera successfully https://play.google.com/store/apps/details?id=com.miv.rtmpcamera&hl=en
+
+3- To stream directly from your computer:
+Download any RTMP broadcaster software.
+
+We have use OBS Studio (Open Broadcaster Software) to test our stream to demo site.
+OBS is a free and open source software for video recording and live streaming.
+
+> We are still making some adjustments but soon we will put more instructions on how to configure your own stream server and configure your own youpgptube to stream
