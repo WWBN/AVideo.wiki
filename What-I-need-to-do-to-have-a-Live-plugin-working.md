@@ -89,3 +89,7 @@ Then edit again the config file: `sudo nano /usr/local/nginx/conf/nginx.conf` an
 6. Make the chat-server.php run
 Open an terminal from your webserver and type this command:
 `nohup php /[path-to-YouPHPTube]/plugin/LiveChat/chat-server.php`
+
+7. Start Nginx
+
+8. Test RTMP module on http://192.168.1.114:81/stats
