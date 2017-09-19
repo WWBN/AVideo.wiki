@@ -9,6 +9,26 @@ If you already have and need to update
 Tutorial Video: https://tutorials.youphptube.com/video/how-to-update-your-youphptube-version
 
 2. Install Nginx and Nginx-RTMP, I have follow this tutorial: https://github.com/arut/nginx-rtmp-module/wiki/Getting-started-with-nginx-rtmp
+But here is a nginx rtmp tutorial compilation
+
+`sudo apt-get install build-essential libpcre3 libpcre3-dev libssl-dev && sudo mkdir ~/build && cd ~/build && sudo git clone git://github.com/arut/nginx-rtmp-module.git && sudo wget http://nginx.org/download/nginx-1.12.0.tar.gz && sudo tar xzf nginx-1.12.0.tar.gz && cd nginx-1.12.0 && sudo ./configure --with-http_ssl_module --add-module=../nginx-rtmp-module && sudo make && sudo make install`
+
+To set up RTMP support you need to add `rtmp{}` section to `nginx.conf` (can be found in PREFIX/conf/nginx.conf). Stock `nginx.conf` contains only `http{}` section. 
+`sudo nano /usr/local/nginx/conf/nginx.conf`
+append the following code at the end of the file
+    rtmp {
+        server {
+             listen 1935;
+             chunk_size 4096;
+
+             application live {
+                     live on;
+                     record off;                    
+                     on_publish http://[Your.YouPHPTube.url]/plugin/Live/on_publish.php;
+             }
+        }
+     }
+
 
 3. Install Live Plugin and Live Chat plugin
 Go to menu->plugins and turn on the switch for Live and Live Chat
@@ -38,21 +58,21 @@ Open an terminal from your webserver and type this command:
 
 > Modifications on Nginx configuration
 
->     rtmp {
->        server {
->             listen 1935;
->             chunk_size 4096;
+>     > > rtmp {
+> > >        server {
+> > >             listen 1935;
+> > >             chunk_size 4096;
 
->             application live {
->                     live on;
->                     record off;
->                     exec ffmpeg -i rtmp://localhost/live/$name -threads 1 -c:v libx264 -profile:v baseline -b:v 350K -s 640x360 -f flv -c:a aac -ac 1 -strict -2 -b:a 56k rtmp://localhost/live360p/$name;
+> > >             application live {
+> > >                     live on;
+> > >                     record off;
+> > >                     exec ffmpeg -i rtmp://localhost/live/$name -threads 1 -c:v libx264 -profile:v baseline -b:v 350K -s 640x360 -f flv -c:a aac -ac 1 -strict -2 -b:a 56k rtmp://localhost/live360p/$name;
 
->                     on_publish http://demo.youphptube.com/plugin/Live/on_publish.php;
->             }
->             application live360p {
->                     live on;
->                     record off;
->             }
->        }
->     }
+> > >                     on_publish http://demo.youphptube.com/plugin/Live/on_publish.php;
+> > >             }
+> > >             application live360p {
+> > >                     live on;
+> > >                     record off;
+> > >             }
+> > >        }
+> > >     }
