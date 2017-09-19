@@ -54,7 +54,7 @@ On the demo site we use this code:
 
 First of all we have to copy the stat.xsl file, that comes with the nginx-rtmp-module sources, to nginx\html.
 
-`cp /home/youphptube/build/nginx-rtmp-module/stat.xsl /usr/local/nginx/html`
+`sudo cp /home/youphptube/build/nginx-rtmp-module/stat.xsl /usr/local/nginx/html`
 
 Then edit again the config file: `sudo nano /usr/local/nginx/conf/nginx.conf` and your server section should looks like this, adding **rtmp stat** and **rtmp control**
 
