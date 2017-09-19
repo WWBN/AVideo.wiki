@@ -32,6 +32,7 @@ append the following code at the end of the file
         }
      }
 
+I also change the default listen HTTP port, 80 to 81 because, in my case, Nginx is on the same server as Apache. 
 
 3. Install Live Plugin and Live Chat plugin
 Go to menu->plugins and turn on the switch for Live and Live Chat
@@ -41,7 +42,7 @@ Go to menu->plugins and turn on the switch for Live and Live Chat
 4. Setup variables on Plugin manager
 On the same screen as you turn on the switch click on the edit button of the Live Plugin. 
 On the demo site we use this code:
-`{"button_title":"LIVE","server":"rtmp://192.80.190.54/live","playerServer":"rtmp://192.80.190.54/live","stats":"http://192.80.190.54:81/stats"}`
+`{"button_title":"LIVE","server":"rtmp://[nigix-server]/live","playerServer":"rtmp://[nigix-server]/live","stats":"http://[nigix-server]:81/stats"}`
 
 **server** = Where your stream will be submited, usually it is used in the publisher software
 
@@ -53,29 +54,33 @@ On the demo site we use this code:
 Open an terminal from your webserver and type this command:
 `nohup php /[path-to-YouPHPTube]/plugin/LiveChat/chat-server.php`
 
-6. enable nginx rtmp statistics https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/ 
+6. Enable nginx rtmp statistics https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/.
 
-> TODO (Do not worry about this section now):
+First of all we have to copy the stat.xsl file, that comes with the nginx-rtmp-module sources, to nginx\html, then edit again the config file: `sudo nano /usr/local/nginx/conf/nginx.conf` and your server section should looks like this, adding **rtmp stat** and **rtmp control**
 
-> Make the json transform in a html form
+	server {
+		listen       81;
+		server_name  localhost;
+		location / {
+			root   html;
+			index  index.html index.htm;
+		}
 
-> Modifications on Nginx configuration
+		# rtmp stat
+		location /stat {
+			rtmp_stat all;
+			rtmp_stat_stylesheet stat.xsl;
+		}
+		location /stat.xsl {
+			root html;
+		}
+		# rtmp control
+		location /control {
+			rtmp_control all;
+		}
 
->     > > rtmp {
-> > >        server {
-> > >             listen 1935;
-> > >             chunk_size 4096;
-
-> > >             application live {
-> > >                     live on;
-> > >                     record off;
-> > >                     exec ffmpeg -i rtmp://localhost/live/$name -threads 1 -c:v libx264 -profile:v baseline -b:v 350K -s 640x360 -f flv -c:a aac -ac 1 -strict -2 -b:a 56k rtmp://localhost/live360p/$name;
-
-> > >                     on_publish http://demo.youphptube.com/plugin/Live/on_publish.php;
-> > >             }
-> > >             application live360p {
-> > >                     live on;
-> > >                     record off;
-> > >             }
-> > >        }
-> > >     }
+		error_page   500 502 503 504  /50x.html;
+		location = /50x.html {
+			root   html;
+		}
+	}
