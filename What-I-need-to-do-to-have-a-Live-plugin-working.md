@@ -32,10 +32,10 @@ append the following code at the end of the file
         }
      }
 
-I also change the default listen HTTP port, 80 to 81 because, in my case, Nginx is on the same server as Apache. 
+> I also change the default listen HTTP port, 80 to 81 because, in my case, Nginx is on the same server as Apache. 
 
-3. Install Live Plugin and Live Chat plugin
-Go to menu->plugins and turn on the switch for Live and Live Chat
+3. Install **Live** Plugin and **Live Chat** plugin
+Go to menu->plugins and turn on the switch for **Live** and **Live Chat**
 
 ![Plugin Manager](https://youphptube.com/img/wiki/streamvideo/pluginManager.png)
 
