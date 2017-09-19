@@ -88,7 +88,7 @@ Then edit again the config file: `sudo nano /usr/local/nginx/conf/nginx.conf` an
 
 6. Enable secure WebSocket
 
-    sudo nano /etc/apache2/mods-available/proxy.conf 
+`sudo nano /etc/apache2/mods-available/proxy.conf `
 
 Make the file looks like this
 
