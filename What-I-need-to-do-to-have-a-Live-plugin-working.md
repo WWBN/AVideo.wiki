@@ -86,6 +86,16 @@ Then edit again the config file: `sudo nano /usr/local/nginx/conf/nginx.conf` an
 	}
 
 
+6. Enable secure WebSocket
+
+    sudo nano /etc/apache2/mods-available/proxy.conf 
+
+Make the file looks like this
+
+    <IfModule mod_proxy.c>
+            ProxyPass /wss/ ws://127.0.0.1:8888/
+    </IfModule>
+
 6. Make the chat-server.php run
 Open an terminal from your webserver and type this command:
 `nohup php /[path-to-YouPHPTube]/plugin/LiveChat/chat-server.php`
