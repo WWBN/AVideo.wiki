@@ -92,4 +92,6 @@ Open an terminal from your webserver and type this command:
 
 7. Start Nginx
 
+`sudo /usr/local/nginx/sbin/nginx`
+
 8. Test RTMP module on http://192.168.1.114:81/stats
