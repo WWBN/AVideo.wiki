@@ -50,13 +50,13 @@ On the demo site we use this code:
 
 **stats** = it is the stats of Nginx-RTMP, this tutorial helps: https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/
 
-5. Make the chat-server.php run
-Open an terminal from your webserver and type this command:
-`nohup php /[path-to-YouPHPTube]/plugin/LiveChat/chat-server.php`
+5. Enable nginx rtmp statistics https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/.
 
-6. Enable nginx rtmp statistics https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/.
+First of all we have to copy the stat.xsl file, that comes with the nginx-rtmp-module sources, to nginx\html.
 
-First of all we have to copy the stat.xsl file, that comes with the nginx-rtmp-module sources, to nginx\html, then edit again the config file: `sudo nano /usr/local/nginx/conf/nginx.conf` and your server section should looks like this, adding **rtmp stat** and **rtmp control**
+`cp /home/youphptube/build/nginx-rtmp-module/stat.xsl /usr/local/nginx/html`
+
+Then edit again the config file: `sudo nano /usr/local/nginx/conf/nginx.conf` and your server section should looks like this, adding **rtmp stat** and **rtmp control**
 
 	server {
 		listen       81;
@@ -85,3 +85,7 @@ First of all we have to copy the stat.xsl file, that comes with the nginx-rtmp-m
 		}
 	}
 
+
+6. Make the chat-server.php run
+Open an terminal from your webserver and type this command:
+`nohup php /[path-to-YouPHPTube]/plugin/LiveChat/chat-server.php`
