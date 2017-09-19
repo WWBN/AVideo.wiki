@@ -66,18 +66,18 @@ First of all we have to copy the stat.xsl file, that comes with the nginx-rtmp-m
 			index  index.html index.htm;
 		}
 
-		# rtmp stat
-		location /stat {
-			rtmp_stat all;
-			rtmp_stat_stylesheet stat.xsl;
-		}
-		location /stat.xsl {
-			root html;
-		}
-		# rtmp control
-		location /control {
-			rtmp_control all;
-		}
+		**# rtmp stat**
+		**location /stat {**
+			**rtmp_stat all;**
+			**rtmp_stat_stylesheet stat.xsl;**
+		**}**
+		**location /stat.xsl {**
+			**root html;**
+		**}**
+		**# rtmp control**
+		**location /control {**
+			**rtmp_control all;**
+		**}**
 
 		error_page   500 502 503 504  /50x.html;
 		location = /50x.html {
