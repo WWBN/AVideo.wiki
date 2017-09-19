@@ -96,6 +96,8 @@ Make the file looks like this
             ProxyPass /wss/ ws://127.0.0.1:8888/
     </IfModule>
 
+`sudo nano /etc/apache2/mods-available/proxy.conf && sudo /etc/init.d/apache2 restart`
+
 6. Make the chat-server.php run
 Open an terminal from your webserver and type this command:
 `nohup php /[path-to-YouPHPTube]/plugin/LiveChat/chat-server.php`
