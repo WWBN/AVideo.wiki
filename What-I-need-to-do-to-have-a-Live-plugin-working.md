@@ -5,6 +5,7 @@ For new installations
 `git clone https://github.com/DanielnetoDotCom/YouPHPTube.git`
 
 Tutorial video: https://tutorials.youphptube.com/video/how-to-install-youphptube-in-a-fresh-ubuntu-server
+
 Or if you already have YouPHPTube installed, you just need to update: 
 
 `git pull`
@@ -44,7 +45,7 @@ Go to menu->plugins and turn on the switch for **Live** and **Live Chat**
 
 ![Plugin Manager](https://youphptube.com/img/wiki/streamvideo/pluginManager.png)
 
-4. Setup variables on Plugin manager
+**4. Setup variables on Plugin manager**
 On the same screen as you turn on the switch click on the edit button of the Live Plugin. 
 On the demo site we use this code:
 
