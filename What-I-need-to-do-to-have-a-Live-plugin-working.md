@@ -1,4 +1,4 @@
-**1. Get YouPHPTube version 4.1 or greater**
+## 1. Get YouPHPTube version 4.1 or greater
 
 For new installations
 
@@ -12,14 +12,14 @@ Or if you already have YouPHPTube installed, you just need to update:
 
 Tutorial Video: https://tutorials.youphptube.com/video/how-to-update-your-youphptube-version
 
-**2. Install Nginx and Nginx-RTMP**
+## 2. Install Nginx and Nginx-RTMP
 
 I have follow this tutorial: https://github.com/arut/nginx-rtmp-module/wiki/Getting-started-with-nginx-rtmp
 But if you do not want to read all of it, here is a nginx rtmp tutorial command compilation plus a needed php extension _php7.0-xml_:
 
 `sudo apt-get install build-essential libpcre3 libpcre3-dev libssl-dev php7.0-xml && sudo mkdir ~/build && cd ~/build && sudo git clone git://github.com/arut/nginx-rtmp-module.git && sudo wget http://nginx.org/download/nginx-1.12.0.tar.gz && sudo tar xzf nginx-1.12.0.tar.gz && cd nginx-1.12.0 && sudo ./configure --with-http_ssl_module --add-module=../nginx-rtmp-module && sudo make && sudo make install && /etc/init.d/apache2 restart`
 
-**3. Enable nginx rtmp statistics and set up RTMP support** 
+## 3. Enable nginx rtmp statistics and set up RTMP support
 
 Just use the command below and go to **step 4**
 
@@ -81,7 +81,8 @@ append the following code at the end of the file
 
 > I also change the default listen HTTP port, 80 to 81 because, in my case, Nginx is on the same server as Apache. 
 
-**4. Install _Live_ Plugin and _Live Chat_ plugin**
+##4. Install _Live_ Plugin and _Live Chat_ plugin
+
 Go to menu->plugins and turn on the switch for **Live** and **Live Chat**
 
 ![Plugin Manager](https://youphptube.com/img/wiki/streamvideo/pluginManager.png)
@@ -104,7 +105,7 @@ What those variables means:
 **stats** = it is the stats of Nginx-RTMP, this tutorial helps: https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/
 
 
-**6. Make the chat-server.php run**
+## 6. Make the chat-server.php run
 
 Open an terminal from your webserver and type this command:
 
@@ -112,14 +113,14 @@ Open an terminal from your webserver and type this command:
 
 and press Ctrl+C
 
-**7. Start Nginx**
+## 7. Start Nginx
 
 `sudo /usr/local/nginx/sbin/nginx`
 
-8. Test RTMP module on http://[your address]:[81]/stats
+## 8. Test RTMP module on http://[your address]:[81]/stats
 > port is optional, in my case Nginx is on the same server as apache.
 
-9. in case you use a HTTPS connnection you may need to Enable secure WebSocket
+### 9. in case you use a HTTPS connnection you may need to Enable secure WebSocket
 
 `sudo nano /etc/apache2/mods-available/proxy.conf `
 
