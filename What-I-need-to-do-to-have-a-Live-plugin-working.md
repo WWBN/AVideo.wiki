@@ -100,7 +100,7 @@ Make the file looks like this
 
 6. Make the chat-server.php run
 Open an terminal from your webserver and type this command:
-`nohup php /[path-to-YouPHPTube]/plugin/LiveChat/chat-server.php`
+`nohup php /[path-to-YouPHPTube]/plugin/LiveChat/chat-server.php &`
 
 7. Start Nginx
 
