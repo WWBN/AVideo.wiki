@@ -25,11 +25,17 @@ But if you do not want to read all of it, here is a nginx rtmp tutorial command 
 
 `sudo mv /usr/local/nginx/conf/nginx.conf /usr/local/nginx/conf/nginx.conf.old && cd /usr/local/nginx/conf/ && sudo wget https://raw.githubusercontent.com/DanielnetoDotCom/YouPHPTube/master/plugin/Live/install/nginx.conf`
 
-Open the config file and etit the line on_publish http://[YouPHPTubeURL]/plugin/Live/on_publish.php; replacing the [YouPHPTubeURL] with your YouPHPTube address
+Open the config file 
 
 `sudo nano /usr/local/nginx/conf/nginx.conf`
 
-If you used the above command just go to step 4 or follow this tutorial: https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/.
+and edit the line:
+
+`on_publish http://[YouPHPTubeURL]/plugin/Live/on_publish.php; `
+
+replacing the [YouPHPTubeURL] with your YouPHPTube address
+
+If you finish the above commands just go to step 4 or, if you not, just follow this tutorial: https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/.
 
 First of all we have to copy the stat.xsl file, that comes with the nginx-rtmp-module sources, to nginx\html.
 
