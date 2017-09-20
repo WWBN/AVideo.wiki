@@ -52,6 +52,8 @@ On the demo site we use this code:
 
 `{"button_title":"LIVE","server":"rtmp://[nigix-server]/live","playerServer":"rtmp://[nigix-server]/live","stats":"http://[nigix-server]:81/stats"}`
 
+Click on the create database button
+
 What those variables means:
 
 **server** = Where your stream will be submited, usually it is used in the publisher software
