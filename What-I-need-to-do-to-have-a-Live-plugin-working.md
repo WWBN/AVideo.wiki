@@ -35,7 +35,7 @@ and edit the line:
 
 replacing the [YouPHPTubeURL] with your YouPHPTube address
 
-If you finish the above commands just go to step 4 or, if you not, just follow this tutorial: https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/.
+**If you finish the above commands just go to step 4 now**. Or, if you not, just follow this tutorial: https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/.
 
 First of all we have to copy the stat.xsl file, that comes with the nginx-rtmp-module sources, to nginx\html.
 
