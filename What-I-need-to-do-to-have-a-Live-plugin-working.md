@@ -21,7 +21,11 @@ But if you do not want to read all of it, here is a nginx rtmp tutorial command 
 
 **3. Enable nginx rtmp statistics and set up RTMP support** 
 
-We follow this tutorial: https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/.
+Just use the command below and go to **step 4**
+
+`sudo mv /usr/local/nginx/conf/nginx.conf /usr/local/nginx/conf/nginx.conf.old && cd /usr/local/nginx/conf/ && wget https://raw.githubusercontent.com/DanielnetoDotCom/YouPHPTube/master/plugin/Live/install/nginx.conf`
+
+If you used the above command just go to step 4 or follow this tutorial: https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/.
 
 First of all we have to copy the stat.xsl file, that comes with the nginx-rtmp-module sources, to nginx\html.
 
