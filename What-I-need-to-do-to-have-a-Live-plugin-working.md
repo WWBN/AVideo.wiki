@@ -99,8 +99,6 @@ Then edit again the config file: `sudo nano /usr/local/nginx/conf/nginx.conf` ad
 		}
 	}
 
-`sudo nano /etc/apache2/mods-available/proxy.conf && sudo /etc/init.d/apache2 restart`
-
 **6. Make the chat-server.php run**
 
 Open an terminal from your webserver and type this command:
