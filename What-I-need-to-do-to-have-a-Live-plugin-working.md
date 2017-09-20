@@ -19,50 +19,7 @@ But if you do not want to read all of it, here is a nginx rtmp tutorial command 
 
 `sudo apt-get install build-essential libpcre3 libpcre3-dev libssl-dev php7.0-xml && sudo mkdir ~/build && cd ~/build && sudo git clone git://github.com/arut/nginx-rtmp-module.git && sudo wget http://nginx.org/download/nginx-1.12.0.tar.gz && sudo tar xzf nginx-1.12.0.tar.gz && cd nginx-1.12.0 && sudo ./configure --with-http_ssl_module --add-module=../nginx-rtmp-module && sudo make && sudo make install && /etc/init.d/apache2 restart`
 
-To set up RTMP support you need to add `rtmp{}` section to `nginx.conf` (can be found in PREFIX/conf/nginx.conf). Stock `nginx.conf` contains only `http{}` section. 
-
-`sudo nano /usr/local/nginx/conf/nginx.conf`
-
-append the following code at the end of the file
-
-    rtmp {
-        server {
-             listen 1935;
-             chunk_size 4096;
-
-             application live {
-                     live on;
-                     record off;                    
-                     on_publish http://[Your.YouPHPTube.url]/plugin/Live/on_publish.php;
-             }
-        }
-     }
-
-> I also change the default listen HTTP port, 80 to 81 because, in my case, Nginx is on the same server as Apache. 
-
-**3. Install _Live_ Plugin and _Live Chat_ plugin**
-Go to menu->plugins and turn on the switch for **Live** and **Live Chat**
-
-![Plugin Manager](https://youphptube.com/img/wiki/streamvideo/pluginManager.png)
-
-**4. Setup variables on Plugin manager**
-
-On the same screen as you turn on the switch click on the edit button of the Live Plugin. 
-On the demo site we use this code:
-
-`{"button_title":"LIVE","server":"rtmp://[nigix-server]/live","playerServer":"rtmp://[nigix-server]/live","stats":"http://[nigix-server]:81/stats"}`
-
-Click on the install database button
-
-What those variables means:
-
-**server** = Where your stream will be submited, usually it is used in the publisher software
-
-**playerServer** = can be different or the same as **server** variable. It is in case you need to encode the incoming stream and send a different stream to the players
-
-**stats** = it is the stats of Nginx-RTMP, this tutorial helps: https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/
-
-**5. Enable nginx rtmp statistics** 
+**3. Enable nginx rtmp statistics and set up RTMP support** 
 
 We follow this tutorial: https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/.
 
@@ -98,6 +55,50 @@ Then edit again the config file: `sudo nano /usr/local/nginx/conf/nginx.conf` ad
 			root   html;
 		}
 	}
+
+To set up RTMP support you need to add `rtmp{}` section to `nginx.conf` (can be found in PREFIX/conf/nginx.conf). Stock `nginx.conf` contains only `http{}` section. 
+
+`sudo nano /usr/local/nginx/conf/nginx.conf`
+
+append the following code at the end of the file
+
+    rtmp {
+        server {
+             listen 1935;
+             chunk_size 4096;
+
+             application live {
+                     live on;
+                     record off;                    
+                     on_publish http://[Your.YouPHPTube.url]/plugin/Live/on_publish.php;
+             }
+        }
+     }
+
+> I also change the default listen HTTP port, 80 to 81 because, in my case, Nginx is on the same server as Apache. 
+
+**4. Install _Live_ Plugin and _Live Chat_ plugin**
+Go to menu->plugins and turn on the switch for **Live** and **Live Chat**
+
+![Plugin Manager](https://youphptube.com/img/wiki/streamvideo/pluginManager.png)
+
+**5. Setup variables on Plugin manager**
+
+On the same screen as you turn on the switch click on the edit button of the Live Plugin. 
+On the demo site we use this code:
+
+`{"button_title":"LIVE","server":"rtmp://[nigix-server]/live","playerServer":"rtmp://[nigix-server]/live","stats":"http://[nigix-server]:81/stats"}`
+
+Click on the install database button
+
+What those variables means:
+
+**server** = Where your stream will be submited, usually it is used in the publisher software
+
+**playerServer** = can be different or the same as **server** variable. It is in case you need to encode the incoming stream and send a different stream to the players
+
+**stats** = it is the stats of Nginx-RTMP, this tutorial helps: https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/
+
 
 **6. Make the chat-server.php run**
 
