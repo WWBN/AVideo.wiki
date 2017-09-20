@@ -11,7 +11,7 @@ Tutorial Video: https://tutorials.youphptube.com/video/how-to-update-your-youphp
 2. Install Nginx and Nginx-RTMP, I have follow this tutorial: https://github.com/arut/nginx-rtmp-module/wiki/Getting-started-with-nginx-rtmp
 But here is a nginx rtmp tutorial compilation
 
-`sudo apt-get install build-essential libpcre3 libpcre3-dev libssl-dev && sudo mkdir ~/build && cd ~/build && sudo git clone git://github.com/arut/nginx-rtmp-module.git && sudo wget http://nginx.org/download/nginx-1.12.0.tar.gz && sudo tar xzf nginx-1.12.0.tar.gz && cd nginx-1.12.0 && sudo ./configure --with-http_ssl_module --add-module=../nginx-rtmp-module && sudo make && sudo make install`
+`sudo apt-get install build-essential libpcre3 libpcre3-dev libssl-dev php7.0-xml && sudo mkdir ~/build && cd ~/build && sudo git clone git://github.com/arut/nginx-rtmp-module.git && sudo wget http://nginx.org/download/nginx-1.12.0.tar.gz && sudo tar xzf nginx-1.12.0.tar.gz && cd nginx-1.12.0 && sudo ./configure --with-http_ssl_module --add-module=../nginx-rtmp-module && sudo make && sudo make install`
 
 To set up RTMP support you need to add `rtmp{}` section to `nginx.conf` (can be found in PREFIX/conf/nginx.conf). Stock `nginx.conf` contains only `http{}` section. 
 
