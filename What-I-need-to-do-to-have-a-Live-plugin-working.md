@@ -1,15 +1,20 @@
-1. Get YouPHPTube version 4.1 or greater
+**1. Get YouPHPTube version 4.1 or greater**
 
 For new installations
-`git clone https://github.com/DanielnetoDotCom/YouPHPTube.git`
-Tutorial video: https://tutorials.youphptube.com/video/how-to-install-youphptube-in-a-fresh-ubuntu-server
 
-If you already have and need to update 
+`git clone https://github.com/DanielnetoDotCom/YouPHPTube.git`
+
+Tutorial video: https://tutorials.youphptube.com/video/how-to-install-youphptube-in-a-fresh-ubuntu-server
+Or if you already have YouPHPTube installed, you just need to update: 
+
 `git pull`
+
 Tutorial Video: https://tutorials.youphptube.com/video/how-to-update-your-youphptube-version
 
-2. Install Nginx and Nginx-RTMP, I have follow this tutorial: https://github.com/arut/nginx-rtmp-module/wiki/Getting-started-with-nginx-rtmp
-But here is a nginx rtmp tutorial compilation
+**2. Install Nginx and Nginx-RTMP**
+
+I have follow this tutorial: https://github.com/arut/nginx-rtmp-module/wiki/Getting-started-with-nginx-rtmp
+But if you do not want to read all of it, here is a nginx rtmp tutorial command compilation plus a needed php extension _php7.0-xml_:
 
 `sudo apt-get install build-essential libpcre3 libpcre3-dev libssl-dev php7.0-xml && sudo mkdir ~/build && cd ~/build && sudo git clone git://github.com/arut/nginx-rtmp-module.git && sudo wget http://nginx.org/download/nginx-1.12.0.tar.gz && sudo tar xzf nginx-1.12.0.tar.gz && cd nginx-1.12.0 && sudo ./configure --with-http_ssl_module --add-module=../nginx-rtmp-module && sudo make && sudo make install`
 
@@ -34,7 +39,7 @@ append the following code at the end of the file
 
 > I also change the default listen HTTP port, 80 to 81 because, in my case, Nginx is on the same server as Apache. 
 
-3. Install **Live** Plugin and **Live Chat** plugin
+**3. Install _Live_ Plugin and _Live Chat_ plugin**
 Go to menu->plugins and turn on the switch for **Live** and **Live Chat**
 
 ![Plugin Manager](https://youphptube.com/img/wiki/streamvideo/pluginManager.png)
@@ -42,7 +47,10 @@ Go to menu->plugins and turn on the switch for **Live** and **Live Chat**
 4. Setup variables on Plugin manager
 On the same screen as you turn on the switch click on the edit button of the Live Plugin. 
 On the demo site we use this code:
+
 `{"button_title":"LIVE","server":"rtmp://[nigix-server]/live","playerServer":"rtmp://[nigix-server]/live","stats":"http://[nigix-server]:81/stats"}`
+
+What those variables means:
 
 **server** = Where your stream will be submited, usually it is used in the publisher software
 
@@ -50,13 +58,15 @@ On the demo site we use this code:
 
 **stats** = it is the stats of Nginx-RTMP, this tutorial helps: https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/
 
-5. Enable nginx rtmp statistics https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/.
+**5. Enable nginx rtmp statistics** 
+
+We follow this tutorial: https://helping-squad.com/nginx-rtmp-setup-rtmp-statistics/.
 
 First of all we have to copy the stat.xsl file, that comes with the nginx-rtmp-module sources, to nginx\html.
 
-`sudo cp /home/youphptube/build/nginx-rtmp-module/stat.xsl /usr/local/nginx/html`
+`sudo cp ~/build/nginx-rtmp-module/stat.xsl /usr/local/nginx/html`
 
-Then edit again the config file: `sudo nano /usr/local/nginx/conf/nginx.conf` and your server section should looks like this, adding **rtmp stat** and **rtmp control**
+Then edit again the config file: `sudo nano /usr/local/nginx/conf/nginx.conf` add te sections **rtmp stat** and **rtmp control** on your file, after this your server section should looks like this.
 
 	server {
 		listen       81;
@@ -85,8 +95,23 @@ Then edit again the config file: `sudo nano /usr/local/nginx/conf/nginx.conf` an
 		}
 	}
 
+`sudo nano /etc/apache2/mods-available/proxy.conf && sudo /etc/init.d/apache2 restart`
 
-6. Enable secure WebSocket
+**6. Make the chat-server.php run**
+Open an terminal from your webserver and type this command:
+
+`nohup php /[path-to-YouPHPTube]/plugin/LiveChat/chat-server.php &`
+
+and press Ctrl+C
+
+**7. Start Nginx**
+
+`sudo /usr/local/nginx/sbin/nginx`
+
+8. Test RTMP module on http://[your address]:[81]/stats
+> port is optional, in my case Nginx is on the same server as apache.
+
+9. in case you use a HTTPS connnection you may need to Enable secure WebSocket
 
 `sudo nano /etc/apache2/mods-available/proxy.conf `
 
@@ -96,14 +121,6 @@ Make the file looks like this
             ProxyPass /wss/ ws://127.0.0.1:8888/
     </IfModule>
 
-`sudo nano /etc/apache2/mods-available/proxy.conf && sudo /etc/init.d/apache2 restart`
+restart Apache
 
-6. Make the chat-server.php run
-Open an terminal from your webserver and type this command:
-`nohup php /[path-to-YouPHPTube]/plugin/LiveChat/chat-server.php &`
-
-7. Start Nginx
-
-`sudo /usr/local/nginx/sbin/nginx`
-
-8. Test RTMP module on http://192.168.1.114:81/stats
+`/etc/init.d/apache2 restart`
