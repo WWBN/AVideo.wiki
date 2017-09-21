@@ -1,3 +1,5 @@
+There is a video to help you to configure it: https://tutorials.youphptube.com/video/10-min-youphptube-stream-server-installation
+
 ## 1. Get YouPHPTube version 4.1 or greater
 
 For new installations
