@@ -32,9 +32,11 @@ Open the config file
 
 `sudo nano /usr/local/nginx/conf/nginx.conf`
 
-and edit the line:
+and edit the lines:
 
-`on_publish http://[YouPHPTubeURL]/plugin/Live/on_publish.php; `
+`on_publish http://[YouPHPTubeURL]/plugin/Live/on_publish.php;`
+`on_play http://[YouPHPTubeURL]/plugin/Live/on_play.php;`
+`on_record_done http://[YouPHPTubeURL]/plugin/Live/on_record_done.php;`    
 
 replacing the [YouPHPTubeURL] with your YouPHPTube address
 
