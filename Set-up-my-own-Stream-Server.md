@@ -1,4 +1,5 @@
 There is a video to help you to configure it: https://tutorials.youphptube.com/video/10-min-youphptube-stream-server-installation
+This video does not include HLS support what is included on this tutorial
 
 ## 1. Get YouPHPTube version 4.1 or greater
 
