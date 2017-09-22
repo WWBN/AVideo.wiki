@@ -105,7 +105,7 @@ Go to menu->plugins and turn on the switch for **Live** and **Live Chat**
 On the same screen as you turn on the switch click on the edit button of the Live Plugin. 
 On the demo site we use this code:
 
-`{"button_title":"LIVE","server":"rtmp://[nigix-server]/live","playerServer":"rtmp://[nigix-server]/live","stats":"http://[nigix-server]:81/stats"}`
+`{"button_title":"LIVE","server":"rtmp://[nigix-server]/live","playerServer":"https://[nigix-server]:444/live","stats":"http://[nigix-server]:81/stats"}`
 
 Click on the install database button
 
