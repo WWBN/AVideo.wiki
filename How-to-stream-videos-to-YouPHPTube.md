@@ -1,3 +1,6 @@
+### If for any reason you need help to set up the YouPHPTube app or the server, fell free to ask us for help:
+### https://www.youphptube.com/services
+
 We have many ways to stream a video to your YouPHPTube
 here I will describe you 3 ways.
 
