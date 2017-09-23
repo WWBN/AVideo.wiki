@@ -48,34 +48,7 @@ First of all we have to copy the stat.xsl file, that comes with the nginx-rtmp-m
 
 `sudo cp ~/build/nginx-rtmp-module/stat.xsl /usr/local/nginx/html`
 
-Then edit again the config file: `sudo nano /usr/local/nginx/conf/nginx.conf` add te sections **rtmp stat** and **rtmp control** on your file, after this your server section should looks like this.
-
-	server {
-		listen       81;
-		server_name  localhost;
-		location / {
-			root   html;
-			index  index.html index.htm;
-		}
-
-		# rtmp stat
-		location /stat {
-			rtmp_stat all;
-			rtmp_stat_stylesheet stat.xsl;
-		}
-		location /stat.xsl {
-			root html;
-		}
-		# rtmp control
-		location /control {
-			rtmp_control all;
-		}
-
-		error_page   500 502 503 504  /50x.html;
-		location = /50x.html {
-			root   html;
-		}
-	}
+Then edit again the config file: `sudo nano /usr/local/nginx/conf/nginx.conf` add te sections **rtmp stat** and **rtmp control** on your file, after this your server section should looks like [this](https://github.com/DanielnetoDotCom/YouPHPTube/blob/master/plugin/Live/install/nginx.conf).
 
 To set up RTMP support you need to add `rtmp{}` section to `nginx.conf` (can be found in PREFIX/conf/nginx.conf). Stock `nginx.conf` contains only `http{}` section. 
 
