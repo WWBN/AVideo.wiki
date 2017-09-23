@@ -1,5 +1,8 @@
 **This Tutorial will teach you how to install YouPHPTube Streamer Site what means it is the front end of YouPHPTube. You can watch it running at https://demo.youphptube.com/ or https://tutorials.youphptube.com/**
 
+### If for any reason you need help to set up the YouPHPTube app or the server, fell free to ask us for help:
+### https://www.youphptube.com/services
+
 Just copy and paste this:
 
 if you want to install both (encoder and streamer) use this compiled code:
