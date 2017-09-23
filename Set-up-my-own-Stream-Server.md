@@ -72,7 +72,7 @@ append the following code at the end of the file
         }
      }
 
-> I also change the default listen HTTP port, 80 to 81 because, in my case, Nginx is on the same server as Apache. 
+> I also change the default listen HTTP port, 80 to 8080 because, in my case, Nginx is on the same server as Apache. 
 
 ## 4. Install _Live_ Plugin and _Live Chat_ plugin
 
@@ -85,7 +85,7 @@ Go to menu->plugins and turn on the switch for **Live** and **Live Chat**
 On the same screen as you turn on the switch click on the edit button of the Live Plugin. 
 On the demo site we use this code:
 
-`{"button_title":"LIVE","server":"rtmp://[nigix-server]/live","playerServer":"https://[nigix-server]:444/live","stats":"http://[nigix-server]:81/stats"}`
+`{"button_title":"LIVE","server":"rtmp://[nigix-server]/live","playerServer":"https://[nigix-server]:444/live","stats":"http://[nigix-server]:8080/stats"}`
 
 Click on the install database button
 
