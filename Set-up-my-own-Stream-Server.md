@@ -130,4 +130,4 @@ restart Apache
 `/etc/init.d/apache2 restart`
 
 Change the plugin variables to 
-{"websocket":"wss://demo.youphptube.com/wss/"}
+{"websocket":"wss://[yourServer]/wss/"}
