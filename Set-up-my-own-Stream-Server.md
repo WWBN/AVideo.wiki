@@ -125,4 +125,9 @@ Make the file looks like this
 
 restart Apache
 
+`sudo a2enmod proxy_wstunnel`
+
 `/etc/init.d/apache2 restart`
+
+Change the plugin variables to 
+{"websocket":"wss://demo.youphptube.com/wss/"}
