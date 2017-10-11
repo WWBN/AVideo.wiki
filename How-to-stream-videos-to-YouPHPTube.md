@@ -27,4 +27,8 @@ Download any RTMP broadcaster software.
 We have use OBS Studio (Open Broadcaster Software) to test our stream to demo site.
 OBS is a free and open source software for video recording and live streaming.
 
+Every youphptube user can stream a video.
+You can limit the transmission to administrators only, or to any registered user.
+To do this, be sure to give permission to upload videos in the settings
+
 > We are still making some adjustments but soon we will put more instructions on how to configure your own stream server and configure your own youpgptube to stream
