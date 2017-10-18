@@ -12,8 +12,15 @@ execute the youtube-dl command
 
 Go to the encoder, select the **Bulk Encode** tab on the right side 
 
+On the text field put the absolute path of the directory, in my case "/playList" then click in List Files button
+
+A list of files will appear below, select the files you want to encode and click on add on queue button
+
+### Details
+
 > The URL must be into quotes
-Explanation
+
+### Explanation
 
 `-f, --format FORMAT`
     `video format code. The special name "best" will pick the best quality.`
