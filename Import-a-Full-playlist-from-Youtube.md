@@ -40,3 +40,8 @@ A list of files will appear below, select the files you want to encode and click
 `-v, --verbose`
     `print various debugging information`
 
+### Deleting Downloaded files
+
+Make sure you are in the "/playList" dir and type
+
+`sudo rm *`
