@@ -1,17 +1,10 @@
 ### If for any reason you need help to set up the YouPHPTube app or the server, fell free to ask us for help:
 ### https://www.youphptube.com/services
 
-![Info](https://youphptube.com/img/wiki/streamvideo/streamInfo.png)
-
-**3- To stream directly from your computer:**
-Download any RTMP broadcaster software.
+**To stream directly from your computer using OBS:**
 
 We have use OBS Studio (Open Broadcaster Software) to test our stream to demo site.
 OBS is a free and open source software for video recording and live streaming.
-
-Every YouPHPTube user can stream a video.
-You can limit the transmission to administrators only, or to any registered user.
-To do this, be sure to give permission to upload videos in the settings
 
 1 - Login on your YouPHPTube and click on the live button
 
