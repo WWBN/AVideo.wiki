@@ -16,7 +16,7 @@ OBS is a free and open source software for video recording and live streaming.
 
 3 - Open OBS configuration -> Stream
 
-![OBS Config Button](https://www.youphptube.com/docs/wiki/howStream/obsConfigurationButton.png)
+![OBS Config Button](https://www.youphptube.com/docs/wiki/howStream/obsConfigButton.png)
 
 4 - Paste the values
 
