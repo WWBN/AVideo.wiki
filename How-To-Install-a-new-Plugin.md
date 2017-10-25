@@ -17,7 +17,7 @@ You will also need to make the plugin dir writable before upload
 
 The Folder must be the same name as the file inside, for example, if you are uploading the _Video Resolution Switcher plugin_, you should have a directory name called
 
-VideoResolutionSwitcher 
-   |_ VideoResolutionSwitcher.php
-   |_ Other files ...
+    VideoResolutionSwitcher 
+       |_ VideoResolutionSwitcher.php
+       |_ Other files ...
 
