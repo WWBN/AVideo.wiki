@@ -1,6 +1,8 @@
-You have two options
+Plugins are utilities which provide additional functionality to your YouPHPTube. To install a plugin you just need to put the plugin zip file. Once a plugin is installed, you may activate it or deactivate it from the Plugins menu in your plugin manager.
 
-## Use the app plugin button 
+To install a plugin you have two options:
+
+## 1 - Use the app plugin button 
 
 To use this button, make sure you have the unzip app on your server
 
@@ -11,7 +13,7 @@ You will also need to make the plugin dir writable before upload
 `chown www-data:www-data /var/www/html/YouPHPTube/plugin/ && chmod 755 /var/www/html/YouPHPTube/plugin/`
 
 
-## Upload the unziped Folder
+## 2 - Upload the unziped Folder
 
 The Folder must be the same name as the file inside, for example, if you are uploading the _Video Resolution Switcher plugin_, you should have a directory name called
 
