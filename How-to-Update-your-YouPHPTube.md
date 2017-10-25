@@ -1,6 +1,6 @@
 There are two ways to do it:
 
-1 - Git Pull (Recommended)
+## 1 - Git Pull (Recommended)
 
 go to your YouPHPTube dir and type `git pull`
 
@@ -27,8 +27,9 @@ the solution is to force to overwrite your files, you can do this command.
 
 `git fetch --all && git reset --hard origin/master`
 
-2 - Download and Upload files
+## 2 - Download and Upload files
+
 Use your favorite file transfer to download a [master copy of YouPHPTube](https://github.com/DanielnetoDotCom/YouPHPTube/archive/master.zip) and upload it to your site.
 
 Remember, always check your YouPHPTube menu -> update version to run a script update.
-Never skip a version.
+**Never skip a version**.
