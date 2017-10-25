@@ -27,6 +27,8 @@ the solution is to force to overwrite your files, you can do this command.
 
 `git fetch --all && git reset --hard origin/master`
 
+Check this video to know how to do it: https://tutorials.youphptube.com/video/force-git-to-overwrite-files
+
 ## 2 - Download and Upload files
 
 Use your favorite file transfer to download a [master copy of YouPHPTube](https://github.com/DanielnetoDotCom/YouPHPTube/archive/master.zip) and upload it to your site.
