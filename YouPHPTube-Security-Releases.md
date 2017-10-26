@@ -1,3 +1,5 @@
+Security releases for YouPHPTube are listed below by their release date.
+
 # Release 1 2017-Oct-26
 
 Some one from IP 188.69.197.2 has been hack YouPHPTube for some days.
