@@ -3,7 +3,7 @@ Security releases for YouPHPTube are listed below by their release date. Users w
 # Release 1 2017-Oct-26
 
 Some one from IP 188.69.197.2 has been hack YouPHPTube for some days.
-He was injecting xmrig (Monero CPU miner) in the servers. this was making our services beeing slow.
+He was injecting xmrig (Monero CPU miner) in the servers. this was making our services being slow.
 
 ## How do know if I was infected?
 
