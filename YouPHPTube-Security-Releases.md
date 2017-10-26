@@ -1,4 +1,4 @@
-Security releases for YouPHPTube are listed below by their release date.
+Security releases for YouPHPTube are listed below by their release date. Users who are affected by the below security issues should update as soon as possible
 
 # Release 1 2017-Oct-26
 
