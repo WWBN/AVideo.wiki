@@ -37,3 +37,5 @@ Update your YouPHPTube files https://github.com/DanielnetoDotCom/YouPHPTube/wiki
 Restart your server.
 
 **You Clean now**
+
+If you need more details look the video instructions: https://tutorials.youphptube.com/video/security-releases-release-1-2017-oct-261
