@@ -11,8 +11,8 @@ To know if you were affected run this command:
 
 if you find the files
   
-`/var/www/html/YouPHPTube/videos/xmrig`
-`/var/www/html/YouPHPTube/videos/xmrig.log`
+    /var/www/html/YouPHPTube/videos/xmrig
+    /var/www/html/YouPHPTube/videos/xmrig.log
 
 You were infected.
 
@@ -20,9 +20,9 @@ You were infected.
 
 Run this commands 
 
-`rm /var/www/html/YouPHPTube/videos/xmrig*`
-`rm /var/www/html/YouPHPTube/videos/config.json`
-`rm /var/www/html/YouPHPTube/videos/upl.php`
+    rm /var/www/html/YouPHPTube/videos/xmrig*
+    rm /var/www/html/YouPHPTube/videos/config.json
+    rm /var/www/html/YouPHPTube/videos/upl.php
 
 then search for another PHP file on videos dir
 
