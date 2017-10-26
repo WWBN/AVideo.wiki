@@ -1,0 +1,37 @@
+# Release 1 2017-Oct-26
+
+Some one from IP 188.69.197.2 has been hack YouPHPTube for some days.
+He was injecting xmrig (Monero (XMR) CPU miner,) in the servers. this was making our services beeing slow.
+
+## How do know if I was infected?
+
+To know if you were affected run this command:
+
+`updatedb && locate xmrig`
+
+if you find the files
+  
+`/var/www/html/YouPHPTube/videos/xmrig`
+`/var/www/html/YouPHPTube/videos/xmrig.log`
+
+You were infected.
+
+## How to remove
+
+Run this commands 
+
+`rm /var/www/html/YouPHPTube/videos/xmrig*`
+`rm /var/www/html/YouPHPTube/videos/config.json`
+`rm /var/www/html/YouPHPTube/videos/upl.php`
+
+then search for another PHP file on videos dir
+
+`cd /var/www/html/YouPHPTube/videos/ &&  ls -lah *.php`
+
+Only **configuration.php** is allowed here, delete any other php file
+
+Update your YouPHPTube files https://github.com/DanielnetoDotCom/YouPHPTube/wiki/How-to-Update-your-YouPHPTube
+
+Restart your server.
+
+**You Clean now**
