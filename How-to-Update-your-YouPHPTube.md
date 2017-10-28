@@ -16,7 +16,8 @@ A git pull is what you would do to bring a local branch up-to-date with its remo
 
 [Git Documentation](https://git-scm.com/docs/git-pull)
 
-Problems:
+### Problems:
+
 Some users some times change a file, and can not do a git pull command, usually they get this error:
 
 > ...
