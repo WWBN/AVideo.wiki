@@ -16,6 +16,8 @@ If you still not sure ho to do it, take a look on this video: https://tutorials.
 
 ## 2 - Upload the unziped Folder
 
+Unzip the file and upload this to the plugin directory on your YouPHPTube server. Usually the directory is `/var/www/html/YouPHPTube/plugin/`.
+
 The Folder must be the same name as the file inside, for example, if you are uploading the _Video Resolution Switcher plugin_, you should have a directory name called
 
     VideoResolutionSwitcher 
