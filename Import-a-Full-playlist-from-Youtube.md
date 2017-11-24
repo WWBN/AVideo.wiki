@@ -1,3 +1,5 @@
+Go to the server where you have hosted the Encoder
+
 Created a directory called /playList
 
 `mkdir /playList`
