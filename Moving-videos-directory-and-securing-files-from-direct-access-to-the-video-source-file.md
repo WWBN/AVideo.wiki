@@ -1,3 +1,5 @@
+This tutorial shows you how to enable Apache XSendFile to prevent your videos from being accessed by external or unauthorized users.
+It will also help you set up the symbolic link to allow you to move your videos to another location
 
 # Need help to configure it?
 
