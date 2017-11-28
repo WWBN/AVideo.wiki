@@ -49,4 +49,4 @@ This is necessary for secure files and configuration assistant
 # Test it on demo site 
 
 There is a [Video](https://demo.youphptube.com/video/michael-w-smith-agnus-dei), it is not public.
-The video source file is [https://demo.youphptube.com/videos/_YPTuniqid_599cee25994a94.99095552.mp4](https://demo.youphptube.com/videos/_YPTuniqid_599cee25994a94.99095552.mp4), you will only be able to see the source file if you are logged in.
+The video source file is [https://demo.youphptube.com/videos/_YPTuniqid_599cee25994a94.99095552.mp4](https://demo.youphptube.com/videos/_YPTuniqid_599cee25994a94.99095552.mp4), you will only be able to see the source file if you are logged in on demo site.
