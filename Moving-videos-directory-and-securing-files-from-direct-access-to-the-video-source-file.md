@@ -3,8 +3,7 @@ It will also help you set up the symbolic link to allow you to move your videos 
 
 # Need help to configure it?
 
-Get 1 hour support on our [Services Site](https://www.youphptube.com/services#service-prices)
-
+Get 1 hour support on our [Services Site](https://www.youphptube.com/services#service-prices), we will do it for you
 
 # DIY
 
