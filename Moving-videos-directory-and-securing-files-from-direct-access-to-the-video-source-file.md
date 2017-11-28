@@ -19,14 +19,14 @@ This is necessary for secure files and configuration assistant
 
     sudo nano /etc/apache2/apache2.conf
 
-   <Directory /home/daniel/Dropbox/htdocs/YouPHPTube/>
-      Options Indexes FollowSymLinks
-      XSendFile on
-      XSendFilePath /var/www/html/YouPHPTube
-      AllowOverride All
-      Order Allow,Deny
-      Allow from All
-   </Directory>
+    <Directory /home/daniel/Dropbox/htdocs/YouPHPTube/>
+       Options Indexes FollowSymLinks
+       XSendFile on
+       XSendFilePath /var/www/html/YouPHPTube
+       AllowOverride All
+       Order Allow,Deny
+       Allow from All
+    </Directory>
 
 ## Move your videos directory
 
