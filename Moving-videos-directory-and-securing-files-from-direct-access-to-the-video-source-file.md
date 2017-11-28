@@ -1,3 +1,11 @@
+
+# Need help to configure it?
+
+Get 1 hour support on our [Services Site](https://www.youphptube.com/services#service-prices)
+
+
+# DIY
+
 ## What we use for that:
 1. Ubunut 16
 1. Apache XSendFile
@@ -51,6 +59,3 @@ This is necessary for secure files and configuration assistant
 There is a [Video](https://demo.youphptube.com/video/michael-w-smith-agnus-dei), it is not public.
 The video source file is [https://demo.youphptube.com/videos/_YPTuniqid_599cee25994a94.99095552.mp4](https://demo.youphptube.com/videos/_YPTuniqid_599cee25994a94.99095552.mp4), you will only be able to see the source file if you are logged in on demo site.
 
-# Need help to configure it?
-
-Get 1 hour support on our [Services Site](https://www.youphptube.com/services#service-prices)
