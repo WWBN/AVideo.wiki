@@ -19,14 +19,22 @@ This is necessary for secure files and configuration assistant
 
     sudo nano /etc/apache2/apache2.conf
 
-    <Directory /home/daniel/Dropbox/htdocs/YouPHPTube/>
-       Options Indexes FollowSymLinks
-       XSendFile on
-       XSendFilePath /var/www/html/YouPHPTube
-       AllowOverride All
-       Order Allow,Deny
-       Allow from All
+    <Directory /var/www/YouPHPTube/>
+        Options Indexes FollowSymLinks
+        XSendFile on
+        XSendFilePath /var/www/YouPHPTube/
+        AllowOverride All
+        Require all granted
+        Order Allow,Deny
+        Allow from All
     </Directory>
+
+## Uncomment your .htaccess file
+
+    sudo nano /var/www/YouPHPTube/.htaccess
+    <IfModule mod_xsendfile.c>
+        RewriteRule    ^videos/([A-Za-z0-9-_.]+)$ view/xsendfile.php?file=$1    [NC,L]
+    </IfModule>
 
 ## Move your videos directory
 
@@ -35,3 +43,4 @@ This is necessary for secure files and configuration assistant
 ## Must create a symbolic link
 
     sudo ln -s /home/daniel/Documentos/videos /home/daniel/Dropbox/htdocs/YouPHPTube/videos
+
