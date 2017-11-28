@@ -32,6 +32,7 @@ This is necessary for secure files and configuration assistant
 ## Uncomment your .htaccess file
 
     sudo nano /var/www/YouPHPTube/.htaccess
+
     <IfModule mod_xsendfile.c>
         RewriteRule    ^videos/([A-Za-z0-9-_.]+)$ view/xsendfile.php?file=$1    [NC,L]
     </IfModule>
