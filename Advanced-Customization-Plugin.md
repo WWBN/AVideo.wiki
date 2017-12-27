@@ -27,3 +27,11 @@ If you set it to true users will not be able to see the option on encoder to con
 ## $obj->doNotShowEncoderResolutionHD = false;
 
 If you set it to true users will not be able to see the option on encoder to convert videos to **HD Resolution**
+
+##  $obj->disableNativeSignUp = false;        
+
+If you set it to true you will disable native sign up system, you will need an OAuth2 authentication method, like Facebook, Google, etc
+
+## $obj->disableNativeSignIn = false;
+
+If you set it to true users will disable native sign in system. be careful **you must make one of your OAuth users as an Admin**, otherwise you will not be able to login as Admin anymore, unless you direct change the database parameters 
