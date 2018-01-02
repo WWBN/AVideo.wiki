@@ -2,7 +2,7 @@ This tutorial will guide you how so record your live stream and send it to the e
 
 For this tutorial you will need
 1. The plugin **SendRecordedToEncoder**
-1. Streamer and nginx Live Stream Server need to be on the same server
+1. **Streamer** and **nginx** Live Stream Server need to be on the same server
 
 ## Step 1
 
@@ -67,4 +67,4 @@ Restart your nginx server
 
 ## Step 4
 
-Go to your plugin menu and check your plugin
+Go to your plugin menu and enable **SendRecordedToEncoder **plugin
