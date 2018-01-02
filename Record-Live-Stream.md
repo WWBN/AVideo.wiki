@@ -67,4 +67,4 @@ Restart your nginx server
 
 ## Step 4
 
-Go to your plugin menu and enable **SendRecordedToEncoder **plugin
+Go to your plugin menu and enable **SendRecordedToEncoder** plugin
