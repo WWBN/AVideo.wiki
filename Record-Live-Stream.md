@@ -57,7 +57,7 @@ your **rtmp** section should look like this.
             }
     }
 
-> Check your **on_record_done** directive, it need to be pointing to the live stream plugin, on_record_done.php file
+> Check your **on_record_done** directive, it needs to be pointing to the live stream plugin, on_record_done.php file
 
 ## Step 3
 
