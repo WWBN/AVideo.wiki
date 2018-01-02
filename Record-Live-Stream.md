@@ -16,7 +16,7 @@ Change your **nginx.conf** file
 and then add those lines on your file 
 
     recorder video{
-        record video
+        record video;
         record_path /tmp;
         record_notify on;
         #will produce files of the form yourUserKey-24-Apr-13-18:23:38.flv
