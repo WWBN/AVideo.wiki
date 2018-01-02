@@ -19,7 +19,7 @@ and then add those lines on your file
         record video
         record_path /tmp;
         record_notify on;
-        #will produce files of the form mystream-24-Apr-13-18:23:38.flv
+        #will produce files of the form yourUserKey-24-Apr-13-18:23:38.flv
         record_suffix -%d-%b-%y-%T.flv;
     }
 
