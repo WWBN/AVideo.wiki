@@ -16,11 +16,11 @@ Change your **nginx.conf** file
 and then add those lines on your file 
 
     recorder video{
-	record video
-	record_path /tmp/rec;
-    	record_notify on;
-	#will produce files of the form mystream-24-Apr-13-18:23:38.flv
-	record_suffix -%d-%b-%y-%T.flv;
+        record video
+        record_path /tmp/rec;
+        record_notify on;
+        #will produce files of the form mystream-24-Apr-13-18:23:38.flv
+        record_suffix -%d-%b-%y-%T.flv;
     }
 
 your **rtmp** section should look like this.
@@ -56,6 +56,8 @@ your **rtmp** section should look like this.
                     }
             }
     }
+
+> Check your **on_record_done** directive, it need to be pointing to the live stream plugin, on_record_done.php file
 
 ## Step 3
 
