@@ -16,7 +16,7 @@ Change your **nginx.conf** file
 and then add those lines on your file 
 
     recorder video{
-        record video;
+        record all;
         record_path /tmp;
         record_notify on;
         #will produce files of the form yourUserKey-24-Apr-13-18:23:38.flv
@@ -46,7 +46,7 @@ your **rtmp** section should look like this.
                             on_play http://192.168.25.16/YouPHPTube/plugin/Live/on_play.php;
                             on_record_done http://192.168.25.16/YouPHPTube/plugin/Live/on_record_done.php;
                             recorder video{
-                                record video;
+                                record all;
                                 record_path /tmp;
                                 record_notify on;
                                 #will produce files of the form yourUserKey-24-Apr-13-18:23:38.flv
