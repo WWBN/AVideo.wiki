@@ -1,4 +1,4 @@
-This tutorial will guide you how so record your live stream and send it to the encoder.
+This tutorial will guide you how to record your live stream and send it to the encoder.
 
 For this tutorial you will need
 1. The plugin **SendRecordedToEncoder**
