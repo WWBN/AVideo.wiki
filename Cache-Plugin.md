@@ -4,23 +4,23 @@ The way this plugin is right now, it improves the page build speed at least in 1
 
 ### Options
 
-enableCachePerUser = false;
+**enableCachePerUser = false;**
 
 each user will have his own cache, it reduces the cache performance
 
-enableCacheForLoggedUsers = false;
+**enableCacheForLoggedUsers = false;**
 
 usually when a user is logged the cache is disable, because is common to have dynamic content on it (comments, likes, etc)
 
-cacheTimeInSeconds = 600;
+**cacheTimeInSeconds = 600;**
 
 Cache life time
 
-cacheDir = 'videos/cache/';
+**cacheDir = 'videos/cache/';**
 
 Where to save it
 
-logPageLoadTime = false;
+**logPageLoadTime = false;**
 
 Write each page load time on log file, it is good to check the results
 
