@@ -1,4 +1,7 @@
-That is the default working multi resolution
+# That is the default working multi resolution
+
+Make sure you create a dir for low resolution
+`sudo mkdir /HLS/low `
 
     worker_processes  1;
     error_log  logs/error.log debug;
