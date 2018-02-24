@@ -6,7 +6,7 @@ You can create as many menus as you want.
 
 First thing you need to do is create a menu on the `Menu Form`. 
 
-Once you have a menu created you can click over it and you will see few more option.
+Once you have a menu created you can click over it, on the list on the left side, and you will see few more option.
 
 * Edit Menu Items
 * Delete Menu
