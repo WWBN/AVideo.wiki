@@ -23,4 +23,4 @@ For menu items you have 2 types:
 On the Menu Items Order you can drag and drop items to sort them
 
 
-[Video Tutorial](https://tutorials.youphptube.com/video/create-a-topmenu)
+If you still have some questions check this [Video Tutorial](https://tutorials.youphptube.com/video/create-a-topmenu)
