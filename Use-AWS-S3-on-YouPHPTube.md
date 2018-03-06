@@ -36,7 +36,7 @@ Uncomment out the `user_allow_other` line
 
 ### Mount the s3 drive
 
-`sudo s3fs -o allow_other a-test-bucket-124568d /s3/bucket-test`
+`sudo s3fs -o allow_other -o use_cache=/tmp a-test-bucket-124568d /s3/bucket-test`
 
 ## MOUNT USING /ETC/FSTAB
 
