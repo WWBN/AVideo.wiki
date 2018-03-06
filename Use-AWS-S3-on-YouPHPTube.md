@@ -74,7 +74,7 @@ Now mount it
         Allow from All
     </Directory>
 
-`/home/daniel/Dropbox/htdocs/YouPHPTube`
+`sudo service apache2 reload`
 
 ## Uncomment your .htaccess file
 
