@@ -16,7 +16,7 @@ Follow this tutorial http://www.whiteboardcoder.com/2017/12/how-to-mount-s3-buck
 
 ### Create the /etc/passwd-s3fs file
 
-`sudo vi /etc/passwd-s3fs`
+`sudo nano /etc/passwd-s3fs`
 
 And place the ACCESS KEY ID : Secret Access KEY ID
 
@@ -30,7 +30,7 @@ And place the ACCESS KEY ID : Secret Access KEY ID
 
 ## Let any user copy files
 
-`sudo vi /etc/fuse.conf`
+`sudo nano /etc/fuse.conf`
 
 Uncomment out the `user_allow_other` line
 
@@ -44,7 +44,7 @@ Uncomment out the `user_allow_other` line
 
 Open and edit /etc/fstab
 
-`sudo vi /etc/fstab`
+`sudo nano /etc/fstab`
 
 And append the following line to the bottom of the file
 
