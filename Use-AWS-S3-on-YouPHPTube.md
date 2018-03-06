@@ -12,12 +12,7 @@ Follow this tutorial http://www.whiteboardcoder.com/2017/12/how-to-mount-s3-buck
 
 ### Download the s3fs tool from [github](https://github.com/s3fs-fuse/s3fs-fuse) and run the following to install it.
 
-`git clone https://github.com/s3fs-fuse/s3fs-fuse.git`
-`cd s3fs-fuse`
-`./autogen.sh`
-`./configure`
-`make`
-`sudo make install`
+`git clone https://github.com/s3fs-fuse/s3fs-fuse.git && cd s3fs-fuse && ./autogen.sh && ./configure && make && sudo make install`
 
 ### Create the /etc/passwd-s3fs file
 
