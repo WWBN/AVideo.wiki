@@ -48,7 +48,7 @@ Open and edit /etc/fstab
 
 And append the following line to the bottom of the file
 
-`s3fs#a-test-bucket-124568d /s3/bucket-test fuse retries=5,allow_other,url=https://s3.amazonaws.com 0 0`
+`s3fs#a-test-bucket-124568d /s3/bucket-test fuse retries=5,use_cache=/tmp,allow_other,url=https://s3.amazonaws.com 0 0`
 
 Now mount it
 
