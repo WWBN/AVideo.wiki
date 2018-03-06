@@ -74,6 +74,8 @@ Now mount it
         Allow from All
     </Directory>
 
+`/home/daniel/Dropbox/htdocs/YouPHPTube`
+
 ## Uncomment your .htaccess file
 
     sudo nano /var/www/YouPHPTube/.htaccess
