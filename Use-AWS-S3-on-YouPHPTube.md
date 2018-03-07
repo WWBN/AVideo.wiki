@@ -12,7 +12,11 @@ Follow this tutorial http://www.whiteboardcoder.com/2017/12/how-to-mount-s3-buck
 1. Make all Objects in AWS S3 bucket public by default, [follow this](https://stackoverflow.com/questions/19176926/how-to-make-all-objects-in-aws-s3-bucket-public-by-default)
 
 ## Install s3fs
+### Ubuntu
 `sudo apt-get install automake autotools-dev fuse g++ git libcurl4-gnutls-dev libfuse-dev libssl-dev libxml2-dev make pkg-config`
+
+### Centos
+`yum install gcc libstdc++-devel gcc-c++ curl-devel libxml2-devel openssl-devel mailcap`
 
 ### Download the s3fs tool from [github](https://github.com/s3fs-fuse/s3fs-fuse) and run the following to install it.
 
