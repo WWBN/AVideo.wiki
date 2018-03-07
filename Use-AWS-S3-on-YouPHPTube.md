@@ -16,7 +16,7 @@ Follow this tutorial http://www.whiteboardcoder.com/2017/12/how-to-mount-s3-buck
 `sudo apt-get install automake autotools-dev fuse g++ git libcurl4-gnutls-dev libfuse-dev libssl-dev libxml2-dev make pkg-config`
 
 ### Centos
-`yum install gcc libstdc++-devel gcc-c++ curl-devel libxml2-devel openssl-devel mailcap`
+`sudo yum install automake gcc-c++ git libcurl-devel libxml2-devel make openssl-devel`
 
 ### Download the s3fs tool from [github](https://github.com/s3fs-fuse/s3fs-fuse) and run the following to install it.
 
