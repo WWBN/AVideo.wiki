@@ -1,6 +1,9 @@
-
 # Create and Mount AWS S3 on your server 
 Follow this tutorial http://www.whiteboardcoder.com/2017/12/how-to-mount-s3-bucket-as-hard-drive.html
+
+**Details: **
+* Only videos will be saved on S3, all images will be saved locally.
+* Dummy video with 10 bytes will be locally saved, for system reference only.
 
 ## Configure S3
 1. Log into your console and go to the amazon s3 tool and click create bucket.
