@@ -6,7 +6,7 @@ Follow this tutorial http://www.whiteboardcoder.com/2017/12/how-to-mount-s3-buck
 * Dummy video with 10 bytes will be locally saved, for system reference only.
 * Works on a Local Ubuntu Installation
 * Works on a Virtual Box Ubuntu
-* **Does not work** on a OpenVZ Ubuntu/Centos
+* **Does not work** on a OpenVZ VPS Ubuntu/Centos
 
 ## Configure S3
 1. Log into your console and go to the amazon s3 tool and click create bucket.
