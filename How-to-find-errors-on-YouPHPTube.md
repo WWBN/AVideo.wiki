@@ -6,3 +6,6 @@ To monitor the responses and activities of the YouPHPTube service I use the foll
 `tail -n 200 -f /var/www/YouPHPTube/videos/youphptube.log`
 
 Sometimes it is also necessary to check the logs of your operating system, such as apache error, apache log, mail log, etc.
+
+
+Also you can try to find errors on JavaScript or Ajax Request https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Check-Ajax-answer
