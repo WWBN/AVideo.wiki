@@ -1,5 +1,7 @@
 We have a hybrid app for YouPHPTube, which means that the app we've done works on iOS and Android.
 
+you can find the app page [here](https://www.youphptube.com/mobile/)
+
 The Android app uses the camera phone to broadcast a live stream.
 IOS for technical reasons does not support this feature yet.
 
