@@ -8,9 +8,12 @@
 1. Log into your console and go to the amazon s3 tool and click create bucket.
 1. Create a user with credentials who has permissions to read/write to this new bucket.
 1. Record your Access Key ID and show your secret access key.
-1. **IMPORTANT:** Make all Objects in AWS S3 bucket public by default, [follow this](https://stackoverflow.com/questions/19176926/how-to-make-all-objects-in-aws-s3-bucket-public-by-default)
 
-# Configure apache [xsendfile](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Moving-videos-directory-and-securing-files-from-direct-access-to-the-video-source-file#install-apache-xsendfile)
+# Enable your AWS_S3 plugin
+## Edit the plugin parameters
+
+# Optional - Configure apache [xsendfile](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Moving-videos-directory-and-securing-files-from-direct-access-to-the-video-source-file#install-apache-xsendfile)
+> Just in case you want to hide the S3 URL
 
 ## Install apache xsendfile
 
@@ -40,7 +43,6 @@
         RewriteRule    ^videos/([A-Za-z0-9-_.]+)$ view/xsendfile.php?file=$1    [NC,L]
     </IfModule>
 
-# Enable your AWS_S3 plugin
-## Edit the plugin parameters
+
 
 
