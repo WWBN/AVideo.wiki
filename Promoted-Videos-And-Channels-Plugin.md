@@ -1,4 +1,4 @@
-#PromoteVideos Plugin
+# PromoteVideos Plugin
 
 For this plugin you must enable the YPTWallet plugin and within this plugin, check the enablePlugin_YPTWalletPayPal option.
 
