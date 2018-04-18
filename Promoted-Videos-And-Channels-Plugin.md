@@ -42,7 +42,7 @@ By default this plugin already comes with my paypal sandbox settings, where you 
 > Note : Even though this number has a different character count than the other test numbers, it is the correct and functional number.
 
 
-###To enable actual payments.
+### To enable actual payments.
 
 check a disableSandbox option and replace the values ​​of your ClientID and your ClientSecret with your account payment values
 
