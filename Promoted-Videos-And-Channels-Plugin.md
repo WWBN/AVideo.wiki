@@ -67,4 +67,4 @@ The main page will display the videos and channels with offers for that period, 
 
 ### Where the site credits goes?
 
-It can just disappear or you can set a main wallet to receive all credits from the site , just set the **mainWallet_user_id** option, that must be the same user_id on the database
+It can just disappear or you can set a main wallet to receive all credits from the site , just set the **mainWallet_user_id** option, that must be the same user_id on the database, for example, Every time some one promote a video, those credits I want to go to the admin account, the admin account on users database is the ID=1, so I will put the number 1 on the mainWallet_user_id option
