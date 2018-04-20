@@ -1,5 +1,7 @@
 # PromoteVideos Plugin
 
+Check our [Video Tutorial](https://tutorials.youphptube.com/video/promoted-videos-and-channels)
+
 For this plugin you must enable the YPTWallet plugin and within this plugin, check the enablePlugin_YPTWalletPayPal option.
 
 The basic for this plugin is that each user will have a wallet now and the system administrator can change the wallet value of any user.
