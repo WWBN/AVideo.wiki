@@ -4,6 +4,8 @@ For this plugin you must enable the YPTWallet plugin and within this plugin, che
 
 The basic for this plugin is that each user will have a wallet now and the system administrator can change the wallet value of any user.
 
+## Use PayPal to add credits
+
 There is also an option to automatic add more credit into the wallets through PayPal
 
 To use PayPal you will need an account and acquire your ClientID and your ClientSecret
@@ -42,7 +44,7 @@ By default this plugin already comes with my paypal sandbox settings, where you 
 > Note : Even though this number has a different character count than the other test numbers, it is the correct and functional number.
 
 
-### To enable actual payments.
+### To enable real payments.
 
 check a disableSandbox option and replace the values ​​of your ClientID and your ClientSecret with your account payment values
 
@@ -62,3 +64,7 @@ One field with the amount you want to invest in the period. The amount invested 
 On the right side of the form you can see and the times that are promoted and the value per hour of promotion.
 
 The main page will display the videos and channels with offers for that period, an order that will be deployed in decreasing terms according to the hourly value, so the highest bidder for video promotion will show up first on the homepage under the promoted videos list. This is followed by the next highest bidder and so on to the last.
+
+### Where the site credits goes?
+
+It can just disappear or you can set a main wallet to receive all credits from the site , just set the **mainWallet_user_id** option, that must be the same user_id on the database
