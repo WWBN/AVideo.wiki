@@ -6,7 +6,7 @@
 
 ## Configure S3
 1. Log into your console and go to the amazon s3 tool and click create bucket.
-1. Create a user with credentials who has permissions to read/write to this new bucket.
+1. Create a user with credentials who has permissions to read/write to this new bucket. Also add AmazonS3FullAccess policy for the AWS user.
 1. Record your Access Key ID and show your secret access key.
 
 # Enable your AWS_S3 plugin
