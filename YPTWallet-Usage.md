@@ -2,6 +2,21 @@
 It is a virtual wallet that you can store some credits, to use on the YouPHPTube.
 you probably need some other plugins to be able to spend those credits
 
+# Manual Requests
+On every manual request the specified email on the configuration will be notified about the request.
+## Add Funds
+This option is in case the site receives payment in other ways defined by the administrator. 
+
+In this case when the user makes the payment he must notify by the site that the payment was made. so the administrator can approve or cancel the request.
+
+If the payment is approved, the credit is automatically added to the user's wallet.
+
+## Withdraw Funds
+When a user request a withdraw, the requested balance is automatic removed from the user wallet and the transaction will be pending on the user history.
+
+If the Admin set this history log to Cancel the credit will be refund to the user, otherwise the credit goes to the admin wallet.
+
+
 # Configuration Options
 
 * decimalPrecision = The decimal precision of the currency you will use in your site
@@ -33,18 +48,4 @@ you probably need some other plugins to be able to spend those credits
 * manualWithdrawFundsPageButton = The confirm button label;
 * manualWithdrawFundsNotifyEmail = The email where we will notify the withdraw funds request;
 * manualWithdrawFundsTransferToUserId = The user ID that we will use to transfer funds in case a withdraw funds request is approved;
-
-# Manual Requests
-On every manual request the specified email on the configuration will be notified about the request.
-## Add Funds
-This option is in case the site receives payment in other ways defined by the administrator. 
-
-In this case when the user makes the payment he must notify by the site that the payment was made. so the administrator can approve or cancel the request.
-
-If the payment is approved, the credit is automatically added to the user's wallet.
-
-## Withdraw Funds
-When a user request a withdraw, the requested balance is automatic removed from the user wallet and the transaction will be pending on the user history.
-If the Admin set this history log to Cancel the credit will be refund to the user, otherwise the credit goes to the admin wallet.
-
 
