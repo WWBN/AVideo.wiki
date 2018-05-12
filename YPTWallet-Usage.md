@@ -1,6 +1,8 @@
 # What is it
 It is a virtual wallet that you can store some credits, to use on the YouPHPTube.
-you probably need some other plugins to be able to spend those credits
+you probably need some other plugins to be able to spend those credits.
+
+This is quite interesting to avoid third parties fees.
 
 # Manual Requests
 On every manual request the specified email on the configuration will be notified about the request.
