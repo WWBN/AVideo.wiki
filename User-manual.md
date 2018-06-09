@@ -12,7 +12,7 @@ There are various kinds of media you can integrate here. They are working diffre
 |Audio|Via encoder or direct upload|Via encoder, most formats are possible, but you need to enable the Extract audio-option. With direct upload, only MP3 and OGG is allowed|
 |Video|Via encoder or direct upload|Via encoder, most formats are possible. With direct upload, only MP4 is allowed|
 |Embeded|My videos->Embed a video link->Embeded|Only direct mp3- or ogg-files - if you download it with the link, it should be a movie-file. No google-drive or stream-hoster. Also, do not mix https and http.|
-|Direct audio-link (mp3 or ogg)|My videos->Embed a video link->Choose Direct audio-link (mp3 or ogg)|Only direct mp3- or ogg-files - if you download it with the link, it should be a movie-file. No google-drive or stream-hoster. Also, do not mix https and http.|
+|Direct audio-link (mp3 or ogg)|My videos->Embed a video link->Choose Direct audio-link (mp3 or ogg)|Only direct mp3- or ogg-files - if you download it with the link, it should be a audio-file. No google-drive or stream-hoster. Also, do not mix https and http.|
 |Direct video-link (mp4)|My videos->Embed a video->Choose Direct video-link (mp4)|Only direct mp4-files - if you download it with the link, it should be a movie-file. No google-drive or stream-hoster. Also, do not mix https and http.|
 
 
