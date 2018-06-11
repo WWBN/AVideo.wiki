@@ -9,6 +9,29 @@ LAMP means Linux Apache Mysql and PHP. Those manuals are great if you set it up 
 * [How to install LAMP, FFMPEG and Git on a fresh Ubuntu 18.x for YouPHPTube version 4.x or newer](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-18.x-for-YouPHPTube-version-4.x-or-newer)
 * [Install YouPHPTube in Debian 9.3](Install-YouPHPTube-in-Debian-9.3)
 
+#### Nginx
+
+Nginx is only experimental supported for the moment.
+
+Since we have php-routing enable, this should be possible:
+
+https://github.com/skipperbent/simple-php-router#setting-up-nginx
+
+Thanks to patriclougheed, there are also two config-files for nginx:
+
+* [Streamer](https://gist.github.com/patriclougheed/706677ffe2459df3b6587e54fd4a0923)
+* [Encoder](https://gist.github.com/patriclougheed/29a6d997a1371952e29bd8384ea9bf4e)
+
+Both methods should work
+
+#### Microsofts IIS
+
+This should work, but it's more a side-effect of implement simple-php-router than something else (eventualy it will never be tested?).
+
+The web.config-file is already added, a direct copy-paste of this:
+
+https://github.com/skipperbent/simple-php-router#setting-up-iis
+
 #### Configuration
 
 * [Advanced Customization Plugin](Advanced-Customization-Plugin)
