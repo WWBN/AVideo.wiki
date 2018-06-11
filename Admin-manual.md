@@ -13,7 +13,7 @@ LAMP means Linux Apache Mysql and PHP. Those manuals are great if you set it up 
 
 * [Advanced Customization Plugin](Advanced-Customization-Plugin)
 * [GoogleAds_IMA-Video-Ads on your page](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Plugin:-GoogleAds_IMA---Videos-Ads-on-your-page)
-* [Configure LDAP-Plugin](Configure-LDAP-Plugin]
+* [Configure LDAP-Plugin](Configure-LDAP-Plugin)
 * [Automatic Thumbs (JPG-GIF) on direct uploaded MP4 videos](Automatic-Thumbs-(JPG-GIF)-on-direct-uploaded-MP4-videos)
 * [Setting up YouPHPTube to send emails](Setting-up-YouPHPTube-to-send-emails)
 * [Use AWS S3 on YouPHPTube](Use-AWS-S3-on-YouPHPTube)
