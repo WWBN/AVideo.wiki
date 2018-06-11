@@ -23,3 +23,6 @@ LAMP means Linux Apache Mysql and PHP. Those manuals are great if you set it up 
 * [How To Install a new Plugin](How-To-Install-a-new-Plugin)
 * [youdtube dl failed to extract signature](youdtube-dl-failed-to-extract-signature)
 * [Encoder-Error-We-could-not-found-your-streamer-site!](Encoder-Error-We-could-not-found-your-streamer-site!)
+
+### Known problems
+* If the chart is not counting videos, try disable the [Cache-Plugin](Cache-Plugin).
