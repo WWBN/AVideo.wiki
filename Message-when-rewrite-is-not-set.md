@@ -1,3 +1,5 @@
+# This message appears, if the rewrite-rules are wrong. It's here, because it's a good howto.
+
 Error. Oops you've encountered an error
 ---------------------------------------
 
