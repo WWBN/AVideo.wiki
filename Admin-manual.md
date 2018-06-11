@@ -16,6 +16,7 @@ LAMP means Linux Apache Mysql and PHP. Those manuals are great if you set it up 
 * [Configure NGINX Stream Resolutions](Configure-NGINX-Stream-Resolutions)
 
 ### Troubleshooting
+* Recheck, if all database-upgrades are done (Menu -> Update version)
 * [How to find errors on YouPHPTube](How-to-find-errors-on-YouPHPTube)
 * [Check Ajax answer](Check-Ajax-answer)
 * [How To Install a new Plugin](How-To-Install-a-new-Plugin)
