@@ -34,5 +34,7 @@ Check this video to know how to do it: https://tutorials.youphptube.com/video/fo
 
 Use your favorite file transfer to download a [master copy of YouPHPTube](https://github.com/DanielnetoDotCom/YouPHPTube/archive/master.zip) and upload it to your site.
 
-Remember, always check your YouPHPTube menu -> update version to run a script update.
-**Never skip a version**.
+## Always - Database-update!
+
+Remember, always check your **YouPHPTube menu -> Update version** to run a script update.
+**Never skip a version!**
