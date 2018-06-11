@@ -17,6 +17,7 @@ LAMP means Linux Apache Mysql and PHP. Those manuals are great if you set it up 
 
 ### Troubleshooting
 * Recheck, if all database-upgrades are done (Menu -> Update version)
+* Clear the cache-folder (delete all files in videos/cache/)
 * [How to find errors on YouPHPTube](How-to-find-errors-on-YouPHPTube)
 * [Check Ajax answer](Check-Ajax-answer)
 * [How To Install a new Plugin](How-To-Install-a-new-Plugin)
