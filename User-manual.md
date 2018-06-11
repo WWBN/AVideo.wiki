@@ -1,7 +1,26 @@
+Playlists and channels
+------
+
+This section explain, how you can modify your channel and playlists.
+
+### Create a playlist or add video to existing
+
+Go to a video you want to add. Under the video, press the button "+Add to". If you have no playlist, you can create a new in the downer field.
+
+After creating the playlist, it will show up above. There, enable the checkbox to add the video finaly to the playlist.
+
+### Sort playlist
+
+Go to "My channel" and there down to the bottom. You will see your playlists there. For sorting, simply drag and drop them there.
+
+### Set background for My channel
+
+As you may reconize, there is a background in your channel. This can be set under the menupoint "My account".
+
 Videos
 ------
 
-Here you find information about how to handle videos.
+Here you find information about how to handle videos. Uploading videos need upload-rights for the concrete user.
 
 ### Add videos
 
