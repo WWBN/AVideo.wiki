@@ -1,11 +1,21 @@
 ### Installation
 
+#### LAMP
+
 LAMP means Linux Apache Mysql and PHP. Those manuals are great if you set it up from scratch.
 
 * [How to install LAMP, FFMPEG and Git on a fresh Ubuntu 16.x For YouPHPTube version 3.x or older](How-to-install-LAMP,--FFMPEG-and-Git-on-a-fresh-Ubuntu-16.x---For-YouPHPTube-version-3.x-or-older) (YPT deprececated)
 * [How to install LAMP, FFMPEG and Git on a fresh Ubuntu 16.x For YouPHPTube version 4.x or newer](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-16.x-For-YouPHPTube-version-4.x-or-newer)
 * [How to install LAMP, FFMPEG and Git on a fresh Ubuntu 18.x for YouPHPTube version 4.x or newer](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-18.x-for-YouPHPTube-version-4.x-or-newer)
 * [Install YouPHPTube in Debian 9.3](Install-YouPHPTube-in-Debian-9.3)
+
+#### Configuration
+
+* [Advanced Customization Plugin](Advanced-Customization-Plugin)
+* [GoogleAds_IMA-Video-Ads on your page](Plugin:-GoogleAds_IMA---Videos-Ads-on-your-page)
+* [Automatic Thumbs (JPG-GIF) on direct uploaded MP4 videos](Automatic-Thumbs-(JPG-GIF)-on-direct-uploaded-MP4-videos)
+* [Setting up YouPHPTube to send emails](Setting-up-YouPHPTube-to-send-emails)
+* [Use AWS S3 on YouPHPTube](Use-AWS-S3-on-YouPHPTube)
 
 ### Update youphptube
 
@@ -15,6 +25,9 @@ LAMP means Linux Apache Mysql and PHP. Those manuals are great if you set it up 
 * [Record Live Stream](Record-Live-Stream)
 * [Configure NGINX Stream Resolutions](Configure-NGINX-Stream-Resolutions)
 
+### Various
+* [Howto Install a new Plugin](How-To-Install-a-new-Plugin)
+* 
 ### Troubleshooting
 * Recheck, if all database-upgrades are done (**Menu -> Update version**)
 * Clear the cache-folder (delete all files in **videos/cache/**)
