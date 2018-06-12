@@ -42,8 +42,14 @@ https://github.com/skipperbent/simple-php-router#setting-up-iis
 * [Use AWS S3 on YouPHPTube](Use-AWS-S3-on-YouPHPTube)
 
 ### Update youphptube
-
 * [How to update your YouPHPTube](How-to-Update-your-YouPHPTube)
+
+### Performance
+When you have a lot of users, your server can reach it's limits. To prevent this, there are some things possible.
+* Use a host with mysqlnd enabled! We provide support for non-mysqlnd-host's, but we have a SQL-cache for mysqlnd only. Also, this is a fast, native driver (better performance anyway). If you are unshure if you have this, ask your hoster.
+* Enable minify of javascript! This helps only, to reduce the bandwidth a little. Go to advanced customization-plugin and enable "Minify JS". Clear videos/cache after this!
+* Enable the [Cache-Plugin](Cache-Plugin)
+* Disable (Gallery- and Youphpflix-plugin) and not set gifs (use less bandwidth)
 
 ### Livestream
 * [Record Live Stream](Record-Live-Stream)
@@ -60,6 +66,7 @@ Various things can cause problems. Here, you find steps that eventualy fix your 
 * Clear the cache-folder (delete all files in **videos/cache/**)
 * [How to find errors on YouPHPTube](How-to-find-errors-on-YouPHPTube)
 * [Check Ajax answer](Check-Ajax-answer)
+* [Mysql Troubleshooting](Mysql-Troubleshooting)
 * [Message when rewrite is not set](Message-when-rewrite-is-not-set)
 * [How To Install a new Plugin](How-To-Install-a-new-Plugin)
 * [youdtube dl failed to extract signature](youdtube-dl-failed-to-extract-signature)
