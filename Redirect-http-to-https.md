@@ -21,7 +21,7 @@ Add those lines to the **begin** of your **.htaccess**-file, which is in your **
     RewriteCond %{HTTPS} !on
     RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI}
 
-That's it.
+That's it. **If you do not find the .htaccess-file**, search for a option like "show hidden files".
 
 Tested by author.
 
