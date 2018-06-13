@@ -4,6 +4,8 @@ This job is basicly done by the webserver itself and therefore it is a job for t
 
 We don't like to force this, because of decrease possibilitys.
 
+**By the way: If you use https, the website-address in your videos/configuration.php needs to begin with https:// too.**
+
 ### CPanel and similiar
 
 You can try the downer apache-.htaccess-solution first.
