@@ -1,19 +1,21 @@
 It can be nice to force https by redirect all http-content to it.
 
-This job is basicly done by the webserver itself and therefore it is a job for the administrator.
+This job is basicly done by the webserver itself and therefore it is a job for the administrator, not youphptube.
 
 We don't like to force this, because of decrease possibilitys.
 
 ### CPanel and similiar
 
-Search in your hosting-menu for a option to enable this. There are various, we can not support all - in case of questions, ask your hoster.
+You can try the downer apache-.htaccess-solution first.
+
+If this does not work, search in your hosting-menu for a option to enable this. There are various, we can not support all - in case of questions, ask your hoster.
 
 ### Apache
 
-Apache has two possibilitys: edit the .htaccess-file or change the config from apache itself.
+Apache has two possibilitys: edit the **.htaccess**-file or change the config from apache itself.
 
 #### .htaccess
-Add those lines to the begin of your .htaccess-file, which is in your youphptube-folder:
+Add those lines to the begin of your **.htaccess**-file, which is in your **youphptube-folder**:
 
     RewriteEngine On
     RewriteCond %{HTTPS} !on
