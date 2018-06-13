@@ -15,7 +15,7 @@ If this does not work, search in your hosting-menu for a option to enable this. 
 Apache has two possibilitys: edit the **.htaccess**-file or change the config from apache itself.
 
 #### .htaccess
-Add those lines to the begin of your **.htaccess**-file, which is in your **youphptube-folder**:
+Add those lines to the **begin** of your **.htaccess**-file, which is in your **youphptube-folder**:
 
     RewriteEngine On
     RewriteCond %{HTTPS} !on
