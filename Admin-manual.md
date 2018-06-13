@@ -22,7 +22,7 @@ Thanks to patriclougheed, there are also two config-files for nginx (this soluti
 * [Streamer](https://gist.github.com/patriclougheed/706677ffe2459df3b6587e54fd4a0923)
 * [Encoder](https://gist.github.com/patriclougheed/29a6d997a1371952e29bd8384ea9bf4e)
 
-Both methods should work
+Both methods should work. You can find it's issue here: https://github.com/DanielnetoDotCom/YouPHPTube/issues/691
 
 #### Microsofts IIS
 
@@ -40,6 +40,7 @@ https://github.com/skipperbent/simple-php-router#setting-up-iis
 * [Automatic Thumbs (JPG-GIF) on direct uploaded MP4 videos](Automatic-Thumbs-(JPG-GIF)-on-direct-uploaded-MP4-videos)
 * [Setting up YouPHPTube to send emails](Setting-up-YouPHPTube-to-send-emails)
 * [Use AWS S3 on YouPHPTube](Use-AWS-S3-on-YouPHPTube)
+* [Redirect http to https](Redirect-http-to-https)
 
 ### Update youphptube
 * [How to update your YouPHPTube](How-to-Update-your-YouPHPTube)
