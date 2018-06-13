@@ -64,6 +64,7 @@ Various things can cause problems. Here, you find steps that eventualy fix your 
 
 * Recheck, if all database-upgrades are done (**Menu -> Update version**)
 * Clear the cache-folder (delete all files in **videos/cache/**)
+* Ad-managment is broken? Try disable your adblocker
 * [How to find errors on YouPHPTube](How-to-find-errors-on-YouPHPTube)
 * [Check Ajax answer](Check-Ajax-answer)
 * [Mysql Troubleshooting](Mysql-Troubleshooting)
