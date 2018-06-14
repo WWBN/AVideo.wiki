@@ -27,13 +27,15 @@ That's it. **If you do not find the .htaccess-file**, search for a option like "
 
 ##### Redirect www.youphptube.com to youphptube.com
 
-There can be failures in view, when you setup youphptube.com but use www.youphptube.com.
+There can be failures in view, when you setup youphptube.com but use www.youphptube.com. You will have to redirect.
 
-So, you have to redirect:
+If you do so, do not forget to change the url in videos/configuration.php, in this case to "https://youphptube.com".
+
+Add this to the begin of your .htaccess-file:
 
     RewriteEngine On
-    RewriteCond %{HTTP_HOST} ^www\.domain\.de$ [NC]
-    RewriteRule ^(.*)$ http://domain.de/$1 [L,R=301]
+    RewriteCond %{HTTP_HOST} ^www\.youphptube\.com$ [NC]
+    RewriteRule ^(.*)$ https://youphptube.com/$1 [L,R=301]
 
 The source is in german, i did not quickfind another doing the same: https://seo-summary.de/301-redirect/
 Untested.
