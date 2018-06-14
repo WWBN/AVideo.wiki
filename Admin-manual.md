@@ -43,13 +43,14 @@ https://github.com/skipperbent/simple-php-router#setting-up-iis
 * [Redirect http to https](Redirect-http-to-https)
 
 #### Paid plugins
-We have some functionality in form of plugins, we sell. Please have a look at https://easytube.club .
+We have some advanced functionality in form of plugins, we sell. Please have a look at https://easytube.club .
 
 Some examples:
 * Change resolutions
 * Subtitles
 * Secure videos folder
 * VR360-Video
+* Livesearch
 * and many more...
 
 ### Update youphptube
