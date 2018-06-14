@@ -64,6 +64,7 @@ When you have a lot of users, your server can reach it's limits. To prevent this
 * Disable (Gallery- and Youphpflix-plugin) and not set gifs (use less bandwidth)
 
 ### Livestream
+* [Setup streamer (video-tutorial)](https://tutorials.youphptube.com/video/10-min-youphptube-stream-server-installation)
 * [Record Live Stream](Record-Live-Stream)
 * [Configure NGINX Stream Resolutions](Configure-NGINX-Stream-Resolutions)
 
