@@ -42,6 +42,16 @@ https://github.com/skipperbent/simple-php-router#setting-up-iis
 * [Use AWS S3 on YouPHPTube](Use-AWS-S3-on-YouPHPTube)
 * [Redirect http to https](Redirect-http-to-https)
 
+#### Paid plugins
+We have some functionality in form of plugins, we sell. Please have a look at https://easytube.club .
+
+Some examples:
+* Change resolutions
+* Subtitles
+* Secure videos folder
+* VR360-Video
+* and many more...
+
 ### Update youphptube
 * [How to update your YouPHPTube](How-to-Update-your-YouPHPTube)
 
