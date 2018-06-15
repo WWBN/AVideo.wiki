@@ -82,6 +82,7 @@ Various things can cause problems. Here, you find steps that eventualy fix your 
 * [Check Ajax answer](Check-Ajax-answer)
 * [Mysql Troubleshooting](Mysql-Troubleshooting)
 * [Message when rewrite is not set](Message-when-rewrite-is-not-set)
+* [Error while sending QUERY packet cpanel](Error-while-sending-QUERY-packet-cpanel)
 * [How To Install a new Plugin](How-To-Install-a-new-Plugin)
 * [youdtube dl failed to extract signature](youdtube-dl-failed-to-extract-signature)
 * [Encoder-Error We could not found your streamer-site!](Encoder-Error-We-could-not-found-your-streamer-site!)
