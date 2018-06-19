@@ -60,6 +60,7 @@ or
     sudo service apache2 restart
 
 **The Encoder**
+
 We recommend that you use an YouPHPTube Encoder privately, it is also available for free and open source and you can download it [here](https://github.com/DanielnetoDotCom/YouPHPTube-Encoder) and also we made some [installation instructions](https://github.com/DanielnetoDotCom/YouPHPTube-Encoder/wiki/How-to-install-LAMP,--FFMPEG-and-Git-on-a-fresh-Ubuntu-16.x---For-YouPHPTube-Encoder). But if you are limited in hardware or software resources feel free to use our public encoder https://encoder.youphptube.com/
 
 We hope you have fun!
