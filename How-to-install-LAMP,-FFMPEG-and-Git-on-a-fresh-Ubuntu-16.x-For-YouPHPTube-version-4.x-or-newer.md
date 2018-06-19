@@ -29,6 +29,36 @@ after all installations are complete type this command line:
 
 `cd /var/www/html && sudo git clone https://github.com/DanielnetoDotCom/YouPHPTube.git`
 
+##### Rewrite-modules
+
+This is a important step.
+
+We need to allow Apache to read .htaccess files located under the directory. You can do this by editing the Apache configuration file:
+
+Find the section `<directory /var/www/html>` and change **AllowOverride None** to **AllowOverride All**
+
+    sudo nano /etc/apache2/apache2.conf
+
+After editing the above file your code should be like this:
+
+    <Directory /var/www/>
+              Options Indexes FollowSymLinks
+              AllowOverride All
+              Require all granted
+      </Directory>
+
+In order to use mod_rewrite you can type the following command in the terminal:
+
+    sudo a2enmod rewrite
+
+Restart apache2 after
+
+    sudo /etc/init.d/apache2 restart
+
+or
+
+    sudo service apache2 restart
+
 **The Encoder**
 We recommend that you use an YouPHPTube Encoder privately, it is also available for free and open source and you can download it [here](https://github.com/DanielnetoDotCom/YouPHPTube-Encoder) and also we made some [installation instructions](https://github.com/DanielnetoDotCom/YouPHPTube-Encoder/wiki/How-to-install-LAMP,--FFMPEG-and-Git-on-a-fresh-Ubuntu-16.x---For-YouPHPTube-Encoder). But if you are limited in hardware or software resources feel free to use our public encoder https://encoder.youphptube.com/
 
