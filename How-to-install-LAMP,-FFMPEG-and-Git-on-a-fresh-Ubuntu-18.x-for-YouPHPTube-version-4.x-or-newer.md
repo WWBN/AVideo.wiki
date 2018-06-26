@@ -25,6 +25,18 @@ The most simple seems to be this:
 
     sudo mysql_secure_installation
 
+or
+
+    sudo mysqladmin -u root OLDPASSWORD NEWPASSWORD
+
+or, if none of them work
+
+    sudo mysql
+    ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'NEWPASSWORD';
+
+Replace NEWPASSWORD with your password.
+    
+
 Source and more info is [here](https://linuxconfig.org/how-to-reset-root-mysql-password-on-ubuntu-18-04-bionic-beaver-linux), maybe also [Issue 796](https://github.com/DanielnetoDotCom/YouPHPTube/issues/796) can help you.
 
 Do not forget the "Rewrite-modules"-steps downer! If you have 404-errors, check them!
