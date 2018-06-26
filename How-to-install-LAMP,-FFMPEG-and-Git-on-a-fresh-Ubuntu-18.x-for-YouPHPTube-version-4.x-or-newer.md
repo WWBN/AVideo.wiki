@@ -13,13 +13,13 @@ or if you want just the encoder use this:
 
 `sudo apt-get install apache2 php libapache2-mod-php php-mysql php-curl php-gd php-intl mysql-server mysql-client git && cd /var/www/html && sudo git clone https://github.com/DanielnetoDotCom/YouPHPTube.git`
 
-Also, you need those commands for concrete Ubuntu 18 (it's not in the upper command because it's not tested:
+Also, you need those commands for concrete Ubuntu 18 (it's not in the upper command because it's not tested):
 
     sudo apt install phpmyadmin php-mbstring php-gettext
     sudo phpenmod mbstring
     sudo systemctl restart apache2
 
-After that, you need to set your mysql-root-password. This step have moved from Ubuntu 16 (password set while install) to Ubuntu 18.
+After that, you need to set your mysql-root-password. This step has moved from Ubuntu 16 (password set while install) to Ubuntu 18 (password can be set anytime).
 
 The most simple seems to be this:
 
