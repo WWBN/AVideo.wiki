@@ -15,7 +15,7 @@ or if you want just the encoder use this:
 
 Also, you need those commands for concrete Ubuntu 18 (it's not in the upper command because it's not tested):
 
-    sudo apt install phpmyadmin php-mbstring php-gettext
+    sudo apt install php-mbstring php-gettext
     sudo phpenmod mbstring
     sudo systemctl restart apache2
 
@@ -29,21 +29,19 @@ Source and more info is [here](https://linuxconfig.org/how-to-reset-root-mysql-p
 
 Do not forget the "Rewrite-modules"-steps downer! If you have 404-errors, check them!
 
-or folowing the instructions
+##### Single command list
+If you have problems on installation, try it command by command, maybe this helps you or give us more info, what's failing.
 
-**LAMP** is short for **L**inux, **A**pache, **M**ySQL, **P**HP. This tutorial shows how you can install an Apache web server on an Ubuntu 18.x server with PHP 7.1 (mod_php) and MySQL. A LAMP setup is a perfect basis for your YouPHPTube.
-
-**FFmpeg** is a free software project that produces libraries and programs for handling multimedia data. FFmpeg includes libavcodec, an audio/video codec library used by several other projects, libavformat (Lavf), an audio/video container mux and demux library, and the ffmpeg command line program for transcoding multimedia files.
-
-**Git** is a version control system (VCS) for tracking changes in computer files and coordinating work on those files among multiple people.
-
-To install LAMP and Git just open a terminal and type the following line:
-
-`sudo apt-get install apache2 php libapache2-mod-php php-mysql php-curl php-gd php-intl mysql-server mysql-client git`
-
-after all installations are complete type this command line:
-
-`cd /var/www/html && sudo git clone https://github.com/DanielnetoDotCom/YouPHPTube.git`
+    sudo apt-get install apache2 php libapache2-mod-php php-mysql php-curl php-gd php-intl mysql-server mysql-client ffmpeg git libimage-exiftool-perl php-mbstring php-gettext python
+    cd /var/www/html
+    sudo git clone https://github.com/DanielnetoDotCom/YouPHPTube.git
+    sudo git clone https://github.com/DanielnetoDotCom/YouPHPTube-Encoder.git # only for encoder
+    sudo curl -L https://yt-dl.org/downloads/latest/youtube-dl -o /usr/local/bin/youtube-dl # only for encoder
+    sudo chmod a+rx /usr/local/bin/youtube-dl # only for encoder
+    sudo a2enmod rewrite
+    sudo phpenmod mbstring
+    sudo systemctl restart apache2
+    sudo mysql_secure_installation # set mysql-root-password
 
 ##### Rewrite-modules
 
