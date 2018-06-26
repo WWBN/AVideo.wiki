@@ -13,6 +13,22 @@ or if you want just the encoder use this:
 
 `sudo apt-get install apache2 php libapache2-mod-php php-mysql php-curl php-gd php-intl mysql-server mysql-client git && cd /var/www/html && sudo git clone https://github.com/DanielnetoDotCom/YouPHPTube.git`
 
+Also, you need those commands for concrete Ubuntu 18 (it's not in the upper command because it's not tested:
+
+    sudo apt install phpmyadmin php-mbstring php-gettext
+    sudo phpenmod mbstring
+    sudo systemctl restart apache2
+
+After that, you need to set your mysql-root-password. This step have moved from Ubuntu 16 (password set while install) to Ubuntu 18.
+
+The most simple seems to be this:
+
+    sudo mysql_secure_installation
+
+Source and more info is [here](https://linuxconfig.org/how-to-reset-root-mysql-password-on-ubuntu-18-04-bionic-beaver-linux), maybe also [Issue 796](https://github.com/DanielnetoDotCom/YouPHPTube/issues/796) can help you.
+
+Do not forget the "Rewrite-modules"-steps downer! If you have 404-errors, check them!
+
 or folowing the instructions
 
 **LAMP** is short for **L**inux, **A**pache, **M**ySQL, **P**HP. This tutorial shows how you can install an Apache web server on an Ubuntu 18.x server with PHP 7.1 (mod_php) and MySQL. A LAMP setup is a perfect basis for your YouPHPTube.
