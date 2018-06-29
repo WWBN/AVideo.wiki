@@ -1,0 +1,24 @@
+Metadata is data (information) about data.
+
+The <meta> tag provides metadata about the HTML document. Metadata will not be displayed on the page, but will be machine parsable.
+
+Meta elements are typically used to specify page description, keywords, author of the document, last modified, and other metadata.
+
+The metadata can be used by browsers (how to display content or reload page), search engines (keywords), or other web services.
+
+HTML5 introduced a method to let web designers take control over the viewport (the user's visible area of a web page), through the <meta> tag (See "Setting The Viewport" example below).
+
+There is the Cusromize plugin, where you can change the **About** Page, the **Footer** and The **Description** Metatag
+
+Also you can add custom tags on the Configuration menu.
+
+To add your tags go to Left Top Menu-> **Site Configurations** -> **Script Code** (Tab) -> **Head Code** 
+
+## Examples
+### Example 1 - Define keywords for search engines:
+
+<meta name="keywords" content="YouTube, Videos, Vimeo">
+
+### Example 2 - Define the author of a page:
+
+<meta name="author" content="Daniel Neto">
