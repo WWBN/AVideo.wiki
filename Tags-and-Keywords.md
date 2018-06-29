@@ -17,8 +17,8 @@ To add your tags go to Left Top Menu-> **Site Configurations** -> **Script Code*
 ## Examples
 ### Example 1 - Define keywords for search engines:
 
-<meta name="keywords" content="YouTube, Videos, Vimeo">
+`<meta name="keywords" content="YouTube, Videos, Vimeo">`
 
 ### Example 2 - Define the author of a page:
 
-<meta name="author" content="Daniel Neto">
+`<meta name="author" content="Daniel Neto">`
