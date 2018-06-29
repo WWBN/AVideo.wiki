@@ -8,7 +8,7 @@ The metadata can be used by browsers (how to display content or reload page), se
 
 HTML5 introduced a method to let web designers take control over the viewport (the user's visible area of a web page), through the <meta> tag (See "Setting The Viewport" example below).
 
-There is the Cusromize plugin, where you can change the **About** Page, the **Footer** and The **Description** Metatag
+There is the Customize plugin, where you can change the **About** Page, the **Footer** and The **Description** Metatag
 
 Also you can add custom tags on the Configuration menu.
 
