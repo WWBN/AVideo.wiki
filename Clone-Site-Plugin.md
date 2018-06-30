@@ -19,8 +19,8 @@ Basically the process is like that ...
 
 # Configuration
 
-**You will need two YouPHPTube installations (Client and Server), with the latest commit on both.**
-**You must enable the CloneSite Plugin on the Client and on the Server**
+* **You will need two YouPHPTube installations (Client and Server), with the latest commit on both.**
+* **You must enable the CloneSite Plugin on the Client and on the Server**
 
 ## Client
 
