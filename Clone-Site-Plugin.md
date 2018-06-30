@@ -34,7 +34,7 @@ Follow those steps on your Client
 
 ## Server
 
-The Server is where the clients will be cloned
+The Server is also a YouPHPTube Site where the clients will be cloned from
 
 To approve clients to clone your site click on the blue button **"Clones Manager"** and the on the green button **"Activate"** on the left side of the client you want to approve.
 
