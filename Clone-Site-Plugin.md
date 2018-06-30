@@ -1,4 +1,40 @@
-This Plugin helps you to clone YouPHPTube sites, it is really helpful for backup routines
+This Plugin helps you to clone YouPHPTube sites, it is really helpful for backup routines, load balance, etc.
+
+# The Feature
+
+In this Feature we have two ends. clients (The Clone) and server (The Master).
+
+Important to inform that every time it is cloned the **Client **database will be overwritten with the **Server **database, so if you have upload, comment or view any video on the client, it will be reset.
+
+# Configuration
+
+**You must enable the CloneSite Plugin on the Client and on the Server**
+
+## Client
+
+The Client is a YouPHPTube Site Clone
+
+Follow those steps on your Client
+
+1. Fill the **cloneSiteURL** parameter with the server site
+1. Click on the Green Button **"Clone Now"**
+1. You may be notified with _"The URL ... was just added in our server, ask the Server Manager to approve this URL on plugins->Clone Site->Clones Manager (The Blue Button) and Activate your client"_. So that means your need to approve your client on the Server, otherwise, the clone process will start
+
+## Server
+
+The Server is where the clients will be cloned
+
+To approve clients to clone your site click on the blue button **"Clones Manager"** and the on the green button **"Activate"** on the left side of the client you want to approve.
+
+# The Process
+
+Basically the process is like that ... 
+
+1. The Client ask to the Server permission to clone him
+1. The Server Accept the permission
+1. The Server make a Dump of his database, and create a list of its videos and images (With the file size and Modification time)
+1. The Client download the database file from the Server and overwrite his own database with the downloaded one
+1. The Client compare the videos and files list with his own video and files and download the new and the modified files.
+1. The Client notify the Server the Job and the server delete the generated dump file
 
 
-cloneSiteURL = Fill it in case you want your site to be a clone of another YouPHPTubeSite
