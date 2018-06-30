@@ -4,7 +4,7 @@ This Plugin helps you to clone YouPHPTube sites, it is really helpful for backup
 
 In this Feature we have two ends. clients (The Clone) and server (The Master).
 
-Important to inform that every time it is cloned the **Client** database will be overwritten with the **Server** database, so if you have upload, comment or view any video on the client, it will be reset.
+Important to inform that every time it is cloned the **Client** database will be overwritten with the **Server** database, so if you have upload, comment or view any video on the client, it will be lost.
 
 # The Process
 
