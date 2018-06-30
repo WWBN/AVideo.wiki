@@ -12,7 +12,7 @@ Basically the process is like that ...
 
 1. The Client ask to the Server permission to clone him
 1. The Server Accept the permission
-1. The Server make a Dump of his database, and create a list of its videos and images (With the file size and Modification time)
+1. The Server makes a Dump of his database, and creates a list of its videos and images (With the file size and Modification time)
 1. The Client download the database file from the Server and overwrite his own database with the downloaded one
 1. The Client compare the videos and files list with his own video and files and download the new and the modified files.
 1. The Client notify the Server the Job and the server delete the generated dump file
