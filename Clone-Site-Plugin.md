@@ -1,5 +1,7 @@
 This Plugin helps you to clone YouPHPTube sites, it is really helpful for backup routines, load balance, etc.
 
+Check our video tutorial: https://tutorials.youphptube.com/video/backup-or-clone-your-site
+
 # The Feature
 
 In this Feature we have two ends. clients (The Clone) and server (The Master).
