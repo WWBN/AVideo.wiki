@@ -32,6 +32,13 @@ The direct upload of an MP4 file does not guarantee that you are using a codec c
 
 Enable Cloudflare on YouPHPTube sites, makes the site useless as long as cloudflare limit the max upload file limit to 100 MB
 
+> Depending on the plan your domain is subscribed to, Cloudflare limits data uploads to the following sizes:
+> * 100MB Free
+> * 100MB Pro
+> * 200MB Business
+> * 500MB Enterprise
+> The upload limits apply only if you have Cloudflare enabled (Orange cloud next to the DNS records on the DNS settings page). For example, if your domain is subscribed to the Pro plan, a visitor to your website can upload data up to 100MB, per request. This limit overrides any upload limit you may have set over a 100MB at your origin.
+
 ## RAM Memory
 
 There is a script calculation..., your maximum file size can be only 50% of your RAM memory, because the script needs to copy files between locations and handles it on the virtual memory. Do if you want to upload a 4GB file you will need to have at least 8 GB Ram
