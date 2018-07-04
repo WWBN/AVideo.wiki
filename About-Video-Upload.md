@@ -43,4 +43,6 @@ Enable Cloudflare on YouPHPTube sites, makes the site useless as long as cloudfl
 
 ## RAM Memory
 
-There is a script calculation..., your maximum file size can be only 50% of your RAM memory, because the script needs to copy files between locations and handles it on the virtual memory. Do if you want to upload a 4GB file you will need to have at least 8 GB Ram
+There is a script calculation..., your maximum file size can be only 50% of your RAM memory, because the script needs to copy files between locations and handles it on the virtual memory. 
+
+In Example, if you want to upload a 4GB file you will need to have at least 8 GB Ram.
