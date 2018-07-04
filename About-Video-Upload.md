@@ -25,3 +25,13 @@ Always give preference to using the encoder.
 With the encoder you will have different resolutions of the video, the initial image (poster) and animated GIF will be extracted automatically. in addition to the encoder we will ensure that your MP4 file uses the correct codec.
 
 The direct upload of an MP4 file does not guarantee that you are using a codec compatible with the current browsers and you will only have the resolution sent from the file
+
+# Know Problems
+
+## Cloudflare
+
+Enable Cloudflare on YouPHPTube sites, makes the site useless as long as cloudflare limit the max upload file limit to 100 MB
+
+## RAM Memory
+
+There is a script calculation..., your maximum file size can be only 50% of your RAM memory, because the script needs to copy files between locations and handles it on the virtual memory. Do if you want to upload a 4GB file you will need to have at least 8 GB Ram
