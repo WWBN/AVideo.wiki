@@ -78,6 +78,8 @@ Various things can cause problems. Here, you find steps that eventualy fix your 
 * Recheck, if all database-upgrades are done (**Menu -> Update version**)
 * Clear the cache-folder (delete all files in **videos/cache/**)
 * Ad-managment is broken? Try disable your adblocker
+* Increase **default_socket_timeout** in **php.ini** (**default_socket_timeout =900** seems to do a good job)
+* In case of changed tmp-dir, change it back to default
 * [How to find errors on YouPHPTube](How-to-find-errors-on-YouPHPTube)
 * [Check Ajax answer](Check-Ajax-answer)
 * [Mysql Troubleshooting](Mysql-Troubleshooting)
