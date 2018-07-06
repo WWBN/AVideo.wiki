@@ -1,3 +1,9 @@
+Video Upload
+------
+
+If you have questions how to use our uploads features (we have some) check this https://github.com/DanielnetoDotCom/YouPHPTube/wiki/About-Video-Upload
+
+
 Playlists and channels
 ------
 
