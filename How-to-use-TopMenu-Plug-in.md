@@ -1,5 +1,7 @@
 With TopMenu plug-in you can create a button with clickable items on the **top bar** (type=Default) or in the **left drop down menu** (type=Left Menu).
 
+The menu item can be an link or an Static Page
+
 You can create as many menus as you want.
 
 ## Creating a Menu
