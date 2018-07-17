@@ -1,3 +1,9 @@
+### Recommended Configuration
+
+* 2 CPU cores
+* 2 GB Ram
+* Ubuntu 16+
+
 ### Installation
 
 #### LAMP
