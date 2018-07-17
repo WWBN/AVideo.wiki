@@ -24,6 +24,11 @@ you will be requested to enter with your new streamer address ie: http://192.168
 
 press enter and that is it
 
+
+## Access the YouPHPTube
+
+You will be able to access your YouPHPTube on the same address that you changed above http://192.168.1.20, and your encoder you will find on http://192.168.1.20/Encoder
+
 ## Passwords
 
 ### Ubuntu
