@@ -5,6 +5,7 @@ For this you have 3 options
 1. Encode video and audio     
 1. Upload a MP4 video 
 1. Embed a video link  
+1. From Third party ([Instructions](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Upload-videos-from-third-party-applications))
 
 To find those options click on the camera Icon on the top right on navbar.
 
