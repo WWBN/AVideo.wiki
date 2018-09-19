@@ -17,7 +17,7 @@ so, if you are using HTML you should have a form like this ...
     <form enctype="multipart/form-data" method="post" action="http://127.0.0.1/YouPHPTube/plugin/MobileManager/upload.php?user=admin&pass=<?php echo md5('123'); ?>">
         <input name="title" type="text" /><br>
         <textarea name="description"></textarea><br>
-        <input name="categories_id" type="hidden" value="2" />
+        <input name="categories_id" type="hidden" value="1" />
         <input name="upl" type="file"  accept="video/mp4"  /><br>
         <input type="submit" value="submit" id="submit"/>
     </form>
