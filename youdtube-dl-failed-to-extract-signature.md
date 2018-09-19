@@ -1,1 +1,1 @@
-This was moved to youtube dl failed to extract signature
+This was moved to https://github.com/DanielnetoDotCom/YouPHPTube/wiki/youtube-dl-failed-to-extract-signature
