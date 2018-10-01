@@ -9,6 +9,8 @@ It depends on your **bandwidth** and **the quality of the video** you are transm
 
 We use NGINX to stream your live stream without resizing it, so if you broadcast in 1080p, your users will receive 1080p live.
 
+if you want details about how to improve your Live Stream try to ask it on https://github.com/arut/nginx-rtmp-module
+
 # How should the CPU be?
 
 the CPU is mainly used to encode VOD videos. The faster your processor is faster you will encode your videos
