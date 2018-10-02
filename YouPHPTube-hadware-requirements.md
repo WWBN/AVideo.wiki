@@ -21,7 +21,7 @@ There is a script calculation..., your maximum file size can be only 50% of your
 
 In Example, if you want to upload a 4GB file you will need to have at least 8 GB Ram on the server otherwise you will have a **Memory Leaks - Allowed memory size of # bytes exhausted** error.
 
-# what ports do I need to open?
+# What ports do I need to open?
 
 You will need ports 80, 8080, 443, 444 and 1935 to make the default installation
 * 80 for apache HTTP
