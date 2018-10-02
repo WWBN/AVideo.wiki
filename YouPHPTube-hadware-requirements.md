@@ -20,3 +20,7 @@ the CPU is mainly used to encode VOD videos. The faster your processor is faster
 There is a script calculation..., your maximum file size can be only 50% of your RAM memory because the script needs to copy files between locations and handles it on the virtual memory.
 
 In Example, if you want to upload a 4GB file you will need to have at least 8 GB Ram on the server otherwise you will have a **Memory Leaks - Allowed memory size of # bytes exhausted** error.
+
+# what ports do I need to open?
+
+You will need ports 80 8080 443 444 1935 to make the default installation
