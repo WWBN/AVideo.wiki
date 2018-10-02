@@ -23,4 +23,4 @@ In Example, if you want to upload a 4GB file you will need to have at least 8 GB
 
 # what ports do I need to open?
 
-You will need ports 80 8080 443 444 1935 to make the default installation
+You will need ports 80, 8080, 443, 444 and 1935 to make the default installation
