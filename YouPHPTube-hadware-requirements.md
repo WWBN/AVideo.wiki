@@ -24,3 +24,8 @@ In Example, if you want to upload a 4GB file you will need to have at least 8 GB
 # what ports do I need to open?
 
 You will need ports 80, 8080, 443, 444 and 1935 to make the default installation
+* 80 for apache HTTP
+* 443 for apache HTTPS
+* 8080 for nginx HTTP
+* 444 for nginx HTTPS
+* 1935 for RTMP connection
