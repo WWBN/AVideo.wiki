@@ -1,13 +1,13 @@
 # How to Submit/Upload
 
-For this you have 3 options
+For this, you have 4 options
 
 1. Encode video and audio     
-1. Upload a MP4 video 
+1. Upload an MP4 video 
 1. Embed a video link  
 1. From Third party ([Instructions](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Upload-videos-from-third-party-applications))
 
-To find those options click on the camera Icon on the top right on navbar.
+To find those options click on the camera Icon on the top right on the navbar.
 
 # Who can Upload
 
@@ -15,7 +15,7 @@ To find those options click on the camera Icon on the top right on navbar.
 1. Admin and Any authenticated User
 1. Only Admin and selected users
 
-The default is **only Admin** can Upload, but on site configuration menu you will find a option to let any **authenticated users** upload the video.
+The default is **only Admin** can Upload, but on the site configuration menu you will find an option to let any **authenticated users** upload the video.
 
 Or you can disable it and **select only the user** you want to let him upload, go to Admin Menu->Users and mark the option for let them Upload Videos
 
@@ -23,7 +23,7 @@ Or you can disable it and **select only the user** you want to let him upload, g
 
 Always give preference to using the encoder.
 
-With the encoder you will have different resolutions of the video, the initial image (poster) and animated GIF will be extracted automatically. in addition to the encoder we will ensure that your MP4 file uses the correct codec.
+With the encoder you will have different resolutions of the video, the initial image (poster) and animated GIF will be extracted automatically. in addition to the encoder, we will ensure that your MP4 file uses the correct codec.
 
 The direct upload of an MP4 file does not guarantee that you are using a codec compatible with the current browsers and you will only have the resolution sent from the file
 
@@ -31,7 +31,7 @@ The direct upload of an MP4 file does not guarantee that you are using a codec c
 
 ## Cloudflare
 
-Enable Cloudflare on YouPHPTube sites, makes the site useless as long as cloudflare limit the max upload file limit to 100 MB
+Enable Cloudflare on YouPHPTube sites, makes the site useless as long as Cloudflare limit the max upload file limit to 100 MB
 
 > Depending on the plan your domain is subscribed to, Cloudflare limits data uploads to the following sizes:
 
@@ -44,6 +44,6 @@ Enable Cloudflare on YouPHPTube sites, makes the site useless as long as cloudfl
 
 ## RAM Memory
 
-There is a script calculation..., your maximum file size can be only 50% of your RAM memory, because the script needs to copy files between locations and handles it on the virtual memory. 
+There is a script calculation..., your maximum file size can be only 50% of your RAM memory because the script needs to copy files between locations and handles it on the virtual memory. 
 
-In Example, if you want to upload a 4GB file you will need to have at least 8 GB Ram on the server other wise you will have a **Memory Leaks - Allowed memory size of # bytes exhausted** error.
+In Example, if you want to upload a 4GB file you will need to have at least 8 GB Ram on the server otherwise you will have a **Memory Leaks - Allowed memory size of # bytes exhausted** error.
