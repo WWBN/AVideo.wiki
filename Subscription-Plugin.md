@@ -8,14 +8,22 @@ With the Subscription plugin, you can create plans, add a value to it and inform
 
 One detail is that when the time expires the user may pay again for the subscription to renew.
 
-Create a plan
 
-Enable your YPTWallet Plugin, and make sure you enable the plugin parameter enablePlugin_YPTWalletPayPal
-
-Also, enable the PayPal Plugin and add your credentials
+The steps for building your subscription are as follows:
 
 
-Go to Paypal developer Site here https://developer.paypal.com/developer/applications (you must have Paypal account, of course) 
-Click on Create App on the right side of the page 
-Choose the name of your app and click Create App 
+In the left menu click on plugins
+
+Enable the following plugins
+Subscription (Commercial)
+YPTWallet (Free)
+PayPalYPT (Free)
+
+First of all make sure that the "enablePlugin_YPTWalletPayPal" parameter is enabled inside your YPTWallet
+
+Go to Paypal developer Website here https://developer.paypal.com/developer/applications (you must have Paypal account, of course)
+Click on Create App on the right side of the page
+Choose the name of your app and click Create App
 Now you can see and manage everything including client ID and secret.
+
+
