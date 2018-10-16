@@ -12,23 +12,23 @@ Also, there is a user that you can use to see how it works **user: test and pass
 
 # What plugins did we use
 
-* CookieAlert
+* CookieAlert (Free)
 * [CustomizeAdvanced](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Advanced-Customization-Plugin)
-* LoginFacebook
-* LoginGoogle
-* LoginTwitter
-* IMDbScrape
+* LoginFacebook (Free)
+* LoginGoogle (Free)
+* LoginTwitter (Free)
+* IMDbScrape (Free)
 * Livesearch
 * MP4ThumbsAndGif
-* PayPalYPT
-* SeekButton
+* PayPalYPT (Free)
+* SeekButton (Free)
 * [Subscription](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Subscription-Plugin)
 * SubtitleSwitcher
-* TheaterButton
+* TheaterButton (Free)
 * [User_Location](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/User_location-Plugin)
 * VideoResolutionSwitcher
 * VideoThumbnails
-* YPTWallet
-* YouPHPFlix2
+* YPTWallet (Free)
+* YouPHPFlix2 (Free)
 
 If you are not sure how to install plugins, please read this https://github.com/DanielnetoDotCom/YouPHPTube/wiki/How-To-Install-a-new-Plugin
