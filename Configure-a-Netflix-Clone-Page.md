@@ -31,4 +31,6 @@ Also, there is a user that you can use to see how it works **user: test and pass
 * YPTWallet (Free)
 * YouPHPFlix2 (Free)
 
+You can buy our commercial plugins here https://www.youphptube.com/plugins/
+
 If you are not sure how to install plugins, please read this https://github.com/DanielnetoDotCom/YouPHPTube/wiki/How-To-Install-a-new-Plugin
