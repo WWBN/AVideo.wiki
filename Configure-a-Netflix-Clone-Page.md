@@ -17,7 +17,7 @@ Also, there is a user that you can use to see how it works **user: test and pass
 * LoginFacebook (Free)
 * LoginGoogle (Free)
 * LoginTwitter (Free)
-* IMDbScrape (Free)
+* [IMDbScrape](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/IMDbScrape-Plugin) (Free)
 * Livesearch
 * MP4ThumbsAndGif
 * PayPalYPT (Free)
