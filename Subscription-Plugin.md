@@ -35,8 +35,15 @@ Fill in the information and select the groups that you want this plan to include
 
 After creating the groups they will be available for use.
 
-The videos that your user does not have access to will be directed to the subscription page.
+# Subscribing
 
-On this page, you will see a list of available plans.
+You have a few options to reach the subscription page
 
-The amount used will be off the balance of your wallet if the available balance is not enough to pay the subscription you will be redirected to the PayPal page to complete the difference.
+1. One subscription button will be displayed on the top bar (You can customize the button label on the plugin parameter)
+2. If a user does not have access to a video (he is not on the video group), the user will be directed to the subscription page.
+
+On the subscription page, the user will see a list of available plans.
+
+The amount used to pay the plans will be off the balance of the user wallet if the available balance is not enough to pay the subscription you will be redirected to the PayPal page to complete the difference.
+
+The deducted value will be transferred to the user with ID specified in the plugin parameters
