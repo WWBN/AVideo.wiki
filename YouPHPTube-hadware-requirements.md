@@ -13,7 +13,9 @@ if you want details about how to improve your Live Stream try to ask it on https
 
 # How should the CPU be?
 
-the CPU is mainly used to encode VOD videos. The faster your processor is faster you will encode your videos
+The CPU is mainly used to encode VOD videos. The faster your processor is faster you will encode your videos
+
+We recommend at least 2 CPUs core
 
 # How should the RAM be?
 
