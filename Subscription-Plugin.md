@@ -27,6 +27,8 @@ The steps for building your subscription are as follows:
 4. Make sure that the "enablePlugin_YPTWalletPayPal" parameter is enabled inside your YPTWallet
 5. Make sure you have user groups created
 
+> If you not sure how to get the commercial plugins check this link https://github.com/DanielnetoDotCom/YouPHPTube/wiki/How-To-Install-a-new-Plugin
+
 # Create your first plan.
 
 Click the "Edit" button in the "Subscription" and you will find 2 tabs, the first tab lists all your subscriptions, in the second tab is where you will create your plans.
