@@ -26,7 +26,7 @@ Also, there is a user that you can use to see how it works **user: test and pass
 * [Subscription](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Subscription-Plugin)
 * SubtitleSwitcher
 * TheaterButton (Free)
-* [User_Location](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/User_location-Plugin)
+* [User_Location](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/User_location-Plugin) (Free)
 * VideoResolutionSwitcher
 * VideoThumbnails
 * YPTWallet (Free)
