@@ -14,7 +14,7 @@ Also, there is a user that you can use to see how it works **user: test and pass
 
 * CookieAlert (Free)
 * Customize
-* [CustomizeAdvanced](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Advanced-Customization-Plugin)(Free)
+* [CustomizeAdvanced](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Advanced-Customization-Plugin) (Free)
 * LoginFacebook (Free)
 * LoginGoogle (Free)
 * LoginTwitter (Free)
