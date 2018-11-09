@@ -21,9 +21,11 @@ You can find many companies that offer these services such as Amazon and Wasabi
 
 To use this you need our commercial plugin AWS_S3
 
+[Help](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Use-AWS-S3-on-YouPHPTube)
+
 # Store on B2 servers
 
-B2 Cloud Storage is a cloud service for storing files in the cloud. API B2 Cloud Storage is a web API and therefore very similar to the Amazon S3 API.
+Currently the service is offered by the company https://www.backblaze.com/, B2 Cloud Storage is a cloud service for storing files in the cloud. API B2 Cloud Storage is a web API and therefore very similar to the Amazon S3 API.
 
 You will need the Blackblaze_B2 plugin
 
@@ -39,3 +41,5 @@ https://www.quora.com/Why-does-Amazon-host-Netflix-when-they-compete-with-a-vide
 Compare prices B2 and AWS S3 https://www.backblaze.com/b2/cloud-storage-pricing.html
 
 Compare Prices AWS and Wasabi https://wasabi.com/pricing/
+
+[How to use S3 plugin with wasabi](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/How-do-I-use-the-AWS-S3-plugin-with-Wasabi%3F)
