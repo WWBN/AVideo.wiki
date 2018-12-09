@@ -1,15 +1,34 @@
-This tutorial will describe how we set up the CDN (Cloudflare) to our videos.
+This tutorial will describe how we set up the CDN (Cloudflare https://www.cloudflare.com/) to our videos.
 
-Why use a CDN?
+# Why use a CDN?
 
-Why can't we use CDN to the full site?
+* Faster load times for web and mobile users
+* Quickly scalable during times of heavy traffic
+* Minimizes risk of traffic spikes at point of origin, ensuring site stability
+* Decreases infrastructure costs due to traffic offloading (less load on origin)
+* Better site performance
 
-Create a separate domain for your videos
+# Why can't we use CDN to the full site?
+
+We choose to use Cloudflare as our CDN, but enable Cloudflare on YouPHPTube sites, makes the site useless as long as Cloudflare limit the max upload file limit to 100 MB
+
+> Depending on the plan your domain is subscribed to, Cloudflare limits data uploads to the following sizes:
+
+> * 100MB Free
+> * 100MB Pro
+> * 200MB Business
+> * 500MB Enterprise
+
+> The upload limits apply only if you have Cloudflare enabled (Orange cloud next to the DNS records on the DNS settings page). For example, if your domain is subscribed to the Pro plan, a visitor to your website can upload data up to 100MB, per request. This limit overrides any upload limit you may have set over a 100MB at your origin.
+
+This is also described here https://github.com/DanielnetoDotCom/YouPHPTube/wiki/About-Video-Upload
+
+# Our Solution
+
+Create a separate domain or subdomain for your videos
 
 this new domain will not be used to upload videos, only to display the site
 
 For example for the demo site, I create a domain called https://demo.youphptube.video/
 
-Setup this domain on the CustomizeAdvanced->CDN domain.
-
-Configure this domain on Cloudflare
+We enable Cloudflare on this domain and setup this domain on the CustomizeAdvanced->CDN domain.
