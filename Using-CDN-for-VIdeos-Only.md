@@ -31,4 +31,4 @@ this new domain will not be used to upload videos, only to display the site
 
 For example for the demo site, I create a domain called https://demo.youphptube.video/
 
-We enable Cloudflare on this domain and setup this domain on the CustomizeAdvanced->CDN domain.
+We enable Cloudflare on this domain and went to the CustomizeAdvanced plugin, we put our CDN site (https://demo.youphptube.video/) on the videosCDN field.
