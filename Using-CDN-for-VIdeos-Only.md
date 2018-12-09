@@ -12,7 +12,7 @@ This tutorial will describe how we set up the CDN (Cloudflare https://www.cloudf
 
 The short answer is: we will not be able to upload videos.
 
-We choose to use Cloudflare as our CDN, but enable Cloudflare on YouPHPTube sites, makes the site useless as long as Cloudflare limit the max upload file limit to 100 MB
+We choose to use Cloudflare as our CDN, but enable Cloudflare on YouPHPTube sites, makes the site useless as long as Cloudflare limit the max upload file limit to 100 MB and is not hard to have videos larger than that.
 
 > Depending on the plan your domain is subscribed to, Cloudflare limits data uploads to the following sizes:
 
