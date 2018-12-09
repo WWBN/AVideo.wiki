@@ -11,13 +11,13 @@ For example for the demo site, I create a domain called videos.youphptube.com. O
 
 I also create an Apache virtual host with this configuration:
 
-`<VirtualHost *:80>`
-    `DocumentRoot "/var/www/YouPHPTube/videos"`
-    `ServerName videos.youphptube.com`
-    `ServerAdmin danielneto.com@gmail.com`
-    `ErrorLog ${APACHE_LOG_DIR}/error.log`
-    `CustomLog ${APACHE_LOG_DIR}/access.log combined`
-`</VirtualHost>`
+    <VirtualHost *:80>
+        DocumentRoot "/var/www/YouPHPTube/videos"
+        ServerName videos.youphptube.com
+        ServerAdmin danielneto.com@gmail.com
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+    </VirtualHost>
 
 So the domain videos.youphptube.com will go directly to my YouPHPTube videos directory
 
