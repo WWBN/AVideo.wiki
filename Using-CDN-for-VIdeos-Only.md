@@ -12,7 +12,7 @@ To minimize the distance between the visitors and your website’s server, a CDN
 
 # Why can't we use CDN direct into my YouPHPTube?
 
-The short answer is: we will not be able to upload videos.
+The short answer is: Because we will not be able to upload videos.
 
 We choose to use Cloudflare as our CDN, but enable Cloudflare on YouPHPTube sites, makes the site useless as long as Cloudflare limit the max upload file limit to 100 MB and is not hard to have videos larger than that.
 
