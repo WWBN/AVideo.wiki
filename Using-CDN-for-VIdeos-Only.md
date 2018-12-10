@@ -2,13 +2,15 @@ This tutorial will describe how we set up the CDN (Cloudflare https://www.cloudf
 
 # Why use a CDN?
 
+To minimize the distance between the visitors and your website’s server, a CDN stores a cached version of its content in multiple geographical locations, the benefits of the use of a CDN are:
+
 * Faster load times for web and mobile users
 * Quickly scalable during times of heavy traffic
 * Minimizes risk of traffic spikes at point of origin, ensuring site stability
 * Decreases infrastructure costs due to traffic offloading (less load on origin)
 * Better site performance
 
-# Why can't we use CDN to the full site?
+# Why can't we use CDN to the full site (YouPHPTube)?
 
 The short answer is: we will not be able to upload videos.
 
