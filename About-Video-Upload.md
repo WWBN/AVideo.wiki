@@ -33,6 +33,8 @@ The direct upload of an MP4 file does not guarantee that you are using a codec c
 
 Enable Cloudflare on YouPHPTube sites, makes the site useless as long as Cloudflare limit the max upload file limit to 100 MB
 
+But you still can use Cloudflare for your videos and images https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Using-CDN-for-Videos-Only
+
 > Depending on the plan your domain is subscribed to, Cloudflare limits data uploads to the following sizes:
 
 > * 100MB Free
