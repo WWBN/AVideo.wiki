@@ -10,7 +10,7 @@ To minimize the distance between the visitors and your website’s server, a CDN
 * Decreases infrastructure costs due to traffic offloading (less load on origin)
 * Better site performance
 
-# Why can't we use CDN to the full site (YouPHPTube)?
+# Why can't we use CDN direct into my YouPHPTube?
 
 The short answer is: we will not be able to upload videos.
 
