@@ -9,6 +9,6 @@ an example of a valid RDN may be `uid={$user},ou=Users,dc=youphptube,dc=com,dc=b
 Also you may want to disable the regular login form and sign up form, to do follow those steps:
 
 1. Plugin Menu
-1. CustomizedAdvanced Plugin
+1. CustomizedUser Plugin
 1. Check disableNativeSignUp
 1. Check disableNativeSignIn
