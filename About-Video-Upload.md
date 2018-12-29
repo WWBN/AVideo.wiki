@@ -3,7 +3,7 @@
 For this, you have 4 options
 
 1. Encode video and audio     
-1. Upload an MP4 video 
+1. Upload an MP4 or Webm video 
 1. Embed a video link  
 1. From Third party ([Instructions](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Upload-videos-from-third-party-applications))
 
