@@ -1,3 +1,5 @@
+Make sure you know all types ads possible on YouPHPTube, click [here](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/YouPHPTube-Advertising)
+
 We create this plugin based on VMAP and VAST standards
 
 ## VMAP (Video Multiple Ad Playlist)
