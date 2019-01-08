@@ -1,4 +1,4 @@
-Make sure you know all types ads possible on YouPHPTube, click [here](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/YouPHPTube-Advertising)
+> Make sure you know all types ads possible on YouPHPTube, click [here](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/YouPHPTube-Advertising)
 
 Get the plugin GoogleAds_IMA.
 GoogleAds_IMA integrate our video player with the Google IMA SDK and compliant with VAST 3.0 and VPAID 2 JS.
