@@ -20,8 +20,8 @@ You can find this configuration on Menu -> Site Configurations -> Advanced Confi
 
 # Allow less secure apps to access your Gmail account
 
-To disable this security feature:
+To make Gmail allow you to use your account as an SMTP server, disable this security feature:
 
-    Sign in to Gmail
-    Click [here](https://myaccount.google.com/u/3/lesssecureapps) to access Less Secure App Access in My Account.
-    Next to “Allow less secure apps: OFF,” select the toggle switch to turn ON.
+1. Sign in to Gmail
+1. Click [here](https://myaccount.google.com/u/3/lesssecureapps) to access Less Secure App Access in My Account.
+1. Next to “Allow less secure apps: OFF,” select the toggle switch to turn ON.
