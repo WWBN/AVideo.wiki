@@ -16,3 +16,12 @@ You can find this configuration on Menu -> Site Configurations -> Advanced Confi
 - Gmail SMTP port (TLS): 587
 - Gmail SMTP port (SSL): 465
 - Gmail SMTP TLS/SSL required: yes
+
+
+# Allow less secure apps to access your Gmail account
+
+To disable this security feature:
+
+    Sign in to Gmail
+    Click [here](https://myaccount.google.com/u/3/lesssecureapps) to access Less Secure App Access in My Account.
+    Next to “Allow less secure apps: OFF,” select the toggle switch to turn ON.
