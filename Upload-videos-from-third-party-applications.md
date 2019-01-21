@@ -4,13 +4,13 @@ This tutorial will clarify how third parties apps can Upload files to YouPHPTube
 
 Every YouPHPTube installation has a script to encode your password. it may be different on each installation if you are using salt to increase security.
 
-For example on our demo site we can get the hash for the password 123 on the following way.
+For example on our demo site, we can get the hash for the password 123 in the following way.
 
 https://demo.youphptube.com/objects/encryptPass.json.php?pass=123
 
 ## Where to Upload 
 
-We will use the [Mobile Plugin Upload File](https://github.com/DanielnetoDotCom/YouPHPTube/blob/master/plugin/MobileManager/upload.php) to receive the file, you Will need to upload your video to the URL 
+We will use the [Mobile Plugin Upload File](https://github.com/DanielnetoDotCom/YouPHPTube/blob/master/plugin/MobileManager/upload.php) to receive the file, you will need to upload your video to the URL 
 
 `yourSite+'plugin/MobileManager/upload.php?user='+ this.user.login + '&pass=' + this.user.encryptedPassword+`
 
@@ -33,4 +33,4 @@ so, if you are using HTML you should have a form like this ...
 
 You can find the encryptPassword function here https://github.com/DanielnetoDotCom/YouPHPTube/blob/ec87a31ff71c22d22079d15ab0f64a95bb6860de/objects/functions.php#L1147
 
-**You also can send GET or POST variables to it with the following values: title, description and categories_id**
+**You also can send GET or POST variables to it with the following values: title, description, and categories_id**
