@@ -1,4 +1,4 @@
-By default, all videos are stored in the video directory. We can not store videos on an FTP server or a Google Drive account, but we have other options that can help you.
+By default, all videos are stored in the video directory. We a Google Drive account, but we have other options that can help you.
 
 # Store to another driver on the same server.
 
