@@ -3,7 +3,7 @@
 We currently have:
 
 * 4 types of home page
-* 19 topics
+* 19 themes
 * and 10 different skins for the player
 
 this gives you almost 800 different combinations of design
