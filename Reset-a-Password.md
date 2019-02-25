@@ -16,4 +16,4 @@ then you will run the script using the command line
 
 `php recoverPassword.php`
 
-type the name of the user you want to change the password and you will be prompted for the new password
+type the username of the user you want to change the password and you will be prompted for the new password
