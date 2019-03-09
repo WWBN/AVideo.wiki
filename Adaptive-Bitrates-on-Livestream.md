@@ -46,3 +46,9 @@ Edit the rtmp section inside your nginx.conf, it will looks like this
                 }
             }
     }
+
+This code is optimized for YouPHPTube Live, after restarting your NGINX with 
+
+`sudo /usr/local/nginx/sbin/nginx -s stop && sudo /usr/local/nginx/sbin/nginx`
+
+you must check the Adaptive option on your Live plugin
