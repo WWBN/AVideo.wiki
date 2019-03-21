@@ -6,7 +6,7 @@ At a minimum, LDAP Plugin configuration you must have:
 * RDN Field: you must use the tag {$user}, it will be replaced by the user you will type on the login form.
 an example of a valid RDN may be `uid={$user},ou=Users,dc=youphptube,dc=com,dc=br` or only the `{$user}` or `{$user}@example.com`
 
-Also, you may want to disable the regular login form and sign up form, to do follow those steps:
+Also, you may want to disable the regular login form and sign up form, to do follow these steps:
 
 1. Plugin Menu
 1. CustomizeUser Plugin
