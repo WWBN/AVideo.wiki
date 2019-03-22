@@ -50,6 +50,7 @@ your **rtmp** section should look like this.
                                 record all;
                                 record_path /tmp;
                                 record_notify on;
+                                record_max_size 2048M; 
                                 #will produce files of the form yourUserKey-24-Apr-13-18:23:38.flv
                                 record_suffix -%d-%b-%y-%T.flv;
                             }
