@@ -26,6 +26,7 @@ The steps for building your subscription are as follows:
  - Now you can see and manage everything including client ID and secret.
 4. Make sure that the "enablePlugin_YPTWalletPayPal" parameter is enabled inside your YPTWallet
 5. Make sure you have user groups created
+6. Enable your IPN https://yoursite.com/plugin/PayPalYPT/ipn.php
 
 > You can buy our commercial plugins here https://www.youphptube.com/plugins/
 >
