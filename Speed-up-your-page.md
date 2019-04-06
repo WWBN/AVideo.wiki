@@ -9,7 +9,7 @@ for example, you just upload a video, and you can already see the video in the v
 Websites are generally viewed hundreds, thousands, or sometimes even millions of times per month. Normally, each time a browser requests a web page, the server has to do a bunch of complex (and time-consuming) calculations.
 But if you enable this plugin instead process every request you will serve static pages that expire in a specific amount of time, and then this page will be recreated.
 
-# AsyncJobs
+# Check AsyncJobs Option
 
 To enable this go to the CustomizeAdvanced plugin.
 With this, you will enable the Asynchronous mode in many of our functions, so those Asynchronous functions do not block your page to be loaded. Every synchronous call waits and blocks for your results to come back. This is just a sleeping thread and wasted computation. but this AsyncJobs will serve you with the latest content and then recreate it on the background, so the next request you will have a more fresh content.
