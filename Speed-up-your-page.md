@@ -1,0 +1,17 @@
+I will try to explain here the magic we use to try to make our pages load faster and handle thousands of requests. 
+
+Enabling these options will certainly make your site load faster, but the content presented may not be the most recent.
+
+for example, you just upload a video, and you can already see the video in the video manager, but it still does not appear on the main page. Do not worry, YouPHPTube is on the back updating it and will display for you soon, we will prioritize the quick presentation, even if this is not the latest content.
+
+# Enable Cache Plugin
+
+Websites are generally viewed hundreds, thousands, or sometimes even millions of times per month. Normally, each time a browser requests a web page, the server has to do a bunch of complex (and time-consuming) calculations.
+But if you enable this plugin instead process every request you will serve static pages that expire in a specific amount of time, and then this page will be recreated.
+
+# AsyncJobs
+
+To enable this go to the CustomizeAdvanced plugin.
+With this, you will enable the Asynchronous mode in many of our functions, so those Asynchronous functions do not block your page to be loaded. Every synchronous call waits and blocks for your results to come back. This is just a sleeping thread and wasted computation. but this AsyncJobs will serve you with the latest content and then recreate it on the background, so the next request you will have a more fresh content.
+
+Asynchronous requests are the way to scale to thousands of concurrent users.
