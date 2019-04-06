@@ -15,3 +15,11 @@ To enable this go to the CustomizeAdvanced plugin.
 With this, you will enable the Asynchronous mode in many of our functions, so those Asynchronous functions do not block your page to be loaded. Every synchronous call waits and blocks for your results to come back. This is just a sleeping thread and wasted computation. but this AsyncJobs will serve you with the latest content and then recreate it on the background, so the next request you will have a more fresh content.
 
 Asynchronous requests are the way to scale to thousands of concurrent users.
+
+# Enable a CDN for your videos 
+
+The purpose of this is to minimize the distance between your visitors and your video files, a CDN stores a cached version of your content in multiple geographic locations.
+
+To use a CDN please read this
+
+https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Using-CDN-for-Videos-Only
