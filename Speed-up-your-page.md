@@ -11,7 +11,7 @@ But if you enable this plugin instead process every request you will serve stati
 
 # Check AsyncJobs Option
 
-To enable this go to the CustomizeAdvanced plugin.
+To enable this go to the [CustomizeAdvanced](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Advanced-Customization-Plugin) plugin.
 
 With this, you will enable the Asynchronous mode in many of our functions, so those Asynchronous functions do not block your page to be loaded. Every synchronous call waits and blocks for your results to come back. This is just a sleeping thread and wasted computation. but this AsyncJobs will serve you with the latest content and then recreate it on the background, so the next request you will have a more fresh content.
 
