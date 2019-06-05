@@ -55,4 +55,3 @@ We make our best to avoid fake views or views farms, check [here how the views c
 ### Required plugins
 * [MonetizeUsers](https://github.com/YouPHPTube/YouPHPTube/wiki/MonetizeUsers-Plugin) 
 * [YPTWallet](https://github.com/YouPHPTube/YouPHPTube/wiki/YPTWallet-Usage) 
-The views from video owner do not count
