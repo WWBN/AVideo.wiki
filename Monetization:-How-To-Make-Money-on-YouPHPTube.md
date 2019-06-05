@@ -46,7 +46,7 @@ For now, we offer you 2 ways to delivery paid contents to your users
 * [PayPerView](https://github.com/YouPHPTube/YouPHPTube/wiki/PayPerView-Plugin) 
 * [YPTWallet](https://github.com/YouPHPTube/YouPHPTube/wiki/YPTWallet-Usage) 
 
-# How video publishers can make money
+# How your video publishers can make money
 
 ## Reward per view
 
