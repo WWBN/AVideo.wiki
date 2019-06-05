@@ -30,7 +30,9 @@ Learn more about advertisement [here](https://github.com/YouPHPTube/YouPHPTube/w
 
 # Paid Content
 
-We have 2 options to make provide paid contents
+You probably already know you can use YouPHPTube to delivery free content. but you also can use it to provide paid content.
+
+For now, we offer you 2 ways to delivery paid contents to your users 
 
 ## 1 - Subscription
 
