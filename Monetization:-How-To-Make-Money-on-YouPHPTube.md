@@ -28,21 +28,29 @@ The user will have a close button to hide the box
 
 Learn more about advertisement here https://github.com/YouPHPTube/YouPHPTube/wiki/YouPHPTube-Advertising
 
-## Subscription
+# Paid Content
+
+We have 2 options to make provide paid contents
+
+## 1 - Subscription
 
 ### Required plugins
-* MonetizeUsers 
+* [Subscription](https://github.com/YouPHPTube/YouPHPTube/wiki/Subscription-Plugin) 
 * YPTWallet 
 
-## PayPerView
+## 2 - PayPerView
 
 ### Required plugins
-* MonetizeUsers 
+* [PayPerView](https://github.com/YouPHPTube/YouPHPTube/wiki/PayPerView-Plugin) 
 * YPTWallet 
 
-# How video publishers make money
+# How video publishers can make money
 
 ## Reward per view
+
+Users that publish videos on your website can be rewarded based on the number of views.
+We make our best to avoid fake views or views farms, check [here how the views count works](https://github.com/YouPHPTube/YouPHPTube/wiki/How-Video-Count-Works)
+
 
 ### Required plugins
 * MonetizeUsers 
