@@ -11,12 +11,10 @@ The ads will appear on the top and on the right side of your videos list (Just L
 ## Video Ads
 
 Some companies also provide VAST/VPAID ads system. that is what we use to display ads on our videos
-with this, you can set up video ads to appear while your users are watching your content.
+with this, you can set up video ads to appear while your users are watching your content for this you will need [GoogleAds_IMA](https://github.com/YouPHPTube/YouPHPTube/wiki/Plugin:-GoogleAds_IMA---Videos-Ads-on-your-page).
 
 In case you do not want to use a third party company to provide you video ads you can use your own videos as video ads, with [AD_Server Plugin](https://github.com/YouPHPTube/YouPHPTube/wiki/Ad-Server-Plugin)
 
-### Required plugins
-* [GoogleAds_IMA](https://github.com/YouPHPTube/YouPHPTube/wiki/Plugin:-GoogleAds_IMA---Videos-Ads-on-your-page)
 
 ## Video Overlay Ads
 
