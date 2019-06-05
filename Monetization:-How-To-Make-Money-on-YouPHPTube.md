@@ -1,6 +1,6 @@
 # Advertisements
 
-## Image ads
+## Image Ads
 
 The default ads system is Google AdSense, but we also support different ads providers
 
@@ -8,17 +8,17 @@ By default add your ad code on Sites configuration menu -> Script Code -> Google
 
 The ads will appear on the top and on the right side of your videos list (Just Like YouTube)
 
-## Video ads
+## Video Ads
 
 Some companies also provide VAST/VPAID ads system. that is what we use to display ads on our videos
 with this, you can set up video ads to appear while your users are watching your content.
 
-In case you do not want to use a third party company to provide you video ads you can use your own videos as a video ads, with [AD_Server Plugin](https://github.com/YouPHPTube/YouPHPTube/wiki/Ad-Server-Plugin)
+In case you do not want to use a third party company to provide you video ads you can use your own videos as video ads, with [AD_Server Plugin](https://github.com/YouPHPTube/YouPHPTube/wiki/Ad-Server-Plugin)
 
 ### Required plugins
 * [GoogleAds_IMA](https://github.com/YouPHPTube/YouPHPTube/wiki/Plugin:-GoogleAds_IMA---Videos-Ads-on-your-page)
 
-## Video Overlay ads
+## Video Overlay Ads
 
 This is just like image ads but will appear over your video.
 The user will have a close button to hide the box
@@ -36,13 +36,13 @@ We have 2 options to make provide paid contents
 
 ### Required plugins
 * [Subscription](https://github.com/YouPHPTube/YouPHPTube/wiki/Subscription-Plugin) 
-* YPTWallet 
+* [YPTWallet](https://github.com/YouPHPTube/YouPHPTube/wiki/YPTWallet-Usage)
 
 ## 2 - PayPerView
 
 ### Required plugins
 * [PayPerView](https://github.com/YouPHPTube/YouPHPTube/wiki/PayPerView-Plugin) 
-* YPTWallet 
+* [YPTWallet](https://github.com/YouPHPTube/YouPHPTube/wiki/YPTWallet-Usage) 
 
 # How video publishers can make money
 
@@ -53,6 +53,6 @@ We make our best to avoid fake views or views farms, check [here how the views c
 
 
 ### Required plugins
-* MonetizeUsers 
-* YPTWallet 
+* [MonetizeUsers](https://github.com/YouPHPTube/YouPHPTube/wiki/MonetizeUsers-Plugin) 
+* [YPTWallet](https://github.com/YouPHPTube/YouPHPTube/wiki/YPTWallet-Usage) 
 The views from video owner do not count
