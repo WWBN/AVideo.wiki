@@ -38,3 +38,31 @@ Use your favorite file transfer to download a [master copy of YouPHPTube](https:
 
 Remember, always check your **YouPHPTube menu -> Update version** to run a script update.
 **Never skip a version!**
+
+# Rollback the update
+
+In case you need to rollback any update you have 2 options.
+In both cases, you will need to access your database
+
+## Rollback Option 1
+First, connect into your Mysql
+
+`mysql -u root -p youPHPTube`
+
+you will be prompt for the MySQL password
+
+then update the database
+
+`UPDATE configurations SET version = '6.5' WHERE id = 1`
+
+So your site will think it is on the version 6.5 and will open all your updates again
+
+## Rollback Option 2
+
+You can manually run the updates. 
+
+Go to your update directory: `cd /var/www/html/YouPHPTube/updatedb/`
+
+Execute a MySQL command to run the update  `mysql -u root -p youPHPTube < updateDb.v6.5.sql`
+
+You will be prompt for the update
