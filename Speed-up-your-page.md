@@ -24,3 +24,16 @@ The purpose of this is to minimize the distance between your visitors and your v
 To use a CDN please read this
 
 https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Using-CDN-for-Videos-Only
+
+# Disable video Security
+
+We use the apache xsend file to control every file access on our site, but for that, we have to check every time if your user has the proper right to access it. To avoid PHP to be querying on each file access (JS, CSS, Images, and videos) Disable the xsendfile.
+
+To do this edit your .htaccess file and comment RewriteRule regarding xsendfile, so after the comment, you should have a configuration just like below
+
+    # It must be before image not found
+    <IfModule mod_xsendfile.c>
+       #RewriteRule    ^videos/([A-Za-z0-9-_.]+)$ view/xsendfile.php?file=$1    [QSA]
+    </IfModule>  
+
+### But be aware, if you disable the xsendfile your plugin SecureVideosDirectory will be useless.
