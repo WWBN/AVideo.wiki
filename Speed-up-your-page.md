@@ -25,7 +25,7 @@ To use a CDN please read this
 
 https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Using-CDN-for-Videos-Only
 
-# Disable video Security
+# Disable Midias access Security
 
 We use the apache xsend file to control every file access on our site, but for that, we have to check every time if your user has the proper right to access it. To avoid PHP to be querying on each file access (JS, CSS, Images, and videos) Disable the xsendfile.
 
