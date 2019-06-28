@@ -30,6 +30,8 @@ Learn more about advertisement [here](https://github.com/YouPHPTube/YouPHPTube/w
 
 You probably already know you can use YouPHPTube to delivery free content. but you also can use it to provide paid content.
 
+For example, we have paid content in our NetFlix clone site https://netflix.youphptube.com/
+
 For now, we offer you 2 ways to delivery paid contents to your users 
 
 ## 1 - Subscription
