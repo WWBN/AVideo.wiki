@@ -1,15 +1,16 @@
+**To enable notifications you are required to acquire the Notification plugin [here](https://www.youphptube.com/plugins/)**
+
 ## Notification by email
 
-make sure your email is properly configured
-
+make sure your email is properly configured, if you are not sure how to do it, follow [this](https://github.com/YouPHPTube/YouPHPTube/wiki/Setting-up-YouPHPTube-to-send-emails)
 
 ## Browser notification and mobile app notification
 
 ### OneSignal
 
-We choose the [https://onesignal.com/](OneSignal) because it gives you for a free account: Unlimited Web & Mobile Push Notifications and 30K web Subscribers
+We choose the [OneSignal](https://onesignal.com/) because it gives you for a free account: Unlimited Web & Mobile Push Notifications and 30K web Subscribers
 
-They also very clear on the requirements to configure it.
+They are also very clear on their requirements and how to configure it.
 
 To enable this service on the Notification plugin you will need to provide us the following:
 
@@ -25,3 +26,5 @@ For the items above access the site https://app.onesignal.com, and follow the in
 * oneSignalFIREBASE_SENDER_ID:
 
 This is required for Android notifications, access the Firebase site https://firebase.google.com/, and then follow the instructions here https://documentation.onesignal.com/docs/generate-a-google-server-api-key
+
+After that, all other work must be done on the [OneSignal](https://onesignal.com/) site
