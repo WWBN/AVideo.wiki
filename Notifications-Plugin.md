@@ -5,6 +5,7 @@
 make sure your email is properly configured, if you are not sure how to do it, follow [this](https://github.com/YouPHPTube/YouPHPTube/wiki/Setting-up-YouPHPTube-to-send-emails)
 
 ## Browser notification and mobile app notification
+> Web Push Platforms and Native App Platforms
 
 ### OneSignal
 
