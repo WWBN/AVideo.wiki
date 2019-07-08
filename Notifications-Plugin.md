@@ -16,7 +16,7 @@ To enable this service on the Notification plugin you will need to provide us th
 
 * oneSignalEnabled
 
-Check this option
+Check the option above
 
 * oneSignalAPPID:
 * oneSignalRESTAPIKEY:
