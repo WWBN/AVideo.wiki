@@ -18,7 +18,7 @@ A git pull is what you would do to bring a local branch up-to-date with its remo
 
 ### Problems:
 
-Some users some times change a file, and can not do a git pull command, usually they get this error:
+Some users some times change a file, and can not do a git pull command, usually, they get this error:
 
 > ...
 > Please, commit your changes or stash them before you can merge.
@@ -26,7 +26,7 @@ Some users some times change a file, and can not do a git pull command, usually 
 
 the solution is to force to overwrite your files, you can do this command.
 
-`git fetch --all && git reset --hard origin/master`
+`sudo git fetch --all && sudo git reset --hard origin/master`
 
 Check this video to know how to do it: https://tutorials.youphptube.com/video/force-git-to-overwrite-files
 
