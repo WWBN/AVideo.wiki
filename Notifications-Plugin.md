@@ -29,3 +29,5 @@ For the items above access the site https://app.onesignal.com, and follow the in
 This is required for Android notifications, access the Firebase site https://firebase.google.com/, and then follow the instructions here https://documentation.onesignal.com/docs/generate-a-google-server-api-key
 
 After that, all other work must be done on the [OneSignal](https://onesignal.com/) site
+
+For iOS notifications, I follow [this tutorial](https://documentation.onesignal.com/docs/generate-an-ios-push-certificate), but Option A: Try out our Automatic Provisioning Tool does NOT work for me. I had to use **Option B: Create Certificate Request Manually**
