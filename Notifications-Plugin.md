@@ -32,6 +32,6 @@ After that, all other work must be done on the [OneSignal](https://onesignal.com
 
 For iOS notifications, I follow [this tutorial](https://documentation.onesignal.com/docs/generate-an-ios-push-certificate), but Option A: Try out our Automatic Provisioning Tool does NOT work for me. I had to use **Option B: Create Certificate Request Manually**
 
-### Important, do not forget to upload the OneSiganl SDK to your site root
+### Important, do not forget to upload the OneSiganl SDK to your site root if you select full https
 
 You will need to download the OneSignal SDK files and upload them to the top-level root of your site directory.
