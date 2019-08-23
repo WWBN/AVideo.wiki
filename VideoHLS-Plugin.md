@@ -23,7 +23,7 @@ The command predefined is pasted below, it encodes any type of video in 3 resolu
 
 ## Automatic encoding process (HLS Only)
 
-To activate the automatic encode process you need to delete the predefined FFMPEG command. you can find this command on the Encoder configurations.
+To activate the automatic encode process you need to delete the predefined FFMPEG command and leave it blank, the encoder will understand you want to dynamically generate the FFMPEG command. you can find this command field on the Encoder configurations.
 
 With the automatic HLS encoding activated, we will automatically convert the video to the following resolutions.
 
