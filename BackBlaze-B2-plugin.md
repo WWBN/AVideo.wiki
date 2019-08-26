@@ -2,7 +2,7 @@
 
 This guide covers configuring the BlackBlaze plugin to store the video files to the Backblaze B2 Cloud Storage service.
 
-It is assumed that you have already set up a (Backblaze)[https://www.backblaze.com/] account and bucket. For instructions on setting up Backblaze, please see their B2 Starter Guide.
+It is assumed that you have already set up a [Backblaze](https://www.backblaze.com/) account and bucket. For instructions on setting up Backblaze, please see their B2 Starter Guide.
 
 > Please Note: To use to Backblaze, you will need to install BlackBlaze_B2 plugin.
 
@@ -24,7 +24,7 @@ In the plugin settings, enter the following details:
 * accountId: your Account ID is the same as the Master Application KeyID
 * keyId: It is related to your bucket
 * applicationKey:The new application key that you copied above
-* CDN_Link: Just in case you setup a (CDN)[https://help.backblaze.com/hc/en-us/articles/217666928-Using-Backblaze-B2-with-the-Cloudflare-CDN] for your bucket
+* CDN_Link: Just in case you setup a [CDN](https://help.backblaze.com/hc/en-us/articles/217666928-Using-Backblaze-B2-with-the-Cloudflare-CDN) for your bucket
 * useDirectLink: If you uncheck it will hide the BackBlaze URL. It requires the apache xsendfile module, for faster response I recommend you to leave it checked.
 * presignedRequestSecondsTimeout: how long the access token will be renewed.
 * usePublicBucket: in case you do not want to use tokens to access your files.
