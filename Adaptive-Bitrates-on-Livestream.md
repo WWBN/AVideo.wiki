@@ -39,7 +39,7 @@ Edit the rtmp section inside your nginx.conf, it will looks like this
                         hls_variant _hi  BANDWIDTH=4200000;
                     }
             }
-    }
+        }
 
 This code is optimized for YouPHPTube Live, after restarting your NGINX with 
 
