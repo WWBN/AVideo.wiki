@@ -4,7 +4,11 @@ We have 4 types of Advertising
 
 That is the most common ads system, where you have an advertising company that provides you a script for you to place on the code.
 You can place the advertisement code on the Site configuration -> Script Code Tabs
-these ads will appear on the top and on the right side of your page. you can also fine tune where those ads appear on the customizeAdvanced plugin
+these ads will appear on the top and on the right side of your page. you can also fine-tune where those ads appear on the customizeAdvanced plugin
+
+## ADs plugin
+
+With this plugin you will place ads code directly into the HTML (not into the head)
 
 # AD_Overlay Plugin
 
