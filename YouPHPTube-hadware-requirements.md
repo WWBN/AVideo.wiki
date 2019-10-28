@@ -7,7 +7,9 @@ The only limitation is your hardware, but we can not tell you what hardware is n
 
 It depends on your **bandwidth** and **the quality of the video** you are transmitting.
 
-We use NGINX to stream your live stream without resizing it, so if you broadcast in 1080p, your users will receive 1080p live.
+By default, we use NGINX to stream your live stream without resizing it, so if you broadcast in 1080p, your users will receive 1080p live.
+
+But we also use the [Adaptive Bitrates on Livestream](https://github.com/YouPHPTube/YouPHPTube/wiki/Adaptive-Bitrates-on-Livestream)
 
 if you want details about how to improve your Live Stream try to ask it on https://github.com/arut/nginx-rtmp-module
 
