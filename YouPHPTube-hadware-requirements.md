@@ -9,7 +9,11 @@ It depends on your **bandwidth** and **the quality of the video** you are transm
 
 By default, we use NGINX to stream your live stream without resizing it, so if you broadcast in 1080p, your users will receive 1080p live.
 
-But we also use the [Adaptive Bitrates on Livestream](https://github.com/YouPHPTube/YouPHPTube/wiki/Adaptive-Bitrates-on-Livestream)
+## Adaptive Bitrates on Livestream
+
+But we also use the [Adaptive Bitrates on Livestream](https://github.com/YouPHPTube/YouPHPTube/wiki/Adaptive-Bitrates-on-Livestream), what will consume more of your CPU and less of your bandwidth. More simultaneous Livestream, more CPU will consume.
+
+But in my experience is, with the [Adaptive Bitrates on Livestream](https://github.com/YouPHPTube/YouPHPTube/wiki/Adaptive-Bitrates-on-Livestream) a 100 mbps Network can handle up to 100 simultaneous users. So a 1Gbps should handle 1000 Simultaneous users.
 
 if you want details about how to improve your Live Stream try to ask it on https://github.com/arut/nginx-rtmp-module
 
