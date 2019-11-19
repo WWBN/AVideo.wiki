@@ -65,9 +65,7 @@ your **rtmp** section should look like this.
 
 Restart your nginx server
 
-     sudo /usr/local/nginx/sbin/nginx -s stop
-
-     sudo /usr/local/nginx/sbin/nginx 
+     sudo /usr/local/nginx/sbin/nginx -s stop && sudo /usr/local/nginx/sbin/nginx 
 
 ## Step 4
 
