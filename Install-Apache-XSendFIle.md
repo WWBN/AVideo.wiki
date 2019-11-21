@@ -1,3 +1,4 @@
+This is mandatory when you want to control access to your video files
 
 ## Install apache xsendfile
 
