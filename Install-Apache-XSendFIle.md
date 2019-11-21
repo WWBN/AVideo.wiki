@@ -23,3 +23,7 @@ Edit the file and add this
         Order Allow,Deny
         Allow from All
     </Directory>
+
+Reload apache and you are done
+
+    systemctl reload apache2
