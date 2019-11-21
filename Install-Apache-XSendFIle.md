@@ -9,8 +9,8 @@
 
 or in your virtual hosts
 
-    /etc/apache2/sites-available/youphptube.conf
-    /etc/apache2/sites-available/youphptube-le-ssl.conf
+    sudo nano /etc/apache2/sites-available/youphptube.conf
+    sudo nano /etc/apache2/sites-available/youphptube-le-ssl.conf
 
 Edit the file and add this
 
