@@ -9,6 +9,14 @@ For this tutorial you will need
 Make sure you update your streamer and encoder. if you are not sure how to do this, check [this tutorial](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/How-to-Update-your-YouPHPTube)
 
 ## Step 2
+create a directory to store your recorded lives, and gives permission to Apache and Nginx to write on it.
+Make sure this path match with the record_path  parameter on Nginx conf
+
+For example:
+
+    mkdir /var/www/tmp && chmod 777 /var/www/tmp
+
+## Step 3
 Change your **nginx.conf** file
 
 `sudo nano /usr/local/nginx/conf/nginx.conf`
@@ -17,7 +25,7 @@ and then add those lines on your file
 
     recorder video{
         record all;
-        record_path /tmp;
+        record_path /var/www/tmp;
         record_notify on;
         record_max_size 2048M; 
         #will produce files of the form yourUserKey-24-Apr-13-18:23:38.flv
@@ -48,7 +56,7 @@ your **rtmp** section should look like this.
                             on_record_done http://192.168.25.16/YouPHPTube/plugin/Live/on_record_done.php;
                             recorder video{
                                 record all;
-                                record_path /tmp;
+                                record_path /var/www/tmp;
                                 record_notify on;
                                 record_max_size 2048M; 
                                 #will produce files of the form yourUserKey-24-Apr-13-18:23:38.flv
