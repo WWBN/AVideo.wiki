@@ -50,4 +50,8 @@ The Apache2Buddy script, similar to MySQLTuner, reviews your Apache setup, and m
 
 `curl -sL https://raw.githubusercontent.com/richardforth/apache2buddy/master/apache2buddy.pl | sudo perl`
 
+and edit this file to follow the apache2buddy recommendations 
+
+ `nano /etc/apache2/mods-enabled/mpm_prefork.conf`
+
 [More Details](https://www.linode.com/docs/web-servers/apache-tips-and-tricks/tuning-your-apache-server/)
