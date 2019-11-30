@@ -54,4 +54,18 @@ and edit this file to follow the apache2buddy recommendations
 
  `nano /etc/apache2/mods-enabled/mpm_prefork.conf`
 
+Here is a sample configurationm the apache2buddy will let you know the MaxRequestWorkers value
+
+    <IfModule mpm_prefork_module>
+        ServerLimit      5000
+        StartServers                     5
+        MinSpareServers           5
+        MaxSpareServers          10
+        MaxRequestWorkers         1500
+        MaxConnectionsPerChild   0
+    </IfModule>
+
+
+[More Details](https://www.linode.com/docs/web-servers/apache-tips-and-tricks/tuning-your-apache-server/)
+
 [More Details](https://www.linode.com/docs/web-servers/apache-tips-and-tricks/tuning-your-apache-server/)
