@@ -67,5 +67,3 @@ Here is a sample configurationm the apache2buddy will let you know the MaxReques
 
 
 [More Details](https://www.linode.com/docs/web-servers/apache-tips-and-tricks/tuning-your-apache-server/)
-
-[More Details](https://www.linode.com/docs/web-servers/apache-tips-and-tricks/tuning-your-apache-server/)
