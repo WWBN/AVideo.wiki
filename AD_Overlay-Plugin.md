@@ -20,3 +20,7 @@ If you have the option **AdminMustApproveUserAds** also enabled, before the ads 
 The admin can edit, approve or disapprove the code.
 
 every time the user changes his ads code, the admin will need to approve again.
+
+The user will find the text box to put the ad inside their profile
+
+Users will only see the Ad Overlay Tab if they have the authorization to upload videos.
