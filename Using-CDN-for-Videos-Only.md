@@ -10,11 +10,11 @@ To minimize the distance between the visitors and your website’s server, a CDN
 * Decreases infrastructure costs due to traffic offloading (less load on origin)
 * Better site performance
 
-# Why can't we use CDN direct into my YouPHPTube?
+# Why can't we use CDN direct into my AVideo Platform site?
 
 The short answer is: Because we will not be able to upload videos.
 
-We choose to use Cloudflare as our CDN, but enable Cloudflare on YouPHPTube sites, makes the site useless as long as Cloudflare limit the max upload file limit to 100 MB and is not hard to have videos larger than that.
+We choose to use Cloudflare as our CDN, but enable Cloudflare on AVideo Platform sites, makes the site useless as long as Cloudflare limit the max upload file limit to 100 MB and is not hard to have videos larger than that.
 
 > Depending on the plan your domain is subscribed to, Cloudflare limits data uploads to the following sizes:
 
@@ -25,7 +25,7 @@ We choose to use Cloudflare as our CDN, but enable Cloudflare on YouPHPTube site
 
 > The upload limits apply only if you have Cloudflare enabled (Orange cloud next to the DNS records on the DNS settings page). For example, if your domain is subscribed to the Pro plan, a visitor to your website can upload data up to 100MB, per request. This limit overrides any upload limit you may have set over a 100MB at your origin.
 
-This is also described here https://github.com/DanielnetoDotCom/YouPHPTube/wiki/About-Video-Upload
+This is also described here https://github.com/WWBN/AVideo/wiki/About-Video-Upload
 
 # Our Solution
 
@@ -33,8 +33,8 @@ Create a separate domain or subdomain for your videos
 
 This new domain will not be used to upload videos, only to host our static content, like videos and images
 
-For example for the demo site, I create a domain called https://demo.youphptube.video/, it is basically a copy of the demo site, also the same host. but if you try to upload a video to that site, it will not work, due to the upload limit.
+For example for the demo site, I create a domain called https://demo.avideo.video/, it is basically a copy of the demo site, also the same host. but if you try to upload a video to that site, it will not work, due to the upload limit.
 
-So we can enable Cloudflare on this domain, and tell YouPHPTube to use this domain to our static content. to do this you must go to the **CustomizeAdvanced** plugin and put your CDN site (https://demo.youphptube.video/) on the **videosCDN** field.
+So we can enable Cloudflare on this domain, and tell AVideo Platform to use this domain to our static content. to do this you must go to the **CustomizeAdvanced** plugin and put your CDN site (https://demo.avideo.video/) on the **videosCDN** field.
 
 In essence, CDN puts your content in many places at once, providing superior coverage to your users. For example, when someone in London accesses your US-hosted website, it is done through a local UK PoP. This is much quicker than having the visitor’s requests, and your responses, travel the full width of the Atlantic and back.
