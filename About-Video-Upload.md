@@ -5,7 +5,7 @@ For this, you have 4 options
 1. Encode video and audio     
 1. Upload an MP4 or Webm video 
 1. Embed a video link  
-1. From Third party ([Instructions](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Upload-videos-from-third-party-applications))
+1. From Third party ([Instructions](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications))
 
 To find those options click on the camera Icon on the top right on the navbar.
 
@@ -31,9 +31,9 @@ The direct upload of an MP4 file does not guarantee that you are using a codec c
 
 ## Cloudflare
 
-Enable Cloudflare on YouPHPTube sites, makes the site useless as long as Cloudflare limit the max upload file limit to 100 MB
+Enable Cloudflare on AVideo sites, makes the site useless as long as Cloudflare limit the max upload file limit to 100 MB
 
-But you still can use Cloudflare for your videos and images https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Using-CDN-for-Videos-Only
+But you still can use Cloudflare for your videos and images https://github.com/WWBN/AVideo/wiki/Using-CDN-for-Videos-Only
 
 > Depending on the plan your domain is subscribed to, Cloudflare limits data uploads to the following sizes:
 
