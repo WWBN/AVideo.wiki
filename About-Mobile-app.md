@@ -1,4 +1,4 @@
-![AVideo Platform](https://platform.avideo.com/website/assets/151/images/favicon.png)
+
 We have a hybrid app for the AVideo Platform, which means that the app we've done works on iOS and Android.
 
 you can find the app page [here](https://platform.avideo.com/AVideo_Platform_Apps)
@@ -12,3 +12,5 @@ But iOS is not yet available, Apple asked us to add some features. The way the p
 So they demanded that I develop a system for reporting videos and websites (not yet developed) to prohibit/ban sites that post illegal content.
 
 But for a white-label app, will be developed for a single site, the app owner will be responsible for their own published content, so Apple would approve without any problems.
+
+![AVideo Platform](https://platform.avideo.com/website/assets/151/images/favicon.png)
