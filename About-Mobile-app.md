@@ -1,3 +1,4 @@
+![AVideo Platform](https://platform.avideo.com/website/assets/151/images/favicon.png)
 We have a hybrid app for the AVideo Platform, which means that the app we've done works on iOS and Android.
 
 you can find the app page [here](https://platform.avideo.com/AVideo_Platform_Apps)
