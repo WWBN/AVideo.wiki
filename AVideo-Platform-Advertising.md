@@ -13,13 +13,13 @@ With this plugin you will place ads code directly into the HTML (not into the he
 # AD_Overlay Plugin
 
 this will use the same code as AdSense or Similar, you also can use static images. this will appear over your video while it is playing.
-you can see more details about it [here](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/AD_Overlay-Plugin)
+you can see more details about it [here](https://github.com/WWBN/AVideo/wiki/AD_Overlay-Plugin)
 
 # Google IMA plugin
 
-That is a video ad, that can pre-roll, mid-roll or post-roll your videos, you can find more details [here](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Plugin:-GoogleAds_IMA---Videos-Ads-on-your-page)
+That is a video ad, that can pre-roll, mid-roll or post-roll your videos, you can find more details [here](https://github.com/WWBN/AVideo/wiki/Plugin:-GoogleAds_IMA---Videos-Ads-on-your-page)
 
 # Ad Server Plugin
 
 With this plugin you can make your own videos work like Google AdSense for videos, your videos will be the advertisements, you can also share your VMAP/VAST link to display your video ads in other platforms
-check more details [here](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Ad-Server-Plugin)
+check more details [here](https://github.com/WWBN/AVideo/wiki/Ad-Server-Plugin)
