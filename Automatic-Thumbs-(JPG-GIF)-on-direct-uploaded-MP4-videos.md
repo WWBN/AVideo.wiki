@@ -4,7 +4,7 @@ There are two ways to submit videos to your streamer.
 
 ## Encoder
 
-**The first** and most recommended is to submit through the [Encoder](https://github.com/DanielnetoDotCom/YouPHPTube-Encoder). You can use the [Public Encoder](https://encoder.youphptube.com/) or install and use a private encoder (recommended). 
+**The first** and most recommended is to submit through the [Encoder](https://github.com/WWBN/AVideo-Encoder). You can use the [Public Encoder](https://encoder.avideo.com/) or install and use a private encoder (recommended). 
 
 Advantages of using the encoder:
 
@@ -21,4 +21,4 @@ The MP4ThumbsAndGif plugin will use the encoder to extract the images, so you'll
 In the case of the public encoder, your site must be in a public address.
 In case your site is on a local network, you will need to install an encoder locally.
 
-For instructions on how to install: https://tutorials.youphptube.com/video/streamer-and-encoder
+For instructions on how to install: https://tutorials.avideo.com/video/streamer-and-encoder
