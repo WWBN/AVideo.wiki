@@ -2,7 +2,7 @@ There are two ways to do it:
 
 ## 1 - Git Pull (Recommended)
 
-go to your YouPHPTube dir and type `git pull`
+go to your AVideo dir and type `git pull`
 
 `cd /var/www/html/YouPHPTube/ && sudo git pull`
 
@@ -28,15 +28,15 @@ the solution is to force to overwrite your files, you can do this command.
 
 `sudo git fetch --all && sudo git reset --hard origin/master`
 
-Check this video to know how to do it: https://tutorials.youphptube.com/video/force-git-to-overwrite-files
+Check this video to know how to do it: https://tutorials.avideo.com/video/force-git-to-overwrite-files
 
 ## 2 - Download and Upload files
 
-Use your favorite file transfer to download a [master copy of YouPHPTube](https://github.com/DanielnetoDotCom/YouPHPTube/archive/master.zip) and upload it to your site.
+Use your favorite file transfer to download a [master copy of AVideo](https://github.com/WWBN/AVideo/archive/master.zip) and upload it to your site.
 
 ## Always - Database-update!
 
-Remember, always check your **YouPHPTube menu -> Update version** to run a script update.
+Remember, always check your **AVideo menu -> Update version** to run a script update.
 **Never skip a version!**
 
 # Rollback the update
@@ -61,7 +61,7 @@ So your site will think it is on the version 6.5 and will open all your updates 
 
 You can manually run the updates. 
 
-Go to your update directory: `cd /var/www/html/YouPHPTube/updatedb/`
+Go to your update directory: `cd /var/www/html/avideo/updatedb/`
 
 Execute a MySQL command to run the update  `mysql -u root -p youPHPTube < updateDb.v6.5.sql`
 
