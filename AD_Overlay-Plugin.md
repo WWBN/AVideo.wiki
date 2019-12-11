@@ -1,4 +1,4 @@
-> Make sure you know all types ads possible on AVideo Platform, click [here](https://github.com/WWBN/AVideo/wiki/YouPHPTube-Advertising)
+> Make sure you know all types ads possible on AVideo Platform, click [here](https://github.com/WWBN/AVideo/wiki/AVideo-Advertising)
 
 This plugin is designed to work with Google AdSense, however this plugin, in addition to AdSense, supports static images as well as other ad providers.
 
