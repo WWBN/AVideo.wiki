@@ -1,6 +1,6 @@
 ## Hi, this is the AVideo Platform wiki!
 
-Here we will always post some useful information about this script.
+Here we will always post some useful information about AVideo Platform.
 
 Have a look to the [Admin manual](Admin-manual) or [User manual](User-manual).
 
