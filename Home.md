@@ -1,4 +1,4 @@
-## Hi, this is the AVideo Platform wiki!
+## AVideo Platform wiki!
 
 Here we will always post some useful information about AVideo Platform.
 
