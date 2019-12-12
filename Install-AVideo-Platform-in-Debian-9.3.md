@@ -1,4 +1,4 @@
-This tutorial is from magicmissile72, you can find the very original here: https://github.com/DanielnetoDotCom/YouPHPTube/issues/649
+This tutorial is from magicmissile72, you can find the very original here: https://github.com/WWBN/AVideo/issues/649
 
    1. Install Debian 9.3 from net-install cd or dvd1
    2. Select only 'ssh server' and 'common tools'
