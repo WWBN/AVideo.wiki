@@ -14,9 +14,9 @@ With over 5 years experience in AVideo Platform installations, WWBN was designed
 
 * <a href="https://youphp.tube/">Daniel Neto</a>
 
-# Create Your Own Broadcast Network With AVideo Platform
+## Create Your Own Broadcast Network With AVideo Platform
 
-## AVideo Platform Open-Source Solution enables you to create your own video sharing site. Join the AVideo Developer Community and get platform innovation details, bug fixes, and contribute the continued evolution of AVideo Platform.
+### AVideo Platform Open-Source Solution enables you to create your own video sharing site. Join the AVideo Developer Community and get platform innovation details, bug fixes, and contribute the continued evolution of AVideo Platform.
 
 <img src="http://platform.avideo.com/website/assets/151/images/logo.png"/>
 
