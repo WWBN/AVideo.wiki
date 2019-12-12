@@ -1,1 +1,1 @@
-AVideo Platform is provided by <a href="https://wwbn.com">World Wide Broadcast Network, Inc.</a>
+<a href="https://platform.avideo.com">AVideo Platform Official Website</a>
