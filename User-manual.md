@@ -11,11 +11,13 @@ If you have questions how to use our uploads features (we have some) check this 
 
 This section explain, how you can modify your channel and programs (playlists).
 
-### Create a playlist or add video to existing
+* You can create a program playlist or add video to existing program playlist
 
-Go to a video you want to add. Under the video, press the button "+Add to". If you have no playlist, you can create a new in the downer field.
+* Go to a video you want to add. 
+* Under the video, press the button "+Add to". 
+* If you have no program playlist, you can create a new in the provided field.
 
-After creating the playlist, it will show up above. There, enable the checkbox to add the video finally to the program (playlist).
+After creating the program playlist, it will show up above. There, enable the checkbox to add the video finally to the program (playlist).
 
 ### Sort playlist
 
