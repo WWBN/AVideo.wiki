@@ -1,4 +1,4 @@
-# Administration Page
+# Administration Manual
 
 Some people ask about the **administration module**.
 
