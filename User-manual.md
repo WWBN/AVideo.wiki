@@ -16,12 +16,14 @@ This section explain, how you can modify your channel and programs (playlists).
 * Go to a video you want to add. 
 * Under the video, press the button "+Add to". 
 * If you have no program playlist, you can create a new in the provided field.
+* After creating the program playlist, it will show up above. 
+* There, enable the checkbox to add the video finally to the program (playlist).
 
-After creating the program playlist, it will show up above. There, enable the checkbox to add the video finally to the program (playlist).
+### Sort Programs Playlists
 
-### Sort playlist
-
-Go to "My channel" and there down to the bottom. You will see your playlists there. For sorting, simply drag and drop them there.
+* Go to "My channel" and there down to the bottom. 
+* You will see your program playlists there. 
+* For sorting, simply drag and drop them there.
 
 ### Set background for My channel
 
