@@ -4,16 +4,17 @@ Video Upload
 If you have questions how to use our uploads features (we have some) check this https://github.com/WWBN/AVideo/wiki/About-Video-Upload
 
 
-Playlists and channels
+## Channels and Programs (Playlists)
+Channels are account based and Programs are playlists with broadcast programming content.
 ------
 
-This section explain, how you can modify your channel and playlists.
+This section explain, how you can modify your channel and programs (playlists).
 
 ### Create a playlist or add video to existing
 
 Go to a video you want to add. Under the video, press the button "+Add to". If you have no playlist, you can create a new in the downer field.
 
-After creating the playlist, it will show up above. There, enable the checkbox to add the video finaly to the playlist.
+After creating the playlist, it will show up above. There, enable the checkbox to add the video finally to the program (playlist).
 
 ### Sort playlist
 
@@ -21,7 +22,7 @@ Go to "My channel" and there down to the bottom. You will see your playlists the
 
 ### Set background for My channel
 
-As you may reconize, there is a background in your channel. This can be set under the menupoint "My account".
+As you may recognize, there is a background in your channel. This can be set under the menu point "My account".
 
 Videos
 ------
@@ -30,7 +31,7 @@ Here you find information about how to handle videos. Uploading videos need uplo
 
 ### Add videos
 
-There are various kinds of media you can integrate here. They are working diffrent:
+There are various kinds of media you can integrate here. They are working different:
 
 |Mediatype|How to set|Notes|
 |--- |--- |--- |
@@ -60,8 +61,8 @@ With the other options, you can delete, rotate and promote a video
 
 ### Use a video as a ad
 
-Now the old ads system is replaced by the new [Ads Server Plugin](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Ad-Server-Plugin)
+Now the old ads system is replaced by the new [Ads Server Plugin](https://github.com/WWBN/AVideo/wiki/Ad-Server-Plugin)
 > **Old versions**
 > To use a video as a ad, go to My videos -> Edit-symbol and enable Create an Advertising.
-> After enabling this, you can directly set some options, like the name, link and active categorie for example.
+> After enabling this, you can directly set some options, like the name, link and active category for example.
 > When the video is saved like this, it will show up under the menu-point Video Advertising, where you can edit the ad-options
