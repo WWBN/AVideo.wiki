@@ -5,7 +5,8 @@ If you have questions how to use our uploads features (we have some) check this 
 
 
 ## Channels and Programs (Playlists)
-Channels are account based and Programs are playlists with broadcast programming content.
+
+### Channels are account based and Programs are playlists with broadcast programming content.
 ------
 
 This section explain, how you can modify your channel and programs (playlists).
