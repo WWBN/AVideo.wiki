@@ -1,4 +1,4 @@
-Security releases for YouPHPTube are listed below by their release date. Users who are affected by the below security issues should update as soon as possible
+Security releases for AVideo Platform are listed below by their release date. Users who are affected by the below security issues should update as soon as possible
 
 # Release 1 2017-Oct-26
 
@@ -32,10 +32,10 @@ then search for another PHP file on videos dir
 
 Only **configuration.php** is allowed here, delete any other php file
 
-Update your YouPHPTube files https://github.com/DanielnetoDotCom/YouPHPTube/wiki/How-to-Update-your-YouPHPTube
+Update your AVideo Platform files https://github.com/WWBN/AVideo/wiki/How-to-Update-your-AVideo-Platform
 
 Restart your server.
 
 **You Clean now**
 
-If you need more details look the video instructions: https://tutorials.youphptube.com/video/security-releases-release-1-2017-oct-261
+If you need more details look the video instructions: https://tutorials.avideo.com/video/security-releases-release-1-2017-oct-261
