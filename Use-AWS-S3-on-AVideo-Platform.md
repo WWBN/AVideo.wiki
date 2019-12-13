@@ -12,7 +12,7 @@
 # Enable your AWS_S3 plugin
 ## Edit the plugin parameters
 
-# Optional - Configure apache [xsendfile](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Moving-videos-directory-and-securing-files-from-direct-access-to-the-video-source-file#install-apache-xsendfile)
+# Optional - Configure apache [xsendfile](https://github.com/WWBN/AVideo/wiki/Moving-videos-directory-and-securing-files-from-direct-access-to-the-video-source-file#install-apache-xsendfile)
 > Just in case you want to hide the S3 URL
 
 ## Install apache xsendfile
