@@ -1,6 +1,6 @@
-**This Tutorial will teach you how to install YouPHPTube Streamer Site what means it is the front end of YouPHPTube. You can watch it running at https://demo.youphptube.com/ or https://tutorials.youphptube.com/**
+**This Tutorial will teach you how to install AVideo Platform Streamer Site what means it is the front end of AVideo Platform . You can watch it running at https://demo.avideo.com/ or https://tutorials.avideo.com/**
 
-### If for any reason you need help to set up the YouPHPTube app or the server, fell free to ask us for help:
+### If for any reason you need help to set up the AVideo Platform app or the server, fell free to ask us for help:
 ### https://www.youphptube.com/services
 
 Just copy and paste this:
@@ -37,7 +37,7 @@ or, if none of them work
 Replace NEWPASSWORD with your password.
     
 
-Source and more info is [here](https://linuxconfig.org/how-to-reset-root-mysql-password-on-ubuntu-18-04-bionic-beaver-linux), maybe also [Issue 796](https://github.com/DanielnetoDotCom/YouPHPTube/issues/796) can help you.
+Source and more info is [here](https://linuxconfig.org/how-to-reset-root-mysql-password-on-ubuntu-18-04-bionic-beaver-linux), maybe also [Issue 796](https://github.com/WWBN/AVideo/issues/796) can help you.
 
 Do not forget the "Rewrite-modules"-steps downer! If you have 404-errors, check them!
 
@@ -46,8 +46,8 @@ If you have problems on installation, try it command by command, maybe this help
 
     sudo apt-get install apache2 php libapache2-mod-php php-mysql php-curl php-gd php-intl mysql-server mysql-client ffmpeg git libimage-exiftool-perl php-mbstring php-gettext python
     cd /var/www/html
-    sudo git clone https://github.com/DanielnetoDotCom/YouPHPTube.git
-    sudo git clone https://github.com/DanielnetoDotCom/YouPHPTube-Encoder.git # only for encoder
+    sudo git clone https://github.com/WWBN/AVideo.git
+    sudo git clone https://github.com/WWBN/AVideo-Encoder.git # only for encoder
     sudo curl -L https://yt-dl.org/downloads/latest/youtube-dl -o /usr/local/bin/youtube-dl # only for encoder
     sudo chmod a+rx /usr/local/bin/youtube-dl # only for encoder
     sudo a2enmod rewrite
@@ -86,7 +86,7 @@ or
     sudo service apache2 restart
 
 **The Encoder**
-We recommend that you use an YouPHPTube Encoder privately, it is also available for free and open source and you can download it [here](https://github.com/DanielnetoDotCom/YouPHPTube-Encoder) and also we made some [installation instructions](https://github.com/DanielnetoDotCom/YouPHPTube-Encoder/wiki/How-to-install-LAMP,--FFMPEG-and-Git-on-a-fresh-Ubuntu-18.x---For-YouPHPTube-Encoder). But if you are limited in hardware or software resources feel free to use our public encoder https://encoder.youphptube.com/
+We recommend that you use an AVideo Encoder privately, it is also available for free and open source and you can download it [here](https://github.com/WWBN/AVideo-Encoder) and also we made some [installation instructions](https://github.com/WWBN/AVideo-Encoder/wiki/How-to-install-LAMP,--FFMPEG-and-Git-on-a-fresh-Ubuntu-18.x---For-YouPHPTube-Encoder). But if you are limited in hardware or software resources feel free to use our public encoder https://encoder.encoder.com/
 
 We hope you have fun!
-If you need help, have any question or Issue please open an Issue on [https://github.com/DanielnetoDotCom/YouPHPTube/issues](https://github.com/DanielnetoDotCom/YouPHPTube/issues)
+If you need help, have any question or Issue please open an Issue on [https://github.com/WWBN/AVideo/issues](https://github.com/WWBN/AVideo/issues)
