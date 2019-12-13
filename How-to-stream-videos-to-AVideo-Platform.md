@@ -1,4 +1,4 @@
-### If for any reason you need help to set up the YouPHPTube app or the server, fell free to ask us for help:
+### If for any reason you need help to set up the AVideo Platform  app or the server, fell free to ask us for help:
 ### https://www.youphptube.com/services
 
 **To stream directly from your computer using OBS:**
