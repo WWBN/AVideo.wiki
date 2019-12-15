@@ -1,6 +1,12 @@
-You will need to setup...
+You will need to set up...
 
-* endpoint => http://s3.wasabisys.com
 * region => us-east-1
 
-Profile must be blank
+* Profile must be blank
+
+* endpoint depends on wasabi region you choosed, you may use: 
+
+* us-east-1 = http://s3.wasabisys.com
+* us-east-2 = http://s3.us-east-2.wasabisys.com
+* us-west-1 = http://s3.us-west-1.wasabisys.com
+* eu-central-1 = http://s3.eu-central-1.wasabisys.com
