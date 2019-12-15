@@ -1,4 +1,4 @@
-> Make sure you know all types ads possible on AVideo Platform, click [here](https://github.com/WWBN/AVideo/wiki/YouPHPTube-Advertising)
+> Make sure you know all types ads possible on AVideo Platform, click [here](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-Advertising)
 
 We create this plugin based on VMAP and VAST standards
 
@@ -32,7 +32,7 @@ On the right side you can see a list of the campaigns and buttons to add videos,
 ### Add videos
 On the first field type a name of a video, and a list will pop up below, choose a video and fill the other fields and click on the green add Video button
 
-the videos choosed here will randomly appear in your campaign
+the videos chosen here will randomly appear in your campaign
 
 ## Plugin Parameters
 
