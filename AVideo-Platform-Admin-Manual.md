@@ -79,14 +79,14 @@ When you have a lot of users, your server can reach it's limits. To prevent this
 * 
 ### Troubleshooting
 
-Various things can cause problems. Here, you find steps that eventualy fix your problem. If it doesn't, please read [Check Ajax answer](Check-Ajax-answer) and [How to find errors on AVideo](How-to-find-errors-on-AVideo) for a usefull issue - this makes it easier for us to help you.
+Various things can cause problems. Here, you find steps that eventually fix your problem. If it doesn't, please read [Check Ajax answer](Check-Ajax-answer) and [How to find errors on AVideo Platform](How-to-find-errors-on-AVideo-Platform) for a useful issue - this makes it easier for us to help you.
 
 * Recheck, if all database-upgrades are done (**Menu -> Update version**)
 * Clear the cache-folder (delete all files in **videos/cache/**)
 * Ad-managment is broken? Try disable your adblocker
 * Increase **default_socket_timeout** in **php.ini** (**default_socket_timeout =900** seems to do a good job)
 * In case of changed tmp-dir, change it back to default
-* [How to find errors on YouPHPTube](How-to-find-errors-on-YouPHPTube)
+* [How to find errors on AVideo Platform](How-to-find-errors-on-AVideo-Platform)
 * [Check Ajax answer](Check-Ajax-answer)
 * [Mysql Troubleshooting](Mysql-Troubleshooting)
 * [Message when rewrite is not set / 404-Errors / install rewrite-modules](Message-when-rewrite-is-not-set)
