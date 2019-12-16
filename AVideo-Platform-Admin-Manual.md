@@ -60,7 +60,7 @@ Some examples:
 * and many more...
 
 ### Update avideo
-* [How to update your AVideo](How-to-Update-your-AVideo)
+* [How to update your AVideo](How-to-Update-your-AVideo-Platform)
 
 ### Performance
 When you have a lot of users, your server can reach it's limits. To prevent this, there are some things possible.
