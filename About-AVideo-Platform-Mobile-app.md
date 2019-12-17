@@ -7,6 +7,7 @@ The Android app uses the camera phone to broadcast a live stream.
 IOS for technical reasons does not support this feature yet.
 
 You can find our Android app [here](https://play.google.com/store/apps/details?id=platform.avideo.com)
+https://play.google.com/store/apps/details?id=platform.avideo.com
 
 But iOS is not yet available, Apple asked us to add some features. The way the public application is developed, anyone can post videos, beyond that, the AVideo Platform application can connect to any AVideo Platform site, which for Apple is not good, since it opens the possibility of malicious users to use the application to transmit inappropriate and prohibited videos on the platform (They have a certain reason).
 So they demanded that I develop a system for reporting videos and websites (not yet developed) to prohibit/ban sites that post illegal content.
