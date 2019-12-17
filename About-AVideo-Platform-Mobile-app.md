@@ -23,15 +23,15 @@ IOS for technical reasons does not support this feature yet.
 
 <img src="https://platform.avideo.com/website/assets/151/images/frame.png"  width="300px"  />
 
-### About the IOS Version of AVideo Platform App.
+### About the iOS Version of AVideo Platform App.
 
-iOS is not yet available, Apple asked us to add some features. 
+iOS is not yet available, Apple asked us to add some additional features. 
 
-The way the public application is developed, anyone can post videos, beyond that, the AVideo Platform application can connect to any AVideo Platform site, which for Apple is not good, since it opens the possibility of malicious users to use the application to transmit inappropriate and prohibited videos on the platform (They have a certain reason).
+The way the public application is developed, anyone can post videos, beyond that, the AVideo Platform application can connect to any instance of the AVideo Platform as long as the URL is entered, which for Apple is this is not good, since it opens the possibility of malicious users to use the application to transmit inappropriate and prohibited content on any of the instance of AVideo Platform running (They have a certain reason).
 
-So they demanded that I develop a system for reporting videos and websites (not yet developed) to prohibit/ban sites that post illegal content.
+So they demanded that we develop a system for reporting videos and websites (not yet developed) to prohibit and ban sites that post illegal content.
 
-But for a white-label app, will be developed for a single site, the app owner will be responsible for their own published content, so Apple would approve without any problems.
+We are currently working on a work around or better solution to solve the iOS issue.  We will keep you posted.
 
 
 
