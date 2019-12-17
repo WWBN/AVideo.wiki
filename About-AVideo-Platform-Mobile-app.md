@@ -20,7 +20,7 @@ IOS for technical reasons does not support this feature yet.
 
 #### Or you can scan this QR Code:
 
-<img src="https://platform.avideo.com/website/assets/151/images/frame.png"  max-width="300px"  />
+<img src="https://platform.avideo.com/website/assets/151/images/frame.png"  width="300px"  />
 
 ### About the IOS Version of AVideo Platform App.
 
