@@ -3,6 +3,8 @@
 
 ## We have a hybrid app for the AVideo Platform, which means that the app we've done works on iOS and Android.
 
+You can use this app on ANY AVideo Platform Instance.  Simply enter the URL of your AVideo Platform and login.  Start Live-casting and seeing Video On Demand right away.
+
 Learn more about AVideo Platform App [here](https://platform.avideo.com/AVideo_Platform_Apps)
 
 #### https://platform.avideo.com/AVideo_Platform_Apps
