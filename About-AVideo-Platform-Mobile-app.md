@@ -1,4 +1,4 @@
-
+<img src="https://platform.avideo.com/website/assets/151/images/favicon.png" width="100px" height="100px"/>
 # Free AVideo Platform App  
 
 ## We have a hybrid app for the AVideo Platform, which means that the app we've done works on iOS and Android.
@@ -33,4 +33,4 @@ So they demanded that I develop a system for reporting videos and websites (not 
 But for a white-label app, will be developed for a single site, the app owner will be responsible for their own published content, so Apple would approve without any problems.
 
 
-<img src="https://platform.avideo.com/website/assets/151/images/favicon.png" width="100px" height="100px"/>
+
