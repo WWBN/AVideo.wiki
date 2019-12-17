@@ -16,6 +16,9 @@ IOS for technical reasons does not support this feature yet.
 
 #### https://play.google.com/store/apps/details?id=platform.avideo.com
 
+Or you can scan this QR Code:
+<img src="https://platform.avideo.com/website/assets/151/images/frame.png"/>
+
 ### About the IOS Version of AVideo Platform App.
 
 iOS is not yet available, Apple asked us to add some features. 
