@@ -5,6 +5,8 @@
 
 You can use this app on ANY AVideo Platform Instance.  Simply enter the URL of your AVideo Platform and login.  Start Live-casting and seeing Video On Demand right away.
 
+<img src="https://platform.avideo.com/assets/151/images/cellphone1.png"/>
+
 ### Learn more about AVideo Platform App [here](https://platform.avideo.com/AVideo_Platform_Apps)
 
 #### https://platform.avideo.com/AVideo_Platform_Apps
