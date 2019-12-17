@@ -1,6 +1,5 @@
-<img src="https://platform.avideo.com/website/assets/151/images/favicon.png" width="100px" height="100px"/>
 # Free AVideo Platform App  
-
+<img src="https://platform.avideo.com/website/assets/151/images/favicon.png" width="100px" height="100px"/>
 ## We have a hybrid app for the AVideo Platform, which means that the app we've done works on iOS and Android.
 
 You can use this app on ANY AVideo Platform Instance.  Simply enter the URL of your AVideo Platform and login.  Start Live-casting and seeing Video On Demand right away.
