@@ -1,7 +1,5 @@
 <img src="http://platform.avideo.com/website/assets/151/images/logo.png"/>
 
-<iframe width="640" height="480"  src="https://avideo.com/vEmbed/88" frameborder="0" allowfullscreen="allowfullscreen" allow="autoplay"></iframe>
-
 #### About the re-brand.
 In some plugins, forks, versions, modules, APIs, documentation, file names, there may be or have been reference to <a href="https://youphp.tube/" target="_blank">youphptube</a>, <a href="https://youphp.tube/plugins/" target="_blank">youphp.tube</a>, searchtube, adtube, showtube.  <a href="//wwbn.com">WWBN</a> owns <a href="//searchtube.com">SearchTube</a>, AdTube, ShowTube, <a href="//avideo.com">AVideo</a>, WWBN among other trademarks. All other trademarks referred to in any files, documents, wikis, plugins, code, modules, apis, integrations, technologies, links belong to their respective owners.
 
