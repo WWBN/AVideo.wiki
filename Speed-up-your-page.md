@@ -15,7 +15,7 @@ The purpose of this is to minimize the distance between your visitors and your v
 
 To use a CDN please read this
 
-https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Using-CDN-for-Videos-Only
+https://github.com/WWBN/AVideo/wiki/Using-CDN-for-Videos-Only
 
 # Disable midias access Security
 
