@@ -33,8 +33,8 @@ Create a separate domain or subdomain for your videos
 
 This new domain will not be used to upload videos, only to host our static content, like videos and images
 
-For example for the demo site, I create a domain called https://demo.avideo.video/, it is basically a copy of the demo site, also the same host. but if you try to upload a video to that site, it will not work, due to the upload limit.
+For example for the demo site, I create a domain called https://demo.avideo.com/, it is basically a copy of the demo site, also the same host. but if you try to upload a video to that site, it will not work, due to the upload limit.
 
-So we can enable Cloudflare on this domain, and tell AVideo Platform to use this domain to our static content. to do this you must go to the **CustomizeAdvanced** plugin and put your CDN site (https://demo.avideo.video/) on the **videosCDN** field.
+So we can enable Cloudflare on this domain, and tell AVideo Platform to use this domain to our static content. to do this you must go to the **CustomizeAdvanced** plugin and put your CDN site (https://demo.avideo.com./) on the **videosCDN** field.
 
 In essence, CDN puts your content in many places at once, providing superior coverage to your users. For example, when someone in London accesses your US-hosted website, it is done through a local UK PoP. This is much quicker than having the visitor’s requests, and your responses, travel the full width of the Atlantic and back.
