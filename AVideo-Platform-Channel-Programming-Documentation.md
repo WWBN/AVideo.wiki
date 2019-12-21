@@ -45,7 +45,7 @@ The advent of the Internet gave rise to media platforms which in turn increased 
 
 #
 # Programming Methods & Strategies
-### **AVideo Platform** provides various tools for broadcasters to strategically implement the various programming techniques listed below to help in crease and maintain channel viewership. Programming methods and techniques are used to strategically organize programming content to achieve specific results.
+#### **AVideo Platform** provides various tools for broadcasters to strategically implement the various programming techniques listed below to help in crease and maintain channel viewership.
 
 
 
