@@ -4,6 +4,13 @@ With the beginning of scheduled television in 1936, television programming was i
 
 The advent of the Internet gave rise to **Video On Demand** (VOD). And with time-slots no longer the means of distributing live or scheduled programming, a new form of TV networks rose, Video Platforms, and with video platforms, video on demand took off.  
 
+## Broadcast programming
+**Broadcast programming** is the practice of organizing and/or ordering (scheduling) of broadcast media shows, typically radio and television, in a daily, weekly, monthly, quarterly or season-long schedule. Modern broadcasters use broadcast automation to regularly change the scheduling of their shows to build an audience for a new show, retain that audience, or compete with other broadcasters' shows. Most broadcast television shows are presented weekly in prime time or daily in other dayparts, though exceptions are not rare.
+
+At a micro level, scheduling is the minute planning of the transmission; what to broadcast and when, ensuring an adequate or maximum utilization of airtime. Television scheduling strategies are employed to give shows the best possible chance of attracting and retaining an audience. They are used to deliver shows to audiences when they are most likely to want to watch them and deliver audiences to advertisers in the composition that makes their advertising most likely to be effective.
+
+With the growth of digital platforms and services allowing non-linear, on-demand access to television content, this approach to broadcasting has since been referred to using the retronym linear (such as linear television and linear channels).
+
 ## AVideo Platform uses BANS a (Broadcast Allocation Node System) that indexes instances of the AVideo Platform into Networks, Stations, Channels, and Programs.
 
 #### In order to add a media item to a program you have to simply click the add to: link.  Then select a program, if the program does not exist, then create the program then select it.
@@ -28,12 +35,7 @@ The advent of the Internet gave rise to **Video On Demand** (VOD). And with time
 1. Click the globe to make program public.
 ### Programming methods and techniques are used to strategically organize programming content to achieve specific results. **AVideo Platform** provides various tools for broadcasters to strategically implement the various programming techniques listed below to help in crease and maintain channel viewership.
 
-## Broadcast programming
-**Broadcast programming** is the practice of organizing and/or ordering (scheduling) of broadcast media shows, typically radio and television, in a daily, weekly, monthly, quarterly or season-long schedule. Modern broadcasters use broadcast automation to regularly change the scheduling of their shows to build an audience for a new show, retain that audience, or compete with other broadcasters' shows. Most broadcast television shows are presented weekly in prime time or daily in other dayparts, though exceptions are not rare.
-
-At a micro level, scheduling is the minute planning of the transmission; what to broadcast and when, ensuring an adequate or maximum utilization of airtime. Television scheduling strategies are employed to give shows the best possible chance of attracting and retaining an audience. They are used to deliver shows to audiences when they are most likely to want to watch them and deliver audiences to advertisers in the composition that makes their advertising most likely to be effective.
-
-With the growth of digital platforms and services allowing non-linear, on-demand access to television content, this approach to broadcasting has since been referred to using the retronym linear (such as linear television and linear channels).
+#Programming Methods & Strategies
 
 ## Block programming
 **Block programming** is the practice of scheduling a group of complementary programs together. Blocks are typically built around specific genres (i.e. a block focusing specifically on sitcoms), target audiences, or other factors. Blocks also allow these programs to be promoted together under blanket brands (such as ABC's "TGIF" lineup and NBC's "Must See TV").
