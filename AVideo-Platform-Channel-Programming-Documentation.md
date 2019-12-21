@@ -4,6 +4,11 @@ With the beginning of scheduled television in 1936, television programming was i
 
 The advent of the Internet gave rise to **Video On Demand** (VOD). With time slots is no longer the means of distributing live or scheduled programming, a new form of TV networks rose, Video Platforms, and with video platforms, video on demand took off.  AVideo Platform uses BANS a (Broadcast Allocation Node System) that indexes networks into Networks, Stations, Channels, and Programs.
 
+### In Avideo Platform A Program may be converted into a series.
+### A program (British English: programme), is one or more shows into a program especially if it lacks a narrative structure. 
+### A program may be converted into a Series if there is theme or narrative structural relation. 
+### Shows placed into programs are usually refereed to as **episodes** when in series.
+
 ### **AVideo Platform** provides various tools for broadcasters to strategically implement the various programming techniques listed below to help in crease and maintain channel viewership.
 
 #### The following are AVideo Platform programming methods and techniques.
