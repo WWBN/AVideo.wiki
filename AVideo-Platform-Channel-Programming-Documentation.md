@@ -14,12 +14,6 @@ At a micro level, scheduling is the minute planning of the transmission; what to
 With the growth of digital platforms and services allowing non-linear, on-demand access to television content, this approach to broadcasting has since been referred to using the retronym linear (such as linear television and linear channels).
 
 The advent of the Internet gave rise to media platforms which in turn increased the use of **Video On Demand** (VOD). And with time-slots no longer the means of distributing live or scheduled programming, a new form of TV networks rose, Video Platforms, and with video platforms, video on demand took off.
-
-### Adding content to a Program in AVideo Platform. 
-#### In order to add a media item to a program you have to simply click the add to: link.  Then select a program, if the program does not exist, then create the program then select it.
-
-![AVideo Programs How-to](https://platform.avideo.com/website/assets/151/images/bans/programs_how-to-1.jpg)
-
 > In Avideo Platform A Program may be converted into a series.
 
 > A program (British English: programme), is one or more shows into a program especially if it lacks a narrative structure. 
@@ -27,6 +21,11 @@ The advent of the Internet gave rise to media platforms which in turn increased 
 > A program may be converted into a **Series** if there is theme or narrative structural relation called **Program-Series** . 
 
 > Shows placed into Program-Series are usually referred to as **episodes** in the series.
+
+### Adding content to a Program in AVideo Platform. 
+#### In order to add a media item to a program you have to simply click the add to: link.  Then select a program, if the program does not exist, then create the program then select it.
+
+![AVideo Programs How-to](https://platform.avideo.com/website/assets/151/images/bans/programs_how-to-1.jpg)
 
 #### Once your program begins to take shape you can convert it into a series by clicking the series button. Items in a program series are usually referred to as episodes of the series.
 
