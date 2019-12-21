@@ -85,7 +85,7 @@ The advent of the Internet gave rise to media platforms which in turn increased 
 **Hammocking** is a technique used by broadcasters whereby an unpopular show is scheduled between two popular shows in the hope that viewers will watch it. Public television uses this as a way of promoting serious but valuable content.
 
 ## Hotswitching
-In **hotswitching** , the showmers eliminate any sort of commercial break when one show ends and another begins; this immediately hooks the audience into watching the next show without a chance to change the television channel between shows.
+In **hotswitching** , the broadcasters eliminate any sort of commercial break when one show ends and another begins; this immediately hooks the audience into watching the next show without a chance to change the television channel between shows.
 
 ## Season splitting
 **Season splitting** is the practice of broadcasting one season of a series in two parts, with a scheduled break in between. This allows for the second half of the season to be programmed strategically separately from the first.
