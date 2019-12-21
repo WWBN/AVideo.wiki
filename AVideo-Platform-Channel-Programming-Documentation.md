@@ -1,5 +1,5 @@
 
-# AVideo Platform uses **BANS a (Broadcast Allocation Node System)** that indexes instances of the AVideo Platform into Networks, Stations, Channels, and Programs.
+### AVideo Platform uses **BANS a (Broadcast Allocation Node System)** that indexes instances of the AVideo Platform into Networks, Stations, Channels, and Programs.
 
 # Broadcast programming
 ## Background
