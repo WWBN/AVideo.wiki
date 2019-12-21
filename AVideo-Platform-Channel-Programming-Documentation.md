@@ -14,6 +14,9 @@ At a micro level, scheduling is the minute planning of the transmission; what to
 With the growth of digital platforms and services allowing non-linear, on-demand access to television content, this approach to broadcasting has since been referred to using the retronym linear (such as linear television and linear channels).
 
 The advent of the Internet gave rise to media platforms which in turn increased the use of **Video On Demand** (VOD). And with time-slots no longer the means of distributing live or scheduled programming, a new form of TV networks rose, Video Platforms, and with video platforms, video on demand took off.
+
+**AVideo Platform** is developed to enable each platform to function as a Broadcast Network. AVideo Platform uses BANS a (Broadcast Allocation Node System) that indexes instances of the AVideo Platform into **Networks, Stations, Channels, and Programs**. In this document we discus Channel Programs
+
 > In Avideo Platform A Program may be converted into a series.
 
 > A program (British English: programme), is one or more shows into a program especially if it lacks a narrative structure. 
