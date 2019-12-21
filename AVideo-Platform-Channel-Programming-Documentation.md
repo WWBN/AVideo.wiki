@@ -27,7 +27,7 @@ The advent of the Internet gave rise to media platforms which in turn increased 
 
 > Shows placed into **Program-Series** are usually referred to as **Episodes** in the Series. 
 
-> **Program Shows** or **Series Episodes** can be organized by dragging and moving to the appropriate play order. 
+> **Program Shows** or **Series Episodes** can be organized by dragging and moving to the appropriate place in the play order. 
 
 ### Adding content to a Program in AVideo Platform. 
 #### In order to add a media item to a program you have to simply click the add to: link.  Then select a program, if the program does not exist, then create the program then select it.
