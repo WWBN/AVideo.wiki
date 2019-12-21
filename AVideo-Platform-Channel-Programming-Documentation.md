@@ -17,6 +17,8 @@ The advent of the Internet gave rise to media platforms which in turn increased 
 
 **AVideo Platform** is developed to enable each platform to function as a Broadcast Network. AVideo Platform uses BANS a (Broadcast Allocation Node System) that indexes instances of the AVideo Platform into **Networks, Stations, Channels, and Programs**. In this document we discus Channel Programs
 
+> In Avideo Platform all **Channel** content can be indexed in Channel-Programs or Channel-Series. A program is non related content, a series is related content, usually referred to as episodes.
+
 > In Avideo Platform A Program may be converted into a series.
 
 > A program (British English: programme), is one or more shows into a program especially if it lacks a narrative structure. 
