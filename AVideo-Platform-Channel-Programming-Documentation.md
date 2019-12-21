@@ -10,7 +10,7 @@ The advent of the Internet gave rise to **Video On Demand** (VOD). With time slo
 
 > A program may be converted into a Series if there is theme or narrative structural relation. 
 
-> Shows placed into programs are usually refereed to as **episodes** when in series.
+> Shows placed into programs are usually referred to as **episodes** when in series.
 
 ### **AVideo Platform** provides various tools for broadcasters to strategically implement the various programming techniques listed below to help in crease and maintain channel viewership.
 
