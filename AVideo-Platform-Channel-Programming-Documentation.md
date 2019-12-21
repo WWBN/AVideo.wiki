@@ -3,19 +3,19 @@
 With the beginning of scheduled television in 1936, television programming was initially only concerned with filling a few hours each evening – the hours now known as prime time. Over time, though, television began to be seen during the day time and late at night, as well on the weekends. As air time increased, so did the demand for new material. With the exception of sports television, variety shows became much more important in prime time.
 
 ## Broadcast programming
-Broadcast programming is the practice of organizing and/or ordering (scheduling) of broadcast media shows, typically radio and television, in a daily, weekly, monthly, quarterly or season-long schedule. Modern broadcasters use broadcast automation to regularly change the scheduling of their shows to build an audience for a new show, retain that audience, or compete with other broadcasters' shows. Most broadcast television shows are presented weekly in prime time or daily in other dayparts, though exceptions are not rare.
+**Broadcast programming** is the practice of organizing and/or ordering (scheduling) of broadcast media shows, typically radio and television, in a daily, weekly, monthly, quarterly or season-long schedule. Modern broadcasters use broadcast automation to regularly change the scheduling of their shows to build an audience for a new show, retain that audience, or compete with other broadcasters' shows. Most broadcast television shows are presented weekly in prime time or daily in other dayparts, though exceptions are not rare.
 
-At a micro level, scheduling is the minute planning of the transmission; what to broadcast and when, ensuring an adequate or maximum utilization of airtime. Television scheduling strategies are employed to give shows the best possible chance of attracting and retaining an audience. They are used to deliver shows to audiences when they are most likely to want to watch them and deliver audiences to advertisers in the composition that makes their advertising most likely to be effective.[1]
+At a micro level, scheduling is the minute planning of the transmission; what to broadcast and when, ensuring an adequate or maximum utilization of airtime. Television scheduling strategies are employed to give shows the best possible chance of attracting and retaining an audience. They are used to deliver shows to audiences when they are most likely to want to watch them and deliver audiences to advertisers in the composition that makes their advertising most likely to be effective.
 
 With the growth of digital platforms and services allowing non-linear, on-demand access to television content, this approach to broadcasting has since been referred to using the retronym linear (such as linear television and linear channels).
 
 ## Block programming
-
-Block programming is the practice of scheduling a group of complementary programs together. Blocks are typically built around specific genres (i.e. a block focusing specifically on sitcoms), target audiences, or other factors. Blocks also allow these programs to be promoted together under blanket brands (such as ABC's "TGIF" lineup and NBC's "Must See TV").
+**Block programming** is the practice of scheduling a group of complementary programs together. Blocks are typically built around specific genres (i.e. a block focusing specifically on sitcoms), target audiences, or other factors. Blocks also allow these programs to be promoted together under blanket brands (such as ABC's "TGIF" lineup and NBC's "Must See TV").
 
 Bridging is the practice of discouraging the audience from changing channels during the "junctions" between specific programs. This can be done, primarily, by airing promos for the next program near the end of the preceding program, such as during its credits.[5]
 
-Crossprogramming involves the interconnection of two shows. This is achieved by extending a storyline over two episodes of two different shows.
+## Crossprogramming
+**Crossprogramming** involves the interconnection of two shows. This is achieved by extending a storyline over two episodes of two different shows.
 
 Counterprogramming is the practice of deliberately scheduling programming to attract viewers away from another, major program. Counterprogramming efforts often involve scheduling a contrasting program of a different genre or demographic, targeting viewers who may not be interested in the major program (such as a sporting event, which typically draws a predominantly-male audience, against an awards show that attracts a predominantly-female audience).[10][11] Despite frequently being among the top U.S. television broadcasts of all time, the Super Bowl has had a prominent history of being counterprogrammed in this manner. One of the most prominent examples of this practice was Fox's 1992 airing of a special live episode of In Living Color against the game's halftime show.
 
