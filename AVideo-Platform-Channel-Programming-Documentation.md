@@ -24,7 +24,7 @@ The advent of the Internet gave rise to **Video On Demand** (VOD). And with time
 
 ### **AVideo Platform** provides various tools for broadcasters to strategically implement the various programming techniques listed below to help in crease and maintain channel viewership.
 
-#### The following are AVideo Platform programming methods and techniques.
+#### The following are AVideo Platform programming methods and techniques. Programming methods and techniques are used to strategically organize programming content to achieve specific results.
 
 ## Broadcast programming
 **Broadcast programming** is the practice of organizing and/or ordering (scheduling) of broadcast media shows, typically radio and television, in a daily, weekly, monthly, quarterly or season-long schedule. Modern broadcasters use broadcast automation to regularly change the scheduling of their shows to build an audience for a new show, retain that audience, or compete with other broadcasters' shows. Most broadcast television shows are presented weekly in prime time or daily in other dayparts, though exceptions are not rare.
