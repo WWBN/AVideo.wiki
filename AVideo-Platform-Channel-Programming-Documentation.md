@@ -13,8 +13,8 @@ With the growth of digital platforms and services allowing non-linear, on-demand
 
 The advent of the Internet gave rise to media platforms which in turn increased the use of **Video On Demand** (VOD). And with time-slots no longer the means of distributing live or scheduled programming, a new form of TV networks rose, Video Platforms, and with video platforms, video on demand took off.
 
-## AVideo Platform uses BANS a (Broadcast Allocation Node System) that indexes instances of the AVideo Platform into Networks, Stations, Channels, and Programs.
-
+AVideo Platform uses **BANS a (Broadcast Allocation Node System)** that indexes instances of the AVideo Platform into Networks, Stations, Channels, and Programs.
+### Adding content to a Program in AVideo Platform. 
 #### In order to add a media item to a program you have to simply click the add to: link.  Then select a program, if the program does not exist, then create the program then select it.
 
 ![AVideo Programs How-to](https://platform.avideo.com/website/assets/151/images/bans/programs_how-to-1.jpg)
