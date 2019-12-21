@@ -1,7 +1,7 @@
-
-### AVideo Platform uses **BANS a (Broadcast Allocation Node System)** that indexes instances of the AVideo Platform into Networks, Stations, Channels, and Programs.
-
 # AVideo Platform Channel Programs
+### AVideo Platform uses **BANS a (Broadcast Allocation Node System)** that indexes instances of the AVideo Platform into Networks, Stations, Channels, and Programs. In this document we discus Channel Programs
+
+
 ## Broadcast Programming & Background
 With the beginning of scheduled television in 1936, television programming was initially only concerned with filling a few hours each evening – the hours now known as **prime time**. Over time, though, television began to be seen during the day time and late at night, as well on the weekends. As **air time increased**, so did the demand for new material. With the exception of sports television, variety shows became much more important in prime time.
 
