@@ -15,7 +15,7 @@ With the growth of digital platforms and services allowing non-linear, on-demand
 
 The advent of the Internet gave rise to media platforms which in turn increased the use of **Video On Demand** (VOD). And with time-slots no longer the means of distributing live or scheduled programming, a new form of TV networks rose, Video Platforms, and with video platforms, video on demand took off.
 
-**AVideo Platform** is developed to enable each platform to function as a Broadcast Network. AVideo Platform uses BANS a (Broadcast Allocation Node System) that indexes instances of the AVideo Platform into **Networks, Stations, Channels, and Programs**. In this document we discus Channel Programs
+**AVideo Platform** is developed to enable each platform to function as a Broadcast Network. AVideo Platform uses BANS a (Broadcast Allocation Node System) that indexes instances of the AVideo Platform into **Networks, Stations, Channels, and Programs**. In this document we discuss Channel Programs
 
 ### In Avideo Platform all **Channel** content can be indexed in Channel-Programs or Channel-Series.
 
