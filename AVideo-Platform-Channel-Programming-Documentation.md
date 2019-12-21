@@ -10,9 +10,9 @@ The advent of the Internet gave rise to **Video On Demand** (VOD). And with time
 
 > A program (British English: programme), is one or more shows into a program especially if it lacks a narrative structure. 
 
-> A program may be converted into a Series if there is theme or narrative structural relation. 
+> A program may be converted into a **Series** if there is theme or narrative structural relation called **Program-Series** . 
 
-> Shows placed into programs are usually referred to as **episodes** when in series.
+> Shows placed into Program-Series are usually referred to as **episodes** in the series.
 
 ### **AVideo Platform** provides various tools for broadcasters to strategically implement the various programming techniques listed below to help in crease and maintain channel viewership.
 
