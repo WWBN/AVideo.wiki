@@ -1,6 +1,10 @@
 
 # History 
-With the beginning of scheduled television in 1936, television programming was initially only concerned with filling a few hours each evening – the hours now known as prime time. Over time, though, television began to be seen during the day time and late at night, as well on the weekends. As air time increased, so did the demand for new material. With the exception of sports television, variety shows became much more important in prime time.
+With the beginning of scheduled television in 1936, television programming was initially only concerned with filling a few hours each evening – the hours now known as **prime time**. Over time, though, television began to be seen during the day time and late at night, as well on the weekends. As **air time increased**, so did the demand for new material. With the exception of sports television, variety shows became much more important in prime time.
+
+The advent of the Internet gave rise to **Video On Demand** (VOD). With time slots is no longer the means of distributing live or scheduled programming, a new form of TV networks rose, Video Platforms, and with video platforms, video on demand took off.  AVideo Platform uses BANS a (Broadcast Allocation Node System) that indexes networks into Networks, Stations, Channels, and Programs.
+
+The following are methods and techniques utilized in programming.
 
 ## Broadcast programming
 **Broadcast programming** is the practice of organizing and/or ordering (scheduling) of broadcast media shows, typically radio and television, in a daily, weekly, monthly, quarterly or season-long schedule. Modern broadcasters use broadcast automation to regularly change the scheduling of their shows to build an audience for a new show, retain that audience, or compete with other broadcasters' shows. Most broadcast television shows are presented weekly in prime time or daily in other dayparts, though exceptions are not rare.
