@@ -25,7 +25,7 @@ The advent of the Internet gave rise to media platforms which in turn increased 
 
 > A program may be converted into a **Series** if there is theme or narrative structural relation called **Program-Series** . 
 
-> Shows placed into **Program-Series** are usually referred to as **Episodes** in the Series. 
+> Shows placed into a **Program-Series** are usually referred to as **Episodes** in the Series. 
 
 > **Program Shows** or **Series Episodes** can be organized by dragging and moving to the appropriate place in the play order. 
 
