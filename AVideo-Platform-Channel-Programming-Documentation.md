@@ -25,7 +25,7 @@ The advent of the Internet gave rise to media platforms which in turn increased 
 
 > A program may be converted into a **Series** if there is theme or narrative structural relation called **Program-Series** . 
 
-> Shows placed into Program-Series are usually referred to as **episodes** in the series.
+> Shows placed into **Program-Series** are usually referred to as **Episodes** in the Series.
 
 ### Adding content to a Program in AVideo Platform. 
 #### In order to add a media item to a program you have to simply click the add to: link.  Then select a program, if the program does not exist, then create the program then select it.
