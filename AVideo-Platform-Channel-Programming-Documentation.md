@@ -1,8 +1,8 @@
 
 ### AVideo Platform uses **BANS a (Broadcast Allocation Node System)** that indexes instances of the AVideo Platform into Networks, Stations, Channels, and Programs.
 
-# Broadcast programming
-## Background
+# AVideo Platform Channel Programs
+## Broadcast Programming & Background
 With the beginning of scheduled television in 1936, television programming was initially only concerned with filling a few hours each evening – the hours now known as **prime time**. Over time, though, television began to be seen during the day time and late at night, as well on the weekends. As **air time increased**, so did the demand for new material. With the exception of sports television, variety shows became much more important in prime time.
 
 **Broadcast programming** is the practice of organizing and/or ordering (scheduling) of broadcast media shows, typically radio and television, in a daily, weekly, monthly, quarterly or season-long schedule. Modern broadcasters use broadcast automation to regularly change the scheduling of their shows to build an audience for a new show, retain that audience, or compete with other broadcasters' shows. Most broadcast television shows are presented weekly in prime time or daily in other dayparts, though exceptions are not rare.
