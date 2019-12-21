@@ -88,3 +88,5 @@ A broadcaster may temporarily dedicate all or parts of its schedule over a perio
 A show's **time slot** or **place in the schedule** could be crucial to its success or failure (see tentpoling above).
 
 A time slot can affect a program's overall audience; generally, earlier prime time slots have a stronger appeal towards younger audiences and family viewing, while later time slots, such as 10:00 p.m., generally appeal more towards older demographics. Some time slots, colloquially known as "graveyard slots" or "death slots", are prone to having smaller potential audiences (with one such example being Friday nights), or intense competition from high-rated series.
+
+<iframe width="640" height="480" style="max-width: 100%;max-height: 100%;" src="https://avideo.com/plugin/PlayLists/embed.php?playlists_id=146" frameborder="0" allowfullscreen="allowfullscreen" allow="autoplay"></iframe>
