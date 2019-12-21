@@ -6,6 +6,8 @@ The advent of the Internet gave rise to **Video On Demand** (VOD). And with time
 
 ## AVideo Platform uses BANS a (Broadcast Allocation Node System) that indexes instances of the AVideo Platform into Networks, Stations, Channels, and Programs.
 
+#### In order to add a media item to a program you have to have admin rights to it and then simply click the add to: link.  Then select a program, if the program does not exist, then create the program then select it.
+
 ![AVideo Programs How-to](https://platform.avideo.com/website/assets/151/images/bans/programs_how-to-one.jpg)
 
 > In Avideo Platform A Program may be converted into a series.
