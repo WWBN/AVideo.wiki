@@ -37,9 +37,10 @@ AVideo Platform uses **BANS a (Broadcast Allocation Node System)** that indexes 
 1. Click the Delete button to delete the program. (This action cannot be reversed.)
 1. Click the Rename button to rename the program.
 1. Click the globe to make program public.
+
 ### Programming methods and techniques are used to strategically organize programming content to achieve specific results. **AVideo Platform** provides various tools for broadcasters to strategically implement the various programming techniques listed below to help in crease and maintain channel viewership.
 
-#Programming Methods & Strategies
+# Programming Methods & Strategies
 
 ## Block programming
 **Block programming** is the practice of scheduling a group of complementary programs together. Blocks are typically built around specific genres (i.e. a block focusing specifically on sitcoms), target audiences, or other factors. Blocks also allow these programs to be promoted together under blanket brands (such as ABC's "TGIF" lineup and NBC's "Must See TV").
