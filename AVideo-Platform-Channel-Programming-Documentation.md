@@ -45,11 +45,11 @@ https://github.com/WWBN/AVideo/wiki/Indexing-your-AVideo-Platform-instance to le
 1. Click the Rename button to rename the program.
 1. Click the globe to make program public.
 
-#
+# 
 # Programming Methods & Strategies
-#### **AVideo Platform** provides various tools for broadcasters to strategically implement the various programming techniques listed below to help in crease and maintain channel viewership.
+### **AVideo Platform** provides various tools for broadcasters to strategically implement the various programming techniques listed below to help in crease and maintain channel viewership.
 
-
+#### Know Your Audience! Give Them What They Want!
 
 ## Block programming
 **Block programming** is the practice of scheduling a group of complementary programs together. Blocks are typically built around specific genres (i.e. a block focusing specifically on sitcoms), target audiences, or other factors. Blocks also allow these programs to be promoted together under blanket brands (such as ABC's "TGIF" lineup and NBC's "Must See TV").
