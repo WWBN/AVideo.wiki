@@ -26,7 +26,7 @@ With the growth of digital platforms and services allowing non-linear, on-demand
 **Counterprogramming** is the practice of deliberately scheduling programming to attract viewers away from another, major program. Counterprogramming efforts often involve scheduling a contrasting program of a different genre or demographic, targeting viewers who may not be interested in the major program (such as a sporting event, which typically draws a predominantly-male audience, against an awards show that attracts a predominantly-female audience).[10][11] Despite frequently being among the top U.S. television broadcasts of all time, the Super Bowl has had a prominent history of being counterprogrammed in this manner. One of the most prominent examples of this practice was Fox's 1992 airing of a special live episode of In Living Color against the game's halftime show.
 
 ## Dayparting 
-**Dayparting **is the practice of dividing the day into several parts, during each of which a different type of radio programming or television showing appropriate for that time is aired. Daytime television shows are most often geared toward a particular demographic, and what the target audience typically engages in at that time.
+**Dayparting** is the practice of dividing the day into several parts, during each of which a different type of radio programming or television showing appropriate for that time is aired. Daytime television shows are most often geared toward a particular demographic, and what the target audience typically engages in at that time.
 * Sign-on
 * Early morning news
 * Early morning
@@ -46,10 +46,10 @@ With the growth of digital platforms and services allowing non-linear, on-demand
 * Late fringe
 
 ## Hammocking
-**Hammocking **is a technique used by broadcasters whereby an unpopular show is scheduled between two popular shows in the hope that viewers will watch it. Public television uses this as a way of promoting serious but valuable content.
+**Hammocking ** is a technique used by broadcasters whereby an unpopular show is scheduled between two popular shows in the hope that viewers will watch it. Public television uses this as a way of promoting serious but valuable content.
 
 ## Hotswitching
-In **hotswitching**, the showmers eliminate any sort of commercial break when one show ends and another begins; this immediately hooks the audience into watching the next show without a chance to change the television channel between shows.
+In **hotswitching** , the showmers eliminate any sort of commercial break when one show ends and another begins; this immediately hooks the audience into watching the next show without a chance to change the television channel between shows.
 
 ## Season splitting
 **Season splitting** is the practice of broadcasting one season of a series in two parts, with a scheduled break in between. This allows for the second half of the season to be programmed strategically separately from the first.
@@ -58,7 +58,7 @@ In **hotswitching**, the showmers eliminate any sort of commercial break when on
 **Stacking** is a technique used to develop audience flow by grouping together shows with similar appeals to "Sweep" the viewer along from one show to the next.
 
 ## Stripping
-**Stripping **is running a syndicated television series every day of the week. It is commonly restricted to describing the airing of shows which were weekly in their first run; The West Wing could be stripped, but not Jeopardy!, as the latter is already a daily show. Shows that are syndicated in this way generally have to have run for several seasons (the rule of thumb is usually 100 episodes) in order to have enough episodes to run without significant repeats.
+**Stripping ** is running a syndicated television series every day of the week. It is commonly restricted to describing the airing of shows which were weekly in their first run; The West Wing could be stripped, but not Jeopardy!, as the latter is already a daily show. Shows that are syndicated in this way generally have to have run for several seasons (the rule of thumb is usually 100 episodes) in order to have enough episodes to run without significant repeats.
 
 ## Tentpoling
 **Tentpoling** or tent pole programming, the programmers bank on a well-known series having so much audience appeal that they can place two unknown series on either side, and it is the strength of the central show that will draw viewers to the two other shows.
@@ -69,4 +69,4 @@ A broadcaster may temporarily dedicate all or parts of its schedule over a perio
 ## Time slot	
 A show's **time slot** or **place in the schedule** could be crucial to its success or failure (see tentpoling above).
 
-A time slot can affect a program's overall audience; generally, earlier prime time slots have a stronger appeal towards younger audiences and family viewing, while later time slots, such as 10:00 p.m., generally appeal more towards older demographics. Some time slots, colloquially known as "graveyard slots" or "death slots", are prone to having smaller potential audiences (with one such example being Friday nights),[26] or intense competition from high-rated series.
+A time slot can affect a program's overall audience; generally, earlier prime time slots have a stronger appeal towards younger audiences and family viewing, while later time slots, such as 10:00 p.m., generally appeal more towards older demographics. Some time slots, colloquially known as "graveyard slots" or "death slots", are prone to having smaller potential audiences (with one such example being Friday nights), or intense competition from high-rated series.
