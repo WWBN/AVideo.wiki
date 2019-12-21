@@ -16,6 +16,8 @@ The advent of the Internet gave rise to **Video On Demand** (VOD). And with time
 
 > Shows placed into Program-Series are usually referred to as **episodes** in the series.
 
+![AVideo Programs How-to](https://platform.avideo.com/website/assets/151/images/bans/programs_how-to-two.jpg)
+
 ### **AVideo Platform** provides various tools for broadcasters to strategically implement the various programming techniques listed below to help in crease and maintain channel viewership.
 
 #### The following are AVideo Platform programming methods and techniques.
