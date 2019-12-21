@@ -1,10 +1,12 @@
 <img src="http://platform.avideo.com/website/assets/151/images/logo.png"/>
 
+### A Video Platform
+AVideo Platform is an audio and video platform for easy media surfing, streaming, and sharing. AVideo is a generic term that means absolutely nothing, or anything video. Since it doesn't mean anything the brand simply is identifiable with a Platform that does Audio and Video or simply "A Video Platform". 
+
 #### About the re-brand.
 In some plugins, forks, versions, modules, APIs, documentation, file names, there may be or have been reference to <a href="https://youphp.tube/" target="_blank">youphptube</a>, <a href="https://youphp.tube/plugins/" target="_blank">youphp.tube</a>, searchtube, adtube, showtube.  <a href="//wwbn.com">WWBN</a> owns <a href="//searchtube.com">SearchTube</a>, AdTube, ShowTube, <a href="//avideo.com">AVideo</a>, WWBN among other trademarks. All other trademarks referred to in any files, documents, wikis, plugins, code, modules, apis, integrations, technologies, links belong to their respective owners.
 
-### A Video Platform
-AVideo is a generic term that means absolutely nothing, or anything video. Since it doesn't mean anything the brand simply is identifiable with a Platform that does Audio and Video or simply "A Video Platform". 
+
 
 
 When we say a clone we mean an instance of AVideo Platform. AVideo is a registered trademark owned by WWBN (World Wide Broadcast Network, Inc.) and is freely distributable with any AVideo products provided by WWBN, and its permitted use is granted with GNU-GPL, CDDL open source licenses. <a href="https://platform.avideo.com/AVideo_OpenSource#OSAV">Open-Source License can be viewed in this link.</a>
