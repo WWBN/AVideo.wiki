@@ -48,7 +48,7 @@ With the growth of digital platforms and services allowing non-linear, on-demand
 * Late fringe
 
 ## Hammocking
-**Hammocking ** is a technique used by broadcasters whereby an unpopular show is scheduled between two popular shows in the hope that viewers will watch it. Public television uses this as a way of promoting serious but valuable content.
+**Hammocking** is a technique used by broadcasters whereby an unpopular show is scheduled between two popular shows in the hope that viewers will watch it. Public television uses this as a way of promoting serious but valuable content.
 
 ## Hotswitching
 In **hotswitching** , the showmers eliminate any sort of commercial break when one show ends and another begins; this immediately hooks the audience into watching the next show without a chance to change the television channel between shows.
@@ -60,7 +60,7 @@ In **hotswitching** , the showmers eliminate any sort of commercial break when o
 **Stacking** is a technique used to develop audience flow by grouping together shows with similar appeals to "Sweep" the viewer along from one show to the next.
 
 ## Stripping
-**Stripping ** is running a syndicated television series every day of the week. It is commonly restricted to describing the airing of shows which were weekly in their first run; The West Wing could be stripped, but not Jeopardy!, as the latter is already a daily show. Shows that are syndicated in this way generally have to have run for several seasons (the rule of thumb is usually 100 episodes) in order to have enough episodes to run without significant repeats.
+**Stripping** is running a syndicated television series every day of the week. It is commonly restricted to describing the airing of shows which were weekly in their first run; The West Wing could be stripped, but not Jeopardy!, as the latter is already a daily show. Shows that are syndicated in this way generally have to have run for several seasons (the rule of thumb is usually 100 episodes) in order to have enough episodes to run without significant repeats.
 
 ## Tentpoling
 **Tentpoling** or tent pole programming, the programmers bank on a well-known series having so much audience appeal that they can place two unknown series on either side, and it is the strength of the central show that will draw viewers to the two other shows.
