@@ -9,7 +9,7 @@ With the beginning of scheduled television in 1936, television programming was i
 
 At a micro level, scheduling is the minute planning of the transmission; what to broadcast and when, ensuring an adequate or maximum utilization of airtime. 
 
-> **Television scheduling strategies are employed to give shows the best possible chance of attracting and retaining an audience.** They are used to deliver shows to audiences when they are most likely to want to watch them and deliver audiences to advertisers in the composition that makes their advertising most likely to be effective.
+> **Television scheduling strategies are employed to give shows the best possible chance of attracting and retaining an audience.** They are used to deliver shows to audiences in a programming format that engages them when they are most likely to want to watch them and deliver audiences to advertisers in the composition that makes their advertising most likely to be effective.
 
 With the growth of digital platforms and services allowing non-linear, on-demand access to television content, this approach to broadcasting has since been referred to using the retronym linear (such as linear television and linear channels).
 
