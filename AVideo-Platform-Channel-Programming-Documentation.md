@@ -17,7 +17,7 @@ The advent of the Internet gave rise to media platforms which in turn increased 
 
 **AVideo Platform** is developed to enable each platform to function as a Broadcast Network. AVideo Platform uses BANS a (Broadcast Allocation Node System) that indexes instances of the AVideo Platform into **Networks, Stations, Channels, and Programs**. In this document we discus Channel Programs
 
-## In Avideo Platform all **Channel** content can be indexed in Channel-Programs or Channel-Series.
+### In Avideo Platform all **Channel** content can be indexed in Channel-Programs or Channel-Series.
 
 > In Avideo Platform a **Program** may be converted into a **Series**.
 
