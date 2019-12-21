@@ -21,7 +21,11 @@ The advent of the Internet gave rise to **Video On Demand** (VOD). And with time
 #### Once your program begins to take shape you can convert it into a series by clicking the series button. Items in a program series are usually referred to as episodes of the series.
 
 ![AVideo Programs How-to](https://platform.avideo.com/website/assets/151/images/bans/programs_how-to-two.jpg)
-
+1. By clicking the Program Embed code, you can copy the embed code and display your program on any webpage.
+1. Click the series button and enter the required fields to convert the program into a Program-Series.
+1. Click the deleye button to dlete the program. (This action cannot be reversed.
+1. Click the Rename button to rename the program
+1. Click the globe to make program public.
 ### Programming methods and techniques are used to strategically organize programming content to achieve specific results. **AVideo Platform** provides various tools for broadcasters to strategically implement the various programming techniques listed below to help in crease and maintain channel viewership.
 
 ## Broadcast programming
