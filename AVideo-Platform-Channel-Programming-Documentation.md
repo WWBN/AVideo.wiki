@@ -1,5 +1,5 @@
 # AVideo Platform Channel Programs
-## Good Programming Enables you to Engage & Captivate Audiences! 
+## Programming Enables you to Engage & Captivate Audiences! 
 ### AVideo Platform uses **BANS a (Broadcast Allocation Node System)** that indexes instances of the AVideo Platform into Networks, Stations, Channels, and Programs. In this document we discus Channel Programs. Know Your Audience! Give Them What They Want! 
 
 
