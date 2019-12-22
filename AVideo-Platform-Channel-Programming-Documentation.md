@@ -47,7 +47,7 @@ https://github.com/WWBN/AVideo/wiki/Indexing-your-AVideo-Platform-instance to le
 1. Click the globe to make program public.
 
 # 
-# Programming Methods & Strategies
+# Programming Ideas, Methods & Strategies
 ### **AVideo Platform** provides various tools for broadcasters to strategically implement the various programming techniques listed below to help in crease and maintain channel viewership.
 
 ## Block programming
