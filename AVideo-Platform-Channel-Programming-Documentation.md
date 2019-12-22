@@ -22,9 +22,9 @@ https://github.com/WWBN/AVideo/wiki/Indexing-your-AVideo-Platform-instance to le
 
 ### In Avideo Platform all **Channel** content can be indexed in Channel-Programs or Channel-Series.
 
-> In Avideo Platform a **Program** may be converted into a **Series**.
-
 > A program (British English: programme), is one or more shows into a program especially if it lacks a narrative structure. 
+
+> In Avideo Platform a **Program** may be converted into a **Series**.
 
 > A program may be converted into a **Series** if there is theme or narrative structural relation called **Program-Series** . 
 
