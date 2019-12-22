@@ -54,7 +54,7 @@ https://github.com/WWBN/AVideo/wiki/Indexing-your-AVideo-Platform-instance to le
 **Block programming** is the practice of scheduling a group of complementary programs together. Blocks are typically built around specific genres (i.e. a block focusing specifically on sitcoms), target audiences, or other factors. Blocks also allow these programs to be promoted together under blanket brands (such as ABC's "TGIF" lineup and NBC's "Must See TV").
 
 ## Bridging
-**Bridging** is the practice of discouraging the audience from changing channels during the "junctions" between specific programs. This can be done, primarily, by airing promos for the next program near the end of the preceding program, such as during its credits.
+**Bridging** is the practice of discouraging the audience from changing channels during the "junctions" between specific shows or episodes. This can be done, primarily, by airing promos for the next program near the end of the preceding show or episode, such as during its credits.
 
 ## Crossprogramming
 **Crossprogramming** involves the interconnection of two shows. This is achieved by extending a storyline over two episodes of two different shows.
