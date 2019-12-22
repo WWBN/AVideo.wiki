@@ -6,8 +6,8 @@ At least as of today, April 2017, they are not charging anything to give us a Li
 
 To start our project you will need an account on https://aws.amazon.com/
 
-Details to create a virtual machine that you use to host YouPHPTube you can find here: https://aws.amazon.com/getting-started/tutorials/launch-a-virtual-machine/
+Details to create a virtual machine that you use to host AVideo Platform you can find here: https://aws.amazon.com/getting-started/tutorials/launch-a-virtual-machine/
 
-Details to install YouPHPTube you can find here: https://github.com/DanielnetoDotCom/YouPHPTube/wiki/How-to-install-LAMP,--FFMPEG-and-Git-on-a-fresh-Ubuntu-16.x
+Details to install AVideo Platform you can find here: https://github.com/WWBN/AVideo/wiki/How-to-install-LAMP,--FFMPEG-and-Git-on-a-fresh-Ubuntu-16.x
 
-But we will not let you like that... To help you step by step to create your free server media sharing we did a [Video Tutorial](http://tutorials.youphptube.com/video/create-a-web-server-video-sharing-for-free-in-10-minutes).
+But we will not let you like that... To help you step by step to create your free server media sharing we did a [Video Tutorial](http://tutorials.avideo.com/video/create-a-web-server-video-sharing-for-free-in-10-minutes).
