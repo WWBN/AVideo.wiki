@@ -1,1 +1,1 @@
-<a href="https://platform.avideo.com">AVideo Platform Official Website</a>  |  <a href="https://wwbn.com/Solutions">WWBN Solutions</a>
+<a href="https://platform.avideo.com">AVideo Platform Official Website</a>  |  <a href="https://wwbn.com/Solutions">WWBN Solutions</a> | <a href="https://twitter.com/avideoplatform" taget="_blank">Twitter</a> | <a href="https://facebook.com/avideo/" taget="_blank">Facebook</a>
