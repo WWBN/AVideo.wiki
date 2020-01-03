@@ -24,6 +24,6 @@ With this plugin you can setup an external server (With FTP) and host your video
 
 Those services offer unlimited storage, both are different technologies, and you can find different providers with different prices 
 
-* 5. For S3 details please check here: https://github.com/WWBN/AVideo/wiki/Use-AWS-S3-on-AVideo-Platform
+5. For S3 details please check here: https://github.com/WWBN/AVideo/wiki/Use-AWS-S3-on-AVideo-Platform
 
-* 6. For B2 details please check here: https://github.com/WWBN/AVideo/wiki/BackBlaze-B2-plugin
+6. For B2 details please check here: https://github.com/WWBN/AVideo/wiki/BackBlaze-B2-plugin
