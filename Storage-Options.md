@@ -1,4 +1,4 @@
-For AVideo we have 5 different options for storage.
+For AVideo we have 6 different options for storage.
 
 # In the same server
 
@@ -20,10 +20,10 @@ This is our Storage platform https://github.com/WWBN/AVideo-Storage, with this s
 
 With this plugin you can setup an external server (With FTP) and host your videos there, the requirements for this option are that you will need an FTP service and a web server running on it. 
 
-## 5. S3 and B2 Services
+## 5/6. S3 and B2 Services
 
 Those services offer unlimited storage, both are different technologies, and you can find different providers with different prices 
 
-* For S3 details please check here: https://github.com/WWBN/AVideo/wiki/Use-AWS-S3-on-AVideo-Platform
+* 5. For S3 details please check here: https://github.com/WWBN/AVideo/wiki/Use-AWS-S3-on-AVideo-Platform
 
-* For B2 details please check here: https://github.com/WWBN/AVideo/wiki/BackBlaze-B2-plugin
+* 6. For B2 details please check here: https://github.com/WWBN/AVideo/wiki/BackBlaze-B2-plugin
