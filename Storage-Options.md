@@ -20,9 +20,20 @@ This is our Storage platform https://github.com/WWBN/AVideo-Storage, with this s
 
 With this plugin you can setup an external server (With FTP) and host your videos there, the requirements for this option are that you will need an FTP service and a web server running on it. 
 
-## 5/6. S3 and B2 Services
+## 5. S3 Services
 
-Those services offer unlimited storage, both are different technologies, and you can find different providers with different prices 
+This service offers unlimited storage, and you can find different providers with different prices 
+The main provider is Amazon, but you can find a big amount of S3 compatible companies.
+
+the may one that I know are 
+
+[AWS](https://aws.amazon.com/s3/)
+[Digital Ocean](https://www.digitalocean.com/community/tools/backupsheep)
+[Wasabi](https://wasabi.com/)
+[Min.io](https://min.io/)
+[Dreamhost](https://www.dreamhost.com/cloud/storage/)
+[Cloudian](https://cloudian.com/blog/s3-compatible-storage/)
+[Scality](https://www.scality.com/topics/what-is-s3-compatible-storage/)
 
 5. For S3 details please check here: https://github.com/WWBN/AVideo/wiki/Use-AWS-S3-on-AVideo-Platform
 
