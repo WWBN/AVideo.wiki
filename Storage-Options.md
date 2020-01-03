@@ -2,12 +2,28 @@ For AVideo we have different options for storage.
 
 # In the same server
 
-the more basic one is to store the videos on the same server where you have your platform installed. The videos will be stored inside the videos directory, also the image files and subtitles.
+## In the same drive 
 
-# In a single or multiple separated servers
+The more basic one is to store the videos on the same server where you have your platform installed. The videos will be stored inside the videos directory, also the image files and subtitles.
 
-For this, we use our Storage platform https://github.com/WWBN/AVideo-Storage, with this solution you will need to get extra servers, for storage only. the main advantage of this is because you can have servers spread over the world and use their bandwidth to feed the viewers
+## In a different drive
 
-https://github.com/WWBN/AVideo/wiki/Can-I-store-my-videos-in-another-location%3F
+You can try to store your videos in an extra drive attached to your server. check this link for more instructions: https://github.com/WWBN/AVideo/wiki/Can-I-store-my-videos-in-another-location%3F
 
-# In a single or multiple separated servers
+# Separated (External) servers
+
+## YPTStorage
+
+This is our Storage platform https://github.com/WWBN/AVideo-Storage, with this solution you will need to get extra servers, for storage only. the main advantage of this is because you can have servers spread over the world and use their bandwidth to feed the viewers, check this scenario to have a clear understanding of what we offer: https://github.com/WWBN/AVideo-Storage/wiki/Scenario-Description
+
+## FTP Server
+
+With this plugin you can setup an external server (With FTP) and host your videos there, the requirements for this option are that you will need an FTP service and a web server running on it. 
+
+## S3 and B2 Services
+
+Those services offer unlimited storage, both are different technologies, and you can find different providers with different prices 
+
+* For S3 details please check here: https://github.com/WWBN/AVideo/wiki/Use-AWS-S3-on-AVideo-Platform
+
+* For B2 details please check here: https://github.com/WWBN/AVideo/wiki/BackBlaze-B2-plugin
