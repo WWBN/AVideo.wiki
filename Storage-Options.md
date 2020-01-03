@@ -27,13 +27,13 @@ The main provider is Amazon, but you can find a big amount of S3 compatible comp
 
 the may one that I know are 
 
-[AWS](https://aws.amazon.com/s3/)
-[Digital Ocean](https://www.digitalocean.com/community/tools/backupsheep)
-[Wasabi](https://wasabi.com/)
-[Min.io](https://min.io/)
-[Dreamhost](https://www.dreamhost.com/cloud/storage/)
-[Cloudian](https://cloudian.com/blog/s3-compatible-storage/)
-[Scality](https://www.scality.com/topics/what-is-s3-compatible-storage/)
+* [AWS](https://aws.amazon.com/s3/)
+* [Digital Ocean](https://www.digitalocean.com/community/tools/backupsheep)
+* [Wasabi](https://wasabi.com/)
+* [Min.io](https://min.io/)
+* [Dreamhost](https://www.dreamhost.com/cloud/storage/)
+* [Cloudian](https://cloudian.com/blog/s3-compatible-storage/)
+* [Scality](https://www.scality.com/topics/what-is-s3-compatible-storage/)
 
 5. For S3 details please check here: https://github.com/WWBN/AVideo/wiki/Use-AWS-S3-on-AVideo-Platform
 
