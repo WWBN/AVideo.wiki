@@ -39,6 +39,6 @@ For S3 details please check here: https://github.com/WWBN/AVideo/wiki/Use-AWS-S3
 
 ## 6. B2 Services
 
-www.backblaze.com. Backblaze is a data storage provider. It offers two products: B2 Cloud Storage - An object storage service similar to Amazon's S3. Computer Backup - An online backup tool that allows Windows and macOS users to back up their data to offsite data centers.
+www.backblaze.com. Backblaze is a data storage provider. It offers B2 Cloud Storage - An object storage service similar to Amazon's S3. 
 
 For B2 details please check here: https://github.com/WWBN/AVideo/wiki/BackBlaze-B2-plugin
