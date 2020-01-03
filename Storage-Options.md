@@ -12,7 +12,7 @@ You can try to store your videos in an extra drive attached to your server. chec
 
 # Separated (External) servers
 
-## 3. YPTStorage
+## 3. AVideo-Storage
 
 This is our Storage platform https://github.com/WWBN/AVideo-Storage, with this solution you will need to have one or more extra servers. the main advantage of this is because you can have servers spread over the world and use their bandwidth to feed the viewers.
 
