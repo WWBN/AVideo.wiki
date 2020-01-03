@@ -25,11 +25,11 @@ With this plugin you can setup an external server (With FTP) and host your video
 This service offers unlimited storage, and you can find different providers with different prices 
 The main provider is Amazon, but you can find a big amount of S3 compatible companies.
 
-the may one that I know are 
+Here some companies that provide this service, I am sure you can find more on google.
 
 * [AWS](https://aws.amazon.com/s3/)
-* [Digital Ocean](https://www.digitalocean.com/community/tools/backupsheep)
 * [Wasabi](https://wasabi.com/)
+* [Digital Ocean](https://www.digitalocean.com/community/tools/backupsheep)
 * [Min.io](https://min.io/)
 * [Dreamhost](https://www.dreamhost.com/cloud/storage/)
 * [Cloudian](https://cloudian.com/blog/s3-compatible-storage/)
