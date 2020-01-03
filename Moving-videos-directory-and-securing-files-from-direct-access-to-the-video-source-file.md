@@ -28,10 +28,10 @@ This is necessary for secure files and configuration assistant
 
     sudo nano /etc/apache2/apache2.conf
 
-    <Directory /var/www/YouPHPTube/>
+    <Directory /var/www/html/YouPHPTube/>
         Options Indexes FollowSymLinks
         XSendFile on
-        XSendFilePath /var/www/YouPHPTube/
+        XSendFilePath /var/www/html/YouPHPTube/
         AllowOverride All
         Require all granted
         Order Allow,Deny
@@ -40,7 +40,7 @@ This is necessary for secure files and configuration assistant
 
 ## Uncomment your .htaccess file
 
-    sudo nano /var/www/YouPHPTube/.htaccess
+    sudo nano /var/www/html/YouPHPTube/.htaccess
 
     <IfModule mod_xsendfile.c>
         RewriteRule    ^videos/([A-Za-z0-9-_.]+)$ view/xsendfile.php?file=$1    [NC,L]
