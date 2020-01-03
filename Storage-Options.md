@@ -14,7 +14,7 @@ You can try to store your videos in an extra drive attached to your server. chec
 
 ## 3. YPTStorage
 
-This is our Storage platform https://github.com/WWBN/AVideo-Storage, with this solution you will need to get extra servers, for storage only. the main advantage of this is because you can have servers spread over the world and use their bandwidth to feed the viewers, check this scenario to have a clear understanding of what we offer: https://github.com/WWBN/AVideo-Storage/wiki/Scenario-Description
+This is our Storage platform https://github.com/WWBN/AVideo-Storage, with this solution you will need to have one or more extra servers. the main advantage of this is because you can have servers spread over the world and use their bandwidth to feed the viewers, check this scenario to have a clear understanding of what we offer: https://github.com/WWBN/AVideo-Storage/wiki/Scenario-Description
 
 ## 4. FTP Server
 
