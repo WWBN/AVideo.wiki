@@ -35,3 +35,24 @@ For iOS notifications, I follow [this tutorial](https://documentation.onesignal.
 ### Important, do not forget to upload the OneSiganl SDK to your site root if you select full https
 
 You will need to download the OneSignal SDK files and upload them to the top-level root of your site directory.
+
+### Webhooks
+
+We offer a webhook to notify new videos and we will send the following fields
+
+| Column | Value |
+|---|---|
+| id | Primary key of the video  |
+| title | Video Title  |
+| clean_title | Clean Video Title (URL)  |
+| description | Video Description  |
+| status | Video Status [a, i, u]  |
+| created |  Video Date of creation |
+| users_id | User Id  |
+| categories_id |  Category Id |
+| filename | Video File name used to host  |
+| duration | Video duration  |
+| type | [Video, audio, embed]  |
+| imagesJson | A JSON with the images for the video  |
+| url |  The video Streamer URL  |
+| urlEmbed | The Video Streamer URL for embed  |
