@@ -52,7 +52,7 @@ We offer a webhook to notify new videos and we will send the following fields
 | categories_id |  Category Id |
 | filename | Video File name used to host  |
 | duration | Video duration  |
-| type | [Video, audio, embed]  |
+| type | [video, audio, embed]  |
 | imagesJson | A JSON with the images for the video  |
 | url |  The video Streamer URL  |
 | urlEmbed | The Video Streamer URL for embed  |
