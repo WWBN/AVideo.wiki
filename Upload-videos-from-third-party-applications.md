@@ -12,7 +12,7 @@ https://demo.avideo.com/objects/encryptPass.json.php?pass=123
 
 We will use the [Mobile Plugin Upload File](https://github.com/WWBN/AVideo/blob/master/plugin/MobileManager/upload.php) to receive the file, you will need to upload your video to the URL 
 
-`yourSite+'plugin/MobileManager/upload.php?user='+ this.user.login + '&pass=' + this.user.encryptedPassword+`
+`yourSite+'plugin/MobileManager/upload.php?user='+ this.user.login + '&pass=' + this.user.encryptedPassword`
 
 For example, to upload to the demo site on the Admin profile, your URL will be 
  
