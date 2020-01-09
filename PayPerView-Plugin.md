@@ -1,3 +1,23 @@
 With The Pay-per-view (PPV) plugin you can let your users purchase exclusively contents for a certain amount of time.
 
-you can define the price and how long it will takes to expire
+you can define the price and how long it will take to expire
+
+# The plugin options
+
+## allowFreePlayWithAds
+
+You can have free videos and make money with ads, for this check the option allowFreePlayWithAds what means if you try to play a video with a PPV active, the video will play, but with ads. If the user wants to remove the add, he will need to purchase the PPV plan.
+
+## usersCanSetPPV
+
+Your Users can set up PPV for their own videos with the option usersCanSetPPV. They will need to add their Stripe account and the money will go directly to them. For now, is not possible to get a cut from the payment to the site owner.
+
+The options below are good if you want to make all your site PPV, without any free video.
+
+## onlyPlayVideosWithPayPerViewActive
+
+If you check the option onlyPlayVideosWithPayPerViewActive videos that do not have PPV active will not play, they will be displayed on the first page, but will not be possible to play
+
+## onlyShowVideosWithPayPerViewActive
+
+If you check the option onlyShowVideosWithPayPerViewActive that does not have PPV active will not appear on the main page.
