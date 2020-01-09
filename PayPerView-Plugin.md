@@ -32,4 +32,4 @@ Click on the **PPV Plans** Tab, and create or edit plans for your PPV
 
 ### Select the videos that will charge for PPV
 
-Once you already have a PPV plan, you can refresh your page, go to the **PPV Videos** tab and you will see a list with all your videos. just click on the checkbox X plan that you want to activate and then click on the save button.
+Once you already have a PPV plan, you can refresh your page, go to the **PPV Videos** tab and you will see a list with all your videos. just click on the **checkbox X plan** that you want to activate and then click on the save button.
