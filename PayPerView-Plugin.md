@@ -12,7 +12,7 @@ You can have free videos and make money with ads, for this check the option allo
 
 Your Users can set up PPV for their own videos with the option usersCanSetPPV. They will need to add their Stripe account and the money will go directly to them. For now, is not possible to get a cut from the payment to the site owner.
 
-##The options below are good if you want to make all your site PPV, without any free video.
+## The options below are good if you want to make all your site PPV, without any free video.
 
 ### onlyPlayVideosWithPayPerViewActive
 
