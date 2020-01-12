@@ -34,3 +34,7 @@ so, if you are using HTML you should have a form like this ...
 You can find the encryptPassword function here https://github.com/WWBN/AVideo/blob/ec87a31ff71c22d22079d15ab0f64a95bb6860de/objects/functions.php#L1147
 
 **You also can send GET or POST variables to it with the following values: title, description, and categories_id**
+
+## Webhooks
+
+You can get notified for the new video uploads with the Webhook in the Notification plugin, Check <a href="https://github.com/WWBN/AVideo/wiki/Notifications-Plugin#webhooks" target="_blank">here</a> for more details
