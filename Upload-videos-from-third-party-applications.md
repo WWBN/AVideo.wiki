@@ -37,4 +37,4 @@ You can find the encryptPassword function here https://github.com/WWBN/AVideo/bl
 
 ## Webhooks
 
-You can get notified for the new video uploads with the Webhook in the Notification plugin, Check <a href="https://github.com/WWBN/AVideo/wiki/Notifications-Plugin#webhooks" target="_blank">here</a> for more details
+You can get notified for the new video uploads with the Webhook in the [Notification plugin](https://github.com/WWBN/AVideo/wiki/Notifications-Plugin), Check <a href="https://github.com/WWBN/AVideo/wiki/Notifications-Plugin#webhooks" target="_blank">here</a> for more details
