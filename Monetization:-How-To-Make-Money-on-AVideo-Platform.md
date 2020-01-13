@@ -57,3 +57,9 @@ We make our best to avoid fake views or views farms, check [here how the views c
 ### Required plugins
 * [MonetizeUsers](https://github.com/WWBN/Avideo/wiki/MonetizeUsers-Plugin) 
 * [YPTWallet](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage) 
+
+
+## Use the AD_Overlay plugin per user
+
+Now you can select the option allowUserAds, with this each user will be able to add their own ad code.
+Check the complete tutorial [here](https://github.com/WWBN/AVideo/wiki/AD_Overlay-Plugin)
