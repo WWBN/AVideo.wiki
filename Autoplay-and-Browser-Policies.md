@@ -10,7 +10,7 @@ However, you can change the behavior of the player. but it needs to be done in e
 2. When the browser **allows autoplay**: Video plays automatically with sound.
 3. When the browser **prohibits autoplay**: The browser prevents the video from playing, the video will not play until user interaction.
 
-*. Chrome: https://developers.google.com/web/updates/2017/09/autoplay-policy-changes
-*. Safari: https://support.apple.com/guide/safari/ibrw29c6ecf8/mac
-*. Firefox: https://support.mozilla.org/en-US/kb/block-autoplay
+* Chrome: https://developers.google.com/web/updates/2017/09/autoplay-policy-changes
+* Safari: https://support.apple.com/guide/safari/ibrw29c6ecf8/mac
+* Firefox: https://support.mozilla.org/en-US/kb/block-autoplay
 
