@@ -6,7 +6,11 @@ Our solution at the moment is as follows: When loading the page with a player, w
 
 However, you can change the behavior of the player. but it needs to be done in each of the browsers (client). The options are as follows:
 
-1. When the browser does not allow automatic playback with sound: The volume is forced to mute and the video plays without sound.
-2. When the browser allows autoplay: Video plays automatically with sound.
-3. When the browser prohibits autoplay: The browser prevents the video from playing, the video will not play until user interaction.
+1. When the browser **does not allow autoplay** with sound: The volume is forced to mute and the video plays without sound.
+2. When the browser **allows autoplay**: Video plays automatically with sound.
+3. When the browser **prohibits autoplay**: The browser prevents the video from playing, the video will not play until user interaction.
+
+*. Chrome: https://developers.google.com/web/updates/2017/09/autoplay-policy-changes
+*. Safari: https://support.apple.com/guide/safari/ibrw29c6ecf8/mac
+*. Firefox: https://support.mozilla.org/en-US/kb/block-autoplay
 
