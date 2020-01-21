@@ -1,3 +1,5 @@
+This requires Streamer version 8.3
+
 Make sure the **CustomizeUser** plugin is enabled.
 
 In the **CustomizeUser** plugin you must make sure the option **userCanProtectVideosWithPassword** is checked.
