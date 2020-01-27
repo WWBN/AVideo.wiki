@@ -38,3 +38,9 @@ So you have 2 options to submit a Like to a video:
 
 2. (Encoded) https://demo.youphptube.com/plugin/API/get.json.php?APIName=signIn&user=admin&pass=f321d14cdeeb7cded7489f504fa8862b&encodedPass=true
 
+# Upload Video
+
+You can also submit videos from third parties apps to the Streamer, so the Streamer will manage all Security and permissions and send it to the encoder.
+
+We prepare a guide to show you how to do it. https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications
+
