@@ -18,6 +18,7 @@ When a user request a withdraw, the requested balance is automatic removed from 
 
 If the Admin set this history log to Cancel the credit will be refund to the user, otherwise the credit goes to the admin wallet.
 
+**IMPORTANT: We do not have the payment gateway withdraw implemented yet. the withdraw to paypal or stripe is NOT automatic, you must do it manually.**
 
 # Configuration Options
 
