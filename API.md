@@ -1,4 +1,4 @@
-We build an application program interface (API) for YouPHPTube, it is a set of routines, protocols, and tools for third-party applications.
+We build an application program interface (API) for AVideo, it is a set of routines, protocols, and tools for third-party applications.
 
 For example, we use our API plugin in our mobile application, which means you also can develop any other application using the same API
 
