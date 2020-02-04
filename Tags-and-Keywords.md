@@ -16,6 +16,11 @@ HTML5 introduced a method to let web designers take control over the viewport (t
 
 There is the Customize plugin, where you can change the **About** Page, the **Footer** and The **Description** Metatag
 
+## The Videos Tags Plugin
+
+A tag is a keyword that you are adding to your video. These keywords describe and highlight the content that is in your video. Check this to use our tags: https://github.com/WWBN/AVideo/wiki/VideoTags-Plugin
+
+
 ## Extra metatags
 
 Also you can add custom tags on the Configuration menu.
@@ -32,7 +37,3 @@ You can add your head codes on that space. below you can find some usable tags t
 #### Example 2 - Define the author of a page:
 
 `<meta name="author" content="Daniel Neto">`
-
-## The Videos Tags Plugin
-
-A tag is a keyword that you are adding to your video. These keywords describe and highlight the content that is in your video. Check this to use our tags: https://github.com/WWBN/AVideo/wiki/VideoTags-Plugin
