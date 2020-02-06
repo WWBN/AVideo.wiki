@@ -1,4 +1,6 @@
-With this plugin you can add a Custom Agreement on Sign Up Screen
+With this plugin you can add a Custom Agreement on Sign Up Screen. 
+
+A Terms and Conditions agreement or a Privacy Policy are legally binding agreements between you (the company, mobile app developer, website owner, e-commerce store owner, etc.) and the people using your website, app, service, etc.
 
 It is important for your site make clear a negotiated and typically legally binding arrangement between parties as to a course of action.
 
