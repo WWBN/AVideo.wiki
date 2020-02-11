@@ -1,4 +1,5 @@
-# What designs options do I have?
+# AVideo Platform Template and Design
+## What designs options do I have?
 
 We currently have:
 
