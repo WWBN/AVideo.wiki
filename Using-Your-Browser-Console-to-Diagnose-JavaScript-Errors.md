@@ -15,9 +15,9 @@ Normally, you activate debugging in your browser with **F12**, and select "Conso
 1. Finally, select "Web Console".
 
 ### Edge
-Open the browser.
-From the menu, select "Developer Tools".
-Finally, select "Console".
+1. Open the browser.
+1. From the menu, select "Developer Tools".
+1. Finally, select "Console".
 
 ### Opera
 1. Open the browser.
