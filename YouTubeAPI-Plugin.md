@@ -6,5 +6,5 @@ In the [library panel](https://console.developers.google.com/apis/library), sear
 
 In the [credentials panel](https://console.developers.google.com/apis/credentials), create two credentials:
 
-1. Create an API key You will use the API key to make API requests that do not require user authorization. For example, you do not need user authorization to retrieve information about a public YouTube channel.
-1. Create an OAuth 2.0 client ID Set the application type to Other. You need to use OAuth 2.0 credentials for requests that require user authorization. For example, you need user authorization to retrieve information about the currently authenticated user's YouTube channel.
+1. **Create an API key** You will use the API key to make API requests that do not require user authorization. For example, you do not need user authorization to retrieve information about a public YouTube channel.
+1. **Create an OAuth 2.0 client ID** Set the application type to Other. You need to use OAuth 2.0 credentials for requests that require user authorization. For example, you need user authorization to retrieve information about the currently authenticated user's YouTube channel.
