@@ -3,6 +3,7 @@
 > On streamer version 8.6 and encoder 3.1 you probably can use any CDN in the whole URL.
 > the upload limit is not an issue anymore as long as the videos are transferred in chunks
 
+# For older versions 
 
 This tutorial will describe how we set up the CDN (Cloudflare https://www.cloudflare.com/) to our videos.
 
