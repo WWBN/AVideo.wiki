@@ -1,12 +1,3 @@
-# UPDATE on 2020-03-19
-
-> On streamer version 8.6 and encoder 3.1 you probably can use any CDN in the whole URL.
-> the upload limit is not an issue anymore as long as the videos are transferred in chunks
-
-# For older versions 
-
-This tutorial will describe how we set up the CDN (Cloudflare https://www.cloudflare.com/) to our videos.
-
 # Why use a CDN?
 
 To minimize the distance between the visitors and your website’s server, a CDN stores a cached version of its content in multiple geographical locations, the benefits of the use of a CDN are:
@@ -16,6 +7,15 @@ To minimize the distance between the visitors and your website’s server, a CDN
 * Minimizes risk of traffic spikes at point of origin, ensuring site stability
 * Decreases infrastructure costs due to traffic offloading (less load on origin)
 * Better site performance
+
+# UPDATE on 2020-03-19
+
+> On streamer version 8.6 and encoder 3.1 you probably can use any CDN in the whole URL.
+> the upload limit is not an issue anymore as long as the videos are transferred in chunks
+
+# For older versions 
+
+This tutorial will describe how we set up the CDN (Cloudflare https://www.cloudflare.com/) to our videos.
 
 # Why can't we use CDN direct into my AVideo Platform site?
 
