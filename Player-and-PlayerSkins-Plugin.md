@@ -1,4 +1,4 @@
-As the official player for this project we use (Video.js)[https://videojs.com/] is a web video player built from the ground up for an HTML5 world. It supports HTML5 video and modern streaming formats, as well as YouTube, Vimeo, and even Flash (through plugins, more on that later).
+As the official player for this project we use [Video.js](https://videojs.com/) is a web video player built from the ground up for an HTML5 world. It supports HTML5 video and modern streaming formats, as well as YouTube, Vimeo, and even Flash (through plugins, more on that later).
 
 It supports video playback on desktop and mobile devices. The project was started mid 2010, and now has hundreds of contributors and is used on over 450,000 websites.
 
@@ -13,5 +13,5 @@ This plugin makes easier for you to add different styles into your player. The S
 
 # Can I change the Player to something else?
 
-No you cannot. The videojs is connected in many parts of our APP. security rules, ads, views count, etc.
-If you must change the player for some reason, you will need to create your own APP and use our (API)[https://github.com/WWBN/AVideo/wiki/AVideo-Platform-API] to connect the videos.
+**No, you cannot**. The videojs is connected in many parts of our APP. security rules, ads, views count, etc.
+If you must change the player for some reason, you will need to create your own APP and use our [API](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-API) to connect the videos.
