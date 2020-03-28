@@ -11,13 +11,23 @@ To monitor the responses and activities of the AVideo Platform service I use the
 
 Sometimes it is also necessary to check the logs of your operating system, such as Apache error, Apache log, mail log, etc.
 
+# Live stream errors.
+
+For the live stream, you may find errors on the streamer log, which we described above how to check the log file. and also you may find errors on the Nginx log.
+
+## NGINX log file
+
+The location of the Nginx file may be different depends on how did you install it. But for our default installation, the following command should give you the correct output
+
+`tail -n 200 -f /usr/local/nginx/logs/error.log`
+
 # Javascript Errors.
 
-If you’re experiencing issues with your interactive functionality this may be due to JavaScript errors or conflicts. For example, your flyout menus may be broken, your metaboxes don’t drag, or your add media buttons aren’t working. In order to formulate your support request it helps the team to know what the JavaScript error is.
+If you’re experiencing issues with your interactive functionality this may be due to JavaScript errors or conflicts. For example, your flyout menus may be broken, your metaboxes don’t drag, or your add media buttons aren’t working. In order to formulate your support request, it helps the team to know what the JavaScript error is.
 
 ## Try Another Browser
 
-To make sure that this is a JavaScript error, and not a browser error, first of all try opening your site in another browser.
+To make sure that this is a JavaScript error, and not a browser error, first of all, try opening your site in another browser.
 
 if the site is not having the same issue in the new browser you know that the error is browser specific
 if the site is having the same error it is not an error that is specific to one browser
