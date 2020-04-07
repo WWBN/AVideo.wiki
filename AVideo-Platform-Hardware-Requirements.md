@@ -1,3 +1,16 @@
+# Minimum requirements
+
+We recommend at least 1 GB ram (files up to 500 MB), 1 CPU core, and 80 GB disk
+
+## Improve the hardware
+
+Better hardware will be a better performance (of course)
+
+1. If you want to encode faster, get a better CPU
+1. If you want to encode larger videos, get more RAM
+1. If you want to have many simultaneous users, get more bandwidth
+
+
 # How Many Livestream Can I Make?
 
 * You can have unlimited and simultaneous live streams.
