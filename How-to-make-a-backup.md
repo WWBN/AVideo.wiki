@@ -1,5 +1,13 @@
 Basically you need to backup your database and the videos directory.
 
+## Backup Details
+
+1. You Must Backup the videos directory and the database
+1. It is a good idea after the backup is complete to copy the files somewhere outside your server. you can do it on your local computer or another hard drive or another server.
+1. To restore, just overwrite the videos directory (maybe you need to change the configuration.php file) and restore your MySQL database.
+
+# Tools to backup
+
 We offer a couple of tools to help you with that.
 
 > Note, the videos/cache directory does not need to be backed up, you can secure delete it before back it up.
