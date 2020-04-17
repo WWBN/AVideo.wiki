@@ -20,4 +20,5 @@ The Recording Completed event is triggered every time a recording of a meeting o
 <li>Enable <b>Event Subscriptions</b></li>
 <li><b>Event notification endpoint URL:</b> [use the link in your plugin]</li>
 <li>In Event types select <b>All Recordings have completed</b></li>
+<li>Copy the verification token in your plugin parameters</li>
 </ol>
