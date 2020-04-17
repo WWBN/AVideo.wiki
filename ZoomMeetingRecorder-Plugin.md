@@ -1,0 +1,23 @@
+This plugin will auto-import Zoom meetings saved on the cloud into your site
+
+All Zoom users with a Pro or a higher plan have access to it. An account owner or account admin can for all account members as well as for members that belong to a certain group. Users can also enable Cloud Recordings.
+
+Only a host or a co-host of the meeting/webinar can start and complete a. A recording is considered to be completed after the meeting or webinar which was being recorded is ended by the host/co-host.
+
+The Recording Completed event is triggered every time a recording of a meeting or webinar becomes available to view and/or download. To receive this notification, you must meet the prerequisites listed below.
+
+## Prerequisites
+1. Pro or higher plan.
+1. Cloud recording must be enabled on the users’ account.
+1. Event Subscriptions must be enabled for your  with the following configurations:
+* * A valid Event notification endpoint URL.
+* * "All Recordings have completed" subscription must be enabled under the Recording event.
+
+## How to configure
+
+<ol>
+<li>To start head to the <a href='https://marketplace.zoom.us/develop/create'>marketplace</a> and create a Webhook Only APP.</li>
+<li>Enable <b>Event Subscriptions</b></li>
+<li><b>Event notification endpoint URL:</b> [use the link in your plugin]</li>
+<li>Select <b>All Recordings have completed</b></li>
+</ol>
