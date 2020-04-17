@@ -22,3 +22,5 @@ The Recording Completed event is triggered every time a recording of a meeting o
 <li>In Event types select <b>All Recordings have completed</b></li>
 <li>Copy the verification token in your plugin parameters</li>
 </ol>
+
+For more details about webhooks, follow [this tutorial](https://marketplace.zoom.us/docs/guides/getting-started/app-types/create-webhook-only-app)
