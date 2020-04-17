@@ -19,5 +19,5 @@ The Recording Completed event is triggered every time a recording of a meeting o
 <li>To start head to the <a href='https://marketplace.zoom.us/develop/create'>marketplace</a> and create a Webhook Only APP.</li>
 <li>Enable <b>Event Subscriptions</b></li>
 <li><b>Event notification endpoint URL:</b> [use the link in your plugin]</li>
-<li>Select <b>All Recordings have completed</b></li>
+<li>In Event types select <b>All Recordings have completed</b></li>
 </ol>
