@@ -1,4 +1,4 @@
-This plugin will auto-import Zoom meetings saved on the cloud into your site
+This plugin will auto-import Zoom meetings saved on the cloud into your AVideo site
 
 All Zoom users with a Pro or a higher plan have access to it. An account owner or account admin can for all account members as well as for members that belong to a certain group. Users can also enable Cloud Recordings.
 
