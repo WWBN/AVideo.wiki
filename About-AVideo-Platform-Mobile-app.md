@@ -12,8 +12,8 @@ You can use this app on ANY AVideo Platform Instance.  Simply enter the URL of y
 
 #### https://platform.avideo.com/AVideo_Platform_Apps
 
-The Android app uses the camera phone to broadcast a live stream.
-IOS for technical reasons does not support this feature yet.
+* The Android app uses the camera phone to broadcast a live stream.
+* IOS for technical reasons does not support this feature yet.
 
 ### You can find our Android app [here](https://play.google.com/store/apps/details?id=platform.avideo.com)
 
