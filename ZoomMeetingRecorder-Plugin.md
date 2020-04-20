@@ -33,4 +33,4 @@ For more details about webhooks, follow [this tutorial](https://marketplace.zoom
 
 ## Encoding process
 
-We first need to wait the Zoom Market place to process the meeting, once it is complete it will notify AVideo through the Event notification endpoint URL (Webhook) we set up on the plugin parameters. once we get the video we will send it to the encoder and convert and create the other resolutions we need to display it on the web.
+We first need to wait for the Zoom Market place to process the meeting (we do not control it and you can check the progress here https://zoom.us/recording), once it is complete it will notify AVideo through the Event notification endpoint URL (Webhook) we set up on the plugin parameters. once we get the video we will send it to the encoder and convert and create the other resolutions we need to display it on the web.
