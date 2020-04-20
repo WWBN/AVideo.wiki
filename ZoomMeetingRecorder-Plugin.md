@@ -24,3 +24,9 @@ The Recording Completed event is triggered every time a recording of a meeting o
 </ol>
 
 For more details about webhooks, follow [this tutorial](https://marketplace.zoom.us/docs/guides/getting-started/app-types/create-webhook-only-app)
+
+## Video Owner
+
+1. If you set up an users ID on the parameter ownerUsersId we will use this user as the video owner.
+1. If you set the parameter to 0 (zero) and the Zoom hoster's email matches any AVideo user's e-mail we will use this user as the owner. 
+1. If It does not match with any of the options above we will get the first user we find (usually admin)
