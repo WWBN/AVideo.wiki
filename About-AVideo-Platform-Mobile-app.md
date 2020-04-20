@@ -25,13 +25,3 @@ IOS for technical reasons does not support this feature yet.
 
 ### About the iOS Version of AVideo Platform App.
 
-iOS is not yet available, Apple asked us to add some additional features. 
-
-The way the public application is developed, anyone can post videos, beyond that, the AVideo Platform application can connect to any instance of the AVideo Platform as long as the URL is entered, which for Apple is this is not good, since it opens the possibility of malicious users to use the application to transmit inappropriate and prohibited content on any of the instance of AVideo Platform running (They have a certain reason).
-
-So they demanded that we develop a system for reporting videos and websites (not yet developed) to prohibit and ban sites that post illegal content.
-
-We are currently working on a work around or better solution to solve the iOS issue.  We will keep you posted.
-
-
-
