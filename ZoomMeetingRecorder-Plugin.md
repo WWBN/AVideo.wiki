@@ -8,7 +8,7 @@ The Recording Completed event is triggered every time a recording of a meeting o
 
 ## Prerequisites
 1. Pro or higher plan.
-1. Cloud recording must be enabled on the users’ account.
+1. Cloud recording must be enabled on the users’ accounts.
 1. Event Subscriptions must be enabled for your  with the following configurations:
 * * A valid Event notification endpoint URL.
 * * "All Recordings have completed" subscription must be enabled under the Recording event.
@@ -27,6 +27,10 @@ For more details about webhooks, follow [this tutorial](https://marketplace.zoom
 
 ## Video Owner
 
-1. If you set up an users ID on the parameter ownerUsersId we will use this user as the video owner.
+1. If you set up a user ID on the parameter ownerUsersId we will use this user as the video owner.
 1. If you set the parameter to 0 (zero) and the Zoom hoster's email matches any AVideo user's e-mail we will use this user as the owner. 
 1. If It does not match with any of the options above we will get the first user we find (usually admin)
+
+## Encoding process
+
+We first need to wait the Zoom Market place to process the meeting, once it is complete it will notify AVideo through the Event notification endpoint URL (Webhook) we set up on the plugin parameters. once we get the video we will send it to the encoder and convert and create the other resolutions we need to display it on the web.
