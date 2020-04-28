@@ -63,3 +63,13 @@ We make our best to avoid fake views or views farms, check [here how the views c
 
 Now you can select the option allowUserAds, with this each user will be able to add their own ad code.
 Check the complete tutorial [here](https://github.com/WWBN/AVideo/wiki/AD_Overlay-Plugin)
+
+## Donations
+
+You can allow your users to share a donation link on their videos. to enable this feature go to the CustomizeUser plugin, edit the parameters and check the option **allowDonationLink**
+
+Then inside each user profile, you will see a field called **Donation Link**, you can add a link to any donation gateway you have.
+
+The user donation link will appear on their videos when someone is watching and also will appear on the Chat2 plugin when you are in his channel or video.
+
+> Right now there is no way to get a cut from the donation. if you want to do something similar you may want to create a topMenu item with site owner donation link, and manually manage it between publishers.
