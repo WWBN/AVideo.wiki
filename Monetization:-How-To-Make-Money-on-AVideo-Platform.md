@@ -70,7 +70,7 @@ You can allow your users to share a donation link on their videos. to enable thi
 
 Then inside each user profile, you will see a field called **Donation Link**, you can add a link to any donation gateway you have or create a hot site/page with informations for donation. 
 
-> Look how Josh did with on his donation page, he had add this link into his donation button https://mytipjar.org/SeekingTheTruth
+> Look how Josh did with his donation page, he added this link into his donation button https://mytipjar.org/SeekingTheTruth
 
 The user donation link will appear on their videos when someone is watching and also will appear on the Chat2 plugin when you are in his channel or video.
 
