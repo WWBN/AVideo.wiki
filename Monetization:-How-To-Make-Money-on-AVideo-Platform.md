@@ -66,9 +66,9 @@ Check the complete tutorial [here](https://github.com/WWBN/AVideo/wiki/AD_Overla
 
 ## Donations
 
-You can allow your users to share a donation link on their videos. to enable this feature go to the CustomizeUser plugin, edit the parameters and check the option **allowDonationLink**
+You can allow your users to share a donation link on their videos. to enable this feature go to the CustomizeUser plugin, edit the parameters and check the option **allowDonationLink**. All the users who have upload rights will be able to share their donation pages/link.
 
-Then inside each user profile, you will see a field called **Donation Link**, you can add a link to any donation gateway you have.
+Then inside each user profile, you will see a field called **Donation Link**, you can add a link to any donation gateway you have or create a hot site/page with informations for donation.
 
 The user donation link will appear on their videos when someone is watching and also will appear on the Chat2 plugin when you are in his channel or video.
 
