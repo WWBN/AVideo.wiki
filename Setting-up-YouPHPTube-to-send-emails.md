@@ -1,0 +1,1 @@
+Moved to https://github.com/WWBN/AVideo/wiki/Setting-up-AVideo-Platform-to-send-emails
