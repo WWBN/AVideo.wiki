@@ -2,7 +2,7 @@ You have two options for this.
 
 1. You can use an email server for sendmail function **as Postfix**, try [this tutorial](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-postfix-on-ubuntu-16-04)
 
-2. or you can use an external SMTP credentials **as Gmail**
+2. or you can use an external SMTP **as Gmail** or something else. but do not worry, you will just use the Gmail SMTP, but the domain can be @yourdomain.com. so even if you are using Gmail your email will still look professional.
 
 A little-known feature about Gmail and Google Apps email is Google's portable SMTP server. Instead of having to manage your own outgoing mail server, you can simply configure Google's SMTP server.
 
