@@ -14,7 +14,6 @@ You can find this configuration on Menu -> Site Configurations -> Advanced Confi
 - Gmail SMTP username: Your Gmail address (e.g. example@gmail.com)
 - Gmail SMTP password: Your Gmail password
 - Gmail SMTP port (TLS): 587
-- Gmail SMTP port (SSL): 465
 - Gmail SMTP TLS/SSL required: yes
 
 
