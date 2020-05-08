@@ -8,6 +8,12 @@ Got it from https://en.wikipedia.org/wiki/HTTP_Live_Streaming
 * This format is a lot harder do download (not impossible but a lot harder), so you will not be able to use the download button anymore.
 * You will not be able to use this format with AWS_S3 plugin or BlackBlaze_B2 plugin or FTP_Storage, but the good news is, you can use the plugin [YPTStorage](https://github.com/YouPHPTube/YouPHPTube-Storage) so save  your files and expand your drives
 
+# Download Protection
+
+It will protect your encryption key from being used by external downloaders. with this enable we expect to block any downloader tool to download your video.
+
+Even your encoder will not be able to download your video to extract the Thumbnails. To fix it you MUST whitelist the encoder IP in the plugin's parameters. Check an issue sample here https://github.com/WWBN/AVideo/issues/3023
+
 # A great tip
 
 We have 2 ways to encode HLS videos: 
