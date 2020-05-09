@@ -14,7 +14,7 @@ Make sure this path match with the record_path  parameter on Nginx conf
 
 For example:
 
-    mkdir /var/www/tmp && chmod 777 /var/www/tmp
+    sudo mkdir /var/www/tmp && sudo chmod 777 /var/www/tmp
 
 ## Step 3
 Change your **nginx.conf** file
