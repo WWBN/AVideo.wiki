@@ -33,4 +33,4 @@ you can also purchase your White label APP here https://youphp.tube/mobile/
 
 There are many other apps you can use, also with good quality. 
 
-For example, you can try Larix Broadcaster, that offers a version for [iOS](https://apps.apple.com/us/app/larix-broadcaster/id1042474385) and also [Android](https://play.google.com/store/apps/details?id=com.wmspanel.larix_broadcaster&hl=en)
+For example, you can try [Larix Broadcaster](https://softvelum.com/larix/), that offers a version for [iOS](https://apps.apple.com/us/app/larix-broadcaster/id1042474385) and also [Android](https://play.google.com/store/apps/details?id=com.wmspanel.larix_broadcaster&hl=en)
