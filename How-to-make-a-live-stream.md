@@ -8,15 +8,15 @@ On a basic level, they take your video (for example your camera or a pre-recorde
 
 The best free way to make live stream we recommend you to download the [OBS Studio](https://obsproject.com/). OBS is a free and open-source software for video recording and live streaming available for Windows, Mac, or Linux.
 
-You can also use any other RTMP Publisher, like:
+More RTMP Publishers:
 
-OBS Studio
-Streamlabs OBS
-XSplit
-Wirecast
-vMix
-Nvidia Shadowplay
-Lightstream
+* OBS Studio
+* Streamlabs OBS
+* XSplit
+* Wirecast
+* vMix
+* Nvidia Shadowplay
+* Lightstream
 
 Each of these software options comes with basic live streaming and recording features. This includes single-destination RTMP streaming, multiple video sources, and layouts, chroma-key (i.e. green screen), live switching, and custom transitions. However, each software has its own advantages, disadvantages, and ideal use cases which are important to consider before making your selection.
 
