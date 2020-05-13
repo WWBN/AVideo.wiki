@@ -4,7 +4,6 @@ AVideo requires you to use an RTMP Publisher tool. These tools are called a vari
 
 On a basic level, they take your video (for example your camera or a pre-recorded video) and stream it to your destination. It’s quite an intensive process and you’ll need a reasonably powerful computer or phone to do this.
 
-
 # From PC
 
 The best free way to make live stream we recommend you to download the OBS Studio https://obsproject.com/
@@ -21,6 +20,8 @@ Nvidia Shadowplay
 Lightstream
 
 Each of these software options comes with basic live streaming and recording features. This includes single-destination RTMP streaming, multiple video sources, and layouts, chroma-key (i.e. green screen), live switching, and custom transitions. However, each software has its own advantages, disadvantages, and ideal use cases which are important to consider before making your selection.
+
+We have an "old" video that shows how to make a live stream from the PC https://tutorials.avideo.com/video/9/youphptube-video-stream-with-obs-and-vmix?channelName=yeshua
 
 # From Mobile
 
