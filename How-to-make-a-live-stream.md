@@ -6,8 +6,8 @@ On a basic level, they take your video (for example your camera or a pre-recorde
 
 # From PC
 
-The best free way to make live stream we recommend you to download the OBS Studio https://obsproject.com/
-OBS is a free and open-source software for video recording and live streaming available for Windows, Mac or Linux.
+The best free way to make live stream we recommend you to download the [OBS Studio](https://obsproject.com/)
+OBS is a free and open-source software for video recording and live streaming available for Windows, Mac, or Linux.
 
 You can also use any other RTMP Publisher, like:
 
@@ -21,13 +21,13 @@ Lightstream
 
 Each of these software options comes with basic live streaming and recording features. This includes single-destination RTMP streaming, multiple video sources, and layouts, chroma-key (i.e. green screen), live switching, and custom transitions. However, each software has its own advantages, disadvantages, and ideal use cases which are important to consider before making your selection.
 
-We have an "old" video that shows how to make a live stream from the PC https://tutorials.avideo.com/video/9/youphptube-video-stream-with-obs-and-vmix?channelName=yeshua
+We have an "old" [video](https://tutorials.avideo.com/video/9/youphptube-video-stream-with-obs-and-vmix?channelName=yeshua) that shows how to make a live stream from the PC
 
 # From Mobile
 
-Our Android APP can also make a basic live stream to your server https://play.google.com/store/apps/details?id=mobile.youphptube.com. the advantage of this is because your users will not need to copy and paste the URL and keys to make a live stream. once you log in you just click on the camera button and your live stream will start.
+Our [Android APP](https://play.google.com/store/apps/details?id=mobile.youphptube.com) can also make a basic live stream to your server. the advantage of this is because your users will not need to copy and paste the URL and keys to make a live stream. once you log in you just click on the camera button and your live stream will start.
 
-you can also purchase your White label APP here https://youphp.tube/mobile/
+you can also purchase your White label APP [here](https://youphp.tube/mobile/)
 
 ### Other mobile apps
 
