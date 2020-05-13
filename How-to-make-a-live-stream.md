@@ -6,8 +6,7 @@ On a basic level, they take your video (for example your camera or a pre-recorde
 
 # From PC
 
-The best free way to make live stream we recommend you to download the [OBS Studio](https://obsproject.com/)
-OBS is a free and open-source software for video recording and live streaming available for Windows, Mac, or Linux.
+The best free way to make live stream we recommend you to download the [OBS Studio](https://obsproject.com/). OBS is a free and open-source software for video recording and live streaming available for Windows, Mac, or Linux.
 
 You can also use any other RTMP Publisher, like:
 
