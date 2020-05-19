@@ -6,13 +6,27 @@ Check our video tutorial: https://tutorials.youphptube.com/video/backup-or-clone
 
 In this Feature we have two ends. clients (The Clone) and server (The Master).
 
-Important to inform that every time it is cloned the **Client** database will be overwritten with the **Server** database, so if you have upload, comment or view any video on the client, it will be lost.
+Important to inform that every time it is cloned the **Client** database will be overwritten with the **Server** database, so if you have upload, comment, or view any video on the client, it will be lost.
 
-# The Process
+# The Process with rsync (Support HLS) 
+
+Rsync is a very powerful tool to take backups or sync files and directories between two different locations (or servers).
+
+To use rsync you must have it installed `sudo apt-get install rsync`
+
+1. The Client asks the Server permission to clone him
+1. The Server Accept the permission
+1. The Server makes a Dump of his database
+1. The Client download the database file from the Server and overwrite his own database with the downloaded one
+1. The Client will use rsync to sync all the files inside the videos directory, except .php and .log files.
+1. The Client notify the Server the Job and the server delete the generated dump file
+
+
+# The Process without rsync (Does not support HLS) 
 
 Basically the process is like that ... 
 
-1. The Client ask to the Server permission to clone him
+1. The Client asks the Server permission to clone him
 1. The Server Accept the permission
 1. The Server makes a Dump of his database, and creates a list of its videos and images (With the file size and Modification time)
 1. The Client download the database file from the Server and overwrite his own database with the downloaded one
