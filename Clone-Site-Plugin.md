@@ -4,7 +4,7 @@ Check our video tutorial: https://tutorials.youphptube.com/video/backup-or-clone
 
 # The Feature
 
-In this Feature we have two ends. clients (The Clone) and server (The Master).
+In this feature, we have two ends. clients (The Clone) and server (The Master).
 
 Important to inform that every time it is cloned the **Client** database will be overwritten with the **Server** database, so if you have upload, comment, or view any video on the client, it will be lost.
 
@@ -19,7 +19,7 @@ To use rsync you must have it installed `sudo apt-get install rsync`
 1. The Server makes a Dump of his database
 1. The Client download the database file from the Server and overwrite his own database with the downloaded one
 1. The Client will use rsync to sync all the files inside the videos directory, except .php and .log files.
-1. The Client notify the Server the Job and the server delete the generated dump file
+1. The Client notifies the Server the Job and the server delete the generated dump file
 
 
 # The Process without rsync (Does not support HLS) 
@@ -28,10 +28,10 @@ Basically the process is like that ...
 
 1. The Client asks the Server permission to clone him
 1. The Server Accept the permission
-1. The Server makes a Dump of his database, and creates a list of its videos and images (With the file size and Modification time)
+1. The Server makes a Dump of his database and creates a list of its videos and images (With the file size and Modification time)
 1. The Client download the database file from the Server and overwrite his own database with the downloaded one
-1. The Client compare the videos and files list with his own video and files and download the new and the modified files.
-1. The Client notify the Server the Job and the server delete the generated dump file
+1. The Client compares the videos and files list with his own video and files and downloads the new and the modified files.
+1. The Client notifies the Server the Job and the server delete the generated dump file
 
 # Configuration
 
@@ -46,7 +46,7 @@ Follow those steps on your Client
 
 1. Fill the **cloneSiteURL** parameter with the server site
 1. Click on the Green Button **"Clone Now"**
-1. You may be notified with _"The URL ... was just added in our server, ask the Server Manager to approve this URL on plugins->Clone Site->Clones Manager (The Blue Button) and Activate your client"_. So that means your need to approve your client on the Server, otherwise, the clone process will start
+1. You may be notified with _"The URL ... was just added in our server, ask the Server Manager to approve this URL on plugins->Clone Site->Clones Manager (The Blue Button) and Activate your client"_. So that means your need to approve your client on the Server, otherwise, the cloning process will start
 
 ## Server
 
