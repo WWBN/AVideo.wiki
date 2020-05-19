@@ -12,7 +12,7 @@ Important to inform that every time it is cloned the **Client** database will be
 
 Rsync is a very powerful tool to take backups or sync files and directories between two different locations (or servers).
 
-To use rsync you must have it installed `sudo apt-get install rsync`
+To use rsync you must have it installed `sudo apt-get install rsync`, also the sshpass tool  `sudo apt-get install sshpass`
 
 1. The Client asks the Server permission to clone him
 1. The Server Accept the permission
