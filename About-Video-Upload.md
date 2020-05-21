@@ -3,11 +3,11 @@
 For this, you have 4 options
 
 1. Encode video and audio     
-1. Upload an MP4 or Webm video 
+1. Upload an MP4 or WebM video 
 1. Embed a video link  
-1. From Third party ([Instructions](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications))
+1. From Third-party ([Instructions](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications))
 
-To find those options click on the camera Icon on the top right on the navbar.
+To find those options click on the Camera Icon on the top right on the navbar.
 
 # Who can Upload
 
@@ -31,7 +31,7 @@ The direct upload of an MP4 file does not guarantee that you are using a codec c
 
 ## Cloudflare
 
-**EDITED: Cloud flare is not a problem anymore if you are using the encoder. encoder and streamer transfer files between them in chunks, so the max upload file limit does not restrict us anymore.**
+**EDITED: Cloudflare is not a problem anymore if you are using the encoder. encoder and streamer transfer files between them in chunks, so the max upload file limit does not restrict us anymore.**
 
 Enable Cloudflare on AVideo sites, makes the site useless as long as Cloudflare limit the max upload file limit to 100 MB
 
