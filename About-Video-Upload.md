@@ -31,6 +31,8 @@ The direct upload of an MP4 file does not guarantee that you are using a codec c
 
 ## Cloudflare
 
+**EDITED: Cloud flare is not a problem anymore if you are using the encoder. encoder and streamer transfer files between them in chunks, so the max upload file limit does not restrict us anymore.**
+
 Enable Cloudflare on AVideo sites, makes the site useless as long as Cloudflare limit the max upload file limit to 100 MB
 
 But you still can use Cloudflare for your videos and images https://github.com/WWBN/AVideo/wiki/Using-CDN-for-Videos-Only
