@@ -1,3 +1,7 @@
+# Update - Deprecated tutorial
+
+**This Tutorial is deprecated, as long as we now transfer files using chunks**
+
 # Why use a CDN?
 
 To minimize the distance between the visitors and your website’s server, a CDN stores a cached version of its content in multiple geographical locations, the benefits of the use of a CDN are:
