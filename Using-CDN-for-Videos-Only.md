@@ -1,6 +1,6 @@
 # Update - Deprecated tutorial
 
-**This Tutorial is deprecated, as long as we now transfer files using chunks**
+**This Tutorial is deprecated, as long as we now transfer files using chunks, feel free to configure any CDN in your whole website**
 
 # Why use a CDN?
 
