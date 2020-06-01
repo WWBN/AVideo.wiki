@@ -24,3 +24,9 @@ To make Gmail allow you to use your account as an SMTP server, disable this secu
 1. Sign in to Gmail
 1. Click [here](https://myaccount.google.com/u/3/lesssecureapps) to access Less Secure App Access in My Account.
 1. Next to “Allow less secure apps: OFF,” select the toggle switch to turn ON.
+
+# Google with 2FA 
+
+The **Allow less secure apps** setting is not available for accounts with 2-Step Verification enabled. Such accounts require an application-specific password for less secure apps access. 
+
+Use this instead https://support.google.com/accounts/answer/185833
