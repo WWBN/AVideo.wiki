@@ -26,6 +26,9 @@ We have an "old" [video](https://tutorials.avideo.com/video/9/youphptube-video-s
 
 Our [Android APP](https://play.google.com/store/apps/details?id=mobile.youphptube.com) can also make a basic live stream to your server. the advantage of this is because your users will not need to copy and paste the URL and keys to make a live stream. once you log in you just click on the camera button and your live stream will start.
 
+Here is a video how to use Larix
+https://tutorials.avideo.com/video/80/using-larix-on-ios
+
 you can also purchase your White label APP [here](https://youphp.tube/mobile/)
 
 ### Other mobile apps
