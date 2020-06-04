@@ -13,7 +13,7 @@ this gives you almost 800 different combinations of design
 
 Besides you can mix all of them, you can also add some custom CSS.
 
-for this, we make available, in the site, a space for you to put any CSS or Javascript code
+for this, we made available, in the site, a place for you to put any CSS or Javascript code
 
 Just go to site configuration menu -> in the section Script Code -> Head Code, you will find a text area to place your code
 
@@ -28,3 +28,7 @@ If you have this knowledge recommend you to copy the Gallery plugin, rename the 
 # Can I hire you to create a design for me?
 
 Sorry, at the moment we do not offer design customization services.
+
+# Can I hire you to teach me how to code?
+
+Sorry, at the moment we do not teach development, but you can use GitHub to make questions, including development questions.
