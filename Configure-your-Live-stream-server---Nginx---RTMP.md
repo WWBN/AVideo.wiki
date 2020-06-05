@@ -5,21 +5,23 @@ This video does not include HLS support what is included in this tutorial
 
 If for any reason you need help to set up the AVideo APP or the server, feel free to hire us for help, Check some options of support here https://youphp.tube/services
 
-For direct support (email or zoom meeting with a screen share) you can hire me per hour. we just schedule a time and I will be with you online.
+For direct support (email or zoom meeting with a screen share) you can hire me per hour. Just email me at developer@youphptube.com and we can schedule a time.
 
-We also offer free support on GitHub, you just need to open an issue on GitHub and post any bug or usage question there. We will be happy to help you there and share this knowledge with others https://github.com/YouPHPTube/YouPHPTube/issues
+We also offer free support on GitHub, you just need to open an issue on GitHub and post any bug or usage question there. We will be happy to help you there and share this knowledge with others https://github.com/WWBN/AVideo/issues
 
 If you are not sure how to open an issue check this tutorial https://help.github.com/en/github/managing-your-work-on-github/creating-an-issue
 
-## 1. Get YouPHPTube/Avideo version 4.1 or greater
+## 1. Make sure you have Avideo version 4.1 or greater installed
 
 For new installations
 
 `git clone https://github.com/WWBN/AVideo.git`
 
+Check this https://github.com/WWBN/AVideo/wiki/How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-18.x-for-AVideo-Platform-version-4.x-or-newer
+
 Tutorial video: https://tutorials.avideo.com/video/how-to-install-youphptube-in-a-fresh-ubuntu-server
 
-Or if you already have YouPHPTube installed, you just need to update: 
+Or if you already have AVideo installed, you just need to update: 
 
 `git pull`
 
@@ -32,9 +34,15 @@ If you still not sure how to update check this https://github.com/WWBN/AVideo/wi
 I have follow this tutorial: https://github.com/arut/nginx-rtmp-module/wiki/Getting-started-with-nginx-rtmp and this one https://www.vultr.com/docs/setup-nginx-on-ubuntu-to-stream-live-hls-video
 But if you do not want to read all of it, here is a nginx rtmp tutorial command compilation also I have added the needed php extension _php7.0-xml_:
 
-`sudo apt-get install build-essential libpcre3 libpcre3-dev libssl-dev php7.0-xml && sudo mkdir ~/build && cd ~/build && sudo git clone git://github.com/arut/nginx-rtmp-module.git && sudo wget http://nginx.org/download/nginx-1.12.0.tar.gz && sudo tar xzf nginx-1.12.0.tar.gz && cd nginx-1.12.0 && sudo ./configure --with-http_ssl_module  --with-http_stub_status_module --add-module=../nginx-rtmp-module && sudo make && sudo make install && sudo mkdir /usr/local/nginx/ssl/ && sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /usr/local/nginx/ssl/nginx.key -out /usr/local/nginx/ssl/nginx.crt && sudo /etc/init.d/apache2 restart && sudo mkdir /HLS && sudo mkdir /HLS/live`
+### Ubuntu 16
 
-## 3. Enable nginx rtmp statistics and set up RTMP support
+`sudo apt-get install build-essential libpcre3 libpcre3-dev libssl-dev php7.0-xml && sudo mkdir ~/build && cd ~/build && sudo git clone git://github.com/arut/nginx-rtmp-module.git && sudo wget http://nginx.org/download/nginx-1.12.0.tar.gz && sudo tar xzf nginx-1.12.0.tar.gz && cd nginx-1.12.0 && sudo ./configure --with-http_ssl_module  --with-http_stub_status_module --add-module=../nginx-rtmp-module && sudo make && sudo make install && sudo mkdir /usr/local/nginx/ssl/ && sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /usr/local/nginx/ssl/nginx.key -out /usr/local/nginx/ssl/nginx.crt && sudo /etc/init.d/apache2 restart && sudo mkdir /HLS && sudo mkdir /HLS/live && cd /usr/local/nginx/html && sudo wget https://www.youphptube.com/docs/stat.xsl`
+
+### Ubuntu 18
+
+`sudo apt-get install build-essential libssl-dev && sudo apt-get install libpcre3 libpcre3-dev && sudo apt-get install --reinstall zlibc zlib1g zlib1g-dev && sudo mkdir ~/build && cd ~/build && sudo git clone https://github.com/arut/nginx-rtmp-module.git && sudo wget http://nginx.org/download/nginx-1.13.8.tar.gz && sudo tar xzf nginx-1.13.8.tar.gz && cd nginx-1.13.8 && sudo ./configure --with-http_ssl_module --with-http_stub_status_module --add-module=../nginx-rtmp-module && sudo make && sudo make install && cd /usr/local/nginx/html && sudo wget https://www.youphptube.com/docs/stat.xsl`
+
+## 3. Enable Nginx RTMP statistics and set up RTMP support
 
 **Just use the command below and go to step 4**
 
@@ -86,7 +94,7 @@ append the following code at the end of the file
 
 > I also change the default listen HTTP port, 80 to 8080 because, in my case, Nginx is on the same server as Apache. 
 
-## 4. LiveChat plugin is deprecated 
+## 4. The LiveChat plugin is deprecated 
 
 This plugin will be removed soon, use the Chat2 plugin now.
 
