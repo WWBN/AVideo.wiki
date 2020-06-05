@@ -31,8 +31,8 @@ If you still not sure how to update check this https://github.com/WWBN/AVideo/wi
 
 ## 2. Install Nginx and Nginx-RTMP
 
-I have follow this tutorial: https://github.com/arut/nginx-rtmp-module/wiki/Getting-started-with-nginx-rtmp and this one https://www.vultr.com/docs/setup-nginx-on-ubuntu-to-stream-live-hls-video
-But if you do not want to read all of it, here is a nginx rtmp tutorial command compilation also I have added the needed php extension _php7.0-xml_:
+I have followed this tutorial: https://github.com/arut/nginx-rtmp-module/wiki/Getting-started-with-nginx-rtmp and this one https://www.vultr.com/docs/setup-nginx-on-ubuntu-to-stream-live-hls-video
+But if you do not want to read all of it, here is an Nginx RTMP tutorial command compilation also I have added the needed PHP extension _php7.0-xml_:
 
 ### Ubuntu 16
 
@@ -96,13 +96,11 @@ append the following code at the end of the file
 
 ## 4. The LiveChat plugin is deprecated 
 
-This plugin will be removed soon, use the Chat2 plugin now.
+This plugin will be removed soon, use the [Chat2 plugin](https://github.com/WWBN/AVideo/wiki/Chat2-Plugin) now.
 
 ## 5. Enable the Live Plugin
 
-Go to menu->plugins and turn on the switch for **Live**
-
-![Plugin Manager](https://youphptube.com/img/wiki/streamvideo/pluginManager.png)
+Go to menu->plugins and turn on the switch for **Live**, make sure you also install the tables.
 
 ## 6. Setup variables on the Plugin manager
 
@@ -113,9 +111,9 @@ On the demo site we use this code:
 
 Click on the install database button
 
-What those variables means:
+What those variables mean:
 
-**server** = Where your stream will be submited, usually it is used in the publisher software
+**server** = Where your stream will be submitted, usually it is used in the publisher software
 
 **playerServer** = can be different or the same as **server** variable. It is in case you need to encode the incoming stream and send a different stream to the players
 
