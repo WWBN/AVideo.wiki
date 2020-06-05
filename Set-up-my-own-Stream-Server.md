@@ -1,4 +1,4 @@
-# This tutorial is deprecated, use [this one instead](https://github.com/WWBN/AVideo/wiki/Configure-your-Live-stream-server---Nginx---RTMP) https://github.com/WWBN/AVideo/wiki/Configure-your-Live-stream-server---Nginx---RTMP
+# This tutorial is deprecated, use [this one instead](https://github.com/WWBN/AVideo/wiki/Configure-your-Live-stream-server---Nginx---RTMP)
 
 There is a video to help you to configure it: https://tutorials.youphptube.com/video/10-min-youphptube-stream-server-installation
 This video does not include HLS support what is included on this tutorial
