@@ -21,7 +21,7 @@ Ubuntu 18.04 ( recommended ) : https://github.com/WWBN/AVideo/wiki/How-to-instal
 
 `sudo wget http://nginx.org/download/nginx-1.16.1.tar.gz && sudo tar xzf nginx-1.16.1.tar.gz`
 
-`cd nginx-1.16.1 && sudo ./configure --with-http_ssl_module --with-http_stub_status_module --with-debug --add-module=../nginx-rtmp-module `
+`cd nginx-1.16.1 && sudo ./configure --with-http_ssl_module --with-http_stub_status_module --add-module=../nginx-rtmp-module `
 
 `sudo make && sudo make install`
 
