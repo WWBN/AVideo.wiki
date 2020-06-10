@@ -56,7 +56,7 @@ _**The result should look something like this :**_
 
 **IMPORTANT NOTE :** _NGINX not not recognize https url , even if your site does support SSL , you will have to use the http url . On the point 10 of this guide , you will find how to configure the SLL_ .
 
-### 4. Install Live Plugin and Live Chat plugin_
+### 4. Install Live Plugin and Live Chat plugin
 
 _Access to your AVideo website , login with admin account . Browse to Plugins , and install the tables for the plugins_ **Live (Live)** _and_ **LiveChat (LiveChat)** , _then enable them_ .
 
