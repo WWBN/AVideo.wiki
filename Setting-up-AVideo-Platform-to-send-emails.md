@@ -37,4 +37,4 @@ Send emails when you don’t have your own mail server. Using an SMTP relay serv
 
 For example, you can use https://www.mailgun.com/. If you want to use this service follow [this tutorial](https://help.mailgun.com/hc/en-us/articles/203409084-How-Do-I-Create-Additional-SMTP-Credentials-) to get the SMTP credentials
 
-Or if you prefer you can use https://www.mailjet.com/. to use it as your SMTP relay follow (this tutorial)[https://www.mailjet.com/feature/smtp-relay/]
+Or if you prefer you can use https://www.mailjet.com/. to use it as your SMTP relay follow [this tutorial](https://www.mailjet.com/feature/smtp-relay/)
