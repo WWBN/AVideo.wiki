@@ -135,7 +135,7 @@ _Enable the module and restart apache_
 
 `/etc/init.d/apache2 restart`
 
-**10. Configure SSL certificate for the nginx config**
+### 10. Configure SSL certificate for the nginx config
 
 _I'm assuming that you already having a signed certificate . Now you need to include it on the_ `nginx.conf`
 
@@ -157,7 +157,7 @@ _Replace demo.avideo.com with your path to certificate or your domain name . The
 
 ![image](https://user-images.githubusercontent.com/52116577/83957049-d0215080-a86c-11ea-9ceb-e8f64bb1c01d.png)
 
-**11. Extra Settings ( NGINX.CONF )**
+### 11. Extra Settings ( NGINX.CONF )
 
 _This settings are not required , but I'll share with you and explain some of the features ._
 
