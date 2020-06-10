@@ -30,3 +30,11 @@ To make Gmail allow you to use your account as an SMTP server, disable this secu
 The **Allow less secure apps** setting is not available for accounts with 2-Step Verification enabled. Such accounts require an application-specific password for less secure apps access. 
 
 Use this instead https://support.google.com/accounts/answer/185833
+
+# Alternatives SMTP providers
+
+Send emails when you don’t have your own mail server. Using an SMTP relay service is the simplest way to get started sending marketing and transactional emails. 
+
+For example, you can use https://www.mailgun.com/. If you want to use this service follow [this tutorial](https://help.mailgun.com/hc/en-us/articles/203409084-How-Do-I-Create-Additional-SMTP-Credentials-) to get the SMTP credentials
+
+Or if you prefer you can use https://www.mailjet.com/. to use it as your SMTP relay follow (this tutorial)[https://www.mailjet.com/feature/smtp-relay/]
