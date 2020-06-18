@@ -4,10 +4,16 @@ For this, you have 4 options
 
 1. Encode video and audio     
 1. Upload an MP4 or WebM video 
-1. Embed a video link  
+1. Embed a video link 
 1. From Third-party ([Instructions](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications))
 
 To find those options click on the Camera Icon on the top right on the navbar.
+
+## Other formats
+
+We also support you to submit, PDFs, Images (Gif, PNG, JPG, Webp) and MP3 files.
+
+Also instead submit files you can use the Article option so you can directly edit the text in the videos manager area, and this content will be displayed as a video.
 
 # Who can Upload
 
