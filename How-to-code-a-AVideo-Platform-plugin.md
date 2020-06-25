@@ -13,7 +13,7 @@ For example, want to create a new plugin called "SamplePlugin", we will create a
 
 
 
-        SamplePlugin extends PluginAbstract {
+        class SamplePlugin extends PluginAbstract {
 
             public function getDescription() {
                 return "A new sample plugin";
