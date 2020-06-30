@@ -82,7 +82,8 @@ Go to your plugin menu and enable **SendRecordedToEncoder** plugin
 
 # getRecordedFile.php
 
-The code to get the recorded file remotely should be something like this
+In case you need the Livestream and the streamer server in separate hardware, you will need to add a code to get the recorded file remotely. Add a file on your NGINX server and add the following content.
+
 ````
 <?php
 
