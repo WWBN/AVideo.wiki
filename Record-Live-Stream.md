@@ -95,7 +95,7 @@ $record_path = "/var/www/tmp/"; //update this URL
 if(empty($_REQUEST['file'])){
     die('file not found');
 }
-$file = preg_replace("/[^0-9a-z_-:]/i", "", $_REQUEST['file']);
+$file = preg_replace("/[^0-9a-z_:-]/i", "", $_REQUEST['file']);
 
 $filename = $record_path.$file.".flv";
 
