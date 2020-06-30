@@ -3,6 +3,7 @@ This tutorial will guide you how to record your live stream and send it to the e
 For this tutorial you will need
 1. The plugin **SendRecordedToEncoder**
 1. **Streamer** and **nginx** Live Stream Server need to be on the same server
+1. If **Streamer** and **nginx** are separated make sure you configure the getRecordedFile.php
 
 ## Step 1
 
@@ -78,3 +79,21 @@ Restart your nginx server
 ## Step 4
 
 Go to your plugin menu and enable **SendRecordedToEncoder** plugin
+
+# getRecordedFile.php
+
+The code to get the recorded file remotely should be something like this
+````
+<?php
+//5c7fb63f464df-30-Jun-20-09:05:43.flv
+if(empty($_REQUEST['file'])){
+    die('file not found');
+}
+$file = preg_replace("/[^0-9a-z_-:]/i", "", $_REQUEST['file']);
+
+$record_path = "/var/www/tmp/";
+$filename = $record_path.$file.".flv";
+
+header('Content-Type: video/x-flv');
+echo file_get_contents($filename);
+````
