@@ -85,12 +85,14 @@ Go to your plugin menu and enable **SendRecordedToEncoder** plugin
 The code to get the recorded file remotely should be something like this
 ````
 <?php
+
+$record_path = "/var/www/tmp/"; //update this URL
+
 if(empty($_REQUEST['file'])){
     die('file not found');
 }
 $file = preg_replace("/[^0-9a-z_-:]/i", "", $_REQUEST['file']);
 
-$record_path = "/var/www/tmp/";
 $filename = $record_path.$file.".flv";
 
 header('Content-Type: video/x-flv');
