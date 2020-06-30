@@ -103,7 +103,7 @@ header('Content-Type: video/x-flv');
 echo file_get_contents($filename);
 ````
 
-# webSiteRootURL
+## webSiteRootURL
 
 After a live stream, your video will be sent to the encoder. if you want to force a Streamer URL use this parameter.
 
