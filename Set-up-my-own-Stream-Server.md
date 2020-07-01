@@ -54,7 +54,7 @@ _**The result should look something like this :**_
 
 ![image](https://user-images.githubusercontent.com/52116577/83956025-0dccac00-a862-11ea-8119-d93e8f8b9819.png)
 
-**IMPORTANT NOTE :** _NGINX not not recognize https url , even if your site does support SSL , you will have to use the http url . On the point 10 of this guide , you will find how to configure the SLL_ .
+**IMPORTANT NOTE :** _NGINX does not recognize https url , even if your site does support SSL , you will have to use the http url . On the point 10 of this guide , you will find how to configure the SLL_ .
 
 ### 4. Install Live Plugin and Live Chat plugin
 
