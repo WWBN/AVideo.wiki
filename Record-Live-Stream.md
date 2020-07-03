@@ -82,27 +82,6 @@ Go to your plugin menu and enable **SendRecordedToEncoder** plugin
 
 # Parameters
 
-## getRemoteFile (getRecordedFile.php)
-
-This parameter will inform your plugin, in case the recorded file is not found locally, where should it look for it?
-In case you need the Livestream and the streamer server in separate hardware, you will need to add a code to get the recorded file remotely. Add a file on your NGINX server and add the following content.
-
-````
-<?php
-
-$record_path = "/var/www/tmp/"; //update this URL
-
-if(empty($_REQUEST['file'])){
-    die('file not found');
-}
-$file = preg_replace("/[^0-9a-z_:-]/i", "", $_REQUEST['file']);
-
-$filename = $record_path.$file.".flv";
-
-header('Content-Type: video/x-flv');
-echo file_get_contents($filename);
-````
-
 ## webSiteRootURL
 
 After a live stream, your video will be sent to the encoder. if you want to force a Streamer URL use this parameter.
