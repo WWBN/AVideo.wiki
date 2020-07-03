@@ -6,7 +6,7 @@ In this tutorial we will try to describe our Live Plugin.
 
 ## Requiriments
 
-As a requirement for this plugin, you need first to configure the NGINX RTMP Server. 
+As a requirement for this plugin, you need first to configure the NGINX RTMP Server, [check this tutorial](https://github.com/WWBN/AVideo/wiki/Set-up-my-own-Stream-Server) if you do not have it yet. 
 
 AVideo also supports other RTMP servers, but not integrated as the NGINX RTMP is. and to use third parties RTMP servers you need to use the LiveLinks plugin.
 
@@ -24,31 +24,33 @@ More details how to save a livestream, [check it here](https://github.com/WWBN/A
 
 ## Parameters
 
-https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream
+server = add here the URL for your NGINX Publisher
+playerServer = that is the URL your HTML5 Player will use to play your HLS Videos
+stats = We will use this URL to determine if your live is online or not
+disableDVR = Enable or disable the DVR Feature, you can control the DVR length in your nginx.conf on the parameter hls_playlist_length
+disableGifThumbs = This option will disable the Animated Gif render, it will save some hardware capacity from your encoder and may speedup your page
+useAadaptiveMode = This is really useful when you have a good CPU but you are having bandwidth limitations, [read this](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream) for more information
+protectLive = With this your encryption key will be protected, and only your site player will be able to play your videos, download tools will not be able to download your video. if you want to share your live externally you can use the embed and you will still be protected. but if you want to use the m3u8 file you must disable this
+experimentalWebcam = Deprecated, will be removed. not recommend to enable it.
+doNotShowLiveOnVideosList = We will not show the live thumbs on the main Gallery page
+doNotShowGoLiveButton = Hide the red top button
+doNotProcessNotifications = Not used yet
+useLiveServers = This will enable or disable the remote RTMP servers
+hls_path = Used only when we stop a Live, we use this path to delete the files;
+requestStatsTimout = if a remote server does not respond we stop waiting
+cacheStatsTimout = we will cache the result, this will save some resources
+requestStatsInterval = how many seconds until request the stats again
 
 ## Livestream Server Balance
 
-Since Live plugin version 4 you can distribute your live stream in multiple servers
+Since Live plugin **version 4** you can distribute your live stream in multiple servers, so you can configure your RTMP server in another machine and configure it in the Live Servers menu.
 
+![image](https://user-images.githubusercontent.com/18009293/86470657-3d13f300-bd12-11ea-9a86-92050a5d649b.png)
 
-## getRemoteFile (getRecordedFile.php)
+## Record a video on a remote server
 
-This parameter will inform your plugin, in case the recorded file is not found locally, where should it look for it?
-In case you need the Livestream and the streamer server in separate hardware, you will need to add a code to get the recorded file remotely. Add a file on your NGINX server and add the following content.
+### getRemoteFile (getRecordedFile.php)
 
-````
-<?php
-
-$record_path = "/var/www/tmp/"; //update this URL
-
-if(empty($_REQUEST['file'])){
-    die('file not found');
-}
-$file = preg_replace("/[^0-9a-z_:-]/i", "", $_REQUEST['file']);
-
-$filename = $record_path.$file.".flv";
-
-header('Content-Type: video/x-flv');
-echo file_get_contents($filename);
-````
+On the Live Servers, menu make sure you use the correct path for the getRemoteFile 
+This parameter will inform your plugin, in case the recorded file is not found locally, where should it look for it
 
