@@ -72,7 +72,7 @@ Also add this in your nginx.conf
 Your file will be something like this 
      ....
 
-server {
+                server {
                     listen 8080;
                     server_name localhost;
                     location /live {
