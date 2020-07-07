@@ -47,6 +47,23 @@ Since Live plugin **version 4** you can distribute your live stream in multiple 
 
 ![image](https://user-images.githubusercontent.com/18009293/86470657-3d13f300-bd12-11ea-9a86-92050a5d649b.png)
 
+### How Many Livestream Can I Make?
+
+* You can have unlimited and simultaneous live streams.
+* You can have unlimited users connected to each live stream.
+
+The only limitation is your hardware, but we can not tell you what hardware is needed to handle a specific amount of users. It depends on your **bandwidth** and **the quality of the video** you are transmitting.
+
+But If you plan on using this site for a live broadcast with a large audience, I recommend that you have a **dedicated server**. Usually, VPSs suspend you because live streams drain a lot of cloud resources.
+
+#### More Simultaneous Lives (Non Adaptive)
+
+If you want more simultaneous live streams, you may use the NGINX configuration without the adaptive mode. that will saves you CPU (but will consume more bandwidth for each connected user). By default, we use NGINX to stream your live stream without resizing it, so if you broadcast in 1080p, your users will receive 1080p live, so the consumed bandwidth will depend on the source of the transmitted video.
+
+#### More Simultaneous Connected Users (Adaptive Mode)
+
+If you want more users connected at the same time, you may use the NGINX configuration with the adaptive mode (requires [this configuration](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream)). that will consume more of your CPU and disk IO. it will convert your live videos in up to 3 different resolutions (It increase the live latency). The player and will analyze your client connection quality and provide the best video quality as possible. So if your live get to too many users, it will automatically reduce the quality of the stream, but will still provide a fluid video. 
+
 ## Record a video on a remote server
 
 ### getRemoteFile (getRecordedFile.php)
