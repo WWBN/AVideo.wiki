@@ -24,13 +24,13 @@ Below are the instructions needed to make your chat work on other servers.
 1. Edit the file **/path/to/Chat2/standAlone/config.php** with the following code
 ```
 <?php 
+$mysqlHost = '[localhost]';
+$mysqlUser = '[username]';
+$mysqlPass = '[password]';
+$mysqlDatabase = '[database_name]';
+$global['systemRootPath'] = '[Edit with your server path, I.E. /var/www/html/Chat2/]';
 $global['serverName'] = '[Edit with your server name, can be any string]';
 $global['webSiteRootURLStandAlone'] = '[Edit with your chat server URL, I.E. https://chat.mysite.com/]';
-$global['systemRootPath'] = '[Edit with your server path, I.E. /var/www/html/Chat2/]';
-$mysqlHost = 'localhost';
-$mysqlUser = 'username';
-$mysqlPass = 'password';
-$mysqlDatabase = 'database_name';
 $global['webSiteRootURL'] = '[streamerSiteURL]';
 $APISecret="[get it in your API Plugin]";
 ```
