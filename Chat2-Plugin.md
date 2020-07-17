@@ -6,6 +6,8 @@ This plugin allows you to display chats windows on Channels, LiveStreams, Main V
 
 We also display this Chats on the mobile APP (TODO)
 
+## Stand Alone Chat Server
+
 Due to the high demand for hardware caused by chat, when it starts to be very consumed by users, we decided to allow this to be separated from the main server, we will call this Chat Stand Alone (CSA).
 
 CSA will always authenticate on the streamer, that is, only active users on the Streamer will be able to log in. However the rest of the processes will take place on the Chat server, thus leaving the platform-independent of your main video server, so your streamer will not be affected, even if the chat reaches peak usage.
