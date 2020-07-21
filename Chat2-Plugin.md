@@ -14,8 +14,9 @@ CSA will always authenticate on the streamer, that is, only active users on the 
 
 Despite being tested only on Ubuntu, we believe that Chat can work on any operating system with PHP + MySQL
 
-Below are the instructions needed to make your chat work on other servers.
+Check this video how you can install: https://tutorials.avideo.com/video/81/chat-external-server-installation
 
+Below are the instructions needed to make your chat work on other servers.
 
 1. Chat2 must be enabled 
 1. [API](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-API) must be enabled
