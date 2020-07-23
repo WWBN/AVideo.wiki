@@ -23,25 +23,25 @@ We provide some macros so your script can dynamically replace the ADs provider V
 
 ### Macros the server will replace
 
-{ip}
-{ChannelName}
-{Category}
-{content_page_url}
-{cb}
-{video_duration}
-{width}
-{height}
-[VIDEO-TITLE-HERE]
-[ADS-TRACKING-ID]
-[DEVICE-USER-AGENT]
-[CONTENT-DISPLAY-WIDTH]
-[CONTENT-DISPLAY-HEIGHT]
-[LIMIT-TRACKING]
-{{ENCODED_URL}}
-{{CACHEBUSTER}}
-{{DURATION}}
-{{WIDTH}}
-{{HEIGHT}}
+* {ip}
+* {ChannelName}
+* {Category}
+* {content_page_url}
+* {cb}
+* {video_duration}
+* {width}
+* {height}
+* [VIDEO-TITLE-HERE]
+* [ADS-TRACKING-ID]
+* [DEVICE-USER-AGENT]
+* [CONTENT-DISPLAY-WIDTH]
+* [CONTENT-DISPLAY-HEIGHT]
+* [LIMIT-TRACKING]
+* {{ENCODED_URL}}
+* {{CACHEBUSTER}}
+* {{DURATION}}
+* {{WIDTH}}
+* {{HEIGHT}}
 
 
 ### List of variables we will get from the API device request
