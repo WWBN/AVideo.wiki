@@ -68,7 +68,7 @@ With the tag above the **x** value will transform into **lmt**
 
 So you can use the API to request a specific AD, form optionalAdTagUrl 3, for example. so you will request like this:
 
-`https://www.mycompany.com/plugin/API/get.json.php?APIName=vmap&videos_id=1807&optionalAdTagUrl=3&ifa=[something dynamically from the device]&lat=1`
+`https://www.mycompany.com/plugin/API/get.json.php?APIName=vmap&videos_id=1807&optionalAdTagUrl=3&ifa=[something dynamically from the device]&x=1`
 
 will return a VMAP with the following links as the VAST content
 
