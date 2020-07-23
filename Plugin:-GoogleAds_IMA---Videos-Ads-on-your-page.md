@@ -60,15 +60,25 @@ you can request the VMAP from the different tags using the API
 
 ## PHP Code as an AD tag
 
-You can also use tags like this:
+### #1 The tag on the parameters
+
+You can also use tags like this in the optionalAdTagUrl on the plugin parameters:
 
 `$tag = 'https://adscompany.com/vast?bnid=com.mycompany&lmt='.$_GET['x'];`
 
 With the tag above the **x** value will transform into **lmt**
 
+![image](https://user-images.githubusercontent.com/18009293/88320073-73caa100-ccf3-11ea-9318-c41a00a96c46.png)
+
+### #2 The API Call
+
 So you can use the API to request a specific AD, form optionalAdTagUrl 3, for example. so you will request like this:
 
 `https://www.mycompany.com/plugin/API/get.json.php?APIName=vmap&videos_id=1807&optionalAdTagUrl=3&ifa=[something dynamically from the device]&x=1`
+
+![image](https://user-images.githubusercontent.com/18009293/88320263-b5f3e280-ccf3-11ea-8ad7-e5fdf981a03b.png)
+
+### #3 The VMAP
 
 will return a VMAP with the following links as the VAST content
 
