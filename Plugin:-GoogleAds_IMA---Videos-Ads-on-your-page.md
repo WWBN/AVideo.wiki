@@ -60,7 +60,9 @@ you can request the VMAP from the different tags using the API
 
 ## PHP Code as a VMAP tag
 
-This is to improve the macros above. with this, you can basically create any macro. just imagine you are writing a PHP Code, and play with strings and variables.
+This is to improve the macros above. with this, you can basically create any macro. 
+
+Just imagine you are writing a PHP Code, and play with strings and variables, concatenate them and we will execute the code, always when we find the $ (dollar symbol) as the first character in your URL.
 
 Below we will describe an example
 
@@ -70,13 +72,15 @@ You can also use tags like this in the optionalAdTagUrl on the plugin parameters
 
 `$tag = 'https://adscompany.com/vast?bnid=com.mycompany&lmt='.$_GET['x'];`
 
-With the tag above the **x** value will transform into **lmt**
+Note, this does not start with HTTP or https, it starts with the $ symbol.
+
+So the script will use this as a PHP code, and with the tag above the **x** value will transform into **lmt** in the URL
 
 ![image](https://user-images.githubusercontent.com/18009293/88320073-73caa100-ccf3-11ea-9318-c41a00a96c46.png)
 
 ### #2 The API Call
 
-So you can use the API to request a specific AD, form optionalAdTagUrl 3, for example. so you will request like this:
+Now you can use the API to request a specific AD, form optionalAdTagUrl 3, for example. so you will request like this:
 
 `https://www.mycompany.com/plugin/API/get.json.php?APIName=vmap&videos_id=1807&optionalAdTagUrl=3&ifa=[something dynamically from the device]&x=1`
 
