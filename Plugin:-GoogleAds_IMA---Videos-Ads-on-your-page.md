@@ -58,7 +58,11 @@ you can request the VMAP from the different tags using the API
 
 `https://www.mycompany.com/plugin/API/get.json.php?APIName=vmap&videos_id=1807&optionalAdTagUrl=3`
 
-## PHP Code as an AD tag
+## PHP Code as a VMAP tag
+
+This is to improve the macros above. with this, you can basically create any macro. just imagine you are writing a PHP Code, and play with strings and variables.
+
+Below we will describe an example
 
 ### #1 The tag on the parameters
 
