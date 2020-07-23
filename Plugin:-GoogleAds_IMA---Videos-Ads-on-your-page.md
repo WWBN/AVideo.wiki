@@ -15,3 +15,36 @@ After approval, Google will be issued with a unique publisher ID that you can us
 Make sure you use your unique publisher ID and remove all instances of the adtest=on parameter to ensure that everything operates properly
 
 If you need more information, follow this tutorial: https://support.google.com/adsense/answer/1705823
+
+
+# Macros
+
+We provide some macros so your script can dynamically replace the ADs provider VAST URL
+
+### Macros the server will replace
+
+{ip}
+{ChannelName}
+{Category}
+{content_page_url}
+{cb}
+{video_duration}
+{width}
+{height}
+[VIDEO-TITLE-HERE]
+[ADS-TRACKING-ID]
+[DEVICE-USER-AGENT]
+[CONTENT-DISPLAY-WIDTH]
+[CONTENT-DISPLAY-HEIGHT]
+[LIMIT-TRACKING]
+{{ENCODED_URL}}
+{{CACHEBUSTER}}
+{{DURATION}}
+{{WIDTH}}
+{{HEIGHT}}
+
+
+### List of variables we will get from the API device request
+
+"ifa", "lat", "ifa_type","VWd", "VHt", "appid", "lmt"
+
