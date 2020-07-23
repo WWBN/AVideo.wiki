@@ -48,3 +48,28 @@ We provide some macros so your script can dynamically replace the ADs provider V
 
 "ifa", "lat", "ifa_type","VWd", "VHt", "appid", "lmt"
 
+## Different ad Tags
+
+You can have up to 10 different AD tags. this is useful when you want to use the VMAP script for different APPs.
+
+![image](https://user-images.githubusercontent.com/18009293/88318787-a4a9d680-ccf1-11ea-9503-964cb9e99408.png)
+
+you can request the VMAP from the different tags using the API
+
+`https://www.mycompany.com/plugin/API/get.json.php?APIName=vmap&videos_id=1807&optionalAdTagUrl=3`
+
+## PHP Code as an AD tag
+
+You can also use tags like this:
+
+`$tag = 'https://adscompany.com/vast?bnid=com.mycompany&lmt='.$_GET['x'];`
+
+With the tag above the **x** value will transform into **lmt**
+
+So you can use the API to request a specific AD, form optionalAdTagUrl 3, for example. so you will request like this:
+
+`https://www.mycompany.com/plugin/API/get.json.php?APIName=vmap&videos_id=1807&optionalAdTagUrl=3&ifa=[something dynamically from the device]&lat=1`
+
+will return a VMAP with the following links as the VAST content
+
+`https://adscompany.com/vast?&bnid=com.mycompany&lmt=1&ifa=[something dynamically from the device]`
