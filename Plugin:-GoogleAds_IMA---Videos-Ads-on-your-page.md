@@ -72,7 +72,7 @@ You can also use tags like this in the optionalAdTagUrl on the plugin parameters
 
 `$tag = 'https://adscompany.com/vast?bnid=com.mycompany&lmt='.$_GET['x'];`
 
-Note, this does not start with HTTP or https, it starts with the $ symbol.
+> Note, this does not start with HTTP or https, it starts with the $ symbol.
 
 So the script will use this as a PHP code, and with the tag above the **x** value will transform into **lmt** in the URL
 
