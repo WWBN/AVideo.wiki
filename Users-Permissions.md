@@ -18,11 +18,12 @@ The manual configuration you can do when you edit a user on the Users Menu
 
 ## Upload rights
 
-We always try to focus in 3 ways to give permissions. Automatically, Manually and from Payments.
+We have 3 ways to give permissions. Automatically, Manually and from Payments.
 
 If you use the payment method we can consider it automatic permission also, because the software will automatically enable and disable the permission.
 
 ### Automatically
+
 You can allow for new users when they signup they will have rights to upload videos, for this check, the option **Authenticated users can upload videos** on the site **Configuration Menu**
 
 ### Manually
