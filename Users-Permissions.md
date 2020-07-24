@@ -1,6 +1,6 @@
 When a new user is registered on your website, we can automatically give some permissions to them.
 
-To control it, basically, everything you need is on the Site Configuration Menu or in the customizeUser plugin
+To control the permission, and if they will be automatically or not, basically, everything you need is on the Site **Configuration Menu** or in the **customizeUser plugin** or the **Users Menu**
 
 **Configuration Menu**
 ![image](https://user-images.githubusercontent.com/18009293/88409707-b5b71e00-cdab-11ea-8031-1feeca53db06.png)
