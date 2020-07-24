@@ -2,15 +2,18 @@ When a new user is registered on your website, we can automatically give some pe
 
 To control the permission, and if they will be automatically or not, basically, everything you need is on the Site **Configuration Menu** or in the **customizeUser plugin** or the **Users Menu**
 
-**Configuration Menu**
+### Configuration Menu
+
 ![image](https://user-images.githubusercontent.com/18009293/88409707-b5b71e00-cdab-11ea-8031-1feeca53db06.png)
 
-**customizeUser plugin**
+### customizeUser plugin
+
 ![image](https://user-images.githubusercontent.com/18009293/88409809-d7180a00-cdab-11ea-8454-dc84548d4d8f.png)
 
 The manual configuration you can do when you edit a user on the Users Menu
 
-**Users Menu**
+### Users Menu
+
 ![image](https://user-images.githubusercontent.com/18009293/88410253-8228c380-cdac-11ea-824b-057621834301.png)
 
 ## Upload rights
