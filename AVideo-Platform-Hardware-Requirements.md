@@ -22,6 +22,8 @@ But If you plan on using this site for a live broadcast with a large audience, I
 
 By default, we use NGINX to stream your live stream without resizing it, so if you broadcast in 1080p, your users will receive 1080p live.
 
+More details, please [read this](https://github.com/WWBN/AVideo/wiki/Live-Plugin#how-many-livestream-can-i-make)
+
 ## Adaptive Bitrates on Livestream
 
 But we also use the [Adaptive Bitrates on Livestream](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream), what will consume more of your CPU and less of your bandwidth. More simultaneous Livestream, more CPU will consume.
