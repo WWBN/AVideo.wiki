@@ -58,6 +58,7 @@ The amount used to pay the plans will be off the balance of the user wallet if t
 
 The deducted value will be transferred to the user with ID specified in the plugin parameters
 
+# Screenshots with a single plan
 
 ![image](https://user-images.githubusercontent.com/18009293/88306971-c3a06c80-cce1-11ea-93a5-146f95f12efb.png)
 
@@ -66,4 +67,12 @@ The deducted value will be transferred to the user with ID specified in the plug
 ![image](https://user-images.githubusercontent.com/18009293/88309587-e8e2aa00-cce4-11ea-9d6e-095fbd14d5db.png)
 
 
+# Screenshots with more than one plan
 
+![image](https://user-images.githubusercontent.com/18009293/88545885-f99b6480-cff1-11ea-9573-b70d3a9a719b.png)
+
+
+![image](https://user-images.githubusercontent.com/18009293/88545924-0750ea00-cff2-11ea-8923-19b0a11e32a1.png)
+
+
+![image](https://user-images.githubusercontent.com/18009293/88546042-32d3d480-cff2-11ea-8dae-9d28136b0b1d.png)
