@@ -69,8 +69,6 @@ The deducted value will be transferred to the user with ID specified in the plug
 
 # Screenshots with more than one plan
 
-![image](https://user-images.githubusercontent.com/18009293/88545885-f99b6480-cff1-11ea-9573-b70d3a9a719b.png)
-
 
 ![image](https://user-images.githubusercontent.com/18009293/88545924-0750ea00-cff2-11ea-8923-19b0a11e32a1.png)
 
