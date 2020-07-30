@@ -26,10 +26,16 @@ If you check the option onlyShowVideosWithPayPerViewActive that does not have PP
 
 Click on the blue button with the label "Edit" on the right side of the PPV Plugin
 
+![image](https://user-images.githubusercontent.com/18009293/88927099-5181d780-d24d-11ea-909f-32d0ae1ceb55.png)
+
 ### Create a PPV Plan
 
 Click on the **PPV Plans** Tab, and create or edit plans for your PPV
 
+![image](https://user-images.githubusercontent.com/18009293/88927193-72e2c380-d24d-11ea-91c6-b6783d5aced4.png)
+
 ### Select the videos that will charge for PPV
 
-Once you already have a PPV plan, you can refresh your page, go to the **PPV Videos** tab and you will see a list with all your videos. just click on the **checkbox X plan** that you want to activate and then click on the save button.
+Once you already have a PPV plan, you can refresh your page, go to the **PPV Videos** tab and you will see a list with all your videos. just click on the **checkbox X plan** that you want to activate and then click on the Save button.
+
+![image](https://user-images.githubusercontent.com/18009293/88927282-93ab1900-d24d-11ea-8a38-be4b2eadf698.png)
