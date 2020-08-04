@@ -37,3 +37,5 @@ _On this page , we will update and save this all known variable that any user co
 `$global['noDebug'] = 0;` _// Enable , disable ; Default_ `0`
 
 `$global['webSiteRootPath'] = '';` _Leave it as it is if you have not changed the root path ._
+
+`$global['logfile'] = '/path/to/log/location/';` _If you wanna change the log location . Default_ `/var/www/html/AVideo/videos/avideo.log`
