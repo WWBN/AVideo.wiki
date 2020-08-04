@@ -1,0 +1,34 @@
+_As the project grows , new variables are written but with the time are forgotten ( hidden )_
+
+_On this page , we will update and save this all known variable that any user could add to his configuration.php on_ `/videos` _in case does not have them._
+
+
+`$global['configurationVersion'] = {version};` _// Installation version_
+
+`$global['disableAdvancedConfigurations'] = {0,1};` _// Enable , disable _ _;_ _Default_ `0`
+
+`$global['videoStorageLimitMinutes'] = {0,100000};` _// 0 = no limit _ _;_ _Default_ `0`
+
+`$global['disableTimeFix'] = {0,1};` _// Enable , disable_ _; Default_ `0`
+
+`$global['rowCount'] = {1-100000};` _//_ https://github.com/WWBN/AVideo/issues/3462 _;_ _Default_ `10000`
+
+`$global['limitForUnlimitedVideos'] = {1-100000};` _//_ https://github.com/WWBN/AVideo/issues/3462 _;_ _Default_ `10000`
+
+`$global['mysqli_charset'] = 'Collation type';` _I'm not gonna type down all the collation types _;_ example_ `'utf8'`
+
+`$global['systemRootPath'] = '/path/to/root/folder/';`  _// This is the default directory . Change it if needed ; Default_ `/var/www/html/AVideo/`
+
+`$global['salt'] = '65465465456';`  // _Here goes the salt ( auto-generated on the installation )_
+
+`$global['enableDDOSprotection'] = {0,1};` _// Enable , disable ; Default_ `1`
+
+`$global['ddosMaxConnections'] = 1-100;` _Max connection before timeout ; Default_ `40`
+
+`$global['ddosSecondTimeout'] = 1-3600;` _Number of second timeout duration ; Default_ `5`
+
+`$global['strictDDOSprotection'] = 0;` _// Enable , disable ; Default_ `0`
+
+`$global['noDebug'] = 0;` _// Enable , disable ; Default_ `0`
+
+`$global['webSiteRootPath'] = '';` _Leave it as it is if you have not changed the root path ._
