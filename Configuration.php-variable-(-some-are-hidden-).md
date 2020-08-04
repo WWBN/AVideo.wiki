@@ -10,9 +10,9 @@ _On this page , we will update and save this all known variable that any user co
 
 `$global['configurationVersion'] = {version};` _// Installation version_
 
-`$global['disableAdvancedConfigurations'] = {0,1};` _// Enable , disable _ _;_ _Default_ `0`
+`$global['disableAdvancedConfigurations'] = {0,1};` _// Enable , disable ; Default_ `0`
 
-`$global['videoStorageLimitMinutes'] = {0,100000};` _// 0 = no limit _ _;_ _Default_ `0`
+`$global['videoStorageLimitMinutes'] = {0,100000};` _// 0 = no limit ; Default_ `0`
 
 `$global['disableTimeFix'] = {0,1};` _// Enable , disable_ _; Default_ `0`
 
