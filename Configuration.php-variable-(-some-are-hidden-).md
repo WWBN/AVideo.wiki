@@ -2,6 +2,7 @@ _As the project grows , new variables are written but with the time are forgotte
 
 _On this page , we will update and save this all known variable that any user could add to his configuration.php on_ `/videos` _in case does not have them._
 
+NOTE : 0 = Disable ; 1= Enable 
 
 `$global['configurationVersion'] = {version};` _// Installation version_
 
