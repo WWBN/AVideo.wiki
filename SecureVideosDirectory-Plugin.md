@@ -45,3 +45,17 @@ This is necessary for secure files and configuration assistant
     <IfModule mod_xsendfile.c>
         RewriteRule    ^videos/([A-Za-z0-9-_.]+)$ view/xsendfile.php?file=$1    [NC,L]
     </IfModule>
+
+# Restrict Embed Videos
+
+We can limit access to our video with embed contents, 
+
+No direct access is allowed but you can whitelist some server to use it in an Iframe or you can whitelist some headers so you can allow some apps to embed your videos.
+
+* embedWhiteList: you can add one domain per row, so those sites will be able to access your embed content.
+* userAgentWhitelist: you can add some user agents, for this you must use the JSON array format `["UserAgent1","UserAgent2"]`
+* HTTP_X_REQUESTED_WITHWhitelist: you can add some REQUESTED_WITH headers, commonly sent from apps, for this you must use the JSON array format with you app domain `["com.myandroidapp","com.myappleapp"]`
+
+If you are not sure what values to add on the fields above, you may find some clue in your log file
+
+![image](https://user-images.githubusercontent.com/18009293/89545475-c74feb00-d7d9-11ea-8936-12c32412d87a.png)
