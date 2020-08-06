@@ -66,3 +66,13 @@ Go to your update directory: `cd /var/www/html/avideo/updatedb/`
 Execute a MySQL command to run the update  `mysql -u root -p youPHPTube < updateDb.v6.5.sql`
 
 You will be prompt for the update
+
+# Plugins Update
+
+You can see available updates on the plugins on the plugins manager. below we show you an image so it may help you to understand the numbers:
+
+1. There are 3 versions to update on your Streamer platform, to update, use the instructions on this page.
+2. There is a newer version of your plugin on the market place, for this, you need to download the plugin again and overwrite the plugins file.
+3. You already have the newest files on your Streamer site but it requires some database update, so just click on the button to update it.
+
+![image](https://user-images.githubusercontent.com/18009293/89536923-f2810d00-d7ce-11ea-8f4d-e5665f1e7c01.png)
