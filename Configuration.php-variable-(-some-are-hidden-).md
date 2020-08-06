@@ -4,9 +4,9 @@ _On this page , we will update and save this all known variable that any user co
 
 **NOTE :**
 
-0 = Disable
+0 = Disable , False
 
-1= Enable 
+1= Enable , True
 
 `$global['configurationVersion'] = {version};` _// Installation version_
 
