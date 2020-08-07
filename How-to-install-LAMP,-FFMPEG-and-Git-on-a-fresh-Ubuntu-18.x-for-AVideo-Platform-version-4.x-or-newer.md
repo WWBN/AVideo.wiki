@@ -11,7 +11,7 @@ if you want to install both (encoder and streamer) use this compiled code:
 
 or if you want just the encoder use this:
 
-`sudo apt-get install apache2 php libapache2-mod-php php-mysql php-curl php-gd php-intl mysql-server mysql-client git && cd /var/www/html && sudo git clone https://github.com/DanielnetoDotCom/YouPHPTube.git`
+`sudo apt-get install apache2 php libapache2-mod-php php-mysql php-curl php-gd php-intl mysql-server mysql-client git ffmpeg git libimage-exiftool-perl && cd /var/www/html && sudo git clone https://github.com/DanielnetoDotCom/YouPHPTube.git`
 
 Also, you need those commands for concrete Ubuntu 18 (it's not in the upper command because it's not tested):
 
