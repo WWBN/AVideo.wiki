@@ -20,10 +20,11 @@ Below are the instructions needed to make your chat work on other servers.
 
 1. Chat2 must be enabled 
 1. [API](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-API) must be enabled
-1. Copy all files from the Chat2 plugin to a new server. Feel free to use any transfer tool, for example you can use [Filezilla](https://wiki.filezilla-project.org/Using) or [Winscp](https://winscp.net/eng/docs/guides)
+1. Copy all files from the Chat2 plugin to a new server. Feel free to use any transfer tool, for example, you can use [Filezilla](https://wiki.filezilla-project.org/Using) or [Winscp](https://winscp.net/eng/docs/guides)
 1. Create a database for the Chat2. `sudo mysql -u username -p -e "CREATE DATABASE database_name;"`
 1. Run the install.sql file on this database
 1. Edit the file **/path/to/Chat2/standAlone/config.php** with the following code
+
 ```
 <?php 
 $mysqlHost = '[localhost]';
@@ -36,6 +37,13 @@ $global['webSiteRootURLStandAlone'] = '[Edit with your chat server URL, I.E. htt
 $global['webSiteRootURL'] = '[streamerSiteURL]';
 $APISecret="[get it in your API Plugin]";
 ```
+
+### Install mod_headers
+
+Make sure you install the header module on apache to avoid CORS errors
+
+`a2enmod headers`
+`apache2 -k graceful`
 
 ### Install.sql File
 
