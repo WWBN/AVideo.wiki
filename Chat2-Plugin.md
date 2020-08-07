@@ -42,9 +42,10 @@ $APISecret="[get it in your API Plugin]";
 
 Make sure you install the header module on apache to avoid CORS errors
 
-`a2enmod headers`
-`apache2 -k graceful`
-
+```
+a2enmod headers
+apache2 -k graceful
+```
 ### Install.sql File
 
 The install SQL file is located inside the Chat2 plugin folder, in the install folder
