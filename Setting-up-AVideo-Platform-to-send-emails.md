@@ -31,6 +31,8 @@ The **Allow less secure apps** setting is not available for accounts with 2-Step
 
 Use this instead https://support.google.com/accounts/answer/185833
 
+We also made a video tutorial to help you configure it: https://tutorials.avideo.com/video/82/setup-gmail-smtp-with-2fa
+
 # Alternatives SMTP providers
 
 Send emails when you don’t have your own mail server. Using an SMTP relay service is the simplest way to get started sending marketing and transactional emails. 
