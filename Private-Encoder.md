@@ -4,6 +4,7 @@ First, make sure you have the encoder installed
 
 [Ubuntu 18](https://github.com/WWBN/AVideo-Encoder/wiki/How-to-install-LAMP,--FFMPEG-and-Git-on-a-fresh-Ubuntu-18.x---For-AVideo-Encoder)
 
+Usually, it is installed on https://yoursite.com/Encoder
 
 Go to the `Site Configurations on the left menu -> Advanced Configurations Tab -> Encoder URL`
 Make sure you add your private encoder URL here (even if you are using the [Encoder Network](https://github.com/WWBN/AVideo-Encoder-Network))
