@@ -1,1 +1,1 @@
-Moved https://github.com/WWBN/AVideo/wiki/Encoder-Error-We-could-not-found-your-streamer-site!
+Moved [https://github.com/WWBN/AVideo/wiki/Encoder-Error-We-could-not-found-your-streamer-site!](https://github.com/WWBN/AVideo/wiki/Encoder-Error-We-could-not-found-your-streamer-site!)
