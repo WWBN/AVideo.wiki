@@ -133,3 +133,10 @@ Your file will be something like this
             }
      ....
 
+# Restream
+
+It is a service, that allows users to simultaneously stream video content to multiple platforms and social networks, including Facebook, YouTube, Twitch, Mixer, and LinkedIn.
+
+All will happen in the [restreamer.json.php](https://github.com/WWBN/AVideo/blob/master/plugin/Live/restreamer.json.php) file. You can find this file inside your Live Plugin.
+
+For security reasons, this file will need to check the provided token on your site. then it will proceed with the restream, but you still can use this restream file in separate Live servers as a standalone file.
