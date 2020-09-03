@@ -2,13 +2,13 @@ This plugin is based on the [Jitsi platform] (https://jitsi.org/)
 
 | Features | Custom Jitsi | Premium Server | |
 | -------------: |:-------------:|:-----:|:-----|
-| Control User Access | x |x||
+| Control User Access | x |x| Requires JWT configuration (Already Included on Premium Servers) |
 | Schedule Meet | x |x||
 | Protect Meet with Password | x |x||
-| Live Stream |  |x| Requires the Live Plugin |
-| Record |  |x| Requires the SendRecordedToEncoder Plugin |
-| Use the Meet Webcam to Live |  |x| Requires the Live Plugin |
-| Restream Meet |  |x| Requires the Live Plugin and Restream configuration |
+| Live Stream |  |x| Requires the [Live Plugin](https://github.com/WWBN/AVideo/wiki/Live-Plugin) |
+| Record |  |x| Requires the [SendRecordedToEncoder Plugin](https://github.com/WWBN/AVideo/wiki/Record-Live-Stream) |
+| Use the Meet Webcam to Live |  |x| Requires the [Live Plugin](https://github.com/WWBN/AVideo/wiki/Live-Plugin) |
+| Restream Meet |  |x| Requires the [Live Plugin](https://github.com/WWBN/AVideo/wiki/Live-Plugin) and Restream configuration |
 | Custom Logo |  |x|  |
 
 
