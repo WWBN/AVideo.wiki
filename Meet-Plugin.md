@@ -1,0 +1,36 @@
+This plugin is based on the [Jitsi platform] (https://jitsi.org/)
+
+## Using your own Jitsi installation
+
+To use your own Jitsi, you must edit your plugin parameters and, in the **server**, select the **Custom Jitsi** Option
+
+! [image] (https://user-images.githubusercontent.com/18009293/92111760-26962080-edc3-11ea-8eb0-6ffdbd75095f.png)
+
+You will also need the following parameters:
+
+* CUSTOM_JITSI_DOMAIN: the domain name of the Jitsi installation
+* JWT_APP_ID and JWT_APP_SECRET: [JWT configuration is required] (https://github.com/jitsi/lib-jitsi-meet/blob/master/doc/tokens.md#installing-token-plugin) to allow us to control your know access. Without it, AVideo cannot control who can connect and who cannot.
+
+For example, we have an example of Jitsi here https://jitsi.eu1.ypt.me/, so our **CUSTOM_JITSI_DOMAIN** is **jitsi.eu1.ypt.me**.
+
+**Remember, in order to use the camera, your domain MUST BE in https.**
+
+! [image] (https://user-images.githubusercontent.com/18009293/92111973-7aa10500-edc3-11ea-9048-0b4d36eb2db6.png)
+
+Our installation was done using [Jitsi Docker] (https://github.com/jitsi/docker-jitsi-meet), what I can say was a very easy installation.
+
+## Using our premium Jitsi servers
+
+If you use our Premium servers, you don't need to install Jitsi. You can switch servers here anytime you decide and see which server is best suited for your connection location. We currently have servers in North America and Europe and we are sure to grow soon
+
+! [image] (https://user-images.githubusercontent.com/18009293/92111613-f189ce00-edc2-11ea-9fe8-0fa807c15198.png)
+
+### Benefits of premium servers
+
+You will have all the benefits of your "own Jitsi installation", and you will also be able to broadcast live directly to your AVideo platform.
+
+Make sure to check the Meet limits here! [Image] (https://user-images.githubusercontent.com/18009293/92112959-f51e5480-edc4-11ea-97b5-7c962b575a7f.png)
+
+In addition, you can use your webcam to broadcast live and then decide whether to share the Livelink link or the Meet link with others
+
+![image](https://user-images.githubusercontent.com/18009293/92117809-0cad0b80-edcc-11ea-9fc5-b3d83c94e254.png)
