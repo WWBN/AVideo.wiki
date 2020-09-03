@@ -2,7 +2,7 @@ This plugin is based on the [Jitsi platform] (https://jitsi.org/)
 
 | Features | Custom Jitsi | Premium Server | |
 | -------------: |:-------------:|:-----:|:-----|
-| Control User Access | x |x| Requires JWT configuration (Already Included on Premium Servers) |
+| Control User Access | x |x| Requires [JWT configuration](https://github.com/jitsi/lib-jitsi-meet/blob/master/doc/tokens.md#installing-token-plugin) (Already Included on Premium Servers) |
 | Schedule Meet | x |x||
 | Protect Meet with Password | x |x||
 | Live Stream |  |x| Requires the [Live Plugin](https://github.com/WWBN/AVideo/wiki/Live-Plugin) |
