@@ -1,6 +1,6 @@
 This plugin is based on the [Jitsi platform] (https://jitsi.org/)
 
-| Features | Custom Jitsi | Premium Server | |
+| Features | [Custom Jitsi](https://github.com/WWBN/AVideo/wiki/Meet-Plugin#custom-jitsi) | [Premium Server](https://github.com/WWBN/AVideo/wiki/Meet-Plugin#premium-servers) | |
 | -------------: |:-------------:|:-----:|:-----|
 | Control User Access | x |x| Requires [JWT configuration](https://github.com/jitsi/lib-jitsi-meet/blob/master/doc/tokens.md#installing-token-plugin) (Already Included on Premium Servers) |
 | Schedule Meet | x |x||
