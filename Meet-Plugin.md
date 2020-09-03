@@ -11,8 +11,25 @@ This plugin is based on the [Jitsi platform] (https://jitsi.org/)
 | Restream Meet |  |x| Requires the [Live Plugin](https://github.com/WWBN/AVideo/wiki/Live-Plugin) and Restream configuration |
 | Custom Logo |  |x|  |
 
+# Using our premium Jitsi servers
 
-## Using your own Jitsi installation
+If you use our Premium servers, you don't need to install Jitsi. You can switch servers here anytime you decide and see which server is best suited for your connection location. We currently have servers in North America and Europe and we are sure to grow soon
+
+![image](https://user-images.githubusercontent.com/18009293/92111613-f189ce00-edc2-11ea-9fe8-0fa807c15198.png)
+
+### Benefits of premium servers
+
+You will have all the benefits of your "own Jitsi installation", and you will also be able to broadcast live directly to your AVideo platform.
+
+Make sure to check the Meet limits here
+
+![Image](https://user-images.githubusercontent.com/18009293/92112959-f51e5480-edc4-11ea-97b5-7c962b575a7f.png)
+
+In addition, you can use your webcam to broadcast live and then decide whether to share the Livelink link or the Meet link with others
+
+![image](https://user-images.githubusercontent.com/18009293/92117809-0cad0b80-edcc-11ea-9fc5-b3d83c94e254.png)
+
+# Using your own Jitsi installation
 
 To use your own Jitsi, you must edit your plugin parameters and, in the **server**, select the **Custom Jitsi** Option
 
@@ -30,21 +47,3 @@ For example, we have an example of Jitsi here https://jitsi.eu1.ypt.me/, so our 
 ![image](https://user-images.githubusercontent.com/18009293/92111973-7aa10500-edc3-11ea-9048-0b4d36eb2db6.png)
 
 Our installation was done using [Jitsi Docker] (https://github.com/jitsi/docker-jitsi-meet), what I can say was a very easy installation.
-
-## Using our premium Jitsi servers
-
-If you use our Premium servers, you don't need to install Jitsi. You can switch servers here anytime you decide and see which server is best suited for your connection location. We currently have servers in North America and Europe and we are sure to grow soon
-
-![image](https://user-images.githubusercontent.com/18009293/92111613-f189ce00-edc2-11ea-9fe8-0fa807c15198.png)
-
-### Benefits of premium servers
-
-You will have all the benefits of your "own Jitsi installation", and you will also be able to broadcast live directly to your AVideo platform.
-
-Make sure to check the Meet limits here
-
-![Image](https://user-images.githubusercontent.com/18009293/92112959-f51e5480-edc4-11ea-97b5-7c962b575a7f.png)
-
-In addition, you can use your webcam to broadcast live and then decide whether to share the Livelink link or the Meet link with others
-
-![image](https://user-images.githubusercontent.com/18009293/92117809-0cad0b80-edcc-11ea-9fc5-b3d83c94e254.png)
