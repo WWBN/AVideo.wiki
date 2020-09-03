@@ -1,5 +1,17 @@
 This plugin is based on the [Jitsi platform] (https://jitsi.org/)
 
+| Features | Custom Jitsi | Premium Server | |
+| -------------: |:-------------:|:-----:|:-----|
+| Control User Access | x |x||
+| Schedule Meet | x |x||
+| Protect Meet with Password | x |x||
+| Live Stream |  |x| Requires the Live Plugin |
+| Record |  |x| Requires the SendRecordedToEncoder Plugin |
+| Use the Meet Webcam to Live |  |x| Requires the Live Plugin |
+| Restream Meet |  |x| Requires the Live Plugin and Restream configuration |
+| Custom Logo |  |x|  |
+
+
 ## Using your own Jitsi installation
 
 To use your own Jitsi, you must edit your plugin parameters and, in the **server**, select the **Custom Jitsi** Option
