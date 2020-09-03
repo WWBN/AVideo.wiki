@@ -11,7 +11,7 @@ This plugin is based on the [Jitsi platform] (https://jitsi.org/)
 | Restream Meet |  |x| Requires the [Live Plugin](https://github.com/WWBN/AVideo/wiki/Live-Plugin) and Restream configuration |
 | Custom Logo |  |x|  |
 
-# Using our premium Jitsi servers
+# Premium Servers
 
 If you use our Premium servers, you don't need to install Jitsi. You can switch servers here anytime you decide and see which server is best suited for your connection location. We currently have servers in North America and Europe and we are sure to grow soon
 
@@ -29,7 +29,7 @@ In addition, you can use your webcam to broadcast live and then decide whether t
 
 ![image](https://user-images.githubusercontent.com/18009293/92117809-0cad0b80-edcc-11ea-9fc5-b3d83c94e254.png)
 
-# Using your own Jitsi installation
+# Custom Jitsi
 
 To use your own Jitsi, you must edit your plugin parameters and, in the **server**, select the **Custom Jitsi** Option
 
