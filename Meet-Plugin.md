@@ -17,13 +17,15 @@ If you use our Premium servers, you don't need to install Jitsi. You can switch 
 
 ![image](https://user-images.githubusercontent.com/18009293/92111613-f189ce00-edc2-11ea-9fe8-0fa807c15198.png)
 
-### Benefits of premium servers
+## Benefits of premium servers
 
 You will have all the benefits of your "own Jitsi installation", and you will also be able to broadcast live directly to your AVideo platform.
 
 Make sure to check the Meet limits here
 
 ![Image](https://user-images.githubusercontent.com/18009293/92112959-f51e5480-edc4-11ea-97b5-7c962b575a7f.png)
+
+## Live directly thru the Webcam
 
 In addition, you can use your webcam to broadcast live and then decide whether to share the Livelink link or the Meet link with others
 
