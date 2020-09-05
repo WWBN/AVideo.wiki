@@ -25,18 +25,18 @@ Make sure to check the Meet limits here
 
 ![Image](https://user-images.githubusercontent.com/18009293/92112959-f51e5480-edc4-11ea-97b5-7c962b575a7f.png)
 
-### Limits
+## Limits
 
-**Maximum of participants on a meet (Default 30)**
+### Maximum of participants on a meet (Default 30)
 
 You can make unlimited meetings, but the maximum of participants on a meet can change depends on your plan
 
-**Quantity of streamer services (Default 1)**
+### Quantity of streamer services (Default 1)
 
 Streamer services are required to let you Livestream/Record your meet.
 That defines how many meetings you can live stream at the same time
 
-**Stream Services time limit  (Default 30 minutes)**
+### Stream Services time limit  (Default 30 minutes)
 
 This defines how long your Live stream meet can be. after that time, the Livestream service will be interrupted.
 
