@@ -25,6 +25,8 @@ Make sure to check the Meet limits here
 
 ![Image](https://user-images.githubusercontent.com/18009293/92112959-f51e5480-edc4-11ea-97b5-7c962b575a7f.png)
 
+### Free plan limits
+
 Currently, the free plan includes unlimited meetings, 1 Livestream service, 30 min Livestream limit, and up to 30 participants each meeting.
 
 ## Live directly thru the Webcam
