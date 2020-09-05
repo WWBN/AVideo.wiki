@@ -44,7 +44,9 @@ This defines how long your Live stream meet can be. after that time, the Livestr
 
 ## Live directly thru the Webcam
 
-In addition, you can use your webcam to broadcast live and then decide whether to share the Livelink link or the Meet link with others
+In addition, you can use your webcam to broadcast live and then decide whether to share the Livelink link or the Meet link with others.
+
+This requires the Livestream Service to allow you to make the livestream.
 
 ![image](https://user-images.githubusercontent.com/18009293/92117809-0cad0b80-edcc-11ea-9fc5-b3d83c94e254.png)
 
