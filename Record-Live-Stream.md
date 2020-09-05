@@ -25,6 +25,7 @@ Change your **nginx.conf** file
 and then add those lines on your file 
 
     recorder video{
+        # record all manual; # Use this line if you want to use the controls
         record all;
         record_path /var/www/tmp;
         record_notify on;
