@@ -6,7 +6,7 @@ When you enable this plugin you will have a meet button on the top menu. when yo
 
 In the Meet page, you will find the options to create a new meet (instantly) or schedule one
 
-While you are in a meet and if you are the meet owner and you have the right to live stream you will see the "Start Livestream Button". if you click on it, you will go live with your Live configurations.
+While you are in a meet and if you are the meet owner and you have the right to live stream you will see the "Start Livestream Button". if you click on it, you will go live with your Live configurations (Premium Servers Only).
 
 ![image](https://user-images.githubusercontent.com/18009293/92325091-3eb5ac00-f01e-11ea-9048-b1606076bbcc.png)
 
