@@ -1,5 +1,28 @@
 This plugin is based on the [Jitsi platform] (https://jitsi.org/)
 
+# Create a Meet
+
+When you enable this plugin you will have a meet button on the top menu. when you click on this button you will be redirected to the Meet page
+
+In the Meet page, you will find the options to create a new meet (instantly) or schedule one
+
+While you are in a meet and if you are the meet owner and you have the right to live stream you will see the "Start Livestream Button". if you click on it, you will go live with your Live configurations.
+
+![image](https://user-images.githubusercontent.com/18009293/92325091-3eb5ac00-f01e-11ea-9048-b1606076bbcc.png)
+
+Also if you have the [SendRecordedToEncoder](https://github.com/WWBN/AVideo/wiki/Record-Live-Stream) plugin, your meet will be auto-recorded and saved in your videos library.
+
+## The Meet page
+
+1. The meet button
+2. The server you are connected
+3. The meetings you created or you can attend today
+
+
+![image](https://user-images.githubusercontent.com/18009293/92325048-d49d0700-f01d-11ea-8a4d-6b3ae04beac5.png)
+
+# Types of servers
+
 | Features | [Custom Jitsi](https://github.com/WWBN/AVideo/wiki/Meet-Plugin#custom-jitsi) | [Premium Server](https://github.com/WWBN/AVideo/wiki/Meet-Plugin#premium-servers) | |
 | -------------: |:-------------:|:-----:|:-----|
 | Control User Access | x |x| Requires [JWT configuration](https://github.com/jitsi/lib-jitsi-meet/blob/master/doc/tokens.md#installing-token-plugin) (Already Included on Premium Servers) |
@@ -11,13 +34,13 @@ This plugin is based on the [Jitsi platform] (https://jitsi.org/)
 | Restream Meet |  |x| Requires the [Live Plugin](https://github.com/WWBN/AVideo/wiki/Live-Plugin) and Restream configuration |
 | Custom Logo |  |x|  |
 
-# Premium Servers
+## Premium Servers
 
 If you use our Premium servers, you don't need to install Jitsi. You can switch servers here anytime you decide and see which server is best suited for your connection location. We currently have servers in North America and Europe and we are sure to grow soon
 
 ![image](https://user-images.githubusercontent.com/18009293/92111613-f189ce00-edc2-11ea-9fe8-0fa807c15198.png)
 
-## Benefits of premium servers
+### Benefits of premium servers
 
 You will have all the benefits of your "own Jitsi installation", and you will also be able to broadcast live directly to your AVideo platform.
 
@@ -25,24 +48,24 @@ Make sure to check the Meet limits here
 
 ![Image](https://user-images.githubusercontent.com/18009293/92112959-f51e5480-edc4-11ea-97b5-7c962b575a7f.png)
 
-## Limits
+### Limits
 
-### Maximum of participants on a meet (Default 30)
+#### Maximum of participants on a meet (Default 30)
 
 You can make unlimited meetings, but the maximum of participants on a meet can change depends on your plan
 
-### Quantity of streamer services (Default 1)
+#### Quantity of streamer services (Default 1)
 
 Streamer services are required to let you Livestream/Record your meet.
 That defines how many meetings you can live stream at the same time
 
-### Stream Services time limit  (Default 30 minutes)
+#### Stream Services time limit  (Default 30 minutes)
 
 This defines how long your Live stream meet can be. after that time, the Livestream service will be interrupted.
 
 > In the future, we will release paid plans to allow you to upgrade/increase the limits 
 
-## Live directly thru the Webcam
+### Live directly thru the Webcam
 
 In addition, you can use your webcam to broadcast live and then decide whether to share the Livelink link or the Meet link with others.
 
@@ -50,7 +73,7 @@ This requires the Livestream Service to allow you to go live.
 
 ![image](https://user-images.githubusercontent.com/18009293/92117809-0cad0b80-edcc-11ea-9fc5-b3d83c94e254.png)
 
-# Custom Jitsi
+## Custom Jitsi
 
 To use your own Jitsi, you must edit your plugin parameters and, in the **server**, select the **Custom Jitsi** Option
 
