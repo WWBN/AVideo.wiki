@@ -14,10 +14,17 @@ Also if you have the [SendRecordedToEncoder](https://github.com/WWBN/AVideo/wiki
 
 ## The Meet page
 
-1. The meet button
-2. The server you are connected
-3. The meetings you created or you can attend today
+### 1. The meet button
 
+When you click there you will go to this Meet page
+
+### 2. The server you are connected
+
+You can check if your server is ready for the meet or not, also switch servers on this button
+
+### 3. The meetings you created or you can attend today
+
+The meets are available to start or join, you can also create new meets on the **Schedule** tab or instant start a new meet on the **New Meet** tab
 
 ![image](https://user-images.githubusercontent.com/18009293/92325048-d49d0700-f01d-11ea-8a4d-6b3ae04beac5.png)
 
