@@ -38,7 +38,11 @@ make install
 
 ## Setup the restreamer.json.php
 
-You can copy this file in any server with FFMPEG, preferable if you copy in on the same server that you are running the live stream and you have compiled FFMPEG on it, then edit the variables
+You can copy this file in any server with FFMPEG, preferable if you copy in on the same server that you are running the live stream and you have compiled FFMPEG on it
+
+1. Make sure the server you used to host the restreamer.json.php can handle PHP files
+2. Add the correct path on the restreamerURL parameter
+3. Edit the variables in the restreamer.json.php
 
 #### $streamerURL
 
