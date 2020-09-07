@@ -16,7 +16,9 @@ If the user has permission to Stream content he will be able to see this page, w
 Some times you may find a restream credential with rtmps protocol, like [Facebook](https://developers.facebook.com/blog/post/2019/04/16/live-video-uploads-rtmps/) for example.
 
 Unfortunately by default FFMPEG does not install the openssl module, so the restream will fail unless you recompile it.
-On Ubuntu you can install like this:
+
+
+### Compile FFMPEG with OpenSSL support
 
 Install all the dependencies:
 
