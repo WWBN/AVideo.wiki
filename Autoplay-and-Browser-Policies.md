@@ -18,7 +18,7 @@ However, you can change the behavior of the player. but it needs to be done in e
 * Safari: https://support.apple.com/guide/safari/ibrw29c6ecf8/mac
 * Firefox: https://support.mozilla.org/en-US/kb/block-autoplay
 
-## Why my videos are autoplaying
+## Enable or disable the autoplay
 
 In the site configurations menu, you can set up the default behavior if you want your videos to autoplay or not.
 
