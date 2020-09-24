@@ -18,3 +18,12 @@ However, you can change the behavior of the player. but it needs to be done in e
 * Safari: https://support.apple.com/guide/safari/ibrw29c6ecf8/mac
 * Firefox: https://support.mozilla.org/en-US/kb/block-autoplay
 
+## Why my videos are autoplaying
+
+In the site configurations menu, you can set up the default behavior if you want your videos to autoplay or not.
+
+![image](https://user-images.githubusercontent.com/18009293/94139269-bcabec80-fe3f-11ea-8bbb-e2ce9f31e593.png)
+
+Your users can overwrite this option, on each video they can check the autoplay button, what will autoplay videos, and also when finished, it will play the next video.
+
+![image](https://user-images.githubusercontent.com/18009293/94139558-3643da80-fe40-11ea-93a3-7843dabdab73.png)
