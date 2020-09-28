@@ -11,6 +11,12 @@ Video.js is designed to be a reliable and consistent base to build on top of. Th
 
 This plugin makes easier for you to add different styles into your player. The Skis options are: facebook or style1 or style2 or style3 or tech or twitch or twitter or youtube or youtube2
 
+## Context Menu
+
+On this plugin you can also enable and disable some options on the context menu
+<img width="847" alt="Screen Shot 2020-09-28 at 19 17 39" src="https://user-images.githubusercontent.com/18009293/94491948-95e31280-01bf-11eb-9d61-035e9e88a093.png">
+
+
 # Can I change the Player to something else?
 
 **No, you cannot**. The videojs is connected in many parts of our APP. security rules, ads, views count, etc.
