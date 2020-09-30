@@ -8,7 +8,7 @@ The more basic one is to store the videos on the same server where you have your
 
 ## 2. In a different drive
 
-You can try to store your videos in an extra drive attached to your server. check this link for more instructions: https://github.com/WWBN/AVideo/wiki/Can-I-store-my-videos-in-another-location%3F
+You can try to store your videos in an extra drive attached to your server. check this link for more instructions: https://github.com/WWBN/AVideo/wiki/Can-I-store-my-videos-in-another-location
 
 # Separated (External) servers
 
