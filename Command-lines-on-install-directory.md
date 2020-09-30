@@ -35,10 +35,10 @@ _The file names themselves are self explained . But let's walk trough them ._
 * **liveLinks.php** : _Executing this command will list all the live links of all your users ( not only the ones online , also offline ) ._
 * **removeViewsStatisticsErrors.php** : _Will remove some errors on the views stats based on sessions_ids_
 * **deleteOrphanFiles.php** : _Will ensure to not have files ( videos/images ) that are not linked to any video hosted on the database . In case you deleted a video , and for some permissions issues files could be there taking space . This command will check in case that happens ._
-* **index.php** : **???????**
+* **index.php** : _This is the installer file itself, the one we use to make the first installation. you must run this file from the browser, and it will only work if the videos/configuration.php is NOT present_
 * **makeAdmin.php** : _In case you wanna nominate a user as admin , you can do it from the site ( logged as admin ) , or with this command line. You will be promoted to type the username of the one nominated to be admin . Use it only in case for some reason you need a second user admin or you got some issue with your main user admin._
 * **updateDiskUsage.php** : _Does bulk disk usage update . I recommend using crontab for a daily/weekly disk usage update if you wanna skip having to do it manually or from the admin section . Crontab will serve as automizer ._
-* **deleteStorageFiles.php** : **??????????**
+* **deleteStorageFiles.php** : _This file is usefull only for the ones who have the YPTStorage plugin. In case something happen during the transfer to the storage and some of your files or directories are not deleted, this will help you to find and delete the files that are already on the storage and there is no more need locally_
 * **install.php** : _Used at the installation process to create the config file ._
 * **recoverPassword.php** : _Used to recover the password of any user ._
 * **updateStreamerURL.php** : _In case you have changed your domain name , you can execute this command line instead of having to change it manually from the config file under /videos directory ._
