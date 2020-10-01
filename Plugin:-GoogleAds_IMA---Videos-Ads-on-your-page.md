@@ -31,6 +31,7 @@ We provide some macros so your script can dynamically replace the ADs provider V
 * {video_duration}
 * {width}
 * {height}
+* {device_id}
 * [VIDEO-TITLE-HERE]
 * [ADS-TRACKING-ID]
 * [DEVICE-USER-AGENT]
