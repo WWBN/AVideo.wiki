@@ -36,3 +36,14 @@ you can also purchase your White label APP [here](https://youphp.tube/mobile/)
 There are many other apps you can use, also with good quality. 
 
 For example, you can try [Larix Broadcaster](https://softvelum.com/larix/), that offers a version for [iOS](https://apps.apple.com/us/app/larix-broadcaster/id1042474385) and also [Android](https://play.google.com/store/apps/details?id=com.wmspanel.larix_broadcaster&hl=en)
+
+
+# Parameters
+
+Basically, all you need to Livestream, from third parties software are on the **Devices Stream Info**
+
+You must provide the **Server URL** and the **Stream name/key**
+
+![image](https://user-images.githubusercontent.com/18009293/96920406-7f10a280-1483-11eb-956e-2bb87430093b.png)
+
+Note: if you change your password you will also change the **Server URL** **p** parameter, so make sure you update the parameters in the app when you change the password
