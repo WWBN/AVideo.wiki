@@ -11,6 +11,8 @@ Basically the plugin works with any S3 storage compatible.
 1. Create a user with credentials who has permissions to read/write to this new bucket. Also, add AmazonS3FullAccess policy for the AWS user.
 1. Record your Access Key ID and show your secret access key.
 
+> If you are using Amazon S3 the endpoint must be blank. endpoint is only for third parties S3 companies.
+
 # Enable your AWS_S3 plugin
 ## Edit the plugin parameters
 
