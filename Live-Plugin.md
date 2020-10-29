@@ -66,7 +66,7 @@ If you want more users connected at the same time, you may use the NGINX configu
 
 ## Record a video on a remote server
 
-### getRemoteFile (getRecordedFile.php)
+### getRemoteFile [(getRecordedFile.php)](https://github.com/WWBN/AVideo/blob/master/plugin/Live/standAloneFiles/getRecordedFile.php)
 
 On the Live Servers, menu make sure you use the correct path for the getRemoteFile 
 This parameter will inform your plugin, in case the recorded file is not found locally, where should it look for it
