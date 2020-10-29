@@ -14,6 +14,8 @@ More options can and will be added in the future. those options will always be b
 
 # How to add and remove permissions
 
+Only Admins can add or remove permissions. 
+
 All permissions are granted or revoked on one or more user groups. then, all users will have the combined permissions of all their user groups.
 
 ### Plugin Page
