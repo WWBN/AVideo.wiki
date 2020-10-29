@@ -19,10 +19,8 @@ Only Admins can add or remove permissions.
 All permissions are granted or revoked on one or more user groups. then, all users will have the combined permissions of all their user groups.
 
 > For example, let's say that the user **jesus** is part of 2 user groups
-
 > 1. Uses Admins (Can only edit users)
 > 2. Video Moderator (Can only edit videos)
-
 > When **jesus** logs in he can either edit users or edit videos, as he will have their permissions for each group combined
 
 ### Plugin Page
