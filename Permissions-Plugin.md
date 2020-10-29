@@ -9,3 +9,5 @@ By default, the Permissions plugin gives you options for the following rights.
 - Cache Manager: This will give the option to can clear cache (Site and first page)
 - Sitemap: This will give the option to generate SiteMap
 - Log: This will give the option to see the log file menu
+
+More options can and will be added in the future. those options will always be based on the plugins.
