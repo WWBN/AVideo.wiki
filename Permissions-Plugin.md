@@ -11,3 +11,18 @@ By default, the Permissions plugin gives you options for the following rights.
 - Log: This will give the option to see the log file menu
 
 More options can and will be added in the future. those options will always be based on the plugins.
+
+# How to add and remove permissions
+
+All permissions are granted or revoked on one or more user groups. then, all users will have the combined permissions of all their user groups.
+
+### Plugin Page
+
+You can grant permissions on the plugins screen, where plugins that have extra permissions defined, will present a "User Groups Permissions" button
+
+![image](https://user-images.githubusercontent.com/18009293/97604887-c26f9180-19ec-11eb-97e3-d4c0c04da455.png)
+
+### User Groups Page
+Or on the user group management page. where when creating or editing each user group, you will see what options you can choose
+
+![image](https://user-images.githubusercontent.com/18009293/97605015-e7fc9b00-19ec-11eb-8340-bd4a3caf0429.png)
