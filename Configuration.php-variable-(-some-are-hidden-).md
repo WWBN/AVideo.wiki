@@ -39,3 +39,5 @@ _On this page , we will update and save this all known variable that any user co
 `$global['webSiteRootPath'] = '';` _Leave it as it is if you have not changed the root path ._
 
 `$global['logfile'] = '/path/to/log/location/';` _If you wanna change the log location . Default_ `/var/www/html/AVideo/videos/avideo.log`
+
+`$global['disableVideoTags'] = 1;`
