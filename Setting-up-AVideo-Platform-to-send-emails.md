@@ -44,3 +44,7 @@ Or if you prefer you can use https://www.mailjet.com/. to use it as your SMTP re
 # Set up email forwarding
 
 With this, you will be able to you use your domain to send emails, in this case, I recommend you to use [this free solution](https://forwardemail.net/en/faq?domain=mydomain.com#how-do-i-get-started-and-set-up-email-forwarding)
+
+# How to Send Mail As using Gmail
+
+If you already can forward your domain emails, now you can [set up Gmail]( https://forwardemail.net/en/faq?domain=mydomain.com#how-to-send-mail-as-using-gmail) to use your domain
