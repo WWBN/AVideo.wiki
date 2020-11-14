@@ -16,6 +16,8 @@ A git pull is what you would do to bring a local branch up-to-date with its remo
 
 [Git Documentation](https://git-scm.com/docs/git-pull)
 
+Also, check [this 1 min video](https://tutorials.avideo.com/video/103/making-a-git-pull-and-updating-the-streamer) showing how I Update the https://videos.forjesus.tv/ site
+
 ### Problems:
 
 Some users some times change a file, and can not do a git pull command, usually, they get this error:
