@@ -41,3 +41,5 @@ _On this page , we will update and save this all known variable that any user co
 `$global['logfile'] = '/path/to/log/location/';` _If you wanna change the log location . Default_ `/var/www/html/AVideo/videos/avideo.log`
 
 `$global['disableVideoTags'] = 1;`
+
+`$global['getUsageFromFilename'] = 1` _With this it will not process the video Usage
