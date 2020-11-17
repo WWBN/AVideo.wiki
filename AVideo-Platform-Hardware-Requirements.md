@@ -10,19 +10,18 @@ Better hardware will be a better performance (of course)
 1. If you want to encode larger videos, get more RAM
 1. If you want to have many simultaneous users, get more bandwidth
 
-
 # How Many Livestream Can I Make?
 
 * You can have unlimited and simultaneous live streams.
 * You can have unlimited users connected to each live stream.
 
-The only limitation is your hardware, but we can not tell you what hardware is needed to handle a specific amount of users. It depends on your **bandwidth** and **the quality of the video** you are transmitting.
+The only limitation is your hardware, but we can not tell you what hardware is needed to handle a specific amount of users. It depends on your **bandwidth** and **the quality of the video** you are transmitting. But keep in mind you can always [add new Live servers](https://github.com/WWBN/AVideo/wiki/Live-Plugin#livestream-server-balance) and expand your capacity.
 
 But If you plan on using this site for a live broadcast with a large audience, I recommend that you have a **dedicated server**. Usually, VPSs suspend you because live streams drain a lot of cloud resources.
 
 By default, we use NGINX to stream your live stream without resizing it, so if you broadcast in 1080p, your users will receive 1080p live.
 
-More details, please [read this](https://github.com/WWBN/AVideo/wiki/Live-Plugin#how-many-livestream-can-i-make)
+For more details, please [read this](https://github.com/WWBN/AVideo/wiki/Live-Plugin#how-many-livestream-can-i-make)
 
 ## Adaptive Bitrates on Livestream
 
@@ -34,7 +33,7 @@ if you want details about how to improve your Live Stream try to ask it on https
 
 # How should the CPU be?
 
-The CPU is mainly used to encode VOD videos. The faster your processor is faster you will encode your videos
+The CPU is mainly used to encode VOD videos. The faster your processor is faster you will encode your videos. Also, you can have [multiple encoders](https://github.com/WWBN/AVideo-Encoder-Network/blob/master/README.md) on the same server or in a separated server (we recommend keeping them separated)
 
 We recommend at least 2 CPUs core
 
@@ -43,6 +42,10 @@ We recommend at least 2 CPUs core
 There is a script calculation..., your maximum file size can be only 50% of your RAM memory because the script needs to copy files between locations and handles it on the virtual memory.
 
 In Example, if you want to upload a 4GB file you will need to have at least 8 GB Ram on the server otherwise you will have a **Memory Leaks - Allowed memory size of # bytes exhausted** error.
+
+# Disk Storage
+
+Your streamer and encoder need some free space to be able to process videos. we recommend at least 3x of the space for the max file size you will submit to your site. for example, if you want to process a 5GB file you need at least 15GB free (if you will process only one file at a time). But you also can [expand your Storage space](https://github.com/WWBN/AVideo/wiki/Storage-Options) any time
 
 # What ports do I need to open?
 
