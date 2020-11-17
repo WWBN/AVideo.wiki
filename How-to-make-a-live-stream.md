@@ -30,6 +30,8 @@ You can use our mobile APPs to directly stream into your site
 
 ![image](https://user-images.githubusercontent.com/18009293/99397062-49fc4200-28c1-11eb-9a3c-a71a1d3b1fdc.png)
 
+> If you are the only one connected on the Meet, only your camera will appear on the Livestream
+
 The advantage of this is because your users will not need to copy and paste the URL and keys to make a live stream. once you log in you just click on the camera button and enjoy.
 
 you can also purchase your White label APP [here](https://youphp.tube/mobile/)
