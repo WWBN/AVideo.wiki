@@ -42,4 +42,4 @@ _On this page , we will update and save this all known variable that any user co
 
 `$global['disableVideoTags'] = 1;`
 
-`$global['getUsageFromFilename'] = 1` _With this it will not process the video Usage
+`$global['getUsageFromFilename'] = 1` _With this it will not process the video Usage_
