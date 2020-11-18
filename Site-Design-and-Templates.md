@@ -13,9 +13,11 @@ this gives you almost 800 different combinations of design
 
 Besides you can mix all of them, you can also add some custom CSS.
 
-for this, we made available, in the site, a place for you to put any CSS or Javascript code
+for this, we made available, on the site, a place for you to put any CSS or Javascript code
 
 Just go to site configuration menu -> in the section Script Code -> Head Code, you will find a text area to place your code
+
+> We do not recommend you to edit the AVideo files. if you do that you will not be able to follow the updates without loosing all your modifications.
 
 # Do you need more customization?
 
