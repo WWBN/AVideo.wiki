@@ -34,6 +34,14 @@ On the first field type a name of a video, and a list will pop up below, choose 
 
 the videos chosen here will randomly appear in your campaign
 
+### Sample site
+
+You may already notice we have a plugin called AdsForJesus. This plugin automatically adds ads to your videos. this plugin is fed by this website https://videos.forjesus.tv/
+
+This is how the site plugin configuration look like
+
+![chrome-capture (4)](https://user-images.githubusercontent.com/18009293/99834850-94d8bc80-2b42-11eb-89b8-4780aaac5bf8.gif)
+
 ## Plugin Parameters
 
 ### Video Positions
