@@ -20,7 +20,7 @@ To access the plugin configuration screen you can click on the red **Advertising
 
 To have your ad videos playing will need to do two things
 1. Create a campaign
-1. Add videos on your campaign
+1. Add videos on your campaign (MUST BE MP4 videos)
 
 ### Create a campaign
 Fill all the fields on the lest side and click on the Save button
