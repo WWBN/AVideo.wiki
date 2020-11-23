@@ -74,5 +74,5 @@ You can install and use as many encoders as you want, each encoder will provide 
 
 We recommend the database to be hosted on the same server as the streamer due to the multiple queries we execute on each request, but you also can host it separately.
 
+![image](https://user-images.githubusercontent.com/18009293/99969903-db642c00-2d79-11eb-98dc-4cf6a0ef7697.png)
 
-![image](https://user-images.githubusercontent.com/18009293/99963737-fb432200-2d70-11eb-9476-e3793a95b962.png)
