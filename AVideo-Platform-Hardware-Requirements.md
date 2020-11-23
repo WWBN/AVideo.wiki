@@ -55,3 +55,24 @@ You will need ports 80, 8080, 443, 444 and 1935 to make the default installation
 * 8080 for nginx HTTP
 * 8443 for nginx HTTPS
 * 1935 for RTMP connection
+
+# What Can I do to Balance my Servers
+
+## Storage and VOD Videos
+
+VOD videos require you to store them, and sometimes your server gets full and you may need another server to store the videos. if you use the [YPTStorage](https://github.com/WWBN/AVideo-Storage) you will be able to add as many servers as you want, also you will use the Storage server bandwidth to deliver the videos to your viewers. Also, you can use S3 and B2 storage for unlimited storage, before deciding the storage type, please [read this](https://github.com/WWBN/AVideo/wiki/Storage-Options).
+
+## Live Streams
+
+The Livestream some times you need more bandwidth or maybe disk IO, depending on how many lives/users you are running, you can have multiple live servers feeding your Streamer site, please [read this](https://github.com/WWBN/AVideo/wiki/Live-Plugin#livestream-server-balance)
+
+## Encoder
+
+You can install and use as many encoders as you want, each encoder will provide you a queue to process one video at a time. we recommend the encoder to be in a separate server, and you can use multiple servers to encode videos. to connect those encoders you will neet the [Encoder network](https://github.com/WWBN/AVideo-Encoder-Network)
+
+## Database
+
+We recommend the database to be hosted on the same server as the streamer due to the multiple queries we execute on each request, but you also can host it separately.
+
+
+![image](https://user-images.githubusercontent.com/18009293/99963737-fb432200-2d70-11eb-9476-e3793a95b962.png)
