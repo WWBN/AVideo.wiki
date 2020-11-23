@@ -68,7 +68,7 @@ The Livestream some times you need more bandwidth or maybe disk IO, depending on
 
 ## Encoder
 
-You can install and use as many encoders as you want, each encoder will provide you a queue to process one video at a time. we recommend the encoder to be in a separate server, and you can use multiple servers to encode videos. to connect those encoders you will neet the [Encoder network](https://github.com/WWBN/AVideo-Encoder-Network)
+You can install and use as many encoders as you want, each encoder will provide you a queue to process one video at a time. we recommend the encoder to be in a separate server, and you can use multiple servers to encode videos. to connect those encoders you will need the [Encoder network](https://github.com/WWBN/AVideo-Encoder-Network)
 
 ## Database
 
