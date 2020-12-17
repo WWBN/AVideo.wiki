@@ -49,7 +49,7 @@ Your streamer and encoder need some free space to be able to process videos. we 
 
 # What ports do I need to open?
 
-You will need ports 80, 8080, 443, 444 and 1935 to make the default installation
+You will need ports 80, 8080, 443, 8443 and 1935 to make the default installation
 * 80 for apache HTTP
 * 443 for apache HTTPS
 * 8080 for nginx HTTP
