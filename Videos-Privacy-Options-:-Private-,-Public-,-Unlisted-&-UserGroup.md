@@ -17,6 +17,12 @@ _**Gallery Plugin :**_
 _**CustomizeAdvanced Plugin :**_ 
 ![image](https://user-images.githubusercontent.com/52116577/102792247-eb8b1d80-43b0-11eb-865c-8c3435773316.png)
 
-4- _UserGroup_ . This option would be equal to Private on YouTube . Any user that belongs to that private group can watch those videos . If the user is not logged in with the account belonging to that UserGroup can NOT watch the video , even if it has a link.
+5- _UserGroup_ . This option would be equal to Private on YouTube . Any user that belongs to that private group can watch those videos . If the user is not logged in with the account belonging to that UserGroup can NOT watch the video , even if it has a link.
+
+More option ? Please check 
+
+**PayPerView ( for live-stream )** : https://github.com/WWBN/AVideo/wiki/PayPerView-Live-Plugin
+
+**PayPerView ( for videos ) :** https://github.com/WWBN/AVideo/wiki/PayPerView-Plugin
 
 Hope you have everything clear now !
