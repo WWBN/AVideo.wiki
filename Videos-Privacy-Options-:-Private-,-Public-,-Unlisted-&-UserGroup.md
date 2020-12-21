@@ -13,10 +13,12 @@
 This will hide all videos in _UserGroup_ / _Private_ / _Unlisted_ . Also will not be generated on the sitemap if you indicate it !
 
 _**Gallery Plugin :**_ 
+
 ![image](https://user-images.githubusercontent.com/52116577/102792046-964f0c00-43b0-11eb-8511-ff902d32314c.png)
 
 
 _**CustomizeAdvanced Plugin :**_ 
+
 ![image](https://user-images.githubusercontent.com/52116577/102792247-eb8b1d80-43b0-11eb-865c-8c3435773316.png)
 
 5- _UserGroup_ . This option would be equal to Private on YouTube . Any user that belongs to that private group can watch those videos . If the user is not logged in with the account belonging to that UserGroup can NOT watch the video , even if it has a link.
