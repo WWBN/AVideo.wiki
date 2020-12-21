@@ -1,7 +1,7 @@
 
 1- _Public_ videos anyone can watch.
 
-2- _Private_ video will COMPLETALLY disable the video page . ( not what you want )
+2- _Private_ video will COMPLETALLY disable the video page .
 
 3- _Unlisted_ , is like the unlisted option ( on youtube ) , anyone with the link can watch it .
 
