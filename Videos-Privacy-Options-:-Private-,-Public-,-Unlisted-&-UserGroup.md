@@ -7,6 +7,8 @@
 
 3.1- How to protect it then ? _Set a password_ 
 
+![image](https://user-images.githubusercontent.com/18009293/99549342-4daec800-2998-11eb-8023-0e95f2e33262.png)
+
 4- How do you hide it from front pages and all pages ? On plugin theme ( gallery in my case , yours probably too ) .
 This will hide all videos in _UserGroup_ / _Private_ / _Unlisted_ . Also will not be generated on the sitemap if you indicate it !
 
