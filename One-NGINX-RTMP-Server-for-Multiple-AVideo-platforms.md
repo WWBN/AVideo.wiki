@@ -8,7 +8,7 @@ https://github.com/WWBN/AVideo/wiki/How-to-install-LAMP,-FFMPEG-and-Git-on-a-fre
 
 ### 1. Understanding the NGINX-RTMP applications : 
 
-_Rtmp-nginx does server with application . In our preconfigured configuration we have already used application named_ `application live` _and_ `application adaptive` . _So what we need are to create new application that nginx can handle , but we need to name them differently from other applications ; Example_ : `application livedemo` _( pick what every name application you'd like )_
+_Rtmp-nginx does server with application . In our preconfigured configuration we have already used application named_ `application live` _and_ `application adaptive` . _So what we need are to create new application that nginx can handle , but we need to name them differently from other applications ; Example_ : `application livedemo` _( pick what ever name application you'd like )_
 
 ### 2. Configuring our NGINX CONFIG FILE
 
