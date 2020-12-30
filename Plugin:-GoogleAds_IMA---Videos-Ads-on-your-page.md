@@ -17,6 +17,16 @@ Make sure you use your unique publisher ID and remove all instances of the adtes
 If you need more information, follow this tutorial: https://support.google.com/adsense/answer/1705823
 
 
+# Can I use this plugin with other VAST companies?
+
+Yes you can use any VAST company as your choice
+
+[AD_Server](https://github.com/WWBN/AVideo/wiki/Ad-Server-Plugin) you will host and play your own ads, you will not be connected to a company.
+
+To play videos from any Video AD company you will need this plugin, it works with any VAST company
+
+Regarding companies, I found this list [this link](https://www.adglare.com/top-ad-server-list), maybe it helps
+
 # Macros
 
 We provide some macros so your script can dynamically replace the ADs provider VAST URL
