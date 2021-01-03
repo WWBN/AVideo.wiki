@@ -44,7 +44,7 @@ _The packages_ `zlib1g zlib1g-dev` _are installed to avoid error_ `the HTTP gzip
 
 `sudo mv /usr/local/nginx/conf/nginx.conf /usr/local/nginx/conf/nginx.conf.old`
 
-`cd /usr/local/nginx/conf/ && sudo wget https://raw.githubusercontent.com/DanielnetoDotCom/YouPHPTube/master/plugin/Live/install/nginx.conf`
+`cd /usr/local/nginx/conf/ && sudo wget https://raw.githubusercontent.com/WWBN/AVideo/master/plugin/Live/install/nginx.conf`
 
 _Open the config file , and replace_ `[AVideoURL]` _with your domain name or IP_
 
