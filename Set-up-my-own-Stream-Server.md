@@ -40,7 +40,7 @@ _The packages_ `zlib1g zlib1g-dev` _are installed to avoid error_ `the HTTP gzip
 
 ### 3. Enable nginx rtmp statistics and set up RTMP support
 
-`cd /usr/local/nginx/html && wget https://youphptube.com/docs/stat.xsl`
+`cd /usr/local/nginx/html && wget https://raw.githubusercontent.com/WWBN/AVideo/master/plugin/Live/install/stat.xsl`
 
 `sudo mv /usr/local/nginx/conf/nginx.conf /usr/local/nginx/conf/nginx.conf.old`
 
