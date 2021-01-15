@@ -21,12 +21,17 @@ After the key is created, you will be shown the application key details. Copy or
 In the plugin settings, enter the following details:
 
 * bucket_name: the name of the bucket you will use, the same as you just create the key
+![image](https://user-images.githubusercontent.com/18009293/104764727-8f64b080-5746-11eb-9bcb-15dfc157f4b7.png)
 * accountId: your Account ID is the same as the Master Application KeyID
+![image](https://user-images.githubusercontent.com/18009293/104764801-a4414400-5746-11eb-9ff1-663966df77e3.png)
 * keyId: It is related to your bucket
+![image](https://user-images.githubusercontent.com/18009293/104764932-d5217900-5746-11eb-8d75-ffda15f365ea.png)
 * applicationKey:The new application key that you copied above
+![image](https://user-images.githubusercontent.com/18009293/104764961-df437780-5746-11eb-8b37-df013b44b70a.png)
 * CDN_Link: Just in case you setup a [CDN](https://help.backblaze.com/hc/en-us/articles/217666928-Using-Backblaze-B2-with-the-Cloudflare-CDN) for your bucket
 * useDirectLink: If you uncheck it will hide the BackBlaze URL. It requires the apache xsendfile module, for faster response I recommend you to leave it checked.
 * presignedRequestSecondsTimeout: how long the access token will be renewed.
 * usePublicBucket: in case you do not want to use tokens to access your files.
+![image](https://user-images.githubusercontent.com/18009293/104765009-faae8280-5746-11eb-9839-0803b78922e3.png)
 
 After entering your credentials save your settings at the bottom of the page, then test the Backblaze settings
