@@ -1,0 +1,45 @@
+This plugin is based on Ratchet WebSockets for PHP
+Ratchet is a loosely coupled PHP library that provides developers with tools to create bidirectional applications in real-time between clients and servers via WebSockets.
+
+Something that I noticed, there are some strange behaviors if your PHP is older than PHP v7.2. Therefore, it is highly recommended that you use PHP 7.2 or later
+
+You may want to use [this tutorial](https://www.liquidweb.com/kb/install-php-7-2-ubuntu-16-04/) to upgrade your PHP
+
+## Run the WebSocket server
+
+You can run the Socket server any time with the command, 
+
+`php /var/www/html/AVideo/plugin/Socket/server.php`
+
+But if you close the terminal or interrupt the command your server will stop, so you can use the **nohup** command to avoid interrupt the server process 
+
+Nohup is short for _No Hangups_. It's not a command that you run by itself. Nohup is a supplemental command that tells the Linux system not to stop another command once it has started. That means it'll keep running until it's done, even if the user that started it logs out.
+
+Your command may look like this:
+
+`nohup php /var/www/html/AVideo/plugin/Socket/server.php &`
+
+
+## Run the WebSocket server on reboot
+
+### Ubuntu 16
+
+Edit the `/etc/rc.local` file. The `/etc/rc.local` file on Ubuntu and Debian systems is used to execute commands at system startup. 
+
+`sudo nano /etc/rc.local`
+
+Add this line on the rc.local file
+
+`nohup php /var/www/html/AVideo/plugin/Socket/server.php &`
+
+### Ubuntu 18 or greater
+
+There is no `/etc/rc.local` file on Ubuntu 18 or greater, so you can use the crontab to start your server on reboot
+
+Edit crontab as root:
+
+`sudo crontab -eu root`
+
+Add this line on crontab
+
+`@reboot nohup php /var/www/html/AVideo/plugin/Socket/server.php &`
