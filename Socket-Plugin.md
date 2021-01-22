@@ -1,3 +1,7 @@
+WebSockets enable the server and client to send messages to each other at any time, after a connection is established, without an explicit request by one or the other. This is in contrast to HTTP, which is traditionally associated with the challenge-response principle — where to get data one has to explicitly request it. In more technical terms, WebSockets enable a full-duplex connection between the client and the server. WebSockets allow for a higher amount of efficiency compared to REST because they do not require the HTTP request/response overhead for each message sent and received.
+
+From now on we will avoid Ajax requests and we will use more WebSockets, so some ajax features will be deprecated and we will only support  WebSockets, so is strongly recommend you start using it.
+
 This plugin is based on Ratchet WebSockets for PHP
 Ratchet is a loosely coupled PHP library that provides developers with tools to create bidirectional applications in real-time between clients and servers via WebSockets.
 
