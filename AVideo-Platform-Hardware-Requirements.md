@@ -45,14 +45,23 @@ In Example, if you want to upload a 4GB file you will need to have at least 8 GB
 
 # Disk Storage
 
-It is difficult to say exactly, but we can make some estimates. Your streamer and encoder need some free space to be able to process videos. we recommend at least 10x of the space for the max file size you will submit to your site. for example, if you want to process a 5GB file you need at least 50GB free (if you will process only one file at a time). But you also can [expand your Storage space](https://github.com/WWBN/AVideo/wiki/Storage-Options) any time
+## Minimum disk Space 
 
-Any file you upload will be encoded in different resolutions depends on what resolution was the original file. For example, I made a test in the worst case as possible, I have uploaded a 4k file that was originally a 40 MB file (2 minutes of a 4k video), after encoding it is a bundle of 7 different resolutions (2160p 4k, 1440p +FHD, 1080p FDH, 720p HD, 480p, 360p, 240 p)
+It is difficult to say exactly, but we can make some estimates. Your streamer and encoder need some free space to be able to process videos. we recommend at least 10x of the space for the max file size you will submit to your site. for example, if you want to process a 5GB file of a 4K video you need at least 50GB free, for MP4 format and 100 GB of free space, for HLS Format (if you will process only one file at a time). But you also can [expand your Storage space](https://github.com/WWBN/AVideo/wiki/Storage-Options) any time
 
-The original file details are:
+### Why all of this?
+
+Any file you upload will be encoded in different resolutions depends on what resolution was the original file. For example, I made a test in the worst case as possible, I have uploaded a 4k file that was originally a 40 MB file (2 minutes of a 4k video), after encoding it is a bundle of 7 different resolutions **(2160p 4k, 1440p +FHD, 1080p FDH, 720p HD, 480p, 360p, 240 p)**. Also, to make sure we are using the most common case, we are expecting the encoder and the streamer are on the same server.
+
+If the encoder is on the same server as the streamer. and the encoder does not automatically delete the file, will stay in your encoder, and the streamer folder it will double your disk usage
+
+![image](https://user-images.githubusercontent.com/18009293/105716803-190e3e00-5efe-11eb-9edf-d30f5becd626.png)
+
+
+### The original file details
 
 ````
-$ ffprobe Video4K_HEVC_UHD.mp4
+$ ffprobe Elecard_about_Tomsk_part1_HEVC_UHD.mp4
 Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'Elecard_about_Tomsk_part1_HEVC_UHD.mp4':
   Metadata:
     major_brand     : mp42
@@ -66,6 +75,9 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'Elecard_about_Tomsk_part1_HEVC_UHD.mp4'
       handler_name    : ISO Video Handler
       vendor_id       : [0][0][0][0]
 ````
+If you want you can download it [here](http://4k.ypt.me/4K/Elecard_about_Tomsk_part1_HEVC_UHD.mp4)
+
+### Final File size on the streamer
 
 After generating all the 7 resolutions the final size of this 40 MB file was like this:
 
@@ -74,11 +86,6 @@ After generating all the 7 resolutions the final size of this 40 MB file was lik
 
 ![image](https://user-images.githubusercontent.com/18009293/105722476-773e1f80-5f04-11eb-8f98-1fd0da6d75bb.png)
  
-
-> If the encoder is on the same server as the streamer. and the encoder does not automatically delete the file, will stay in your encoder, and the streamer folder it will double your disk usage
-
-![image](https://user-images.githubusercontent.com/18009293/105716803-190e3e00-5efe-11eb-9edf-d30f5becd626.png)
-
 If the file is HLS, you also need space for the zip file (zip and unzip process), so we can expect to consume double of the user while it is encoding and transferring.
 
 So we will expect to consume the following disk while is processing:
