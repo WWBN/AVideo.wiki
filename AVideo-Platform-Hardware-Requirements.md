@@ -49,13 +49,6 @@ It is difficult to say exactly, but we can make some estimates. Your streamer an
 
 Any file you upload will be encoded in different resolutions depends on what resolution was the original file. For example, I made a test in the worst case as possible, I have uploaded a 4k file that was originally a 40 MB file (2 minutes of a 4k video), after encoding it is a bundle of 7 different resolutions (2160p 4k, 1440p +FHD, 1080p FDH, 720p HD, 480p, 360p, 240 p)
 
-![image](https://user-images.githubusercontent.com/18009293/105717415-da2cb800-5efe-11eb-9543-12f7bb34fba1.png)
- 
-After generating all the resolutions the final size of this 40 MB file was 129 MB (more than 3 times the original file)
-
-* MP4 final size: 136 MB
-* HLS final size: 235 MB
-
 The original file details are:
 
 ````
@@ -74,13 +67,21 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'Elecard_about_Tomsk_part1_HEVC_UHD.mp4'
       vendor_id       : [0][0][0][0]
 ````
 
+After generating all the resolutions the final size of this 40 MB file was like this:
+
+* MP4 final size: 136 MB (3.4 times original file)
+* HLS final size: 235 MB (5.8 times original file)
+
+![image](https://user-images.githubusercontent.com/18009293/105722476-773e1f80-5f04-11eb-8f98-1fd0da6d75bb.png)
+ 
+
 > If the encoder is on the same server as the streamer. and the encoder does not automatically delete the file, will stay in your encoder, and the streamer folder it will double your disk usage
 
 ![image](https://user-images.githubusercontent.com/18009293/105716803-190e3e00-5efe-11eb-9edf-d30f5becd626.png)
 
 If the file is HLS, you also need space for the zip file (zip and unzip process), so we can expect to consume double of the user while it is encoding and transferring.
 
-So we will consume:
+So we will expect to consume the following disk while is processing:
 
 ### MP4 
 * Streamer = about 136 MB (total 136)
@@ -93,6 +94,11 @@ So we will consume:
 * Encoder = about 235 MB + 40 MB of the chunked file + 40 MB of the original tmpFile + 223 MB for the zip file
 * While is processing 761 GB of free space is needed (if there is no error) **(so 19 times the original size)**
 * Final size **117 MB/Minute** of a 4K video
+
+Of course, the file size consumed can be less than that if your file is not a 4K, you can also limit and choose up to 3 specific resolutions to encode. To do this you MUST set it up in your customizeAdvanced plugin
+
+![image](https://user-images.githubusercontent.com/18009293/105723209-48747900-5f05-11eb-8581-f6596dfd6324.png)
+
 
 # What ports do I need to open?
 
