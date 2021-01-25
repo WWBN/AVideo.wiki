@@ -53,8 +53,8 @@ Any file you upload will be encoded in different resolutions depends on what res
  
 After generating all the resolutions the final size of this 40 MB file was 129 MB (more than 3 times the original file)
 
-MP4 final size: 136 MB
-HLS final size: 235 MB
+* MP4 final size: 136 MB
+* HLS final size: 235 MB
 
 The original file details are:
 
@@ -83,16 +83,16 @@ If the file is HLS, you also need space for the zip file (zip and unzip process)
 So we will consume:
 
 ### MP4 
-Streamer = about 136 MB (total 136)
-Encoder = about 136 MB + 40 MB of the chunked file + 40 MB of the original tmpFile (total 216)
-While is processing 352 MB of free space is needed (if there is no error) **(so 8.8 times the original size)**
-Final size **70 MB/Minute** of a 4K video
+* Streamer = about 136 MB (total 136)
+* Encoder = about 136 MB + 40 MB of the chunked file + 40 MB of the original tmpFile (total 216)
+* While is processing 352 MB of free space is needed (if there is no error) **(so 8.8 times the original size)**
+* Final size **70 MB/Minute** of a 4K video
 
 ### [HLS](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin)
-Streamer = about 235 MB + 223 MB for the zip file
-Encoder = about 235 MB + 40 MB of the chunked file + 40 MB of the original tmpFile + 223 MB for the zip file
-While is processing 761 GB of free space is needed (if there is no error) **(so 19 times the original size)**
-Final size **117 MB/Minute** of a 4K video
+* Streamer = about 235 MB + 223 MB for the zip file
+* Encoder = about 235 MB + 40 MB of the chunked file + 40 MB of the original tmpFile + 223 MB for the zip file
+* While is processing 761 GB of free space is needed (if there is no error) **(so 19 times the original size)**
+* Final size **117 MB/Minute** of a 4K video
 
 # What ports do I need to open?
 
