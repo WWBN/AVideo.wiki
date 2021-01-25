@@ -39,13 +39,60 @@ We recommend at least 2 CPUs core
 
 # How should the RAM be?
 
-There is a script calculation..., your maximum file size can be only 50% of your RAM memory because the script needs to copy files between locations and handles it on the virtual memory.
+There is a script calculation..., your maximum file size can be only 50% of your RAM memory because the script needs to copy files between locations and handles them on the virtual memory.
 
 In Example, if you want to upload a 4GB file you will need to have at least 8 GB Ram on the server otherwise you will have a **Memory Leaks - Allowed memory size of # bytes exhausted** error.
 
 # Disk Storage
 
-Your streamer and encoder need some free space to be able to process videos. we recommend at least 3x of the space for the max file size you will submit to your site. for example, if you want to process a 5GB file you need at least 15GB free (if you will process only one file at a time). But you also can [expand your Storage space](https://github.com/WWBN/AVideo/wiki/Storage-Options) any time
+It is difficult to say exactly, but we can make some estimates. Your streamer and encoder need some free space to be able to process videos. we recommend at least 10x of the space for the max file size you will submit to your site. for example, if you want to process a 5GB file you need at least 50GB free (if you will process only one file at a time). But you also can [expand your Storage space](https://github.com/WWBN/AVideo/wiki/Storage-Options) any time
+
+Any file you upload will be encoded in different resolutions depends on what resolution was the original file. For example, I made a test in the worst case as possible, I have uploaded a 4k file that was originally a 40 MB file (2 minutes of a 4k video), after encoding it is a bundle of 7 different resolutions (2160p 4k, 1440p +FHD, 1080p FDH, 720p HD, 480p, 360p, 240 p)
+
+![image](https://user-images.githubusercontent.com/18009293/105717415-da2cb800-5efe-11eb-9543-12f7bb34fba1.png)
+ 
+After generating all the resolutions the final size of this 40 MB file was 129 MB (more than 3 times the original file)
+
+MP4 final size: 136 MB
+HLS final size: 235 MB
+
+The original file details are:
+
+````
+$ ffprobe Video4K_HEVC_UHD.mp4
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'Elecard_about_Tomsk_part1_HEVC_UHD.mp4':
+  Metadata:
+    major_brand     : mp42
+    minor_version   : 0
+    compatible_brands: mp42isom
+    creation_time   : 2016-03-13T04:37:36.000000Z
+  Duration: 00:02:01.97, start: 0.000000, bitrate: 2763 kb/s
+    Stream #0:0(unk): Video: hevc (Main) (hvc1 / 0x31637668), yuv420p(tv), 3840x2160, 2760 kb/s, 25.03 fps, 25 tbr, 90k tbn, 90k tbc (default)
+    Metadata:
+      creation_time   : 2016-03-13T04:37:36.000000Z
+      handler_name    : ISO Video Handler
+      vendor_id       : [0][0][0][0]
+````
+
+> If the encoder is on the same server as the streamer. and the encoder does not automatically delete the file, will stay in your encoder, and the streamer folder it will double your disk usage
+
+![image](https://user-images.githubusercontent.com/18009293/105716803-190e3e00-5efe-11eb-9edf-d30f5becd626.png)
+
+If the file is HLS, you also need space for the zip file (zip and unzip process), so we can expect to consume double of the user while it is encoding and transferring.
+
+So we will consume:
+
+### MP4 
+Streamer = about 136 MB (total 136)
+Encoder = about 136 MB + 40 MB of the chunked file + 40 MB of the original tmpFile (total 216)
+While is processing 352 MB of free space is needed (if there is no error) **(so 8.8 times the original size)**
+Final size **70 MB/Minute** of a 4K video
+
+### [HLS](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin)
+Streamer = about 235 MB + 223 MB for the zip file
+Encoder = about 235 MB + 40 MB of the chunked file + 40 MB of the original tmpFile + 223 MB for the zip file
+While is processing 761 GB of free space is needed (if there is no error) **(so 19 times the original size)**
+Final size **117 MB/Minute** of a 4K video
 
 # What ports do I need to open?
 
