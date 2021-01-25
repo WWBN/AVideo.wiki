@@ -9,6 +9,10 @@ Something that I noticed, there are some strange behaviors if your PHP is older 
 
 You may want to use [this tutorial](https://www.liquidweb.com/kb/install-php-7-2-ubuntu-16-04/) to upgrade your PHP
 
+For PHP7.2 make sure you install this 
+
+`sudo apt-get install nano curl apache2 php7.2 libapache2-mod-php7.2 php7.2-mysql php7.2-curl php7.2-gd php7.2-intl  php7.2-xml -y `
+
 ## Run the WebSocket server
 
 You can run the Socket server any time with the command, 
