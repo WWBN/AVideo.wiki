@@ -25,7 +25,7 @@ sudo update-alternatives --set phar.phar /usr/bin/phar.phar7.2
 
 You can run the Socket server any time with the command, 
 
-`php /var/www/html/AVideo/plugin/Socket/server.php`
+`php /var/www/html/AVideo/plugin/YPTSocket/server.php`
 
 But if you close the terminal or interrupt the command your server will stop, so you can use the **nohup** command to avoid interrupt the server process 
 
