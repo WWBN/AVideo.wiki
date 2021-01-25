@@ -67,7 +67,7 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'Elecard_about_Tomsk_part1_HEVC_UHD.mp4'
       vendor_id       : [0][0][0][0]
 ````
 
-After generating all the resolutions the final size of this 40 MB file was like this:
+After generating all the 7 resolutions the final size of this 40 MB file was like this:
 
 * MP4 final size: 136 MB (3.4 times original file)
 * HLS final size: 235 MB (5.8 times original file)
