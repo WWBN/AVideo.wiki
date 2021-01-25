@@ -13,6 +13,14 @@ For PHP7.2 make sure you install this
 
 `sudo apt-get install nano curl apache2 php7.2 libapache2-mod-php7.2 php7.2-mysql php7.2-curl php7.2-gd php7.2-intl  php7.2-xml -y `
 
+Update also the PHP command line
+
+````
+sudo update-alternatives --set php /usr/bin/php7.2
+sudo update-alternatives --set phar /usr/bin/phar7.2
+sudo update-alternatives --set phar.phar /usr/bin/phar.phar7.2
+````
+
 ## Run the WebSocket server
 
 You can run the Socket server any time with the command, 
