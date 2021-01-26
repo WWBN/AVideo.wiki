@@ -33,7 +33,7 @@ Nohup is short for _No Hangups_. It's not a command that you run by itself. Nohu
 
 Your command may look like this:
 
-`nohup php /var/www/html/AVideo/plugin/Socket/server.php &`
+`nohup php /var/www/html/AVideo/plugin/YPTSocket/server.php &`
 
 
 ## Run the WebSocket server on reboot
@@ -46,7 +46,7 @@ Edit the `/etc/rc.local` file. The `/etc/rc.local` file on Ubuntu and Debian sys
 
 Add this line on the rc.local file
 
-`nohup php /var/www/html/AVideo/plugin/Socket/server.php &`
+`nohup php /var/www/html/AVideo/plugin/YPTSocket/server.php &`
 
 ### Ubuntu 18 or greater
 
@@ -58,4 +58,4 @@ Edit crontab as root:
 
 Add this line on crontab
 
-`@reboot nohup php /var/www/html/AVideo/plugin/Socket/server.php &`
+`@reboot nohup php /var/www/html/AVideo/plugin/YPTSocket/server.php &`
