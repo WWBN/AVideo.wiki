@@ -84,9 +84,9 @@ If the problem is between your server and your client connection there is nothin
 
 2. If you are using the adaptive mode, you should...
 
-> 2.1. Check your CPU for high usage while you are transmitting. you will probably need to increase it.
+> 2.1. For converting live streams into several streams for adaptive streaming, you need to make sure your server has enough CPU for such a workload. Otherwise, the live stream will suffer from continuous delays, and/or the server becomes unresponsive. 
 
-> 2.2. Disk I/O is also very important here because the Adaptive mode will also write more files into your disks, each live transmission will write 3 times more files than the non-adaptive. So if you do not have SSD disks and a good CPU, I do not recommend you to use Adaptive mode.
+> 2.2. Something that also worth mention is the I/O limits of the disks. If possible, store the HLS fragments generated to a high-speed SSD helps maintain smooth streaming experiences. Each live transmission will write 3 times more files than the non-adaptive. So if you do not have SSD disks and a good CPU, I do not recommend you to use Adaptive mode.
 
 3. If you are recording lives it directly reflects into your disk I/O as well. but the recorded file will be in the same resolution, so be careful even if you are transcoding the live into the adaptive mode. if your output is a 4K video you will record a 4K video on your disk
 
