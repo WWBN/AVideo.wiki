@@ -86,7 +86,7 @@ If the problem is between your server and your client connection there is nothin
 
 > 2.1. Check your CPU for high usage while you are transmitting. you will probably need to increase it.
 
-> 2.2. Disk I/O is also very important here
+> 2.2. Disk I/O is also very important here because the Adaptive mode will also write more files into your disks, each live transmission will write 3 times more files than the non-adaptive. So if you do not have SSD disks and a good CPU, I do not recommend you to use Adaptive mode.
 
 ### Where is the video output configuration on OBS
 
