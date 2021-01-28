@@ -78,15 +78,15 @@ If the problem is between your server and your client connection there is nothin
 
 1. If you are NOT using the adaptive mode, make sure your transmission output is a maximum of 720p. if you are transmitting more than that you may have the following problems:
 
-1.1. You will force your users to watch videos in 1080p, so will require a good amount of bandwidth from your server and also from your user.
+> 1.1. You will force your users to watch videos in 1080p, so will require a good amount of bandwidth from your server and also from your user.
 
-1.2. will increase your disk I/O because each segment file will be bigger, I mean, higher resolution, more Disk I/O. so SSD disks are preferable.
+> 1.2. will increase your disk I/O because each segment file will be bigger, I mean, higher resolution, more Disk I/O. so SSD disks are preferable.
 
 2. If you are using the adaptive mode, you should...
 
-2.1. Check your CPU for high usage while you are transmitting. you will probably need to increase it.
+> 2.1. Check your CPU for high usage while you are transmitting. you will probably need to increase it.
 
-2.2. Disk I/O is also very important here
+> 2.2. Disk I/O is also very important here
 
 ### Where is the video output configuration on OBS
 
