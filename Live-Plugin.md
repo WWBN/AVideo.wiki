@@ -64,6 +64,31 @@ If you want more simultaneous live streams, you may use the NGINX configuration 
 
 If you want more users connected at the same time, you may use the NGINX configuration with the adaptive mode (requires [this configuration](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream)). that will consume more of your CPU and disk IO. it will convert your live videos in up to 3 different resolutions (It increase the live latency). The player and will analyze your client connection quality and provide the best video quality as possible. So if your live get to too many users, it will automatically reduce the quality of the stream, but will still provide a fluid video. 
 
+# Why is my live buffering and has a latency delay?
+
+We use HLS for our live streams because, over the past few years, HLS has become a standard protocol for web video, and with good reason. HLS is pretty simple to set up, it’s free to use, and it’s supported on a wide range of devices.
+
+I think it is impossible to make someone watch your live stream without any second delay Latency. This refers to the elapsed time between when an event occurs in the real world, and when viewers can see it. Essentially, it’s the time that it takes for a video to be recorded by a camera, processed by an encoder, transmitted across the internet, distributed to "edge" servers, and decoded for viewing. For almost all viewers, a high-quality video that is watchable anytime, on any device, is more important than latency.
+
+Note that latency doesn't account for slowdowns due to internet speed and bottlenecks; these are largely separate issues.
+
+If the problem is between your server and your client connection there is nothing you can do, but if the problem is your hardware, you can try to reduce your latency and buffering increasing your hardware capacity, and make some tweaks in your transmission. Just to make clear, be careful with shared servers like virtual machines and Docker containers, usually, they do not provide you all the hardware that they have available, usually, a SATA dedicated Hard Disk is better than a shared server with SSD drives. Again, I am not saying you cannot use a shared server, I am just saying this can be a reason for buffering and a latency delay.
+
+### Things to check
+
+1. If you are NOT using the adaptive mode, make sure your transmission output is a maximum of 720p. if you are transmitting more than that you may have the following problems:
+1.1. You will force your users to watch videos in 1080p, so will require a good amount of bandwidth from your server and also from your user.
+1.2. will increase your disk I/O because each segment file will be bigger, I mean, higher resolution, more Disk I/O. so SSD disks are preferable.
+2. If you are using the adaptive mode, you should...
+2.1. Check your CPU for high usage while you are transmitting. you will probably need to increase it.
+2.2. Disk I/O is also very important here
+
+### Where is the video output configuration on OBS
+
+You can use the 720p with no problem, but for myself, I use the 540p, and it always works for me.
+![image](https://user-images.githubusercontent.com/18009293/106163598-1dd62a80-6168-11eb-9698-4b161cf832ac.png)
+
+
 ## Record a video on a remote server
 
 ### getRemoteFile [(getRecordedFile.php)](https://github.com/WWBN/AVideo/blob/master/plugin/Live/standAloneFiles/getRecordedFile.php)
