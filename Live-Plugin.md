@@ -88,6 +88,9 @@ If the problem is between your server and your client connection there is nothin
 
 > 2.2. Disk I/O is also very important here because the Adaptive mode will also write more files into your disks, each live transmission will write 3 times more files than the non-adaptive. So if you do not have SSD disks and a good CPU, I do not recommend you to use Adaptive mode.
 
+3. If you are recording lives it directly reflects into your disk I/O as well. but the recorded file will be in the same resolution, so be careful even if you are transcoding the live into the adaptive mode. if your output is a 4K video you will record a 4K video on your disk
+
+
 ### Where is the video output configuration on OBS
 
 You can use the 720p with no problem, but for myself, I use the 540p, and it always works for me.
