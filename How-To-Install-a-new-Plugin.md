@@ -1,6 +1,6 @@
 Plugins are utilities which provide additional functionality to your YouPHPTube. To install a plugin you just need to put the plugin zip file. Once a plugin is installed, you may activate it or deactivate it from the Plugins menu in your plugin manager.
 
-You can buy our commercial plugins here https://www.youphptube.com/plugins/
+You can buy our commercial plugins here https://youphp.tube/marketplace/
 
 To install a plugin you have two options:
 
