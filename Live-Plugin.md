@@ -56,6 +56,24 @@ The only limitation is your hardware, but we can not tell you what hardware is n
 
 But If you plan on using this site for a live broadcast with a large audience, I recommend that you have a **dedicated server**. Usually, VPSs suspend you because live streams drain a lot of cloud resources.
 
+#### Data consuption
+
+Those numbers are not exact, but it is an average of what we expect to consume
+
+1080p stream at 5 Mbps
+720p stream at 2.5 Mbps
+480p stream at 1 Mbps
+360p stream at 500 kbps
+240p stream at 300 kbps
+
+| Video Resolution  | Bandwidth |  Simultaneous Users per 100 Mbps |
+| ------------- | ------------- |
+| 1080p  | 5 Mbps  | 20 |
+| 720p  | 2.5 Mbps  | 40  |
+| 480p | 1 Mbps  | 100  |
+| 360p | 500 kbps  | 200  |
+| 240p | 300 kbps  | 350  |
+
 #### More Simultaneous Lives (Non Adaptive)
 
 If you want more simultaneous live streams, you may use the NGINX configuration without the adaptive mode. that will saves you CPU (but will consume more bandwidth for each connected user). By default, we use NGINX to stream your live stream without resizing it, so if you broadcast in 1080p, your users will receive 1080p live, so the consumed bandwidth will depend on the source of the transmitted video.
