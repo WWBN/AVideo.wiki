@@ -68,13 +68,13 @@ Those numbers are not exact, but it is an average of what we expect to consume
 
 #### Data consuption
 
-| Video Resolution  | Bandwidth |  Simultaneous Users per 100 Mbps |
-| ---: | ------------- | :---: |
-| 1080p  | 5 Mbps  | 20 |
-| 720p  | 2.5 Mbps  | 40  |
-| 480p | 1 Mbps  | 100  |
-| 360p | 500 kbps  | 200  |
-| 240p | 300 kbps  | 350  |
+| Video Resolution  | Bandwidth |  Simultaneous Users (100Mbps) | Simultaneous Users (1Gbps) |
+| ---: | ------------- | :---: | :---: |
+| 1080p  | 5 Mbps  | 20 | 200 |
+| 720p  | 2.5 Mbps  | 40  | 400 |
+| 480p | 1 Mbps  | 100  | 1000 |
+| 360p | 500 kbps  | 200  | 2000 |
+| 240p | 300 kbps  | 350  | 3500 |
 
 #### More Simultaneous Lives (Non-Adaptive)
 
