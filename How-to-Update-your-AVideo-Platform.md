@@ -1,4 +1,5 @@
-There are two ways to do it:
+There are two ways to do it, the following method you can use to update the Streamer and Encoder.
+Always make sure the Streamer and Encoders are up to date or you may have some problems with the encoding process.
 
 ## 1 - Git Pull (Recommended)
 
