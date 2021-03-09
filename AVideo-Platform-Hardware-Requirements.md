@@ -109,11 +109,12 @@ Of course, the file size consumed can be less than that if your file is not a 4K
 
 # What ports do I need to open?
 
-You will need ports 80, 8080, 443, 8443 and 1935 to make the default installation
+You will need ports 80, 8080, 443, 8443, 2053 and 1935 to make the default installation
 * 80 for apache HTTP
 * 443 for apache HTTPS
 * 8080 for nginx HTTP
 * 8443 for nginx HTTPS
+* 2053 for Sockets
 * 1935 for RTMP connection
 
 # What Can I do to Balance my Servers
