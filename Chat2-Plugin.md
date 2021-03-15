@@ -1,12 +1,14 @@
 That is a plugin to replace the regular LiveChat
 
-The main propose of the Chat2 plugin is to connect Channel owners and subscribers, but also we allow users to chat with each other.
+The main purpose of the Chat2 plugin is to connect Channel owners and subscribers, but also we allow users to chat with each other.
 
 This plugin allows you to display chats windows on Channels, LiveStreams, Main Video Player page, and Embed Videos. You can enable and disable any of these options to display the chat.
 
-We also display this Chats on the mobile APP (TODO)
+We also display these Chats on the mobile APP (TODO)
 
-## Stand Alone Chat Server
+## Stand Alone Chat Server (Deprecated)
+
+We recommend you to run the Chat2 + [Sockets](https://github.com/WWBN/AVideo/wiki/Socket-Plugin) for a better performance
 
 Due to the high demand for hardware caused by chat, when it starts to be very consumed by users, we decided to allow this to be separated from the main server, we will call this Chat Stand Alone (CSA).
 
