@@ -8,7 +8,7 @@ We also display these Chats on the mobile APP (TODO)
 
 ## Stand Alone Chat Server (Deprecated)
 
-We recommend you to run the Chat2 + [Sockets](https://github.com/WWBN/AVideo/wiki/Socket-Plugin) for a better performance
+### We recommend you to run the Chat2 + [Sockets](https://github.com/WWBN/AVideo/wiki/Socket-Plugin) for a better performance
 
 Due to the high demand for hardware caused by chat, when it starts to be very consumed by users, we decided to allow this to be separated from the main server, we will call this Chat Stand Alone (CSA).
 
