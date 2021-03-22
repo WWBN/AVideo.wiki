@@ -15,9 +15,15 @@ Besides you can mix all of them, you can also add some custom CSS.
 
 for this, we made available, on the site, a place for you to put any CSS or Javascript code
 
-Just go to site configuration menu -> in the section Script Code -> Head Code, you will find a text area to place your code
+Just go to the site configuration menu -> in the section Script Code -> Head Code, you will find a text area to place your code
 
-> We do not recommend you to edit the AVideo files. if you do that you will not be able to follow the updates without loosing all your modifications.
+![image](https://user-images.githubusercontent.com/18009293/112020724-59a9c280-8b0f-11eb-8cdd-b4fddb9c337f.png)
+
+Also you can add some code into the plugin
+
+![image](https://user-images.githubusercontent.com/18009293/112020594-3c74f400-8b0f-11eb-913c-eea77ddc80e1.png)
+
+> We do not recommend you to edit the AVideo files. if you do that you will not be able to follow the updates without losing all your modifications.
 
 # Do you need more customization?
 
