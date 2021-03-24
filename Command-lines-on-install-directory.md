@@ -42,4 +42,5 @@ _The file names themselves are self-explained. But let's walk through them._
 * **install.php**: _Used at the installation process to create the config file ._
 * **recoverPassword.php**: _Used to recover the password of any user ._
 * **updateStreamerURL.php**: _In case you have changed your domain name, you can execute this command line instead of having to change it manually from the config file under /videos directory ._
+* **resetPlugins.php**: _Useful to reset access to your site in case you miss configured your plugins and locked yourself out . Example : turning off login portal . Known Related issues:_ https://github.com/WWBN/AVideo-Encoder/issues/360 , https://github.com/WWBN/AVideo/issues/3755
 
