@@ -58,4 +58,4 @@ Edit crontab as root:
 
 Add this line on crontab
 
-`@reboot nohup php /var/www/html/AVideo/plugin/YPTSocket/server.php &`
+`@reboot sleep 60;nohup php /var/www/html/AVideo/plugin/YPTSocket/server.php &`
