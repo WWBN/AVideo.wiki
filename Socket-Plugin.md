@@ -59,3 +59,5 @@ Edit crontab as root:
 Add this line on crontab
 
 `@reboot sleep 60;nohup php /var/www/html/AVideo/plugin/YPTSocket/server.php &`
+
+_Sleep 60_ is required , you must include a sleep time on reboot to give time to the web server to load first , then launch the Socket script .
