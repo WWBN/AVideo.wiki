@@ -18,4 +18,3 @@ We also offer some tools that will help you to decrypt challenges and create you
 
 ![chrome-capture (1)](https://user-images.githubusercontent.com/18009293/113218142-6a67e000-9255-11eb-80d0-cb5c532dc2a5.gif)
 
-https://user-images.githubusercontent.com/18009293/113218643-42c54780-9256-11eb-8138-18d62808c822.mp4
