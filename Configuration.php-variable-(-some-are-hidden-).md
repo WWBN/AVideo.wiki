@@ -43,3 +43,7 @@ _On this page , we will update and save this all known variable that any user co
 `$global['disableVideoTags'] = 1;`
 
 `$global['getUsageFromFilename'] = 1` _With this it will not process the video Usage_
+
+`$global['stopBotsList'] = array('bot','spider','rouwler','Nuclei','MegaIndex','NetSystemsResearch','CensysInspect');` _Allows to block bots based on "keywords". Careful with this function, for example `bot` array will block all bots/spider whom USER AGENT contain the word "bot". To avoid blocking legitimate bots with the word "bot", make sure to whitelist the their name with `$global['stopBotsWhiteList']`_ // https://github.com/WWBN/AVideo/pull/4860
+
+`$global['stopBotsWhiteList'] = array('google','bing','yahoo','yandex');` _Whitelist legitimate bots_ // https://github.com/WWBN/AVideo/pull/4860
