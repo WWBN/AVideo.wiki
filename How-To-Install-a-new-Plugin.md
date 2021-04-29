@@ -14,7 +14,7 @@ You will also need to make the plugin dir writable before upload
 
 `chown www-data:www-data /var/www/html/AVideo/plugin/ && chmod 755 /var/www/html/AVideo/plugin/`
 
-If you still not sure ho to do it, take a look on this video: https://tutorials.youphptube.com/video/donwloading-and-installing-a-plugin
+If you still not sure ho to do it, take a look on this video: https://tutorials.avideo.com/video/110/donwloading-and-installing-a-plugin
 
 ## 2 - Upload the unziped Folder
 
