@@ -42,7 +42,7 @@ _installation should now be secure._
 
 This is a important step.
 
-We need to allow Apache to read .htaccess files located under the directory. You can do this by editing the Apache configuration file:
+We need to allow Apache to read `.htaccess` files located under the directory. You can do this by editing the Apache configuration file:
 
 Find the section `<directory /var/www/>` **OR** create a new block for `<directory /var/www/html/>` and change `AllowOverride None` to `AllowOverride All`
 
