@@ -46,6 +46,7 @@ We need to allow Apache to read `.htaccess` files located under the directory. Y
 
 Find the section `<directory /var/www/>` **OR** create a new block for `<directory /var/www/html/>` and change `AllowOverride None` to `AllowOverride All`
 
+`sudo nano /etc/apache2/apache2.conf`
 
 After editing the above file your code should be like this:
 
