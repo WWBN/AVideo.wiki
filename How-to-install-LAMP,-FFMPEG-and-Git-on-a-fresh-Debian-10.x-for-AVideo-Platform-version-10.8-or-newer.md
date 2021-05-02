@@ -36,6 +36,25 @@
 _All done!  If you've completed all of the above steps, your MariaDB_
 _installation should now be secure._
 
+**IF** the above method doesn't work for some reason, check a guide for mysql debian installation. Quick walk
+
+`sudo service mysql stop`
+
+`sudo mysqld_safe --skip-grant-tables --skip-networking &`
+
+Press `Ctrl+C` to keep using terminal
+
+`mysql -u root`
+
+`FLUSH PRIVILEGES;`
+
+`ALTER USER 'root'@'localhost' IDENTIFIED BY 'NEWPASSWORD';`
+
+`sudo kill `cat /var/run/mysqld/mysqld.pid``
+
+`sudo service mysql restart`
+
+**Done**
 ***
 
 ## Rewrite-modules
