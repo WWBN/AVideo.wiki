@@ -50,7 +50,9 @@ Press `Ctrl+C` to keep using terminal
 
 `ALTER USER 'root'@'localhost' IDENTIFIED BY 'NEWPASSWORD';`
 
-`sudo kill `cat /var/run/mysqld/mysqld.pid``
+`exit`
+
+`sudo killall -9 mysqld`
 
 `sudo service mysql restart`
 
