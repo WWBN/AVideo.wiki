@@ -86,7 +86,7 @@ Go to your plugin menu and enable **SendRecordedToEncoder** plugin
 
 you can trigger the recording with the following URL:
 {$global['webSiteRootURL']}plugin/SendRecordedToEncoder/recordStart.json.php?key={live key/name}
-if you are admin or the video owner this should start recording right the way, but if you trigger it from a third-party app you may need to validate it with the "Start Recorder Callback"
+if you are admin or the video owner this should start recording right the way, but if you trigger it from a third-party app you may need to validate it with the [Start Recorder Callback](https://github.com/WWBN/AVideo/wiki/Record-Live-Stream#start-recorder-callback)
 
 # Parameters
 
