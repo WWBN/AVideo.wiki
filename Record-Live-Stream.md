@@ -105,8 +105,8 @@ This URL will be used to validate all recording requests and will allways resutn
 If it is not legitm it will deny the record with error=true: `{"error":true,"msg":"error message"}`
 If the record request is legitm, it may respond error=false: `{"error":false,"msg":"message","recordLimit":3600,"username":"admin","password":"123"}`
 
-**recordLimit:** it is the record time limit in seconds, so 3600 = 1 hour
-**username:** that is the username that this live will be recorded to, so it will be the owner, this user will be created in case it do not exists
-**password:** only need in case the user do not exists, we will use this password as its default password
+* **recordLimit:** it is the record time limit in seconds, so 3600 = 1 hour
+* **username:** that is the username that this live will be recorded to, so it will be the owner, this user will be created in case it do not exists
+* **password:** only need in case the user do not exists, we will use this password as its default password
 
 This URL can also be replaced by your own custom validator.
