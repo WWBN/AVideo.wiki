@@ -1,9 +1,9 @@
-This tutorial will guide you how to record your live stream and send it to the encoder.
+This tutorial will guide you on how to record your live stream and send it to the encoder.
 
-For this tutorial you will need
+For this tutorial, you will need
 1. The plugin **SendRecordedToEncoder**
-1. **Streamer** and **nginx** Live Stream Server need to be on the same server
-1. If **Streamer** and **nginx** are separated make sure you configure the getRecordedFile.php
+1. **Streamer** and **Nginx** Live Stream Server need to be on the same server
+1. If **Streamer** and **Nginx** are separated make sure you configure the getRecordedFile.php
 
 ## Step 1
 
@@ -22,11 +22,11 @@ Change your **nginx.conf** file
 
 `sudo nano /usr/local/nginx/conf/nginx.conf`
 
-and then add those lines on your file 
+and then add those lines to your file 
 
     recorder video{
         # record all manual; # Use this line if you want to use the controls
-        record all;
+        record all manual;
         record_path /var/www/tmp;
         record_notify on;
         record_max_size 2048M; 
@@ -81,6 +81,13 @@ Restart your nginx server
 
 Go to your plugin menu and enable **SendRecordedToEncoder** plugin
 
+
+# Start Record
+
+you can trigger the recording with the following URL:
+{$global['webSiteRootURL']}plugin/SendRecordedToEncoder/recordStart.json.php?key={live key/name}
+if you are admin or the video owner this should start recording right the way, but if you trigger it from a third-party app you may need to validate it with the "Start Recorder Callback"
+
 # Parameters
 
 ## webSiteRootURL
@@ -90,3 +97,13 @@ After a live stream, your video will be sent to the encoder. if you want to forc
 This is useful when your Nginx uses a different network to connect with the streamer.
 
 In case you are not sure, just leave this empty
+
+## Start Recorder Callback
+
+This URL will be used to validate all recording requests and will allways resutn a JSON 
+
+If the record request is legitm, it may respond error=false: `{"error":false,"msg":"message","recordLimit":60,"username":"admin","password":"123"}`
+
+If it is not legitm it will deny the record with error=true: `{"error":true,"msg":"error message"}`
+
+This URL can also be replaced by your own custom validator.
