@@ -34,7 +34,7 @@ and then add those lines to your file
         record_suffix -%d-%b-%y-%T.flv;
     }
 
-your **rtmp** section should look like this.
+your **RTMP** section should look like this.
 
     rtmp {
             server {
@@ -73,7 +73,7 @@ your **rtmp** section should look like this.
 
 ## Step 3
 
-Restart your nginx server
+Restart your Nginx server
 
      sudo /usr/local/nginx/sbin/nginx -s stop && sudo /usr/local/nginx/sbin/nginx 
 
@@ -100,13 +100,13 @@ In case you are not sure, just leave this empty
 
 ## Start Recorder Callback
 
-This URL will be used to validate all recording requests and will allways resutn a JSON 
+This URL will be used to validate all recording requests and will always return a JSON 
 
-If it is not legitm it will deny the record with error=true: `{"error":true,"msg":"error message"}`
-If the record request is legitm, it may respond error=false: `{"error":false,"msg":"message","recordLimit":3600,"username":"admin","password":"123"}`
+1. If it is not legitm it will deny the record with error=true: `{"error":true,"msg":"error message"}`
+1. If the record request is legitm, it may respond error=false: `{"error":false,"msg":"message","recordLimit":3600,"username":"admin","password":"123"}`
 
 * **recordLimit:** it is the record time limit in seconds, so 3600 = 1 hour
-* **username:** that is the username that this live will be recorded to, so it will be the owner, this user will be created in case it do not exists
-* **password:** only need in case the user do not exists, we will use this password as its default password
+* **username:** that is the username that this live will be recorded to, so it will be the owner, this user will be created in case it does not exist
+* **password:** only need in case the user does not exist, we will use this password as its default password
 
 This URL can also be replaced by your own custom validator.
