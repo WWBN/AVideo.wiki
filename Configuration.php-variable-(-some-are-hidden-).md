@@ -49,3 +49,5 @@ _On this page , we will update and save this all known variable that any user co
 `$global['stopBotsWhiteList'] = array('google','bing','yahoo','yandex');` _Whitelist legitimate bots_ // https://github.com/WWBN/AVideo/pull/4860
 
 `$global['ignoreCDN'] = {0-1};` _This option disables or enables CND_
+
+`$global['tmpDir'] = /path/to/location`;  https://github.com/WWBN/AVideo/issues/5162
