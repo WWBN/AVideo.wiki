@@ -54,10 +54,11 @@ your **RTMP** section should look like this.
                             #hls_fragment 1s;
                             hls_fragment 10s;
                             on_publish http://192.168.25.16/YouPHPTube/plugin/Live/on_publish.php;
+                            on_publish_done http://192.168.25.16/YouPHPTube/plugin/Live/on_publish_done.php;
                             on_play http://192.168.25.16/YouPHPTube/plugin/Live/on_play.php;
                             on_record_done http://192.168.25.16/YouPHPTube/plugin/Live/on_record_done.php;
                             recorder video{
-                                record all;
+                                record all manual;
                                 record_path /var/www/tmp;
                                 record_notify on;
                                 record_max_size 2048M; 
