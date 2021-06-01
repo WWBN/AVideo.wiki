@@ -78,7 +78,7 @@ In some cases, MP4 format will be necessary
 
 This is the most secure and modern format, with this you can prevent video download (DRM). Also, you will have the adaptive bitrate feature that will help you to avoid video buffering while watching.
 
-To enable this format you will need the (VideoHLS Plugin)[https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin]
+To enable this format you will need the [VideoHLS Plugin](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin)
 
 Just to be clear we cannot prevent screen capture.
 
