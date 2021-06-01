@@ -74,6 +74,10 @@ This is the most compatible format, to be able to switch resolutions on this for
 
 In some cases, MP4 format will be necessary
 
+#### Storage
+
+Basically, you can use MP4 with all types of [storage](https://github.com/WWBN/AVideo/wiki/Storage-Options). you can use Local, FTP, S3, B2 and YPTStorage
+
 ### HLS (Recommended)
 
 This is the most secure and modern format, with this you can prevent video download (DRM). Also, you will have the adaptive bitrate feature that will help you to avoid video buffering while watching.
@@ -81,6 +85,10 @@ This is the most secure and modern format, with this you can prevent video downl
 To enable this format you will need the [VideoHLS Plugin](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin)
 
 Just to be clear we cannot prevent screen capture.
+
+#### Storage
+
+Because the HLS format can generate thousands of small files the [storage](https://github.com/WWBN/AVideo/wiki/Storage-Options) type is limited only to Local and [YPTStorage](https://github.com/WWBN/AVideo-Storage)
 
 # Know Problems
 
