@@ -66,6 +66,22 @@ But, to make sure we will not waste disk space and bandwidth we will examine the
 
 for example, if you upload a 720p video, we will only convert it into 720p, 480p, 360p, and 240p so it will guarantee the best experience for your users. even a slower connection will be able to play a 240p video and also we will not waste your resources.
 
+## Video Format
+
+### MP4
+
+This is the most compatible format, to be able to switch resolutions on this format you will need the VideoResolutionSwitcher plugin, you can purchase it on the [Marketplace](https://youphp.tube/marketplace/)
+
+In some cases, MP4 format will be necessary
+
+### HLS (Recommended)
+
+This is the most secure and modern format, with this you can prevent video download (DRM). Also, you will have the adaptive bitrate feature that will help you to avoid video buffering while watching.
+
+To enable this format you will need the (VideoHLS Plugin)[https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin]
+
+Just to be clear we cannot prevent screen capture.
+
 # Know Problems
 
 ## RAM Memory
