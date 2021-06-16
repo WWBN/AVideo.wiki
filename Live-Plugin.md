@@ -94,6 +94,12 @@ Note that latency doesn't account for slowdowns due to internet speed and bottle
 
 If the problem is between your server and your client connection there is nothing you can do, but if the problem is your hardware, you can try to reduce your latency and buffering increasing your hardware capacity, and make some tweaks in your transmission. Just to make clear, be careful with shared servers like virtual machines and Docker containers, usually, they do not provide you all the hardware that they have available, usually, a SATA dedicated Hard Disk is better than a shared server with SSD drives. Again, I am not saying you cannot use a shared server, I am just saying this can be a reason for buffering and a latency delay.
 
+### YPT CDN
+
+Use our [CDN](https://github.com/WWBN/AVideo/wiki/CDN-Plugin) to removes the bottleneck of traffic that could result from delivering streams with a single server.
+
+By connecting your video site into servers across the globe, CDNs create superhighways that truncate the time it takes to deliver video streams from your AVideo to end-user. Sharing the workload across a network of servers also improves scalability should viewership increase.
+
 ### Things to check
 
 1. If you are NOT using the adaptive mode, make sure your transmission output is a maximum of 720p. if you are transmitting more than that you may have the following problems:
