@@ -68,7 +68,7 @@ Those numbers are not exact, but it is an average of what we expect to consume
 
 #### Data consuption
 
-| Video Resolution  | Bandwidth |  Simultaneous Users (100Mbps) | Simultaneous Users (1Gbps) | YPT CDN |
+| Video Resolution  | Bandwidth |  Simultaneous Users (100Mbps) | Simultaneous Users (1Gbps) | [YPT CDN](https://github.com/WWBN/AVideo/wiki/CDN-Plugin) |
 | ---: | ------------- | :---: | :---: | :---: |
 | 1080p  | 5 Mbps  | 20 | 200 | unlimited |
 | 720p  | 2.5 Mbps  | 40  | 400 | unlimited |
