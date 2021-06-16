@@ -21,12 +21,6 @@ But If you plan on using this site for a live broadcast with a large audience, I
 
 By default, we use NGINX to stream your live stream without resizing it, so if you broadcast in 1080p, your users will receive 1080p live.
 
-### YPT CDN
-
-Use our [CDN](https://github.com/WWBN/AVideo/wiki/CDN-Plugin) to removes the bottleneck of traffic that could result from delivering streams with a single server.
-
-By connecting your video site into servers across the globe, CDNs create superhighways that truncate the time it takes to deliver video streams from your AVideo to end-user. Sharing the workload across a network of servers also improves scalability should viewership increase.
-
 For more details, please [read this](https://github.com/WWBN/AVideo/wiki/Live-Plugin#how-many-livestream-can-i-make)
 
 ## Adaptive Bitrates on Livestream
