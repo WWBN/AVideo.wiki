@@ -68,13 +68,19 @@ Those numbers are not exact, but it is an average of what we expect to consume
 
 #### Data consuption
 
-| Video Resolution  | Bandwidth |  Simultaneous Users (100Mbps) | Simultaneous Users (1Gbps) |
-| ---: | ------------- | :---: | :---: |
-| 1080p  | 5 Mbps  | 20 | 200 |
-| 720p  | 2.5 Mbps  | 40  | 400 |
-| 480p | 1 Mbps  | 100  | 1000 |
-| 360p | 500 kbps  | 200  | 2000 |
-| 240p | 300 kbps  | 350  | 3500 |
+| Video Resolution  | Bandwidth |  Simultaneous Users (100Mbps) | Simultaneous Users (1Gbps) | YPT CDN |
+| ---: | ------------- | :---: | :---: | :---: |
+| 1080p  | 5 Mbps  | 20 | 200 | unlimited |
+| 720p  | 2.5 Mbps  | 40  | 400 | unlimited |
+| 480p | 1 Mbps  | 100  | 1000 | unlimited |
+| 360p | 500 kbps  | 200  | 2000 | unlimited |
+| 240p | 300 kbps  | 350  | 3500 | unlimited |
+
+### YPT CDN
+
+Use our [CDN](https://github.com/WWBN/AVideo/wiki/CDN-Plugin) to removes the bottleneck of traffic that could result from delivering streams with a single server. The table above may go to unlimited if you are using our CDN, the bottleneck may be somewhere else, not on the bandwidth consuption. 
+
+By connecting your video site into servers across the globe, CDNs create superhighways that truncate the time it takes to deliver video streams from your AVideo to end-user. Sharing the workload across a network of servers also improves scalability should viewership increase.
 
 #### More Simultaneous Lives (Non-Adaptive)
 
@@ -93,12 +99,6 @@ I think it is impossible to make someone watch your live stream without any seco
 Note that latency doesn't account for slowdowns due to internet speed and bottlenecks; these are largely separate issues.
 
 If the problem is between your server and your client connection there is nothing you can do, but if the problem is your hardware, you can try to reduce your latency and buffering increasing your hardware capacity, and make some tweaks in your transmission. Just to make clear, be careful with shared servers like virtual machines and Docker containers, usually, they do not provide you all the hardware that they have available, usually, a SATA dedicated Hard Disk is better than a shared server with SSD drives. Again, I am not saying you cannot use a shared server, I am just saying this can be a reason for buffering and a latency delay.
-
-### YPT CDN
-
-Use our [CDN](https://github.com/WWBN/AVideo/wiki/CDN-Plugin) to removes the bottleneck of traffic that could result from delivering streams with a single server.
-
-By connecting your video site into servers across the globe, CDNs create superhighways that truncate the time it takes to deliver video streams from your AVideo to end-user. Sharing the workload across a network of servers also improves scalability should viewership increase.
 
 ### Things to check
 
