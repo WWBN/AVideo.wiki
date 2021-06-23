@@ -15,7 +15,7 @@ The purpose of this is to minimize the distance between your visitors and your v
 
 To use a CDN please read this
 
-https://github.com/WWBN/AVideo/wiki/Using-CDN-for-Videos-Only
+https://github.com/WWBN/AVideo/wiki/CDN-Plugin
 
 # Disable midias access Security
 
@@ -29,18 +29,6 @@ To do this edit your .htaccess file and comment RewriteRule regarding xsendfile,
     </IfModule>  
 
 ### But be aware, if you disable the xsendfile your plugin SecureVideosDirectory will be useless.
-
-# Check AsyncJobs Option
-
-To enable this go to the CustomizeAdvanced plugin.
-
-AsyncJobs will save some multiple database queries into a file in the cache directory.
-
-It will save you queries and CPU but you will increase your file system IO
-
-With this, you will enable the Asynchronous mode in many of our functions, so those Asynchronous functions do not block your page to be loaded. Every synchronous call waits and blocks for your results to come back. This is just a sleeping thread and wasted computation. but this AsyncJobs will serve you with the latest content and then recreate it on the background, so the next request you will have a more fresh content.
-
-Asynchronous requests are the way to scale to thousands of concurrent users.
 
 # Tuning Your Apache Server
 
