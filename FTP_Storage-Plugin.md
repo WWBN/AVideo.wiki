@@ -2,6 +2,12 @@ A flexible way to store your files in a different server location, using FTP or 
 
 This plugin is based on this project https://github.com/Nicolab/php-ftp-client
 
+### Requiriments
+
+In addition to the FTP server, you will also need a web server on the same FTP server, this web server will be used as the endpoint.
+
+### Parameters
+
 1. hostname: the hostname used to connect to your FTP server
 1. username: the username used to connect to your FTP server
 1. password: the password used to connect to your FTP server
