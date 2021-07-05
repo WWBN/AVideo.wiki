@@ -6,6 +6,8 @@ This plugin is based on this project https://github.com/Nicolab/php-ftp-client
 
 In addition to the FTP server, you will also need a web server on the same FTP server, this web server will be used as the endpoint.
 
+The files will be stored in a separate server and will be transferred using the FTP protocol. But when a video is required to play we will play the video directly from your FTP server, so your client will need to access the file directly from the endpoint
+
 ### Parameters
 
 1. hostname: the hostname used to connect to your FTP server
