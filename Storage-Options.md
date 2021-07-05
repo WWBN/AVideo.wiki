@@ -20,9 +20,11 @@ It is designed to make web-scalable storage. For example when one of your storag
 
 Please check this scenario to have a clear understanding of what this option offers: https://github.com/WWBN/AVideo-Storage/wiki/Scenario-Description
 
-## 4. [FTP Server](https://github.com/WWBN/AVideo/wiki/FTP_Storage-Plugin)
+## 4. FTP Server
 
 With this plugin you can set up an external server (With FTP) and host your videos there, the requirements for this option are that you will need an FTP service and a web server running on it. 
+
+For FTP details please check here: https://github.com/WWBN/AVideo/wiki/FTP_Storage-Plugin
 
 ## 5. S3 Services
 
