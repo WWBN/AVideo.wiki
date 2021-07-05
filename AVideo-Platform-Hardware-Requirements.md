@@ -117,7 +117,7 @@ You will need ports 80, 8080, 443, 8443, 2053 and 1935 to make the default insta
 * 2053 for Sockets
 * 1935 for RTMP connection
 
-# What Can I do to Balance my Servers
+# What Can I do to Scale my Servers
 
 ## Storage and VOD Videos
 
