@@ -1,7 +1,11 @@
+## Recomendation
+
 The easiest way to set up your custom Jitsi Meet is to use the docker version. to do this you can follow this tutorial:
 https://jitsi.github.io/handbook/docs/devops-guide/devops-guide-docker
 
 make sure you use the [Authentication using JWT tokens](https://jitsi.github.io/handbook/docs/devops-guide/devops-guide-docker#authentication-using-jwt-tokens)
+
+## Plugin Parameters
 
 On the Meet plugin parameter, you MUST fill in the value of the following parameters
 
