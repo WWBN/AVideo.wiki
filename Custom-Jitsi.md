@@ -15,7 +15,7 @@ On the Meet plugin parameter, you MUST fill in the value of the following parame
 * JWT_APP_ID: you can find it on your .env file, just copy and paste the value here. This is required for the JWT authentication
 * JWT_APP_SECRET: you can find it on your .env file, just copy and paste the value here. This is required for the JWT authentication
 
-## .env parameters
+## Docker .env parameters
 
 Make sure you verify those values on your .env file and make sure the values on the {JWT_APP_ID} and the {JWT_APP_SECRET} are the same as the values on the plugin's parameters. the other parameters must be the same as the one below
 
