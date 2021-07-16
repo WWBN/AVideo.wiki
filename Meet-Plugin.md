@@ -82,19 +82,4 @@ This requires the Livestream Service to allow you to go live.
 
 ## Custom Jitsi
 
-To use your own Jitsi, you must edit your plugin parameters and, in the **server**, select the **Custom Jitsi** Option
-
-![image](https://user-images.githubusercontent.com/18009293/92111760-26962080-edc3-11ea-8eb0-6ffdbd75095f.png)
-
-You will also need the following parameters:
-
-* CUSTOM_JITSI_DOMAIN: the domain name of the Jitsi installation
-* JWT_APP_ID and JWT_APP_SECRET: [JWT configuration is required] (https://github.com/jitsi/lib-jitsi-meet/blob/master/doc/tokens.md#installing-token-plugin) to allow us to control your know access. Without it, AVideo cannot control who can connect and who cannot.
-
-For example, we have an example of Jitsi here https://jitsi.eu1.ypt.me/, so our **CUSTOM_JITSI_DOMAIN** is **jitsi.eu1.ypt.me**.
-
-**Remember, in order to use the camera, your domain MUST BE in https.**
-
-![image](https://user-images.githubusercontent.com/18009293/92111973-7aa10500-edc3-11ea-9048-0b4d36eb2db6.png)
-
-Our installation was done using [Jitsi Docker] (https://github.com/jitsi/docker-jitsi-meet), what I can say was a very easy installation.
+Our installation was done using [Jitsi Docker] (https://github.com/jitsi/docker-jitsi-meet), Please [check this tutorial](https://github.com/WWBN/AVideo/wiki/Custom-Jitsi).
