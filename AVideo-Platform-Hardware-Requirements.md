@@ -119,6 +119,16 @@ You will need ports 80, 8080, 443, 8443, 2053 and 1935 to make the default insta
 
 # What Can I do to Scale my Servers
 
+## Bandwidth
+
+Simultaneous users can consume a lot of your bandwidth making slowing down your media delivery. a recommended solution for that is to use a [CDN](https://github.com/WWBN/AVideo/wiki/CDN-Plugin), the benefits of this are: 
+
+* Improving website load times
+* Reducing bandwidth costs
+* Increasing content availability and redundancy
+
+While a CDN does not host content and can't replace the need for proper web hosting, it does help cache content at the network edge, which improves website performance. By utilizing caching to reduce hosting bandwidth, helping to prevent interruptions in service, and improving security, CDNs are a popular choice to relieve some of the major pain points that come with traditional web hosting.
+
 ## Storage and VOD Videos
 
 VOD videos require you to store them, and sometimes your server gets full and you may need another server to store the videos. if you use the [YPTStorage](https://github.com/WWBN/AVideo-Storage) you will be able to add as many servers as you want, also you will use the Storage server bandwidth to deliver the videos to your viewers. Also, you can use S3 and B2 storage for unlimited storage, before deciding the storage type, please [read this](https://github.com/WWBN/AVideo/wiki/Storage-Options).
