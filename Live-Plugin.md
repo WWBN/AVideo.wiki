@@ -201,3 +201,37 @@ It is a service, that allows users to simultaneously stream video content to mul
 All will happen in the [restreamer.json.php](https://github.com/WWBN/AVideo/blob/master/plugin/Live/restreamer.json.php) file. You can find this file inside your Live Plugin.
 
 For security reasons, this file will need to check the provided token on your site. then it will proceed with the restream, but you still can use this restream file in separate Live servers as a standalone file.
+
+# Control
+
+This is about the HTTP control module for recording audio/video and dropping clients. The control module is an HTTP module which makes it possible to control the RTMP module from outside using HTTP protocol. 
+
+## What is it for
+
+We will use this module to start/stop a recording, also we will use it to interrupt a live stream
+
+## Parameters
+
+First, make sure you have the following configuration in your nginx.conf file
+    
+    http {
+            server {
+                    ...
+                    location /control {
+                            allow 127.0.0.1;
+                            deny all;
+                            rtmp_control all;
+                    }
+                    ...
+            }
+    }
+
+## The controller
+
+### Remote live server
+
+- If you are using a remote Live server you will need to copy the control.json.php file into your Live server and make sure you edit the variables inside it.
+
+### Local Live server
+
+- If your Live server is on the same server as your streamer you do not need to do anything with this file and it should work fine
