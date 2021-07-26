@@ -234,6 +234,7 @@ this file MUST be on the same server as the Nginx RTMP server
 ### Remote live server
 
 - If you are using a remote Live server you will need to copy the control.json.php file into your Live server and make sure you edit the variables inside it.
+https://github.com/WWBN/AVideo/blob/64e2f7bb1b5f75df0797910f031284c6e1f42655/plugin/Live/standAloneFiles/control.json.php#L20-L22
 
 ### Local Live server
 
