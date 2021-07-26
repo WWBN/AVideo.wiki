@@ -176,6 +176,8 @@ Your file will be something like this
                             root html;
                     }
                     location /control {
+                            allow 127.0.0.1;
+                            deny all;
                             rtmp_control all;
                     }
                     #allows us to host some webpages which can show our videos: "http://my-ip/my-page.html"     
