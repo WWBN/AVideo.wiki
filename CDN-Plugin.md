@@ -8,3 +8,8 @@ To be able to use our CDN you will need an account on our [marketplace site](htt
 <a href="https://youphptube.com/marketplace/CDN/iframeTemplate.php" target="_blank">Prices</a> &amp; 
 <a href="https://youphptube.com/marketplace/CDN/iframeTemplate.php?i=1" target="_blank">Terms of Service</a> &amp;
 <a href="https://youphptube.com/marketplace/CDN/iframeTemplate.php?i=2" target="_blank">Acceptable use Policy</a>
+
+
+### Adding credits
+
+![chrome-capture (2)](https://user-images.githubusercontent.com/18009293/126993466-7b1900cd-8c67-412c-9f2d-2c6b26c09767.gif)
