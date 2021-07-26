@@ -1,12 +1,14 @@
-For converting live streams into several streams resolution for an adaptive streaming purpose, we need to make sure the server has enough CPU for the workload. This is to prevent live streaming from continuous delays and even worst, the server becomes unresponsive and hang. 
+For converting live streams into several streams resolution for an adaptive streaming purpose, we need to make sure the server has enough CPU for the workload. This is to prevent live streaming from continuous delays and even worst, the server becomes unresponsive and hangs. 
 
-On this sample, I will show how to transcode the live stream into 3 different resolutions
+Please make sure you are aware of the limits https://github.com/WWBN/AVideo/wiki/Live-Plugin#more-simultaneous-lives-non-adaptive
+
+In this sample, I will show how to transcode the live stream into 3 different resolutions
 
 Open your NGINX configuration file
 
 `sudo nano /usr/local/nginx/conf/nginx.conf `
 
-Edit the rtmp section inside your nginx.conf, it will looks like this
+Edit the RTMP section inside your nginx.conf, it will look like this
 
         rtmp {
             server {
