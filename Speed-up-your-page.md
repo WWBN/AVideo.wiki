@@ -42,7 +42,7 @@ and edit this file to follow the apache2buddy recommendations
 
  `nano /etc/apache2/mods-enabled/mpm_prefork.conf`
 
-Here is a sample configurationm the apache2buddy will let you know the MaxRequestWorkers value
+Here is a sample configuration the apache2buddy will let you know the MaxRequestWorkers value
 
     <IfModule mpm_prefork_module>
         ServerLimit             5000
@@ -55,3 +55,22 @@ Here is a sample configurationm the apache2buddy will let you know the MaxReques
 
 
 [More Details](https://www.linode.com/docs/web-servers/apache-tips-and-tricks/tuning-your-apache-server/)
+
+## MySQLTuner script.
+
+The MySQLTuner is a script written in Perl and allows you to quickly test your MySQL configuration and it gives you suggestions for adjustments to increase performance and stability.
+
+According to the official GitHub page, it supports 300 indicators for MySQL/MariaDB/Percona Server in this last version.
+
+To run the script you could do the following:
+
+SSH to your Droplet
+Download the script:
+
+`wget http://mysqltuner.pl/ -O mysqltuner.pl`
+
+Then execute it:
+
+`perl mysqltuner.pl`
+
+The script would run multiple checks against your MySQL instance
