@@ -228,6 +228,9 @@ First, make sure you have the following configuration in your nginx.conf file
 
 ## The controller
 
+The controller is the following file https://github.com/WWBN/AVideo/blob/master/plugin/Live/standAloneFiles/control.json.php
+this file MUST be on the same server as the Nginx RTMP server
+
 ### Remote live server
 
 - If you are using a remote Live server you will need to copy the control.json.php file into your Live server and make sure you edit the variables inside it.
