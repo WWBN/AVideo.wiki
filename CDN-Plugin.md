@@ -12,4 +12,9 @@ To be able to use our CDN you will need an account on our [marketplace site](htt
 
 ### Adding credits
 
+After login click on the  CDN icon at the top. At this point, you will need a credit card and put in a minimum $10 USD credit to get started
+
+Pay As You Go Billing Model
+The pay As You Go billing model means that you will never be charged for anything you haven't actually used. Even if you only transfer a single kilobyte per month, this is how much you will be charged.
+
 ![chrome-capture (2)](https://user-images.githubusercontent.com/18009293/126993466-7b1900cd-8c67-412c-9f2d-2c6b26c09767.gif)
