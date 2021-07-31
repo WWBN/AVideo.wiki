@@ -9,7 +9,7 @@ for example, you just upload a video, and you can already see the video in the v
 Websites are generally viewed hundreds, thousands, or sometimes even millions of times per month. Normally, each time a browser requests a web page, the server has to do a bunch of complex (and time-consuming) calculations.
 But if you enable this plugin instead process every request you will serve static pages that expire in a specific amount of time, and then this page will be recreated.
 
-# Enable a CDN for your videos 
+# Enable a CDN
 
 The purpose of this is to minimize the distance between your visitors and your video files, a CDN stores a cached version of your content in multiple geographic locations.
 
@@ -17,7 +17,7 @@ To use a CDN please read this
 
 https://github.com/WWBN/AVideo/wiki/CDN-Plugin
 
-# Disable midias access Security
+# Disable medias access Security
 
 We use the apache xsend file to control every file access on our site, but for that, we have to check every time if your user has the proper right to access it. To avoid PHP to be querying on each file access (JS, CSS, Images, and videos) Disable the xsendfile.
 
