@@ -1,3 +1,5 @@
+You can use this plugin to sell your PPV plans on the Wix Stores.
+
 Wix Stores is Wix's own e-commerce platform. If you are building your site using Wix and have a Wix Business plan, then you can add the Wix Stores app to the Wix Editor to access many useful e-commerce features. Wix Stores enables you to: Sell merchandise, including digital products, subscriptions, and product bundles.
 
 # Requirements
