@@ -72,5 +72,5 @@ The script would run multiple checks against your MySQL instance
 
 change the Variables to adjust, usually, you can add/change the variables on this file
 
-nano /etc/mysql/mysql.conf.d/mysqld.cnf
+`nano /etc/mysql/mysql.conf.d/mysqld.cnf`
 
