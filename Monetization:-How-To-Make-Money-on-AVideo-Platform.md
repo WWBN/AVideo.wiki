@@ -66,12 +66,16 @@ Check the complete tutorial [here](https://github.com/WWBN/AVideo/wiki/AD_Overla
 
 ## Donations
 
-You can allow your users to share a donation link on their videos. to enable this feature go to the CustomizeUser plugin, edit the parameters and check the option **allowDonationLink**. All the users who have upload rights will be able to share their donation pages/link.
+You can allow your users to share a donation link on their videos. to enable this feature go to the CustomizeUser plugin, edit the parameters and check the option **allowDonationLink**. All the users who have upload rights will be able to share their donation pages/links.
 
-Then inside each user profile, you will see a field called **Donation Link**, you can add a link to any donation gateway you have or create a hot site/page with informations for donation. 
+![image](https://user-images.githubusercontent.com/18009293/130230176-e0f4bb5c-1ad6-4c0f-8fa1-13aac4992f31.png)
+
+Then inside each user profile, you will see a field called **Donation Link**, you can add a link to any donation gateway you have or create a hot site/page with information for donation. 
+
+![image](https://user-images.githubusercontent.com/18009293/130230239-a7a5749e-ecd5-4ee4-8bf2-6383e70d2094.png)
 
 > Look how Josh did with his donation page, he added this link into his donation button https://mytipjar.org/SeekingTheTruth
 
 The user donation link will appear on their videos when someone is watching and also will appear on the Chat2 plugin when you are in his channel or video.
 
-> Right now there is no way to get a cut from the donation. if you want to do something similar you may want to create a topMenu item with site owner donation link, and manually manage it between publishers.
+> Right now there is no way to get a cut from the donation. if you want to do something similar you may want to create a topMenu item with a site owner donation link, and manually manage it between publishers.
