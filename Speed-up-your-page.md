@@ -17,7 +17,7 @@ To use a CDN please read this
 
 https://github.com/WWBN/AVideo/wiki/CDN-Plugin
 
-# Disable medias access Security
+# Disable media access Security
 
 We use the apache xsend file to control every file access on our site, but for that, we have to check every time if your user has the proper right to access it. To avoid PHP to be querying on each file access (JS, CSS, Images, and videos) Disable the xsendfile.
 
@@ -34,7 +34,7 @@ To do this edit your .htaccess file and comment RewriteRule regarding xsendfile,
 
 ## Apache2Buddy
 
-The Apache2Buddy script, similar to MySQLTuner, reviews your Apache setup, and makes suggestions based on your Apache process memory and overall RAM. Although it is a fairly basic program, that focuses on the MaxClients directive, Apache2Buddy is useful. You can run the script with the following command:
+The Apache2Buddy script, similar to MySQLTuner, reviews your Apache setup and makes suggestions based on your Apache process memory and overall RAM. Although it is a fairly basic program, that focuses on the MaxClients directive, Apache2Buddy is useful. You can run the script with the following command:
 
 `curl -sL https://raw.githubusercontent.com/richardforth/apache2buddy/master/apache2buddy.pl | sudo perl`
 
@@ -64,13 +64,13 @@ According to the official GitHub page, it supports 300 indicators for MySQL/Mari
 
 To run the script you could do the following:
 
-SSH to your Droplet
-Download the script:
+SSH to your server and run
 
-`wget http://mysqltuner.pl/ -O mysqltuner.pl`
-
-Then execute it:
-
-`perl mysqltuner.pl`
+`curl -sL http://mysqltuner.pl/ | sudo perl`
 
 The script would run multiple checks against your MySQL instance
+
+change the Variables to adjust, usually, you can add/change the variables on this file
+
+nano /etc/mysql/mysql.conf.d/mysqld.cnf
+
