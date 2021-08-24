@@ -84,7 +84,7 @@ Those are the commands that work for me
 ````
 export PKG_CONFIG_PATH=/usr/lib/pkgconfig
 sudo apt-get install libevent-dev php-pear php-dev make pkg-config
-nano /etc/php/7.4/apache2/php.ini
-add extension=event.so
 ````
+
+Edit php.ini `nano /etc/php/7.4/apache2/php.ini` and add `extension=event.so`
 
