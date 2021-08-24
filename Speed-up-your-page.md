@@ -74,3 +74,17 @@ change the Variables to adjust, usually, you can add/change the variables on thi
 
 `nano /etc/mysql/mysql.conf.d/mysqld.cnf`
 
+
+# YPTSocket
+
+If you will have over 1k users at the same time you may need to follow this http://socketo.me/docs/deploy#ulimit
+
+Those are the commands that work for me
+
+````
+export PKG_CONFIG_PATH=/usr/lib/pkgconfig
+sudo apt-get install libevent-dev php-pear php-dev make pkg-config
+nano /etc/php/7.4/apache2/php.ini
+add extension=event.so
+````
+
