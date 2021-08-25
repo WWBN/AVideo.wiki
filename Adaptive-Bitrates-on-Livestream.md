@@ -17,6 +17,7 @@ Edit the RTMP section inside your nginx.conf, it will look like this
                     application live {
                             live on;
                             on_publish http://localhost/avideo/plugin/Live/on_publish.php;
+                            on_publish_done http://localhost/avideo/plugin/Live/on_publish_done.php;
                             on_play http://localhost/avideo/plugin/Live/on_play.php;
                             on_record_done http://localhost/avideo/plugin/Live/on_record_done.php;
                             exec ffmpeg -i rtmp://localhost/live/$name 
