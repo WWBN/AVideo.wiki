@@ -25,7 +25,6 @@ If you are using a separate server for Livestream you will need to copy the stan
 
 ````
 <?php
-$streamerURL = 'https://myavideosite.com';
 $webRTCServerURL = 'https://myavideoliveserver.com/liveStandalone/WebRTCServer/';
 $OME_HLS_STREAM_PORT = 7770;
 $OME_API_PORT = 7771;
