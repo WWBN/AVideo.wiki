@@ -5,9 +5,11 @@ This server is based on [OvenMediaEngine](https://github.com/AirenSoft/OvenMedia
 * [Docker Engine](https://docs.docker.com/engine/install/ubuntu/)
 * Letsencrypt SSL Certificate or the following files 
 
+````
     'CertPath'=>'/etc/letsencrypt/live/'.$ServerHost.'/cert.pem', 
     'KeyPath'=>'/etc/letsencrypt/live/'.$ServerHost.'/privkey.pem', 
     'ChainCertPath'=>'/etc/letsencrypt/live/'.$ServerHost.'/chain.pem'
+````
 
 # Requiriments to a separated server
 
