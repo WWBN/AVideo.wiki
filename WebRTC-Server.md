@@ -26,6 +26,7 @@ If you are using a separate server for Livestream you will need to copy the stan
 ````
 <?php
 $ServerHost = 'live.yourdomain.com';
+$OME_HLS_STREAM_PORT = 77770;
 $OME_API_PORT = 77771;
 $OME_SOCKET_PORT = 77772;
 $OME_STREAM_PORT_TLS = 77773;
