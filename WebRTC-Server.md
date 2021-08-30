@@ -35,12 +35,12 @@ make sure you open all ports on your firewall
 
 The hostname of your live server
 
-## $akey = 'secretstring';
+## $akey
 
 Choose a secure key to allow your Streamer to communicate with your WebRTC server
 
 ## $pushRTMP
 
-OvenMediaEngine supports Push Publishing function that can retransmit live streams to other systems.
+OvenMediaEngine supports the Push Publishing function that can retransmit live streams to other systems.
 
-If it is equal to false we will restream the Webcam instead of push it, you should keep it false, We have notice better performance on the restream feature
+If it is equal to false we will restream the Webcam instead of pushing it, you should keep it false, We have noticed better performance on the restream feature
