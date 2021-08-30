@@ -6,9 +6,9 @@ This server is based on [OvenMediaEngine](https://github.com/AirenSoft/OvenMedia
 * Letsencrypt SSL Certificate or the following files 
 
 ````
-    'CertPath'=>'/etc/letsencrypt/live/'.$ServerHost.'/cert.pem', 
-    'KeyPath'=>'/etc/letsencrypt/live/'.$ServerHost.'/privkey.pem', 
-    'ChainCertPath'=>'/etc/letsencrypt/live/'.$ServerHost.'/chain.pem'
+'CertPath'=>'/etc/letsencrypt/live/'.$ServerHost.'/cert.pem', 
+'KeyPath'=>'/etc/letsencrypt/live/'.$ServerHost.'/privkey.pem', 
+'ChainCertPath'=>'/etc/letsencrypt/live/'.$ServerHost.'/chain.pem'
 ````
 
 # Requiriments to a separated server
