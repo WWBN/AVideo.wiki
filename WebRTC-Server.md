@@ -43,14 +43,6 @@ $files = array(
 );
 ````
 
-# Parameters
-
-make sure you open all ports on your firewall
-
-## $ServerHost = 'live.yourdomain.com';
-
-The hostname of your live server
-
 ## $akey
 
 Choose a secure key to allow your Streamer to communicate with your WebRTC server
