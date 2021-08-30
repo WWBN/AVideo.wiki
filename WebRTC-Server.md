@@ -23,6 +23,8 @@ For example, if your $ServerHost = 'live.yourdomain.com' you MUST have the follo
 
 If you are using a separate server for Livestream you will need to copy the standAloneFiles/WebRTCServer into your live server, and you will need to create the file standAloneFiles/WebRTCServer/configuration.php with the following content
 
+Feel free to change the ports that best fits to you
+
 ````
 <?php
 $ServerHost = 'live.yourdomain.com';
