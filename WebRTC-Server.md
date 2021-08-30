@@ -11,12 +11,12 @@ This server is based on [OvenMediaEngine](https://github.com/AirenSoft/OvenMedia
 'ChainCertPath'=>'/etc/letsencrypt/live/'.$ServerHost.'/chain.pem'
 ````
 
-For example, if your $ServerHost = 'live.yourdomain.com' you MUST have the following files
+For example, if your AVideo site is installed on 'myavideosite.com' you MUST have the following files
 
 ````
-'CertPath'=>'/etc/letsencrypt/live/live.yourdomain.com/cert.pem'
-'KeyPath'=>'/etc/letsencrypt/live/live.yourdomain.com/privkey.pem'
-'ChainCertPath'=>'/etc/letsencrypt/live/live.yourdomain.com/chain.pem'
+'CertPath'=>'/etc/letsencrypt/live/myavideosite.com/cert.pem'
+'KeyPath'=>'/etc/letsencrypt/live/myavideosite.com/privkey.pem'
+'ChainCertPath'=>'/etc/letsencrypt/live/myavideosite.com/chain.pem'
 ````
 
 # Requiriments to a separated server
