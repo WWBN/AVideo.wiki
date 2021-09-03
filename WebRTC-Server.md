@@ -4,6 +4,7 @@ This server is based on [OvenMediaEngine](https://github.com/AirenSoft/OvenMedia
 
 * [Docker Engine](https://docs.docker.com/engine/install/ubuntu/)
 * Letsencrypt SSL Certificate or the following files 
+* We recommend the [Adaptive Livestream](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream) to get a better quality of the final stream 
 
 ````
 'CertPath'=>'/etc/letsencrypt/live/'.$ServerHost.'/cert.pem'
