@@ -4,13 +4,15 @@ This guide covers configuring the BlackBlaze plugin to store the video files to 
 
 It is assumed that you have already set up a [Backblaze](https://www.backblaze.com/) account and bucket. For instructions on setting up Backblaze, please see their B2 Starter Guide.
 
-> Please Note: To use to Backblaze, you will need to install BlackBlaze_B2 plugin.
+> Please Note: To use Backblaze, you will need to install the BlackBlaze_B2 plugin.
+
+This videos also may help you configure it https://tutorials.avideo.com/video/111/how-to-configure-backblaze
 
 ## Using a bucket-specific application key
 
 This method restricts access to a single bucket
 
-First, log into your Backblaze account and open the Application Keys page: https://secure.backblaze.com/app_keys.htm
+First, log in to your Backblaze account and open the Application Keys page: https://secure.backblaze.com/app_keys.htm
 
 Generate a new application key using the button below your Master Key.
 
@@ -28,8 +30,8 @@ In the plugin settings, enter the following details:
 ![image](https://user-images.githubusercontent.com/18009293/104764932-d5217900-5746-11eb-8d75-ffda15f365ea.png)
 * applicationKey:The new application key that you copied above
 ![image](https://user-images.githubusercontent.com/18009293/104764961-df437780-5746-11eb-8b37-df013b44b70a.png)
-* CDN_Link: Just in case you setup a [CDN](https://help.backblaze.com/hc/en-us/articles/217666928-Using-Backblaze-B2-with-the-Cloudflare-CDN) for your bucket
-* useDirectLink: If you uncheck it will hide the BackBlaze URL. It requires the apache xsendfile module, for faster response I recommend you to leave it checked.
+* CDN_Link: Just in case you set up a [CDN](https://help.backblaze.com/hc/en-us/articles/217666928-Using-Backblaze-B2-with-the-Cloudflare-CDN) for your bucket
+* useDirectLink: If you uncheck it will hide the BackBlaze URL. It requires the apache xsendfile module, for a faster response I recommend you to leave it checked.
 * presignedRequestSecondsTimeout: how long the access token will be renewed.
 * usePublicBucket: in case you do not want to use tokens to access your files.
 ![image](https://user-images.githubusercontent.com/18009293/104765009-faae8280-5746-11eb-9839-0803b78922e3.png)
