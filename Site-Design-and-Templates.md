@@ -9,9 +9,9 @@ We currently have:
 
 this gives you almost 800 different combinations of design
 
-# Add a custom CSS
+# Add a custom CSS or javascript
 
-Besides you can mix all of them, you can also add some custom CSS.
+Besides you can mix all of them, you can also add some custom CSS or Javascript.
 
 for this, we made available, on the site, a place for you to put any CSS or Javascript code
 
