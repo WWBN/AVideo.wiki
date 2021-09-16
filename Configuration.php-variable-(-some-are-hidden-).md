@@ -22,9 +22,9 @@ _On this page , we will update and save this all known variable that any user co
 
 `$global['mysqli_charset'] = 'Collation type';` _I'm not gonna type down all the collation types _;_ example_ `'utf8'`
 
-`$global['systemRootPath'] = '/path/to/root/folder/';`  _// This is the default directory . Change it if needed ; Default_ `/var/www/html/AVideo/`
+`$global['systemRootPath'] = '/path/to/root/folder/';`  _// This is the default directory . Change it if needed. Must be a directory that Apache can serve publicly, with the right permissions. ; Default_ `/var/www/html/AVideo/`
 
-`$global['salt'] = '65465465456';`  // _Here goes the salt ( auto-generated on the installation )_
+`$global['salt'] = '65465465456';`  // _Here goes the salt ( auto-generated during the installation )_
 
 `$global['enableDDOSprotection'] = {0,1};` _// Enable , disable ; Default_ `1`
 
@@ -40,7 +40,7 @@ _On this page , we will update and save this all known variable that any user co
 
 `$global['logfile'] = '/path/to/log/location/';` _If you wanna change the log location . Default_ `/var/www/html/AVideo/videos/avideo.log`
 
-`$global['disableVideoTags'] = 1;`
+`$global['disableVideoTags'] = 1;` _Pulls the videos maximum resolution to display at the home page_
 
 `$global['getUsageFromFilename'] = 1;` _With this it will not process the video Usage_
 
