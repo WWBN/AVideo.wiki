@@ -24,6 +24,7 @@ so, if you are using HTML you should have a form like this ...
 
     <form enctype="multipart/form-data" method="post" action="http://127.0.0.1/avideo/plugin/MobileManager/upload.php?user=admin&pass=<?php echo encryptPassword('123'); ?>">
         <input name="title" type="text" /><br>
+        <input name="video_password" type="text" /><br>
         <textarea name="description"></textarea><br>
         <input name="categories_id" type="hidden" value="1" />
         <input name="upl" type="file"  accept="video/mp4"  /><br>
