@@ -5,7 +5,11 @@ Always make sure the Streamer and Encoders are up to date or you may have some p
 
 go to your AVideo dir and type `git pull`
 
-`cd /var/www/html/YouPHPTube/ && sudo git pull`
+`cd /var/www/html/AVideo/ && sudo git pull`
+
+you can update the encoder the same way you do for the Streamer
+
+`cd /var/www/html/AVideo/Encoder && sudo git pull`
 
 In the simplest terms, git pull does a git fetch followed by a git merge.
 
