@@ -5,8 +5,8 @@ Got it from https://en.wikipedia.org/wiki/HTTP_Live_Streaming
 * This plugin will unlock the HLS option on the encoder.
 * The resolution switch plugin is useless, this format will automatically switch resolution based on your current connection/bandwidth.
 * The files are encrypted
-* This format is a lot harder do download (not impossible but a lot harder), so you will not be able to use the download button anymore.
-* You will not be able to use this format with AWS_S3 plugin or BlackBlaze_B2 plugin or FTP_Storage, but the good news is, you can use the plugin [YPTStorage](https://github.com/YouPHPTube/YouPHPTube-Storage) so save  your files and expand your drives
+* This format is a lot harder to download (not impossible but a lot harder), so you will not be able to use the download button anymore.
+* You will not be able to use this format with AWS_S3 plugin or BlackBlaze_B2 plugin or FTP_Storage, but the good news is, you can use the plugin [YPTStorage](https://github.com/YouPHPTube/YouPHPTube-Storage) or our [CDN Storage](https://github.com/WWBN/AVideo/wiki/CDN-Storage) so save your files and expand your drives
 
 # Benefits
 
