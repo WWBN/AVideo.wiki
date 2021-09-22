@@ -61,3 +61,16 @@ Add this line on crontab
 `@reboot sleep 60;nohup php /var/www/html/AVideo/plugin/YPTSocket/server.php &`
 
 _Sleep 60_ is required , you must include a sleep time on reboot to give time to the web server to load first , then launch the Socket script .
+
+## Production server
+
+If you will have over 1k users at the same time you may need to follow this http://socketo.me/docs/deploy#ulimit
+
+Those are the commands that work for me
+
+````
+export PKG_CONFIG_PATH=/usr/lib/pkgconfig
+sudo apt-get install libevent-dev php-pear php-dev make pkg-config
+````
+
+Edit php.ini `nano /etc/php/7.4/apache2/php.ini` and add `extension=event.so`
