@@ -18,7 +18,7 @@ Even your encoder will not be able to download your video to extract the Thumbna
 
 ## Adaptive Bitrate
 
-Your player will measure the internet speed available to each viewer of a given video, Then, the video quality they are being served is adjusted dynamically. your video will dynamically provide you with the best possible video quality while minimizing buffering and lagging and the quality will scale up as long as your internet is fast enough to handle the load
+Your player will measure the internet speed available to each viewer of a given video, then, the video quality they are being served is adjusted dynamically. your video will dynamically provide you with the best possible video quality while minimizing buffering and lagging and the quality will scale up as long as your internet is fast enough to handle the load
 
 With the automatic HLS encoding activated, we will automatically convert the video to the following resolutions.
 
