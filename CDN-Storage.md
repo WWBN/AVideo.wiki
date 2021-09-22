@@ -3,6 +3,10 @@ CDN Storage will automatically replicate your files around the world for the low
 
 To enable your CDN Storage you first will need to signup to our [CDN](https://github.com/WWBN/AVideo/wiki/CDN-Plugin) and create an account on [marketplace site](https://youphp.tube/marketplace/). 
 
+<a href="https://youphptube.com/marketplace/CDN/iframeTemplate.php" target="_blank">Prices</a> &amp; 
+<a href="https://youphptube.com/marketplace/CDN/iframeTemplate.php?i=1" target="_blank">Terms of Service</a> &amp;
+<a href="https://youphptube.com/marketplace/CDN/iframeTemplate.php?i=2" target="_blank">Acceptable use Policy</a>
+
 # Benefits
 
 ## Infinite Scalability
