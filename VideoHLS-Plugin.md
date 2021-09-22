@@ -8,28 +8,17 @@ Got it from https://en.wikipedia.org/wiki/HTTP_Live_Streaming
 * This format is a lot harder do download (not impossible but a lot harder), so you will not be able to use the download button anymore.
 * You will not be able to use this format with AWS_S3 plugin or BlackBlaze_B2 plugin or FTP_Storage, but the good news is, you can use the plugin [YPTStorage](https://github.com/YouPHPTube/YouPHPTube-Storage) so save  your files and expand your drives
 
-# Download Protection
+# Benefits
+
+## Download Protection
 
 It will protect your encryption key from being used by external downloaders. with this enable we expect to block any downloader tool to download your video.
 
 Even your encoder will not be able to download your video to extract the Thumbnails. To fix it you MUST whitelist the encoder IP in the plugin's parameters. Check an issue sample here https://github.com/WWBN/AVideo/issues/3023
 
-# A great tip
+## Adaptive Bitrate
 
-We have 2 ways to encode HLS videos: 
-
-1. using the predefined FFMPEG command
-1. using the automatic encoding process
-
-## Predefined FFMPEG command
-
-The command predefined is pasted below, it encodes any type of video in 3 resolutions: 360, 540, and 720.
-
-`ffmpeg -re -i {$pathFileName} -c:a aac -b:a 128k -c:v libx264 -vf scale=-2:360 -g 48 -keyint_min 48  -sc_threshold 0 -bf 3 -b_strategy 2 -b:v 800k -maxrate 856k -bufsize 1200k -b:a 96k -f hls -hls_time 15 -hls_list_size 0 -hls_key_info_file {$destinationFile}keyinfo {$destinationFile}low/index.m3u8 -c:a aac -b:a 128k -c:v libx264 -vf scale=-2:540 -g 48 -keyint_min 48 -sc_threshold 0 -bf 3 -b_strategy 2 -b:v 1400k -maxrate 1498k -bufsize 2100k -b:a 128k -f hls -hls_time 15 -hls_list_size 0 -hls_key_info_file {$destinationFile}keyinfo {$destinationFile}sd/index.m3u8 -c:a aac -b:a 128k -c:v libx264 -vf scale=-2:720 -g 48 -keyint_min 48 -sc_threshold 0 -bf 3 -b_strategy 2 -b:v 2800k -maxrate 2996k -bufsize 4200k -b:a 128k -f hls -hls_time 15 -hls_list_size 0 -hls_key_info_file {$destinationFile}keyinfo {$destinationFile}hd/index.m3u8`
-
-## Automatic encoding process
-
-To activate the automatic encode process you need to delete the predefined FFMPEG command and leave it blank, the encoder will understand you want to dynamically generate the FFMPEG command. you can find this command field on the Encoder configurations.
+This method measures the internet speed available to each viewer of a given video. Then, the video quality they are being served is adjusted dynamically. your video will dynamically provide you with the best possible video quality while minimizing buffering and lagging and the quality will scale up as long as your internet is fast enough to handle the load
 
 With the automatic HLS encoding activated, we will automatically convert the video to the following resolutions.
 
