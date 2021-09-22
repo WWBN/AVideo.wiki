@@ -1,6 +1,10 @@
 
 CDN Storage will automatically replicate your files around the world for the lowest possible latency and highest possible throughput, no matter where your users are.
 
+To enable your CDN Storage you first will need to signup to our [CDN](https://github.com/WWBN/AVideo/wiki/CDN-Plugin)
+
+# Benefits
+
 ## Infinite Scalability
 
 Our custom-built cloud technology scales with you, so there are no file count or size limits to worry about.
