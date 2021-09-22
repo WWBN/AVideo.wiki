@@ -1,7 +1,7 @@
 
 CDN Storage will automatically replicate your files around the world for the lowest possible latency and highest possible throughput, no matter where your users are.
 
-To enable your CDN Storage you first will need to signup to our [CDN](https://github.com/WWBN/AVideo/wiki/CDN-Plugin)
+To enable your CDN Storage you first will need to signup to our [CDN](https://github.com/WWBN/AVideo/wiki/CDN-Plugin) and create an account on [marketplace site](https://youphp.tube/marketplace/). 
 
 # Benefits
 
