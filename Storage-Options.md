@@ -12,7 +12,13 @@ You can try to store your videos in an extra drive attached to your server. chec
 
 # Separated (External) servers
 
-## 3. AVideo-Storage
+## 3. CDN Storage
+
+You can have unlimited space to store your files also you will have a CDN to delivery your videos. Also this storage support [protected HLS files](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin)
+
+[Read more here](https://github.com/WWBN/AVideo/wiki/CDN-Storage)
+
+## 4. AVideo-Storage
 
 This is our Storage platform https://github.com/WWBN/AVideo-Storage, with this solution you will need to have one or more extra servers. The main advantage of this option is because you can have servers spread over the world and use their bandwidth to feed the viewers.
 
@@ -20,18 +26,18 @@ It is designed to make web-scalable storage. For example when one of your storag
 
 Please check this scenario to have a clear understanding of what this option offers: https://github.com/WWBN/AVideo-Storage/wiki/Scenario-Description
 
-## 4. FTP Server
+## 5. FTP Server
 
 With this plugin you can set up an external server (With FTP) and host your videos there, the requirements for this option are that you will need an FTP service and a web server running on it. 
 
 For FTP details please check here: https://github.com/WWBN/AVideo/wiki/FTP_Storage-Plugin
 
-## 5. S3 Services
+## 6. S3 Services
 
 This service offers unlimited storage, and you can find different providers with different prices 
 The main provider is Amazon, but you can find a big amount of S3 compatible companies.
 
-Here some companies that provide this service, I am sure you can find more on google.
+Here are some companies that provide this service, I am sure you can find more on google.
 
 * [AWS](https://aws.amazon.com/s3/)
 * [Wasabi](https://wasabi.com/)
@@ -43,7 +49,7 @@ Here some companies that provide this service, I am sure you can find more on go
 
 For S3 details please check here: https://github.com/WWBN/AVideo/wiki/Use-AWS-S3-on-AVideo-Platform
 
-## 6. B2 Services
+## 7. B2 Services
 
 www.backblaze.com. Backblaze is a data storage provider. It offers B2 Cloud Storage - An object storage service similar to Amazon's S3. 
 
