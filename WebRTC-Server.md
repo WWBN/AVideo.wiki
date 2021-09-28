@@ -2,7 +2,7 @@ This server is based on [OvenMediaEngine](https://github.com/AirenSoft/OvenMedia
 
 # Requirements
 
-* To be able to use the WebRTC cam your Nginx live server MUST use the adaptive mode
+* To be able to use the WebRTC cam your Nginx live server MUST use the [adaptive mode](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream), be aware this may consume some [CPU from your server](https://github.com/WWBN/AVideo/wiki/Live-Plugin#more-simultaneous-connected-users-adaptive-mode)
 * [Docker Engine](https://docs.docker.com/engine/install/ubuntu/)
 * Letsencrypt SSL Certificate or the following files 
 * We recommend the [Adaptive Livestream](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream) to get a better quality of the final stream 
