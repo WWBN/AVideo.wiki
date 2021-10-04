@@ -26,3 +26,15 @@ The Folder must be the same name as the file inside, for example, if you are upl
        |_ VideoResolutionSwitcher.php
        |_ Other files ...
 
+## 3 - Permissions
+
+Sometimes you upload a new plugin version and nothing changes. this is probably regarding a permission problem.
+
+In this case is recommended you do delete the plugin folder, then upload it again...
+
+for example, you can delete the folder with the command: 
+
+`rm -R /var/www/html/AVideo/plugin/Notifications/`
+
+then you can use the form to upload the plugin again.
+
