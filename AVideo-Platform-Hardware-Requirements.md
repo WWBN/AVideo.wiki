@@ -1,4 +1,12 @@
-# Minimum requirements
+# Server Software Requirements
+
+In order for you to be able to run the AVideo Platform, there are certain tools that need to be installed on your server. Don't worry, they are all FREE. To have a look at the complete list of required tools, click the link below.
+
+- PHP 7.3+
+- MySQL 5.0+
+- Apache web server 2.x (with mod_rewrite enabled)
+
+# Minimum Hardware requirements
 
 We recommend at least 1 GB ram (files up to 500 MB), 1 CPU core, and 80 GB disk
 
