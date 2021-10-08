@@ -2,9 +2,14 @@
 
 In order for you to be able to run the AVideo Platform, there are certain tools that need to be installed on your server. Don't worry, they are all FREE. To have a look at the complete list of required tools, click the link below.
 
+- Ubuntu 16.04 or 18.04 or 20.04
 - PHP 7.3+
 - MySQL 5.0+
 - Apache web server 2.x (with mod_rewrite enabled)
+
+We always recommend using LTS releases of Ubuntu. they are designed to be stable platforms that you can stick with for a long time
+
+> We strongly recommend Ubuntu 20.04 without any kind of control panel, for example, do not install cPanel, Plesk, Webmin, VestaCP, etc. Please avoid Debian on Centos, unless you know exactly what you are doing.
 
 # Minimum Hardware requirements
 
