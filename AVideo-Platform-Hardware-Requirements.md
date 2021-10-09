@@ -17,7 +17,7 @@ In order for you to be able to run the AVideo Platform, there are certain tools 
 
 # Minimum Hardware requirements
 
-We recommend at least 1 GB ram (files up to 500 MB), 1 CPU core, and 80 GB disk
+We recommend at least 4 GB ram (files up to 500 MB), 4 CPU core, and 120 GB disk
 
 ## Improve the hardware
 
