@@ -20,3 +20,14 @@ Strategically selected geographical locations ensure your data is positioned for
 ## Direct CDN Integration
 
 Edge Storage integrates directly with our CDN system with optimized internal connectivity.
+
+## Prices 
+
+The prices are listed here. it is a prepaid system where we will charge once a day depending on how much storage you are using.
+
+For example, let's say you have 100 GB of videos, this will cost you 2 USD/month, so every day we will charge you 2 USD/(today days of the month), it is about 0.06 USD a day. 
+
+also, we charge per the CDN usage depending on location. 
+
+Our prices are very clear and there is no upload or other hidden charges.
+
