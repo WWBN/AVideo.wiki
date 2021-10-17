@@ -23,7 +23,7 @@ Edge Storage integrates directly with our CDN system with optimized internal con
 
 ## Prices 
 
-The prices are listed here. it is a prepaid system where we will charge once a day depending on how much storage you are using.
+The prices are listed <a href="https://youphptube.com/marketplace/CDN/iframeTemplate.php" target="_blank">here</a>. it is a prepaid system where we will charge once a day depending on how much storage you are using.
 
 For example, let's say you have 100 GB of videos, this will cost you 2 USD/month, so every day we will charge you 2 USD/(today days of the month), it is about 0.06 USD a day. 
 
