@@ -23,11 +23,14 @@ Edge Storage integrates directly with our CDN system with optimized internal con
 
 ## Prices 
 
-The prices are listed <a href="https://youphptube.com/marketplace/CDN/iframeTemplate.php" target="_blank">here</a>. it is a prepaid system where we will charge once a day depending on how much storage you are using.
+The prices are listed [here](https://youphp.tube/marketplace/CDN/iframeTemplate.php). it is a pre-paid system and the proportional amount will be debited from your balance once a day, depending on how much storage you are using.
 
-For example, let's say you have 100 GB of videos, this will cost you 2 USD/month, so every day we will charge you 2 USD/(today days of the month), it is about 0.06 USD a day. 
-
-also, we charge per the CDN usage depending on location. 
+For example, let's say you have 100 GB of videos, this will cost you 2 USD/month, so every day we will charge you 2 USD/(today days of the month), which is about 0.06 USD a day. Also, we charge per the CDN usage depending on location. 
 
 Our prices are very clear and there is no upload or other hidden charges.
 
+# How to Start
+
+To start using CDN storage you will need to create an account on our [marketplace](https://youphp.tube/marketplace/) and add a minimum credit of 10 USD.
+
+If you need any help to configure CDN storage into your streamer we offer free support for this configuration service, just email us at developer@youphptube.com with your marketplace user# and your streamer site domain.
