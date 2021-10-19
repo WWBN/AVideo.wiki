@@ -31,6 +31,6 @@ Our prices are very clear and there is no upload or other hidden charges.
 
 # How to Start
 
-To start using CDN storage you will need to create an account on our [marketplace](https://youphp.tube/marketplace/) and add a minimum credit of 10 USD.
+To start using CDN storage you will need to create an account on our [marketplace](https://youphp.tube/marketplace/) and add a minimum credit of 10 USD and make sure you enable your CDN plugin. 
 
-If you need any help to configure CDN storage into your streamer we offer free support for this configuration service, just email us at developer@youphptube.com with your marketplace user# and your streamer site domain.
+The Storage and CDN configuration should be automatic and intuitive but if you need any help to configure CDN storage into your streamer we offer free support for this configuration service, just email us at developer@youphptube.com with your marketplace user# and your streamer site domain.
