@@ -5,20 +5,20 @@ From now on we will avoid Ajax requests and we will use more WebSockets, so some
 This plugin is based on Ratchet WebSockets for PHP
 Ratchet is a loosely coupled PHP library that provides developers with tools to create bidirectional applications in real-time between clients and servers via WebSockets.
 
-Something that I noticed, there are some strange behaviors if your PHP is older than PHP v7.2. Therefore, it is highly recommended that you use PHP 7.2 or later
+Something that I noticed, there are some strange behaviors if your PHP is older than PHP v7.4. Therefore, it is highly recommended that you use PHP 7.4 or later
 
 You may want to use [this tutorial](https://www.liquidweb.com/kb/install-php-7-2-ubuntu-16-04/) to upgrade your PHP
 
-For PHP7.2 make sure you install this 
+For PHP7.4 make sure you install this 
 
-`sudo apt-get install nano curl apache2 php7.2 libapache2-mod-php7.2 php7.2-mysql php7.2-curl php7.2-gd php7.2-intl  php7.2-xml -y `
+`sudo apt-get install nano curl apache2 php7.4 libapache2-mod-php7.4 php7.4-mysql php7.4-curl php7.4-gd php7.4-intl  php7.4-xml -y `
 
 Update also the PHP command line
 
 ````
-sudo update-alternatives --set php /usr/bin/php7.2
-sudo update-alternatives --set phar /usr/bin/phar7.2
-sudo update-alternatives --set phar.phar /usr/bin/phar.phar7.2
+sudo update-alternatives --set php /usr/bin/php7.4
+sudo update-alternatives --set phar /usr/bin/phar7.4
+sudo update-alternatives --set phar.phar /usr/bin/phar.phar7.4
 ````
 
 ## Run the WebSocket server
