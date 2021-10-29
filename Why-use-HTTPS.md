@@ -16,3 +16,7 @@ If your domain has the letters HTTPS in front of the www, then your site will ha
 ## Camera & microphone require https
 
 The camera and microphone require an HTTPS connection to work. Camera and microphone are powerful features, and the most common browsers will now only expose them in secure contexts, a security and privacy improvement.
+
+## Embed content
+
+Navigating or redirecting to an HTTP URL in an iframe embedded in an HTTPS page is not permitted by modern browsers, even if the frame started out with an HTTPS URL. You will always get warnings of blocked content in most browsers when trying to display non-secure content on an HTTPS page.
