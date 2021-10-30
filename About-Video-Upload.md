@@ -7,7 +7,7 @@ For this, you have 4 options
 1. Embed a video link *
 1. From Third-party ([Instructions](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications))
 
-* Enable/Disable on CustomizeAdvanced plugin
+*Enable/Disable on CustomizeAdvanced plugin
 
 To find those options click on the Camera Icon on the top right on the navbar.
 
