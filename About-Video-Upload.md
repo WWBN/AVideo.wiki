@@ -96,24 +96,6 @@ Because the HLS format can generate thousands of small files the [storage](https
 
 ## RAM Memory
 
-There is a script calculation..., your maximum file size can be only 50% of your RAM memory because the script needs to copy files between locations and handles them on the virtual memory. 
+There is a script calculation..., your maximum file size can be only 50% of your RAM memory because the script needs to copy files between locations and handle them on the virtual memory. 
 
 In Example, if you want to upload a 4GB file you will need to have at least 8 GB Ram on the server otherwise you will have a **Memory Leaks - Allowed memory size of # bytes exhausted** error.
-
-## Cloudflare
-
-**EDITED: Cloudflare is not a problem anymore if you are using the encoder. encoder and streamer transfer files between them in chunks, so the max upload file limit does not restrict us anymore. But the problem still for direct uploads**
-
-Enable Cloudflare on AVideo sites, makes the site useless as long as Cloudflare limit the max upload file limit to 100 MB
-
-But you still can use Cloudflare for your videos and images https://github.com/WWBN/AVideo/wiki/Using-CDN-for-Videos-Only
-
-> Depending on the plan your domain is subscribed to, Cloudflare limits data uploads to the following sizes:
-
-> * 100MB Free
-> * 100MB Pro
-> * 200MB Business
-> * 500MB Enterprise
-
-> The upload limits apply only if you have Cloudflare enabled (Orange cloud next to the DNS records on the DNS settings page). For example, if your domain is subscribed to the Pro plan, a visitor to your website can upload data up to 100MB, per request. This limit overrides any upload limit you may have set over 100MB at your origin.
-
