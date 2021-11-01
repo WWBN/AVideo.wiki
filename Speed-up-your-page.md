@@ -9,6 +9,10 @@ for example, you just upload a video, and you can already see the video in the v
 Websites are generally viewed hundreds, thousands, or sometimes even millions of times per month. Normally, each time a browser requests a web page, the server has to do a bunch of complex (and time-consuming) calculations.
 But if you enable this plugin instead process every request you will serve static pages that expire in a specific amount of time, and then this page will be recreated.
 
+# Disable the Audit Plugin
+
+The audit plugin is useful when you want to track all database changes from your site (track users). but if you really do not need it feel free to disable it.
+
 # Enable a CDN
 
 The purpose of this is to minimize the distance between your visitors and your video files, a CDN stores a cached version of your content in multiple geographic locations.
