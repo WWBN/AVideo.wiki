@@ -25,6 +25,8 @@ Also instead submit files you can use the Article option so you can directly edi
 
 The default is **only Admin** can Upload, but on the site configuration menu, you will find an option to let any **authenticated users** upload the video.
 
+![chrome-capture (1)](https://user-images.githubusercontent.com/18009293/140549084-75252598-70e2-4678-b2ed-97724f940576.gif)
+
 Or you can disable it and **select only the user** you want to let him upload, go to Admin Menu->Users and mark the option for let them Upload Videos
 
 ## Give upload permission manually 
