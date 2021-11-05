@@ -27,6 +27,11 @@ The default is **only Admin** can Upload, but on the site configuration menu, yo
 
 Or you can disable it and **select only the user** you want to let him upload, go to Admin Menu->Users and mark the option for let them Upload Videos
 
+## Give upload permission manually 
+
+![chrome-capture](https://user-images.githubusercontent.com/18009293/140518536-c6d8a928-40e0-48f6-83f5-fb8ad6903834.gif)
+
+
 # Information
 
 Always give preference to using the encoder.
