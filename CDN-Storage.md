@@ -56,7 +56,7 @@ To try to explain it better we made some tests using MP4 and HLS files, the vide
 
 > average speed 6.89MBps
 
-**so With HLS we will transfer 0,4GB per minute**
+**so With HLS we will transfer 0,4GB per minute, 24GB per hour, and 580GB per day**
 
 ### MP4 transfer example
 
@@ -68,7 +68,7 @@ To try to explain it better we made some tests using MP4 and HLS files, the vide
 
 > average speed 37,13MBps
 
-**so With MP4 we will transfer 2.1GB per minute**
+**so With MP4 we will transfer 2.1GB per minute, 130GB per hour, and 3TB per day**
 
 
 
