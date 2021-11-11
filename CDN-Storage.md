@@ -60,6 +60,8 @@ To try to explain it better we made some tests using MP4 and HLS files, the vide
 
 ### MP4 transfer example
 
+The transfer is about 6 times faster then HLS transfer
+
 | Total File | Total Size | How long takes | Average Upload speed |
 | --- | --- | --- | --- |
 | 1 | 1.55GB | 00:00:43 | 39.25MBps |
