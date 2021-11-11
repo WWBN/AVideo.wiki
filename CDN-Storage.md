@@ -43,7 +43,8 @@ only after checking all the permissions, we will transfer it to Storage.
 ## Transfer speed
 
 MP4 files are transferred much faster than HLS files. MP4 usually is only one big video file and HLS usually are multiple video files.
-To try to explain it better we made some tests using MP4 and HLS files on the same server and here are the results
+
+To try to explain it better we made some tests using MP4 and HLS files, the videos tested are between 1 and 1.5 hours in length. all tests were made on the same server and here are the results:
 
 ### HLS transfer example
 
@@ -68,5 +69,6 @@ To try to explain it better we made some tests using MP4 and HLS files on the sa
 > average speed 37,13MBps
 
 **so With MP4 we will transfer 2.1GB per minute**
+
 
 
