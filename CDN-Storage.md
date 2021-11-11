@@ -53,9 +53,9 @@ To try to explain it better we made some tests using MP4 and HLS files on the sa
 | 3037 | 7.84GB | 00:21:28 | 6.23MBps |
 | 3883 | 10.00GB | 00:23:27 | 7.28MBps |
 
-average speed 6.89MBps
+> average speed 6.89MBps
 
-so With HLS we will transfer 0,4GB per minute
+**so With HLS we will transfer 0,4GB per minute**
 
 ### MP4 transfer example
 
@@ -65,8 +65,8 @@ so With HLS we will transfer 0,4GB per minute
 | 1 | 2.01GB | 00:00:46 | 44.46MBps |
 | 1 | 2.37GB | 00:01:28 | 27.68MBps |
 
-average speed 37,13MBps
+> average speed 37,13MBps
 
-so With MP4 we will transfer 2.1GB per minute
+**so With MP4 we will transfer 2.1GB per minute**
 
 
