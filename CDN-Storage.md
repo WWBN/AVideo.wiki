@@ -34,3 +34,39 @@ Our prices are very clear and there is no upload or other hidden charges.
 To start using CDN storage you will need to create an account on our [marketplace](https://youphp.tube/marketplace/) and add a minimum credit of 10 USD and make sure you enable your CDN plugin. 
 
 The Storage and CDN configuration should be automatic and intuitive but if you need any help to configure CDN storage into your streamer we offer free support for this configuration service, just email us at developer@youphptube.com with your marketplace user# and your streamer site domain.
+
+# How is the transfer
+
+When you submit a video, using the encoder or direct upload, it always goes first to your streamer. 
+only after checking all the permissions, we will transfer it to Storage.
+
+## Transfer speed
+
+MP4 files are transferred much faster than HLS files. MP4 usually is only one big video file and HLS usually are multiple video files.
+To try to explain it better we made some tests using MP4 and HLS files on the same server and here are the results
+
+### HLS transfer example
+
+| Total File | Total Size | How long takes | Average Upload speed |
+| --- | --- | --- | --- |
+| 2722 | 6.98GB | 00:16:38 | 7.16MBps |
+| 3037 | 7.84GB | 00:21:28 | 6.23MBps |
+| 3883 | 10.00GB | 00:23:27 | 7.28MBps |
+
+average speed 6.89MBps
+
+so With HLS we will transfer 0,4GB per minute
+
+### MP4 transfer example
+
+| Total File | Total Size | How long takes | Average Upload speed |
+| --- | --- | --- | --- |
+| 1 | 1.55GB | 00:00:43 | 39.25MBps |
+| 1 | 2.01GB | 00:00:46 | 44.46MBps |
+| 1 | 2.37GB | 00:01:28 | 27.68MBps |
+
+average speed 37,13MBps
+
+so With MP4 we will transfer 2.1GB per minute
+
+
