@@ -1,0 +1,1 @@
+Trending helps viewers see what's happening on your AVideo site. Trending select the videos with more views on the last 30 days and put the ones with more likes at the top of the list
