@@ -88,7 +88,7 @@ If you want more simultaneous live streams, you may use the NGINX configuration 
 
 #### More Simultaneous Connected Users (Adaptive Mode)
 
-If you want more users connected at the same time, you may use the NGINX configuration with the adaptive mode (requires [this configuration](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream)). that will consume more of your CPU and disk IO. it will convert your live videos in up to 3 different resolutions (It increase the live latency). The player and will analyze your client connection quality and provide the best video quality as possible. So if your live get to too many users, it will automatically reduce the quality of the stream, but will still provide a fluid video. 
+If you want more users connected at the same time, you may use the NGINX configuration with the adaptive mode (requires [this configuration](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream)). that will consume more of your CPU and disk IO. it will convert your live videos in up to 3 different resolutions (It increase the live latency). The player will analyze your client connection quality and provide the best video quality as possible. So if your live get too many users, it will automatically reduce the quality of the stream, but will still provide a fluid video playback. 
 
 ## Why is my live buffering and has a latency delay?
 
