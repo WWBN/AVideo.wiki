@@ -51,3 +51,5 @@ _On this page , we will update and save this all known variable that any user co
 `$global['ignoreCDN'] = {0-1};` _This option disables or enables CND_
 
 `$global['tmpDir'] = /path/to/location;` https://github.com/WWBN/AVideo/issues/5162
+
+`$global['ignoreAllCache'] = {0-1};` _it will ignore all cache
