@@ -25,13 +25,13 @@ Also, check [this 1 min video](https://tutorials.avideo.com/video/103/making-a-g
 
 ### Problems:
 
-Some users some times change a file, and can not do a git pull command, usually, they get this error:
+Some users sometimes change a file, and can not do a git pull command, usually, they get this error:
 
 > ...
 > Please, commit your changes or stash them before you can merge.
 > Aborting
 
-the solution is to force to overwrite your files, you can do this command.
+the solution is to force you to overwrite your files, you can do this command.
 
 `sudo git fetch --all && sudo git reset --hard origin/master`
 
@@ -46,9 +46,27 @@ Use your favorite file transfer to download a [master copy of AVideo](https://gi
 Remember, always check your **AVideo menu -> Update version** to run a script update.
 **Never skip a version!**
 
+# 3 - Update plugins
+
+Always when you make an update, check your plugins for any plugin update or table to install
+
+## Search for version updates
+
+![chrome-capture](https://user-images.githubusercontent.com/18009293/147356872-bc90f645-c7a3-4ae3-8290-c01f6cb72aa6.gif)
+
+## Search the Install tables buttons
+
+Make sure you run it even if your plugin is not enabled
+
+![image](https://user-images.githubusercontent.com/18009293/147356927-394c08e8-e1a0-4001-aec3-46e02d992c14.png)
+
+## Updates on paid plugins
+
+![image](https://user-images.githubusercontent.com/18009293/147356955-8ed3ce66-e888-44bd-b828-dffaafa1ae51.png)
+
 # Rollback the update
 
-In case you need to rollback any update you have 2 options.
+In case you need to roll back any update you have 2 options.
 In both cases, you will need to access your database
 
 ## Rollback Option 1
