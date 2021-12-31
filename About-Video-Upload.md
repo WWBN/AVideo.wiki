@@ -42,6 +42,8 @@ With the encoder you will have different resolutions of the video, the initial i
 
 The direct upload of an MP4 file does not guarantee that you are using a codec compatible with the current browsers and you will only have the resolution sent from the file
 
+### Enable Direct File Upload
+
 If you are sure you want to directly upload your own MP4 files you can enable it by unchecking the doNotShowUploadMP4Button on the customizeAdvanced plugin
 
 ![image](https://user-images.githubusercontent.com/18009293/147837736-38a61321-741a-48ec-b85e-faa8f15e2883.png)
