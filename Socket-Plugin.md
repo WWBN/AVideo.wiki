@@ -1,9 +1,25 @@
 WebSockets enable the server and client to send messages to each other at any time, after a connection is established, without an explicit request by one or the other. This is in contrast to HTTP, which is traditionally associated with the challenge-response principle — where to get data one has to explicitly request it. In more technical terms, WebSockets enable a full-duplex connection between the client and the server. WebSockets allow for a higher amount of efficiency compared to REST because they do not require the HTTP request/response overhead for each message sent and received.
 
-From now on we will avoid Ajax requests and we will use more WebSockets, so some ajax features will be deprecated and we will only support  WebSockets, so is strongly recommend you start using it.
+From now on we will avoid Ajax requests and we will use more WebSockets, so some ajax features will be deprecated and we will only support  WebSockets, so is strongly recommended you start using it.
 
 This plugin is based on Ratchet WebSockets for PHP
 Ratchet is a loosely coupled PHP library that provides developers with tools to create bidirectional applications in real-time between clients and servers via WebSockets.
+
+## Check List
+
+### Firewall
+
+Make sure your firewall has the socket port opened, by default we use port 2053, but you can change it on the plugin´s property
+
+### SSL Certificate
+
+1. Make sure you have a valid SSL certificate
+1. Proxy certificates are not tested
+1. We always use the letsencrypt SSL, it works pretty good for the socket
+
+
+
+## PHP Version
 
 Something that I noticed, there are some strange behaviors if your PHP is older than PHP v7.4. Therefore, it is highly recommended that you use PHP 7.4 or later
 
@@ -60,7 +76,7 @@ Add this line on crontab
 
 `@reboot sleep 60;nohup php /var/www/html/AVideo/plugin/YPTSocket/server.php &`
 
-_Sleep 60_ is required , you must include a sleep time on reboot to give time to the web server to load first , then launch the Socket script .
+_Sleep 60_ is required, you must include a sleep time on reboot to give time to the webserver to load first, then launch the Socket script.
 
 ## Production server
 
@@ -74,3 +90,94 @@ sudo apt-get install libevent-dev php-pear php-dev make pkg-config
 ````
 
 Edit php.ini `nano /etc/php/7.4/apache2/php.ini` and add `extension=event.so`
+
+## Troubleshooting
+
+If the socket is not working you can use your own server to make some tests for you. For this, you will need to open 2 separate SSH terminals
+
+In most cases, the problem is a port blocked by the firewall (try to shut down your firewall) or proxy or is an SSL certificate issue
+
+To start the test, first, make sure your socket is not running and there is nothing else using your socket port, for this you can run this
+
+### Stop the socket or any app on the socket port by killing it 
+
+**Run it on terminal 1**
+
+`php /var/www/html/AVideo/plugin/YPTSocket/stopServer.php`
+
+### Run the socket again and check the output for some error or clue 
+
+**Run it on terminal 1**
+
+`php /var/www/html/AVideo/plugin/YPTSocket/server.php`
+
+### Make a test using your own server to see if it can connect
+
+Keep SSH Terminal 1 opened go to another terminal to run the tests
+
+**Run it on terminal 2**
+
+`php /var/www/html/AVideo/plugin/YPTSocket/test.php`
+
+## Here are the outputs from a working socket server
+
+### Stop
+
+`root@youphptube2:~# php /var/www/html/demo.avideo.com/plugin/YPTSocket/stopServer.php `
+`[2022-01-26 12:16:22] AVideoLog::DEBUG: getStart language: got from config  SCRIPT_NAME: /var/www/html/demo.avideo.com/plugin/YPTSocket/stopServer.php`
+`Searching for port: 2053`
+`Server is already runing on port 2053 Killing, PID 24374`
+`root@youphptube2:~# `
+
+### Start
+
+`root@youphptube2:~# php /var/www/html/demo.avideo.com/plugin/YPTSocket/server.php     `
+`[2022-01-26 12:17:39] AVideoLog::DEBUG: getStart language: got from config  SCRIPT_NAME: /var/www/html/demo.avideo.com/plugin/YPTSocket/server.php`
+`[2022-01-26 17:17:39] AVideoLog::DEBUG: Starting Socket server at port 2053 SCRIPT_NAME: /var/www/html/demo.avideo.com/plugin/YPTSocket/server.php`
+`Starting AVideo Socket server version 2.8 on port 2053`
+`Your socket server uses a secure connection`
+`Parameter [local_cert]: /etc/letsencrypt/live/demo.avideo.com/fullchain.pem `
+`Parameter [local_pk]: /etc/letsencrypt/live/demo.avideo.com/privkey.pem `
+`Parameter [allow_self_signed]: 1 `
+`Parameter [verify_peer]:  `
+`Parameter [verify_peer_name]:  `
+`Parameter [security_level]: 0 `
+`2022-01-26 17:17:39 Construct`
+
+### Test (Terminal 2)
+
+`root@youphptube2:~# php /var/www/html/demo.avideo.com/plugin/YPTSocket/test.php  `
+`[2022-01-26 12:18:39] AVideoLog::DEBUG: getStart language: got from config  SCRIPT_NAME: /var/www/html/demo.avideo.com/plugin/YPTSocket/test.php`
+`[2022-01-26 17:18:39] ** Starting socket test **`
+`[2022-01-26 17:18:39] Testing connection with [0]: ws://localhost:2053 on 2022/01/26 17:18:39`
+`[2022-01-26 17:18:39] Testing connection with [1]: wss://localhost:2053 on 2022/01/26 17:18:39`
+`[2022-01-26 17:18:39] Testing connection with [2]: ws://127.0.0.1:2053 on 2022/01/26 17:18:39`
+`[2022-01-26 17:18:39] Testing connection with [3]: wss://127.0.0.1:2053 on 2022/01/26 17:18:39`
+`[2022-01-26 17:18:39] Testing connection with [4]: ws://demo.avideo.com:2053 on 2022/01/26 17:18:39`
+`[2022-01-26 17:18:39] Testing connection with [5]: wss://demo.avideo.com:2053 on 2022/01/26 17:18:39`
+`[2022-01-26 17:18:39] ERROR on get connect response [Connection closed before handshake]`
+`[2022-01-26 17:18:39]    SECURE CONNECTION    CONNECTION FAIL wss://localhost:2053 Connection to tls://localhost:2053 failed during TLS handshake: Peer certificate CN=`demo.avideo.com' did not match expected CN=`localhost'`
+`[2022-01-26 17:18:39] ERROR on get connect response [Connection closed before handshake]`
+`[2022-01-26 17:18:39]    SECURE CONNECTION    CONNECTION FAIL wss://127.0.0.1:2053 Connection to tls://127.0.0.1:2053 failed during TLS handshake: Peer certificate CN=`demo.avideo.com' did not match expected CN=`127.0.0.1'`
+`[2022-01-26 17:18:39] ERROR on get connect response [Connection closed before handshake]`
+`[2022-01-26 17:18:39]    SECURE CONNECTION    CONNECTION SUCCESS wss://demo.avideo.com:2053 `
+
+### Test Resonse (Terminal 1)
+
+`2022-01-26 17:18:39 New connection (602) TESTING-61f1826fa881a TESTING-terminal TESTING`
+`2022-01-26 17:18:39 Test detected and received from (602) `
+`*** SUCCESS TEST CONNECION wss://demo.avideo.com:2053 on 2022/01/26 17:18:39 ***`
+
+### What to expect on the test
+
+What really matters to us is a secure successful connection
+
+`[2022-01-26 17:18:39]    SECURE CONNECTION    CONNECTION SUCCESS wss://demo.avideo.com:2053 `
+
+and
+
+`*** SUCCESS TEST CONNECION wss://demo.avideo.com:2053 on 2022/01/26 17:18:39 ***`
+
+
+
+
