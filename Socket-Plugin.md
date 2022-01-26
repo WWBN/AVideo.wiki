@@ -166,7 +166,7 @@ root@youphptube2:~# php /var/www/html/demo.avideo.com/plugin/YPTSocket/test.php
 [2022-01-26 17:18:39]    SECURE CONNECTION    CONNECTION SUCCESS wss://demo.avideo.com:2053 
 ```
 
-### Test Resonse (Terminal 1)
+### Test Response (Terminal 1)
 
 ```
 2022-01-26 17:18:39 New connection (602) TESTING-61f1826fa881a TESTING-terminal TESTING
