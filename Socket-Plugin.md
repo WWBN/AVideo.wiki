@@ -17,9 +17,7 @@ Make sure your firewall has the socket port opened, by default we use port 2053,
 1. Proxy certificates are not tested
 1. We always use the letsencrypt SSL, it works pretty good for the socket
 
-
-
-## PHP Version
+### PHP Version
 
 Something that I noticed, there are some strange behaviors if your PHP is older than PHP v7.4. Therefore, it is highly recommended that you use PHP 7.4 or later
 
