@@ -121,61 +121,72 @@ Keep SSH Terminal 1 opened go to another terminal to run the tests
 
 ### Stop
 
-`root@youphptube2:~# php /var/www/html/demo.avideo.com/plugin/YPTSocket/stopServer.php `
-`[2022-01-26 12:16:22] AVideoLog::DEBUG: getStart language: got from config  SCRIPT_NAME: /var/www/html/demo.avideo.com/plugin/YPTSocket/stopServer.php`
-`Searching for port: 2053`
-`Server is already runing on port 2053 Killing, PID 24374`
-`root@youphptube2:~# `
+```
+root@youphptube2:~# php /var/www/html/demo.avideo.com/plugin/YPTSocket/stopServer.php 
+[2022-01-26 12:16:22] AVideoLog::DEBUG: getStart language: got from config  SCRIPT_NAME: /var/www/html/demo.avideo.com/plugin/YPTSocket/stopServer.php
+Searching for port: 2053
+Server is already runing on port 2053 Killing, PID 24374
+root@youphptube2:~# 
+```
 
 ### Start
 
-`root@youphptube2:~# php /var/www/html/demo.avideo.com/plugin/YPTSocket/server.php     `
-`[2022-01-26 12:17:39] AVideoLog::DEBUG: getStart language: got from config  SCRIPT_NAME: /var/www/html/demo.avideo.com/plugin/YPTSocket/server.php`
-`[2022-01-26 17:17:39] AVideoLog::DEBUG: Starting Socket server at port 2053 SCRIPT_NAME: /var/www/html/demo.avideo.com/plugin/YPTSocket/server.php`
-`Starting AVideo Socket server version 2.8 on port 2053`
-`Your socket server uses a secure connection`
-`Parameter [local_cert]: /etc/letsencrypt/live/demo.avideo.com/fullchain.pem `
-`Parameter [local_pk]: /etc/letsencrypt/live/demo.avideo.com/privkey.pem `
-`Parameter [allow_self_signed]: 1 `
-`Parameter [verify_peer]:  `
-`Parameter [verify_peer_name]:  `
-`Parameter [security_level]: 0 `
-`2022-01-26 17:17:39 Construct`
+```
+root@youphptube2:~# php /var/www/html/demo.avideo.com/plugin/YPTSocket/server.php     
+[2022-01-26 12:17:39] AVideoLog::DEBUG: getStart language: got from config  SCRIPT_NAME: /var/www/html/demo.avideo.com/plugin/YPTSocket/server.php
+[2022-01-26 17:17:39] AVideoLog::DEBUG: Starting Socket server at port 2053 SCRIPT_NAME: /var/www/html/demo.avideo.com/plugin/YPTSocket/server.php
+Starting AVideo Socket server version 2.8 on port 2053
+Your socket server uses a secure connection
+Parameter [local_cert]: /etc/letsencrypt/live/demo.avideo.com/fullchain.pem 
+Parameter [local_pk]: /etc/letsencrypt/live/demo.avideo.com/privkey.pem 
+Parameter [allow_self_signed]: 1 
+Parameter [verify_peer]:  
+Parameter [verify_peer_name]:  
+Parameter [security_level]: 0 
+2022-01-26 17:17:39 Construct
+```
 
 ### Test (Terminal 2)
 
-`root@youphptube2:~# php /var/www/html/demo.avideo.com/plugin/YPTSocket/test.php  `
-`[2022-01-26 12:18:39] AVideoLog::DEBUG: getStart language: got from config  SCRIPT_NAME: /var/www/html/demo.avideo.com/plugin/YPTSocket/test.php`
-`[2022-01-26 17:18:39] ** Starting socket test **`
-`[2022-01-26 17:18:39] Testing connection with [0]: ws://localhost:2053 on 2022/01/26 17:18:39`
-`[2022-01-26 17:18:39] Testing connection with [1]: wss://localhost:2053 on 2022/01/26 17:18:39`
-`[2022-01-26 17:18:39] Testing connection with [2]: ws://127.0.0.1:2053 on 2022/01/26 17:18:39`
-`[2022-01-26 17:18:39] Testing connection with [3]: wss://127.0.0.1:2053 on 2022/01/26 17:18:39`
-`[2022-01-26 17:18:39] Testing connection with [4]: ws://demo.avideo.com:2053 on 2022/01/26 17:18:39`
-`[2022-01-26 17:18:39] Testing connection with [5]: wss://demo.avideo.com:2053 on 2022/01/26 17:18:39`
-`[2022-01-26 17:18:39] ERROR on get connect response [Connection closed before handshake]`
-`[2022-01-26 17:18:39]    SECURE CONNECTION    CONNECTION FAIL wss://localhost:2053 Connection to tls://localhost:2053 failed during TLS handshake: Peer certificate CN=`demo.avideo.com' did not match expected CN=`localhost'`
-`[2022-01-26 17:18:39] ERROR on get connect response [Connection closed before handshake]`
-`[2022-01-26 17:18:39]    SECURE CONNECTION    CONNECTION FAIL wss://127.0.0.1:2053 Connection to tls://127.0.0.1:2053 failed during TLS handshake: Peer certificate CN=`demo.avideo.com' did not match expected CN=`127.0.0.1'`
-`[2022-01-26 17:18:39] ERROR on get connect response [Connection closed before handshake]`
-`[2022-01-26 17:18:39]    SECURE CONNECTION    CONNECTION SUCCESS wss://demo.avideo.com:2053 `
+```
+root@youphptube2:~# php /var/www/html/demo.avideo.com/plugin/YPTSocket/test.php  
+[2022-01-26 12:18:39] AVideoLog::DEBUG: getStart language: got from config  SCRIPT_NAME: /var/www/html/demo.avideo.com/plugin/YPTSocket/test.php
+[2022-01-26 17:18:39] ** Starting socket test **
+[2022-01-26 17:18:39] Testing connection with [0]: ws://localhost:2053 on 2022/01/26 17:18:39
+[2022-01-26 17:18:39] Testing connection with [1]: wss://localhost:2053 on 2022/01/26 17:18:39
+[2022-01-26 17:18:39] Testing connection with [2]: ws://127.0.0.1:2053 on 2022/01/26 17:18:39
+[2022-01-26 17:18:39] Testing connection with [3]: wss://127.0.0.1:2053 on 2022/01/26 17:18:39
+[2022-01-26 17:18:39] Testing connection with [4]: ws://demo.avideo.com:2053 on 2022/01/26 17:18:39
+[2022-01-26 17:18:39] Testing connection with [5]: wss://demo.avideo.com:2053 on 2022/01/26 17:18:39
+[2022-01-26 17:18:39] ERROR on get connect response [Connection closed before handshake]
+[2022-01-26 17:18:39]    SECURE CONNECTION    CONNECTION FAIL wss://localhost:2053 Connection to tls://localhost:2053 failed during TLS handshake: Peer certificate CN=demo.avideo.com' did not match expected CN=localhost'
+[2022-01-26 17:18:39] ERROR on get connect response [Connection closed before handshake]
+[2022-01-26 17:18:39]    SECURE CONNECTION    CONNECTION FAIL wss://127.0.0.1:2053 Connection to tls://127.0.0.1:2053 failed during TLS handshake: Peer certificate CN=demo.avideo.com' did not match expected CN=127.0.0.1'
+[2022-01-26 17:18:39] ERROR on get connect response [Connection closed before handshake]
+[2022-01-26 17:18:39]    SECURE CONNECTION    CONNECTION SUCCESS wss://demo.avideo.com:2053 
+```
 
 ### Test Resonse (Terminal 1)
 
-`2022-01-26 17:18:39 New connection (602) TESTING-61f1826fa881a TESTING-terminal TESTING`
-`2022-01-26 17:18:39 Test detected and received from (602) `
-`*** SUCCESS TEST CONNECION wss://demo.avideo.com:2053 on 2022/01/26 17:18:39 ***`
+```
+2022-01-26 17:18:39 New connection (602) TESTING-61f1826fa881a TESTING-terminal TESTING
+2022-01-26 17:18:39 Test detected and received from (602) 
+*** SUCCESS TEST CONNECION wss://demo.avideo.com:2053 on 2022/01/26 17:18:39 ***
+```
 
 ### What to expect on the test
 
 What really matters to us is a secure successful connection
 
-`[2022-01-26 17:18:39]    SECURE CONNECTION    CONNECTION SUCCESS wss://demo.avideo.com:2053 `
+```
+[2022-01-26 17:18:39]    SECURE CONNECTION    CONNECTION SUCCESS wss://demo.avideo.com:2053 
+```
 
 and
 
-`*** SUCCESS TEST CONNECION wss://demo.avideo.com:2053 on 2022/01/26 17:18:39 ***`
-
+```
+*** SUCCESS TEST CONNECION wss://demo.avideo.com:2053 on 2022/01/26 17:18:39 ***
+```
 
 
 
