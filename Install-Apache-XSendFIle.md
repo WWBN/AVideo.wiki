@@ -31,11 +31,13 @@ Reload apache and you are done
 
 # Test if it is installed correctly
 
-If you have the SecureVideosDirectory plugin, check this 
+## If you have the SecureVideosDirectory plugin
 
 ![chrome-capture](https://user-images.githubusercontent.com/18009293/151663867-34917f19-2b5b-4571-937e-12e03d8ab3d9.gif)
 
-Or test this URL https://yourdomain.com/videos/test.mp4
+## If you do not have the SecureVideosDirectory plugin
+
+Test this URL https://yourdomain.com/videos/test.mp4
 
 If it is working you should see something like this https://demo.avideo.com/videos/test.mp4
 
