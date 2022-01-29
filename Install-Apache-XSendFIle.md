@@ -31,12 +31,6 @@ Reload apache and you are done
 
 # Test if it is installed correctly
 
-## If you have the SecureVideosDirectory plugin
-
-![chrome-capture](https://user-images.githubusercontent.com/18009293/151663867-34917f19-2b5b-4571-937e-12e03d8ab3d9.gif)
-
-## If you do not have the SecureVideosDirectory plugin
-
 Test this URL https://yourdomain.com/videos/test.mp4
 
 If it is working you should see something like this https://demo.avideo.com/videos/test.mp4
@@ -44,3 +38,7 @@ If it is working you should see something like this https://demo.avideo.com/vide
 ![image](https://user-images.githubusercontent.com/18009293/151664214-4af4077d-fcfd-4e7b-84fb-0408b06a841a.png)
 
 **A blank page means is not working**
+
+Alternatively, If you have the SecureVideosDirectory plugin, you can test it like this
+
+![chrome-capture](https://user-images.githubusercontent.com/18009293/151663867-34917f19-2b5b-4571-937e-12e03d8ab3d9.gif)
