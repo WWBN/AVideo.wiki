@@ -28,3 +28,17 @@ Edit the file and add this
 Reload apache and you are done
 
     systemctl reload apache2
+
+# Test if it is installed correctly
+
+If you have the SecureVideosDirectory plugin, check this 
+
+![chrome-capture](https://user-images.githubusercontent.com/18009293/151663867-34917f19-2b5b-4571-937e-12e03d8ab3d9.gif)
+
+Or test this URL https://yourdomain.com/videos/test.mp4
+
+If it is working you should see something like this https://demo.avideo.com/videos/test.mp4
+
+![image](https://user-images.githubusercontent.com/18009293/151664214-4af4077d-fcfd-4e7b-84fb-0408b06a841a.png)
+
+**A blank page means is not working**
