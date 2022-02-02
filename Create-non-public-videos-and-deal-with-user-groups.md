@@ -10,6 +10,14 @@ If you have one or more associated groups the video will cease to be public and 
 
 To associate a video with a group of users, you must go on the editing screen of this video and in the editing window uncheck the public option, below this option will be listed the groups of users available.
 
+# Category User Group
+
+![chrome-capture (2)](https://user-images.githubusercontent.com/18009293/152188704-7e8c847b-7558-4b3e-9951-f7499db942d5.gif)
+
+You can specify 1 or more user groups to a category.
+
+If you select one or more user groups, the video you associate with this category will be automatically private and only users from those user groups will be able to play the video.
+
 # Add a user to a group
 
 To associate a user with a group, the process is similar to videos, when editing the user you can choose the groups to associate with it.
