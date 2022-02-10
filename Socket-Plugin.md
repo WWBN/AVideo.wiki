@@ -39,7 +39,7 @@ sudo update-alternatives --set phar.phar /usr/bin/phar.phar7.4
 
 You can run the Socket server any time with the command, 
 
-`php /var/www/html/AVideo/plugin/YPTSocket/server.php`
+`sudo php /var/www/html/AVideo/plugin/YPTSocket/server.php`
 
 But if you close the terminal or interrupt the command your server will stop, so you can use the **nohup** command to avoid interrupt the server process 
 
@@ -47,7 +47,7 @@ Nohup is short for _No Hangups_. It's not a command that you run by itself. Nohu
 
 Your command may look like this:
 
-`nohup php /var/www/html/AVideo/plugin/YPTSocket/server.php &`
+`sudo nohup php /var/www/html/AVideo/plugin/YPTSocket/server.php &`
 
 
 ## Run the WebSocket server on reboot
@@ -101,13 +101,13 @@ To start the test, first, make sure your socket is not running and there is noth
 
 **Run it on terminal 1**
 
-`php /var/www/html/AVideo/plugin/YPTSocket/stopServer.php`
+`sudo php /var/www/html/AVideo/plugin/YPTSocket/stopServer.php`
 
 ### Run the socket again and check the output for some error or clue 
 
 **Run it on terminal 1**
 
-`php /var/www/html/AVideo/plugin/YPTSocket/server.php`
+`sudo php /var/www/html/AVideo/plugin/YPTSocket/server.php`
 
 ### Make a test using your own server to see if it can connect
 
@@ -115,7 +115,7 @@ Keep SSH Terminal 1 opened go to another terminal to run the tests
 
 **Run it on terminal 2**
 
-`php /var/www/html/AVideo/plugin/YPTSocket/test.php`
+`sudo php /var/www/html/AVideo/plugin/YPTSocket/test.php`
 
 ## Here are the outputs from a working socket server
 
