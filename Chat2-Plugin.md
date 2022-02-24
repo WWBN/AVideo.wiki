@@ -6,6 +6,11 @@ This plugin allows you to display chats windows on Channels, LiveStreams, Main V
 
 We also display these Chats on the mobile APP (TODO)
 
+## Wallet Donation Buttons on Chat
+
+To be able to use the wallet donation on the chat first enable it on the [CustomizeUser Plugin](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage#donation-from-wallet)
+
+
 ## Stand Alone Chat Server (Deprecated)
 
 ### We recommend you to run the Chat2 + [Sockets](https://github.com/WWBN/AVideo/wiki/Socket-Plugin) for a better performance
