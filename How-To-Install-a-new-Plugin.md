@@ -1,4 +1,4 @@
-Plugins are utilities which provide additional functionality to your AVideo. To install a plugin you just need to put the plugin zip file. Once a plugin is installed, you may activate it or deactivate it from the Plugins menu in your plugin manager.
+Plugins are utilities that provide additional functionality to your AVideo. To install a plugin you just need to put the plugin zip file. Once a plugin is installed, you may activate it or deactivate it from the Plugins menu in your plugin manager.
 
 You can buy our commercial plugins here https://youphp.tube/marketplace/
 
@@ -14,9 +14,9 @@ You will also need to make the plugin dir writable before upload
 
 `chown www-data:www-data /var/www/html/AVideo/plugin/ && chmod 755 /var/www/html/AVideo/plugin/`
 
-If you still not sure ho to do it, take a look on this video: https://tutorials.avideo.com/video/110/donwloading-and-installing-a-plugin
+If you are still not sure how to do it, take a look at this video: https://tutorials.avideo.com/video/110/donwloading-and-installing-a-plugin
 
-## 2 - Upload the unziped Folder
+## 2 - Upload the unzipped folder
 
 Unzip the file and upload this to the plugin directory on your AVideo server. Usually the directory is `/var/www/html/AVideo/plugin/`.
 
