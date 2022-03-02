@@ -86,7 +86,13 @@ check the `disableSandbox` option
 
 ![image](https://user-images.githubusercontent.com/18009293/156451688-17bb7b67-5f3a-43bb-91ce-e6cd95f60ec7.png)
 
-## Payouts / Automatic withdraw
+## Enable the PayPal on the Wallet plugin
+
+Enable PayPal payment on the YPTWallet plugin parameters
+
+![image](https://user-images.githubusercontent.com/18009293/156451863-ae39a08a-cf84-41bc-bf03-32345c216e5b.png)
+
+## PayPal Payouts / Automatic withdrawl
 
 Payouts need to be enabled for the live environment. They work in the sandbox but until you actually go to the account status page and click on the link to enable it you will get the AUTHORIZATION_ERROR. It will ask you some questions. Answer them and get ready for them to email you back for a more complete description of how you are going to use their services. This can take a few days.
 
@@ -95,12 +101,5 @@ Make sure you check those options.
 ![image](https://user-images.githubusercontent.com/18009293/156456507-5715d2b2-57e7-4071-9ba8-cf0f164307a5.png)
 
 ![image](https://user-images.githubusercontent.com/18009293/156456541-649244db-ccaa-43a9-891e-02d45461214c.png)
-
-
-## Enable the PayPal on the Wallet plugin
-
-Enable PayPal payment on the YPTWallet plugin parameters
-
-![image](https://user-images.githubusercontent.com/18009293/156451863-ae39a08a-cf84-41bc-bf03-32345c216e5b.png)
 
 
