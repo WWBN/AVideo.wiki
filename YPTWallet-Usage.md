@@ -65,3 +65,28 @@ After enabling this you can setup up 8 different buttons, just go to My Account 
 * manualWithdrawFundsNotifyEmail = The email where we will notify the withdraw funds request;
 * manualWithdrawFundsTransferToUserId = The user ID that we will use to transfer funds in case a withdraw funds request is approved;
 
+# Enable PayPal on the wallet
+
+## PayPal API keys
+
+First, make sure you get the API keys from your PayPal and add them to the Plugin parameters
+
+![image](https://user-images.githubusercontent.com/18009293/156451511-4900297b-a3a2-4e7e-823d-6c77c258b6b8.png)
+
+> Go to the Paypal developer [Site here](https://developer.paypal.com/developer/applications) (you must have a Paypal account, of course)
+> Click on Create App on the right side of the page
+> Choose the name of your app and click Create App
+> Now you can see and manage everything including client ID and secret.
+> Payouts need to be enabled for the live environment. They work in the sandbox but until you actually go to the account status page and click on the link to enable it you will get the AUTHORIZATION_ERROR. It will ask you some questions. Answer them and get ready for them to email you back for a more complete description of how you are going to use their services. This can take a few days.
+
+If you got the live API keys (NOT the test/sandbox)
+
+check the `disableSandbox` option
+
+![image](https://user-images.githubusercontent.com/18009293/156451688-17bb7b67-5f3a-43bb-91ce-e6cd95f60ec7.png)
+
+Enable PayPal plugin on the wallet
+
+![image](https://user-images.githubusercontent.com/18009293/156451863-ae39a08a-cf84-41bc-bf03-32345c216e5b.png)
+
+
