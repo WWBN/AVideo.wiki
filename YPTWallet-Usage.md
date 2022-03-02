@@ -85,7 +85,9 @@ check the `disableSandbox` option
 
 ![image](https://user-images.githubusercontent.com/18009293/156451688-17bb7b67-5f3a-43bb-91ce-e6cd95f60ec7.png)
 
-Enable PayPal plugin on the wallet
+## Enable the PayPal on the Wallet plugin
+
+Enable PayPal payment on the YPTWallet plugin parameters
 
 ![image](https://user-images.githubusercontent.com/18009293/156451863-ae39a08a-cf84-41bc-bf03-32345c216e5b.png)
 
