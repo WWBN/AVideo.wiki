@@ -1,12 +1,26 @@
-With The Pay-per-view (PPV) plugin you can let your users purchase exclusively contents for a certain amount of time.
+With The Pay-per-view (PPV) plugin you can let your users purchase exclusive content for a certain amount of time.
 
 you can define the price and how long it will take to expire
+
+## Payment gateways
+
+## All payments go to the site owner
+
+PayPerView plugin works connected to the [Wallet](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage), so it supports Stripe, PayPal and any other payment gateway connected to the [Wallet plugin](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage). this means all payments made for a PPV will go directly to the site owner, and if you need to pay something to your users, they will need to request a withdrawal from the wallet balance, and you will manually pay them. (PayPal has an automatic withdrawal option)
+
+## Each user will receive their PPV payment directly (requires Stripe)
+
+But if you want the PPV payment to go directly to your users/publisher, it requires Stripe from all your users. each user will need to enter their stripe API key on their account
+
+To enable PPV payment to go directly to your users you must enable usersCanSetPPV
+
+https://github.com/WWBN/AVideo/wiki/PayPerView-Plugin#userscansetppv
 
 # The plugin options
 
 ### allowFreePlayWithAds
 
-You can have free videos and make money with ads, for this check the option allowFreePlayWithAds what means if you try to play a video with a PPV active, the video will play, but with ads. If the user wants to remove the add, he will need to purchase the PPV plan.
+You can have free videos and make money with ads, for this check the option allowFreePlayWithAds what means if you try to play a video with a PPV active, the video will play, but with ads. If the user wants to remove the ad, he will need to purchase the PPV plan.
 
 ### usersCanSetPPV
 
