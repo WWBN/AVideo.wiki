@@ -92,9 +92,11 @@ Enable PayPal payment on the YPTWallet plugin parameters
 
 ![image](https://user-images.githubusercontent.com/18009293/156451863-ae39a08a-cf84-41bc-bf03-32345c216e5b.png)
 
-## PayPal Payouts / Automatic withdrawl
+## PayPal Payouts / Automatic withdrawal
 
 Payouts need to be enabled for the live environment. They work in the sandbox but until you actually go to the [account status page](https://developer.paypal.com/developer/accountStatus) and click on the link to enable it you will get the AUTHORIZATION_ERROR. It will ask you some questions. Answer them and get ready for them to email you back for a more complete description of how you are going to use their services. This can take a few days.
+
+![image](https://user-images.githubusercontent.com/18009293/156457079-5df152b2-3fcb-4eb8-b0e6-032b1118204f.png)
 
 Make sure you check those options.
 
