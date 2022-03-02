@@ -79,6 +79,8 @@ First, make sure you get the API keys from your PayPal and add them to the Plugi
 > Now you can see and manage everything including client ID and secret.
 > Payouts need to be enabled for the live environment. They work in the sandbox but until you actually go to the account status page and click on the link to enable it you will get the AUTHORIZATION_ERROR. It will ask you some questions. Answer them and get ready for them to email you back for a more complete description of how you are going to use their services. This can take a few days.
 
+![chrome-capture (4)](https://user-images.githubusercontent.com/18009293/156456090-12b42707-1b8d-457c-859e-c64ec2bf8c37.gif)
+
 If you got the live API keys (NOT the test/sandbox)
 
 check the `disableSandbox` option
