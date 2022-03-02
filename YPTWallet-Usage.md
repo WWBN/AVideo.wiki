@@ -9,11 +9,11 @@ On every manual request, the specified email on the configuration will be notifi
 ## Add Funds
 This option is in case the site receives payment in other ways defined by the administrator. 
 
-In this case, when the user makes the payment he must notify by the site that the payment was made. so the administrator can approve or cancel the request.
+In this case, when the user makes the payment he must notify the site that the payment was made. so the administrator can approve or cancel the request.
 
 If the payment is approved, the credit is automatically added to the user's wallet.
 
-## Withdraw Funds
+## Withdrawl Funds
 When a user requests a withdrawal, the requested balance is automatically removed from the user wallet and the transaction will be pending on the user history.
 
 If the Admin sets this history log to Cancel the credit will be refunded to the user, otherwise, the credit goes to the admin wallet.
@@ -22,13 +22,13 @@ If the Admin sets this history log to Cancel the credit will be refunded to the 
 
 ## Donation from Wallet
 
-You can have a donation button for all your publishers (VOD or live) that will use the wallet balance. to enable this option you have to check the option `allowWalletDirectTransferDonation` on CustomizeUser plugin
+You can have a donation button for all your publishers (VOD or live) that will use the wallet balance. to enable this option you have to check the option `allowWalletDirectTransferDonation` on the CustomizeUser plugin
 
 ### Custom donation buttons
 
 You can allow your users to create custom donation buttons for their content. to enable this option check the option `UsersCanCustomizeWalletDirectTransferDonation` on CustomizeUser plugin
 
-After enabling this you can setup up to 8 different buttons, just go to My Account then click on the Donation Option tab
+After enabling this you can setup up 8 different buttons, just go to My Account then click on the Donation Option tab
 
 ![image](https://user-images.githubusercontent.com/18009293/155558437-3842a210-6064-491e-af44-b9e753a1a6c4.png)
 
@@ -51,7 +51,7 @@ After enabling this you can setup up to 8 different buttons, just go to My Accou
 * currency_symbol = "$";
 * addFundsOptions = an JSON array with the values options to add funds;
 * showWalletOnlyToAdmin = check this in case you want only admin to see the wallet on the top;
-* CryptoWalletName = Each user can add an Cryptocurrency wallet address, and that is the name we will label it;
+* CryptoWalletName = Each user can add a Cryptocurrency wallet address, and that is the name we will label it;
 * enableAutomaticAddFundsPage = Enable this in case you want to use PayPal;        
 * enableManualAddFundsPage = Enable this in case you want a manual add funds option (useful to use your own currency);        
 * manualAddFundsMenuTitle = The menu label;
