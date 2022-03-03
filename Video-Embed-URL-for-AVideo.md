@@ -29,7 +29,7 @@ there are some default values for the embed mode on the CustomizeAdvanced plugin
 You can also add some parameters to the URL to overwrite those values
 
 * autoplay = autoplay the video [1 = active, 0 = inactive]
-* controls = Show the control players [1 = show, 0 = not show, -1 = show only basic controls]
+* controls = Show the control players [1 = show, 0 = not show, -1 = show only basic controls, -2 = (show only basic controls + do not allow pause the video)]
 * loop = autoplay the video or not [1 = active, 0 = inactive]
 * mute = The video will start muted [1 = muted]
 * showinfo = Show the top bar with the video info (title, creator, etc) [1 = show, 0 = not show]
