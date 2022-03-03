@@ -42,11 +42,15 @@ Open a terminal or a console and write the following commands
 
 Go to your sites-available apache2 folder with:
 
-`cd /etc/apache2/sites-available/`
+````
+cd /etc/apache2/sites-available/
+````
 
 Open that new file (mysite.com.conf) with your best text editor or use:
 
-`sudo nano mysite.com.conf`
+````
+sudo nano mysite.com.conf
+````
 
 Copy and paste the text below into your mysite.com.conf file, do not forget to replace the mysite.com with your domain name
 
@@ -79,11 +83,15 @@ Copy and paste the text below into your mysite.com.conf file, do not forget to r
 
 Enable the site as follows:
 
-`sudo a2ensite mysite.com`
+````
+sudo a2ensite mysite.com
+````
 
 Restart your apache2 web server
 
-`sudo /etc/init.d/apache2 restart`
+````
+sudo /etc/init.d/apache2 restart
+````
 
 ## Install the SSL with lets encrypt
 
@@ -99,11 +107,15 @@ sudo ln -s /snap/bin/certbot /usr/bin/certbot
 
 Run this command and follow the steps
 
-`sudo certbot --apache --register-unsafely-without-email --redirect`
+````
+sudo certbot --apache --register-unsafely-without-email --redirect
+````
 
 ### Install the certbot for Nginx
 
-`sudo apt-get install python3-certbot-nginx -y`
+````
+sudo apt-get install python3-certbot-nginx -y
+````
 
 To make sure you have the correct nginx.conf and the correct directories run those commends
 
@@ -115,7 +127,9 @@ sudo mv /etc/nginx/nginx.conf /etc/nginx/nginx.conf.old && sudo cp /usr/local/ng
 
 ### Install the SSL for Nginx
 
-`sudo certbot --nginx --nginx-server-root /usr/local/nginx/conf --no-redirect`
+````
+sudo certbot --nginx --nginx-server-root /usr/local/nginx/conf --no-redirect
+````
 
 ### Replace the port number on the nginx.conf 
 
