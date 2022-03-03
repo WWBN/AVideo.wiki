@@ -39,3 +39,7 @@ mute = The video will start muted [1 = muted]
 showinfo = Show the top bar with the video info (title, creator, etc) [1 = show, 0 = not show]
 
 t = Time in seconds which the video will start [Integer with number of seconds]
+
+# Regular video URL inside an HTML IFrame
+
+This is not the correct way to use embeded videos. and we will automatically convert the youtube mode video into an embed video.
