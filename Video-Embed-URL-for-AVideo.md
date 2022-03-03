@@ -16,7 +16,7 @@ OR
 
 The embed URL allows you to customize some parameters.
 
-I.E.: https://tutorials.avideo.com/videoEmbed/78/welcome-to-avideo-platform?showinfo=1&autoplay=a&controls=0&loop=1&mute=1&t=15
+I.E.: https://tutorials.avideo.com/videoEmbed/78/welcome-to-avideo-platform?showinfo=0&autoplay=a&controls=1&loop=1&mute=1&t=15
 
 ### Default parameters
 
