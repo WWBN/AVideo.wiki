@@ -16,6 +16,8 @@ OR
 
 The embed URL allows you to customize some parameters.
 
+I.E.: https://tutorials.avideo.com/videoEmbed/78/welcome-to-avideo-platform?showinfo=1&autoplay=a&controls=0&loop=1&mute=1&t=15
+
 ### Default parameters
 
 there are some default values for the embed mode on the CustomizeAdvanced plugin.
