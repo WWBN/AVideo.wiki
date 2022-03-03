@@ -2,7 +2,7 @@
 
 ## Help on the installation
 
-### If for any reason you need help to set up the AVideo Platform app or the server, feel free to ask us for help, you can hire us to do it for you:
+### Feel free to ask us for help, you can hire us to do it for you:
 ### https://youphp.tube/marketplace/?tab=services
 
 ## Install Streamer + Encoder + Live (Nginx RTMP)
