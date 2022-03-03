@@ -29,6 +29,8 @@ or, if none of them work
     ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'NEWPASSWORD';
 
 Replace NEWPASSWORD with your password.
+
+Source and more info are [here](https://linuxconfig.org/how-to-reset-root-mysql-password-on-ubuntu-18-04-bionic-beaver-linux), maybe also [Issue 796](https://github.com/WWBN/AVideo/issues/796) can help you.
     
 ## Apache Virtual Host
 
@@ -126,16 +128,6 @@ sudo sed -i 's/listen 443 ssl/listen 8443 ssl/g' /usr/local/nginx/conf/nginx.con
 ````
 sudo /usr/local/nginx/sbin/nginx -s stop && sleep 1 && sudo /usr/local/nginx/sbin/nginx
 ````
-
-## Apache XSendFIle
-
-
-The Apache XSendFIle is required to play your videos.
-
-To install it please use [this tutorial](https://github.com/WWBN/AVideo/wiki/Install-Apache-XSendFIle)
-
-
-Source and more info are [here](https://linuxconfig.org/how-to-reset-root-mysql-password-on-ubuntu-18-04-bionic-beaver-linux), maybe also [Issue 796](https://github.com/WWBN/AVideo/issues/796) can help you.
 
 
 ## Open the site on the browser
