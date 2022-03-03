@@ -119,12 +119,12 @@ sudo mv /etc/nginx/nginx.conf /etc/nginx/nginx.conf.old && sudo cp /usr/local/ng
 
 ````
 sudo sed -i 's/listen 443 ssl/listen 8443 ssl/g' /usr/local/nginx/conf/nginx.conf 
-sudo /usr/local/nginx/sbin/nginx -s stop && sleep 1 && sudo /usr/local/nginx/sbin/nginx
 ````
-then restart Nginx
+
+### Restart Nginx
 
 ````
-sudo certbot --nginx --nginx-server-root /usr/local/nginx/conf --no-redirect
+sudo /usr/local/nginx/sbin/nginx -s stop && sleep 1 && sudo /usr/local/nginx/sbin/nginx
 ````
 
 ## Apache XSendFIle
