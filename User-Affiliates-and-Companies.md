@@ -63,6 +63,8 @@ When you schedule a Livestream you can now direct it to a specific company, once
 
 # Saving recorder live stream
 
+If the live was scheduled to a specific company, and it was set to be recorded, when it ends will be directly saved on the company videos inventory
+
 # Cancel Agreement
 
 Any of the parts can cancel the agreement. they only need to click on the cancel button on their Affiliation tab
