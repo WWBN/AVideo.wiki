@@ -51,9 +51,23 @@ the company will be able to transfer the ownership to him, or even transfer to a
 
 ![chrome-capture (3)](https://user-images.githubusercontent.com/18009293/157468101-c1f700eb-42ec-4cdb-bbde-9d20cf2be2f2.gif)
 
+# Publishing Livestreams
+
+When you schedule a Livestream you can now direct it to a specific company, once you do that the live will looks like comes from this user
+
+![image](https://user-images.githubusercontent.com/18009293/157468652-16b8b732-52ee-44d9-878d-8c1d5b190e5f.png)
+
+
+![image](https://user-images.githubusercontent.com/18009293/157469225-9452afed-5cb9-4985-be7c-4e79fbd17469.png)
+
+
+# Saving recorder live stream
+
 # Cancel Agreement
 
 Any of the parts can cancel the agreement. they only need to click on the cancel button on their Affiliation tab
+
+
 
 ![image](https://user-images.githubusercontent.com/18009293/157468201-1c9f1ced-3969-4a67-b8f3-ae0ede3a5559.png)
 
