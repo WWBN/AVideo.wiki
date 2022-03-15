@@ -27,6 +27,8 @@ Also you can add custom tags on the Configuration menu.
 
 To add your tags go to Left Top Menu-> **Site Configurations** -> **Script Code** (Tab) -> **Head Code** 
 
+more details [here](https://github.com/WWBN/AVideo/wiki/Site-Design-and-Templates#add-a-custom-css-or-javascript)
+
 You can add your head codes on that space. below you can find some usable tags that you may want to use.
 
 ### Examples
