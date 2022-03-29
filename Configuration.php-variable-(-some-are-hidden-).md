@@ -54,4 +54,4 @@ _On this page , we will update and save this all known variable that any user co
 
 `$global['ignoreAllCache'] = {0-1};` _it will ignore all cache
 
-`$global['ob_start_callback'] = An optional callback function for ob_start, set it = false will disable the default ob_gzhandler callback; https://www.php.net/manual/en/function.ob-start.php
+`$global['ob_start_callback'] = {false or a String}` __An optional callback function for ob_start, set it = false will disable the default ob_gzhandler callback; https://www.php.net/manual/en/function.ob-start.php
