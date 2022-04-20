@@ -15,10 +15,10 @@ or in your virtual hosts
 
 Edit the file and add this
 
-    <Directory /var/www/html/YouPHPTube/>
+    <Directory /var/www/html/AVideo/>
         Options Indexes FollowSymLinks
         XSendFile on
-        XSendFilePath /var/www/html/YouPHPTube/
+        XSendFilePath /var/www/html/AVideo/
         AllowOverride All
         Require all granted
         Order Allow,Deny
