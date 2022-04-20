@@ -1,8 +1,8 @@
 With our CDN we will provide you with a highly distributed platform of servers that helps minimize delays in loading web page content by reducing the physical distance between the server and the user. This helps users around the world view the same high-quality content without slow loading times
 
-Our CDN will give you the best performance in your live streams, in your on-demand videos and also in your static files (JS, CSS, Images, etc). 
+Our CDN will give you the best performance in your live streams, in your on-demand videos, and also in your static files (JS, CSS, Images, etc). 
 
-In addition, our CDN will drastically reduce the latency of your videos and you will no longer have to worry about using bandwidth
+In addition, our CDN will drastically reduce the latency of your videos and you will no longer have to worry about your server's and customer's bandwidth (For best results, also use the [VideoHLS](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin) + [CDN Storage](https://github.com/WWBN/AVideo/wiki/CDN-Storage))
 
 To be able to use our CDN you will need an account on our [marketplace site](https://youphp.tube/marketplace/). 
 
