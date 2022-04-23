@@ -7,7 +7,7 @@ AVideo Platform stores error and activities logs in `/your/path/to/AVideo/videos
 AVideo Encoder stores error and activities logs in `/your/path/to/AVideo/Encoder/videos/avideo.log`
 
 To monitor the responses and activities of the AVideo Platform service I use the following command:
-`tail -n 200 -f /var/www/AVideo/videos/avideo.log`
+`tail -n 200 -f /var/www/html/AVideo/videos/avideo.log`
 
 Sometimes it is also necessary to check the logs of your operating system, such as Apache error, Apache log, mail log, etc.
 
