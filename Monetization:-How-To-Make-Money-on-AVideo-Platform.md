@@ -4,16 +4,16 @@
 
 The default ads system is Google AdSense, but we also support different ads providers
 
-By default add your ad code on Sites configuration menu -> Script Code -> Google Ad Sense
+By default add your ad code on the Sites configuration menu -> Script Code -> Google Ad Sense
 
 The ads will appear on the top and on the right side of your videos list (Just Like YouTube)
 
 ## Video Ads
 
-Some companies also provide VAST/VPAID ads system. that is what we use to display ads on our videos
+Some companies also provide VAST/VPAID ads system. which is what we use to display ads on our videos
 with this, you can set up video ads to appear while your users are watching your content for this you will need [GoogleAds_IMA](https://github.com/WWBN/AVideo/wiki/Plugin:-GoogleAds_IMA---Videos-Ads-on-your-page).
 
-In case you do not want to use a third party company to provide you video ads you can use your own videos as video ads, with [AD_Server Plugin](https://github.com/WWBN/AVideo/wiki/Ad-Server-Plugin)
+In case you do not want to use a third-party company to provide you with video ads you can use your own videos as video ads, with [AD_Server Plugin](https://github.com/WWBN/AVideo/wiki/Ad-Server-Plugin)
 
 
 ## Video Overlay Ads
@@ -30,9 +30,9 @@ Learn more about advertisement [here](https://github.com/WWBN/AVideo/wiki/YouPHP
 
 You probably already know you can use AVideo Platform to delivery free content. but you also can use it to provide paid content.
 
-For example, we have paid content in our Flix style site https://flix.avideo.com/
+For example, we have paid content on our Flix style site https://flix.avideo.com/
 
-For now, we offer you 2 ways to delivery paid contents to your users 
+For now, we offer you 2 ways to delivery paid content to your users 
 
 ## 1 - Subscription
 
@@ -51,7 +51,7 @@ For now, we offer you 2 ways to delivery paid contents to your users
 ## Reward per view
 
 Users that publish videos on your website can be rewarded based on the number of views.
-We make our best to avoid fake views or views farms, check [here how the views count works](https://github.com/WWBN?AVideo/wiki/How-Video-Count-Works)
+We make our best to avoid fake views or views farms, check [here how the views count works](https://github.com/WWBN/AVideo/wiki/How-Video-Count-Works)
 
 
 ### Required plugins
@@ -74,7 +74,7 @@ Then inside each user profile, you will see a field called **Donation Link**, yo
 
 ![image](https://user-images.githubusercontent.com/18009293/130230239-a7a5749e-ecd5-4ee4-8bf2-6383e70d2094.png)
 
-> Look how Josh did with his donation page, he added this link into his donation button https://mytipjar.org/SeekingTheTruth
+> Look how Josh did with his donation page, he added this link to his donation button https://mytipjar.org/SeekingTheTruth
 
 The user donation link will appear on their videos when someone is watching and also will appear on the Chat2 plugin when you are in his channel or video.
 
