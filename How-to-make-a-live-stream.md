@@ -6,7 +6,7 @@ On a basic level, they take your video (for example your camera or a pre-recorde
 
 # From PC
 
-The best free way to make live stream we recommend you to download the [OBS Studio](https://obsproject.com/). OBS is a free and open-source software for video recording and live streaming available for Windows, Mac, or Linux.
+The best free way to make a live stream we recommend you to download the [OBS Studio](https://obsproject.com/). OBS is a free and open-source software for video recording and live streaming available for Windows, Mac, or Linux.
 
 ### More RTMP Publishers:
 
@@ -24,7 +24,9 @@ We have an "old" [video](https://tutorials.avideo.com/video/9/youphptube-video-s
 
 # From Mobile
 
-You can use our mobile APPs to directly stream into your site 
+You can use our mobile APPs to directly stream into your site using our meet app
+
+if you will use the public meet server, make sure you are aware of [the limits](https://github.com/WWBN/AVideo/wiki/Meet-Plugin#limits)
 
 ![image](https://user-images.githubusercontent.com/18009293/99398614-68633d00-28c3-11eb-968f-a7aa8019b519.png)
 
@@ -32,7 +34,7 @@ You can use our mobile APPs to directly stream into your site
 
 > If you are the only one connected on the Meet, only your camera will appear on the Livestream
 
-The advantage of this is because your users will not need to copy and paste the URL and keys to make a live stream. once you log in you just click on the camera button and enjoy.
+The advantage of this is that your users will not need to copy and paste the URL and keys to make a live stream. once you log in you just click on the camera button and enjoy.
 
 you can also purchase your White label APP [here](https://youphp.tube/mobile/)
 
