@@ -1,5 +1,5 @@
 
-Thanks to global replication across 4 continents, Edge Storage offers up to 5X faster download speeds and latencies compared to traditional cloud storage. Avoid bottlenecks and slow transfer speeds by keeping your files right next to your users.
+Thanks to global replication across 4 continents, Edge Storage offers up to 5X faster download speeds and latencies compared to traditional cloud storage. Avoid bottlenecks and slow transfer speeds by keeping your files next to your users.
 
 CDN Storage will automatically replicate your files around the world for the lowest possible latency and highest possible throughput, no matter where your users are.
 
@@ -41,19 +41,19 @@ The Storage and CDN configuration should be automatic and intuitive but if you n
 
 To enable the Storage, first, you need to click on the Storage button under your pullzone tab and follow the steps below
 
-### 1. Add a Main Storage Region
+### 1. Add the Main Storage Region
 
 This will be the central storage region for your data. Uploads will be done through this region. usually, the best option is the closest region to your server. but it is not mandatory, you can choose any region you want.
 
 ### 2. Choose if you want a GEO Replication
 
-If enabled, your data will automatically be replicated into the selected regions and delivered from the closest region to the CDN PoP. This will greatly increase data reliability and performance for uncached requests in each region. Replication zones cannot be removed once the zone has been created.
+If enabled, your data will automatically be replicated into the selected regions and delivered from the closest region to the CDN PoP. This will significantly increase data reliability and performance for uncached requests in each region. Replication zones cannot be removed once the zone has been created.
 
 ![chrome-capture-2022-4-17](https://user-images.githubusercontent.com/18009293/168800418-47781b06-f10e-4694-a255-233c098eed0f.gif)
 
 ### 3. AVideo Plugin configuration
 
-Make sure you have the enable_storage option checked on your CDN plugin, and also your storage plugins are filled
+Make sure you have the enable_storage option checked on your CDN plugin, and also that your storage plugins are filled
 
 in case you have some of these credentials empty, click on the save button again on the step #1
 
@@ -73,7 +73,7 @@ To try to explain it better we made some tests using MP4 and HLS files, the vide
 
 ### HLS transfer example
 
-| Total File | Total Size | How long takes | Average Upload speed |
+| Total File | Total Size | How long it takes | Average Upload speed |
 | --- | --- | --- | --- |
 | 2722 | 6.98GB | 00:16:38 | 7.16MBps |
 | 3037 | 7.84GB | 00:21:28 | 6.23MBps |
@@ -85,7 +85,7 @@ To try to explain it better we made some tests using MP4 and HLS files, the vide
 
 ### MP4 transfer example
 
-The transfer is about 6 times faster then HLS transfer
+The transfer is about 6 times faster than the HLS transfer
 
 | Total File | Total Size | How long takes | Average Upload speed |
 | --- | --- | --- | --- |
