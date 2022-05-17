@@ -1,4 +1,6 @@
 
+Thanks to global replication across 4 continents, Edge Storage offers up to 5X faster download speeds and latencies compared to traditional cloud storage. Avoid bottlenecks and slow transfer speeds by keeping your files right next to your users.
+
 CDN Storage will automatically replicate your files around the world for the lowest possible latency and highest possible throughput, no matter where your users are.
 
 To enable your CDN Storage you first will need to signup to our [CDN](https://github.com/WWBN/AVideo/wiki/CDN-Plugin) and create an account on [marketplace site](https://youphp.tube/marketplace/). 
@@ -34,6 +36,29 @@ Our prices are very clear and there is no upload or other hidden charges.
 To start using CDN storage you will need to create an account on our [marketplace](https://youphp.tube/marketplace/) and add a minimum credit of 10 USD and make sure you enable your CDN plugin. 
 
 The Storage and CDN configuration should be automatic and intuitive but if you need any help to configure CDN storage into your streamer we offer free support for this configuration service, just email us at developer@youphptube.com with your marketplace user# and your streamer site domain.
+
+## Add the Storage
+
+To enable the Storage, first, you need to click on the Storage button under your pullzone tab and follow the steps below
+
+### 1. Add a Main Storage Region
+
+This will be the central storage region for your data. Uploads will be done through this region. usually, the best option is the closest region to your server. but it is not mandatory, you can choose any region you want.
+
+### 2. Choose if you want a GEO Replication
+
+If enabled, your data will automatically be replicated into the selected regions and delivered from the closest region to the CDN PoP. This will greatly increase data reliability and performance for uncached requests in each region. Replication zones cannot be removed once the zone has been created.
+
+![chrome-capture-2022-4-17](https://user-images.githubusercontent.com/18009293/168800418-47781b06-f10e-4694-a255-233c098eed0f.gif)
+
+### 3. AVideo Plugin configuration
+
+Make sure you have the enable_storage option checked on your CDN plugin, and also your storage plugins are filled
+
+in case you have some of these credentials empty, click on the save button again on the step #1
+
+![image](https://user-images.githubusercontent.com/18009293/168801186-7aa758c7-46f2-4702-8682-6631103fa8e8.png)
+
 
 # How is the transfer
 
