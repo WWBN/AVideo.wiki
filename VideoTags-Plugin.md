@@ -5,3 +5,6 @@ To use this plug-in, you first need to create the type of tags. To create the ty
 Each type you create will appear in your video manager when you are editing the video. To add a tag, just type something in the Tag type box and hit "Enter"
 
 On the main page where you see the tags, click on one of them to filter all videos with the same tag.
+
+![chrome-capture-2022-5-8](https://user-images.githubusercontent.com/18009293/172648411-94215b74-f92d-448c-b335-35919c251e23.gif)
+
