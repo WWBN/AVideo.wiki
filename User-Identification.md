@@ -12,7 +12,7 @@ Currently, the identification will follow the following priority, moving to the 
 1. User's email
 1. Username (the same one used to log in)
 1. Channel name
-1. Unknown User
+1. Unknown User (if all above fail we will return this)
 
 # Hide some of the User Identification options
 
