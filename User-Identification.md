@@ -8,9 +8,9 @@ whenever your user posts something, such as a comment, a new video, a chat messa
 
 Currently, the identification will follow the following priority, moving to the next option if the previous priority is empty.
 
-1. Real user name (the name field on the user´s profile, different from login username)
-1. User email
-1. User name (the same one used to log in)
+1. Real user's name (the name field on the user´s profile, different from login username)
+1. User's email
+1. Username (the same one used to log in)
 1. Channel name
 1. Unknown User
 
