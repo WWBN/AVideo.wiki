@@ -1,5 +1,7 @@
 We built a tool that is capable of importing videos from one AVideo Channel to another, even on different sites/domains. this tool can be useful in situations where you want to migrate content. but it is important to point out that the links and primary keys (videos_id) will not be the same as the original site.
 
+the file can be found here https://github.com/WWBN/AVideo/blob/master/install/importChannel.php
+
 This script will import all videos from a specific channel to a specific user account using the API (so the API MUST be enabled on the source site channel).
 The final result will depend on the video type
 - MP4 or MP3 we will also download the video
