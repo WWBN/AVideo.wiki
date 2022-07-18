@@ -18,21 +18,6 @@ When a user requests a withdrawal, the requested balance is automatically remove
 
 If the Admin sets this history log to Cancel the credit will be refunded to the user, otherwise, the credit goes to the admin wallet.
 
-**IMPORTANT: We do not have the payment gateway withdrawal implemented yet. the withdrawal to PayPal or stripe is NOT automatic, you must do it manually.**
-
-## Donation from Wallet
-
-You can have a donation button for all your publishers (VOD or live) that will use the wallet balance. to enable this option you have to check the option `allowWalletDirectTransferDonation` on the CustomizeUser plugin
-
-### Custom donation buttons
-
-You can allow your users to create custom donation buttons for their content. to enable this option check the option `UsersCanCustomizeWalletDirectTransferDonation` on CustomizeUser plugin
-
-After enabling this you can setup up 8 different buttons, just go to My Account then click on the Donation Option tab
-
-![image](https://user-images.githubusercontent.com/18009293/155558437-3842a210-6064-491e-af44-b9e753a1a6c4.png)
-
-
 # Configuration Options
 
 * decimalPrecision = The decimal precision of the currency you will use on your site
