@@ -84,6 +84,22 @@ The user donation link will appear on their videos when someone is watching and 
 
 You can have a donation button for all your publishers (VOD or live) that will use the wallet balance. to enable this option you have to check the option `allowWalletDirectTransferDonation` on the CustomizeUser plugin
 
+![image](https://user-images.githubusercontent.com/18009293/179526553-b4efbcf6-5279-4db4-93db-69f01496eabd.png)
+
+### Add balance on the wallet
+
+To credit some balance in the website wallet it is necessary to follow the [plugin rules](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage)
+
+It is important to remember that when someone credits an amount to the wallet, using PayPal, Stripe, or any other means of payment, it involves some fees. for example, if someone credits 10 dollars in the wallet paying through PayPal, probably, after PayPal charges your commission, in your PayPal account you will only have something around 8 dollars., but the user who made the payment will have 10 dollars in the wallet from the website. Therefore, your withdrawal policy must provide for these fees, which must involve a reduction in fees + the site administrator's commission, if applicable.
+
+![image](https://user-images.githubusercontent.com/18009293/179529446-97f05cc4-4a9e-4bef-9c93-297ce09affaf.png)
+
+### Chat integration
+
+Whenever someone donates something from the wallet, we will send an automatic message to the chat
+
+![chrome-capture-2022-6-18 (2)](https://user-images.githubusercontent.com/18009293/179528568-2f01fa0c-c03f-40f3-9042-f5ea0cd181ff.gif)
+
 ### Custom donation buttons
 
 The idea here is that each user can define the values that will be donated in their chat as well as a button will appear in all their videos (publishers).
@@ -95,22 +111,3 @@ Your users to create custom donation buttons for their content. to enable this o
 After enabling this you can setup up 8 different buttons, just go to My Account then click on the Donation Option tab
 
 ![image](https://user-images.githubusercontent.com/18009293/155558437-3842a210-6064-491e-af44-b9e753a1a6c4.png)
-
-### Add balance on the wallet
-
-To credit some balance in the website wallet it is necessary to follow the [plugin rules](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage)
-
-It is important to remember that when someone credits an amount to the wallet, using PayPal, Stripe, or any other means of payment, it involves some fees. for example, if someone credits 10 dollars in the wallet paying through PayPal, probably, after PayPal charges your commission, in your PayPal account you will only have something around 8 dollars., but the user who made the payment will have 10 dollars in the wallet from the website. Therefore, your withdrawal policy must provide for these fees, which must involve a reduction in fees + the site administrator's commission, if applicable.
-
-![image](https://user-images.githubusercontent.com/18009293/179526553-b4efbcf6-5279-4db4-93db-69f01496eabd.png)
-
-![image](https://user-images.githubusercontent.com/18009293/179529446-97f05cc4-4a9e-4bef-9c93-297ce09affaf.png)
-
-### Chat integration
-
-Whenever someone donate something from the wallet, we will send an automatic message to the chat
-
-![image](https://user-images.githubusercontent.com/18009293/179528187-040ce4b3-c1c6-4c55-a22c-e6f320ad561f.png)
-
-![chrome-capture-2022-6-18 (2)](https://user-images.githubusercontent.com/18009293/179528568-2f01fa0c-c03f-40f3-9042-f5ea0cd181ff.gif)
-
