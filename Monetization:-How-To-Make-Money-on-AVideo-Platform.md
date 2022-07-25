@@ -24,7 +24,7 @@ The user will have a close button to hide the box
 ### Required plugins
 * [AD_Overlay ](https://github.com/WWBN/AVideo/wiki/AD_Overlay-Plugin) 
 
-Learn more about advertisement [here](https://github.com/WWBN/AVideo/wiki/YouPHPTube-Advertising)
+Learn more about advertisement [here](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-Advertising)
 
 # Paid Content
 
