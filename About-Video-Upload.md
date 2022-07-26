@@ -36,11 +36,13 @@ Or you can disable it and **select only the user** you want to let him upload, g
 
 # Information
 
-Always give preference to using the encoder.
+## Always give preference to using the encoder.
 
 With the encoder you will have different resolutions of the video, the initial image (poster) and animated GIF will be extracted automatically. in addition to the encoder, we will ensure that your MP4 file uses the correct codec.
 
-The direct upload of an MP4 file does not guarantee that you are using a codec compatible with the current browsers and you will only have the resolution sent from the file
+## Direct Upload
+
+The direct upload of an MP4 file does not guarantee that you are using a codec compatible with the current browsers and you will only have the resolution sent from the file, is very common to see direct uploaded files fail on some devices like mobile or in some browsers.
 
 ### Enable Direct File Upload
 
