@@ -1,4 +1,4 @@
-With this plugin you will be able to schedule and presell Live events.
+With this plugin, you will be able to schedule and presell Live events.
 
 
 ## Install and edit the plugin configurations
@@ -9,7 +9,7 @@ With this plugin you will be able to schedule and presell Live events.
 
 ![image](https://user-images.githubusercontent.com/18009293/99105615-9db91380-25c1-11eb-835f-1203da579343.png)
 
-## You (admin) can add a plan on the users Livestream
+## You (admin) can add a plan to the user's Livestream
 
 ![image](https://user-images.githubusercontent.com/18009293/99105868-0c966c80-25c2-11eb-9562-6506bea9e32a.png)
 
@@ -17,7 +17,7 @@ With this plugin you will be able to schedule and presell Live events.
 
 ![image](https://user-images.githubusercontent.com/18009293/99105851-043e3180-25c2-11eb-8202-fb0ad22440bc.png)
 
-# You can star sell the ticket now or in the future
+# You can start selling the ticket now or in the future
 
 ![image](https://user-images.githubusercontent.com/18009293/99106265-bd9d0700-25c2-11eb-88dd-b884453a8adb.png)
 
