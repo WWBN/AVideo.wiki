@@ -27,7 +27,7 @@ Change your **nginx.conf** file
 and then add those lines to your file 
 
     recorder video{
-        # record all manual; # Use this line if you want to use the controls
+        # record all; # Use this line if you NOT want to use the controls
         record all manual;
         record_path /var/www/tmp;
         record_notify on;
@@ -105,8 +105,8 @@ In case you are not sure, just leave this empty
 
 This URL will be used to validate all recording requests and will always return a JSON 
 
-1. If it is not legitm it will deny the record with error=true: `{"error":true,"msg":"error message"}`
-1. If the record request is legitm, it may respond error=false: `{"error":false,"msg":"message","recordLimit":3600,"username":"admin","password":"123"}`
+1. If it is not legitim it will deny the record with error=true: `{"error":true,"msg":"error message"}`
+1. If the record request is legit, it may respond error=false: `{"error":false,"msg":"message","recordLimit":3600,"username":"admin","password":"123"}`
 
 * **recordLimit:** it is the record time limit in seconds, so 3600 = 1 hour
 * **username:** that is the username that this live will be recorded to, so it will be the owner, this user will be created in case it does not exist
