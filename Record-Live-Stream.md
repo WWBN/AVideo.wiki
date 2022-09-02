@@ -126,19 +126,19 @@ The DVR feature is required to make the Moment work
 
 DVR is a feature that lets your viewers pause, rewind, and continue during the live stream. Once a viewer resumes playing, the live stream will continue from where they hit pause.
 
-#### How to configure
+### How to configure
 
-##### hls_playlist_length 
+#### hls_playlist_length 
 
 Make sure you have this option uncomment on the nginx.conf
 
 `hls_playlist_length 60m;`
 
-where 60m means you will have a 60 minute DVR saved on your server
+where 60m means you will have a 60-minute DVR saved on your server
 
-Usually you can edit nginx.conf with this command:` sudo nano /usr/local/nginx/conf/nginx.conf`
+Usually, you can edit nginx.conf with this command: `sudo nano /usr/local/nginx/conf/nginx.conf`
 
-##### hls_fragment 
+#### hls_fragment 
 
 HLS streaming is the process of creating small fragments (typically only a few seconds in length) 
 
@@ -146,7 +146,7 @@ You need to pay attention to the hls_fragment size, is recommended to keep it 4 
 
 hls_fragment 5s; the amount of time for each segment of your live stream (HLS)
 
-##### Plugin Save The moment Segments Count and Download The moment Segments Count
+#### Plugin Save The moment Segments Count and Download The moment Segments Count
 
 So if you want to set your Save/Download the moment to save the last 20 seconds of the live, you have to set the "Segments Count"=4, so when you click on the button you will save/download the number of segments defined in the option "***The moment Segments Count"
 
