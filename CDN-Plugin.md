@@ -37,11 +37,11 @@ When you enable it you will notice that your videos (VOD and live) will play bac
 
 ## Storage
 
-Think that is your Server hard drive
+Think that is your server's hard drive
 
 The more videos you encode and save, the more disk space you will need. 
 
-This will store remotely only your VOD video files. small files like the images, CSS, and JS will remain on your server (using the CDN).
+This will store remotely only your VOD video files. small files like the images, CSS, and JS will remain on your server (using the CDN). that means you will still need some disk space on your webserver
 
 CDN storage will let you have unlimited space to save your videos, It is basically an unlimited cloud storage on the CDN network, which makes a faster hit for the CDN cache.
 
