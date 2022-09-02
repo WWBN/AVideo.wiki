@@ -48,9 +48,10 @@ CDN storage will let you have unlimited space to save your videos, It is basical
 
 We also offer automatically replicate your files worldwide to minimize your latency and maximize throughput for your files. For every request. Everywhere.
 
-# Summary
+## Summary
 
-CDN cache does not depend on the storage, but the storage depends on the CDN cache. so if you have the Storage the Cache is required.
+CDN does not depend on the storage, but the storage depends on the CDN cache. so if you have the Storage the Cache is required.
+Using the CDN and the CDN storage does not replace the need for a web server
 
 
 
