@@ -113,3 +113,48 @@ This URL will be used to validate all recording requests and will always return 
 * **password:** only need in case the user does not exist, we will use this password as its default password
 
 This URL can also be replaced by your own custom validator.
+
+# Features
+
+## Download and Save the moment
+
+These two features work in a similar way, but when clicking on Download the user will download the video and when clicking on save, the video will be sent to the encoder and saved in the video library
+
+### DVR
+
+The DVR feature is required to make the Moment work
+
+DVR is a feature that lets your viewers pause, rewind, and continue during the live stream. Once a viewer resumes playing, the live stream will continue from where they hit pause.
+
+#### How to configure
+
+##### hls_playlist_length 
+
+Make sure you have this option uncomment on the nginx.conf
+
+`hls_playlist_length 60m;`
+
+where 60m means you will have a 60 minute DVR saved on your server
+
+Usually you can edit nginx.conf with this command:` sudo nano /usr/local/nginx/conf/nginx.conf`
+
+##### hls_fragment 
+
+HLS streaming is the process of creating small fragments (typically only a few seconds in length) 
+
+You need to pay attention to the hls_fragment size, is recommended to keep it 4 or 5 seconds only, this configuration also reflects in your latency, so 4 or 5 seconds are good enough.
+
+hls_fragment 5s; the amount of time for each segment of your live stream (HLS)
+
+##### Plugin Save The moment Segments Count and Download The moment Segments Count
+
+So if you want to set your Save/Download the moment to save the last 20 seconds of the live, you have to set the "Segments Count"=4, so when you click on the button you will save/download the number of segments defined in the option "***The moment Segments Count"
+
+for example, if you have the following configuration:
+
+hls_fragment 5s;
+Save The moment Segments Count (plugin configuration) = 4
+
+When you click on the Save button we will convert the last 4 segments (5 seconds each) of your live stream into a single 20 seconds MP4 file, so (4x5=20). this count is not always exact, but it comes to a value very close to 20 seconds.
+
+
