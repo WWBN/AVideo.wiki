@@ -33,7 +33,7 @@ It will be used for all your images, javascript files, CSS files, VOD files (MP4
 
 The goal of CDNs is to deliver content efficiently, and they act as a layer between the user and the server. This prevents all requests from going to the same server. The CDNs proxy servers distribute the requests spatially in relation to the end-user across the globe. We offer 80 Tbps and cache servers on a global network that spans 6 continents and 70 countries.
 
-When you enable it you will notice that your videos (VOD and live) will play back a lot faster than before, even when you have a high audience watching the same content. 
+When you enable it you will notice that your videos (VOD and live) will play back a lot faster than before, even when you have a high audience watching the same content at the same time. 
 
 ## Storage
 
