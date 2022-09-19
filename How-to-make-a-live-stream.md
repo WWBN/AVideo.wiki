@@ -54,3 +54,15 @@ You must provide the **Server URL** and the **Stream name/key**
 ![image](https://user-images.githubusercontent.com/18009293/96920406-7f10a280-1483-11eb-956e-2bb87430093b.png)
 
 Note: if you change your password you will also change the **Server URL** **p** parameter, so make sure you update the parameters in the app when you change the password
+
+
+# Permissions
+
+In order for your users to be able to do live streams, it is necessary that you give them the correct permissions. To add the permission to make a stream go to the user management panel and edit a user to add
+
+![image](https://user-images.githubusercontent.com/18009293/191079740-e5bc9289-64da-4fa0-8d17-3130e385ef82.png)
+
+If you want to give the stream permission, automatically, to every new user, you can do it on the customizeUser plugin
+
+![image](https://user-images.githubusercontent.com/18009293/191080083-29f9ca5e-8993-405a-9876-300d7fa476e0.png)
+
