@@ -4,20 +4,20 @@ We always recommend using LTS releases of Ubuntu. they are designed to be stable
 
 It is not impossible to install it on other Linux distributions or Windows, but we strongly recommend Ubuntu 20.04 without any kind of control panel if you want a more fluid installation, for example, do not install cPanel, Plesk, Webmin, VestaCP, etc. Please avoid Debian on Centos, unless you know exactly what you are doing.
 
-Our support is restricted only for Ubuntu without control panels.
+Our support is restricted only to Ubuntu without control panels.
 
 # Server Software Requirements
 
 In order for you to be able to run the AVideo Platform, there are certain tools that need to be installed on your server. Don't worry, they are all FREE. To have a look at the complete list of required tools, click the link below.
 
-- Ubuntu 16.04 or 18.04 or 20.04
-- PHP 7.3+
+- Ubuntu 20.04 or 22.04
+- PHP 8+
 - MySQL 5.0+
 - Apache web server 2.x (with mod_rewrite enabled)
 
 # Minimum Hardware requirements
 
-We recommend at least 4 GB ram (files up to 2GB), 4 CPU core, and 120 GB disk
+We recommend at least 4 GB ram (files up to 2GB), 4 CPU cores, and 120 GB disk
 
 ## Improve the hardware
 
@@ -42,15 +42,15 @@ For more details, please [read this](https://github.com/WWBN/AVideo/wiki/Live-Pl
 
 ## Adaptive Bitrates on Livestream
 
-But we also use the [Adaptive Bitrates on Livestream](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream), what will consume more of your CPU and less of your bandwidth. More simultaneous Livestream, more CPU will consume.
+But we also use the [Adaptive Bitrates on Livestream](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream), which will consume more of your CPU and less of your bandwidth. The more simultaneous Livestream, the more CPU will consume.
 
-But in my experience is, with the [Adaptive Bitrates on Livestream](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream) a 100 mbps Network can handle up to 100 simultaneous users. So a 1Gbps should handle 1000 Simultaneous users.
+But in my experience, with the [Adaptive Bitrates on Livestream](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream) a 100 Mbps Network can handle up to 100 simultaneous users. So 1Gbps should handle 1000 Simultaneous users.
 
-if you want details about how to improve your Live Stream try to ask it on https://github.com/arut/nginx-rtmp-module
+if you want details about how to improve your Live Stream try to ask it at https://github.com/arut/nginx-rtmp-module
 
 # How should the CPU be?
 
-The CPU is mainly used to encode VOD videos. The faster your processor is faster you will encode your videos. Also, you can have [multiple encoders](https://github.com/WWBN/AVideo-Encoder-Network/blob/master/README.md) on the same server or in a separated server (we recommend keeping them separated)
+The CPU is mainly used to encode VOD videos. The faster your processor is faster you will encode your videos. Also, you can have [multiple encoders](https://github.com/WWBN/AVideo-Encoder-Network/blob/master/README.md) on the same server or in a separate server (we recommend keeping them separated)
 
 We recommend at least 2 CPUs core
 
@@ -68,7 +68,7 @@ It is difficult to say exactly, but we can make some estimates. Your streamer an
 
 ### Why all of this?
 
-Any file you upload will be encoded in different resolutions depends on what resolution was the original file. For example, I made a test in the worst case as possible, I have uploaded a 4k file that was originally a 40 MB file (2 minutes of a 4k video), after encoding it is a bundle of 7 different resolutions **(2160p 4k, 1440p +FHD, 1080p FDH, 720p HD, 480p, 360p, 240 p)**. Also, to make sure we are using the most common case, we are expecting the encoder and the streamer are on the same server.
+Any file you upload will be encoded in different resolutions depending on what resolution was the original file. For example, I made a test in the worst case as possible, I have uploaded a 4k file that was originally a 40 MB file (2 minutes of a 4k video), and after encoding it is a bundle of 7 different resolutions **(2160p 4k, 1440p +FHD, 1080p FDH, 720p HD, 480p, 360p, 240 p)**. Also, to make sure we are using the most common case, we are expecting the encoder and the streamer are on the same server.
 
 If the encoder is on the same server as the streamer. and the encoder does not automatically delete the file, will stay in your encoder, and the streamer folder it will double your disk usage
 
@@ -96,10 +96,10 @@ If you want you can download it [here](http://4k.ypt.me/4K/Elecard_about_Tomsk_p
 
 ### Final File size on the streamer
 
-After generating all the 7 resolutions the final size of this 40 MB file was like this:
+After generating all 7 resolutions the final size of this 40 MB file was like this:
 
-* MP4 final size: 136 MB (3.4 times original file)
-* HLS final size: 235 MB (5.8 times original file)
+* MP4 final size: 136 MB (3.4 times the original file)
+* HLS final size: 235 MB (5.8 times the original file)
 
 ![image](https://user-images.githubusercontent.com/18009293/105722476-773e1f80-5f04-11eb-8f98-1fd0da6d75bb.png)
  
@@ -126,11 +126,11 @@ Of course, the file size consumed can be less than that if your file is not a 4K
 
 # What ports do I need to open?
 
-You will need ports 80, 8080, 443, 8443, 2053 and 1935 to make the default installation
+You will need ports 80, 8080, 443, 8443, 2053, and 1935 to make the default installation
 * 80 for apache HTTP
 * 443 for apache HTTPS
-* 8080 for nginx HTTP
-* 8443 for nginx HTTPS
+* 8080 for Nginx HTTP
+* 8443 for Nginx HTTPS
 * 2053 for Sockets
 * 1935 for RTMP connection
 
