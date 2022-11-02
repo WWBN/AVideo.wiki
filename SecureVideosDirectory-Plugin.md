@@ -8,7 +8,7 @@ Get 1-hour support on our [Services Site](https://www.youphptube.com/services#se
 # DIY
 
 ## What we use for that:
-1. Ubuntu 16
+1. Ubuntu 22.04
 1. Apache XSendFile
 1. SecureVideosDirectory Plugin
 
