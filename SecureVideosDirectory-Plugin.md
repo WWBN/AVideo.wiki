@@ -38,14 +38,6 @@ This is necessary for secure files and configuration assistant
         Allow from All
     </Directory>
 
-## Uncomment your .htaccess file
-
-    sudo nano /var/www/html/YouPHPTube/.htaccess
-
-    <IfModule mod_xsendfile.c>
-        RewriteRule    ^videos/([A-Za-z0-9-_.]+)$ view/xsendfile.php?file=$1    [NC,L]
-    </IfModule>
-
 # Restrict Embed Videos
 
 We can limit access to our video with embed contents, 
