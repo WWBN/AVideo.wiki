@@ -66,3 +66,62 @@ If you want to give the stream permission, automatically, to every new user, you
 
 ![image](https://user-images.githubusercontent.com/18009293/191080083-29f9ca5e-8993-405a-9876-300d7fa476e0.png)
 
+
+# Recommended Settings
+To ensure a successful broadcast, the live video must:
+
+## Include both audio and video data
+* Not exceed 8 hours
+* Utilize recommended settings as specified below (example: must be H264/AAC)
+* Not change settings mid-broadcast
+
+### Failure to meet these constraints can lead to:
+* Unexpected termination of stream
+* Lower quality for viewers
+* Unexpected behavior
+
+## Video Settings
+
+Key Frame Size — Recommended 2 seconds. Do not exceed 4 seconds.
+
+## Resolution and Bitrate —
+
+### 1080p @ 60 FPS
+Resolution: 1920x1080
+Video Bitrate Range: 4,500-9,000 Kbps
+
+### 1080p @ 30FPS
+Resolution: 1920x1080
+Video Bitrate Range: 3,000-6,000 Kbps
+
+### 720p @ 60 FPS
+Resolution: 1280x720
+Video Bitrate Range: 2,250-6,000 Kbps
+
+### 720p @ 30 FPS (Recommended)
+Resolution: 1280x720
+Video Bitrate Range: 1,500-4,000 Kbps
+
+### 480p @ 30 FPS
+Resolution: 854x480
+Video Bitrate Range: 600-2,000 Kbps
+
+### 360p
+Resolution: 640x360
+Video Bitrate Range: 400-1,000 Kbps
+
+## Protocol — RTMPS Streaming
+
+Pixel Aspect Ratio — Aim for 16:9; if you are too far from this ratio we may not be able to support your stream
+
+### Video Codec 
+
+* H.264, Level 4.1 for up to 1080p 30 FPS
+* H.264, Level 4.2 for 1080p 60 FPS
+
+### Audio Settings
+
+* Audio Codec — AAC low complexity
+* Sample Rate — 44.1kHz or 48kHz
+* Audio Bitrate — 128 kbps (preferred) to 256 kbps (do not exceed)
+* Channel Layout — Stereo
