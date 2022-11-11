@@ -55,7 +55,7 @@ Make sure to check the Meet limits here
 
 ![Image](https://user-images.githubusercontent.com/18009293/92112959-f51e5480-edc4-11ea-97b5-7c962b575a7f.png)
 
-### Limits
+### Limits (free/public servers)
 
 #### Maximum of participants on a meet (Default 30)
 
