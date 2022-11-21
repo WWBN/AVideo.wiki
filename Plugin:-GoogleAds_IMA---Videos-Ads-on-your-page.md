@@ -10,12 +10,11 @@ So to get the ads working ...
 1. Click Other products.
 1. Click Apply for AdSense for Video, and follow the steps in the interactive guide.
 
-After approval, Google will be issued with a unique publisher ID that you can use to request live video ads. You'll then be ready to start earning revenue through your video content.
+After approval, Google will be issued a unique publisher ID that you can use to request live video ads. You'll then be ready to start earning revenue through your video content.
 
 Make sure you use your unique publisher ID and remove all instances of the adtest=on parameter to ensure that everything operates properly
 
 If you need more information, follow this tutorial: https://support.google.com/adsense/answer/1705823
-
 
 # Can I use this plugin with other VAST companies?
 
@@ -26,6 +25,16 @@ Yes you can use any VAST company as your choice
 To play videos from any Video AD company you will need this plugin, it works with any VAST company
 
 Regarding companies, I found this list [this link](https://www.adglare.com/top-ad-server-list), maybe it helps
+
+# Users can set their own video Ads VAST URL
+
+If you enable this option on the plugin
+
+![image](https://user-images.githubusercontent.com/18009293/203067918-a744ab65-62ee-4895-ab4c-ccccce090271.png)
+
+Publishers will have a new tab on "My Account", on this new tab he will be able to add some custom VAST URLs
+
+![image](https://user-images.githubusercontent.com/18009293/203068022-52bb43bb-a7f6-41a2-a6e6-c3bb97ac01a8.png)
 
 # Macros
 
