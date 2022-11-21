@@ -1,6 +1,6 @@
-> Make sure you know all types ads possible on AVideo Platform, click [here](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-Advertising)
+> Make sure you know all types of ads possible on the AVideo Platform, click [here](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-Advertising)
 
-We create this plugin based on VMAP and VAST standards
+This plugin allows you to create advertisements using the videos in your libraries. We create this plugin based on VMAP and VAST standards
 
 ## VMAP (Video Multiple Ad Playlist)
 
@@ -13,6 +13,25 @@ VAST is a Video Ad Serving Template for structuring ad tags that serve ads to vi
 ## Why These Standards Are Important
 
 It is all about scalability. In order for publishers to serve ads across multiple platforms / devices with the video player of their choice, a common ground to build against is required. 
+
+# Requirements
+
+1. You necessarily need to use HTTPS.
+1. Campaigns can only contain videos that you host. embed videos do not work.
+
+# Limitations
+
+The Campaigns will only play on VOD videos, they do not work on live videos
+
+# Global Campaigns and  Campaign per user
+
+All the Campaigns are site-wide. Currently, we do not have a Campaigns per user, so only admins can create Campaigns 
+
+![chrome-capture-2022-10-21](https://user-images.githubusercontent.com/18009293/203062569-635aa1fa-7162-41fa-b83a-8bf6f2cc544c.gif)
+
+# Paid User
+
+By default, if you have a paid user (PPV or subscription) we will not show ads to him.
 
 # How to Use the plugin. 
 
