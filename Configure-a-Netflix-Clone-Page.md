@@ -8,7 +8,7 @@ On this site, you can subscribe (with real money on PayPal). this subscription w
 
 You can create new users as you want, and use real money ($1 or $2 Dollars) to subscribe.
 
-Also, there is a user that you can use to see how it works **user: test and pass: test**, this user has some balance in his wallet. you should be able to subscribe in any plan.
+Also, there is a user that you can use to see how it works **user: test and pass: test**, this user has some balance in his wallet. you should be able to subscribe to any plan.
 
 # What plugins did we use
 
