@@ -1,8 +1,8 @@
-This will guide you how to configure a Netflix site as we did here https://netflix.youphptube.com/.
+This will guide you on how to configure a Netflix site as we did here https://flix.avideo.com/.
 
 This is just a sample you can customize your site with colors and different plugins.
 
-On this site you can subscribe (with real money on PayPal). this subscription will allow you to watch our private videos. If you want to know how to configure it please read this https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Subscription-Plugin
+On this site, you can subscribe (with real money on PayPal). this subscription will allow you to watch our private videos. If you want to know how to configure it please read this https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Subscription-Plugin
 
 # Sample site test User
 
