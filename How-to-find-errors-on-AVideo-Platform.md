@@ -11,6 +11,10 @@ To monitor the responses and activities of the AVideo Platform service I use the
 
 Sometimes it is also necessary to check the logs of your operating system, such as Apache error, Apache log, mail log, etc.
 
+# VOD errors
+
+https://github.com/WWBN/AVideo/wiki/What-to-do-if-your-video-does-not-play
+
 # Live stream errors.
 
 For the live stream, you may find errors on the streamer log, which we described above how to check the log file. and also you may find errors on the Nginx log.
