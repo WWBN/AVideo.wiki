@@ -1,8 +1,19 @@
 
+When you have playback problems, you may see a message like this `The media playback was aborted or The media could not be loaded`
+
+
+## What can cause this?
+
+1. Browser issues
+1. Poor Internet connection
+1. Cached data in the system
+1. Uploaded file missing or corrupted
+
+# Resolving it
 
 the first step is to check the value of the src attribute of your <source> tag so that it displays the source code of your page where your video is.
 
-# The code should look like this
+## The code should look like this
 
 ````
    <div id="main-video" class="embed-responsive embed-responsive-16by9">
@@ -27,3 +38,11 @@ This means your video does not exist in your videos directory, double check dire
 * If you didn't use the encoder it's possible that your video doesn't have a codec compatible with your browser, [the use of the encoder is highly recommended](https://github.com/WWBN/AVideo/wiki/About-Video-Upload#always-give-preference-to-using-the-encoder).
 * Copy the URL of the video and paste it directly into your browser, and try to play directly to detect more errors.
 * Check the network tab of your [JS console](https://github.com/WWBN/AVideo/wiki/Using-Your-Browser-Console-to-Diagnose-JavaScript-Errors)
+
+## Check errors on the Streamer and Encoder log files
+
+Use this guide to help you find errors https://github.com/WWBN/AVideo/wiki/How-to-find-errors-on-AVideo-Platform
+
+# Open an issue on GitHub
+
+Open an issue and provide all the information and screenshots of the above tests.
