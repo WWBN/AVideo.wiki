@@ -1,35 +1,23 @@
-We build an application program interface (API) for AVideo, it is a set of routines, protocols, and tools for third-party applications.
+We build an application program interface (API) for AVideo, which is a set of routines, protocols, and tools for third-party applications.
 
 For example, we use our API plugin in our mobile application, which means you also can develop any other application using the same API
 
 1. First thing, make sure you enable your API plugin.
-2. We provide an Info button on this plugin, to help you understand the resources we have. To access this info you must be an admin. For example, the demo site API info is https://demo.avideo.com/plugin/API/info.php. We provide the API for the following resources
+2. We provide an Info button on this plugin, to help you understand the resources we have. To access this info you must be an admin. For example, the demo site API info is https://demo.avideo.com/plugin/API/info.php. 
 
-* category
-* video
-* likes
-* like
-* dislike
-* removelike
-* signIn
-* signUp
-* vmap
-* IP2Location
-* favorite
-* favorite
-* removeFavorite
+![chrome-capture-2023-1-8](https://user-images.githubusercontent.com/18009293/217550724-0aa59b4d-3f7d-46ad-abdb-eb1da0a80c79.gif)
 
 # Authentication
 
 Most of the resources require you to submit a user and password, so it can return the proper response.
 
-For example, to add a like, you will need also to provide what user is requesting it.
+For example, to add a like, you will need also to provide what the user is requesting it.
 
 you can provide an encoded or a raw password, The encodedPass parameter means you will send an encrypted password (Hash), the password hash is different per website, if you want to know what is a hash for a specific password you can use the encryptPass URL. On the demo site, the URL is the following:
 
 **https://demo.avideo.com/objects/encryptPass.json.php?pass=123**
 
-You will need to provide the password, so the raw password will be 123 and the hash will be returned in a Json response 
+You will need to provide the password, so the raw password will be 123 and the hash will be returned in a JSON response 
 
 
 So you have 2 options to submit a Like to a video:
@@ -40,7 +28,7 @@ So you have 2 options to submit a Like to a video:
 
 # Upload Video
 
-You can also submit videos from third parties apps to the Streamer, so the Streamer will manage all Security and permissions and send it to the encoder.
+You can also submit videos from third parties apps to the Streamer, so the Streamer will manage all Security and permissions and send them to the encoder.
 
 We prepare a guide to show you how to do it. https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications
 
