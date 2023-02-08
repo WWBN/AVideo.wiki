@@ -33,6 +33,9 @@ You can also submit videos from third parties apps to the Streamer, so the Strea
 We prepare a guide to show you how to do it. https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications
 
 # Sample API call video response
+
+The example below is the output for the call https://demo.avideo.com/plugin/API/get.json.php?APIName=video&catName=default&rowCount=1
+
 ````json
 {
     "error": false,
