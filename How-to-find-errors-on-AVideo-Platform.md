@@ -11,7 +11,7 @@ To monitor the responses and activities of the AVideo Platform service I use the
 
 Sometimes it is also necessary to check the logs of your operating system, such as Apache error, Apache log, mail log, etc.
 
-# VOD errors
+# If your video does not play
 
 https://github.com/WWBN/AVideo/wiki/What-to-do-if-your-video-does-not-play
 
