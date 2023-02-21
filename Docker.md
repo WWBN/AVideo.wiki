@@ -1,0 +1,87 @@
+Composer is a package manager for PHP which is used for dependency management in PHP. It simplifies the process of managing dependencies of PHP libraries and frameworks in your project. In this tutorial, we will learn how to work with Composer and set up its environment variables to manage your PHP dependencies.
+
+# What is included
+This will install AVideo, Encoder, and the live server
+
+# Requirements:
+
+Before proceeding with this tutorial, you will need to have the following:
+
+Docker
+Basic knowledge of Docker
+Basic knowledge of PHP
+Basic knowledge of the terminal
+Basic understanding of how to work with environmental variables
+
+# Environment variables:
+
+To create a .env file with the parameters you listed, follow these steps:
+
+Open a text editor (e.g. Notepad, Sublime Text, etc.).
+
+Copy and paste the following lines into the text editor:
+
+
+````
+SERVER_NAME=localhost
+SOCKET_PORT=2053
+HTTP_PORT=80
+HTTPS_PORT=443
+NGINX_RTMP_PORT=1935
+NGINX_HTTP_PORT=8080
+NGINX_HTTPS_PORT=8443
+DB_MYSQL_HOST=database
+DB_MYSQL_PORT=3306
+DB_MYSQL_NAME=avideo
+DB_MYSQL_USER=avideo
+DB_MYSQL_PASSWORD=avideo
+````
+
+Save the file with the name .env (Note that the file name starts with a period).
+
+# Change the localhost
+
+It is recommended to replace localhost with your own domain name in the SERVER_NAME variable in the .env file. This is because localhost refers to the local machine where the server is running, and it is not accessible from outside your own computer. If you want your website to be accessible from the internet, you need to use a domain name that points to your server's IP address.
+
+To replace localhost with your own domain name, simply edit the .env file and replace localhost with your domain name. For example:
+
+````
+SERVER_NAME=example.com
+````
+
+Make sure to use your actual domain name instead of example.com. This will make your website accessible from the internet via your domain name.
+
+# Possible Environment variables:
+
+Each parameter in the .env file corresponds to an environment variable used by the docker-compose file. Here is a brief description of each parameter:
+
+SOCKET_PORT: The port number used for the socket server. Defaults to 2053.
+HTTP_PORT: The port number used for HTTP traffic. Defaults to 80.
+HTTPS_PORT: The port number used for HTTPS traffic. Defaults to 443.
+NGINX_RTMP_PORT: The port number used for the RTMP server. Defaults to 1935.
+NGINX_HTTP_PORT: The port number used for the HTTP server. Defaults to 8080.
+NGINX_HTTPS_PORT: The port number used for the HTTPS server. Defaults to 8443.
+DB_MYSQL_HOST: The hostname or IP address of the MySQL database. Defaults to the database.
+DB_MYSQL_PORT: The port number used by the MySQL database. Defaults to 3306.
+DB_MYSQL_NAME: The name of the MySQL database. Defaults to avideo.
+DB_MYSQL_USER: The username used to connect to the MySQL database. Defaults to avideo.
+DB_MYSQL_PASSWORD: The password used to connect to the MySQL database. Defaults to avideo.
+SERVER_NAME: The hostname used for the server. Defaults to localhost.
+CREATE_TLS_CERTIFICATE: Specifies whether to create a TLS certificate or not. Defaults to yes.
+TLS_CERTIFICATE_FILE: The path to the TLS certificate file. Defaults to /etc/apache2/ssl/localhost.crt.
+TLS_CERTIFICATE_KEY: The path to the TLS certificate key. Defaults to /etc/apache2/ssl/localhost.key.
+CONTACT_EMAIL: The email address for the server administrator. Defaults to admin@localhost.
+SYSTEM_ADMIN_PASSWORD: The password for the system administrator. Defaults to password.
+WEBSITE_TITLE: The title of the website. Defaults to AVideo.
+MAIN_LANGUAGE: The main language used for the website. Defaults to en_US.
+
+These parameters are used by the docker-compose file to configure the containers and their associated services. By placing these parameters in a .env file, you can easily modify the environment variables used by the containers without modifying the docker-compose file directly.
+
+# Default Ports:
+
+2053: The port used for the socket server.
+80: The port used for HTTP traffic.
+443: The port used for HTTPS traffic.
+1935: The port used for the RTMP server.
+8080: The port used for the HTTP server.
+8443: The port used for the HTTPS server.
