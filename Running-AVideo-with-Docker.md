@@ -3,14 +3,6 @@ Docker is a containerization technology that allows you to run applications in c
 # What is included
 This will install AVideo, Encoder, and the live server
 
-# Prerequisites:
-
-Before you begin, make sure you have the following:
-
-* A server running Docker installed
-* A domain name and DNS records set up
-* An SSL certificate installed for your domain
-
 # Configuration
 
 ## Environment variables:
