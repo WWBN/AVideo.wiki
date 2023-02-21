@@ -1,10 +1,33 @@
-With this plug-in, we provide a way to tag and filter your videos.
+# Basic
 
-To use this plug-in, you first need to create the type of tags. To create the type of tags, click on the blue button on the plugins page, then this button will open a page where you can create and edit them. For example, you can create the type "Genere", "author" etc. Feel free to create as many types as you like
+This plugin allows you to tag and filter your videos, providing an easy way to organize them. To get started, create the types of tags you want to use by clicking on the blue button on the plugin page. This will take you to a page where you can create and edit tags, such as "Genre" or "Author". You can create as many types as you need.
 
-Each type you create will appear in your video manager when you are editing the video. To add a tag, just type something in the Tag type box and hit "Enter"
+Once you've created your tags, they will appear in your video manager when you edit a video. To add a tag, simply type it in the appropriate box and hit "Enter".
 
-On the main page where you see the tags, click on one of them to filter all videos with the same tag.
+To filter your videos by tag, go to the main page where you can see all your tags, and click on one of them. This will display all videos with the selected tag.
 
 ![chrome-capture-2022-5-8 (3)](https://user-images.githubusercontent.com/18009293/172649073-40c4ad5b-a60d-49c3-8b74-159bc718229f.gif)
 
+# SEO
+
+In addition to helping you organize your videos, tags can also improve your website's SEO. By including relevant tags on your videos, you make it easier for search engines to understand the content of your website and display it in relevant search results.
+
+When creating tags, it's important to use descriptive words and phrases that accurately reflect the content of your videos. Think about what keywords someone might use when searching for the type of content you're offering and include those in your tags.
+
+By using tags effectively, you can increase the visibility of your videos and attract more viewers to your website. So don't underestimate the power of tags for both organization and SEO purposes!
+
+# Playlists
+
+Tags can also automatically generate playlists based on the videos they're associated with. When you click on a tag, you'll be taken to a page that displays all the videos with that tag, organized from the most recent to the oldest.
+
+This feature can be particularly useful if you have a lot of videos on your website and want to make it easy for viewers to find related content. For example, if you have a cooking website, you could create tags for different types of cuisine, such as "Italian" or "Mexican". When a viewer clicks on one of these tags, they'll be taken to a playlist of all the videos associated with that tag, making it easy for them to find and watch all your Italian or Mexican recipe videos in one place.
+
+By using tags to create automatic playlists, you can provide a better user experience for your viewers and encourage them to spend more time on your website. Plus, it's another way to keep your content organized and easily accessible.
+
+# Subscriptions
+
+Another useful feature of tags is that users can subscribe to them, just like they would subscribe to a user's channel. When a user subscribes to a tag, they'll be notified whenever a new video with that tag is added to your website. This can help keep your viewers engaged and coming back for more content.
+
+Additionally, when a user subscribes to a tag, that tag will appear on their first page as a recommended video, alongside other videos that are similar to the tags they've subscribed to. This personalized experience can help your viewers discover new content that's relevant to their interests and keep them engaged with your website.
+
+Overall, allowing users to subscribe to tags can help increase engagement on your website and encourage viewers to explore more of your content. It's just one more way that tags can help improve the user experience on your website and keep your viewers coming back for more.
