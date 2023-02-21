@@ -80,6 +80,14 @@ These parameters are used by the docker-compose file to configure the containers
 
 ## Default Ports:
 
+You may want to change the default ports of a project for several reasons, such as:
+
+1. Avoiding conflicts with other applications: If you have other applications running on your machine that are using the same ports as the default ports of your project, you will need to change the default ports to avoid conflicts.
+1. Security reasons: Changing the default ports can also help increase the security of your application by making it harder for attackers to guess which ports are being used by your application. Some attackers may use port scanning techniques to identify open ports on a target machine, and changing the default ports can make it harder for them to identify the ports being used by your application.
+1. Compliance reasons: In some cases, you may need to change the default ports to comply with regulatory requirements or company policies. For example, your organization may have policies that require all web applications to use ports other than the default HTTP and HTTPS ports to reduce the risk of attacks.
+
+Overall, changing the default ports of your project can help avoid conflicts, increase security, and comply with regulatory requirements or company policies.
+
 2053: The port used for the socket server.
 80: The port used for HTTP traffic.
 443: The port used for HTTPS traffic.
