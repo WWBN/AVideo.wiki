@@ -1,17 +1,15 @@
-Composer is a package manager for PHP which is used for dependency management in PHP. It simplifies the process of managing dependencies of PHP libraries and frameworks in your project. In this tutorial, we will learn how to work with Composer and set up its environment variables to manage your PHP dependencies.
+Docker is a containerization technology that allows you to run applications in containers, which are lightweight, portable, and self-contained. In this tutorial, we will show you how to run AVideo using Docker.
 
 # What is included
 This will install AVideo, Encoder, and the live server
 
-# Requirements:
+# Prerequisites:
 
-Before proceeding with this tutorial, you will need to have the following:
+Before you begin, make sure you have the following:
 
-Docker
-Basic knowledge of Docker
-Basic knowledge of PHP
-Basic knowledge of the terminal
-Basic understanding of how to work with environmental variables
+* A server running Docker installed
+* A domain name and DNS records set up
+* An SSL certificate installed for your domain
 
 # Configuration
 
@@ -82,7 +80,7 @@ These parameters are used by the docker-compose file to configure the containers
 
 You may want to change the default ports of a project for several reasons, such as:
 
-1. Avoiding conflicts with other applications: If you have other applications running on your machine that are using the same ports as the default ports of your project, you will need to change the default ports to avoid conflicts.
+1. Avoid conflicts with other applications: If you have other applications running on your machine that are using the same ports as the default ports of your project, you will need to change the default ports to avoid conflicts.
 1. Security reasons: Changing the default ports can also help increase the security of your application by making it harder for attackers to guess which ports are being used by your application. Some attackers may use port scanning techniques to identify open ports on a target machine, and changing the default ports can make it harder for them to identify the ports being used by your application.
 1. Compliance reasons: In some cases, you may need to change the default ports to comply with regulatory requirements or company policies. For example, your organization may have policies that require all web applications to use ports other than the default HTTP and HTTPS ports to reduce the risk of attacks.
 
@@ -106,6 +104,21 @@ If you have any existing containers running from a previous run of docker-compos
 4. Once the containers are running, you should be able to access the AVideo application by navigating to the SERVER_NAME you specified in your .env file in your web browser.
 5. Note that running `docker-compose up` will start the containers in the foreground, so you'll need to keep the terminal window open while the containers are running. If you want to run the containers in the background (i.e., detached mode), you can add the -d flag to the `docker-compose up` command.
 
+# Start the AVideo container in detached mode
+
+````
+docker-compose up -d
+````
+This command will start the AVideo container in detached mode, which means it will run in the background. The container will also be automatically restarted if it crashes or the server reboots.
+
 For example, to start the containers in the background, you would run the command docker-compose up -d. To stop the containers running in the background, you can use the docker-compose stop command.
 
 Also, note that when you run docker-compose up, Docker Compose will read the values of the environment variables from your .env file and pass them to the containers as environment variables. So it's important to make sure that your .env file is correctly configured before you run docker-compose up.
+
+# Access AVideo
+
+Once the AVideo container is running, you can access it by visiting your domain in a web browser. If everything is set up correctly, you should see the AVideo login page.
+
+# Conclusion
+
+In this tutorial, you learned how to run AVideo using Docker. With Docker, you can easily deploy and manage AVideo on your server. If you encounter any issues, refer to the AVideo documentation or seek help from the AVideo community.
