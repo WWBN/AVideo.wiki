@@ -1,7 +1,8 @@
 Docker is a containerization technology that allows you to run applications in containers, which are lightweight, portable, and self-contained. In this tutorial, we will show you how to run AVideo using Docker.
 
 # What is included
-This will install AVideo, Encoder, and the live server
+
+AVideo, Encoder, and the live server will be installed, and the socket will be enabled as well.
 
 # Configuration
 
