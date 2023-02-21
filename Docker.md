@@ -13,14 +13,15 @@ Basic knowledge of PHP
 Basic knowledge of the terminal
 Basic understanding of how to work with environmental variables
 
-# Environment variables:
+# Configuration
+
+## Environment variables:
 
 To create a .env file with the parameters you listed, follow these steps:
 
 Open a text editor (e.g. Notepad, Sublime Text, etc.).
 
 Copy and paste the following lines into the text editor:
-
 
 ````
 SERVER_NAME=localhost
@@ -39,7 +40,7 @@ DB_MYSQL_PASSWORD=avideo
 
 Save the file with the name .env (Note that the file name starts with a period).
 
-# Change the localhost
+## Change the localhost
 
 It is recommended to replace localhost with your own domain name in the SERVER_NAME variable in the .env file. This is because localhost refers to the local machine where the server is running, and it is not accessible from outside your own computer. If you want your website to be accessible from the internet, you need to use a domain name that points to your server's IP address.
 
@@ -51,7 +52,7 @@ SERVER_NAME=example.com
 
 Make sure to use your actual domain name instead of example.com. This will make your website accessible from the internet via your domain name.
 
-# Possible Environment variables:
+## Possible Environment variables:
 
 Each parameter in the .env file corresponds to an environment variable used by the docker-compose file. Here is a brief description of each parameter:
 
@@ -77,7 +78,7 @@ MAIN_LANGUAGE: The main language used for the website. Defaults to en_US.
 
 These parameters are used by the docker-compose file to configure the containers and their associated services. By placing these parameters in a .env file, you can easily modify the environment variables used by the containers without modifying the docker-compose file directly.
 
-# Default Ports:
+## Default Ports:
 
 2053: The port used for the socket server.
 80: The port used for HTTP traffic.
@@ -85,3 +86,18 @@ These parameters are used by the docker-compose file to configure the containers
 1935: The port used for the RTMP server.
 8080: The port used for the HTTP server.
 8443: The port used for the HTTPS server.
+
+# Run the project
+
+To run this project, you should follow these steps:
+
+1. Open a terminal window and navigate to the directory where your AVideo directory is located.
+If you have any existing containers running from a previous run of docker-compose up, it's recommended to stop them first with the command docker-compose down.
+2. Run the `docker-compose up` command to start the containers defined in the docker-compose.yml file.
+3. Wait for the containers to start and for the services to become available. You should see the output in your terminal showing the status of the various containers and services as they start up.
+4. Once the containers are running, you should be able to access the AVideo application by navigating to the SERVER_NAME you specified in your .env file in your web browser.
+5. Note that running `docker-compose up` will start the containers in the foreground, so you'll need to keep the terminal window open while the containers are running. If you want to run the containers in the background (i.e., detached mode), you can add the -d flag to the `docker-compose up` command.
+
+For example, to start the containers in the background, you would run the command docker-compose up -d. To stop the containers running in the background, you can use the docker-compose stop command.
+
+Also, note that when you run docker-compose up, Docker Compose will read the values of the environment variables from your .env file and pass them to the containers as environment variables. So it's important to make sure that your .env file is correctly configured before you run docker-compose up.
