@@ -56,25 +56,25 @@ Make sure to use your actual domain name instead of example.com. This will make 
 
 Each parameter in the .env file corresponds to an environment variable used by the docker-compose file. Here is a brief description of each parameter:
 
-SOCKET_PORT: The port number used for the socket server. Defaults to 2053.
-HTTP_PORT: The port number used for HTTP traffic. Defaults to 80.
-HTTPS_PORT: The port number used for HTTPS traffic. Defaults to 443.
-NGINX_RTMP_PORT: The port number used for the RTMP server. Defaults to 1935.
-NGINX_HTTP_PORT: The port number used for the HTTP server. Defaults to 8080.
-NGINX_HTTPS_PORT: The port number used for the HTTPS server. Defaults to 8443.
-DB_MYSQL_HOST: The hostname or IP address of the MySQL database. Defaults to the database.
-DB_MYSQL_PORT: The port number used by the MySQL database. Defaults to 3306.
-DB_MYSQL_NAME: The name of the MySQL database. Defaults to avideo.
-DB_MYSQL_USER: The username used to connect to the MySQL database. Defaults to avideo.
-DB_MYSQL_PASSWORD: The password used to connect to the MySQL database. Defaults to avideo.
-SERVER_NAME: The hostname used for the server. Defaults to localhost.
-CREATE_TLS_CERTIFICATE: Specifies whether to create a TLS certificate or not. Defaults to yes.
-TLS_CERTIFICATE_FILE: The path to the TLS certificate file. Defaults to /etc/apache2/ssl/localhost.crt.
-TLS_CERTIFICATE_KEY: The path to the TLS certificate key. Defaults to /etc/apache2/ssl/localhost.key.
-CONTACT_EMAIL: The email address for the server administrator. Defaults to admin@localhost.
-SYSTEM_ADMIN_PASSWORD: The password for the system administrator. Defaults to password.
-WEBSITE_TITLE: The title of the website. Defaults to AVideo.
-MAIN_LANGUAGE: The main language used for the website. Defaults to en_US.
+* SOCKET_PORT: The port number used for the socket server. Defaults to 2053.
+* HTTP_PORT: The port number used for HTTP traffic. Defaults to 80.
+* HTTPS_PORT: The port number used for HTTPS traffic. Defaults to 443.
+* NGINX_RTMP_PORT: The port number used for the RTMP server. Defaults to 1935.
+* NGINX_HTTP_PORT: The port number used for the HTTP server. Defaults to 8080.
+* NGINX_HTTPS_PORT: The port number used for the HTTPS server. Defaults to 8443.
+* DB_MYSQL_HOST: The hostname or IP address of the MySQL database. Defaults to the database.
+* DB_MYSQL_PORT: The port number used by the MySQL database. Defaults to 3306.
+* DB_MYSQL_NAME: The name of the MySQL database. Defaults to avideo.
+* DB_MYSQL_USER: The username used to connect to the MySQL database. Defaults to avideo.
+* DB_MYSQL_PASSWORD: The password used to connect to the MySQL database. Defaults to avideo.
+* SERVER_NAME: The hostname used for the server. Defaults to localhost.
+* CREATE_TLS_CERTIFICATE: Specifies whether to create a TLS certificate or not. Defaults to yes.
+* TLS_CERTIFICATE_FILE: The path to the TLS certificate file. Defaults to /etc/apache2/ssl/localhost.crt.
+* TLS_CERTIFICATE_KEY: The path to the TLS certificate key. Defaults to /etc/apache2/ssl/localhost.key.
+* CONTACT_EMAIL: The email address for the server administrator. Defaults to admin@localhost.
+* SYSTEM_ADMIN_PASSWORD: The password for the system administrator. Defaults to password.
+* WEBSITE_TITLE: The title of the website. Defaults to AVideo.
+* MAIN_LANGUAGE: The main language used for the website. Defaults to en_US.
 
 These parameters are used by the docker-compose file to configure the containers and their associated services. By placing these parameters in a .env file, you can easily modify the environment variables used by the containers without modifying the docker-compose file directly.
 
