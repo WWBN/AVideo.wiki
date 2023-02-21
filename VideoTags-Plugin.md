@@ -31,3 +31,5 @@ Another useful feature of tags is that users can subscribe to them, just like th
 Additionally, when a user subscribes to a tag, that tag will appear on their first page as a recommended video, alongside other videos that are similar to the tags they've subscribed to. This personalized experience can help your viewers discover new content that's relevant to their interests and keep them engaged with your website.
 
 Overall, allowing users to subscribe to tags can help increase engagement on your website and encourage viewers to explore more of your content. It's just one more way that tags can help improve the user experience on your website and keep your viewers coming back for more.
+
+![image](https://user-images.githubusercontent.com/18009293/220410657-5e2ed78d-e8c7-4209-9ce0-939b2094408d.png)
