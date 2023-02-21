@@ -122,3 +122,9 @@ Once the AVideo container is running, you can access it by visiting your domain 
 # Conclusion
 
 In this tutorial, you learned how to run AVideo using Docker. With Docker, you can easily deploy and manage AVideo on your server. If you encounter any issues, refer to the AVideo documentation or seek help from the AVideo community.
+
+# TODO
+
+* Use multiple external encoders
+* User Encoder Network
+* Use multiple live servers
