@@ -8,32 +8,20 @@ This setup will install AVideo, Encoder, and the live server. AVideo and Encoder
 
 ## Environment variables:
 
+As part of the system setup, an env.example file will be provided. This file serves as a template for creating a customized .env file for the system. 
+
 To create a .env file with the parameters you listed, follow these steps:
 
-Open a text editor (e.g. Notepad, Sublime Text, etc.).
+1. Locate the env.example file in your system setup files.
+1. Open the env.example file in a text editor or IDE.
+1. Copy the entire contents of the env.example file.
+1. Create a new file named ".env" in the same directory as the env.example file.
+1. Paste the copied contents into the new `.env` file.
+1. Locate the SERVER_NAME variable in the `.env` file.
+1. Change the value of the SERVER_NAME variable to your domain name. This will be the domain name that you will use to deploy SSL with Let's Encrypt.
+1. Save the `.env` file.
 
-Copy and paste the following lines into the text editor:
-
-````
-SERVER_NAME=localhost
-SOCKET_PORT=2053
-HTTP_PORT=80
-HTTPS_PORT=443
-NGINX_RTMP_PORT=1935
-NGINX_HTTP_PORT=8080
-NGINX_HTTPS_PORT=8443
-DB_MYSQL_HOST=database
-DB_MYSQL_PORT=3306
-DB_MYSQL_NAME=avideo
-DB_MYSQL_USER=avideo
-DB_MYSQL_PASSWORD=avideo
-````
-
-Save the file with the name .env (Note that the file name starts with a period).
-
-## Change the localhost
-
-It is recommended to replace localhost with your own domain name in the SERVER_NAME variable in the .env file. This is because localhost refers to the local machine where the server is running, and it is not accessible from outside your own computer. If you want your website to be accessible from the internet, you need to use a domain name that points to your server's IP address.
+The SERVER_NAME variable is an important variable to set correctly, as it is used to specify the domain name that will be used for the SSL deployment. This is necessary for properly securing the system with Let's Encrypt and ensuring that the system can be accessed securely over HTTPS.
 
 To replace localhost with your own domain name, simply edit the .env file and replace localhost with your domain name. For example:
 
@@ -42,6 +30,8 @@ SERVER_NAME=example.com
 ````
 
 Make sure to use your actual domain name instead of example.com. This will make your website accessible from the internet via your domain name.
+
+By following these steps, you can create a customized `.env` file that is tailored to your specific environment and needs. This can help to ensure that the system is properly configured and optimized for your use case.
 
 ## Possible Environment variables:
 
