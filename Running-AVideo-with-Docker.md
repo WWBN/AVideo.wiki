@@ -2,13 +2,13 @@ Docker is a containerization technology that allows you to run applications in c
 
 # What is included
 
-This setup will install AVideo, Encoder, and the live server. AVideo and Encoder will share a Docker container, with their respective databases housed in separate MariaDB containers. The socket will be enabled, which can improve communication and performance, and crontabs will be installed to ensure scheduled tasks execute at the correct times. This optimized setup improves performance, reliability, and security while balancing practical needs.
+This setup will install AVideo and Encoder in a shared Docker container, with their respective databases housed in separate MariaDB containers. The socket will be enabled to improve communication and performance, and crontabs will be installed to ensure scheduled tasks execute at the correct times. Additionally, a separate Docker container will be created to host the live server. This optimized setup improves performance, reliability, and security while balancing practical needs.
 
 # Configuration
 
 ## Environment variables:
 
-As part of the system setup, an env.example file will be provided. This file serves as a template for creating a customized .env file for the system. 
+As part of the system setup, an `env.example` file will be provided. This file serves as a template for creating a customized .env file for the system. 
 
 To create a .env file with the parameters you listed, follow these steps:
 
