@@ -2,7 +2,7 @@ Docker is a containerization technology that allows you to run applications in c
 
 # What is included
 
-AVideo, Encoder, and the live server will be installed, and the socket will be enabled as well.
+This setup will install AVideo, Encoder, and the live server. AVideo and Encoder will share a Docker container, with their respective databases housed in separate MariaDB containers. The socket will be enabled, which can improve communication and performance, and crontabs will be installed to ensure scheduled tasks execute at the correct times. This optimized setup improves performance, reliability, and security while balancing practical needs.
 
 # Configuration
 
