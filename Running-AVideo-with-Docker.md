@@ -1,3 +1,6 @@
+
+### Docker vs Dedicated Server: Choosing the Right Option for Your Website
+
 Docker is great for small applications or those that don't require a lot of resources, as it allows for quick and easy deployment without dedicated hardware. However, for high-traffic websites that require maximum performance and scalability, a dedicated server with the application installed directly on it is a better option. With a dedicated server, you have full control over the hardware and resources of the server, allowing you to optimize the server configuration to meet the specific requirements of your website. Additionally, a dedicated server offers superior performance, scalability, and customization options compared to a Docker version of AVideo, making it the preferred choice for high-traffic websites.
 
 # What is included
