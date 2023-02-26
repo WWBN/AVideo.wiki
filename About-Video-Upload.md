@@ -31,7 +31,6 @@ Or you can disable it and **select only the user** you want to let him upload, g
 
 ![chrome-capture](https://user-images.githubusercontent.com/18009293/140518536-c6d8a928-40e0-48f6-83f5-fb8ad6903834.gif)
 
-
 # Information
 
 ## Always give preference to using the encoder.
@@ -51,8 +50,6 @@ If you are sure you want to directly upload your own MP4 files you can enable it
 # Resolutions
 
 ## Automatic resolutions (Default and Recommended)
-
-![image](https://user-images.githubusercontent.com/18009293/120319771-c41d7280-c2b7-11eb-886b-6e8767bed226.png)
 
 With the automatic HLS encoding activated, we will automatically convert the video to the following resolutions.
 
