@@ -1,5 +1,3 @@
-# How to Submit/Upload
-
 For this, you have 4 options
 
 1. Encode video and audio *
@@ -52,28 +50,16 @@ If you are sure you want to directly upload your own MP4 files you can enable it
 
 # Resolutions
 
-## Predefined resolutions
-
-That is the old way we encode our videos, all uploaded videos will be encoded in 3 resolutions defined on the encoder configuration, on the image below for example will always encode any video to 360p, 540p, and 720p
-
-![image](https://user-images.githubusercontent.com/18009293/120319139-0eeaba80-c2b7-11eb-8bb6-f642361230db.png)
-
-To enable this option you MUST uncheck the automatic options
-
-![image](https://user-images.githubusercontent.com/18009293/120319726-b536c000-c2b7-11eb-8196-ff221cf9a58c.png)
-
 ## Automatic resolutions (Default and Recommended)
-
-This is the newest way we use to encode your videos. It will automatically detect the source resolution and encode the videos to all selected resolutions on the configuration. 
 
 ![image](https://user-images.githubusercontent.com/18009293/120319771-c41d7280-c2b7-11eb-886b-6e8767bed226.png)
 
 With the automatic HLS encoding activated, we will automatically convert the video to the following resolutions.
 
-* 2160p
-* 1440p
-* 1080p
-* 720p
+* 2160p (4k)
+* 1440p (2k)
+* 1080p (FHD)
+* 720p (HD)
 * 540p
 * 480p
 * 360p
@@ -105,7 +91,7 @@ Just to be clear we cannot prevent screen capture.
 
 #### Storage
 
-Because the HLS format can generate thousands of small files the [storage](https://github.com/WWBN/AVideo/wiki/Storage-Options) type is limited only to Local and [YPTStorage](https://github.com/WWBN/AVideo-Storage)
+Because the HLS format can generate thousands of small files, the [storage](https://github.com/WWBN/AVideo/wiki/Storage-Options) type is limited to Local, [YPTStorage](https://github.com/WWBN/AVideo-Storage), and [CDN storage](https://github.com/WWBN/AVideo/wiki/CDN-Storage). It is recommended to use a storage option that supports the HLS format, as other storage types may not be able to handle the large number of files generated.
 
 # Know Problems
 
