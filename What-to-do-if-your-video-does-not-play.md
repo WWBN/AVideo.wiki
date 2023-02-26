@@ -1,19 +1,20 @@
+# Troubleshooting Playback Problems
 
-When you have playback problems, you may see a message like this `The media playback was aborted or The media could not be loaded`
+If you encounter issues with video playback, you may see an error message such as `The media playback was aborted` or `The media could not be loaded`. 
 
+## Possible Causes
 
-## What can cause this?
+Playback issues can be caused by several factors, including:
+1. Browser-related problems
+2. Poor Internet connection
+3. Cached data on the system
+4. Missing or corrupted uploaded files
 
-1. Browser issues
-1. Poor Internet connection
-1. Cached data in the system
-1. Uploaded file missing or corrupted
+# How to Resolve Playback Issues
 
-# Resolving it
+The first step in resolving playback issues is to check the `src` attribute of your `<source>` tag to ensure that it displays the correct source code of your page where your video is located.
 
-the first step is to check the value of the src attribute of your <source> tag so that it displays the source code of your page where your video is.
-
-## The code should look like this
+## Sample Code
 
 ````
    <div id="main-video" class="embed-responsive embed-responsive-16by9">
@@ -25,24 +26,24 @@ the first step is to check the value of the src attribute of your <source> tag s
    </div>
 ````
 
-## if your video doesn't have a source tag
+## Troubleshooting Videos Without Source Tag
 
-This means your video does not exist in your videos directory, double check directly in your server drive if that is the case
+If your video does not have a source tag, it means that the video file does not exist in your videos directory. Double-check your server drive to confirm. 
 
-* If your video is the embed type, you have to check with the place where you embed the video, we cannot guarantee your embedded video will work.
-* If your video is not embedded, most likely your video has not been copied/transferred correctly, so you have to check the time between the encoder and when the encoder finished and tried to copy it to the streamer.
+* If your video is an embed type, check with the place where you embed the video. Please note that we cannot guarantee your embedded video will work.
+* If your video is not embedded, it is likely that the video was not copied/transferred correctly. Check the time between the encoder and when the encoder finished and tried to copy it to the streamer.
 
-## If the video exists
+## Confirm Video Existence
 
-* Check if the video is HTTP or HTTPS, if your site is HTTPS, your video must also be HTTPS, otherwise, the video will not work
-* If you didn't use the encoder it's possible that your video doesn't have a codec compatible with your browser, [the use of the encoder is highly recommended](https://github.com/WWBN/AVideo/wiki/About-Video-Upload#always-give-preference-to-using-the-encoder).
-* Copy the URL of the video and paste it directly into your browser, and try to play directly to detect more errors.
-* Check the network tab of your [JS console](https://github.com/WWBN/AVideo/wiki/Using-Your-Browser-Console-to-Diagnose-JavaScript-Errors)
+* Check if the video is HTTP or HTTPS. If your site is HTTPS, the video must also be HTTPS, otherwise, the video will not work.
+* If you did not use the encoder, it is possible that your video does not have a codec compatible with your browser. We highly recommend using the encoder. 
+* Copy the URL of the video and paste it directly into your browser to detect more errors.
+* Check the network tab of your [JS console](https://github.com/WWBN/AVideo/wiki/Using-Your-Browser-Console-to-Diagnose-JavaScript-Errors).
 
-## Check errors on the Streamer and Encoder log files
+## Check Errors on the Streamer and Encoder Log Files
 
-Use this guide to help you find errors https://github.com/WWBN/AVideo/wiki/How-to-find-errors-on-AVideo-Platform
+To find errors related to streamer and encoder log files, use this guide: https://github.com/WWBN/AVideo/wiki/How-to-find-errors-on-AVideo-Platform
 
-# Open an issue on GitHub
+# How to Report the Issue
 
-Open an issue and provide all the information and screenshots of the above tests.
+If the issue persists, open an issue on GitHub and provide all the relevant information and screenshots from the tests conducted above.
