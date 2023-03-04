@@ -8,7 +8,7 @@ One of the easiest ways to create an ad is to use the built-in editor on the AVi
 
 1. Click on the Advertising Manager button at the top of the videos manager or on the Plugin button on the right side of the AD_Server plugin on the plugin manager.
 1. In the plugin configuration screen, scroll down to the "Create an Ad" section.
-1. Click on the "Use the editor" button.
+1. Click on the "Edit" button.
 1. Upload the images you want to use and customize the ad as needed.
 1. Save your changes.
 
