@@ -4,15 +4,17 @@ This plugin allows you to create advertisements using the videos in your librari
 
 ## VMAP (Video Multiple Ad Playlist)
 
-VMAP describes when an ad should be played.
+VMAP stands for Video Multiple Ad Playlist, which is a format for describing how and when ads should be played during a video. It is an XML-based format that is used to define ad breaks, or when a video should pause and display an advertisement. VMAP can be used to create complex advertising schedules, such as playing different ads for different regions or audiences.
 
 ## VAST (Video Ad Serving Template)
 
-VAST is a Video Ad Serving Template for structuring ad tags that serve ads to video players. Using an XML schema, VAST transfers important metadata about an ad from the ad server to a video player. 
+VAST stands for Video Ad Serving Template, which is a standard for structuring ad tags that serve ads to video players. VAST is also an XML-based format that includes metadata about an advertisement, such as the length of the ad, the video format, and the click-through URL. VAST is used by ad servers to communicate with video players and ensure that the ad is displayed correctly.
+
+In summary, VMAP is used to describe when ads should be played during a video, while VAST is used to structure the ads themselves and ensure they are displayed correctly.
 
 ## Why These Standards Are Important
 
-It is all about scalability. In order for publishers to serve ads across multiple platforms / devices with the video player of their choice, a common ground to build against is required. 
+It is all about scalability. In order for publishers to serve ads across multiple platforms/devices with the video player of their choice, a common ground to build against is required. 
 
 # Requirements
 
@@ -42,22 +44,22 @@ To have your ad videos playing will need to do two things
 1. Add videos on your campaign (MUST BE MP4 videos)
 
 ### Create a campaign
-Fill all the fields on the lest side and click on the Save button
+Fill all the fields on the left side and click on the Save button
 The **Max Prints** field when the ad reaches the number of views will no longer compete with the display ads queue
 
 ### Campaign List
-On the right side you can see a list of the campaigns and buttons to add videos, see a simple chart about the campaign progress, edit a campaign and delete the campaign respectively.
+On the right side, you can see a list of the campaigns and buttons to add videos, see a simple chart about the campaign progress, edit a campaign, and delete the campaign respectively.
 
 ### Add videos
-On the first field type a name of a video, and a list will pop up below, choose a video and fill the other fields and click on the green add Video button
+On the first field type a name of a video, and a list will pop up below, choose a video and fill in the other fields and click on the green add Video button
 
 the videos chosen here will randomly appear in your campaign
 
 ### Sample site
 
-You may already notice we have a plugin called AdsForJesus. This plugin automatically adds ads to your videos. this plugin is fed by this website https://videos.forjesus.tv/
+You may already noticed we have a plugin called AdsForJesus. This plugin automatically adds ads to your videos. this plugin is fed by this website https://videos.forjesus.tv/
 
-This is how the site plugin configuration look like
+This is how the site plugin configuration looks like
 
 ![chrome-capture (4)](https://user-images.githubusercontent.com/18009293/99834850-94d8bc80-2b42-11eb-89b8-4780aaac5bf8.gif)
 
@@ -73,7 +75,7 @@ This is how the site plugin configuration look like
 
 ### Frequency
 
-- showAdsOnEachVideoView: This defines how often advertisements will appear. For example, if it is set to 2, you will see ads each 2 videos, but if it is set to 1 you will see ads on every video.
+- showAdsOnEachVideoView: This defines how often advertisements will appear. For example, if it is set to 2, you will see ads every 2 videos, but if it is set to 1 you will see ads on every video.
 - showAdsOnRandomPositions: This will pick random positions to display the ads, but it will pick only the positions you have checked above. For example, if you want to have 2 random positions, but do not want to have videos on the start position, you must uncheck the `start` video position checkbox.
 
 ### Others
