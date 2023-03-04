@@ -29,9 +29,7 @@ To associate a user with a specific group, follow these steps:
 
 ## Automatic User Group Assignment
 
-User group association can also be automated using the Subscription Plugin or the PayPerView Plugin.
-
-(https://github.com/WWBN/AVideo/wiki/Subscription-Plugin) or the [PayPerView Plugin](https://github.com/WWBN/AVideo/wiki/PayPerView-Plugin)
+User group association can also be automated using the [Subscription Plugin](https://github.com/WWBN/AVideo/wiki/Subscription-Plugin) or the [PayPerView Plugin](https://github.com/WWBN/AVideo/wiki/PayPerView-Plugin).
 
 # Examples
 
