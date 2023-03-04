@@ -10,11 +10,10 @@ VMAP stands for Video Multiple Ad Playlist, which is a format for describing how
 
 VAST stands for Video Ad Serving Template, which is a standard for structuring ad tags that serve ads to video players. VAST is also an XML-based format that includes metadata about an advertisement, such as the length of the ad, the video format, and the click-through URL. VAST is used by ad servers to communicate with video players and ensure that the ad is displayed correctly.
 
-In summary, VMAP is used to describe when ads should be played during a video, while VAST is used to structure the ads themselves and ensure they are displayed correctly.
 
 ## Why These Standards Are Important
 
-It is all about scalability. In order for publishers to serve ads across multiple platforms/devices with the video player of their choice, a common ground to build against is required. 
+To ensure effective and efficient advertisement delivery, publishers need to have a common ground to build on when serving ads across multiple platforms and devices. VMAP and VAST provide such a common ground. VMAP describes when ads should be played during a video, while VAST structures the ads themselves and ensures they are displayed correctly. This helps publishers to scale their ad delivery and reach their target audience across various platforms and devices.
 
 # Requirements
 
