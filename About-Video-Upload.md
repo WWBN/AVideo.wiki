@@ -18,14 +18,14 @@ Also instead submit files you can use the Article option so you can directly edi
 # Who can Upload
 
 1. Only Admin
-1. Admin and Any authenticated User
-1. Only Admin and selected users
+2. Admin and Any authenticated User
+3. Only Admin and selected users
 
-The default is **only Admin** can Upload, but on the site configuration menu, you will find an option to let any **authenticated users** upload the video.
+By default, only Admin can upload videos. However, in the site configuration menu, there is an option to allow any authenticated user to upload videos. If this option is enabled, regular users who have permission to upload videos will have their own channel and can manage their own videos. Admins, on the other hand, can manage all the videos on the site.
 
 ![chrome-capture (1)](https://user-images.githubusercontent.com/18009293/140549084-75252598-70e2-4678-b2ed-97724f940576.gif)
 
-Or you can disable it and **select only the user** you want to let him upload, go to Admin Menu->Users and mark the option for let them Upload Videos
+Alternatively, you can disable this option and select only the user(s) you want to allow to upload videos. To do this, go to the Admin Menu -> Users and mark the option to let them upload videos. 
 
 ## Give upload permission manually 
 
