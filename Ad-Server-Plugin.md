@@ -1,4 +1,4 @@
-> Make sure you know all types of ads possible on the AVideo Platform, click [here](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-Advertising)
+Make sure you know all types of ads possible on the AVideo Platform, click [here](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-Advertising)
 
 This plugin allows you to create advertisements using the videos in your libraries. We create this plugin based on VMAP and VAST standards
 
@@ -65,21 +65,18 @@ This is how the site plugin configuration look like
 
 ### Video Positions
 
-* start = Check it if an Advertising should appear on the start video position;
-* mid25Percent = Check it if an Advertising should appear when the video position reaches 25% of the full video length;
-* mid50Percent = Check it if an Advertising should appear when the video position reaches 50% of the full video length;
-* mid75Percent = Check it if an Advertising should appear when the video position reaches 75% of the full video length;
-* end = Check it if an Advertising should appear when the video position reaches the end of the full video length;
+- start: Check it if an Advertising should appear on the start video position.
+- mid25Percent: Check it if an Advertising should appear when the video position reaches 25% of the full video length.
+- mid50Percent: Check it if an Advertising should appear when the video position reaches 50% of the full video length.
+- mid75Percent: Check it if an Advertising should appear when the video position reaches 75% of the full video length.
+- end: Check it if an Advertising should appear when the video position reaches the end of the full video length.
 
-### frequency
+### Frequency
 
-* showAdsOnEachVideoView = This defines how often advertisements will appear, for example: if it is set to 2, you will see ads each 2 videos, but if it is set to 1 you will see ads on every video;
-* showAdsOnRandomPositions = This will pick random positions to display the ads, but it will pic only the positions you have checked above. For example, if you want to have 2 random positions, but do not want to have videos on the start position, you must uncheck the *start* video position checkbox;
+- showAdsOnEachVideoView: This defines how often advertisements will appear. For example, if it is set to 2, you will see ads each 2 videos, but if it is set to 1 you will see ads on every video.
+- showAdsOnRandomPositions: This will pick random positions to display the ads, but it will pick only the positions you have checked above. For example, if you want to have 2 random positions, but do not want to have videos on the start position, you must uncheck the `start` video position checkbox.
 
 ### Others
 
-* skipoffset = This is the percentage where the skip button should appear;
-* showMarkers = Check it if you want to show the yellow markers on the video, where the advertising should appear;
-
-
-
+- skipoffset: This is the percentage where the skip button should appear.
+- showMarkers: Check it if you want to show the yellow markers on the video, where the advertising should appear.
