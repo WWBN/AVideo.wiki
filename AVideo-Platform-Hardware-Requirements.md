@@ -1,3 +1,11 @@
+# Summary
+
+## Minimum Hardware Requirement
+The minimum hardware requirement for running AVideo is 4 GB RAM, 4 CPU cores, and 120 GB disk space. For better performance, a CPU with at least 2 cores and 8 GB of RAM is recommended. The platform can handle unlimited simultaneous live streams and users, but hardware limitations depend on bandwidth and video quality.
+
+## Optimal Performance
+For optimal performance, we recommend using our CDN Storage and CDN, which will reduce server load, improve website load times, reduce bandwidth costs, and increase content availability and redundancy. To further improve scalability and performance, you can use multiple live servers, and encoders, and host the database separately.
+
 # Server Operational System
 
 We always recommend using LTS releases of Ubuntu. they are designed to be stable platforms that you can stick with for a long time
