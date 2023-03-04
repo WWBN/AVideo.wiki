@@ -33,3 +33,17 @@ This process of group association with users can also be automatic, with the use
 ## Protect the video files
 
 If you want to protect and deny access to the video file, even if the user has the direct URL to the MP4 file look for the SecureVideosDirectory plugin, the details [here](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Moving-videos-directory-and-securing-files-from-direct-access-to-the-video-source-file)
+
+
+# Examples
+
+## Example 1: Restrict access to premium content
+Suppose you have a video platform that offers free and premium content. To restrict access to premium content only to paid subscribers, you can create a user group named "Premium Subscribers" and associate all paid subscribers with this group. Then, when you upload a premium video, you can associate it with the "Premium Subscribers" group, ensuring that only paid subscribers can access it.
+
+## Example 2: Create private categories
+If you want to create private categories for specific groups of users, you can create a user group for each category and associate the corresponding users with these groups. For example, suppose you have a category for internal company training videos. You can create a user group named "Internal Employees" and associate all internal employees with this group. Then, when you create the training videos, you can associate them with the "Internal Employees" group, ensuring that only internal employees can access them.
+
+## Example 3: Allow external access to specific videos
+Suppose you have a video platform that is only accessible to internal employees, but you want to allow external access to specific videos for a limited time. You can create a user group named "External Access" and associate the specific external users with this group. Then, when you upload the videos you want to share with external users, you can associate them with the "External Access" group, ensuring that only these specific external users can access them.
+
+These are just a few examples of how user groups can be used to control video access and ensure privacy. The possibilities are endless, and it all depends on your specific use case and requirements.
