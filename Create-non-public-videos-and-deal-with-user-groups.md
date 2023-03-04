@@ -29,7 +29,9 @@ To associate a user with a specific group, follow these steps:
 
 ## Automatic User Group Assignment
 
-User group association can also be automated using the [Subscription Plugin](https://github.com/WWBN/AVideo/wiki/Subscription-Plugin) or the [PayPerView Plugin](https://github.com/WWBN/AVideo/wiki/PayPerView-Plugin).
+Automate the user group associated with the [Subscription Plugin](https://github.com/WWBN/AVideo/wiki/Subscription-Plugin) or the [PayPerView Plugin](https://github.com/WWBN/AVideo/wiki/PayPerView-Plugin). With Subscription, create plans for users to be dynamically added to groups for a specific time. For example, create a "Private" group and add videos that should be private. The plugin adds and removes users from groups automatically. Subscription involves recurrent payments, and users can renew their subscription when it expires.
+
+PayPerView lets users purchase exclusive content for a set time at a defined price, with a one-time payment.
 
 # Examples
 
