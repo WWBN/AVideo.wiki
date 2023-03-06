@@ -1,28 +1,27 @@
-Basically, you need to back up your database and the videos directory.
+To ensure the safety and security of your AVideo platform, it is important to regularly backup your database and videos directory. Here are the steps to do so:
 
 ## File and folder locations
 
-1. Usually the videos directory is the `/var/www/html/AVideo/videos`
-1. You can find your database details inside your `/var/www/html/AVideo/videos/configuration.php` file
+1. The videos directory is typically located at `/var/www/html/AVideo/videos`.
+2. Your database details can be found in the `configuration.php` file located at `/var/www/html/AVideo/videos/`.
 
 ## Backup Details
 
-1. You Must Backup the **videos directory** and the **database**, the software you can get it again from GitHub and the paid plugins you can download again from the [marketplace site](https://youphp.tube/marketplace/)
-1. It is a good idea after the backup is complete to copy the files somewhere outside your server. you can do it on your local computer or another hard drive or another server.
-1. In case you use some external storage like S3 or B2 or FTP or the [AVideo-Storage](https://github.com/WWBN/AVideo/wiki/Storage-Options#3-avideo-storage) you also need to back up its files. in case you use the YPTStorage just backup its videos directory. See about [storage options here](https://github.com/WWBN/AVideo/wiki/Storage-Options)
-1. To restore, just overwrite the videos directory (maybe you need to change the configuration.php file) and restore your MySQL database.
+1. To backup your AVideo platform, you must backup both the **videos directory** and the **database**. You can download the software again from GitHub, and the paid plugins from the [marketplace site](https://youphp.tube/marketplace/).
+2. After the backup is complete, it is recommended to copy the files to a separate location, such as a local computer or external hard drive.
+3. If you use external storage like S3, B2, FTP, or AVideo-Storage, you also need to back up those files. If you use YPTStorage, back up its videos directory. See more about [storage options here](https://github.com/WWBN/AVideo/wiki/Storage-Options).
+4. To restore your AVideo platform, simply overwrite the videos directory (you may need to change the `configuration.php` file) and restore your MySQL database.
 
-> Note, the videos/cache directory does not need to be backed up, you can secure delete it before backing it up.
+> Note: The `videos/cache` directory does not need to be backed up and can be safely deleted before backup.
 
-# Tools to backup
+# Backup Tools
 
-We offer a couple of tools to help you with that.
+We offer several tools to help you backup your AVideo platform.
 
 ## Backup Plugin
 
-The Backup plugin will zip the videos directory file, so it will back up all the video types, and also extract your database, and will save in a subdirectory in your plugin.
-you can use this subdirectory to be synced to another server, to make sure in case of an incident you will be able to recover your data.
+The Backup plugin will zip the videos directory file and extract your database, then save it in a subdirectory in your plugin. You can use this subdirectory to be synced to another server, ensuring that you will be able to recover your data in case of an incident.
 
 ## Clone Site Plugin
 
-If you are not using the VideoHLS you can use the (Clone Site Plugin)[https://github.com/WWBN/AVideo/wiki/Clone-Site-Plugin]
+If you are not using VideoHLS, you can use the Clone Site Plugin to backup your AVideo platform.
