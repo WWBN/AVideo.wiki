@@ -44,6 +44,8 @@ For now, we offer you 2 ways to deliver paid content to your users.
 
 # How your video publishers can make money
 
+Please refer to [this AVideo documentation](https://github.com/WWBN/AVideo/wiki/Options-for-Paying-Content-Producers) to learn about the different options available for monetizing your content producers regarding the payment gateways, taxes, and limitations.
+
 ## Reward per view
 
 Users that publish videos on your website can be rewarded based on the number of views. We make our best to avoid fake views or views farms, check [here how the views count works](https://github.com/WWBN/AVideo/wiki/How-Video-Count-Works).
@@ -56,7 +58,6 @@ Users that publish videos on your website can be rewarded based on the number of
 ## Use the AD_Overlay plugin per user
 
 Now you can select the option allowUserAds, with this each user will be able to add their own ad code. Check the complete tutorial [here](https://github.com/WWBN/AVideo/wiki/AD_Overlay-Plugin).
-
 
 ## Donations
 
@@ -80,7 +81,7 @@ You can have a donation button for all your publishers (VOD or live) that will u
 
 ![image](https://user-images.githubusercontent.com/18009293/179526553-b4efbcf6-5279-4db4-93db-69f01496eabd.png)
 
-### Add balance on the wallet
+### Add balance to the wallet
 
 To credit some balance in the website wallet it is necessary to follow the [plugin rules](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage)
 
