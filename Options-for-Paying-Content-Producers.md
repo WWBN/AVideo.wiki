@@ -26,11 +26,10 @@ In summary, there are two main options for paying content producers on your vide
 
 |                                                     | Direct Monetization | Internal Wallet System | Benefit           | Drawback                                                                                            |
 |-----------------------------------------------------|---------------------|------------------------|------------------|-----------------------------------------------------------------------------------------------------|
-| Producers need payment gateway registration and tech | &#10003;           |                        | Saves producer time | Technical registration may deter producers                                                          |
-| No revenue share                                     | &#10003;           |                        |                    | Unable to earn revenue from others' content                                                           |
-| Subscription fees may not attract producers          | &#10003;           |                        | May not be used   | Producers may not be interested in paying fees                                                       |
-| Straightforward and simple                           | &#10003;           |                        | Easy to use       | Unable to monetize others' content directly                                                          |
-| No payment gateway registration needed                |                     | &#10003;              | Saves producer time | Internal wallet may be complex and require more effort to set up and maintain                       |
-| Revenue share available                              |                     | &#10003;              | Earn revenue      | Taxes and payment gateway fees may be required                                                       |
-| Producers can request withdrawals                     |                     | &#10003;              | Convenient        | Manual payments and wallet updates may be required if a payment gateway other than PayPal is used |
-
+| Producers need payment gateway registration and tech | :x:                 |                        | Saves producer time | Technical registration may deter producers                                                          |
+| No revenue share                                     | :x:                 |                        |                    | Unable to earn revenue from others' content                                                           |
+| Subscription fees may not attract producers          | :x:                 |                        | May not be used   | Producers may not be interested in paying fees                                                       |
+| Straightforward and simple                           | :white_check_mark:   |                        | Easy to use       | Unable to monetize others' content directly                                                          |
+| No payment gateway registration needed                |                     | :white_check_mark:      | Saves producer time | Internal wallet may be complex and require more effort to set up and maintain                       |
+| Revenue share available                              |                     | :white_check_mark:      | Earn revenue      | Taxes and payment gateway fees may be required                                                       |
+| Producers can request withdrawals                     |                     | :white_check_mark:      | Convenient        | Manual payments and wallet updates may be required if a payment gateway other than PayPal is used |
