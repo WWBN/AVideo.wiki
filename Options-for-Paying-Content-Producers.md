@@ -26,9 +26,12 @@ However, there are some potential drawbacks to this approach as well:
 
 - You will need to deal with taxes and payment gateway fees.
 - If you use a payment gateway other than PayPal, you will need to manually pay content producers and update their wallet balance.
+
 # Summary
 
 In summary, there are two main options for paying content producers on your video site: direct monetization and an internal wallet system. Each approach has its own pros and cons, so it's important to carefully consider your needs and priorities when deciding which one to use.
+
+## Pros of Direct Monetization and Internal Wallet System
 
 |                                       | Direct Monetization | Internal Wallet System |
 |---------------------------------------|---------------------|------------------------|
@@ -37,10 +40,16 @@ In summary, there are two main options for paying content producers on your vide
 | No need for API keys                   |                     | :white_check_mark:      |
 | Site owner can earn a percentage of each transaction |                     | :white_check_mark:      |
 | Producers can request a withdrawal of earnings |                     | :white_check_mark:      |
+
+## Cons of Direct Monetization and Internal Wallet System
+
+|                                       | Direct Monetization | Internal Wallet System |
+|---------------------------------------|---------------------|------------------------|
 | Technical knowledge required           | :heavy_check_mark:                 |                        |
-| Unable to take a cut of earnings       | :heavy_check_mark:                 |                        |
+| Unable to take a cut of earnings       | :heavy_check_mark:               |                        |
 | Need to deal with taxes and payment gateway fees |                     | :heavy_check_mark:      |
 | Manual payments required with non-PayPal gateway |                     | :heavy_check_mark:      |
+
 
 
 
