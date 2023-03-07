@@ -25,13 +25,12 @@ However, there are some potential drawbacks to this approach as well:
 
 In summary, there are two main options for paying content producers on your video site: direct monetization and an internal wallet system. Each approach has its own pros and cons, so it's important to carefully consider your needs and priorities when deciding which one to use.
 
-|                                                     | Direct Monetization | Internal Wallet System | Benefit                                           | Drawback                                                                                            |
-|-----------------------------------------------------|---------------------|------------------------|--------------------------------------------------|-----------------------------------------------------------------------------------------------------|
-| Producers need payment gateway registration and tech | :x:                 |                        | Saves producer time                               | Technical registration may deter producers                                                          |
-| No revenue share                                     | :x:                 |                        |                                                    | Unable to earn revenue from others' content                                                           |
-| Straightforward and simple                           | :white_check_mark:   |                        | Easy to use                                       | Unable to monetize others' content directly                                                          |
-| No payment gateway registration needed                |                     | :white_check_mark:      | Saves producer time                               | Internal wallet may be complex and require more effort to set up and maintain                       |
-| Revenue share available                              |                     | :white_check_mark:      | Earn revenue                                      | Taxes and payment gateway fees may be required                                                       |
-| Producers can request withdrawals                     |                     | :white_check_mark:      | Convenient                                        | Manual payments and wallet updates may be required if a payment gateway other than PayPal is used |
-|                                                     |                     |                        | Direct payment from users to content producers is  | Producers can receive payment directly from users, potentially increasing their earnings          |
-|                                                     |                     |                        | straightforward and simple.                       | API key registration may require technical knowledge and registration on payment gateway platforms |
+|                  | Direct Monetization | Internal Wallet System | Benefit | Drawback      |
+|------------------|---------------------|------------------------|---------|---------------|
+| Registration req. | :x:                 |                        | Saves time | Technical      |
+| No revenue share  | :x:                 |                        |         | Unable to earn |
+| Simple approach   | :white_check_mark:   |                        | Easy    | Unable to monetize |
+| No reg. needed    |                     | :white_check_mark:      | Saves time | Complex       |
+| Revenue share     |                     | :white_check_mark:      | Earns   | Taxes & fees  |
+| Convenient        |                     | :white_check_mark:      |         | Manual payments |
+| Direct payment    | :white_check_mark:   |                        | Direct  | API key and tech  |
