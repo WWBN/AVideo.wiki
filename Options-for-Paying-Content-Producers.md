@@ -30,10 +30,14 @@ However, there are some potential drawbacks to this approach as well:
 
 In summary, there are two main options for paying content producers on your video site: direct monetization and an internal wallet system. Each approach has its own pros and cons, so it's important to carefully consider your needs and priorities when deciding which one to use.
 
-|                  | Direct Monetization | Internal Wallet System | Pros                                                | Cons                                                                                                |
-|------------------|---------------------|------------------------|-----------------------------------------------------|-----------------------------------------------------------------------------------------------------|
-| Registration req. | :x:                 |                        | Producers receive payment directly from users        | Producers need technical knowledge and registration on payment gateway platforms                  |
-| Simple approach   | :white_check_mark:   |                        | Users pay content producers directly                 | Unable to take a cut of producers' earnings                                                         |
-|                   |                     | :white_check_mark:      | Producers don't need to set up API keys              | Taxes and payment gateway fees need to be dealt with                                                |
-|                   |                     | :white_check_mark:      | Site owner can earn a percentage of each transaction | If a payment gateway other than PayPal is used, manual payments and wallet updates may be required |
-|                   |                     | :white_check_mark:      | Producers can request a withdrawal of their earnings |                                                                                                     |
+|                                       | Direct Monetization | Internal Wallet System |
+|---------------------------------------|---------------------|------------------------|
+| Receive direct payment from users      | :white_check_mark:   |                        |
+| Straightforward payment process        | :white_check_mark:   |                        |
+| Technical knowledge required           | :x:                 |                        |
+| Unable to take a cut of earnings       | :x:                 |                        |
+| No need for API keys                   |                     | :white_check_mark:      |
+| Site owner can earn a percentage of each transaction |                     | :white_check_mark:      |
+| Producers can request a withdrawal of earnings |                     | :white_check_mark:      |
+| Need to deal with taxes and payment gateway fees |                     | :x:                 |
+| Manual payments required with non-PayPal gateway |                     | :x:                 |
