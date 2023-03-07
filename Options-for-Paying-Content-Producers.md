@@ -34,10 +34,11 @@ In summary, there are two main options for paying content producers on your vide
 |---------------------------------------|---------------------|------------------------|
 | Receive direct payment from users      | :white_check_mark:   |                        |
 | Straightforward payment process        | :white_check_mark:   |                        |
-| Technical knowledge required           | :x:                 |                        |
-| Unable to take a cut of earnings       | :x:                 |                        |
+| Technical knowledge required           | :heavy_check_mark:                 |                        |
+| Unable to take a cut of earnings       | :heavy_check_mark:                 |                        |
 | No need for API keys                   |                     | :white_check_mark:      |
 | Site owner can earn a percentage of each transaction |                     | :white_check_mark:      |
 | Producers can request a withdrawal of earnings |                     | :white_check_mark:      |
-| Need to deal with taxes and payment gateway fees |                     | :x:                 |
-| Manual payments required with non-PayPal gateway |                     | :x:                 |
+| Need to deal with taxes and payment gateway fees |                     | :heavy_check_mark:      |
+| Manual payments required with non-PayPal gateway |                     | :heavy_check_mark:      |
+
