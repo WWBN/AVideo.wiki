@@ -23,3 +23,14 @@ However, there are some potential drawbacks to this approach as well:
 - If you use a payment gateway other than PayPal, you will need to manually pay content producers and update their wallet balance.
 
 In summary, there are two main options for paying content producers on your video site: direct monetization and an internal wallet system. Each approach has its own pros and cons, so it's important to carefully consider your needs and priorities when deciding which one to use.
+
+|                                                     | Direct Monetization | Internal Wallet System | Benefit           | Drawback                                                                                            |
+|-----------------------------------------------------|---------------------|------------------------|------------------|-----------------------------------------------------------------------------------------------------|
+| Producers need payment gateway registration and tech | &#10003;           |                        | Saves producer time | Technical registration may deter producers                                                          |
+| No revenue share                                     | &#10003;           |                        |                    | Unable to earn revenue from others' content                                                           |
+| Subscription fees may not attract producers          | &#10003;           |                        | May not be used   | Producers may not be interested in paying fees                                                       |
+| Straightforward and simple                           | &#10003;           |                        | Easy to use       | Unable to monetize others' content directly                                                          |
+| No payment gateway registration needed                |                     | &#10003;              | Saves producer time | Internal wallet may be complex and require more effort to set up and maintain                       |
+| Revenue share available                              |                     | &#10003;              | Earn revenue      | Taxes and payment gateway fees may be required                                                       |
+| Producers can request withdrawals                     |                     | &#10003;              | Convenient        | Manual payments and wallet updates may be required if a payment gateway other than PayPal is used |
+
