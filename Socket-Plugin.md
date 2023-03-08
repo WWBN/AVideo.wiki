@@ -113,9 +113,9 @@ To restart the socket, follow these steps:
     sudo php /var/www/html/AVideo/plugin/YPTSocket/server.php
     ```
 
+### Restart does not work
 
-
-If the socket is not working you can use your own server to make some tests for you. For this, you will need to open 2 separate SSH terminals
+If the socket is still not working you can use your own server to make some tests for you. For this, you will need to open 2 separate SSH terminals
 
 In most cases, the problem is a port blocked by the firewall (try to shut down your firewall) or proxy or is an SSL certificate issue
 
