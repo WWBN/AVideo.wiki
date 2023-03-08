@@ -91,6 +91,30 @@ Edit php.ini `nano /etc/php/7.4/apache2/php.ini` and add `extension=event.so`
 
 ## Troubleshooting
 
+### Restart Socket
+
+In most cases, a socket issue can be resolved by simply restarting the socket. This is because sockets can sometimes become disconnected or unresponsive due to various reasons such as network connectivity issues, server overload, or bugs in the software.
+
+When you restart the socket, it essentially resets the connection and starts it anew, which can resolve any issues that were preventing it from functioning properly. This is why restarting the socket is often the first step in troubleshooting any socket-related issues.
+
+However, if the issue persists even after restarting the socket, then you may need to look into other factors such as the firewall settings, proxy configurations, or SSL certificate problems to determine the root cause of the issue.
+
+To restart the socket, follow these steps:
+
+1. **Stop the socket or any app on the socket port by killing it** – Run this command:
+
+    ```
+    sudo php /var/www/html/AVideo/plugin/YPTSocket/stopServer.php
+    ```
+
+2. **Run the socket again** – Run this command:
+
+    ```
+    sudo php /var/www/html/AVideo/plugin/YPTSocket/server.php
+    ```
+
+
+
 If the socket is not working you can use your own server to make some tests for you. For this, you will need to open 2 separate SSH terminals
 
 In most cases, the problem is a port blocked by the firewall (try to shut down your firewall) or proxy or is an SSL certificate issue
