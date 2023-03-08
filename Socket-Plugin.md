@@ -103,43 +103,57 @@ To restart the socket, follow these steps:
 
 1. **Stop the socket or any app on the socket port by killing it** – Run this command:
 
-    ```
-    sudo php /var/www/html/AVideo/plugin/YPTSocket/stopServer.php
-    ```
+```
+sudo php /var/www/html/AVideo/plugin/YPTSocket/stopServer.php
+```
 
 2. **Run the socket again** – Run this command:
 
-    ```
-    sudo php /var/www/html/AVideo/plugin/YPTSocket/server.php
-    ```
+```
+sudo php /var/www/html/AVideo/plugin/YPTSocket/server.php
+```
 
 ### Restart does not work
 
-If the socket is still not working you can use your own server to make some tests for you. For this, you will need to open 2 separate SSH terminals
+If you're having trouble with a socket connection, you can perform some tests on your own server to diagnose the issue. Follow these steps to get started:
 
-In most cases, the problem is a port blocked by the firewall (try to shut down your firewall) or proxy or is an SSL certificate issue
+## Step 1: Open Two Separate SSH Terminals
 
-To start the test, first, make sure your socket is not running and there is nothing else using your socket port, for this you can run this
+To perform the tests, you'll need to have two separate SSH terminals open. This will allow you to run multiple commands simultaneously and check the output of each.
 
-### Stop the socket or any app on the socket port by killing it 
+## Step 2: Check for Common Issues
 
-**Run it on terminal 1**
+Before running the tests, check for common issues that can cause socket connections to fail. These can include port blocking by a firewall, proxy issues, or SSL certificate problems.
 
-`sudo php /var/www/html/AVideo/plugin/YPTSocket/stopServer.php`
+## Step 3: Stop Any Running Sockets or Apps on the Port
 
-### Run the socket again and check the output for some error or clue 
+To start the tests, make sure your socket is not running and that there are no other apps or processes using the same port. You can stop any running sockets or apps by running the following command in **Terminal 1**:
 
-**Run it on terminal 1**
+````
+sudo php /var/www/html/AVideo/plugin/YPTSocket/stopServer.php
+````
 
-`sudo php /var/www/html/AVideo/plugin/YPTSocket/server.php`
 
-### Make a test using your own server to see if it can connect
+## Step 4: Start the Socket and Check for Errors
 
-Keep SSH Terminal 1 opened go to another terminal to run the tests
+Next, start the socket again and check the output for any errors or clues that may help diagnose the issue. Run the following command in **Terminal 1**:
 
-**Run it on terminal 2**
+````
+sudo php /var/www/html/AVideo/plugin/YPTSocket/server.php
+````
 
-`sudo php /var/www/html/AVideo/plugin/YPTSocket/test.php`
+
+## Step 5: Test the Socket Connection
+
+Finally, run a test on your own server to see if you can connect to the socket. Keep **Terminal 1** open and go to another terminal to run the tests. Run the following command in **Terminal 2**:
+
+````
+sudo php /var/www/html/AVideo/plugin/YPTSocket/test.php
+````
+
+If the test is successful, you should see a message indicating that the connection was successful. If not, review the output from the previous steps to help diagnose the issue.
+
+Remember to troubleshoot and address any issues found during the testing process before attempting to use the socket connection again.
 
 ## Here are the outputs from a working socket server
 
