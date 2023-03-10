@@ -117,15 +117,15 @@ sudo php /var/www/html/AVideo/plugin/YPTSocket/server.php
 
 If you're having trouble with a socket connection, you can perform some tests on your own server to diagnose the issue. Follow these steps to get started:
 
-## Step 1: Open Two Separate SSH Terminals
+#### Step 1: Open Two Separate SSH Terminals
 
 To perform the tests, you'll need to have two separate SSH terminals open. This will allow you to run multiple commands simultaneously and check the output of each.
 
-## Step 2: Check for Common Issues
+#### Step 2: Check for Common Issues
 
 Before running the tests, check for common issues that can cause socket connections to fail. These can include port blocking by a firewall, proxy issues, or SSL certificate problems.
 
-## Step 3: Stop Any Running Sockets or Apps on the Port
+#### Step 3: Stop Any Running Sockets or Apps on the Port
 
 To start the tests, make sure your socket is not running and that there are no other apps or processes using the same port. You can stop any running sockets or apps by running the following command in **Terminal 1**:
 
@@ -134,7 +134,7 @@ sudo php /var/www/html/AVideo/plugin/YPTSocket/stopServer.php
 ````
 
 
-## Step 4: Start the Socket and Check for Errors
+#### Step 4: Start the Socket and Check for Errors
 
 Next, start the socket again and check the output for any errors or clues that may help diagnose the issue. Run the following command in **Terminal 1**:
 
@@ -142,8 +142,7 @@ Next, start the socket again and check the output for any errors or clues that m
 sudo php /var/www/html/AVideo/plugin/YPTSocket/server.php
 ````
 
-
-## Step 5: Test the Socket Connection
+#### Step 5: Test the Socket Connection
 
 Finally, run a test on your own server to see if you can connect to the socket. Keep **Terminal 1** open and go to another terminal to run the tests. Run the following command in **Terminal 2**:
 
@@ -155,9 +154,9 @@ If the test is successful, you should see a message indicating that the connecti
 
 Remember to troubleshoot and address any issues found during the testing process before attempting to use the socket connection again.
 
-## Here are the outputs from a working socket server
+#### Here are the outputs from a working socket server
 
-### Stop
+##### Stop
 
 ```
 root@youphptube2:~# php /var/www/html/demo.avideo.com/plugin/YPTSocket/stopServer.php 
@@ -167,7 +166,7 @@ Server is already runing on port 2053 Killing, PID 24374
 root@youphptube2:~# 
 ```
 
-### Start
+##### Start
 
 ```
 root@youphptube2:~# php /var/www/html/demo.avideo.com/plugin/YPTSocket/server.php     
@@ -184,7 +183,7 @@ Parameter [security_level]: 0
 2022-01-26 17:17:39 Construct
 ```
 
-### Test (Terminal 2)
+##### Test (Terminal 2)
 
 ```
 root@youphptube2:~# php /var/www/html/demo.avideo.com/plugin/YPTSocket/test.php  
@@ -204,7 +203,7 @@ root@youphptube2:~# php /var/www/html/demo.avideo.com/plugin/YPTSocket/test.php
 [2022-01-26 17:18:39]    SECURE CONNECTION    CONNECTION SUCCESS wss://demo.avideo.com:2053 
 ```
 
-### Test Response (Terminal 1)
+##### Test Response (Terminal 1)
 
 ```
 2022-01-26 17:18:39 New connection (602) TESTING-61f1826fa881a TESTING-terminal TESTING
