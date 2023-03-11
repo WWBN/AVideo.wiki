@@ -9,6 +9,18 @@ To monitor AVideo Platform service responses and activities, use the following c
 
 In addition to the AVideo logs, it may also be necessary to check the logs of the operating system, such as Apache error, Apache log, mail log, etc.
 
+## If the error is during the installation
+
+Checking the Apache log can be an important step in troubleshooting installation issues with AVideo. It provides valuable information about errors and warnings that can help you diagnose and resolve the problem. By following these simple steps, you can quickly check the Apache log and get your AVideo installation back up and running in no time.
+
+1. First, log in to your server using SSH or a terminal window.
+1. Navigate to the Apache logs directory. This directory may vary depending on your server setup, but it is usually located at /var/log/apache2 or /var/log/httpd.
+1. Look for the error log file. This is typically named error.log or error_log.
+1. Open the error log file in a text editor or viewer. You may need root or administrator permissions to do so.
+1. Look for any errors or warnings related to AVideo. These errors will usually include information about what went wrong and where the issue occurred.
+1. Once you have identified the issue, you can take steps to resolve it.
+
+
 ## If your video does not play
 
 If you're having issues playing a video, refer to the following guide: 
