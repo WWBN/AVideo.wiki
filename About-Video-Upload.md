@@ -84,12 +84,12 @@ However, please note that screen capture cannot be prevented.
 
 #### Storage
 
-Because the HLS format can generate thousands of small files, the [storage](https://github.com/WWBN/AVideo/wiki/Storage-Options) type is limited to Local, [YPTStorage](https://github.com/WWBN/AVideo-Storage), and [CDN storage](https://github.com/WWBN/AVideo/wiki/CDN-Storage). We recommend using a storage option that supports the HLS format, as other storage types may not be able to handle the large number of files generated.
+Because the HLS format can generate thousands of small files, the [storage](https://github.com/WWBN/AVideo/wiki/Storage-Options) type is limited to Local, [YPTStorage](https://github.com/WWBN/AVideo-Storage), and [CDN storage (Recommended)](https://github.com/WWBN/AVideo/wiki/CDN-Storage). We recommend using a storage option that supports the HLS format, as other storage types may not be able to handle the large number of files generated.
 
 # Limitations
 
 ## RAM Memory
 
-The script has a calculation that limits your maximum file size to only 50% of your RAM memory, because the script needs to copy files between locations and handle them on virtual memory. 
+The script has a calculation that limits your maximum file size to only 50% of your RAM memory because the script needs to copy files between locations and handle them on virtual memory. 
 
-For example, if you want to upload a 4GB file, you will need at least 8GB of RAM on the server, otherwise you will receive a **Memory Leaks - Allowed memory size of # bytes exhausted** error.
+For example, if you want to upload a 4GB file, you will need at least 8GB of RAM on the server, otherwise, you will receive a **Memory Leaks - Allowed memory size of # bytes exhausted** error.
