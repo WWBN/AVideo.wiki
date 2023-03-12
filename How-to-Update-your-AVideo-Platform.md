@@ -2,6 +2,17 @@ There are two ways to update the Streamer and Encoder. It's important to keep th
 
 ## 1. Git Pull (Recommended)
 
+### Why Using Git Pull is the Best Method
+
+Manually copying files using FTP or other file transfer tools can be risky because it may cause conflicts with existing files and directories. It can also be time-consuming and error-prone, especially if you have to copy multiple files or directories.
+
+Using Git pull, on the other hand, guarantees that you have the latest version of AVideo and all its dependencies. Git pull also ensures that all changes are applied in a consistent and organized way, making it easier to track and manage updates.
+
+Additionally, when you manually copy files, it can be difficult to identify which files were modified or deleted, which can cause problems down the line. Using Git pull allows you to see exactly what changes were made and when they were made, which makes it easier to identify and fix any issues that may arise.
+
+Overall, using Git pull is the recommended method for updating AVideo because it ensures that you have the latest version of the software and all its dependencies, and it simplifies the update process by applying changes in a consistent and organized way.
+
+### Updating
 The easiest way to update AVideo is by using Git pull. Here's how you can update the Streamer:
 
 ````
