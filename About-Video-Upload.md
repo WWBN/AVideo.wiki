@@ -53,14 +53,17 @@ If you are sure you want to directly upload your own MP4 files you can enable it
 
 With the automatic HLS encoding activated, AVideo will automatically convert your video to the following resolutions:
 
-- 2160p (4K) &#x1F3AC;
-- 1440p (2K) &#x1F3AC;
-- 1080p (FHD) &#x1F3AC;
-- 720p (HD) &#x1F3AC;
-- 540p &#x1F4FA;
-- 480p &#x1F4FA;
-- 360p &#x1F4FA;
-- 240p &#x1F4FA;
+| Resolution | Best for | Information | 
+| --- | --- | --- |
+| 2160p (4K) &#x1F3AC; | High-end devices, large screens | Ultra-high definition, most detailed and clear video |
+| 1440p (2K) &#x1F3AC; | Gaming and VR videos, professional settings | High definition, very detailed and sharp video |
+| 1080p (FHD) &#x1F3AC; | General videos, streaming services | Full high definition, clear and detailed video |
+| 720p (HD) &#x1F3AC; | Online videos, embedded videos | High definition, good for smaller screens |
+| 540p &#x1F4FA; | Online videos, mobile devices | Standard definition, reasonable quality for smaller screens |
+| 480p &#x1F4FA; | Online videos, low bandwidth connections | Standard definition, lower quality video |
+| 360p &#x1F4FA; | Older devices, low bandwidth connections | Low definition, can appear pixelated on larger screens |
+| 240p &#x1F4FA; | Very old devices, extremely low bandwidth connections | Very low definition, very pixelated video |
+
 
 To ensure we do not waste disk space and bandwidth, we will examine the file source before encoding and will not upconvert the video. For example, if you upload a 720p video, we will only convert it into 720p, 480p, 360p, and 240p. This guarantees the best experience for your users, as even those with slower connections will be able to play a 240p video. It also ensures that we do not waste your resources on unnecessary encoding. 
 
