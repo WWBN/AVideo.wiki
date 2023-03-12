@@ -39,7 +39,7 @@ With the encoder you will have different resolutions of the video, the initial i
 
 ## Direct Upload
 
-The direct upload of an MP4 file does not guarantee that you are using a codec compatible with the current browsers and you will only have the resolution sent from the file, is very common to see direct uploaded files fail on some devices like mobile or in some browsers.
+The direct upload of an MP4 file does not guarantee that you are using a codec compatible with the current browsers and you will only have the resolution sent from the file, is very common to see directly uploaded files fail on some devices like mobile or in some browsers.
 
 ### Enable Direct File Upload
 
@@ -68,30 +68,28 @@ To ensure we do not waste disk space and bandwidth, we will examine the file sou
 
 ### MP4
 
-This is the most compatible format, to be able to switch resolutions on this format you will need the VideoResolutionSwitcher plugin, you can purchase it on the [Marketplace](https://youphp.tube/marketplace/)
+MP4 is the most compatible format. To switch resolutions on this format, you will need the VideoResolutionSwitcher plugin which can be purchased on the [Marketplace](https://youphp.tube/marketplace/). 
 
-In some cases, MP4 format will be necessary
+In some cases, the MP4 format will be necessary.
 
 #### Storage
 
-Basically, you can use MP4 with all types of [storage](https://github.com/WWBN/AVideo/wiki/Storage-Options). you can use Local, FTP, S3, B2 and YPTStorage
+MP4 format can be used with all types of [storage](https://github.com/WWBN/AVideo/wiki/Storage-Options) including Local, FTP, S3, B2, and YPTStorage.
 
 ### HLS (Recommended)
 
-This is the most secure and modern format, with this you can prevent video download (DRM). Also, you will have the adaptive bitrate feature that will help you to avoid video buffering while watching.
+HLS is the most secure and modern format that prevents video download (DRM). It also offers adaptive bitrate features that help you avoid video buffering while watching. To enable this format, you will need the [VideoHLS Plugin](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin).
 
-To enable this format you will need the [VideoHLS Plugin](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin)
-
-Just to be clear we cannot prevent screen capture.
+However, please note that screen capture cannot be prevented.
 
 #### Storage
 
-Because the HLS format can generate thousands of small files, the [storage](https://github.com/WWBN/AVideo/wiki/Storage-Options) type is limited to Local, [YPTStorage](https://github.com/WWBN/AVideo-Storage), and [CDN storage](https://github.com/WWBN/AVideo/wiki/CDN-Storage). It is recommended to use a storage option that supports the HLS format, as other storage types may not be able to handle the large number of files generated.
+Because the HLS format can generate thousands of small files, the [storage](https://github.com/WWBN/AVideo/wiki/Storage-Options) type is limited to Local, [YPTStorage](https://github.com/WWBN/AVideo-Storage), and [CDN storage](https://github.com/WWBN/AVideo/wiki/CDN-Storage). We recommend using a storage option that supports the HLS format, as other storage types may not be able to handle the large number of files generated.
 
-# Know Problems
+# Limitations
 
 ## RAM Memory
 
-There is a script calculation..., your maximum file size can be only 50% of your RAM memory because the script needs to copy files between locations and handle them on the virtual memory. 
+The script has a calculation that limits your maximum file size to only 50% of your RAM memory, because the script needs to copy files between locations and handle them on virtual memory. 
 
-In Example, if you want to upload a 4GB file you will need to have at least 8 GB Ram on the server otherwise you will have a **Memory Leaks - Allowed memory size of # bytes exhausted** error.
+For example, if you want to upload a 4GB file, you will need at least 8GB of RAM on the server, otherwise you will receive a **Memory Leaks - Allowed memory size of # bytes exhausted** error.
