@@ -49,22 +49,20 @@ If you are sure you want to directly upload your own MP4 files you can enable it
 
 # Resolutions
 
-## Automatic resolutions (Default and Recommended)
+## Automatic Resolutions (Default and Recommended)
 
-With the automatic HLS encoding activated, we will automatically convert the video to the following resolutions.
+With the automatic HLS encoding activated, AVideo will automatically convert your video to the following resolutions:
 
-* 2160p (4k)
-* 1440p (2k)
-* 1080p (FHD)
-* 720p (HD)
-* 540p
-* 480p
-* 360p
-* 240p
+- 2160p (4K) &#x1F3AC;
+- 1440p (2K) &#x1F3AC;
+- 1080p (FHD) &#x1F3AC;
+- 720p (HD) &#x1F3AC;
+- 540p &#x1F4FA;
+- 480p &#x1F4FA;
+- 360p &#x1F4FA;
+- 240p &#x1F4FA;
 
-But, to make sure we will not waste disk space and bandwidth we will examine the file source, before encoding, and we will not upconvert the video.
-
-for example, if you upload a 720p video, we will only convert it into 720p, 480p, 360p, and 240p so it will guarantee the best experience for your users. even a slower connection will be able to play a 240p video and also we will not waste your resources.
+To ensure we do not waste disk space and bandwidth, we will examine the file source before encoding and will not upconvert the video. For example, if you upload a 720p video, we will only convert it into 720p, 480p, 360p, and 240p. This guarantees the best experience for your users, as even those with slower connections will be able to play a 240p video. It also ensures that we do not waste your resources on unnecessary encoding. 
 
 ## Video Format
 
