@@ -99,10 +99,14 @@ Execute a MySQL command to run the update:
 mysql -u root -p youPHPTube < updateDb.v6.5.sql
 ````
 
-# Plugins Update
+## Plugin Updates
 
-You can see available updates for your plugins in the Plugins Manager. Here's what the numbers mean:
+You can check for available updates for your plugins in the Plugins Manager. The following image can help you understand the different scenarios:
 
-1. There are three versions to update on your Streamer platform. Follow the instructions on this page to update.
-2. There is a newer version of your plugin available in the [marketplace](https://youphp.tube/marketplace/). Download the plugin again and overwrite the existing files.
-3. You already have the latest files on your Streamer site,
+![Plugin Update Example](https://user-images.githubusercontent.com/18009293/89536923-f2810d00-d7ce-11ea-8f4d-e5665f1e7c01.png)
+
+Here are the different scenarios and how to handle them:
+
+1. **Multiple versions available:** If there are multiple versions available, you can update them by following the instructions on this page.
+2. **New version available in the marketplace:** If there is a newer version of the plugin in the [marketplace](https://youphp.tube/marketplace/), you will need to download the plugin again and overwrite the existing files.
+3. **Newest version already installed, but database needs update:** If you already have the newest files on your Streamer site but it requires some database update, simply click on the button to update it.
