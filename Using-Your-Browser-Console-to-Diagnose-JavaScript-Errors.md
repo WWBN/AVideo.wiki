@@ -1,32 +1,43 @@
 # Major Browsers' Debugging Tools
-Normally, you activate debugging in your browser with **F12**, and select "Console" in the debugger menu.
 
-## Otherwise, follow these steps:
+Debugging tools are essential for web developers to identify and resolve issues in their code. To access the debugging tools in most browsers, press **F12** and then click on the "Console" tab in the debugging panel.
 
-### Chrome
-1. Open the browser.
-1. From the menu, select "More tools".
-1. From tools, choose "Developer tools".
-1. Finally, select Console.
+Alternatively, follow the steps below for each browser:
 
-### Firefox
-1. Open the browser.
-1. From the menu, select "Web Developer".
-1. Finally, select "Web Console".
+## Google Chrome
 
-### Edge
-1. Open the browser.
-1. From the menu, select "Developer Tools".
-1. Finally, select "Console".
+1. Open Google Chrome.
+2. Click on the menu button (three vertical dots) in the top-right corner.
+3. Hover over "More tools" and then click on "Developer tools."
+4. In the Developer Tools panel, click on the "Console" tab.
 
-### Opera
-1. Open the browser.
-1. From the menu, select "Developer".
-1. From "Developer", select "Developer tools".
-1. Finally, select "Console".
+## Mozilla Firefox
 
-### Safari
-1. Go to Safari, Preferences, Advanced in the main menu.
-1. Check "Enable Show Develop menu in menu bar".
-1. When the new option "Develop" appears in the menu:
-1. Choose "Show Error Console".
+1. Open Mozilla Firefox.
+2. Click on the menu button (three horizontal lines) in the top-right corner.
+3. Click on "Web Developer."
+4. In the Web Developer menu, click on "Web Console."
+
+## Microsoft Edge
+
+1. Open Microsoft Edge.
+2. Click on the menu button (three horizontal dots) in the top-right corner.
+3. Click on "Developer Tools."
+4. In the Developer Tools panel, click on the "Console" tab.
+
+## Opera
+
+1. Open Opera.
+2. Click on the menu button (Opera logo) in the top-left corner.
+3. Hover over "Developer" and then click on "Developer tools."
+4. In the Developer Tools panel, click on the "Console" tab.
+
+## Safari
+
+1. Open Safari.
+2. Click on "Safari" in the main menu, then click on "Preferences."
+3. In the Preferences window, click on the "Advanced" tab.
+4. Check the box next to "Show Develop menu in menu bar."
+5. Close the Preferences window.
+6. Click on the newly added "Develop" menu item in the main menu.
+7. In the Develop menu, click on "Show Error Console."
