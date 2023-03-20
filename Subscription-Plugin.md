@@ -35,7 +35,7 @@ https://developer.paypal.com/api/nvp-soap/ipn/IPNSetup/
 
 > You can buy our commercial plugins here https://www.youphptube.com/plugins/
 >
-> If you are not sure how to install plugins, please read this https://github.com/DanielnetoDotCom/YouPHPTube/wiki/How-To-Install-a-new-Plugin
+> If you are not sure how to install plugins, please read this https://github.com/WWBN/AVideo/wiki/How-To-Install-a-new-Plugin
 
 # Create your first plan.
 
@@ -54,9 +54,9 @@ You have a few options to reach the subscription page
 
 On the subscription page, the user will see a list of available plans.
 
-The amount used to pay the plans will be off the balance of the user wallet if the available balance is not enough to pay the subscription you will be redirected to the PayPal page to complete the difference.
+The amount used to pay the plans will be off the balance of the user's wallet if the available balance is not enough to pay the subscription you will be redirected to the PayPal page to complete the difference.
 
-The deduced value will be transferred to the user with ID specified in the plugin parameters
+The deduced value will be transferred to the user with the ID specified in the plugin parameters
 
 # Screenshots with a single plan
 
