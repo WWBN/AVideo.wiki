@@ -56,7 +56,7 @@ On the subscription page, the user will see a list of available plans.
 
 The amount used to pay the plans will be off the balance of the user wallet if the available balance is not enough to pay the subscription you will be redirected to the PayPal page to complete the difference.
 
-The deducted value will be transferred to the user with ID specified in the plugin parameters
+The deduced value will be transferred to the user with ID specified in the plugin parameters
 
 # Screenshots with a single plan
 
