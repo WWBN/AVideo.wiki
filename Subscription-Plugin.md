@@ -31,7 +31,7 @@ Configure PayPal IPN
 
 1. Enable your IPN https://yoursite.com/plugin/PayPalYPT/ipn.php
 
-https://developer.paypal.com/docs/classic/ipn/integration-guide/IPNSetup/#setting-up-ipn-notifications-on-paypal
+https://developer.paypal.com/api/nvp-soap/ipn/IPNSetup/
 
 > You can buy our commercial plugins here https://www.youphptube.com/plugins/
 >
