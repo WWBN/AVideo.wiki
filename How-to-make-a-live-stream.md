@@ -67,61 +67,53 @@ If you want to give the stream permission, automatically, to every new user, you
 ![image](https://user-images.githubusercontent.com/18009293/191080083-29f9ca5e-8993-405a-9876-300d7fa476e0.png)
 
 
-# Recommended Settings
+## Ideal Configuration for Live Streaming to Reduce Buffering
 
-To avoid buffering and ensure a smooth live stream, it's important to have an optimal configuration for your stream. One recommended configuration is to use a resolution of 720p at 30 frames per second (FPS).
+To ensure a smooth live stream with minimal buffering, it's important to have an optimal configuration. Here are the recommended settings:
 
-* Video Resolution: 1280x720
-* Video Bitrate: 2500 to 4000 kbps
-* Audio Bitrate: 128 to 256 kbps (stereo)
-* Encoder Preset: "faster" or "veryfast"
-* Keyframe Interval: 2 seconds
+* **Video Resolution:** 1280x720
+* **Video Bitrate:** 2500 to 4000 kbps
+* **Audio Bitrate:** 128 to 256 kbps (stereo)
+* **Encoder Preset:** "faster" or "veryfast"
+* **Keyframe Interval:** 2 seconds
 
-To ensure a successful broadcast, the live video must:
+It's also important to ensure that you have a good connection with the server you're streaming to.
 
-## Include both audio and video data
-* Not exceed 8 hours
-* Utilize recommended settings as specified below (example: must be H264/AAC)
-* Not change settings mid-broadcast
+To ensure a successful broadcast, the live video must include both audio and video data, not exceed 8 hours, utilize recommended settings (example: must be H264/AAC), and not change settings mid-broadcast. Failure to meet these constraints can lead to unexpected termination of the stream, lower quality for viewers, and unexpected behavior.
 
-### Failure to meet these constraints can lead to:
-* Unexpected termination of stream
-* Lower quality for viewers
-* Unexpected behavior
+### Video Settings
 
-## Video Settings
+**Key Frame Size** — Recommended 2 seconds. Do not exceed 4 seconds.
 
-Key Frame Size — Recommended 2 seconds. Do not exceed 4 seconds.
+**Resolution and Bitrate:**
 
-## Resolution and Bitrate —
+* 1080p @ 60 FPS
+  * Resolution: 1920x1080
+  * Video Bitrate Range: 4,500-9,000 Kbps
 
-### 1080p @ 60 FPS
-Resolution: 1920x1080
-Video Bitrate Range: 4,500-9,000 Kbps
+* 1080p @ 30 FPS
+  * Resolution: 1920x1080
+  * Video Bitrate Range: 3,000-6,000 Kbps
 
-### 1080p @ 30FPS
-Resolution: 1920x1080
-Video Bitrate Range: 3,000-6,000 Kbps
+* 720p @ 60 FPS
+  * Resolution: 1280x720
+  * Video Bitrate Range: 2,250-6,000 Kbps
 
-### 720p @ 60 FPS
-Resolution: 1280x720
-Video Bitrate Range: 2,250-6,000 Kbps
+* 720p @ 30 FPS (Recommended)
+  * Resolution: 1280x720
+  * Video Bitrate Range: 1,500-4,000 Kbps
 
-### 720p @ 30 FPS (Recommended)
-Resolution: 1280x720
-Video Bitrate Range: 1,500-4,000 Kbps
+* 480p @ 30 FPS
+  * Resolution: 854x480
+  * Video Bitrate Range: 600-2,000 Kbps
 
-### 480p @ 30 FPS
-Resolution: 854x480
-Video Bitrate Range: 600-2,000 Kbps
+* 360p
+  * Resolution: 640x360
+  * Video Bitrate Range: 400-1,000 Kbps
 
-### 360p
-Resolution: 640x360
-Video Bitrate Range: 400-1,000 Kbps
+**Protocol** — RTMPS Streaming
 
-## Protocol — RTMPS Streaming
-
-Pixel Aspect Ratio — Aim for 16:9; if you are too far from this ratio we may not be able to support your stream
+**Pixel Aspect Ratio** — Aim for 16:9; if you are too far from this ratio we may not be able to support your stream
 
 ### Video Codec 
 
@@ -130,7 +122,7 @@ Pixel Aspect Ratio — Aim for 16:9; if you are too far from this ratio we may n
 
 ### Audio Settings
 
-* Audio Codec — AAC low complexity
-* Sample Rate — 44.1kHz or 48kHz
-* Audio Bitrate — 128 kbps (preferred) to 256 kbps (do not exceed)
-* Channel Layout — Stereo
+* **Audio Codec** — AAC low complexity
+* **Sample Rate** — 44.1kHz or 48kHz
+* **Audio Bitrate** — 128 kbps (preferred) to 256 kbps (do not exceed)
+* **Channel Layout** — Stereo
