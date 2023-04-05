@@ -68,6 +68,15 @@ If you want to give the stream permission, automatically, to every new user, you
 
 
 # Recommended Settings
+
+To avoid buffering and ensure a smooth live stream, it's important to have an optimal configuration for your stream. One recommended configuration is to use a resolution of 720p at 30 frames per second (FPS).
+
+* Video Resolution: 1280x720
+* Video Bitrate: 2500 to 4000 kbps
+* Audio Bitrate: 128 to 256 kbps (stereo)
+* Encoder Preset: "faster" or "veryfast"
+* Keyframe Interval: 2 seconds
+
 To ensure a successful broadcast, the live video must:
 
 ## Include both audio and video data
