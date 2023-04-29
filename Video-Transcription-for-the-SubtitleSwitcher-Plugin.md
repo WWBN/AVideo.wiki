@@ -1,8 +1,8 @@
-# Install Vosk-transcriber
+# The transcriber
 
 Vosk is an offline speech recognition toolkit that supports multiple languages. The Vosk-transcriber is a Python package that utilizes the Vosk library to transcribe audio files. By installing Vosk-transcriber in Ubuntu, you can enable the SubtitleSwitcher plugin to automatically transcribe videos and audio. This will allow you to generate accurate subtitles for your videos in various languages without the need for an internet connection. Follow this step-by-step guide to install Vosk-transcriber in Ubuntu and enhance the functionality of the subtitleSwitcher plugin with speech recognition capabilities.
 
-### Step 1: Update your system
+### Update your system
 
 Before installing new packages, it's a good practice to update your system. Open a terminal and run the following command:
 
@@ -10,44 +10,37 @@ Before installing new packages, it's a good practice to update your system. Open
 sudo apt update && sudo apt upgrade
 ```
 
-### Step 2: Install Python and pip
+### Python installation from Pypi
 
-Vosk-transcriber requires Python and pip (the Python package installer) to work. Install them by running:
+The easiest way to install vosk API is with pip. You do not have to compile anything.
 
-```
-sudo apt install python3 python3-pip
-```
+#### Make sure you have up-to-date pip and python3 versions:
 
-### Step 3: Install FFmpeg (optional)
+* Python version: 3.5-3.9
+* pip version: 20.3 and newer.
 
-Vosk-transcriber uses FFmpeg to convert audio files to the required format. Install FFmpeg by running:
-
-```
-sudo apt install ffmpeg
-```
-
-### Step 4: Install Vosk-transcriber
-
-Now you can install the Vosk-transcriber Python package using pip:
+#### Upgrade Python and pip if needed. Then install vosk on Linux/Mac from pip:
 
 ```
-pip3 install vosk-transcriber
+pip3 install vosk
 ```
 
-### Step 5: Download a Vosk language model
+For more information check https://alphacephei.com/vosk/install
+
+### Download a Vosk language model
 
 Vosk requires a language model to perform speech recognition. Download a pre-built language model from the Vosk website (https://alphacephei.com/vosk/models) or the GitHub repository (https://github.com/alphacep/vosk-api/blob/master/doc/models.md). For example, to download the English language model, run:
 
 ```
-wget https://alphacephei.com/vosk/models/vosk-model-en-us-aspire-0.2.zip
+wget https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
 ```
 
-### Step 6: Extract the language model
+### Extract the language model
 
 Unzip the downloaded language model:
 
 ```
-unzip vosk-model-en-us-aspire-0.2.zip
+unzip vosk-model-small-en-us-0.15.zip
 ```
 
 
