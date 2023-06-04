@@ -48,4 +48,4 @@ This wiki will guide you through the steps of adding credits to your CDN (Conten
 
    Lastly, please ensure your notification email is correct so that you can receive all important updates regarding your CDN services.
 
-Following these steps should ensure you have a smooth experience with our CDN services. If you encounter any issues or have any questions, please don't hesitate to get in touch with our support team.
+#### Following these steps should ensure you have a smooth experience with our CDN services.
