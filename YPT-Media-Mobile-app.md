@@ -22,3 +22,19 @@ YPT Media app is free to use and contains ads. However, hosting a server with us
 
 - **[Android](https://play.google.com/store/apps/details?id=ypt.media)**
 - **[iOS](https://apps.apple.com/us/app/ypt-media/id6446800479)**
+
+# Connecting YPT Mobile App
+
+Follow these steps to connect the YPT mobile app to your account:
+
+1. Make sure the `MobileYPT` and `API` plugins are enabled on your site.
+2. Open your site and log in to your account.
+3. Click on the sandwich menu icon (☰) in the top left corner of the screen.
+4. Click on "Connect Mobile App". This will open a dialog box with a code in the format `XXXX-XXXX`.
+5. Open your YPT mobile app. The first login should be done with the code obtained from step 4. This will link your mobile app with your current user account. If you're not logged in on your site when retrieving the code, the app will be connected without any user.
+
+The next time you use the app, you will be logged in automatically. If you log out, the next time you log in you'll see your site in the dropdown list in your app, and you can use the same or different user credentials to log in.
+
+The app will also keep a history of logins. You can click directly on a list item to log in again.
+
+
