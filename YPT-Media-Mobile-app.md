@@ -11,7 +11,7 @@ Experience the ultimate media viewing and listening experience on your mobile de
 - **Watch Videos:** Stream a wide array of video content at any time, from anywhere.
 - **Listen to Audios with Screen Locked:** Enjoy your favorite audio without having to keep your screen on. Connect your device to your car player and listen to the audio while driving, making your journey more enjoyable.
 - **Manage Playlists:** Keep your favorite content organized by creating and managing your own playlists.
-- **Support PPV:** The app supports Pay-Per-View, providing a platform for unique, premium content.
+- **Support PPV:** The app supports AVideo [Pay-Per-View](https://github.com/WWBN/AVideo/wiki/PayPerView-Plugin).
 - **Live Streaming:** Create your own live streams straight from your phone.
 
 ## Ad Policy
