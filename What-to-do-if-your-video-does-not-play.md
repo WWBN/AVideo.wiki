@@ -1,22 +1,23 @@
-# Troubleshooting Playback Problems
+# **Resolving Video Playback Issues**
 
-If you encounter issues with video playback, you may see an error message such as `The media playback was aborted` or `The media could not be loaded`. 
+If you're experiencing problems with video playback, you might see error messages like `The media playback was aborted` or `The media could not be loaded`. 
 
-## Possible Causes
+## **Potential Causes**
 
-Playback issues can be caused by several factors, including:
-1. Browser-related problems
-2. Poor Internet connection
-3. Cached data on the system
-4. Missing or corrupted uploaded files
+Various factors can cause these issues:
 
-# How to Resolve Playback Issues
+1. Browser-related problems.
+2. Unreliable Internet connection.
+3. Accumulated system cache.
+4. Faulty or missing video files.
 
-The first step in resolving playback issues is to check the `src` attribute of your `<source>` tag to ensure that it displays the correct source code of your page where your video is located.
+## **Troubleshooting Steps**
 
-## Sample Code
+To troubleshoot these issues, begin by examining the `src` attribute in your `<source>` tag to ensure it accurately points to your video's location.
 
-````
+### **Sample Code**
+
+```html
    <div id="main-video" class="embed-responsive embed-responsive-16by9">
       <video  playsinline webkit-playsinline="webkit-playsinline" preload="auto" poster="..." class="embed-responsive-item video-js vjs-default-skin vjs-big-play-centered vjs-16-9" id="mainVideo">
          <source src="https://mydomain.com/videos/video_221105001605_v2e82/res720/index.m3u8?token=..." type="application/x-mpegURL" label="720p HD" res="720">
@@ -28,22 +29,38 @@ The first step in resolving playback issues is to check the `src` attribute of y
 
 ## Troubleshooting Videos Without Source Tag
 
-If your video does not have a source tag, it means that the video file does not exist in your videos directory. Double-check your server drive to confirm. 
+If a video does not have a source tag, the video file is likely not in your videos directory. 
 
-* If your video is an embed type, check with the place where you embed the video. Please note that we cannot guarantee your embedded video will work.
-* If your video is not embedded, it is likely that the video was not copied/transferred correctly. Check the time between the encoder and when the encoder finished and tried to copy it to the streamer.
+- Verify this by checking your server drive. 
 
-## Confirm Video Existence
+If the video is of the 'embed' type:
 
-* Check if the video is HTTP or HTTPS. If your site is HTTPS, the video must also be HTTPS, otherwise, the video will not work.
-* If you did not use the encoder, it is possible that your video does not have a codec compatible with your browser. We highly recommend using the encoder. 
-* Copy the URL of the video and paste it directly into your browser to detect more errors.
-* Check the network tab of your [JS console](https://github.com/WWBN/AVideo/wiki/Using-Your-Browser-Console-to-Diagnose-JavaScript-Errors).
+- Validate the source where you embedded the video from. 
+  - Please note that we cannot ensure the success of embedded videos as their functionality depends on the source. 
 
-## Check Errors on the Streamer and Encoder Log Files
+If the video is not embedded:
 
-To find errors related to streamer and encoder log files, use this guide: https://github.com/WWBN/AVideo/wiki/How-to-find-errors-on-AVideo-Platform
+- The issue could be due to incorrect file transfer or copying. 
+- Cross-check the time when the encoding process completed and the file was supposed to be copied to the streamer.
 
-# How to Report the Issue
+## Validate Video File
 
-If the issue persists, open an issue on GitHub and provide all the relevant information and screenshots from the tests conducted above.
+To confirm whether the video file exists and works as expected:
+
+- Ensure that the video is HTTP or HTTPS. Remember, if your site is HTTPS, the video must also be HTTPS. Otherwise, the video will not function properly.
+- If the encoder was not used, your video may not have a codec that is compatible with your browser. In this case, we recommend using the encoder for best results.
+- Try copying the video URL and pasting it directly into your browser to uncover additional errors.
+- Examine the network tab of your [JavaScript console](https://github.com/WWBN/AVideo/wiki/Using-Your-Browser-Console-to-Diagnose-JavaScript-Errors) for further investigation.
+
+## Analyze Streamer and Encoder Log Files
+
+Refer to the [following guide](https://github.com/WWBN/AVideo/wiki/How-to-find-errors-on-AVideo-Platform) to uncover errors related to streamer and encoder log files.
+
+## Reporting the Issue
+
+If these steps do not resolve the issue:
+
+- Document the issue, providing all relevant information and screenshots from your troubleshooting process.
+- Open an issue on GitHub for further support.
+
+Remember, detailed reporting and systematic troubleshooting are key in resolving most video-related issues swiftly and effectively.
