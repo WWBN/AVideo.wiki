@@ -10,7 +10,7 @@ For optimal performance, we recommend using our CDN Storage and CDN, which will 
 
 We always recommend using LTS releases of Ubuntu. they are designed to be stable platforms that you can stick with for a long time
 
-It is not impossible to install it on other Linux distributions or Windows, but we strongly recommend Ubuntu 20.04 without any kind of control panel if you want a more fluid installation, for example, do not install cPanel, Plesk, Webmin, VestaCP, etc. Please avoid Debian on Centos, unless you know exactly what you are doing.
+It is not impossible to install it on other Linux distributions or Windows, but we strongly recommend Ubuntu without any kind of control panel if you want a more fluid installation, for example, do not install cPanel, Plesk, Webmin, VestaCP, etc. Please avoid Debian on Centos, unless you know exactly what you are doing.
 
 Our support is restricted only to Ubuntu without control panels.
 
@@ -18,7 +18,7 @@ Our support is restricted only to Ubuntu without control panels.
 
 In order for you to be able to run the AVideo Platform, there are certain tools that need to be installed on your server. Don't worry, they are all FREE. To have a look at the complete list of required tools, click the link below.
 
-- Ubuntu 20.04 or 22.04
+- Ubuntu 20.04 or 22.04 or a later LTS Version
 - PHP 8+
 - MySQL 5.0+
 - Apache web server 2.x (with mod_rewrite enabled)
