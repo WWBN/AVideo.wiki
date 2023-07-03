@@ -31,6 +31,20 @@ https://github.com/WWBN/AVideo/wiki/What-to-do-if-your-video-does-not-play
 For live streams, check the streamer log and Nginx log. Use the following command to monitor the Nginx log: 
 `tail -n 200 -f /usr/local/nginx/logs/error.log`
 
+### Check if Nginx is Running
+
+To check if your Nginx RTMP server is running, you can follow these steps:
+
+1. Access the Nginx URL and port in your web browser. For example: `https://mysite.com:8443`.
+2. If you see the Nginx page, it means your server is running.
+3. To check your stats page, access the following URL: `https://mysite.com:8443/stats`.
+4. If the stats page opens successfully, it confirms that your Nginx RTMP server is running correctly.
+
+If any of these pages do not open, you can try the following troubleshooting steps:
+
+1. Restart your Nginx server. You can refer to the following guide for instructions on how to restart Nginx: [How to Restart Nginx](https://github.com/WWBN/AVideo/wiki/How-to-Restart-Nginx).
+2. Review your Nginx installation to ensure that it is properly configured. You can refer to the following guide for guidance on setting up your own stream server using Nginx: [Set up my own Stream Server](https://github.com/WWBN/AVideo/wiki/Set-up-my-own-Stream-Server).
+
 ## JavaScript Errors
 
 If you're experiencing issues with your interactive functionality, this may be due to JavaScript errors or conflicts. Refer to the following guides for diagnosing and resolving JavaScript issues: 
