@@ -1,5 +1,3 @@
-# PredefinedCategory Plugin
-
 The PredefinedCategory plugin provides an easy way to set the default category for video submissions on your site. To configure this plugin, follow the steps below:
 
 1. **Access the Plugin Menu:**
