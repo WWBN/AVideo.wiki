@@ -10,7 +10,7 @@ All rewarded amounts will be directly added to the user's [Wallet](https://githu
 
    - Configure the following parameters in the MonetizeUser plugin:
 
-     - `rewardPerView`:
+     - rewardPerView:
        - Default: 0.1
        - Determines the amount rewarded per view.
        - The value of 0.1 currency is based on your predefined wallet settings.
