@@ -48,21 +48,29 @@ Another way to update AVideo is by downloading a master copy from [GitHub](https
 
 ## 3. Update Plugins
 
-When you update AVideo, check your plugins for any available updates or tables to install.
+Whenever you update AVideo, it's crucial to also check your plugins for any available updates or new tables to install.
 
 ### Find Version Updates
 
-![chrome-capture](https://user-images.githubusercontent.com/18009293/147356872-bc90f645-c7a3-4ae3-8290-c01f6cb72aa6.gif)
+To check if there are updates available for your plugins, please follow the steps as shown in the GIF below:
+
+![Checking for version updates](https://user-images.githubusercontent.com/18009293/147356872-bc90f645-c7a3-4ae3-8290-c01f6cb72aa6.gif)
 
 ### Install Tables
 
-Make sure to run the install tables even if the plugin is not enabled.
+Remember to run the install tables even if the specific plugin is not enabled. This is important to keep all functionalities running smoothly and to be prepared for any potential future plugin activations.
 
-![image](https://user-images.githubusercontent.com/18009293/147356927-394c08e8-e1a0-4001-aec3-46e02d992c14.png)
+![Installing Tables](https://user-images.githubusercontent.com/18009293/147356927-394c08e8-e1a0-4001-aec3-46e02d992c14.png)
 
 ### Paid Plugin Updates
 
-![image](https://user-images.githubusercontent.com/18009293/147356955-8ed3ce66-e888-44bd-b828-dffaafa1ae51.png)
+For the plugins that you've purchased, updates are periodically released to improve functionality and add new features. 
+
+![Paid Plugin Updates](https://user-images.githubusercontent.com/18009293/147356955-8ed3ce66-e888-44bd-b828-dffaafa1ae51.png)
+
+To access these updates, please visit our marketplace at [youphp.tube/marketplace](https://youphp.tube/marketplace/). Make sure to log in to your account. Once logged in, you'll be able to see any available updates for your purchased plugins. 
+
+You will be able to download it directly from the marketplace. Always make sure you have the latest versions to benefit from all the updates and enhancements we make to our plugins. 
 
 # Rollback an Update
 
