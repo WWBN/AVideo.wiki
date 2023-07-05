@@ -4,7 +4,7 @@
 
 YPT Media is a powerful and user-friendly mobile app that lets you enjoy your favorite media on the go. It allows you to easily watch high-quality videos and listen to audio content, all conveniently organized and accessible from your mobile device. Not only this, but you can also lock your screen while listening to the audio, allowing you to enjoy your favorite tunes even while on the move. By receiving push notifications about newly added videos, you'll always stay up-to-date with the latest media content.
 
-Experience the ultimate media viewing and listening experience on your mobile device by [downloading the YPT Media app now](https://play.google.com/store/apps/details?id=ypt.media) for Android and [here for iOS](https://apps.apple.com/us/app/ypt-media/id6446800479).
+Experience the ultimate media viewing and listening experience on your mobile device by downloading the YPT Media app now for [Android](https://play.google.com/store/apps/details?id=ypt.media) and [here for iOS](https://apps.apple.com/us/app/ypt-media/id6446800479).
 
 ## Features
 
