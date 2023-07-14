@@ -72,15 +72,15 @@ This defines how long your Live stream meet can be. after that time, the Livestr
 
 > In the future, we will release paid plans to allow you to upgrade/increase the limits 
 
-### Premium Server Packages
-
-To bring you more value, we offer two Premium Server packages. For $100/month, you can use your server. If you'd prefer to use our server, the package costs $120/month. Both packages offer unlimited access with no waiting time. The only limitation is the hardware capacity of the server.
-
 ### Free/Public Servers
 
 With free/public servers, you can hold unlimited meetings. However, due to CPU and memory usage, we may need to shut down your meet server when not in use. When you return, there may be a wait time of approximately 2 minutes while the server prepares to host your meeting again. This delay is not present with Premium servers.
 
 Upgrade to a Premium server today for seamless, uninterrupted meetings, and say goodbye to wait times.
+
+### Premium Server Packages
+
+To bring you more value, we offer two Premium Server packages. For $100/month, you can use your server. If you'd prefer to use our server, the package costs $120/month. Both packages offer unlimited access with no waiting time. The only limitation is the hardware capacity of the server.
 
 ### Live directly thru the Webcam
 
