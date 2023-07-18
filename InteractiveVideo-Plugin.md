@@ -7,7 +7,7 @@ The "InteractiveVideo" plugin empowers content creators to enhance their videos 
 ## Instructions for Adding Questions to Videos
 
 1. Go to the "Videos Manager" menu located in the top left sandwich menu.
-2. On the right side of each video, you will find a group of buttons. Look for the button labeled "Add Question."
+2. On the right side of each video, you will find a group of buttons. Look for the button labeled "<i class="fas fa-question-circle"></i> Add Question."
 
 ### Adding Questions:
 
