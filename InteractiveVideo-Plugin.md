@@ -26,5 +26,3 @@ Before adding an answer, you need to create a question. Click on the "Edit Quest
 - Each answer can have one assigned "Video Destination." 
 - If a video is set as the destination, clicking on that answer will redirect the user to the assigned video.
 - If no video is set for an answer, the current video will continue playing.
-
-Please note: This markdown code is provided as an improved version of the given text. You can use it to format the instructions in your plugin documentation.
