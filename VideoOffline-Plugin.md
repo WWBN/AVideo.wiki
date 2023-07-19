@@ -22,3 +22,29 @@ The VideoOffline Plugin provides the option to set an expiration time for offlin
 ## Usergroup Privileges
 
 You can configure the VideoOffline Plugin to grant offline privileges only to specific user groups. By selecting certain user groups, such as those with a subscription through the [Subscription Plugin](https://github.com/WWBN/AVideo/wiki/Subscription-Plugin), you can provide offline benefits to eligible users.
+
+## Pre-Convert All Your Videos
+
+To speed up the conversion process, you can use the following command before storing the videos offline. Please note that this conversion will consume additional disk space.
+
+To convert your videos to the offline format using the VideoOffline Plugin in a Ubuntu command-line environment, follow these steps:
+
+1. Open a terminal in your Ubuntu system.
+
+2. Navigate to the AVideo plugin directory using the `cd` command. Assuming your AVideo installation directory is `/var/www/html/AVideo`, run the following command:
+   
+   ```bash
+   cd /var/www/html/AVideo/plugin/VideoOffline
+   ```
+
+3. Once you are in the `VideoOffline` plugin directory, execute the conversion command using PHP by running the following command:
+   
+   ```bash
+   php convertVideo.commandLine.php
+   ```
+
+   This command will initiate the conversion process for all the videos, transforming them into the offline format compatible with the VideoOffline Plugin.
+
+4. Wait for the conversion process to complete. The time taken will depend on the number and size of the videos being converted.
+
+5. After the conversion is finished, the videos will be ready for offline consumption by users through the VideoOffline Plugin.
