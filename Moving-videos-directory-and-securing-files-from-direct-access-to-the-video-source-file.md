@@ -54,28 +54,37 @@ This guide will walk you through the process of moving the AVideo videos directo
 
 ## Steps to Move AVideo Videos Directory
 
-**Move Videos**: Change to the AVideo videos directory and either move or copy the videos to the newly mounted drive:
+**Step 1: Identify the New Mounted Drive**
+
+Ensure you have mounted the new drive to your server and obtained its absolute path. For this guide, we will use the placeholder "newMountedDisk" to represent the absolute path of the newly mounted drive.
+
+**Step 2: Move Videos to the New Drive**
+
+Change to the AVideo installation directory and move the videos to the newly mounted drive using the following commands:
 
 ```bash
 cd /var/www/html/AVideo/
 sudo mv ./videos /newMountedDisk/videos
 ```
 
+**Note**: Replace "/newMountedDisk" with the actual absolute path to the newly mounted drive.
+
 ## Creating a Symbolic Link 
 
-To create a symbolic link to make the videos accessible from the original location, follow these steps:
+**Step 3: Create the Symbolic Link**
 
-**Create the Symbolic Link**: Create the symbolic link using the `ln` command:
+Creating a symbolic link is a convenient way to host the videos directory on the new drive while maintaining access from the original location. Use the `ln` command as follows:
 
 ```bash
 sudo ln -s /newMountedDisk/videos /var/www/html/AVideo/videos
 ```
 
-Now, the AVideo videos should be accessible both from the new location (/newMountedDisk/videos) and through the symbolic link (/var/www/html/AVideo/videos).
+**Note**: Replace "/newMountedDisk" with the actual absolute path to the newly mounted drive.
+
+Now, the AVideo videos should be accessible both from the new location (e.g., "/newMountedDisk/videos") and through the symbolic link (e.g., "/var/www/html/AVideo/videos").
 
 ## Verification
 
 To ensure everything is working as expected, access your AVideo application and play some videos. Verify that the videos are loading and playing correctly from the new location and through the symbolic link.
 
-
-
+By following these steps and creating a symbolic link, you have successfully moved the AVideo videos directory to another drive, utilizing the benefits of a new storage location while preserving accessibility from the original path. This approach can help improve storage efficiency and optimize your AVideo installation.
