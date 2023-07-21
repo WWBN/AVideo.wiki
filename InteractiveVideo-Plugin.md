@@ -9,6 +9,8 @@ The "InteractiveVideo" plugin empowers content creators to enhance their videos 
 1. Go to the "Videos Manager" menu located in the top left sandwich menu.
 2. On the right side of each video, you will find a group of buttons. Look for the button labeled "[?] Add Question."
 
+![image](https://github.com/WWBN/AVideo/assets/18009293/59517d7e-580b-4666-abc7-5e17e75aae2a)
+
 ### Adding Questions:
 
 - If `Show in Seconds` is set to 0, the question will appear at the beginning of the video.
