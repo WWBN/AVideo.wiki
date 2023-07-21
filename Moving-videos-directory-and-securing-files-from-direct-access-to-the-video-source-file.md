@@ -46,13 +46,36 @@ This is necessary for secure files and configuration assistant
         RewriteRule    ^videos/([A-Za-z0-9-_.]+)$ view/xsendfile.php?file=$1    [NC,L]
     </IfModule>
 
-## Move your videos directory
+# Moving AVideo Videos Directory to Another Drive and Creating a Symbolic Link
 
-    sudo mv /home/daniel/Dropbox/htdocs/YouPHPTube/videos /home/daniel/Documentos/videos
+This guide will walk you through the process of moving the AVideo videos directory to another drive and creating a symbolic link to ensure the videos are accessible from the new location. Please make sure to follow the steps carefully to avoid any potential issues.
 
-## Must create a symbolic link
+**Note: Before proceeding, ensure you have a complete backup of your AVideo installation and videos.**
 
-    sudo ln -s /home/daniel/Documentos/videos /home/daniel/Dropbox/htdocs/YouPHPTube/videos
+## Steps to Move AVideo Videos Directory
+
+**Move Videos**: Change to the AVideo videos directory and either move or copy the videos to the newly mounted drive:
+
+```bash
+cd /var/www/html/AVideo/
+sudo mv ./videos /newMountedDisk/videos
+```
+
+## Creating a Symbolic Link 
+
+To create a symbolic link to make the videos accessible from the original location, follow these steps:
+
+**Create the Symbolic Link**: Create the symbolic link using the `ln` command:
+
+```bash
+sudo ln -s /newMountedDisk/videos /var/www/html/AVideo/videos
+```
+
+Now, the AVideo videos should be accessible both from the new location (/newMountedDisk/videos) and through the symbolic link (/var/www/html/AVideo/videos).
+
+## Verification
+
+To ensure everything is working as expected, access your AVideo application and play some videos. Verify that the videos are loading and playing correctly from the new location and through the symbolic link.
 
 
 
