@@ -46,7 +46,43 @@ This is necessary for secure files and configuration assistant
         RewriteRule    ^videos/([A-Za-z0-9-_.]+)$ view/xsendfile.php?file=$1    [NC,L]
     </IfModule>
 
-This is a useful update for your tutorial. Here is your text with the required addition:
+# Moving AVideo Videos Directory to Another Drive and Creating a Symbolic Link
+
+This guide will walk you through the process of moving the AVideo videos directory to another drive and creating a symbolic link to ensure the videos are accessible from the new location. Please make sure to follow the steps carefully to avoid any potential issues.
+
+**Note: Before proceeding, ensure you have a complete backup of your AVideo installation and videos.**
+
+## Steps to Move AVideo Videos Directory
+
+**Step 1: Identify the New Mounted Drive**
+
+Ensure you have mounted the new drive to your server and obtained its absolute path. For this guide, we will use the placeholder "newMountedDisk" to represent the absolute path of the newly mounted drive.
+
+**Step 2: Move Videos to the New Drive**
+
+Change to the AVideo installation directory and move the videos to the newly mounted drive using the following commands:
+
+```bash
+cd /var/www/html/AVideo/
+sudo mv ./videos /newMountedDisk/videos
+```
+
+**Note**: Replace "/newMountedDisk" with the actual absolute path to the newly mounted drive.
+
+## Creating a Symbolic Link 
+
+**Step 3: Create the Symbolic Link**
+
+Creating a symbolic link is a convenient way to host the videos directory on the new drive while maintaining access from the original location. Use the `ln` command as follows:
+
+```bash
+sudo ln -s /newMountedDisk/videos /var/www/html/AVideo/videos
+```
+
+**Note**: Replace "/newMountedDisk" with the actual absolute path to the newly mounted drive.
+
+Now, the AVideo videos should be accessible both from the new location (e.g., "/newMountedDisk/videos") and through the symbolic link (e.g., "/var/www/html/AVideo/videos").
+
 
 # Modifying `configuration.php` When Moving AVideo Videos Directory
 
@@ -103,8 +139,11 @@ Remember to replace `'https://mysite.com/'` with your actual site URL.
 
 Save the changes and exit the text editor. If you're using `nano`, you can do this by pressing `Ctrl + X`, then `Y` to confirm saving changes, and finally `Enter` to confirm the file name.
 
-## Step 6: Test Your Site
+# Verification
 
-After making these changes, test your AVideo site to ensure it works as expected and correctly references the videos directory.
+To ensure everything is working as expected, access your AVideo application and play some videos. Verify that the videos are loading and playing correctly from the new location and through the symbolic link.
 
-By following these steps, you've modified the `configuration.php` file to ensure your AVideo site can reference a videos directory that has been moved to another drive.
+By following these steps and creating a symbolic link, you have successfully moved the AVideo videos directory to another drive, utilizing the benefits of a new storage location while preserving accessibility from the original path. This approach can help improve storage efficiency and optimize your AVideo installation.
+
+
+
