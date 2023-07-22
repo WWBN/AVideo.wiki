@@ -46,6 +46,8 @@ This is necessary for secure files and configuration assistant
         RewriteRule    ^videos/([A-Za-z0-9-_.]+)$ view/xsendfile.php?file=$1    [NC,L]
     </IfModule>
 
+This is a useful update for your tutorial. Here is your text with the required addition:
+
 # Moving AVideo Videos Directory to Another Drive and Creating a Symbolic Link
 
 This guide will walk you through the process of moving the AVideo videos directory to another drive and creating a symbolic link to ensure the videos are accessible from the new location. Please make sure to follow the steps carefully to avoid any potential issues.
@@ -82,6 +84,27 @@ sudo ln -s /newMountedDisk/videos /var/www/html/AVideo/videos
 **Note**: Replace "/newMountedDisk" with the actual absolute path to the newly mounted drive.
 
 Now, the AVideo videos should be accessible both from the new location (e.g., "/newMountedDisk/videos") and through the symbolic link (e.g., "/var/www/html/AVideo/videos").
+
+## Modify the /var/www/html/AVideo/videos/configuration.php file 
+
+In your configuration file you will find the following code.
+
+```php
+if(!empty($_SERVER['SERVER_NAME']) && $_SERVER['SERVER_NAME']!=='localhost' && !filter_var($_SERVER['SERVER_NAME'], FILTER_VALIDATE_IP)) {
+    // get the subdirectory, if exists
+    $file = str_replace("\\", "/", __FILE__);
+    $subDir = str_replace(array($_SERVER["DOCUMENT_ROOT"], 'videos/configuration.php'), array('',''), $file);
+    $global['webSiteRootURL'] = "http".(!empty($_SERVER['HTTPS'])?"s":"")."://".$_SERVER['SERVER_NAME'].$subDir;
+}else{
+    $global['webSiteRootURL'] = 'https://mysite.com/';
+}
+```
+
+You need to make sure your site will not be dynamically created, so replace the code above with 
+
+```php
+$global['webSiteRootURL'] = 'https://mysite.com/';
+```
 
 ## Verification
 
