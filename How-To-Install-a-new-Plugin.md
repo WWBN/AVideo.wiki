@@ -1,40 +1,43 @@
-Plugins are utilities that provide additional functionality to your AVideo. To install a plugin you just need to put the plugin zip file. Once a plugin is installed, you may activate it or deactivate it from the Plugins menu in your plugin manager.
+Plugins are powerful tools that extend the capabilities of AVideo. They're simple to install - you just need to upload the zip file of the plugin. Once installed, you can easily manage your plugins, including activation and deactivation, from the Plugin Manager in your AVideo interface.
 
-You can buy our commercial plugins here https://youphp.tube/marketplace/
+You can explore and purchase a variety of commercial plugins directly from our marketplace at https://youphp.tube/marketplace/.
 
-To install a plugin you have two options:
+## How to Download the Plugin
 
-## 1 - Use the app plugin button 
+Upon successful purchase, a download button will appear in the interface of the plugin itself. Click this button to download a zip file containing the encrypted plugin. Rest assured, even though the plugin is encrypted for security reasons and to protect intellectual property, it will work seamlessly with AVideo upon installation.
 
-To use this button, make sure you have the unzip app on your server
+## How to Install the Plugin
+
+There are two methods to install a plugin:
+
+## Method 1: Using the Plugin Upload Button 
+
+Before using this method, ensure that the unzip application is installed on your server. You can install it using the following command:
 
 `sudo apt-get install unzip`
 
-You will also need to make the plugin dir writable before upload
+Next, ensure the plugin directory is writable before the upload. You can do this using the following command:
 
 `chown www-data:www-data /var/www/html/AVideo/plugin/ && chmod 755 /var/www/html/AVideo/plugin/`
 
-If you are still not sure how to do it, take a look at this video: https://tutorials.avideo.com/video/110/donwloading-and-installing-a-plugin
+If you need further guidance, you can watch our tutorial video here: https://tutorials.avideo.com/video/110/donwloading-and-installing-a-plugin
 
-## 2 - Upload the unzipped folder
+## Method 2: Uploading the Unzipped Folder
 
-Unzip the file and upload this to the plugin directory on your AVideo server. Usually the directory is `/var/www/html/AVideo/plugin/`.
+Unzip the downloaded file and upload the resulting folder to the plugin directory on your AVideo server. Usually, this directory is `/var/www/html/AVideo/plugin/`.
 
-The Folder must be the same name as the file inside, for example, if you are uploading the _Video Resolution Switcher plugin_, you should have a directory name called
+Make sure the uploaded directory name matches the name of the file inside it. For instance, if you're uploading the 'Video Resolution Switcher' plugin, the directory structure should look like this:
 
     VideoResolutionSwitcher 
        |_ VideoResolutionSwitcher.php
        |_ Other files ...
 
-## 3 - Permissions
+## Addressing Permission Issues
 
-Sometimes you upload a new plugin version and nothing changes. this is probably regarding a permission problem.
-
-In this case is recommended you do delete the plugin folder, then upload it again...
-
-for example, you can delete the folder with the command: 
+If you're experiencing issues where nothing changes upon uploading a new plugin version, this might be due to a permission problem. In such cases, it's recommended to delete the plugin folder, then upload it again. For instance, to delete the folder, you can use the following command:
 
 `rm -R /var/www/html/AVideo/plugin/Notifications/`
 
-then you can use the form to upload the plugin again.
+Then, you can use the AVideo interface to upload the plugin again.
 
+Following these steps should allow you to smoothly download, install, and use your new AVideo plugins.
