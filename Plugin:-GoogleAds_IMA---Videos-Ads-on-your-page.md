@@ -1,10 +1,10 @@
 # GoogleAds_IMA Plugin for AVideo
 
-The GoogleAds_IMA plugin provides seamless integration with the Google IMA SDK, allowing for compliance with VAST 3.0 and VPAID 2 JS standards. While the plugin name features 'GoogleAds', it's important to note that this plugin is not restricted to Google's services. You can use it with any ad server or company that adheres to the VAST standards.
+The GoogleAds_IMA plugin provides seamless integration with the Google IMA SDK, allowing for compliance with VAST 3.0 and VPAID 2 JS standards. While the plugin name features 'GoogleAds', **it's important to note that this plugin is not restricted to Google's services. You can use it with any ad server or company that adheres to the VAST standards.**
 
 ## Configuration and Usage
 
-1. To use this plugin, you must first apply for an AdSense account or another VAST compatible service, and follow their respective approval processes. 
+1. To use this plugin, you must first apply for an AdSense account or another VAST-compatible service, and follow their respective approval processes. 
    
 2. After approval, you'll receive a unique publisher ID that can be used to request live video ads. Remember to remove all instances of the adtest=on parameter to ensure proper operation. 
 
@@ -12,7 +12,7 @@ The GoogleAds_IMA plugin provides seamless integration with the Google IMA SDK, 
 
 ## Utilization Beyond Google
 
-This plugin works with any VAST compatible company. If you're exploring alternatives, consider checking out this [list of ad server companies](https://www.adglare.com/top-ad-server-list). 
+This plugin works with any VAST-compatible company. If you're exploring alternatives, consider checking out this [list of ad server companies](https://www.adglare.com/top-ad-server-list). 
 
 ## User Customization
 
