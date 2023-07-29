@@ -1,5 +1,7 @@
 The LiveSearch Plugin for AVideo enhances your platform's search functionality, offering real-time results as users type their search queries. This instant feedback improves the user experience, making content discovery faster and more intuitive.
 
+![chrome-capture-2023-6-29 (1)](https://github.com/WWBN/AVideo/assets/18009293/03e22536-9a85-4228-8661-306cc57438b9)
+
 ## Key Features of the LiveSearch Plugin
 
 1. **Instant Search Results:** The LiveSearch Plugin immediately begins suggesting results as soon as users start typing into the search bar. This dynamic approach to content discovery facilitates a seamless, efficient search experience.
