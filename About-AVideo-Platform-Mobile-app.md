@@ -1,4 +1,4 @@
-# Free AVideo Platform App  
+# Free AVideo Platform App (Deprecated)
 
 <img src="https://platform.avideo.com/website/assets/151/images/favicon.png" width="100px" height="100px"/>
 
