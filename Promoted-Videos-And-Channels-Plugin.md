@@ -1,74 +1,44 @@
 # PromoteVideos Plugin
 
-Check our [Video Tutorial](https://tutorials.youphptube.com/video/promoted-videos-and-channels)
+The PromoteVideos Plugin is a powerful tool that allows users to promote their videos or channels within the YouPHPTube platform. By using this plugin, users can gain more visibility and reach a wider audience, ultimately enhancing their content's exposure and engagement.
 
-For this plugin you must enable the YPTWallet plugin and within this plugin, check the enablePlugin_YPTWalletPayPal option.
+## Benefits of the PromoteVideos Plugin
 
-The basic for this plugin is that each user will have a wallet now and the system administrator can change the wallet value of any user.
+1. **Enhanced Visibility**: Users can boost the visibility of their videos or channels through promotions, reaching a larger audience and increasing their chances of attracting new viewers and subscribers.
 
-## Use PayPal to add credits
+2. **Flexible Promotion Periods**: Users have the flexibility to choose specific start and end dates for their promotions, ensuring they align with their marketing strategies and content release schedules.
 
-There is also an option to automatic add more credit into the wallets through PayPal
+3. **Customizable Investment**: The plugin allows users to invest a chosen amount in their promotions, and the system calculates the promotion time accordingly. This enables users to tailor their promotions based on their budget and promotional goals.
 
-To use PayPal you will need an account and acquire your ClientID and your ClientSecret
+4. **Promotion Sorting**: The platform's main page displays promoted videos and channels in descending order, based on the value of the hourly promotion. This ensures that the highest bidder's content appears first on the homepage, creating a competitive and fair promotion system.
 
-> You should use the new Developer Portal to create your Apps and get sandbox and live credentials for each: https://developer.paypal.com/
+## How to Use PayPal for Adding Credits
 
-1. As before - log in to your PayPal account at: https://developer.paypal.com
-1. PayPal, like everyone else, Wants to show ads. So you may have to look around to actually get to the developer website. Just keep looking until you get to where it has "Log in" at the top.
-1. Once logged in click on the "Dashboard".
-1. Once to the Dashboard click on the "My Account" FIRST- BEFORE anything else.
-1. Once to the "My Account" part make sure you can do everything (ie: there are GREEN check marks in both columns. Or if you don't want to do some things - make sure they are NOT check marked.)
-1. To activate (or Enable) something just click on the link and follow what it says to do.
-1. Once through with that click on the "My Apps" link on the left. If you are no longer where you can do that then go back to #2 above and start over.
-1. Once on the "My Apps" page; click on the link to "Create App".
-1. This will ask you to name the app and select an account to develop the app with.
-1. Once through putting in all of that information - you are through and PayPal will give you all of the information you need.
+For users who wish to add credits to their wallets through PayPal, the plugin offers a convenient option. To use PayPal, you'll need a PayPal account and acquire your ClientID and ClientSecret from the PayPal Developer Portal. If you don't have a real PayPal account for testing purposes, the plugin comes pre-configured with sandbox settings, allowing you to use the following test credit card numbers:
 
-## About the plugin
+- American Express: 378282246310005, 371449635398431, 378734493671000
+- Australian BankCard: 5610591081018250
+- Diners Club: 30569309025904, 38520000023237
+- Discover: 6011111111111117, 6011000990139424
+- MasterCard: 5555555555554444, 5105105105105100
+- Visa: 4111111111111111, 4012888888881881, 4222222222222
 
-By default this plugin already comes with my paypal sandbox settings, where you can use it to test the operation, since this account is not true, and any credit card number will be accepted.
+To enable real payments, you can disable the sandbox option and replace the sandbox credentials with your actual PayPal ClientID and ClientSecret.
 
-* American Express 378282246310005
-* American Express 371449635398431
-* American Express Corporate 378734493671000
-* Australian BankCard 5610591081018250
-* Diners Club 30569309025904
-* Diners Club 38520000023237
-* Discover 6011111111111117
-* Discover 6011000990139424
-* MasterCard 5555555555554444
-* MasterCard 5105105105105100
-* Visa 4111111111111111
-* Visa 4012888888881881
-* Visa 4222222222222
+## Using the Plugin to Enable Promotions
 
-> Note : Even though this number has a different character count than the other test numbers, it is the correct and functional number.
+1. To enable promotions, users can access the video management section and click on the star button for the desired video, or visit their channel page and click on the designated button.
 
+2. A form will pop up, allowing users to set a start date and time (must be in the future) and end date for the promotion period.
 
-### To enable real payments.
+3. Users can specify the amount they want to invest in the promotion. The system will calculate the promotion time based on the investment amount.
 
-check a disableSandbox option and replace the values ​​of your ClientID and your ClientSecret with your account payment values
+4. On the right side of the form, users can view the promoted times and the corresponding value per hour of promotion.
 
-## The Video and Placement promotion plugin works as follows.
+## Managing Site Credits
 
-Each your way can promote your videos or channels
+The site credits generated through promotions can either disappear or be directed to a main wallet. To set a main wallet to receive all credits from the site, users need to set the **mainWallet_user_id** option to the user_id of the main wallet in the database. This ensures that credits from promotions are consolidated in the designated main wallet.
 
-### Where to find the Form to enable as promotions
+## Conclusion
 
-1. In the video management section you have a star button
-1. On your channel page, you have a button written.
-
-In any of those options will pop up a form, you may choose a start date and time (must be greater than the current date and time) and an end date (logically greater than the start date)
-
-One field with the amount you want to invest in the period. The amount invested will be calculated by the amount of hours your video will be promoted.
-
-On the right side of the form you can see and the times that are promoted and the value per hour of promotion.
-
-The main page will display the videos and channels with offers for that period, an order that will be deployed in decreasing terms according to the hourly value, so the highest bidder for video promotion will show up first on the homepage under the promoted videos list. This is followed by the next highest bidder and so on to the last.
-
-### Where the site credits goes?
-
-It can just disappear or you can set a main wallet to receive all credits from the site , just set the **mainWallet_user_id** option, that must be the same user_id on the database, for example, Every time some one promote a video, those credits I want to go to the admin account, the admin account on users database is the ID=1, so I will put the number 1 on the **mainWallet_user_id** option.
-
-On the video tutorial all used money goes back to the main wallet, that was preview configured on the plug in options.
+The PromoteVideos Plugin offers an excellent opportunity for users to boost the visibility of their videos or channels on the YouPHPTube platform. With customizable promotions, flexible investment options, and the possibility to use PayPal for adding credits, this plugin empowers content creators to reach their target audience effectively. Whether you're looking to promote your own content or explore the promoted content as a viewer, the PromoteVideos Plugin provides a dynamic and engaging promotional experience.
