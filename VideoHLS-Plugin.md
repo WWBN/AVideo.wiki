@@ -1,35 +1,35 @@
-> HTTP Live Streaming (also known as HLS) is an HTTP-based adaptive bitrate streaming communications protocol implemented by Apple Inc. as part of its QuickTime, Safari, OS X, and iOS software. Client implementations are also available in Microsoft Edge, Firefox and some versions of Google Chrome. Support is widespread in streaming media servers.
+The VideoHLS Plugin is designed specifically for VOD (Video-On-Demand) videos, offering a range of benefits to enhance your video streaming experience. With this plugin enabled, your VOD content will be delivered in HLS format, providing various advantages to both content creators and viewers.
 
-Got it from https://en.wikipedia.org/wiki/HTTP_Live_Streaming
+## HLS Encoding and Adaptive Bitrate
 
-* This plugin will unlock the HLS option on the encoder.
-* The resolution switch plugin is useless, this format will automatically switch resolution based on your current connection/bandwidth.
-* The files are encrypted
-* This format is a lot harder to download (not impossible but a lot harder), so you will not be able to use the download button anymore.
-* You will not be able to use this format with AWS_S3 plugin or BlackBlaze_B2 plugin or FTP_Storage, but the good news is, you can use the plugin [YPTStorage](https://github.com/YouPHPTube/YouPHPTube-Storage) or our [CDN Storage](https://github.com/WWBN/AVideo/wiki/CDN-Storage) so save your files and expand your drives
+* The plugin unlocks the HLS (HTTP Live Streaming) option on the encoder, enabling adaptive bitrate streaming for your videos. HLS automatically adjusts the resolution based on the viewer's internet connection, ensuring smooth playback without buffering or lag.
 
-# Benefits
+* Your VOD files will be encrypted, making it more challenging for external downloaders to access and download your videos. This enhances the security of your content and protects your encryption key from unauthorized use.
 
-## Download Protection
+* Enabling HLS format means that the conventional download button will no longer be available for viewers to download the video directly. This adds an extra layer of protection to your content.
 
-It will protect your encryption key from being used by external downloaders. with this enable we expect to block any downloader tool to download your video.
+* As a content creator, you can whitelist the encoder's IP address in the plugin's parameters to allow the encoder to download the video for thumbnail extraction, even with download protection enabled.
 
-Even your encoder will not be able to download your video to extract the Thumbnails. To fix it you MUST whitelist the encoder IP in the plugin's parameters. Check an issue sample here https://github.com/WWBN/AVideo/issues/3023
+## Benefits of Adaptive Bitrate
 
-## Adaptive Bitrate
+The adaptive bitrate feature ensures that each viewer receives the best video quality possible based on their internet speed. This means that your video quality will adjust dynamically, providing a seamless viewing experience regardless of the viewer's internet connection.
 
-Your player will measure the internet speed available to each viewer of a given video, then, the video quality they are being served is adjusted dynamically. your video will dynamically provide you with the best possible video quality while minimizing buffering and lagging and the quality will scale up as long as your internet is fast enough to handle the load
+## Automatic HLS Resolutions
 
-With the automatic HLS encoding activated, we will automatically convert the video to the following resolutions.
+With the automatic HLS encoding activated, your videos will be automatically converted to various resolutions to accommodate different devices and internet speeds. The following resolutions are supported:
 
-* 2160p
-* 1440p
-* 1080p
-* 720p
-* 480p
+* 2160p (4K)
+* 1440p (2K)
+* 1080p (Full HD)
+* 720p (HD)
+* 480p (SD)
 * 360p
 * 240p
 
-But, to make sure we will not waste disk space and bandwidth we will examine the file source, before encoding, and we will not upconvert the video.
+However, to optimize disk space and bandwidth usage, the plugin will intelligently examine the video source before encoding. If you upload a video in a specific resolution (e.g., 720p), the plugin will only convert it into the resolutions that make sense for a seamless experience, such as 480p, 360p, and 240p. This ensures that viewers with slower internet connections can still enjoy smooth playback at a lower resolution without wasting your resources.
 
-for example, if you upload a 720p video, we will only convert it into 720p, 480p, 360p, and 240p so it will guarantee the best experience for your users. even a slower connection will be able to play a 240p video and also we will not waste your resources.
+## Storage Options
+
+While the HLS format does not support AWS_S3, BlackBlaze_B2, or FTP_Storage plugins, you have other storage options available. You can use the [YPTStorage](https://github.com/YouPHPTube/YouPHPTube-Storage) plugin or the [CDN Storage](https://github.com/WWBN/AVideo/wiki/CDN-Storage) to store your HLS-encoded videos and expand your storage capabilities.
+
+The VideoHLS Plugin is a valuable addition to your video platform, enhancing video quality, protection, and adaptive streaming capabilities for VOD content. By using HLS encoding, you can deliver an optimized and secure viewing experience for your audience while minimizing buffering and maximizing video performance.
