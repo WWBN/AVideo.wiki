@@ -16,6 +16,8 @@ Upon installation of the SubtitleSwitcher plugin, several options are available 
 
 Once the plugin is enabled, two new options will appear in the video manager - 'Create Subtitle' and 'Upload Subtitle'. The 'Upload Subtitle' option allows for uploading a .srt or .vtt file. The 'Create Subtitle' option opens an editor where you can set the start and end times for each subtitle text segment and edit the subtitle text.
 
+![chrome-capture-2023-7-1](https://github.com/WWBN/AVideo/assets/18009293/06286294-df1f-437e-9249-efd4ed4d1eaa)
+
 # The transcriber
 
 Vosk is an offline speech recognition toolkit that supports multiple languages. The Vosk-transcriber is a Python package that utilizes the Vosk library to transcribe audio files. By installing Vosk-transcriber in Ubuntu, you can enable the SubtitleSwitcher plugin to automatically transcribe videos and audio. This will allow you to generate accurate subtitles for your videos in various languages without the need for an internet connection. Follow this step-by-step guide to install Vosk-transcriber in Ubuntu and enhance the functionality of the subtitleSwitcher plugin with speech recognition capabilities.
