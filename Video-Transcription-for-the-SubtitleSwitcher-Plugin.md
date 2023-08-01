@@ -1,3 +1,21 @@
+SubtitleSwitcher is a powerful plugin for the AVideo platform. It allows users to upload or manually create subtitles, supporting .srt and .vtt files. In addition to these features, SubtitleSwitcher integrates with the offline speech recognition toolkit Vosk, enabling automatic transcription of videos and audios. This tutorial will guide you through the installation and configuration of the SubtitleSwitcher plugin and the Vosk transcriber.
+
+## SubtitleSwitcher Plugin Options
+
+Upon installation of the SubtitleSwitcher plugin, several options are available for customization:
+
+- **subtitleDivStyle**: Defines the appearance of the subtitle section.
+- **disableSubtitleSettings**: If enabled, the user won't be able to modify subtitle settings.
+- **disableUTF8Encode**: Turns off UTF8 encoding for subtitles.
+- **addClosedCaptionIcons**: Adds icons to the closed captions.
+- **defaultSubtitleIsOff**: Defines if subtitles are turned off by default.
+- **defaultSubtitleLanguage**: Sets the default subtitle language.
+- **defaultSubtitleLanguageUseUserLocation**: If enabled, the default subtitle language is based on the user's location.
+- **automaticTranscript**: If enabled, uses Vosk transcriber for automatic transcriptions.
+- **automaticTranscriptModelPath**: Sets the file path for the Vosk language model.
+
+Once the plugin is enabled, two new options will appear in the video manager - 'Create Subtitle' and 'Upload Subtitle'. The 'Upload Subtitle' option allows for uploading a .srt or .vtt file. The 'Create Subtitle' option opens an editor where you can set the start and end times for each subtitle text segment and edit the subtitle text.
+
 # The transcriber
 
 Vosk is an offline speech recognition toolkit that supports multiple languages. The Vosk-transcriber is a Python package that utilizes the Vosk library to transcribe audio files. By installing Vosk-transcriber in Ubuntu, you can enable the SubtitleSwitcher plugin to automatically transcribe videos and audio. This will allow you to generate accurate subtitles for your videos in various languages without the need for an internet connection. Follow this step-by-step guide to install Vosk-transcriber in Ubuntu and enhance the functionality of the subtitleSwitcher plugin with speech recognition capabilities.
