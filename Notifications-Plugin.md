@@ -1,44 +1,41 @@
-**To enable notifications you are required to acquire the Notification plugin [here](https://www.youphptube.com/plugins/)**
+**Notification Setup Guide**
 
-## Notification by email
+To enable notifications on your platform, you will need to acquire the Notification plugin from [here](https://www.youphptube.com/plugins/).
 
-make sure your email is properly configured, if you are not sure how to do it, follow [this](https://github.com/YouPHPTube/YouPHPTube/wiki/Setting-up-YouPHPTube-to-send-emails)
+## Notification by Email
 
-## Browser notification and mobile app notification
-> Web Push Platforms and Native App Platforms
+Ensure that your email is properly configured. If you're unsure about how to do this, follow the instructions provided in [this guide](https://github.com/YouPHPTube/YouPHPTube/wiki/Setting-up-YouPHPTube-to-send-emails).
 
-### OneSignal
+## Browser and Mobile App Notifications
+> Utilizing Web Push and Native App Platforms
 
-We choose the [OneSignal](https://onesignal.com/) because it gives you for a free account: Unlimited Web & Mobile Push Notifications and 30K web Subscribers
+### OneSignal Integration
 
-They are also very clear on their requirements and how to configure it.
+We have selected [OneSignal](https://onesignal.com/) for its excellent features, offering Unlimited Web & Mobile Push Notifications and accommodating 30K web subscribers for free.
 
-To enable this service on the Notification plugin you will need to provide us the following:
+To enable the OneSignal service with the Notification plugin, you need to provide us with the following information:
 
-* oneSignalEnabled
+* **oneSignalEnabled:**
+    - Check the option above to enable it.
 
-Check the option above
+* **oneSignalAPPID:**
+* **oneSignalRESTAPIKEY:**
+    - Access the site [https://app.onesignal.com](https://app.onesignal.com) and follow the instructions outlined [here](https://documentation.onesignal.com/docs/accounts-and-keys) to obtain these values.
 
-* oneSignalAPPID:
-* oneSignalRESTAPIKEY:
+* **oneSignalFIREBASE_SENDER_ID:**
+    - This is necessary for Android notifications. Access the Firebase site [https://firebase.google.com/](https://firebase.google.com/) and follow the instructions given [here](https://documentation.onesignal.com/docs/generate-a-google-server-api-key).
 
-For the items above access the site https://app.onesignal.com, and follow the instructions here https://documentation.onesignal.com/docs/accounts-and-keys
+After configuring the above, all further setup must be performed on the [OneSignal](https://onesignal.com/) site.
 
-* oneSignalFIREBASE_SENDER_ID:
+For iOS notifications, we recommend following [this tutorial](https://documentation.onesignal.com/docs/generate-an-ios-push-certificate). However, please note that "Option A: Try out our Automatic Provisioning Tool" might not work for everyone. In such cases, you can opt for **Option B: Create Certificate Request Manually**.
 
-This is required for Android notifications, access the Firebase site https://firebase.google.com/, and then follow the instructions here https://documentation.onesignal.com/docs/generate-a-google-server-api-key
+### Important: Uploading the OneSignal SDK
 
-After that, all other work must be done on the [OneSignal](https://onesignal.com/) site
-
-For iOS notifications, I follow [this tutorial](https://documentation.onesignal.com/docs/generate-an-ios-push-certificate), but Option A: Try out our Automatic Provisioning Tool does NOT work for me. I had to use **Option B: Create Certificate Request Manually**
-
-### Important, do not forget to upload the OneSiganl SDK to your site root if you select full https
-
-You will need to download the OneSignal SDK files and upload them to the top-level root of your site directory.
+If you select full HTTPS, do not forget to upload the OneSignal SDK files to the top-level root of your site directory. These files can be downloaded from the OneSignal website.
 
 ### Webhooks
 
-We offer a webhook to notify new videos and we will send the following fields
+We provide a webhook to notify you of new videos, and it will send the following fields:
 
 | Column | Value |
 |---|---|
@@ -56,3 +53,5 @@ We offer a webhook to notify new videos and we will send the following fields
 | imagesJson | A JSON with the images for the video  |
 | url |  The video Streamer URL  |
 | urlEmbed | The Video Streamer URL for embed  |
+
+By following these instructions and setting up the necessary configurations, you can enable effective notifications on your platform and keep your users informed and engaged.
