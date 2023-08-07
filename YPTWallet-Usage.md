@@ -1,54 +1,51 @@
-# What is it
-It is a virtual wallet that you can store some credits, to use on the YouPHPTube.
-you probably need some other plugins to be able to spend those credits.
+## YPTWallet Plugin Guide
 
-This is quite interesting to avoid third parties fees.
+The YPTWallet Plugin acts as a virtual wallet where users can store credits to use on the AVideo platform. These credits can be spent using additional plugins, providing a useful solution to circumvent third-party fees. The YPTWallet plugin integrates seamlessly with PayPal and Stripe. 
 
-# Manual Requests
-On every manual request, the specified email on the configuration will be notified about the request.
-## Add Funds
-This option is in case the site receives payment in other ways defined by the administrator. 
+You can refer to the PayPalYPT plugin setup [here](https://github.com/WWBN/AVideo/wiki/PayPalYPT-Plugin) and StripeYPT plugin setup [here](https://github.com/WWBN/AVideo/wiki/StripeYPT-Plugin).
 
-In this case, when the user makes the payment he must notify the site that the payment was made. so the administrator can approve or cancel the request.
+### Manual Requests
 
-If the payment is approved, the credit is automatically added to the user's wallet.
+Upon each manual request, the administrator's specified email will receive a notification. 
 
-## Withdrawl Funds
-When a user requests a withdrawal, the requested balance is automatically removed from the user wallet and the transaction will be pending on the user history.
+#### Adding Funds
 
-If the Admin sets this history log to Cancel the credit will be refunded to the user, otherwise, the credit goes to the admin wallet.
+Users can top up their wallets if the site administrator accepts payment through various means. After making the payment, users need to notify the administrator, who can then approve or cancel the request. Once the payment is approved, the credits are automatically added to the user's wallet.
 
-# Configuration Options
+#### Withdrawing Funds
 
-* decimalPrecision = The decimal precision of the currency you will use on your site
-* wallet_button_title = The top button title;
-* add_funds_text = The text that appear on the automatic add page (PayPal);
-* add_funds_success_success = Text used in case of automatic add funds success;
-* add_funds_success_cancel = Text used in case of automatic add funds cancel;
-* add_funds_success_fail = Text used in case of automatic add funds fail;
-* transfer_funds_text = Text used on the transfer page;
-* transfer_funds_success_success = Text used in case of transfer funds success;
-* transfer_funds_success_fail =Text used in case of transfer funds fail;
-* withdraw_funds_text = Text used on withdraw page;
-* withdraw_funds_success_success = Text used in case of withdrawing funds success;
-* withdraw_funds_success_fail = Text used in case of withdrawing funds success;
-* currency = Currency abbreviation (USD);
-* currency_symbol = "$";
-* addFundsOptions = an JSON array with the values options to add funds;
-* showWalletOnlyToAdmin = check this in case you want only admin to see the wallet on the top;
-* CryptoWalletName = Each user can add a Cryptocurrency wallet address, and that is the name we will label it;
-* enableAutomaticAddFundsPage = Enable this in case you want to use PayPal;        
-* enableManualAddFundsPage = Enable this in case you want a manual add funds option (useful to use your own currency);        
-* manualAddFundsMenuTitle = The menu label;
-* manualAddFundsPageButton = The confirm button label;
-* manualAddFundsNotifyEmail = The email where we will notify the add funds request;
-* manualAddFundsTransferFromUserId = The user ID that we will use to transfer funds in case an add funds request is approved;
-* enableManualWithdrawFundsPage = Enable this in case you want a manual add to withdraw option (useful to use your own currency);    
-* withdrawFundsOptions = a JSON array with the values options to withdraw funds;    
-* manualWithdrawFundsMenuTitle = The menu label;
-* manualWithdrawFundsPageButton = The confirm button label;
-* manualWithdrawFundsNotifyEmail = The email where we will notify the withdraw funds request;
-* manualWithdrawFundsTransferToUserId = The user ID that we will use to transfer funds in case a withdraw funds request is approved;
+Users can request to withdraw funds from their wallets. Upon request, the requested amount will be deducted from the user's wallet and set as 'pending' in their transaction history. If the admin cancels the request, the deducted amount will be refunded to the user. If approved, the credits will be transferred to the admin's wallet.
 
+### Configuration Options
 
+You can customize the YPTWallet plugin with the following options:
 
+- **decimalPrecision**: The decimal precision of the currency used on your site.
+- **wallet_button_title**: The label for the top button.
+- **add_funds_text**: The text that appears on the automatic add page (for PayPal).
+- **add_funds_success_success**: Text shown upon successful addition of funds.
+- **add_funds_success_cancel**: Text shown if adding funds is canceled.
+- **add_funds_success_fail**: Text shown if adding funds fails.
+- **transfer_funds_text**: Text displayed on the fund transfer page.
+- **transfer_funds_success_success**: Text shown upon successful fund transfer.
+- **transfer_funds_success_fail**: Text shown if fund transfer fails.
+- **withdraw_funds_text**: Text displayed on the withdrawal page.
+- **withdraw_funds_success_success**: Text shown upon successful withdrawal of funds.
+- **withdraw_funds_success_fail**: Text shown if withdrawal of funds fails.
+- **currency**: The abbreviation of your currency (e.g., USD).
+- **currency_symbol**: The symbol of your currency (e.g., "$").
+- **addFundsOptions**: A JSON array with value options for adding funds.
+- **showWalletOnlyToAdmin**: Check this if only the admin should see the wallet at the top.
+- **CryptoWalletName**: The label for each user's Cryptocurrency wallet address.
+- **enableAutomaticAddFundsPage**: Check this to enable the use of PayPal.
+- **enableManualAddFundsPage**: Check this to allow manual addition of funds (useful for using your own currency).
+- **manualAddFundsMenuTitle**: The menu label.
+- **manualAddFundsPageButton**: The label for the confirmation button.
+- **manualAddFundsNotifyEmail**: The email address where add funds requests will be notified.
+- **manualAddFundsTransferFromUserId**: The user ID to transfer funds from when an add funds request is approved.
+- **enableManualWithdrawFundsPage**: Check this to allow manual withdrawals (useful for using your own currency).
+- **withdrawFundsOptions**: A JSON array with value options for withdrawing funds.
+- **manualWithdrawFundsMenuTitle**: The menu label.
+- **manualWithdrawFundsPageButton**: The label for the confirmation button.
+- **manualWithdrawFundsNotifyEmail**: The email address where withdrawal requests will be notified.
+- **manualWithdrawFundsTransferToUserId**: The user ID to transfer funds to when a withdrawal request is approved.
