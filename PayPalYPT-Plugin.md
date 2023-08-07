@@ -17,8 +17,6 @@ You must have a PayPal account. If you don't have one, create it on [PayPal's we
    - Access your AVideo platform and go to the PayPalYPT plugin settings.
    - Enter your PayPal client ID and secret into the corresponding fields.
 
-   ![Add PayPal Keys](https://user-images.githubusercontent.com/18009293/156451511-4900297b-a3a2-4e7e-823d-6c77c258b6b8.png)
-
 3. **Enable live payments:**
    - If you have retrieved live API keys (not test/sandbox ones), make sure to enable live payments.
    - Tick the `disableSandbox` option in the PayPalYPT plugin settings.
@@ -33,6 +31,8 @@ You must have a PayPal account. If you don't have one, create it on [PayPal's we
 5. **Set up PayPal Payouts for automatic withdrawal:**
    - PayPal Payouts must be enabled for the live environment. This can be done on the [account status page](https://developer.paypal.com/developer/accountStatus).
    - After enabling it, PayPal will ask you a few questions. Answer them and expect to provide a more comprehensive description of how you will utilize their services in their subsequent email. This process may take several days.
+
+   ![Enable PayPal Payouts](https://user-images.githubusercontent.com/18009293/156457079-5df152b2-3fcb-4eb8-b0e6-032b1118204f.png)
 
 6. **Finalize the settings:**
    - Ensure the relevant options are checked as shown in the images below.
