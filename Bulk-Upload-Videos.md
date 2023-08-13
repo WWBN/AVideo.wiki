@@ -1,17 +1,21 @@
-This tutorial will show you how to upload videos using FTP or SFTP (faster) to a directory on your server, then use the encoder to search for the upload files and send them all to the Encoder queue list.
+This guide walks you through the process of uploading videos to your server using FTP or SFTP, followed by employing the encoder to locate the uploaded files and adding them to the Encoder queue.
 
-## Access the server where you host the Encoder
+## Step 1: Connect to Your Encoder's Hosting Server
 
-In my case I prefer to use SFTP then FTP, the major difference between the two is the security associated with the file transfer (SFTP), also SFTP is faster then HTTP transfer
+I personally favor SFTP over FTP, primarily due to the enhanced security SFTP offers during file transfers. Furthermore, SFTP provides faster data transfer rates than HTTP.
 
-Upload your files to a directory that your PHP script can see, in my case I create a directory called /playList and copy all files there.
+Ensure you upload your videos to a directory accessible by your PHP script. For instance, I set up a directory named "/playList" and transfer all video files there.
 
-After copy all files you want
+Once you've uploaded all the desired files:
 
-## Go to the encoder, 
+## Step 2: Navigate to the Encoder Interface
 
-select the **Bulk Encode** tab on the right side 
+- Click on the **Bulk Encode** tab located on the right-hand side.
+- Input the absolute directory path into the text field. In this example, it would be "/var/www/tmp/".
+- Click the **List Files** button.
 
-On the text field put the absolute path of the directory, in my case "/playList" then click in **List Files** button
+You'll see a list of your uploaded files displayed. Simply select the ones you want to encode and hit the **Add to Queue** button.
 
-A list of files will appear below, select the files you want to encode and click on **add on queue** button
+![chrome-capture-2023-7-13](https://github.com/WWBN/AVideo/assets/18009293/7b7d3577-58e0-49e8-b26c-cce0a1e8fd67)
+
+
