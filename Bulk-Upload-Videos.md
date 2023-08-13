@@ -4,7 +4,7 @@ This guide walks you through the process of uploading videos to your server usin
 
 I personally favor SFTP over FTP, primarily due to the enhanced security SFTP offers during file transfers. Furthermore, SFTP provides faster data transfer rates than HTTP.
 
-Ensure you upload your videos to a directory accessible by your PHP script. For instance, I set up a directory named "/playList" and transfer all video files there.
+Ensure you upload your videos to a directory accessible by your PHP script. For instance, I set up a directory named "/var/www/tmp/" and transfer all video files there.
 
 Once you've uploaded all the desired files:
 
