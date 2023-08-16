@@ -57,7 +57,7 @@ If your response looks different, there might be a hiccup in the view count mech
 URL to send request to:
 
 ```
-https://yoursite.com/objects/videoAddViewCount.json.php?id=4416&currentTime=0&seconds_watching_video=0
+https://yoursite.com/objects/videoAddViewCount.json.php?id=4416&currentTime=0&seconds_watching_video=0&PHPSESSID=ea0ga3uh3ej0hdlplbs706nva3
 ```
 
 Payload parameters:
