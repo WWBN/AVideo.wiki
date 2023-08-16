@@ -35,6 +35,7 @@ and edit this file to follow the apache2buddy recommendations
 
 Here is a sample configuration the apache2buddy will let you know the MaxRequestWorkers value
 
+```bash
     <IfModule mpm_prefork_module>
         ServerLimit             5000
         StartServers            5
@@ -43,7 +44,7 @@ Here is a sample configuration the apache2buddy will let you know the MaxRequest
         MaxRequestWorkers       1500
         MaxConnectionsPerChild  0
     </IfModule>
-
+```
 
 [More Details](https://www.linode.com/docs/web-servers/apache-tips-and-tricks/tuning-your-apache-server/)
 
