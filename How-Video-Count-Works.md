@@ -74,7 +74,7 @@ For `PHPSESSID`, fetch it from the last request's response. For `currentTime` an
 ```javascript
 
     var seconds_watching_video_to_send = seconds_watching_video;
-    VideoWatchTime.reset(); // reset the seconds_watching_video
+    seconds_watching_video = 0; // reset the seconds_watching_video
     $.ajax({
         url: 'https://yoursite.com/objects/videoAddViewCount.json.php',
         method: 'POST',
