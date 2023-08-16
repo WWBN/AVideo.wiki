@@ -1,37 +1,37 @@
-Our video platform categorizes videos into two types:
+# Video Platform View Mechanism
 
-1. **Embedded Videos**: These are videos from other sites that are displayed on our platform.
-2. **Native Videos**: These are videos that are stored and played directly from our server.
+Our video platform classifies videos into two main types:
 
-### Native Videos
+- **Embedded Videos**: Videos sourced from other platforms but displayed within our ecosystem.
+- **Native Videos**: Videos that are uploaded, stored, and played directly from our server.
 
-For Native Videos, a view is counted each time the play button is triggered.
+## Native Videos
 
-### Embedded Videos
+For `Native Videos`, the viewing metric is pretty straightforward - a view is counted each time the play button is pressed.
 
-Since we don't have control over when the play button is activated on Embedded Videos, a view is counted each time a page with an embedded video is loaded.
+## Embedded Videos
 
-### View Count Mechanism
+For `Embedded Videos`, it's a bit more complex. Since we don't control the play button directly, we count a view each time a page containing the embedded video is loaded.
 
-Every 30 seconds, our platform sends a request to count the video view. This view count is also stored in a cookie, and with each subsequent page view, another video view count request is sent.
+## How We Count Views
 
-We have implemented measures to avoid duplicate counts. When a view count request is received, we perform checks to identify the origin of the request. If we detect that the same video has been accessed more than once, we will only count it as a single view. 
+Every 30 seconds, our system pings back to log a view. To avoid duplicated views, each ping checks:
 
-We identify the request source using the following methods:
+1. User's ID.
+2. Session ID (This doesn't work in iframes).
+3. Client's IP address.
 
-1. We check the user's ID.
-2. If the user is not logged in, we check the session ID (Note: Session IDs do not work on iframes).
-3. If the session is different, we check the client's IP address.
+If the video has already been accessed before, instead of logging a new view, we update how much of the video has been viewed.
 
-If a video view is already registered, we only update the video progress, indicating how long the user has watched the video. 
+### How to Check
 
-### Checking the Functionality
+To see if this mechanism is working, inspect your browser's console log. You should be looking for a request to:
 
-To verify if the view count mechanism is working correctly, you can check your browser's console log for a request to this URL:
+```
+https://yoursite.com/objects/videoAddViewCount.json.php
+```
 
-`https://yoursite.com/objects/videoAddViewCount.json.php`
-
-A successful response will look like this:
+A successful response will resemble:
 
 ```json
 {
@@ -46,6 +46,25 @@ A successful response will look like this:
 }
 ```
 
-![image](https://github.com/WWBN/AVideo/assets/18009293/272e355f-b10e-4476-b4d2-eaf482ca8663)
+![Expected Response Image](https://github.com/WWBN/AVideo/assets/18009293/272e355f-b10e-4476-b4d2-eaf482ca8663)
 
-If you receive a response that differs from the example, there may be an issue with the video view count mechanism.
+If your response looks different, there might be a hiccup in the view count mechanism.
+
+## External Requests
+
+### Payload Example:
+
+URL to send request to:
+
+```
+https://yoursite.com/objects/videoAddViewCount.json.php?id=4416&currentTime=0&seconds_watching_video=0
+```
+
+Payload parameters:
+
+- `PHPSESSID`: ea0ga3uh3ej0hdlplbs706nva3
+- `id`: 4416
+- `currentTime`: Your current position in the video in seconds.
+- `seconds_watching_video`: Duration of video playback since the last request.
+
+For `PHPSESSID`, fetch it from the last request's response. For `currentTime` and `seconds_watching_video`, update as per your requirements.
