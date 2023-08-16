@@ -65,6 +65,94 @@ change the Variables to adjust, usually, you can add/change the variables on thi
 
 `nano /etc/mysql/mysql.conf.d/mysqld.cnf`
 
+`sudo systemctl restart mysql`
+
+
+## MySQL Configuration Samples
+
+### 8 GB RAM:
+
+```bash
+# General
+skip-name-resolve = ON
+max_connections = 100
+
+# InnoDB Specific
+innodb_buffer_pool_size = 5G
+innodb_buffer_pool_instances = 5
+innodb_log_file_size = 1G
+innodb_log_files_in_group = 2
+
+# Caches and limits
+binlog_cache_size = 4M
+thread_cache_size = 10
+
+key_buffer_size=0
+join_buffer_size=256K
+```
+
+### 16 GB RAM:
+
+```bash
+# General
+skip-name-resolve = ON
+max_connections = 150
+
+# InnoDB Specific
+innodb_buffer_pool_size = 10G
+innodb_buffer_pool_instances = 10
+innodb_log_file_size = 2G
+innodb_log_files_in_group = 2
+
+# Caches and limits
+binlog_cache_size = 8M
+thread_cache_size = 20
+
+key_buffer_size=0
+join_buffer_size=512K
+```
+
+### 32 GB RAM:
+
+```bash
+# General
+skip-name-resolve = ON
+max_connections = 250
+
+# InnoDB Specific
+innodb_buffer_pool_size = 24G
+innodb_buffer_pool_instances = 24
+innodb_log_file_size = 3G
+innodb_log_files_in_group = 2
+
+# Caches and limits
+binlog_cache_size = 12M
+thread_cache_size = 30
+
+key_buffer_size=0
+join_buffer_size=768K
+```
+
+### 64 GB RAM:
+
+```bash
+# General
+skip-name-resolve = ON
+max_connections = 350
+
+# InnoDB Specific
+innodb_buffer_pool_size = 48G
+innodb_buffer_pool_instances = 48
+innodb_log_file_size = 6G
+innodb_log_files_in_group = 2
+
+# Caches and limits
+binlog_cache_size = 14M
+thread_cache_size = 40
+
+key_buffer_size=0
+join_buffer_size=1M
+```
 
 # YPTSocket
 
