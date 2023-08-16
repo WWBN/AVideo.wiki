@@ -68,3 +68,23 @@ Payload parameters:
 - `seconds_watching_video`: Duration of video playback since the last request.
 
 For `PHPSESSID`, fetch it from the last request's response. For `currentTime` and `seconds_watching_video`, update as per your requirements.
+
+### JS code example
+
+```javascript
+
+    var seconds_watching_video_to_send = seconds_watching_video;
+    VideoWatchTime.reset(); // reset the seconds_watching_video
+    $.ajax({
+        url: 'https://yoursite.com/objects/videoAddViewCount.json.php',
+        method: 'POST',
+        data: {
+            id: videos_id,
+            currentTime: currentTime,
+            seconds_watching_video: seconds_watching_video_to_send
+        },
+        success: function(response) {
+            PHPSESSID = response.session_id;
+        }
+    });
+```
