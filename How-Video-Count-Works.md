@@ -23,7 +23,7 @@ Every 30 seconds, our system pings back to log a view. To avoid duplicated views
 
 If the video has already been accessed before, instead of logging a new view, we update how much of the video has been viewed.
 
-### How to Check
+### How to Troubleshot
 
 To see if this mechanism is working, inspect your browser's console log. You should be looking for a request to:
 
