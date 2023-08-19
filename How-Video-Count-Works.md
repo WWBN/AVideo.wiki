@@ -21,9 +21,24 @@ Every 30 seconds, our system pings back to log a view. To avoid duplicated views
 2. Session ID (This doesn't work in iframes).
 3. Client's IP address.
 
-If the video has already been accessed before, instead of logging a new view, we update how much of the video has been viewed.
+Once we find it in the database we will call it a **Session** and then we can identify the user
 
-### How to Troubleshot
+### Adding the View
+
+   - If a user hasn't viewed the video before (in the current session), a view is added.
+   - If they've already viewed it, the system simply updates the time they last viewed the video.
+
+### Why is My Video View Not Added?
+
+1. **Bot Access**: If the system identifies a bot trying to access, it won't count as a view.
+
+2. **No Video ID**: If there isn't a valid video ID provided in the request, no view is added.
+
+3. **Cookies Disabled**: Our system relies on cookies to track views. If cookies are disabled, it won't register a view.
+
+4. **Repeated Views in a Session**: If a user has already viewed the video in their current session, it might not add another view. Instead, it may just update the last viewed time.
+
+## How to Troubleshoot
 
 To see if this mechanism is working, inspect your browser's console log. You should be looking for a request to:
 
