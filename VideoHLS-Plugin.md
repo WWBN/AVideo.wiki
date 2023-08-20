@@ -26,7 +26,11 @@ With the automatic HLS encoding activated, your videos will be automatically con
 * 360p
 * 240p
 
-However, to optimize disk space and bandwidth usage, the plugin will intelligently examine the video source before encoding. If you upload a video in a specific resolution (e.g., 720p), the plugin will only convert it into the resolutions that make sense for a seamless experience, such as 480p, 360p, and 240p. This ensures that viewers with slower internet connections can still enjoy smooth playback at a lower resolution without wasting your resources.
+Nevertheless, to maximize disk space and bandwidth efficiency, the plugin thoroughly analyzes the video's original resolution before proceeding with encoding. When you upload a video, say at 720p, the plugin selectively converts it to suitable lower resolutions like 480p, 360p, and 240p. This provides an uninterrupted viewing experience for those on slower internet connections by giving them access to lower-resolution options. 
+
+### Why not Upscale
+
+Importantly, the plugin does not upscale videos. Upscaling artificially increases the resolution of a video, which can lead to a loss in clarity and detail, resulting in a poor viewing experience. By avoiding this, we ensure only the best quality for your viewers.
 
 ## Storage Options
 
