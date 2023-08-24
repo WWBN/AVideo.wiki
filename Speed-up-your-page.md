@@ -21,6 +21,14 @@ To use a CDN please read this
 
 https://github.com/WWBN/AVideo/wiki/CDN-Plugin
 
+# Optimize First Page Video Display
+
+To further enhance your site's performance and responsiveness, consider reducing the total number of videos displayed on the first page. By streamlining the content, users can experience quicker load times and a more efficient browsing experience.
+
+1. **Reduce Video Count:** Instead of showing 12 videos in sections like categories, trending, and latest added, you can display just 6 videos per section. This can make a significant difference in page load times. You can configure this setting directly in the plugin itself, adjusting the number of videos to display as per your preference.
+
+2. **Limit Sections Displayed:** Another useful strategy is to not display all sections on the first page. If you have multiple sections like "Trending", "Most Watched", "Latest Added", and so on, consider displaying only the most crucial ones. This reduces the amount of content to load and makes the page feel less cluttered. Decide on which sections are essential and turn off the rest from the main page.
+
 # Tuning Your Apache Server
 
 ## Apache2Buddy
