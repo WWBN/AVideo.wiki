@@ -9,6 +9,8 @@ The AVideo Gift Plugin is designed to enhance the user experience by allowing ge
 - **Gift this Content Button**: A visible button on both subscription and pay-per-view pages.
 - **Variable Gift Duration for Subscriptions**: For subscriptions, users can select from 1 to 12 months, with prices adjusting according to duration.
 
+![image](https://github.com/WWBN/AVideo/assets/18009293/1c2aaf58-c852-4edb-8987-c5f059ff2261)
+
 ### 2. Gift Purchase Form
 
 When gifting content, the giver needs to specify:
@@ -31,10 +33,16 @@ For those logged in:
 - **Gift History**: Revisit all previous gifts.
 - **Gift Status**: Verify the redemption status of a gift code.
 
+![image](https://github.com/WWBN/AVideo/assets/18009293/c7e276ff-0583-4f75-8030-a265754c02a9)
+
 ## How to Use:
 
 1. **Gifting Content**: Navigate to the desired content, be it subscription or pay-per-view, click "Gift this Content", fill in details, and complete payment.
 2. **Enjoying a Gift**: Received a gift? Go to the redeem section, input your unique code, and delve into your content!
+
+![image](https://github.com/WWBN/AVideo/assets/18009293/2d94f0a3-75a5-4db7-a594-ffa43135f8de)
+
+![image](https://github.com/WWBN/AVideo/assets/18009293/3124eee3-1b2a-4193-97db-b2bafd07ea41)
 
 ## FAQs:
 
