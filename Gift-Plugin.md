@@ -1,69 +1,61 @@
-# AVideo Gift Plugin - For Subscription and Pay-per-view
+# AVideo Gift Plugin Wiki
 
-The AVideo Gift Plugin is designed to enhance the user experience by allowing generous users to purchase and gift both subscriptions and pay-per-view content to others. With this, you can introduce premium content to potential subscribers or viewers, driving engagement and promoting content.
+Welcome to the **AVideo Gift Plugin** wiki page! This plugin is crafted to amplify the user experience on AVideo by introducing a unique gifting system.
 
-## Features:
-
-### 1. Subscription and Pay-per-view Page Enhancements
-
-- **Gift this Content Button**: A visible button on both subscription and pay-per-view pages.
-- **Variable Gift Duration for Subscriptions**: For subscriptions, users can select from 1 to 12 months, with prices adjusting according to duration.
+## Overview
+The AVideo Gift Plugin paves the way for users to acquire and present subscriptions and pay-per-view content to others. The aim is to engage potential subscribers or viewers by giving them a sneak peek into premium content.
 
 ![image](https://github.com/WWBN/AVideo/assets/18009293/1c2aaf58-c852-4edb-8987-c5f059ff2261)
 
-### 2. Gift Purchase Form
+## Features
 
-When gifting content, the giver needs to specify:
+### Purchase & Gifting 
+- Purchase subscriptions and pay-per-view content for yourself or as a gift.
+- Click on the "buy as a gift" to initiate the gifting process.
+  
+### Customizable Gift Messages
+- Use the default message or personalize it for each gift.
+  
+### Gifting Duration
+- Gifts aren't restricted to a single month. Choose a suitable duration for your gift, be it for a month or up to a year.
 
-1. **Your Email**: Automatically filled if logged in.
-2. **Recipient's Email**: Where the gift code and message will be dispatched.
-3. **Personalized Message**: A custom note to make your gift special.
-4. **Preferred Delivery Date**: Decide when the recipient gets the notification, perfect for timed surprises.
-
-### 3. Gift Payment & Processing
-
-- **One-Time Payment**: Gifts are processed as single payments, ensuring no recurring fees for the giver.
-- **Unique Gift Code**: Post successful payment, a special code is sent to the beneficiary. They use this to access the gifted content or subscription.
-- **Continuation After Gift Expires**: Beneficiaries can continue their experience by purchasing content or a subscription.
-
-### 4. User Dashboard Enhancements
-
-For those logged in:
-
-- **Gift History**: Revisit all previous gifts.
-- **Gift Status**: Verify the redemption status of a gift code.
+### Automated Email Notifications
+- The beneficiary receives a custom email with details on how to redeem their gift.
+  
+### Gift Tracking 
+- As a donor, you can:
+  - **Review Gift History:** See all your past gifts.
+  - **Check Gift Status:** Confirm if a gift code has been redeemed.
 
 ![image](https://github.com/WWBN/AVideo/assets/18009293/c7e276ff-0583-4f75-8030-a265754c02a9)
 
-## How to Use:
+## How It Works
 
-1. **Gifting Content**: Navigate to the desired content, be it subscription or pay-per-view, click "Gift this Content", fill in details, and complete payment.
-2. **Enjoying a Gift**: Received a gift? Go to the redeem section, input your unique code, and delve into your content!
-
-![image](https://github.com/WWBN/AVideo/assets/18009293/2d94f0a3-75a5-4db7-a594-ffa43135f8de)
+1. **Enabling the Buy Button:** Activate the buy button through the [YPTWallet plugin](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage). This replaces the PPV or subscription buttons in the top menu.
+2. **Directing to Buy Link:** When the gift plugin is active, users are led to the buy link in place of the PayPerView or Subscription purchase.
+3. **Choosing the Right Gift:** The buy link displays all PPV and Subscription choices. Decide between regular PPV, subscription, or "buy as a gift" options.
+4. **Gift Details:** On choosing to gift, a window prompts you to provide:
+   - Duration of the gift (e.g., 1 to 12 months).
+   - Recipient's email address.
+   - Custom gift message (optional).
+5. **Wallet Balance Requirement:** Ensure you have a positive balance in your wallet for purchases. If not, you'll be prompted to add funds.
 
 ![image](https://github.com/WWBN/AVideo/assets/18009293/3124eee3-1b2a-4193-97db-b2bafd07ea41)
 
-## FAQs:
+## After Purchasing a Gift
 
-**Q**: Can I dictate when my gift is sent out?  
-**A**: Of course! You select a delivery date during the gifting procedure.
+- The recipient gets an email with a unique gift redemption link.
+- The gift code is a one-time-use code.
+- Once redeemed, the recipient enjoys access to the content or subscription for the specified duration.
 
-**Q**: Post the expiry of the gifted content, what's next?  
-**A**: Beneficiaries revert to their earlier status. They can choose to buy the content or subscription for continued access.
+## Payment & Processing
 
-**Q**: Are my payment details retained?  
-**A**: No, all gifts are one-off payments, and we prioritize your privacy.
+- **One-Time Payment:** The gifter bears no recurring fees. Gifts are one-off payments.
+- **Unique Gift Code:** Upon payment completion, a distinct code is dispatched to the recipient for content or subscription access.
+- **Continuation:** Post the expiration of the gifted period, recipients can prolong their experience through new purchases.
 
-## Troubleshooting:
+![image](https://github.com/WWBN/AVideo/assets/18009293/2d94f0a3-75a5-4db7-a594-ffa43135f8de)
 
-- **Issue with Gift Code**: Ensure accurate code input. If it still doesn't work, contact our support.
-- **Gift Code Absent**: It could be in spam or other folders. Still missing? Notify the giver or our support.
+## Conclusion
 
-## Support:
-
-For queries or challenges about the Gift Plugin, email our dedicated support: `support@avideo.com`.
-
----
-
-Share the joy of premium content with loved ones or introduce potential subscribers to what they're missing. Amplify experiences with the AVideo Gift Plugin!
+The AVideo Gift Plugin adds a touch of warmth, allowing users to share the joy of premium content with friends, family, and followers. Dive in and enhance your AVideo experience!
