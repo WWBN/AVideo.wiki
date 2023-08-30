@@ -9,9 +9,11 @@ The AVideo Gift Plugin paves the way for users to acquire and present subscripti
 
 ## Features
 
+![image](https://github.com/WWBN/AVideo/assets/18009293/2d94f0a3-75a5-4db7-a594-ffa43135f8de)
+
 ### Purchase & Gifting 
 - Purchase subscriptions and pay-per-view content for yourself or as a gift.
-- Click on the "buy as a gift" to initiate the gifting process.
+- Click on the "Buy as a Gift" to initiate the gifting process.
   
 ### Customizable Gift Messages
 - Use the default message or personalize it for each gift.
@@ -53,8 +55,6 @@ The AVideo Gift Plugin paves the way for users to acquire and present subscripti
 - **One-Time Payment:** The gifter bears no recurring fees. Gifts are one-off payments.
 - **Unique Gift Code:** Upon payment completion, a distinct code is dispatched to the recipient for content or subscription access.
 - **Continuation:** Post the expiration of the gifted period, recipients can prolong their experience through new purchases.
-
-![image](https://github.com/WWBN/AVideo/assets/18009293/2d94f0a3-75a5-4db7-a594-ffa43135f8de)
 
 ## Conclusion
 
