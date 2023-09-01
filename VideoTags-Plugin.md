@@ -33,3 +33,17 @@ Additionally, when a user subscribes to a tag, that tag will appear on their fir
 Overall, allowing users to subscribe to tags can help increase engagement on your website and encourage viewers to explore more of your content. It's just one more way that tags can help improve the user experience on your website and keep your viewers coming back for more.
 
 ![image](https://user-images.githubusercontent.com/18009293/220410657-5e2ed78d-e8c7-4209-9ce0-939b2094408d.png)
+
+# Show Tags on Embed
+
+The VideoTags plugin offers a convenient feature known as `showTagsOnEmbed`. When you enable this option, an exciting overlay of tags is displayed when you play an embedded video on a page. This can provide viewers with valuable context and information about the video's content, enhancing their experience.
+
+This feature is particularly useful for providing quick references to keywords, topics, or themes covered in the video. It enhances engagement and helps viewers quickly grasp the video's context.
+
+## Example:
+
+Imagine you have a video discussing different programming languages. If you embed this video on a blog post about programming, enabling `showTagsOnEmbed` will display tags like "Python," "JavaScript," "Java," etc., as an overlay on the video player. This ensures that viewers can immediately identify the programming languages covered in the video.
+
+By enabling `showTagsOnEmbed`, you're enhancing the viewer experience and providing them with valuable information at their fingertips.
+
+Give it a try and see how it transforms the way your audience engages with your videos!
