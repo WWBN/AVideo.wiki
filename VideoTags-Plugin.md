@@ -40,6 +40,8 @@ The VideoTags plugin offers a convenient feature known as `showTagsOnEmbed`. Whe
 
 This feature is particularly useful for providing quick references to keywords, topics, or themes covered in the video. It enhances engagement and helps viewers quickly grasp the video's context.
 
+![image](https://github.com/WWBN/AVideo/assets/18009293/79b6e444-c7b1-47be-a5c7-5b61e14185d3)
+
 ## Example:
 
 Imagine you have a video discussing different programming languages. If you embed this video on a blog post about programming, enabling `showTagsOnEmbed` will display tags like "Python," "JavaScript," "Java," etc., as an overlay on the video player. This ensures that viewers can immediately identify the programming languages covered in the video.
