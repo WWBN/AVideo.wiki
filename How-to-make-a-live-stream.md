@@ -24,7 +24,7 @@ We have an "old" [video](https://tutorials.avideo.com/video/9/youphptube-video-s
 
 # From Mobile
 
-You can use our mobile APPs to directly stream into your site using our meet app
+You can use our mobile APPs to directly stream into your site using our Meet app
 
 if you will use the public meet server, make sure you are aware of [the limits](https://github.com/WWBN/AVideo/wiki/Meet-Plugin#limits)
 
@@ -38,6 +38,10 @@ The advantage of this is that your users will not need to copy and paste the URL
 
 you can also purchase your White label APP [here](https://youphp.tube/mobile/)
 
+### YPT Media Live
+
+[YPT Media](https://github.com/WWBN/AVideo/wiki/YPT-Media-Mobile-app) offers an exceptional live streaming feature directly from your mobile device. With this app, not only can you view live content, but you can also initiate your own live streams straight from your phone using the AVideo platform.
+
 ### Other mobile apps
 
 There are many other apps you can use, also with good quality. 
@@ -47,13 +51,13 @@ For example, you can try [Larix Broadcaster](https://softvelum.com/larix/), that
 
 # Parameters
 
-Basically, all you need to Livestream, from third parties software are on the **Devices Stream Info**
+Basically, all you need to Livestream, from third-party software on the **Devices Stream Info**
 
 You must provide the **Server URL** and the **Stream name/key**
 
 ![image](https://user-images.githubusercontent.com/18009293/96920406-7f10a280-1483-11eb-956e-2bb87430093b.png)
 
-Note: if you change your password you will also change the **Server URL** **p** parameter, so make sure you update the parameters in the app when you change the password
+Note: If you change your password you will also change the **Server URL** **p** parameter, so make sure you update the parameters in the app when you change the password
 
 
 # Permissions
