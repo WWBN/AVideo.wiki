@@ -1,23 +1,23 @@
-### Installation
+# Installation
 
 Make sure you install the Lib php-ldap:
 ```
 apt-get install php-ldap
 ```
 
-### Minimum Configuration
+# Minimum Configuration
 
 For the LDAP Plugin to function properly, you must at least configure:
 
-#### **Server**: 
+## **Server**: 
 
 The URL of your LDAP server.
   
-#### **RDN (Relative Distinguished Name)**: 
+## **RDN (Relative Distinguished Name)**: 
 
 The tag `{$user}` in the RDN will be replaced by the username input during the login. A valid RDN example could be: `uid={$user},ou=Users,dc=youphptube,dc=com,dc=br`, or simply `{$user}` or `{$user}@example.com`. For multiple RDN values, separate with a pipe `|`. Example: `{$user}|{$user}@example.com`.
 
-### **Disable Regular Login & Sign Up**:
+# **Disable Regular Login & Sign Up**:
 
 If you wish to disable the native sign-up and login functionalities, follow these steps:
 - Navigate to the Plugin Menu.
@@ -25,7 +25,7 @@ If you wish to disable the native sign-up and login functionalities, follow thes
 - Check the `disableNativeSignUp` option.
 - Check the `disableNativeSignIn` option.
 
-### Advanced Configuration
+# Advanced Configuration
 
 - **Port**: Port number to communicate with the LDAP server. Default is `389`.
 - **Filter**: An LDAP search filter applied if binding with RDN fails. Default filter is `(uid={$user})`.
@@ -38,7 +38,7 @@ If you wish to disable the native sign-up and login functionalities, follow thes
 - **HideLdapBottomInfo**: If set to `true`, this will hide the LDAP-related information displayed at the bottom of the page.
 - **AutoAddNewUsersOnUserGroup**: Automatically adds new users to a specified user group.
 
-### LDAPS Configuration (Secure LDAP)
+# LDAPS Configuration (Secure LDAP)
 
 To use LDAPS (typically over port `636`), the certificate from the LDAP server should be placed on your server. Your `/etc/ldap/ldap.conf` should also be set to utilize this certificate.
 
@@ -50,11 +50,11 @@ echo -n | openssl s_client -connect buls-ad01.barrette.wan:636 | sed -ne '/-BEGI
 
 Replace `buls-ad01.barrette.wan` with your LDAPS server name.
 
-### Plugin Settings:
+# Plugin Settings:
 
 ![image](https://user-images.githubusercontent.com/18009293/80364078-a7fd0580-885b-11ea-9bbe-80598d242668.png)
 
-### Ldap.conf Configuration:
+# Ldap.conf Configuration:
 
 Make sure to add the required lines as shown:
 
