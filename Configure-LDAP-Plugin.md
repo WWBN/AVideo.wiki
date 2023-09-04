@@ -9,9 +9,13 @@ apt-get install php-ldap
 
 For the LDAP Plugin to function properly, you must at least configure:
 
-- **Server**: The URL of your LDAP server.
+#### **Server**: 
+
+The URL of your LDAP server.
   
-- **RDN (Relative Distinguished Name)**: The tag `{$user}` in the RDN will be replaced by the username input during the login. A valid RDN example could be: `uid={$user},ou=Users,dc=youphptube,dc=com,dc=br`, or simply `{$user}` or `{$user}@example.com`. For multiple RDN values, separate with a pipe `|`. Example: `{$user}|{$user}@example.com`.
+#### **RDN (Relative Distinguished Name)**: 
+
+The tag `{$user}` in the RDN will be replaced by the username input during the login. A valid RDN example could be: `uid={$user},ou=Users,dc=youphptube,dc=com,dc=br`, or simply `{$user}` or `{$user}@example.com`. For multiple RDN values, separate with a pipe `|`. Example: `{$user}|{$user}@example.com`.
 
 ### Advanced Configuration
 
