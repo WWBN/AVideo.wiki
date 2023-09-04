@@ -17,6 +17,13 @@ The URL of your LDAP server.
 
 The tag `{$user}` in the RDN will be replaced by the username input during the login. A valid RDN example could be: `uid={$user},ou=Users,dc=youphptube,dc=com,dc=br`, or simply `{$user}` or `{$user}@example.com`. For multiple RDN values, separate with a pipe `|`. Example: `{$user}|{$user}@example.com`.
 
+### **Disable Regular Login & Sign Up**:
+    If you wish to disable the native sign-up and login functionalities, follow these steps:
+    - Navigate to the Plugin Menu.
+    - Open the CustomizeUser Plugin.
+    - Check the `disableNativeSignUp` option.
+    - Check the `disableNativeSignIn` option.
+
 ### Advanced Configuration
 
 - **Port**: Port number to communicate with the LDAP server. Default is `389`.
