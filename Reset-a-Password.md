@@ -1,19 +1,38 @@
-# Forgot Password
+# Password Recovery Process
 
-If you need help resetting your password, we can help by sending you a link to reset it.
+Should you need to reset your password, AVideo can assist by sending you a dedicated reset link.
 
-But to do this you need to configure an email server. If you want to configure an email server try this: https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Setting-up-YouPHPTube-to-send-emails
+## Email Reset
 
-If you were not able to receive a link to reset it, we offer you a second option but you will need to have SSH access to be able to use this option.
+To utilize the email reset option, ensure that you've configured an email server. Instructions for setting up an email server can be found here: [Setting up AVideo to send emails](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/Setting-up-YouPHPTube-to-send-emails).
 
-## How to Reset a password with SSH
+If you encounter issues receiving the reset link via email, there's an alternative method available, provided you have SSH access.
 
-you will need to move yourself to the install directory.
+## SSH Password Reset
 
-`cd /var/www/html/YouPHPTube/install`
+Follow the steps below to reset your password using SSH:
 
-then you will run the script using the command line
+1. Navigate to the installation directory:
+   ```
+   cd /var/www/html/AVideo/install
+   ```
 
-`php recoverPassword.php`
+2. Execute the recovery script:
+   ```
+   php recoverPassword.php
+   ```
 
-type the username of the user you want to change the password and you will be prompted for the new password
+3. Input the username for which you want to reset the password, and you'll be prompted to enter the new password.
+
+```bash
+root@xyz:/var/www/html/AVideo/install# php recoverPassword.php 
+Enter the username or press enter to skip:
+admin
+Enter a new password for the user admin or press enter to skip:
+123
+Confirm the new password for the user admin:
+123
+Also verify email for user admin (yes/no):
+yes
+Your new password was saved
+```
