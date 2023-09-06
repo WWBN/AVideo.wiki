@@ -21,13 +21,31 @@ To use a CDN please read this
 
 https://github.com/WWBN/AVideo/wiki/CDN-Plugin
 
+Certainly! Here's the revised text, incorporating the additional information you provided:
+
 # Optimize First Page Video Display
 
 To further enhance your site's performance and responsiveness, consider reducing the total number of videos displayed on the first page. By streamlining the content, users can experience quicker load times and a more efficient browsing experience.
 
-1. **Reduce Video Count:** Instead of showing 12 videos in sections like categories, trending, and latest added, you can display just 6 videos per section. This can make a significant difference in page load times. You can configure this setting directly in the plugin itself, adjusting the number of videos to display as per your preference.
+## 1. **Reduce Video Count:** 
+Instead of showing 12 videos in sections like categories, trending, and latest added, you can display just 6 videos per section. This can make a significant difference in page load times. To adjust the number of videos displayed, you can configure this setting directly in the respective first-page plugin parameters (either Gallery or YouPHPFlix2).
 
-2. **Limit Sections Displayed:** Another useful strategy is to not display all sections on the first page. If you have multiple sections like "Trending", "Most Watched", "Latest Added", and so on, consider displaying only the most crucial ones. This reduces the amount of content to load and makes the page feel less cluttered. Decide on which sections are essential and turn off the rest from the main page.
+![image](https://github.com/WWBN/AVideo/assets/18009293/4bcc0a00-2fdf-4153-859c-b38833ac6eb0)
+![image](https://github.com/WWBN/AVideo/assets/18009293/1026ba2f-f42b-4c8b-9b8e-04761e00da1c)
+
+### Total Columns in Gallery
+
+In the Gallery plugin, you might want to adjust the number of video columns. Make sure the total number of columns you choose is a number that can be divided by 12, given that the layout is based on the Bootstrap grid system.
+![image](https://github.com/WWBN/AVideo/assets/18009293/2100eee0-a3f9-4265-a096-19f98c70ad72)
+
+
+## 2. **Limit Sections Displayed:** 
+Another useful strategy is to not display all sections on the first page. If you have multiple sections like "Trending", "Most Watched", "Latest Added", and so on, consider displaying only the most crucial ones. This reduces the amount of content to load and makes the page feel less cluttered. Decide on which sections are essential and turn off the rest from the main page. To set up which sections to display or hide, head over to the settings of the respective first-page plugin (Gallery or YouPHPFlix2).
+
+![image](https://github.com/WWBN/AVideo/assets/18009293/0f30656e-8b15-4420-9a0a-d147c2acea82)
+
+![image](https://github.com/WWBN/AVideo/assets/18009293/792dd5bd-44ba-4baf-90a5-f7b8039f519f)
+
 
 # Tuning Your Apache Server
 
