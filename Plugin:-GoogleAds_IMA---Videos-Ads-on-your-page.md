@@ -49,6 +49,14 @@ Additionally, you can use the following placeholders for further customization:
 5. `[CONTENT-DISPLAY-HEIGHT]`: Replaced with the content display height (similar to `{height}`).
 6. `[LIMIT-TRACKING]`: Substituted with a value of 0.
 
+In addition to the above placeholders, you can also use these placeholders for further customization:
+
+1. `{{ENCODED_URL}}`: Replaced with the content page URL.
+2. `{{CACHEBUSTER}}`: Substituted with the cache buster value (similar to `{cb}`).
+3. `{{DURATION}}`: Replaced with the video's duration.
+4. `{{WIDTH}}`: Substituted with the content display width (similar to `{width}`).
+5. `{{HEIGHT}}`: Replaced with the content display height (similar to `{height}`).
+
 To use these placeholders, simply incorporate them within your VAST URL. The GoogleAds_IMA plugin will automatically replace these placeholders with their respective values, ensuring that your ad content and tracking parameters align seamlessly with your AVideo content.
 
 By leveraging these placeholders, you can achieve greater flexibility and precision in how ads are served, enhancing the user experience and maximizing advertising revenue on the AVideo platform.
