@@ -36,8 +36,8 @@ Here are the available placeholders and their descriptions:
 4. `{content_page_url}`: Replaced with the content page URL.
 5. `{cb}`: Substituted with the cache buster value.
 6. `{video_duration}`: Replaced with the video's duration.
-7. `{width}`: Substituted with the content display width.
-8. `{height}`: Replaced with the content display height.
+7. `{width}`, `[CONTENT-DISPLAY-WIDTH]`, `{{WIDTH}}`: Substituted with the content display width.
+8. `{height}`, `[CONTENT-DISPLAY-HEIGHT]`, `{{HEIGHT}}`: Replaced with the content display height.
 9. `{device_id}`: Substituted with the device ID.
 
 Additionally, you can use the following placeholders for further customization:
@@ -45,17 +45,13 @@ Additionally, you can use the following placeholders for further customization:
 1. `[VIDEO-TITLE-HERE]`: Replaced with the clean title of the video.
 2. `[ADS-TRACKING-ID]`: Substituted with the cache buster value (similar to `{cb}`).
 3. `[DEVICE-USER-AGENT]`: Replaced with the URL-encoded user agent of the device.
-4. `[CONTENT-DISPLAY-WIDTH]`: Substituted with the content display width (similar to `{width}`).
-5. `[CONTENT-DISPLAY-HEIGHT]`: Replaced with the content display height (similar to `{height}`).
-6. `[LIMIT-TRACKING]`: Substituted with a value of 0.
+4. `[LIMIT-TRACKING]`: Substituted with a value of 0.
 
 In addition to the above placeholders, you can also use these placeholders for further customization:
 
 1. `{{ENCODED_URL}}`: Replaced with the content page URL.
 2. `{{CACHEBUSTER}}`: Substituted with the cache buster value (similar to `{cb}`).
 3. `{{DURATION}}`: Replaced with the video's duration.
-4. `{{WIDTH}}`: Substituted with the content display width (similar to `{width}`).
-5. `{{HEIGHT}}`: Replaced with the content display height (similar to `{height}`).
 
 To use these placeholders, simply incorporate them within your VAST URL. The GoogleAds_IMA plugin will automatically replace these placeholders with their respective values, ensuring that your ad content and tracking parameters align seamlessly with your AVideo content.
 
