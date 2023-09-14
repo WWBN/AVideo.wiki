@@ -24,6 +24,35 @@ This plugin supports the use of macros, allowing for dynamic replacements in the
 
 Also, you can use different ad tags (up to 10), which is particularly useful when you want to use the VMAP script for different Apps. You can request the VMAP from the different tags using the API.
 
+### Customizable VAST URL Placeholders
+
+The GoogleAds_IMA plugin offers the flexibility to dynamically replace specific placeholders within your VAST URLs, allowing you to tailor ad content and tracking data to your needs. These placeholders can be utilized to enhance the ad-serving experience on the AVideo platform.
+
+Here are the available placeholders and their descriptions:
+
+1. `{ip}`: Replaced with the viewer's IP address.
+2. `{ChannelName}`: Substituted with the URL-encoded channel name.
+3. `{Category}`: Replaced with the URL-encoded category name.
+4. `{content_page_url}`: Replaced with the content page URL.
+5. `{cb}`: Substituted with the cache buster value.
+6. `{video_duration}`: Replaced with the video's duration.
+7. `{width}`: Substituted with the content display width.
+8. `{height}`: Replaced with the content display height.
+9. `{device_id}`: Substituted with the device ID.
+
+Additionally, you can use the following placeholders for further customization:
+
+1. `[VIDEO-TITLE-HERE]`: Replaced with the clean title of the video.
+2. `[ADS-TRACKING-ID]`: Substituted with the cache buster value (similar to `{cb}`).
+3. `[DEVICE-USER-AGENT]`: Replaced with the URL-encoded user agent of the device.
+4. `[CONTENT-DISPLAY-WIDTH]`: Substituted with the content display width (similar to `{width}`).
+5. `[CONTENT-DISPLAY-HEIGHT]`: Replaced with the content display height (similar to `{height}`).
+6. `[LIMIT-TRACKING]`: Substituted with a value of 0.
+
+To use these placeholders, simply incorporate them within your VAST URL. The GoogleAds_IMA plugin will automatically replace these placeholders with their respective values, ensuring that your ad content and tracking parameters align seamlessly with your AVideo content.
+
+By leveraging these placeholders, you can achieve greater flexibility and precision in how ads are served, enhancing the user experience and maximizing advertising revenue on the AVideo platform.
+
 ## Conclusion
 
 By harnessing the GoogleAds_IMA plugin, you can enhance user experience, give more control to your publishers, and boost your advertising revenue on the AVideo platform.
