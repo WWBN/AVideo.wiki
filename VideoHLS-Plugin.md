@@ -10,11 +10,13 @@ The VideoHLS Plugin is designed specifically for VOD (Video-On-Demand) videos, o
 
 * As a content creator, you can whitelist the encoder's IP address in the plugin's parameters to allow the encoder to download the video for thumbnail extraction, even with download protection enabled.
 
-Got it! Here's the section with a focus on the strengths of the download protection feature, while briefly mentioning the screen capture:
-
 ## Download Protection
 
 The VideoHLS Plugin empowers your video platform with download protection, making unauthorized downloads notably challenging. By deploying this feature, you can have peace of mind knowing that only our specialized player can play your HLS videos. This specificity significantly reduces the risk of unauthorized access and distribution, ensuring that your content remains exclusive to your platform.
+
+### Authorize other players
+
+If you wish for the HLS videos to play in another player, you must disable the Download Protection. To do this, simply uncheck the option 'downloadProtection' in the VideoHLS plugin. However, please be aware that by doing so, your video will become unprotected and more susceptible to unauthorized downloads.
 
 Of course, while our download protection is a powerful deterrent, it's worth noting that no technology can fully prevent every method of video capture, such as screen recordings. However, these methods are more cumbersome and don't detract from the efficacy of our download protection.
 
