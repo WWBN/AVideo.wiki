@@ -1,11 +1,50 @@
 
-### About Transcription Extraction:
+Enhance your video's visibility on search engines with the power of AI. Our plugin analyzes your video content to suggest optimized meta-tags that boost your SEO performance.
 
-Once you provide an MP3 file for a video, our system allows you to extract the transcription from it. This transcription is a representation of spoken content within the video and will be saved in a subtitle (VTT) format.
+**How It Works:**
 
-However, it's important to note:
+1. **Upload Your Video**: You can upload a new video or update existing video details.
+2. **Provide Essential Details**: 
+   - **Title**: At least provide a relevant title.
+   - **Description**: Briefly describe your video.
+   - **MP3 File** (Optional but recommended): Submitting an audio file can enhance the results.
+3. **AI Analysis**: Our system will examine the video's title, description, and even transcribe the speech from the MP3.
+4. **Get Meta-Tag Recommendations**: Based on the analysis, the AI suggests SEO-optimized meta-tags for your video.
+5. **Fine-Tune**: Review and adjust your video's meta information as needed before publishing.
 
-- **One-time Extraction:** Once the transcription is successfully extracted for a particular video, the system will **not** extract it again. This ensures that resources aren't wasted in re-processing the same content.
-- **Manual Intervention:** If there's an MP3 file but no associated transcription, you may opt to extract the transcription. Conversely, if the transcription has already been extracted and saved, you'll see a message indicating its presence, and no further action will be required on your part.
+**Key Features:**
+
+- **Automatic Transcription**: Converts the video's speech into text, improving meta-tag recommendations.
+- **AI-Driven Suggestions**: Receive suggestions for titles, keywords, descriptions, summaries, and more, all tailored for SEO.
+- **Transparent Pricing**: Understand the computational cost of AI features upfront.
+
+**Benefits:**
+
+- **Enhanced Visibility**: Increase the likelihood of your videos being found on search engines.
+- **Time Efficiency**: Let AI handle meta-tag suggestions, reducing manual efforts.
+- **Data-Driven Decisions**: Our AI's suggestions are rooted in vast data, ensuring optimal tagging.
+
+**Technical Insight:**
+
+- **Communication with AI**: The plugin communicates with the AI model using the `queryAI` function. Responses include meta-tag suggestions and computational costs. For JSON responses, use `queryAIJSON`.
   
-Make sure to provide as much detail as possible (like a good quality MP3) to ensure the transcription's accuracy and relevancy.
+- **Comprehensive Suggestions**: The `getVideoMetadata` function offers a complete metadata package for your video, optimizing it for search engines.
+  
+- **Audio to Subtitle**: For videos with speech, the `mp3ToSubtitle` function translates audio to the VTT subtitle format. This transcription enhances meta-tag suggestions.
+
+**Transcription Extraction:**
+
+If you provide an MP3 for a video, our system can extract spoken content and save it as a subtitle (VTT). Remember:
+
+- **One-Time Extraction**: Once extracted, the system won't reprocess the same content.
+- **Manual Checks**: If there's an MP3 without transcription, you can extract it. If already done, you'll be notified.
+
+Ensure to submit quality MP3s for accurate and relevant transcriptions.
+
+**Conclusion:**
+
+In the digital era, SEO determines video success. Our plugin ensures immediate optimization. By leveraging AI, you boost SEO and enhance the viewer experience.
+
+**Note**: Ensure your server has the needed specifications for optimal plugin performance.
+
+**Maximize Results**: The more details you provide, the better the AI's recommendations will be. Aim for comprehensive input!
