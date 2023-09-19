@@ -7,7 +7,7 @@ Boost your video's SEO with our AI-powered plugin. Harness insightful analytics 
    - **Title**: Ensure you provide a relevant title.
    - **Description**: Offer a succinct or detailed description of your video content.
 3. **AI Analysis**: Our system extracts the MP3 from your video, transcribes its speech, and, using the provided title and description, conducts an in-depth analysis.
-4. **Access Comprehensive Meta Information Recommendations**: Navigate to your videos manager and click on the "SEO Recommendations" button (🔍 icon). A window will present tailored suggestions for your video's Title, Description, Keywords, Short Summary, Meta Description, Rating, and Transcription. On the left of each suggestion, there's a check button – clicking it will apply that suggestion to your video. Want more options? Hit the "Generate More" button (🔄 icon) at the bottom.
+4. **Access Comprehensive Meta Information Recommendations**: Navigate to your videos manager and click on the "AI-Powered SEO Insights" button. A window will present tailored suggestions for your video's Title, Description, Keywords, Short Summary, Meta Description, Rating, and Transcription. On the left of each suggestion, there's a check button – clicking it will apply that suggestion to your video. Want more options? Hit the "Generate More AI Suggestions" button at the bottom.
 5. **Finalize Adjustments**: After choosing the best recommendations, finalize your video's meta information before publishing.
 
 ## Key Features:
