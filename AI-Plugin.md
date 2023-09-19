@@ -1,40 +1,40 @@
-Boost your video's visibility on search engines with the unmatched power of AI. Our plugin meticulously examines your video content to provide you with meta-tag suggestions, ensuring optimum SEO performance.
+Boost your video's SEO with our AI-powered plugin. Harness insightful analytics and receive comprehensive meta-information recommendations for optimum online presence.
 
 ## How It Works:
 
-1. **Upload or Update Your Video**: Start by either uploading a new video or updating the details of an existing one.
+1. **Upload or Update Your Video**: Begin by uploading a new video or updating the details of an existing one.
 2. **Input Essential Details**: 
-   - **Title**: Always ensure you provide a pertinent title.
-   - **Description**: Share either a concise or detailed description of your video content.
-3. **AI Analysis**: Our system automatically extracts the MP3 from your video, transcribes its speech, and, using the provided title and description, analyzes this data.
-4. **Receive Meta-Tag Recommendations**: Post-analysis, the AI will present SEO-optimized meta-tag suggestions for your video. *(Note: To utilize these recommendations, ensure you have the [VideoTags Plugin](https://github.com/WWBN/AVideo/wiki/VideoTags-Plugin) installed)*.
-5. **Make Adjustments**: Go through the suggestions and tweak your video's meta information as needed before publishing.
+   - **Title**: Ensure you provide a relevant title.
+   - **Description**: Offer a succinct or detailed description of your video content.
+3. **AI Analysis**: Our system extracts the MP3 from your video, transcribes its speech, and, using the provided title and description, conducts an in-depth analysis.
+4. **Access Comprehensive Meta Information Recommendations**: Navigate to your videos manager and click on the "SEO Recommendations" button (🔍 icon). A window will present tailored suggestions for your video's Title, Description, Keywords, Short Summary, Meta Description, Rating, and Transcription. On the left of each suggestion, there's a check button – clicking it will apply that suggestion to your video. Want more options? Hit the "Generate More" button (🔄 icon) at the bottom.
+5. **Finalize Adjustments**: After choosing the best recommendations, finalize your video's meta information before publishing.
 
 ## Key Features:
 
-- **Automatic Transcription**: The plugin extracts MP3 from your video, converts the spoken content into text, and refines meta-tag suggestions.
-- **AI-Driven Suggestions**: Gain in-depth meta-tag suggestions like titles, keywords, descriptions, and summaries, all fine-tuned to enhance SEO.
-- **Transparent Pricing**: Be always informed about the computational costs when employing the AI features.
+- **Automatic Transcription**: Extracts MP3 from your video, transcribing spoken content, which refines the meta information recommendations.
+- **AI-Driven Recommendations**: Get thorough suggestions for various meta-information elements, honed to enhance your SEO.
+- **Transparent Pricing**: Stay informed about computational costs associated with the AI features.
 
 ## Benefits:
 
-- **Boosted Visibility**: Propel your videos to higher rankings on search engines.
-- **Efficiency at Your Fingertips**: No more manual guesswork for meta-tagging. Entrust the AI to simplify the task.
-- **Data-Backed Results**: Harness AI suggestions derived from vast datasets, ensuring optimal tagging for your videos.
+- **Elevated Visibility**: Propel your videos to top positions on search engine results.
+- **Efficiency at Your Fingertips**: Entrust the AI to provide the best meta information without the manual hassle.
+- **Data-Informed Results**: Leverage AI recommendations that are based on vast datasets.
 
 ## Video Transcription & Subtitle Integration:
 
-Upon video upload, our plugin extracts the MP3 and then transcribes the spoken content, storing it in a subtitle (VTT) format. To note:
+Upon video upload, the plugin extracts the MP3, transcribes the content, and saves it in a subtitle (VTT) format. Points to remember:
 
-- **One-Time Transcription**: Transcription is done only once for each video to maximize efficiency and resource conservation.
-- **Seamless Notification**: If a video's speech has already been transcribed, you'll be notified. Otherwise, the process is handled in the background.
+- **One-Time Transcription**: Each video gets transcribed once, ensuring resource efficiency.
+- **Seamless Alerts**: You'll be notified if a video has previously been transcribed; otherwise, it processes in the background.
 
-For the transcriptions to be usable as subtitles in your videos, ensure you have the [SubtitleSwitcher Plugin](https://github.com/WWBN/AVideo/wiki/Video-Transcription-for-the-SubtitleSwitcher-Plugin) installed. High-quality audio in your videos ensures accurate transcriptions.
+For integrating these transcriptions as subtitles, ensure the [SubtitleSwitcher Plugin](https://github.com/WWBN/AVideo/wiki/Video-Transcription-for-the-SubtitleSwitcher-Plugin) is installed. Quality audio in your videos guarantees accurate transcriptions.
 
 ## Conclusion:
 
-In the evolving digital realm, SEO stands as a cornerstone for video prominence. The AVideo AI Meta-Tag Enhancement Plugin equips you with the tools needed to excel. By adopting AI capabilities, not only is your video's SEO fortified, but the viewing experience is also enriched for your audience.
+SEO remains paramount in the modern digital landscape. The AVideo AI SEO Enhancement Plugin offers advanced tools for premier performance. By embracing AI, you uplift not only your video's SEO but also the user experience.
 
 ## Pro Tip: 
 
-Comprehensive input leads to precision in AI suggestions. Always strive to provide as much detail as possible for the best results!
+Accurate AI recommendations stem from detailed input. Feed the system with rich details for unparalleled results!
