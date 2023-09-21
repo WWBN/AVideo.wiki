@@ -111,7 +111,7 @@ sudo nano /usr/local/nginx/conf/nginx.conf
 server_name localhost;
 ````
 
-3. Replace `localhost` with your domain name. For example, if your domain is `example.com`, the line should read:
+3. Replace `localhost` with your domain name. For example, if your domain is `mysite.com` and `www.mysite.com`, the line should read:
 
 ````
 server_name mysite.com www.mysite.com;
