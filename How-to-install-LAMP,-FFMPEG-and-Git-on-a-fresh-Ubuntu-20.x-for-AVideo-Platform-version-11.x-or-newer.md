@@ -95,6 +95,30 @@ Restart your apache2 web server
 sudo /etc/init.d/apache2 restart
 ````
 
+### Add the domain in the nginx.conf
+
+Before copying the `nginx.conf` to other locations, ensure you update the domain name to match your setup:
+
+1. Open the `nginx.conf` file using your preferred text editor:
+
+````
+sudo nano /usr/local/nginx/conf/nginx.conf
+````
+
+2. Locate the section that starts with the `server {` block. Find the line that says:
+
+````
+server_name localhost;
+````
+
+3. Replace `localhost` with your domain name. For example, if your domain is `example.com`, the line should read:
+
+````
+server_name mysite.com www.mysite.com;
+````
+
+4. Save the file and exit the text editor.
+
 ## Install the SSL with lets encrypt
 
 ### Install certbot
