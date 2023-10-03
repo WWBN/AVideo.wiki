@@ -28,8 +28,8 @@ https://github.com/WWBN/AVideo/wiki/What-to-do-if-your-video-does-not-play
 
 ## Live stream errors
 
-For live streams, check the streamer log and Nginx log. Use the following command to monitor the Nginx log: 
-`tail -n 200 -f /usr/local/nginx/logs/error.log`
+For live streams, refer to the following guide: 
+https://github.com/WWBN/AVideo/wiki/What-to-do-if-your-live-does-not-play
 
 ### Check if Nginx is Running
 
