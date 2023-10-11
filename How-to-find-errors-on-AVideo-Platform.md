@@ -20,6 +20,37 @@ Checking the Apache log can be an important step in troubleshooting installation
 1. Look for any errors or warnings related to AVideo. These errors will usually include information about what went wrong and where the issue occurred.
 1. Once you have identified the issue, you can take steps to resolve it.
 
+## Encoding Video Errors
+
+If you're encountering problems during the video encoding process, it is imperative to inspect both the encoder and streamer logs, as these logs provide critical information about the operations taking place behind the scenes.
+
+The video encoding process comprises two primary steps:
+
+1. **File Submission**: This step involves the initial communication between the streamer and encoder when you submit a file for encoding.
+2. **File Transfer**: After encoding, the file gets transferred from the encoder to the desired destination.
+
+To diagnose issues arising during these steps, follow these guidelines:
+
+### 1. Check Logs during File Submission
+
+By inspecting the logs during file submission, you can identify any communication problems between the streamer and encoder.
+
+- **Streamer Log and Encoder Log**:
+  ```
+  tail -n 200 -f /your/path/to/AVideo/videos/avideo.log /your/path/to/AVideo/Encoder/videos/avideo.log
+  ```
+Keep these logs open and active. Now, try submitting a file for encoding. Monitor both logs for any error messages or anomalies that pop up during the file submission process.
+
+### 2. Check Logs after Encoding is Complete
+
+Once the encoding is finished, the encoded video file gets transferred to its intended location. To ensure that this step is completed without issues:
+
+- **Streamer Log and Encoder Log**:
+  ```
+  tail -n 200 -f /your/path/to/AVideo/videos/avideo.log /your/path/to/AVideo/Encoder/videos/avideo.log
+  ```
+
+Again, monitor both logs for any error messages or issues that might appear during the file transfer process after encoding.
 
 ## If your video does not play
 
