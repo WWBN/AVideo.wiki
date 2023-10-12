@@ -8,7 +8,8 @@ You need to have a Stripe account. If you don't have one, you can create it at [
 ### 1. **Retrieving your Stripe API keys:**
    - Log into your [Stripe Dashboard](https://dashboard.stripe.com/apikeys).
    - Here, you will find your publishable (format `pk_***`) and restricted keys (format `rk_***`).
-   - Create the Restricted Key with the following permissions: Webhook READ, Subscription WRITE
+   - Create the Restricted Key with the following permissions:
+   - • ALL Core Resources WRITE
 
 ### 2. **Saving your Stripe keys in AVideo:**
    - Go to your AVideo platform and navigate to the StripeYPT plugin settings.
