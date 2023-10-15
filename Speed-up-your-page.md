@@ -53,11 +53,15 @@ Another useful strategy is to not display all sections on the first page. If you
 
 The Apache2Buddy script, similar to MySQLTuner, reviews your Apache setup and makes suggestions based on your Apache process memory and overall RAM. Although it is a fairly basic program, that focuses on the MaxClients directive, Apache2Buddy is useful. You can run the script with the following command:
 
-`curl -sL https://raw.githubusercontent.com/richardforth/apache2buddy/master/apache2buddy.pl | sudo perl`
+````bash
+curl -sL https://raw.githubusercontent.com/richardforth/apache2buddy/master/apache2buddy.pl | sudo perl
+````
 
 and edit this file to follow the apache2buddy recommendations 
 
- `nano /etc/apache2/mods-enabled/mpm_prefork.conf`
+````bash
+nano /etc/apache2/mods-enabled/mpm_prefork.conf
+````
 
 Here is a sample configuration the apache2buddy will let you know the MaxRequestWorkers value
 
@@ -84,15 +88,21 @@ To run the script you could do the following:
 
 SSH to your server and run
 
-`curl -sL http://mysqltuner.pl/ | sudo perl`
+```bash
+curl -sL http://mysqltuner.pl/ | sudo perl
+````
 
 The script would run multiple checks against your MySQL instance
 
 change the Variables to adjust, usually, you can add/change the variables on this file
 
-`nano /etc/mysql/mysql.conf.d/mysqld.cnf`
+```bash
+nano /etc/mysql/mysql.conf.d/mysqld.cnf
+````
 
-`sudo systemctl restart mysql`
+```bash
+sudo systemctl restart MySQL
+````
 
 
 ## MySQL Configuration Samples
