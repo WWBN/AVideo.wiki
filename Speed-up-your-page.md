@@ -190,6 +190,26 @@ thread_cache_size = 40
 key_buffer_size=0
 join_buffer_size=1M
 ```
+### 128 GB RAM:
+
+````
+# General
+skip-name-resolve = ON
+max_connections = 500
+
+# InnoDB Specific
+innodb_buffer_pool_size = 96G
+innodb_buffer_pool_instances = 96
+innodb_log_file_size = 12G
+innodb_log_files_in_group = 2
+
+# Caches and limits
+binlog_cache_size = 16M
+thread_cache_size = 60
+
+key_buffer_size=0
+join_buffer_size=2M
+````
 
 # YPTSocket
 
