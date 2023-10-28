@@ -13,7 +13,7 @@ To find those options click on the Camera Icon on the top right on the navbar.
 
 AVideo offers multiple methods for users to include video content on their platform. Each method has its own advantages and disadvantages. Understanding these can help users make the most informed decision based on their needs and resources.
 
-### 1. Encode Video and Audio
+### 1. Encode Video and Audio (Recomended)
 
 #### Pros:
 - **Full Control:** You have complete control over video access and availability.
