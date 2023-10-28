@@ -13,11 +13,12 @@ To find those options click on the Camera Icon on the top right on the navbar.
 
 AVideo offers multiple methods for users to include video content on their platform. Each method has its own advantages and disadvantages. Understanding these can help users make the most informed decision based on their needs and resources.
 
-### 1. Encode Video and Audio (Recomended)
+### 1. Encode Video and Audio (recommended)
 
 #### Pros:
 - **Full Control:** You have complete control over video access and availability.
 - **Customization:** Allows for potential customization of video quality, format, and other encoding parameters.
+- **Optimized Playback:** Encoded files ensure correct codec usage for optimal web playback and device compatibility.
 
 #### Cons:
 - **Hosting Costs:** Since you're self-hosting, there are costs associated with storage and bandwidth.
@@ -28,11 +29,11 @@ AVideo offers multiple methods for users to include video content on their platf
 #### Pros:
 - **Immediate Availability:** No need to wait for encoding; videos are available as soon as they're uploaded.
 - **Full Control:** You have control over video access and availability.
-- **Resource Savings:** No CPU-intensive encoding process needed.
+- **Resource Savings:** No CPU-intensive encoding process is needed.
 
 #### Cons:
 - **Hosting Costs:** Hosting MP4 or WebM files means you'll be paying for the storage and bandwidth.
-- **Potential Compatibility Issues:** Depending on the video format and codec used, there might be playback issues on some devices or browsers.
+- **Potential Compatibility Issues:** Direct uploads do not guarantee the use of the correct codec. This can result in playback issues on some devices or browsers.
 
 ### 3. Embed a Video Link
 
@@ -44,11 +45,13 @@ AVideo offers multiple methods for users to include video content on their platf
 - **Dependent on External Sources:** You don't have control over video access and availability. If the external source removes or alters the video, your embedded link will be affected.
 - **Potential Limitations:** Some platforms might have restrictions on embedded content, like playback limits or ads.
 
+Remember, the choice between encoding, direct uploads, or embedding largely depends on specific needs and available resources. Making an informed decision will ensure the best viewer experience.
+
 ## Other formats
 
-We also support you to submit, PDFs, Images (Gif, PNG, JPG, Webp), and MP3 files.
+We also support you to submit, PDFs, Images (GIF, PNG, JPG, Webp), and MP3 files.
 
-Also instead submit files you can use the Article option so you can directly edit the text in the videos manager area, and this content will be displayed as a video.
+Also instead of submitting files, you can use the Article option so you can directly edit the text in the videos manager area, and this content will be displayed as a video.
 
 # Who can Upload
 
