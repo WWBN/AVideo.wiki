@@ -9,6 +9,41 @@ For this, you have 4 options
 
 To find those options click on the Camera Icon on the top right on the navbar.
 
+## AVideo: Pros and Cons of Different Video Types
+
+AVideo offers multiple methods for users to include video content on their platform. Each method has its own advantages and disadvantages. Understanding these can help users make the most informed decision based on their needs and resources.
+
+### 1. Encode Video and Audio
+
+#### Pros:
+- **Full Control:** You have complete control over video access and availability.
+- **Customization:** Allows for potential customization of video quality, format, and other encoding parameters.
+
+#### Cons:
+- **Hosting Costs:** Since you're self-hosting, there are costs associated with storage and bandwidth.
+- **Resource Intensive:** Encoding is time-consuming and can heavily consume CPU resources.
+
+### 2. Upload an MP4 or WebM Video
+
+#### Pros:
+- **Immediate Availability:** No need to wait for encoding; videos are available as soon as they're uploaded.
+- **Full Control:** You have control over video access and availability.
+- **Resource Savings:** No CPU-intensive encoding process needed.
+
+#### Cons:
+- **Hosting Costs:** Hosting MP4 or WebM files means you'll be paying for the storage and bandwidth.
+- **Potential Compatibility Issues:** Depending on the video format and codec used, there might be playback issues on some devices or browsers.
+
+### 3. Embed a Video Link
+
+#### Pros:
+- **Cost-Efficient:** In most cases, you won't need to pay for storage or bandwidth since the video is hosted externally.
+- **Quick Integration:** Embedding is quick and doesn't require encoding, saving time and CPU resources.
+
+#### Cons:
+- **Dependent on External Sources:** You don't have control over video access and availability. If the external source removes or alters the video, your embedded link will be affected.
+- **Potential Limitations:** Some platforms might have restrictions on embedded content, like playback limits or ads.
+
 ## Other formats
 
 We also support you to submit, PDFs, Images (Gif, PNG, JPG, Webp), and MP3 files.
