@@ -1,50 +1,49 @@
-VideoVoteSystem plugin transforms your AVideo platform into a competitive space, allowing users to participate in video festival contests. 
+The VideoVoteSystem plugin transforms your AVideo platform into a competitive space, facilitating users to participate in video festival contests. This wiki will guide you on how to use the plugin and understand its features effectively.
 
-## Table of Contents
-- [Features](#features)
-- [Installation](#installation)
-- [Setup & Configuration](#setup--configuration)
-- [Usage](#usage)
-- [Troubleshooting & FAQ](#troubleshooting--faq)
-- [Updates & Changelog](#updates--changelog)
+## **Features**
+
+- **Contest Creation:** Set up competitive video contests with a start and end date.
+- **User Groups:** Automatic creation of specialized user groups for judges.
+- **Voting System:** Users can cast votes on videos, with the option to remove them if they change their mind.
+- **Real-Time Results:** Track the performance of videos through a results button on the contest page.
+- **End Date Restriction:** Voting ends strictly on the contest's end date, ensuring fairness.
+- **Display on First Page:** Easily showcase your contest playlist on the main page of your platform.
+
+## **Setup and Configuration**
+
+### **How to Install and Activate:**
+
+1. Go to the plugins page of your AVideo platform.
+2. Scroll down to find the `VideoVoteSystem` plugin row.
+3. Click the `Edit` button on the right side of the row to configure the plugin.
+
+![chrome-capture-2023-10-1](https://github.com/WWBN/AVideo/assets/18009293/c7a9e8c8-e126-4e31-b810-e888cd7f606e)
+
+### **Setting Up a Contest:**
+
+1. Input the necessary details:
+    - **Title:** The name of your contest.
+    - **Description:** A brief about what the contest entails.
+    - **Start Date:** When the contest begins.
+    - **End Date:** When the contest concludes. *Note: Once this date is reached, no more votes can be cast.*
+    - **Votes Limit:** The maximum number of votes a participant can cast.
+    - **Show Ranking:** Toggle to display the rankings of the videos.
+    - **Status:** Activate or deactivate the contest.
+    - **Playlist:** This will be the contest playlist. *Note: You need to create a playlist before creating a contest.* Just type the playlist name in the provided field, and a dropdown will appear, showing playlist options. Select one from the list.
+2. Upon saving the contest, a user group will be automatically created with the name format "Judges for (contest title)." This group will represent the judging panel for the contest.
+
+### **Participating and Voting in a Contest:**
+
+1. To navigate to the contest page, go to the `VideoVoteSystem` creation page.
+2. On the left side, you'll see a table listing all contests. Click on the contest title you're interested in.
+3. Browse through the available videos.
+4. To cast a vote on a video, click the `Vote` button located under the video. If you've already voted for a particular video, this button will change to `Remove Vote`, allowing you to retract your vote if desired.
+5. To view the ongoing results, click on the "Results" button located on the contest page. This provides a real-time view of how each video is performing.
+
+![chrome-capture-2023-10-1 (1)](https://github.com/WWBN/AVideo/assets/18009293/cceb7223-39c6-496f-9f6d-6d25d19e1f3f)
 
 ---
 
-## Features
-
-- **Vote for Favorites:** Registered users can cast votes for their favorite videos.
-  
-- **Ranking Showcase:** Display a dedicated ranking page to show the position of videos based on votes.
-
-- **Date Limits:** Set a deadline for users to modify or change their votes.
-
-- **Visibility Control:** Admins can choose to show or hide the current ranking or winners.
+Note: Users within the "Judges for (contest title)" group will have their votes treated separately, ensuring a clear distinction between the general audience and the judging panel.
 
 ---
-
-## Installation
-
-1. Download the plugin from `[Download Link]`.
-2. Navigate to the AVideo dashboard, go to the plugins section.
-3. Click 'Upload Plugin' and select the downloaded file.
-4. Once uploaded, activate the plugin.
-
----
-
-## Setup & Configuration
-
-1. **Set Voting Limit:** Choose the number of videos a user can vote for during contest setup.
-2. **Date Configuration:** Determine the last date for users to modify their votes.
-
-*(Add any other configuration details or steps required)*
-
----
-
-## Usage
-
-1. **Voting:** Registered users can browse through contest videos and click on the 'Vote' button.
-
-2. **View Rankings:** Navigate to the dedicated page (e.g., `yoursite.com/rankings`) to view the current standings of videos.
-
-*(Provide more steps or procedures for common user tasks)*
-
