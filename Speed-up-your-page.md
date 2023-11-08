@@ -101,7 +101,7 @@ nano /etc/mysql/mysql.conf.d/mysqld.cnf
 ````
 
 ```bash
-sudo systemctl restart MySQL
+sudo /etc/init.d/mysql restart
 ````
 
 
