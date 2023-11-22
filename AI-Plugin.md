@@ -1,40 +1,59 @@
-Boost your video's SEO with our AI-powered plugin. Harness insightful analytics and receive comprehensive meta-information recommendations for optimum online presence.
+# AI Plugin for Video Enhancement
 
-## How It Works:
+## Introduction
 
-1. **Upload or Update Your Video**: Begin by uploading a new video or updating the details of an existing one.
-2. **Input Essential Details**: 
-   - **Title**: Ensure you provide a relevant title.
-   - **Description**: Offer a succinct or detailed description of your video content.
-3. **AI Analysis**: Our system extracts the MP3 from your video, transcribes its speech, and, using the provided title and description, conducts an in-depth analysis.
-4. **Access Comprehensive Meta Information Recommendations**: Navigate to your videos manager and click on the "AI-Powered SEO Insights" button. A window will present tailored suggestions for your video's Title, Description, Keywords, Short Summary, Meta Description, Rating, and Transcription. On the left of each suggestion, there's a check button – clicking it will apply that suggestion to your video. Want more options? Hit the "Generate More AI Suggestions" button at the bottom.
-5. **Finalize Adjustments**: After choosing the best recommendations, finalize your video's meta information before publishing.
+The AI Plugin represents a cutting-edge tool designed to revolutionize video content management and optimization. This innovative plugin leverages artificial intelligence to provide automatic transcription, AI-driven meta-information recommendations, and translation services, significantly enhancing the SEO and accessibility of your video content.
 
 ## Key Features:
 
-- **Automatic Transcription**: Extracts MP3 from your video, transcribing spoken content, which refines the meta information recommendations.
-- **AI-Driven Recommendations**: Get thorough suggestions for various meta-information elements, honed to enhance your SEO.
-- **Transparent Pricing**: Stay informed about computational costs associated with the AI features.
+### Automatic Transcription:
+The plugin automatically extracts MP3 from your video, transcribing the spoken content. This transcription not only improves accessibility but also refines meta-information recommendations, boosting your video's SEO potential.
+
+### AI-Driven Recommendations:
+Gain comprehensive and insightful suggestions for various meta-information elements such as titles, descriptions, keywords, and summaries. These AI-powered recommendations are tailored to optimize your content for search engines.
+
+### Translation:
+Extend the reach of your content globally by translating your automatic transcriptions into any language, breaking down language barriers and engaging a wider audience.
 
 ## Benefits:
 
-- **Elevated Visibility**: Propel your videos to top positions on search engine results.
-- **Efficiency at Your Fingertips**: Entrust the AI to provide the best meta information without the manual hassle.
-- **Data-Informed Results**: Leverage AI recommendations that are based on vast datasets.
+Enhancing your video content with the AI Plugin brings a multitude of benefits:
+
+- **Improved SEO**: By providing optimized meta-information, your videos are more likely to rank higher in search results.
+- **Increased Accessibility**: Automatic transcriptions and translations make your videos accessible to a broader and more diverse audience.
+- **Time and Resource Efficiency**: Automatic processes reduce the manual effort and time required for transcription and SEO optimization.
+- **Market Expansion**: Translation features allow your content to resonate with international audiences, expanding your market reach.
 
 ## Video Transcription & Subtitle Integration:
 
-Upon video upload, the plugin extracts the MP3, transcribes the content, and saves it in a subtitle (VTT) format. Points to remember:
+Upon uploading a video, the plugin extracts the MP3, transcribes the content, and saves it in a subtitle (VTT) format. Key points include:
 
-- **One-Time Transcription**: Each video gets transcribed once, ensuring resource efficiency.
-- **Seamless Alerts**: You'll be notified if a video has previously been transcribed; otherwise, it processes in the background.
+- **One-Time Transcription**: To ensure resource efficiency, each video is transcribed only once.
+- **Quality-Dependent Accuracy**: High-quality audio in your videos ensures more accurate transcriptions.
 
-For integrating these transcriptions as subtitles, ensure the [SubtitleSwitcher Plugin](https://github.com/WWBN/AVideo/wiki/Video-Transcription-for-the-SubtitleSwitcher-Plugin) is installed. Quality audio in your videos guarantees accurate transcriptions.
+For subtitle integration, make sure the [SubtitleSwitcher Plugin](https://github.com/WWBN/AVideo/wiki/Video-Transcription-for-the-SubtitleSwitcher-Plugin) is installed.
+
+## How to Use:
+
+### Setting Up:
+1. Create a marketplace account at [YouPHPTube Marketplace](https://youphp.tube/marketplace/).
+2. Add balance to your wallet as detailed [here](https://github.com/WWBN/AVideo/wiki/Add-Credits-for-CDN-Services). Note that CDN credit and AI credits are shared.
+![ai add balance](https://github.com/WWBN/AVideo/assets/18009293/b21f846d-1a9f-41aa-bd8c-f90c2376b4ba)
+3. Obtain the Access Token from the AI section in the marketplace.
+![AI get key](https://github.com/WWBN/AVideo/assets/18009293/69551733-01ab-422a-bf02-136cf6dbe862)
+4. Add the Access Token to the AI plugin parameters.
+![chrome-capture-2023-10-22](https://github.com/WWBN/AVideo/assets/18009293/08a9c7de-8f2a-47f6-b774-ae58aab2dc12)
+
+
+### Making AI Requests:
+1. Go to the video manager and select the "AI-Powered" button for your chosen video.
+![AI-Powered](https://github.com/WWBN/AVideo/assets/18009293/f9f9108a-4dbd-4a17-94a8-422e266d6238)
+2. In the basic tab, generate suggestions for Titles, Descriptions, Meta Descriptions, Keywords, Summary, and Rating.
+3. Use the Transcription tab to generate AI transcriptions of your video. It's recommended to do this before generating recommendations in the basic tab.
+4. Once you have the transcription, you can generate translations in the Transcription tab. Select the desired language and click on "Generate Translations".
+
+For detailed pricing information, visit [AI Services Pricing](https://youphp.tube/marketplace/AI/prices.php).
 
 ## Conclusion:
 
-SEO remains paramount in the modern digital landscape. The AVideo AI SEO Enhancement Plugin offers advanced tools for premier performance. By embracing AI, you uplift not only your video's SEO but also the user experience.
-
-## Pro Tip: 
-
-Accurate AI recommendations stem from detailed input. Feed the system with rich details for unparalleled results!
+The AI Plugin is an essential tool for anyone looking to enhance their video content's visibility and accessibility. With its automated features, it simplifies and streamlines the process of video transcription, SEO optimization, and translation, making it an invaluable asset in today’s digital content landscape.
