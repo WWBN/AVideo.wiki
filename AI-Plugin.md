@@ -47,7 +47,7 @@ For subtitle integration, make sure the [SubtitleSwitcher Plugin](https://github
 
 ### Making AI Requests:
 1. Go to the video manager and select the "AI-Powered" button for your chosen video.
-![AI-Powered](https://github.com/WWBN/AVideo/assets/18009293/f9f9108a-4dbd-4a17-94a8-422e266d6238)
+![chrome-capture-2023-10-22 (1)](https://github.com/WWBN/AVideo/assets/18009293/94a9ad91-446a-42b2-b596-85262a5ebbfa)
 2. In the basic tab, generate suggestions for Titles, Descriptions, Meta Descriptions, Keywords, Summary, and Rating.
 3. Use the Transcription tab to generate AI transcriptions of your video. It's recommended to do this before generating recommendations in the basic tab.
 4. Once you have the transcription, you can generate translations in the Transcription tab. Select the desired language and click on "Generate Translations".
