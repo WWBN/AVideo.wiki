@@ -2,13 +2,13 @@ Programs in AVideo offer a powerful way to organize and present your video conte
 
 ![Programs and Series](https://user-images.githubusercontent.com/18009293/184966791-78cad513-120b-4d3a-ae75-6a2b1152de8c.gif)
 
-**Adding a Video to a Program**
+## Adding a Video to a Program
 
 To incorporate a video into a Program, follow these steps:
 
 ![Adding a Video to a Program](https://user-images.githubusercontent.com/18009293/191516192-d8f6b24f-040a-4724-8086-cbb9886bfeab.gif)
 
-**Playing a Live Playlist**
+## Playing a Live Playlist
 
 If you possess streaming permissions, you have the ability to play your playlist live. To initiate a live broadcast, follow these steps:
 
