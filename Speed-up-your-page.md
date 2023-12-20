@@ -126,6 +126,8 @@ thread_cache_size = 10
 
 key_buffer_size=0
 join_buffer_size=256K
+
+expire_logs_days = 2
 ```
 
 ### 16 GB RAM:
@@ -147,6 +149,8 @@ thread_cache_size = 20
 
 key_buffer_size=0
 join_buffer_size=512K
+
+expire_logs_days = 2
 ```
 
 ### 32 GB RAM:
@@ -168,6 +172,8 @@ thread_cache_size = 30
 
 key_buffer_size=0
 join_buffer_size=768K
+
+expire_logs_days = 2
 ```
 
 ### 64 GB RAM:
@@ -189,6 +195,8 @@ thread_cache_size = 40
 
 key_buffer_size=0
 join_buffer_size=1M
+
+expire_logs_days = 2
 ```
 ### 128 GB RAM:
 
@@ -209,6 +217,8 @@ thread_cache_size = 60
 
 key_buffer_size=0
 join_buffer_size=2M
+
+expire_logs_days = 2
 ````
 
 # YPTSocket
