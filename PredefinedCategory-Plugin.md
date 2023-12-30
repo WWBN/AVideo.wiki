@@ -24,7 +24,7 @@ The PredefinedCategory plugin provides an easy way to set the default category f
 
 Additionally, the PredefinedCategory plugin offers the following features:
 
-- **Usergroup Predefinition:**
+## Usergroup Predefinition:
    - Usergroups can be associated with the PredefinedCategory plugin.
    - Usergroups play a crucial role in making videos private and can be used in conjunction with subscription or pay-per-view plugins.
    - By assigning a usergroup to specific videos, you can restrict access to those videos to only members of that usergroup.
