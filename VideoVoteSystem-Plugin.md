@@ -8,6 +8,7 @@ The VideoVoteSystem plugin transforms your AVideo platform into a competitive sp
 - **Real-Time Results:** Track the performance of videos through a results button on the contest page.
 - **End Date Restriction:** Voting ends strictly on the contest's end date, ensuring fairness.
 - **Display on First Page:** Easily showcase your contest playlist on the main page of your platform.
+- **Admin-Defined Contest Creators:** Administrators can specify which user groups have the permission to create contests, adding flexibility and control over who can initiate contests.
 
 ## **Setup and Configuration**
 
@@ -32,6 +33,16 @@ The VideoVoteSystem plugin transforms your AVideo platform into a competitive sp
     - **Playlist:** This will be the contest playlist. *Note: You need to create a playlist before creating a contest.* Just type the playlist name in the provided field, and a dropdown will appear, showing playlist options. Select one from the list.
 2. Upon saving the contest, a user group will be automatically created with the name format "Judges for (contest title)." This group will represent the judging panel for the contest.
 
+### **Admin Configuration for Contest Creation Permissions:**
+
+1. Go to the `User Groups` menu in the AVideo platform administration panel.
+2. Either edit an existing user group or create a new one.
+3. In the user group settings, select the option "Can Create Contests."
+4. All users who are part of this user group will then have the ability to create their own contests.
+
+
+![image](https://github.com/WWBN/AVideo/assets/18009293/665aad59-a1d6-447f-9eeb-316c7f2820b3)
+
 ### **Participating and Voting in a Contest:**
 
 1. To navigate to the contest page, go to the `VideoVoteSystem` creation page.
@@ -47,3 +58,5 @@ The VideoVoteSystem plugin transforms your AVideo platform into a competitive sp
 Note: Users within the "Judges for (contest title)" group will have their votes treated separately, ensuring a clear distinction between the general audience and the judging panel.
 
 ---
+
+
