@@ -52,7 +52,7 @@ For subtitle integration, make sure the [SubtitleSwitcher Plugin](https://github
 3. Use the Transcription tab to generate AI transcriptions of your video. It's recommended to do this before generating recommendations in the basic tab.
 4. Once you have the transcription, you can generate translations in the Transcription tab. Select the desired language and click on "Generate Translations".
 
-For detailed pricing information, visit [AI Services Pricing](http://192.168.0.2:81/youphptube.com/marketplace/AI/privacyPolicy.phpp).
+For detailed pricing information, visit [AI Services Pricing](https://youphp.tube/marketplace/AI/privacyPolicy.php).
 
 ## Conclusion:
 
