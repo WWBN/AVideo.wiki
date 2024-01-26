@@ -41,6 +41,5 @@ The content owner will decide if wants to allow download or not, but he MUST sel
    - **Delete**: Available if a converted file already exists and allows you to delete it.
 4. **Conversion and Download**: If there’s no existing MP4 or MP3, clicking the respective button will start the conversion process. The file will automatically download once the conversion is complete.
 
-## Important Considerations
-- **Ease of Access**: Keep in mind that converting to MP4 makes it easier for others to download your video.
-- **Video Location**: To download the video, users need to know its location.
+![chrome-capture-2024-0-26](https://github.com/WWBN/AVideo/assets/18009293/f01d187d-c12e-465b-812c-e7dae428440e)
+
