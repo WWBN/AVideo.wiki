@@ -10,6 +10,8 @@ User groups in AVideo control access to videos and live streams. To make content
    
 2. **Add Videos or Live Streams to User Groups**: Once you have a user group, you can add individual videos or live streams to it. This step ensures that only members of the group can access the content.
 
+![chrome-capture-2024-1-1](https://github.com/WWBN/AVideo/assets/18009293/67e24ad0-b913-4b5c-8c30-854bce571967)
+
 ## Step 2: Automating Video Association with User Groups
 
 To streamline the process of associating new videos with a specific user group, you can use the **PredefinedCategory Plugin**.
@@ -23,15 +25,31 @@ To view videos restricted to a user group, a user must be a member of that group
 - **Manually Adding Users**: You can manually add users to a user group through the AVideo platform's user management area.
 - **Automatically Adding New Users**: If you wish to automatically add new sign-ups to a specific user group, adjust the settings in the **CustomizeUser plugin**. This ensures that all new users immediately gain access to the group-restricted content.
 
+![image](https://github.com/WWBN/AVideo/assets/18009293/94c17b65-70fd-4075-9a39-c3e922f64df0)
+
 ## Step 4: Bulk Operations for Existing Content and Users
 
-If you have a large number of existing videos or users that you need to add to a user group, AVideo provides command-line tools to facilitate this:
+If your AVideo platform hosts a substantial library of content or serves a large user base, and you need to streamline the process of assigning existing videos and users to specific user groups, AVideo offers powerful command-line tools designed for these bulk operations. These commands are intended for one-time use to update your current setup efficiently:
 
-- **Add All Users to a User Group**: Use the command `php /var/www/html/AVideo/install/addAllUsersIntoUserGroup.php` to add all existing users to a specific user group. During execution, you will be prompted to select the user group.
+### Bulk Updating Existing Users and Videos
 
-- **Add All Videos to a User Group**: Similarly, to add all existing videos to a user group, use the command `php /var/www/html/AVideo/install/addAllVideosIntoUserGroup.php`. You will be asked to choose the target user group during the process.
+#### For Existing Users
+- **Command**: `php /var/www/html/AVideo/install/addAllUsersIntoUserGroup.php`
+- **Purpose**: This command adds all existing users on your platform to a designated user group. When you execute this command, you'll be prompted to choose the user group to which all users will be added. It's a one-time operation, ideal for initial setup or major group reassignments.
 
-These tools are particularly useful for efficiently managing access to a large library of content and a growing user base.
+#### For Existing Videos
+- **Command**: `php /var/www/html/AVideo/install/addAllVideosIntoUserGroup.php`
+- **Purpose**: Similar to the command for users, this one adds all existing videos to a specific user group. Upon execution, you're asked to select the target user group for the videos. This one-time operation helps in quickly aligning your video content access policies with user group restrictions.
+
+### Managing New Users and Videos
+
+For the ongoing management of new users and videos, leveraging AVideo plugins automates the process and ensures consistent access control without the need for manual updates:
+
+#### CustomizeUser Plugin for New Users
+- **Usage**: Automatically adds new signed-up users to a predetermined user group. This ensures that all new users gain immediate access to group-restricted content based on your access control policies.
+
+#### PredefinedCategory Plugin for New Videos
+- **Usage**: Automatically assigns all new videos to a specific user group. This plugin streamlines content categorization and access control, making new videos immediately available to the right audience without manual intervention.
 
 ## Conclusion
 
