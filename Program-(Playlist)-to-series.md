@@ -24,8 +24,8 @@ If you possess streaming permissions, you have the ability to play your playlist
    - Start and Finish Datetime
    - Loop Selection (Choose "Yes" to play the live broadcast continuously, 24/7)
 
-Please note that this "Play Live" feature is contingent on the Rebroadcaster plugin, which is required for live broadcasting capabilities.
+Please note that this "Play Live" feature is contingent on the [Rebroadcaster plugin](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin), which is required for live broadcasting capabilities.
 
-For more information on the Rebroadcaster plugin, you can refer to its documentation on GitHub: [Rebroadcaster Plugin](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin).
+For more information on the [Rebroadcaster plugin](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin), you can refer to its documentation on GitHub: [Rebroadcaster Plugin](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin).
 
 By leveraging Programs and Playlists, AVideo empowers you to seamlessly manage and showcase your video content, while the "Play Live" functionality enhances your ability to engage with your audience through live broadcasts.
