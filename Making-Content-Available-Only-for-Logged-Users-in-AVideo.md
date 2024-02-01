@@ -1,4 +1,13 @@
-AVideo platform allows you to restrict access to videos and live streams by leveraging user groups. This guide will walk you through the process of creating non-public videos and managing user access through user groups.
+To restrict video access to logged users on AVideo, follow these streamlined steps:
+
+1. **Create User Groups**: Define access by creating user groups.
+2. **Add Content to Groups**: Assign videos/live streams to these groups for controlled access.
+3. **Automate Associations**:
+   - Use **PredefinedCategory Plugin** for automatic video grouping.
+   - Use **CustomizeUser plugin** for auto-adding new users to groups.
+4. **Bulk Updates** (if needed):
+   - Run `addAllUsersIntoUserGroup.php` for existing users.
+   - Run `addAllVideosIntoUserGroup.php` for existing videos.
 
 ## Step 1: Understanding User Groups
 
