@@ -1,13 +1,13 @@
 To restrict video access to logged users on AVideo, follow these streamlined steps:
 
-1. **Create User Groups**: Define access by creating user groups.
-2. **Add Content to Groups**: Assign videos/live streams to these groups for controlled access.
-3. **Automate Associations**:
+1. **[Create User Groups](https://github.com/WWBN/AVideo/wiki/Making-Content-Available-Only-for-Logged-Users-in-AVideo#step-1-understanding-user-groups)**: Define access by creating user groups.
+2. **[Add Content to Groups](https://github.com/WWBN/AVideo/wiki/Making-Content-Available-Only-for-Logged-Users-in-AVideo#creating-and-adding-content-to-user-groups)**: Assign videos/live streams to these groups for controlled access.
+3. **[Automate Associations](https://github.com/WWBN/AVideo/wiki/Making-Content-Available-Only-for-Logged-Users-in-AVideo#step-2-automating-video-association-with-user-groups)**:
    - Use **PredefinedCategory Plugin** for automatic video grouping.
    - Use **CustomizeUser plugin** for auto-adding new users to groups.
-4. **Bulk Updates** (if needed):
-   - Run `addAllUsersIntoUserGroup.php` for existing users.
-   - Run `addAllVideosIntoUserGroup.php` for existing videos.
+4. **[Bulk Updates](https://github.com/WWBN/AVideo/wiki/Making-Content-Available-Only-for-Logged-Users-in-AVideo#step-4-bulk-operations-for-existing-content-and-users)** (if needed):
+   - Run `addAllUsersIntoUserGroup.php` for [existing users](https://github.com/WWBN/AVideo/wiki/Making-Content-Available-Only-for-Logged-Users-in-AVideo#for-existing-users).
+   - Run `addAllVideosIntoUserGroup.php` for [existing videos](https://github.com/WWBN/AVideo/wiki/Making-Content-Available-Only-for-Logged-Users-in-AVideo#for-existing-videos).
 
 ## Step 1: Understanding User Groups
 
