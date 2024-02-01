@@ -23,6 +23,10 @@ The Rebroadcast Schedule Tool is an advanced feature designed to simulate a live
 
 6. If the selected date and time are equal to or earlier than the current time, the broadcast will be executed immediately.
 
+### Rebroadcast a Playlist
+
+Check the [Playlist wiki](https://github.com/WWBN/AVideo/wiki/Program-(Playlist)-to-series#playing-a-live-playlist)
+
 ### Dependencies
 
 This plugin relies on the [Scheduler Plugin](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin) being properly configured and installed in your AVideo system. Ensure that the Scheduler Plugin is set up correctly to make full use of the Rebroadcaster AVideo Plugin.
