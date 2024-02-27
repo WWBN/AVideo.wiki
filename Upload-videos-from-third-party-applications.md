@@ -1,41 +1,67 @@
-This tutorial will clarify how third parties apps can Upload files to YouPHPTube
+# Uploading Files to AVideo (AVideo) for Third-Party Apps
 
-## How to get the Password Hash
+This tutorial provides step-by-step instructions for third-party applications to upload files to AVideo, ensuring secure authentication and detailed video metadata submission.
 
-Every YouPHPTube installation has a script to encode your password. it may be different on each installation if you are using salt to increase security.
+## Obtaining the Password Hash
 
-For example on our demo site, we can get the hash for the password 123 in the following way.
+To interact with AVideo's API, you'll need to use an encrypted password. This is how you can obtain it:
 
-https://demo.avideo.com/objects/encryptPass.json.php?pass=123
+1. **Locate the Encryption Script**: Each AVideo installation comes with a script to encode passwords. It can vary, especially if the installation uses a salt for enhanced security. Typically, you would access it like so:
 
-## Where to Upload 
+```
+https://yourSite/objects/encryptPass.json.php?pass=YOUR_PASSWORD
+```
 
-We will use the [Mobile Plugin Upload File](https://github.com/WWBN/AVideo/blob/master/plugin/MobileManager/upload.php) to receive the file, you will need to upload your video to the URL 
+Replace `yourSite` with your AVideo installation URL and `YOUR_PASSWORD` with the actual password you wish to encrypt.
 
-`yourSite+'plugin/MobileManager/upload.php?user='+ this.user.login + '&pass=' + this.user.encryptedPassword`
+2. **Encrypt Your Password**: Navigate to the URL from step 1. This will return your encrypted password in JSON format. For example, using a browser or a tool like curl:
 
-For example, to upload to the demo site on the Admin profile, your URL will be 
- 
-**https://demo.avideo.com/plugin/MobileManager/upload.php?user=admin&pass=encryptPassword(123)**
+```bash
+curl https://yourSite/objects/encryptPass.json.php?pass=123
+```
 
-and the file post key should be 'upl', we expect in PHP to receive $_FILES['upl']
+This request returns an encrypted password that looks like this:
 
-so, if you are using HTML you should have a form like this ...
+```json
+{"encrypted_password":"ENCRYPTED_PASSWORD_HERE"}
+```
 
-    <form enctype="multipart/form-data" method="post" action="http://127.0.0.1/avideo/plugin/MobileManager/upload.php?user=admin&pass=<?php echo encryptPassword('123'); ?>">
-        <input name="title" type="text" /><br>
-        <input name="video_password" type="text" /><br>
-        <textarea name="description"></textarea><br>
-        <input name="categories_id" type="hidden" value="1" />
-        <input name="upl" type="file"  accept="video/mp4"  /><br>
-        <input type="submit" value="submit" id="submit"/>
-    </form>
+## Uploading the File
 
+To upload files, use the Mobile Plugin Upload File endpoint. Here’s how:
 
-You can find the encryptPassword function here https://github.com/WWBN/AVideo/blob/ec87a31ff71c22d22079d15ab0f64a95bb6860de/objects/functions.php#L1147
+1. **Construct the Upload URL**: Your URL will include your username and the encrypted password obtained previously:
 
-**You also can send GET or POST variables to it with the following values: title, description, and categories_id**
+```
+yourSite/plugin/MobileManager/upload.php?user=USERNAME&pass=ENCRYPTED_PASSWORD
+```
 
-## Webhooks
+Replace `yourSite` with your AVideo site URL, `USERNAME` with your actual username, and `ENCRYPTED_PASSWORD` with the encrypted password you received.
 
-You can get notified for the new video uploads with the Webhook in the [Notification plugin](https://github.com/WWBN/AVideo/wiki/Notifications-Plugin), Check <a href="https://github.com/WWBN/AVideo/wiki/Notifications-Plugin#webhooks" target="_blank">here</a> for more details
+2. **Prepare Your HTML Form**: Ensure your form includes inputs for the video file and additional metadata like title, description, categories_id, can_share, and video_password. Here’s an example form:
+
+```html
+<form enctype="multipart/form-data" method="post" action="UPLOAD_URL">
+    <input name="title" type="text" placeholder="Video Title" /><br>
+    <input name="description" type="text" placeholder="Video Description" /><br>
+    <input name="categories_id" type="text" placeholder="Category ID" /><br>
+    <input name="can_share" type="checkbox" value="1" /> Can Share<br>
+    <input name="video_password" type="password" placeholder="Video Password" /><br>
+    <input name="upl" type="file" accept="video/*" /><br>
+    <input type="submit" value="Upload Video" />
+</form>
+```
+
+Replace `UPLOAD_URL` with the URL constructed for file upload. This form includes fields for video title, description, category ID, sharing permission, and video password.
+
+3. **Video Metadata Parameters**: Alongside your file, you can send additional metadata for the video using either GET or POST parameters:
+
+- `title`: The title of the video.
+- `description`: A brief description of the video.
+- `categories_id`: The ID for the video category.
+- `can_share`: Set this to `1` to allow sharing of the video.
+- `video_password`: If you wish to protect the video with a password.
+
+## Webhooks and Notifications
+
+AVideo supports webhooks through the Notifications Plugin for events like new video uploads. For setup and more details, refer to the [Notifications Plugin documentation](https://github.com/WWBN/AVideo/wiki/Notifications-Plugin#webhooks).
