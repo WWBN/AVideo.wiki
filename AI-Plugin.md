@@ -17,7 +17,7 @@ By translating your automatically generated transcriptions into any language, th
 
 ### Video Shorts Suggestions:
 Introducing the Shorts tab, a feature that suggests optimal cuts for creating video shorts. This tool is invaluable for highlighting engaging segments, ensuring your content captures attention on various platforms. Transcription is a prerequisite for suggesting cuts. Once generated, you can:
-- Save the cut as a standalone video.
+- Save the cut as a standalone video in your video library.
 - Use the cut name as a bookmark for easy navigation, requiring the installation of the [Bookmark Plugin](https://github.com/WWBN/AVideo/wiki/Bookmark-Plugin).
 
 ## Benefits:
