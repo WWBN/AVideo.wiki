@@ -1,5 +1,9 @@
 # Advertisements
 
+## Monetization with AI
+
+You can monetize with AI requests through the [AI Plugin](https://github.com/WWBN/AVideo/wiki/AI-Plugin#monetization-and-pricing). Each AI request carries a cost, providing a potential revenue stream for site admins. Users can be charged for AI requests using funds from their site wallets, with the option for site admins to overprice AI request prices and generate income from users who utilize these AI services.
+
 ## Image Ads
 
 The default ads system is Google AdSense, but we also support different ad providers. By default, add your ad code on the Sites configuration menu -> Script Code -> Google Ad Sense. The ads will appear on the top and on the right side of your videos list (Just Like YouTube).
