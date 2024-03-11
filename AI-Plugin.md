@@ -41,8 +41,14 @@ Ensure the [SubtitleSwitcher Plugin](https://github.com/WWBN/AVideo/wiki/Video-T
 ### Setting Up:
 1. Register for a marketplace account at [YouPHPTube Marketplace](https://youphp.tube/marketplace/).
 2. Add funds to your wallet as detailed [here](https://github.com/WWBN/AVideo/wiki/Add-Credits-for-CDN-Services). CDN and AI credits are unified.
-3. Obtain your Access Token from the marketplace's AI section.
-4. Input the Access Token into the AI plugin parameters.
+3. Obtain your Access Token from the marketplace's AI section (Image 3).
+4. Input the Access Token into the AI plugin parameters (Image 4).
+
+##### Image 3 
+![chrome-capture-2024-2-11](https://github.com/WWBN/AVideo/assets/18009293/0318b59d-ef17-4ae2-a4cb-89856197df0a)
+
+##### Image 4 
+![image](https://github.com/WWBN/AVideo/assets/18009293/cd0e8f65-7f24-4802-8b73-0e9b82cbf6fc)
 
 ### Making AI Requests:
 1. In the video manager, select the "AI-Powered" button for your video.
