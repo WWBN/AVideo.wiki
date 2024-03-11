@@ -2,7 +2,7 @@
 
 ## Monetization with AI
 
-You can monetize with AI requests through the [AI Plugin](https://github.com/WWBN/AVideo/wiki/AI-Plugin#monetization-and-pricing). Each AI request carries a cost, providing a potential revenue stream for site admins. Users can be charged for AI requests using funds from their site wallets, with the option for site admins to overprice AI request prices and generate income from users who utilize these AI services.
+You can monetize with AI requests through the [AI Plugin](https://github.com/WWBN/AVideo/wiki/AI-Plugin). Each AI request carries a cost, providing a potential revenue stream for site admins. Users can be charged for AI requests using funds from their site wallets, with the option for site admins to overprice AI request prices and generate income from users who utilize these AI services.
 
 ## Image Ads
 
