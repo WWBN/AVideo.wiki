@@ -63,6 +63,8 @@ Ensure the [SubtitleSwitcher Plugin](https://github.com/WWBN/AVideo/wiki/Video-T
 3. Use the Transcription tab to produce AI transcriptions. This is recommended before generating basic tab recommendations.
 4. After transcription, generate translations in the Transcription tab by selecting a language and clicking on "Generate Translations".
 
+![chrome-capture-2024-2-11 (1)](https://github.com/WWBN/AVideo/assets/18009293/c28a499c-d789-4349-93c4-1089b2d0b558)
+
 For detailed pricing, visit [AI Services Pricing](https://youphp.tube/marketplace/AI/privacyPolicy.php).
 
 ## Conclusion:
