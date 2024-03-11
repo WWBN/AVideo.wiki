@@ -42,7 +42,6 @@ Ensure the [SubtitleSwitcher Plugin](https://github.com/WWBN/AVideo/wiki/Video-T
   - For wallet configuration, visit [YPTWallet Usage](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage).
   - For PayPal configuration, refer to [PayPalYPT Plugin](https://github.com/WWBN/AVideo/wiki/PayPalYPT-Plugin).
   - For Stripe configuration, consult [StripeYPT Plugin](https://github.com/WWBN/AVideo/wiki/StripeYPT-Plugin).
-- **Revenue Generation**: The money paid by users for AI requests will contribute to the site admin's CDN credits, providing them with an additional stream of revenue.
 
 ## How to Use:
 
