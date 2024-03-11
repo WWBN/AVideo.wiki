@@ -45,7 +45,7 @@ Ensure the [SubtitleSwitcher Plugin](https://github.com/WWBN/AVideo/wiki/Video-T
 4. Input the Access Token into the AI plugin parameters (Image 4).
 
 ##### Image 3 
-![chrome-capture-2024-2-11](https://github.com/WWBN/AVideo/assets/18009293/0318b59d-ef17-4ae2-a4cb-89856197df0a)
+![image](https://github.com/WWBN/AVideo/assets/18009293/52af8647-05f6-4751-92a8-32770aac2c2c)
 
 ##### Image 4 
 ![image](https://github.com/WWBN/AVideo/assets/18009293/cd0e8f65-7f24-4802-8b73-0e9b82cbf6fc)
