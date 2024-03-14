@@ -36,12 +36,23 @@ Ensure the [SubtitleSwitcher Plugin](https://github.com/WWBN/AVideo/wiki/Video-T
 
 ## Monetization and Pricing:
 
-- **Cost of AI Requests**: Each AI request carries a cost, which can be set by the site admin. Users will be charged for these requests using the funds in their site wallets.
-- **Monetization Opportunity**: Site admins can overprice the AI request prices, thereby generating income from users who utilize these AI services.
-- **Integration with Payment Gateways**: Site admins can use PayPal or Stripe to allow users to fill their wallets with funds. These funds can then be used to pay for AI requests.
-  - For wallet configuration, visit [YPTWallet Usage](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage).
-  - For PayPal configuration, refer to [PayPalYPT Plugin](https://github.com/WWBN/AVideo/wiki/PayPalYPT-Plugin).
-  - For Stripe configuration, consult [StripeYPT Plugin](https://github.com/WWBN/AVideo/wiki/StripeYPT-Plugin).
+- **Cost of AI Requests**: Each AI request incurs a cost, which can be determined by the site administrator. Users will be charged for these requests using the funds available in their site wallets.
+- **Monetization Opportunity**: Site administrators have the option to set higher prices for AI requests, thereby generating revenue from users who utilize these AI services.
+- **Integration with Payment Gateways**: Site administrators can integrate with PayPal or Stripe to enable users to fund their wallets. These funds can then be used to pay for AI requests.
+  - For wallet configuration, please visit [YPTWallet Usage](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage).
+  - For PayPal configuration, refer to the [PayPalYPT Plugin](https://github.com/WWBN/AVideo/wiki/PayPalYPT-Plugin).
+  - For Stripe configuration, consult the [StripeYPT Plugin](https://github.com/WWBN/AVideo/wiki/StripeYPT-Plugin).
+
+To enable regular users to utilize the AI, you must grant permission within a user group:
+
+1. Edit or create a user group and select the option "Can use AI Suggestions."
+2. Once this option is enabled, all users within that user group will have access to the AI functionality.
+
+![chrome-capture-2024-2-14 (1)](https://github.com/WWBN/AVideo/assets/18009293/1ed8b9b4-c531-486b-8b41-2f24cc93d9f9)
+
+For more details about user groups, please refer to the [user groups documentation](https://github.com/WWBN/AVideo/wiki/Create-non-public-videos-and-deal-with-user-groups).
+
+Additionally, you can utilize the PayPerView (PPV) Plugin ([documentation](https://github.com/WWBN/AVideo/wiki/PayPerView-Plugin)) or the Subscription Plugin ([documentation](https://github.com/WWBN/AVideo/wiki/Subscription-Plugin)) to automatically assign users to a user group upon payment.
 
 ## How to Use:
 
