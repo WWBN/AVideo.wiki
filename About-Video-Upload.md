@@ -45,6 +45,11 @@ AVideo offers multiple methods for users to include video content on their platf
 - **Dependent on External Sources:** You don't have control over video access and availability. If the external source removes or alters the video, your embedded link will be affected.
 - **Potential Limitations:** Some platforms might have restrictions on embedded content, like playback limits or ads.
 
+#### Additional Considerations:
+- **Embedding TV Channel Video Links:** Beyond embedding standard video links, it's also possible to embed a TV channel video link. This usually refers to a 24/7 live link streaming a TV channel, providing continuous content. It's essential to ensure that such a link is stable and from a reliable source since it impacts the continuous viewing experience.
+- **Electronic Program Guide (EPG) XML Link:** Accompanying the video link, you can also embed an EPG XML link, following the XMLTV Format (https://wiki.xmltv.org/index.php/XMLTVFormat). This provides viewers with a schedule or program guide, enhancing the viewing experience by letting them know what content is currently playing and what's coming up next. 
+- **Source of TV Link and EPG:** It's important to note that AVideo does not create the TV link or the EPG. These must be provided by a third-party company. When selecting a provider, consider reliability, quality of service, and compatibility with your embedding requirements.
+
 Remember, the choice between encoding, direct uploads, or embedding largely depends on specific needs and available resources. Making an informed decision will ensure the best viewer experience.
 
 ## Other formats
