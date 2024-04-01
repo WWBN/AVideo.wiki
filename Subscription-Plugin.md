@@ -81,7 +81,7 @@ Cron is a time-based job scheduler in Unix-like operating systems, including Ubu
 
 ## 1. Open Terminal
 
-First, open your terminal. You can do this by searching for "Terminal" in your applications menu or by pressing `Ctrl + Alt + T`.
+First, open your SSH terminal.
 
 ## 2. Access Crontab
 
