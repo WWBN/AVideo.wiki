@@ -74,3 +74,53 @@ The deduced value will be transferred to the user with the ID specified in the p
 
 
 ![image](https://user-images.githubusercontent.com/18009293/88546042-32d3d480-cff2-11ea-8dae-9d28136b0b1d.png)
+
+# How to Add a Crontab on Ubuntu
+
+Cron is a time-based job scheduler in Unix-like operating systems, including Ubuntu. It allows you to run scripts or commands at scheduled times. Here’s a brief guide on how to add a cron job on an Ubuntu system.
+
+## 1. Open Terminal
+
+First, open your terminal. You can do this by searching for "Terminal" in your applications menu or by pressing `Ctrl + Alt + T`.
+
+## 2. Access Crontab
+
+To access the crontab for the current user, enter the following command:
+
+```bash
+crontab -e
+```
+
+If this is the first time you're using `crontab`, it might ask you to select an editor. Choose your preferred editor (for beginners, `nano` is recommended) by typing the corresponding number and pressing Enter.
+
+#### 3. Add Your Cron Job
+
+Once the editor opens, you can add your cron job to the bottom of the file. In your case, you want to run a PHP script every minute. Here’s the line you’ll add:
+
+```bash
+* * * * * php /var/www/html/AVideo/plugin/Subscription/crontab.php 65d4abca20bbd
+```
+
+This cron job breakdown is as follows:
+- `* * * * *`: The schedule when the cron job runs. Each asterisk represents a unit of time. From left to right, these units are minute, hour, day of the month, month, and day of the week. By using `*` in all positions, you're specifying to run the command every minute of every day.
+- `php`: The command to run. In this case, you're specifying to use PHP to run a script.
+- `/var/www/html/AVideo/plugin/Subscription/crontab.php`: The path to the PHP script you want to run.
+- `65d4abca20bbd`: this is the authKey (security reasons)
+
+![image](https://github.com/WWBN/AVideo/assets/18009293/e394a2dd-7909-487d-8055-65214e973509)
+
+## 4. Save and Exit
+
+Save the file and exit the editor. If you’re using `nano`, you can do this by pressing `Ctrl + O`, then `Enter`, and `Ctrl + X` to exit.
+
+## 5. Verify the Cron Job
+
+To ensure your cron job is added correctly, you can list all cron jobs for the current user with:
+
+```bash
+crontab -l
+```
+
+This command displays all cron jobs scheduled under your user. You should see the line you just added.
+
+
