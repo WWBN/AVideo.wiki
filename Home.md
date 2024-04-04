@@ -7,8 +7,6 @@ AVideo is a term that can be interpreted in a variety of ways, but most commonly
 * OAVP - Online Audio Video Platform
 * OVP - Online Video Platform
 
-AVideo Platform is distributed as SaaS at <a href="https://avideo.com">AVideo.com</a>, as an <a href="https://avideo.tube/AVideo_Enterprise">Enterprise Version</a>, and as an <a href="https://avideo.tube/AVideo_OpenSource">Open-Source Project</a>.
-
 ## AN AVideo Platform Instance
 
 When referring to a clone or duplicate of AVideo, we are referring to either an instance of the AVideo Platform Enterprise or an Open-Source version. Each instance of the AVideo Platform can be cataloged as part of the World Wide Broadcast Network Platform System.
