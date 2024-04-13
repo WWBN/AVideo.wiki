@@ -47,4 +47,16 @@ If you want to create private categories for specific groups of users, you can c
 
 Suppose you have a video platform that is only accessible to internal employees, but you want to allow external access to specific videos for a limited time. You can create a user group named "External Access" and associate specific external users with this group. Then, when you upload the videos you want to share with external users, you can associate them with the "External Access" group, ensuring that only these specific external users can access them.
 
+## Example 4: Enforcing Login for Video Viewing
+
+To ensure that only registered and logged-in users can view videos, follow these steps:
+
+1. **Create a User Group**: Establish a user group named "Registered Viewers" that all new videos will be associated with.
+
+2. **Automatic Video Assignment**: Implement the [PredefinedCategory Plugin](https://github.com/WWBN/AVideo/wiki/PredefinedCategory-Plugin) to automatically assign newly uploaded videos to the "Registered Viewers" group, making them accessible only to logged-in members of this group.
+
+3. **Default User Group for New Users**: Configure the CustomizeUser plugin to set "Registered Viewers" as the default user group for all new sign-ups. This ensures that only authenticated users can access the videos.
+
+By implementing these steps, you effectively restrict video access to users who are logged in, enhancing privacy and content security on your platform.
+
 These examples illustrate how user groups can be used to control video access and ensure privacy. The possibilities are endless, depending on your specific use case and requirements.
