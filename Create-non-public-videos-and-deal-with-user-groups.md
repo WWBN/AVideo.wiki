@@ -53,9 +53,16 @@ To ensure that only registered and logged-in users can view videos, follow these
 
 1. **Create a User Group**: Establish a user group named "Registered Viewers" that all new videos will be associated with.
 
+![chrome-capture-2024-3-13 (1)](https://github.com/WWBN/AVideo/assets/18009293/3b3f1d03-1df6-408e-8e76-54870c24bd2f)
+
 2. **Automatic Video Assignment**: Implement the [PredefinedCategory Plugin](https://github.com/WWBN/AVideo/wiki/PredefinedCategory-Plugin) to automatically assign newly uploaded videos to the "Registered Viewers" group, making them accessible only to logged-in members of this group.
 
+![chrome-capture-2024-3-13](https://github.com/WWBN/AVideo/assets/18009293/5950a587-ff91-4f4e-ace3-c32ab902ad6d)
+
 3. **Default User Group for New Users**: Configure the CustomizeUser plugin to set "Registered Viewers" as the default user group for all new sign-ups. This ensures that only authenticated users can access the videos.
+
+![image](https://github.com/WWBN/AVideo/assets/18009293/b8e08d6d-c296-492a-a4bd-f6299dbab9f9)
+
 
 By implementing these steps, you effectively restrict video access to users who are logged in, enhancing privacy and content security on your platform.
 
