@@ -29,6 +29,12 @@ The plugin includes a calendar interface that displays scheduled shows to end us
 ### Using the Plugin
 1. Navigate to the plugins manager page and click on the calendar button in the VideoPlaylistScheduler plugin.
 
+### Managing Video Status Post-Playback
+This plugin offers an option to automatically change the status of a video after it has been played. By default, all videos are set to active after playback. To disable this feature or choose a different status change:
+1. Go to the plugins manager page.
+2. Find the VideoPlaylistScheduler plugin and click on its edit parameters button.
+3. Edit the parameters to adjust how video statuses are managed post-playback.
+
 ### Creating a Show
 1. On the right panel, navigate to the Playlist Show tab.
 2. Select one or more time slots from the integrated calendar interface.
@@ -50,6 +56,16 @@ To schedule a show, an administrator must:
 
 - **Different Schedules, Same Playlist:** If a playlist is scheduled for different days or times (e.g., Monday at 3 PM and Wednesday at 5 PM), each instance will start with the first video of the playlist during its initial broadcast.
 
+## Dependencies
+
+The VideoPlaylistScheduler plugin requires the following plugins to be installed and enabled for full functionality:
+
+1. **Rebroadcaster Plugin**: Essential for re-broadcasting and managing streams. For more information and installation instructions, visit the [Rebroadcaster Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin).
+
+2. **Scheduler Plugin**: Provides core scheduling capabilities that the VideoPlaylistScheduler plugin leverages. Learn more and install from the [Scheduler Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin).
+
+3. **Playlist Plugin**: Must be enabled as it is integral to creating and managing playlists which are essential for scheduling shows.
+
 ## Conclusion
 
-The VideoPlaylistScheduler plugin offers a robust solution for managing video playlists and broadcast schedules on digital platforms. It enhances viewer engagement by ensuring broadcasts are well-organized and information about them is clearly communicated. This plugin is ideal for platforms looking to streamline their video content delivery and improve audience retention.
+The VideoPlaylistScheduler plugin offers a robust solution for managing video playlists and broadcast schedules on digital platforms. It enhances viewer engagement by ensuring broadcasts are well-organized and information about them is clearly communicated. This plugin is ideal for platforms looking to streamline their video content delivery and improve audience retention. Additionally, its integration with key plugins ensures a comprehensive management system for video broadcasting.
