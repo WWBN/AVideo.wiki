@@ -5,7 +5,7 @@ The GoogleAds_IMA plugin provides seamless integration with the Google IMA SDK, 
 ## Configuration and Usage
 
 1. To use this plugin, you must first apply for an AdSense account or another VAST-compatible service, and follow their respective approval processes. 
-   
+
 2. After approval, you'll receive a unique publisher ID that can be used to request live video ads. Remember to remove all instances of the adtest=on parameter to ensure proper operation. 
 
 3. Should you need more information about the Google AdSense process, you can refer to their tutorial [here](https://support.google.com/adsense/answer/1705823).
@@ -16,13 +16,23 @@ This plugin works with any VAST-compatible company. If you're exploring alternat
 
 ## User Customization
 
-By enabling a particular option in this plugin, you can provide users with the ability to set their own VAST URLs. This is particularly useful for publishers as it allows them to use custom VAST URLs and align their advertising efforts more closely with their content. 
+By enabling a particular option in this plugin, you can provide users with the ability to set their own VAST URLs. This is particularly useful for publishers as it allows them to use custom VAST URLs and align their advertising efforts more closely with their content.
+
+## Adding Multiple VAST URLs
+
+The GoogleAds_IMA plugin allows you to add more than one VAST URL. To do this, simply separate each VAST URL with a semicolon (`;`). This feature provides flexibility in serving ads from multiple sources.
+
+### Example
+
+```plaintext
+https://example.com/vast1.xml;https://example.com/vast2.xml;https://example.com/vast3.xml
+```
 
 ## Advanced Customization Options 
 
 This plugin supports the use of macros, allowing for dynamic replacements in the ad provider's VAST URL. It's even possible to use PHP code in VMAP tags, providing greater flexibility and precision in how ads are served. 
 
-Also, you can use different ad tags (up to 10), which is particularly useful when you want to use the VMAP script for different Apps. You can request the VMAP from the different tags using the API.
+Also, you can use different ad tags (up to 10), which is particularly useful when you want to use the VMAP script for different apps. You can request the VMAP from the different tags using the API.
 
 ### Customizable VAST URL Placeholders
 
