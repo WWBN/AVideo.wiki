@@ -60,11 +60,13 @@ To schedule a show, an administrator must:
 
 The VideoPlaylistScheduler plugin requires the following plugins to be installed and enabled for full functionality:
 
-1. **Rebroadcaster Plugin**: Essential for re-broadcasting and managing streams. For more information and installation instructions, visit the [Rebroadcaster Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin).
+1. **Rebroadcaster Plugin**: Essential for re-broadcasting and managing streams. The Rebroadcaster plugin is a paid plugin. For more information and installation instructions, visit the [Rebroadcaster Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin).
 
 2. **Scheduler Plugin**: Provides core scheduling capabilities that the VideoPlaylistScheduler plugin leverages. Learn more and install from the [Scheduler Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin).
 
-3. **Playlist Plugin**: Must be enabled as it is integral to creating and managing playlists which are essential for scheduling shows.
+3. **Playlist Plugin**: Must be enabled as it is integral to creating and managing playlists, which are essential for scheduling shows.
+
+4. **Live Plugin**: The Live plugin must be installed and working properly for the VideoPlaylistScheduler to function. It is necessary for handling live streams and ensuring smooth broadcasting.
 
 ## Conclusion
 
