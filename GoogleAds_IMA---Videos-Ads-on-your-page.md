@@ -12,7 +12,7 @@ The GoogleAds_IMA plugin provides seamless integration with the Google IMA SDK, 
 
 ## Utilization Beyond Google
 
-This plugin works with any VAST-compatible company. If you're exploring alternatives, consider checking out this [list of ad server companies](https://www.adglare.com/top-ad-server-list). 
+This plugin works with any VAST-compatible company. If you're exploring alternatives, consider checking out this [list of ad server companies](https://www.adglare.com/top-ad-server-list).
 
 ## User Customization
 
@@ -66,6 +66,16 @@ In addition to the above placeholders, you can also use these placeholders for f
 To use these placeholders, simply incorporate them within your VAST URL. The GoogleAds_IMA plugin will automatically replace these placeholders with their respective values, ensuring that your ad content and tracking parameters align seamlessly with your AVideo content.
 
 By leveraging these placeholders, you can achieve greater flexibility and precision in how ads are served, enhancing the user experience and maximizing advertising revenue on the AVideo platform.
+
+## Troubleshooting
+
+It's common to encounter issues where a VAST provider company promises video ads but fails to deliver them. This is typically an issue you need to address with your ad provider. However, to ensure that your GoogleAds_IMA plugin is configured correctly, you can use the following VAST tag for testing:
+
+```plaintext
+https://vast.forjesus.tv/vast.xml
+```
+
+This tag will always return an ad. If the plugin works with this tag, it means your configuration is correct. If you still cannot see any ads from your ad provider, it indicates a restriction or issue on their side.
 
 ## Conclusion
 
