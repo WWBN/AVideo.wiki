@@ -8,6 +8,11 @@ There is a common error that occurs during the installation of the NGINX live se
 
 ![image](https://github.com/WWBN/AVideo/assets/18009293/08d0a35d-f0b4-4940-82a4-ae63e88b2063)
 
+- A correct stats should show a stats like this
+
+![image](https://github.com/WWBN/AVideo/assets/18009293/d68d32ac-dc44-4387-a3ef-37f45ed443e5)
+
+
 
 #### Common Issues and Resolutions
 
