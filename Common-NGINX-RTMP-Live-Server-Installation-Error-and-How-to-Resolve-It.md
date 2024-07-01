@@ -83,16 +83,34 @@ If you access the URL `http://localhost/AVideo/plugin/Live/on_publish.php` (whic
 AVideoLog::DEBUG: NGINX ON Publish
 ```
 
-To view these logs, follow these steps:
+#### Testing the Configuration
 
-1. **Access AVideo Logs:**
-    - Navigate to the logs directory of your AVideo installation. The log file is typically located at `/var/www/html/AVideo/videos/avideo.log`.
+To ensure your configuration is correct and the `on_publish` script is working properly, follow these steps:
 
-2. **Filter Logs for `NGINX ON Publish`:**
-    - Use the following command to filter the relevant log entries in real-time:
+1. **Configure OBS:**
+    - Open OBS.
+    - Go to `Settings` -> `Stream`.
+    - Set the `Service` to `Custom`.
+    - Set the `Server` to your RTMP URL (e.g., `rtmp://your-server.com/live`).
+    - Set the `Stream Key` to your desired stream key.
+
+2. **Start Streaming:**
+    - Click `Start Streaming` in OBS.
+
+3. **Check AVideo Logs:**
+    - Open a terminal on your server.
+    - Use the following command to monitor the AVideo logs in real-time and filter for `NGINX ON Publish` entries:
 
     ```bash
     tail -f /var/www/html/AVideo/videos/avideo.log | grep -i "NGINX ON Publish"
     ```
 
-These log entries will provide more information about what is happening during the `on_publish` process and help you troubleshoot any issues.
+4. **Verify Log Entries:**
+    - If your `on_publish` is correctly configured and the credentials are correct, you should see log entries like:
+
+    ```
+    AVideoLog::DEBUG: NGINX ON Publish ...
+    ```
+
+5. **Troubleshoot if Necessary:**
+    - If you do not see any `NGINX ON Publish` entries in the logs, it means the `on_publish` request has never reached your server. Double-check your NGINX and OBS configurations.
