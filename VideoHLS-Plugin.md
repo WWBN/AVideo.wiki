@@ -12,7 +12,24 @@ The VideoHLS Plugin is designed specifically for VOD (Video-On-Demand) videos, o
 
 ## Download Protection
 
-The VideoHLS Plugin empowers your video platform with download protection, making unauthorized downloads notably challenging. By deploying this feature, you can have peace of mind knowing that only our specialized player can play your HLS videos. This specificity significantly reduces the risk of unauthorized access and distribution, ensuring that your content remains exclusive to your platform.
+The Download Protection feature in the VideoHLS Plugin is specifically designed to ensure that your video content remains secure and accessible only through the designated player. This feature aims to protect the HLS `.key` file, which contains the decryption key necessary to access your videos. Without this `.key` file, the associated `.m3u8` playlist and `.ts` segments are rendered useless, preventing unauthorized playback.
+
+### How Download Protection Works
+
+1. **Exclusive Player Access**:
+   - Download Protection ensures that only the designated player can play the HLS videos. This guarantees that even if someone gains access to the `.m3u8` and `.ts` files, they won't be able to decrypt and play the video without the `.key` file.
+
+2. **Tokenized Key Access**:
+   - Our player adds a token to the `.key` file within the `.m3u8` playlist. This token is essential for decrypting the key, ensuring that only your AVideo platform can access it.
+   - The token includes:
+     - **Client IP Information**: Ensures the request is coming from the authorized user.
+     - **Token Time**: Provides a timeout for the token, typically set to 30 seconds. This short validity period minimizes the risk of unauthorized access.
+
+3. **Performance Considerations**:
+   - Each request for the `.key` file requires some CPU processing by the AVideo platform, as it involves database checks to validate the token. While this adds a small overhead, it is necessary to maintain the security of your content.
+   - During HLS video playback, the `.key` file is requested multiple times, but the impact on CPU usage remains minimal due to the efficient handling of these requests.
+
+By implementing Download Protection, you fortify your video content against unauthorized downloads and access, ensuring that your videos remain exclusive to your platform and are viewed only through the designated player. This adds a robust layer of security, making it significantly more challenging for unauthorized users to capture or distribute your content.
 
 ### Authorize other players
 
