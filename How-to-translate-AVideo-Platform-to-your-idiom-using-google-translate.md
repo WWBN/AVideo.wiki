@@ -104,4 +104,42 @@ To add new translations:
 2. Translate each line into your target language.
 3. Add each translated line into the new language file in the same format as shown above.
 
-By following these steps, you can translate the AVideo Platform into any language you need.
+### Contributing to the AVideo Repository
+
+If you modify or add a new translation, consider contributing your work back to the AVideo community by making a pull request to the main AVideo repository. Here’s how to do it:
+
+1. **Fork the Repository**:
+   - Go to the [AVideo GitHub repository](https://github.com/WWBN/AVideo) and click the "Fork" button to create a copy of the repository in your GitHub account.
+
+2. **Clone the Repository**:
+   - Clone your forked repository to your local machine using the following command:
+     ```sh
+     git clone https://github.com/your-username/AVideo.git
+     ```
+   - Replace `your-username` with your GitHub username.
+
+3. **Create a New Branch**:
+   - Create a new branch for your translation work:
+     ```sh
+     git checkout -b add-translation-your-language
+     ```
+
+4. **Add Your Translations**:
+   - Navigate to the `locale` directory and add your new translation file or modify existing ones.
+   - Commit your changes:
+     ```sh
+     git add locale/
+     git commit -m "Added/Updated translation for [Your Language]"
+     ```
+
+5. **Push Your Changes**:
+   - Push your changes to your forked repository:
+     ```sh
+     git push origin add-translation-your-language
+     ```
+
+6. **Create a Pull Request**:
+   - Go to your forked repository on GitHub and click the "Compare & pull request" button.
+   - Provide a description of your changes and submit the pull request.
+
+By following these steps, you can translate the AVideo Platform into any language you need and contribute to the improvement of the platform for all users.
