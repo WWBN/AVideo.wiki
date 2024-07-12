@@ -51,8 +51,16 @@ By default, on each video, you will find a share button. In the share button, yo
 
 You can also see the same code if you right-click on the video itself.
 
+### Videos Manager
+
+You can also copy the embed code from the Videos Manager.
+
+![chrome-capture-2024-6-12](https://github.com/user-attachments/assets/79171b2c-5fc1-4b74-91e8-0e6f46ce51f0)
+
 ### Customizing the HTML Code
 
 If you want to customize the HTML code (the iframe), you can do it in the CustomizeAdvanced plugin, under the `embedCodeTemplate` parameter.
 
 ![image](https://github.com/user-attachments/assets/8c5f9953-767a-4230-a24f-d6d7151f9585)
+
+This guide should help you understand how to embed videos and customize the embed settings to suit your needs.
