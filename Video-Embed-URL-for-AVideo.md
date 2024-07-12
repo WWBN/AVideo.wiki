@@ -1,39 +1,35 @@
-# The Video Embed URL 
+# Video Embed URL Guide
 
-There are some options for the URL, all of them will run the same script
+## URL Options
 
-/videoEmbeded/(videos_id) I.E.: https://tutorials.avideo.com/videoEmbeded/78
+You have several options for the video embed URL, all of which will run the same script:
 
-OR 
-
-/videoEmbed/(videos_id) I.E.: https://tutorials.avideo.com/videoEmbed/78
-
-OR 
-
-/vEmbed/(videos_id) I.E.: https://tutorials.avideo.com/vEmbed/78
+- `/videoEmbeded/(videos_id)` e.g., https://tutorials.avideo.com/videoEmbeded/78
+- `/videoEmbed/(videos_id)` e.g., https://tutorials.avideo.com/videoEmbed/78
+- `/vEmbed/(videos_id)` e.g., https://tutorials.avideo.com/vEmbed/78
 
 ## Parameters
 
-The embed URL allows you to customize some parameters.
+The embed URL allows you to customize various parameters.
 
-I.E.: https://tutorials.avideo.com/videoEmbed/78/welcome-to-avideo-platform?showinfo=0&autoplay=a&controls=1&loop=1&mute=1&t=15
+Example: https://tutorials.avideo.com/videoEmbed/78/welcome-to-avideo-platform?showinfo=0&autoplay=a&controls=1&loop=1&mute=1&t=15
 
-### Default parameters
+### Default Parameters
 
-there are some default values for the embed mode on the CustomizeAdvanced plugin.
+There are some default values for the embed mode in the CustomizeAdvanced plugin.
 
 ![image](https://user-images.githubusercontent.com/18009293/156472206-9d68564e-4468-45f7-95bc-42080f55bc4d.png)
 
-### Parameters on the URL
+### URL Parameters
 
-You can also add some parameters to the URL to overwrite those values
+You can add parameters to the URL to overwrite the default values:
 
-* autoplay = autoplay the video [1 = active, 0 = inactive]
-* controls = Show the control player bar [1 = show, 0 = not show, -1 = show only basic controls, -2 = (show only basic controls + do not allow pause the video)]
-* loop = autoplay the video or not [1 = active, 0 = inactive]
-* mute = The video will start muted [1 = muted]
-* showinfo = Show the top bar with the video info (title, creator, etc) [1 = show, 0 = not show]
-* t = Time in seconds which the video will start [Integer with number of seconds]
+- `autoplay`: Autoplay the video [1 = active, 0 = inactive]
+- `controls`: Show the control player bar [1 = show, 0 = not show, -1 = show only basic controls, -2 = (show only basic controls + do not allow pause)]
+- `loop`: Autoplay the video in a loop [1 = active, 0 = inactive]
+- `mute`: The video will start muted [1 = muted]
+- `showinfo`: Show the top bar with the video info (title, creator, etc.) [1 = show, 0 = not show]
+- `t`: Time in seconds at which the video will start [Integer with the number of seconds]
 
 #### Control = 1 (All controls)
 
@@ -43,6 +39,20 @@ You can also add some parameters to the URL to overwrite those values
 
 ![image](https://user-images.githubusercontent.com/18009293/156479700-a9d89d63-222b-4bb7-9bf0-d12ee40ee67a.png)
 
-# Regular video URL inside an HTML IFrame
+## Getting the Embed Code
 
-This is not the correct way to use embedded videos. and we will automatically convert the youtube mode video into an embedded video.
+You can get the embed code from the video player page. The embed code includes predefined HTML code and the embed URL.
+
+### Share Button
+
+By default, on each video, you will find a share button. In the share button, you will see a "Share Code" tab, where you can copy and paste the embed code.
+
+![image](https://github.com/user-attachments/assets/df882cdd-8439-4899-839e-99a6931cb47e)
+
+You can also see the same code if you right-click on the video itself.
+
+### Customizing the HTML Code
+
+If you want to customize the HTML code (the iframe), you can do it in the CustomizeAdvanced plugin, under the `embedCodeTemplate` parameter.
+
+![image](https://github.com/user-attachments/assets/8c5f9953-767a-4230-a24f-d6d7151f9585)
