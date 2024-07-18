@@ -1,36 +1,49 @@
-With TopMenu plug-in you can create a button with clickable items on the **top bar** (type=Default) or in the **left drop-down menu** (type=Left Menu).
+### TopMenu Plugin Guide
 
-The menu item can be a link or a Static Page
-
-You can create as many menus as you want.
+With the **TopMenu** plugin, you can create buttons with clickable items on the **top bar** or in the **left drop-down menu**. Each menu item can be a link or a static page, and you can create as many menus as you need.
 
 ## Creating a Menu
 
-The first thing you need to do is create a menu on the `Menu Form`. 
+The first step is to create a menu using the `Menu Form`.
 
-### To Create a Menu follow these steps:
-1. From the left hand side menu select "Plugins"
-1. Scroll till you see the "TopMenu" plugin then activate it
-1. To the far right click on "Create Menu"
-1. Fill in the details for your menu then click "Save Menu"
-1. Next on the right side move your mouse and click on the name of your menu
-1. Make the necessary changes to the Menu Items tab as required.
+### Steps to Create a Menu:
+1. From the left-hand side menu, select **Plugins**.
+2. Scroll down to find the **TopMenu** plugin and activate it.
+3. Click on **Create Menu** on the far right.
+4. Fill in the details for your menu and click **Save Menu**.
+5. Click on the name of your menu to make necessary changes to the **Menu Items** tab as required.
 
-Once you have a menu created you can click over it, on the list on the left side, and you will see a few more options.
-
-* Edit Menu Items
-* Delete Menu
+Once a menu is created, you can click on it in the list on the left side to access more options:
+- **Edit Menu Items**
+- **Delete Menu**
 
 ## Creating Menu Items
 
-You can now click on **Edit Menu Items** to create items for your menu
+You can now click on **Edit Menu Items** to create items for your menu. For menu items, you have several types:
 
-For menu items you have 2 types:
+### Menu Types
+- **Left**: Adds the menu to the main sandwich menu that opens from the left.
+- **Top**: Adds the menu to the top bar.
+- **Action**: Adds a button that appears below the video player.
+- **Action Per Video**: Adds a button that appears below the video player, specific to each video.
+- **Action Per Video For Logged Users Only**: Adds a button that appears below the video player, visible only to logged-in users.
+- **Action Per Video For Users That Can Watch Video**: Adds a button that appears below the video player, useful for letting users with permissions access special content.
+- **Action Per Video For Users That Cannot Watch Video**: Adds a button that appears below the video player, useful for sending users to a store or payment page to pay for the content.
+- **Mobile Tab Menu**: Adds the menu to the old mobile app's tab menu.
+- **Mobile Left Menu**: Adds the menu to the old mobile app's left menu.
+- **Mobile Tab Menu in a Browser**: Adds the menu to the mobile tab menu when viewed in a browser.
+- **Mobile Left Menu in a Browser**: Adds the menu to the mobile left menu when viewed in a browser.
+- **Float Menu**: Adds a circle button that will be floating in the bottom right of the page.
 
-* URL: where you can put any URL that will be open when you click on this menu item
-* Page: where you will see a page editor, where you can put any HTML code there. Remember, YouPHPTube is based on Bootstrap and you can use any Bootstrap 3 CSS class on it.
+#### Action Sample
 
-On the Menu Items Order, you can drag and drop items to sort them
+![image](https://github.com/user-attachments/assets/55fa231e-d83d-4ac1-a996-9c14c24f2b65)
 
+### Menu Item Types
+Each menu item can be one of the following types:
+- **URL**: Opens any URL when the menu item is clicked.
+- **URL Iframe**: Opens a URL within an iframe.
+- **Page**: Opens a static page where you can put any HTML content. YouPHPTube is based on Bootstrap, so you can use any Bootstrap 3 CSS class.
 
-If you still have some questions check this [Video Tutorial](https://tutorials.youphptube.com/video/create-a-topmenu)
+### Organizing Menu Items
+You can drag and drop items to sort them within the **Menu Items Order** section.
