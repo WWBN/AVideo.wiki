@@ -35,9 +35,8 @@ You can now click on **Edit Menu Items** to create items for your menu. For menu
 - **Mobile Left Menu in a Browser**: Adds the menu to the mobile left menu when viewed in a browser.
 - **Float Menu**: Adds a circle button that will be floating in the bottom right of the page.
 
-#### Action Sample
-
-![image](https://github.com/user-attachments/assets/55fa231e-d83d-4ac1-a996-9c14c24f2b65)
+### Special Note for Action Per Video* Types
+If you choose any **Action Per Video** type (including **For Logged Users Only**, **For Users That Can Watch Video**, and **For Users That Cannot Watch Video**), in the videos manager you will see a new button on the right, labeled **Menu Items**. When you click on this button, you will see a page where you can add a custom URL for this specific video. Each video can have a different URL.
 
 ### Menu Item Types
 Each menu item can be one of the following types:
