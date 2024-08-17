@@ -11,29 +11,27 @@ First Steps
 
 For example, want to create a new plugin called "SamplePlugin", we will create a directory and a file with the same name, and a new empty plugin may look like this 
 
+````php
 
+class SamplePlugin extends PluginAbstract {
+    public function getDescription() {
+        return "A new sample plugin";
+    }
 
-        class SamplePlugin extends PluginAbstract {
+    public function getName() {
+        return "SamplePlugin";
+    }
 
-            public function getDescription() {
-                return "A new sample plugin";
-            }
+    public function getUUID() {
+        return "sample-plugin-44fb-aa33-51cba620d92e";
+    }
+    
+    public function getEmptyDataObject() {
+        $obj = new stdClass();
+        $obj->aCheckbox = false;
+        $obj->aTextFiels = 'The default value';
+        return $obj;
+    }
+}
 
-            public function getName() {
-                return "SamplePlugin";
-            }
-
-            public function getUUID() {
-                return "sample-plugin-44fb-aa33-51cba620d92e";
-            }
-
-
-            public function getEmptyDataObject() {
-                $obj = new stdClass();
-                $obj->aCheckbox = false;
-                $obj->aTextFiels = 'The default value';
-                return $obj;
-            }
-        }
-
-
+````
