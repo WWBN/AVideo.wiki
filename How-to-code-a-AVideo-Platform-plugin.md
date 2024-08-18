@@ -46,18 +46,6 @@ class SamplePlugin extends PluginAbstract {
 }
 ```
 
-### Summary:
-
-- If you name your plugin `SamplePlugin`:
-  - The **directory** must be named `SamplePlugin`.
-  - The **file** must be named `SamplePlugin.php`.
-  - The **class** inside that file must be named `SamplePlugin`.
-
-This consistency is essential for the plugin to work correctly.
-
-
-Here’s a sample directory tree structure for a plugin named `SamplePlugin`:
-
 ```
 /var/www/html/AVideo/plugin/
 │
@@ -77,3 +65,17 @@ Here’s a sample directory tree structure for a plugin named `SamplePlugin`:
 - `subdirectory/` is optional and can be used to organize additional files or resources needed by your plugin (e.g., other PHP files, assets like images, or configuration files).
 
 This structure ensures that everything related to the `SamplePlugin` is neatly contained within its own directory.
+
+
+
+### Summary:
+
+- If you name your plugin `SamplePlugin`:
+  - The **directory** must be named `SamplePlugin`.
+  - The **file** must be named `SamplePlugin.php`.
+  - The **class** inside that file must be named `SamplePlugin`.
+
+This consistency is essential for the plugin to work correctly.
+
+
+Here’s a sample directory tree structure for a plugin named `SamplePlugin`:
