@@ -23,7 +23,7 @@ To create a new plugin called `SamplePlugin`, you need to ensure consistency in 
 
 ### Example of a New Plugin:
 
-```php
+````php
 class SamplePlugin extends PluginAbstract {
     public function getDescription() {
         return "A new sample plugin";
@@ -44,7 +44,7 @@ class SamplePlugin extends PluginAbstract {
         return $obj;
     }
 }
-```
+````
 
 ```
 /var/www/html/AVideo/plugin/
