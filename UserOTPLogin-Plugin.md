@@ -4,8 +4,14 @@
 OTP (One-Time Password) is an additional security layer for your account. It requires you to enter a unique 6-digit code from an OTP app on your mobile device every time you log in. This ensures that even if someone knows your password, they cannot access your account without the OTP.
 
 ### How to Set Up OTP
-1. **Download an OTP App**: First, download and install an OTP app of your choice on your mobile device. Popular options include Google Authenticator, Authy, and Microsoft Authenticator.
-   
+1. **Download an OTP App**: First, download and install an OTP app of your choice on your mobile device. Below are some popular options available for both Android and iOS:
+   - **[Google Authenticator](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=en&gl=US)** (Android) / [App Store Link](https://apps.apple.com/us/app/google-authenticator/id388497605) (iOS)
+   - **[Authy](https://authy.com/download/)** (Android & iOS)
+   - **[Microsoft Authenticator](https://www.microsoft.com/en-us/security/mobile-authenticator-app)** (Android & iOS)
+   - **[Duo Mobile](https://duo.com/product/multi-factor-authentication-mfa/duo-mobile-app)** (Android & iOS)
+   - **[LastPass Authenticator](https://www.lastpass.com/solutions/authenticator-app)** (Android & iOS)
+   - **[FreeOTP](https://freeotp.github.io/)** (Android & iOS)
+
 2. **Scan the QR Code**: After enabling the OTP feature on your account, a QR code will be displayed. Open your OTP app and choose the option to add a new account, then scan the QR code.
 
 3. **Manually Enter the Key (Optional)**: If you're unable to scan the QR code, you can manually enter the provided secret key into your OTP app.
