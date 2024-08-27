@@ -24,8 +24,7 @@ YPT Media app is free to use and contains ads. However, there are two excellent 
 
 ## Whitelabeled Version
 - **Ad-Free Experience:** Enjoy uninterrupted media content without any ads.
-- **Custom Branding:** Tailor the app's appearance to match your brand.
-- **Exclusive Features:** Gain access to premium features and priority support.
+- **Custom Branding:** Tailor the app's appearance to match your brand and icons.
 
 If you're serious about providing a seamless and professional media experience to your users, the whitelabeled version is the best choice.
 
