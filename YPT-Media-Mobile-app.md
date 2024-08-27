@@ -4,7 +4,7 @@
 
 YPT Media is a powerful and user-friendly mobile app that lets you enjoy your favorite media on the go. It allows you to easily watch high-quality videos and listen to audio content, all conveniently organized and accessible from your mobile device. Not only this, but you can also lock your screen while listening to the audio, allowing you to enjoy your favorite tunes even while on the move. By receiving push notifications about newly added videos, you'll always stay up-to-date with the latest media content.
 
-Experience the ultimate media viewing and listening experience on your mobile device by downloading the YPT Media app now for [Android](https://play.google.com/store/apps/details?id=ypt.media) and [here for iOS](https://apps.apple.com/us/app/ypt-media/id6446800479).
+Experience the ultimate media viewing and listening experience on your mobile device by downloading the YPT Media app now for [Android](https://play.google.com/store/apps/details?id=ypt.media) and [iOS](https://apps.apple.com/us/app/ypt-media/id6446800479).
 
 ## Features
 
@@ -16,7 +16,18 @@ Experience the ultimate media viewing and listening experience on your mobile de
 
 ## Ad Policy
 
-YPT Media app is free to use and contains ads. However, hosting a server with us comes with the added benefit of an ad-free experience. Hosting your server with us not only provides a smoother, ad-free media experience but also ensures more reliable streaming and better data security. We recommend users host their servers with us for an optimal, seamless, and secure media streaming experience. 
+YPT Media app is free to use and contains ads. However, there are two excellent ways to enjoy an **ad-free experience**:
+
+1. **Host Your Server with Us:** By hosting your server with us, you can enjoy a smoother, ad-free media experience. This option also ensures more reliable streaming and better data security.
+
+2. **Purchase the Whitelabeled Version:** For a completely customized experience, you can purchase the **whitelabeled version** of the YPT Media app. This version is entirely ad-free and can be tailored to your brand's look and feel. The whitelabeled app is available for purchase in the [Mobile Apps](https://youphp.tube/marketplace/) tab on our marketplace.
+
+### **Why Choose the Whitelabeled Version?**
+- **Ad-Free Experience:** Enjoy uninterrupted media content without any ads.
+- **Custom Branding:** Tailor the app's appearance to match your brand.
+- **Exclusive Features:** Gain access to premium features and priority support.
+
+If you're serious about providing a seamless and professional media experience to your users, the whitelabeled version is the best choice.
 
 ## Download Links
 
@@ -36,5 +47,3 @@ Follow these steps to connect the YPT mobile app to your account:
 The next time you use the app, you will be logged in automatically. If you log out, the next time you log in you'll see your site in the dropdown list in your app, and you can use the same or different user credentials to log in.
 
 The app will also keep a history of logins. You can click directly on a list item to log in again.
-
-
