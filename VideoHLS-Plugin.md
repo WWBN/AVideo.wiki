@@ -14,7 +14,9 @@ The **VideoHLS Plugin** is designed specifically for VOD (Video-On-Demand) video
 
 ## Uploading Audio Tracks (New Feature)
 
-You can now **upload new audio tracks** (in MP3 format) directly from the **Videos Manager**. This allows you to provide multiple audio options, such as translations or alternative voiceovers, for your videos. 
+The **Audio Track** feature allows you to upload additional audio tracks (in MP3 format) for your videos, enabling multilingual support or alternative voiceovers.
+
+> **Important:** The Audio Track feature will only work if the video was encoded with **Encoder version 6.0 or higher**. Be sure to update your encoder using `git pull` to take advantage of this feature.
 
 ### How to Upload an Audio Track
 
@@ -37,7 +39,16 @@ In addition to manually uploading audio tracks, the **AI Dubbing** feature allow
 - Once the AI-generated audio is ready, it can be uploaded and added as an audio track in the same way as manually uploaded tracks.
 - This feature allows you to **expand your content’s accessibility** by providing dubbed versions in multiple languages without manual voiceover work.
 
-For more details about AI dubbing, you can refer to the [AI Plugin Documentation](https://github.com/WWBN/AVideo/wiki/AI-Plugin).
+> **Note:** The AI dubbing feature translates the audio from one language to another and dubs the video automatically. To ensure this works properly, the video must be in **HLS format** and encoded using **Encoder version 6.0** or later. You can update the encoder by running `git pull` to get the latest version.
+
+#### Sample Videos with AI Dubbing
+
+Here are some examples of how the AI dubbing feature works:
+
+- [Sample 1](https://tutorials.avideo.com/video/172/harris-trump-campaign-ahead-of-tuesday-s-abc-news-debate)
+- [Sample 2](https://tutorials.avideo.com/video/171/harris-trump-campaign-ahead-of-tuesday-s-abc-news-debate)
+
+You can also refer to the [AI Plugin Documentation](https://github.com/WWBN/AVideo/wiki/AI-Plugin) for more information.
 
 ## Download Protection
 
