@@ -1,5 +1,3 @@
-### VideoHLS Plugin Wiki (Updated with Audio Track Upload and AI Dubbing)
-
 The **VideoHLS Plugin** is designed specifically for VOD (Video-On-Demand) videos, offering a range of benefits to enhance your video streaming experience. With this plugin enabled, your VOD content will be delivered in **HLS format**, providing various advantages to both content creators and viewers.
 
 ## HLS Encoding and Adaptive Bitrate
@@ -12,7 +10,7 @@ The **VideoHLS Plugin** is designed specifically for VOD (Video-On-Demand) video
 
 - As a content creator, you can whitelist the encoder's IP address in the plugin's parameters to allow the encoder to download videos for thumbnail extraction, even with **download protection enabled**.
 
-## Uploading Audio Tracks (New Feature)
+## Uploading Audio Tracks
 
 The **Audio Track** feature allows you to upload additional audio tracks (in MP3 format) for your videos, enabling multilingual support or alternative voiceovers.
 
