@@ -1,68 +1,80 @@
-The VideoHLS Plugin is designed specifically for VOD (Video-On-Demand) videos, offering a range of benefits to enhance your video streaming experience. With this plugin enabled, your VOD content will be delivered in HLS format, providing various advantages to both content creators and viewers.
+### VideoHLS Plugin Wiki (Updated with Audio Track Upload and AI Dubbing)
+
+The **VideoHLS Plugin** is designed specifically for VOD (Video-On-Demand) videos, offering a range of benefits to enhance your video streaming experience. With this plugin enabled, your VOD content will be delivered in **HLS format**, providing various advantages to both content creators and viewers.
 
 ## HLS Encoding and Adaptive Bitrate
 
-* The plugin unlocks the HLS (HTTP Live Streaming) option on the encoder, enabling adaptive bitrate streaming for your videos. HLS automatically adjusts the resolution based on the viewer's internet connection, ensuring smooth playback without buffering or lag.
+- The plugin unlocks the **HLS (HTTP Live Streaming)** option on the encoder, enabling adaptive bitrate streaming for your videos. HLS automatically adjusts the resolution based on the viewer's internet connection, ensuring smooth playback without buffering or lag.
+  
+- Your VOD files will be **encrypted**, making it more challenging for external downloaders to access your videos. This enhances content security and protects your encryption key from unauthorized use.
 
-* Your VOD files will be encrypted, making it more challenging for external downloaders to access and download your videos. This enhances the security of your content and protects your encryption key from unauthorized use.
+- Enabling HLS format means that the conventional **download button** will no longer be available for viewers, adding an extra layer of protection.
 
-* Enabling HLS format means that the conventional download button will no longer be available for viewers to download the video directly. This adds an extra layer of protection to your content.
+- As a content creator, you can whitelist the encoder's IP address in the plugin's parameters to allow the encoder to download videos for thumbnail extraction, even with **download protection enabled**.
 
-* As a content creator, you can whitelist the encoder's IP address in the plugin's parameters to allow the encoder to download the video for thumbnail extraction, even with download protection enabled.
+## Uploading Audio Tracks (New Feature)
+
+You can now **upload new audio tracks** (in MP3 format) directly from the **Videos Manager**. This allows you to provide multiple audio options, such as translations or alternative voiceovers, for your videos. 
+
+### How to Upload an Audio Track
+
+1. Go to the **Videos Manager** and click on the **"Upload Audio Tracks"** button.
+2. In the upload form:
+    - Select the MP3 file to upload.
+    - Enter the language name (e.g., "English", "Spanish").
+    - Optionally, set the uploaded track as the **default audio track**.
+3. Submit the form to upload and add the audio track to the video.
+
+The audio tracks will be available for viewers to choose from while playing the video.
+
+### AI Dubbing Integration
+
+In addition to manually uploading audio tracks, the **AI Dubbing** feature allows you to automatically generate and upload dubbed audio tracks in different languages using artificial intelligence.
+
+#### AI Dubbing Feature Overview
+
+- The **AI Dubbing** feature will translate and dub the video's original audio into other languages using AI.
+- Once the AI-generated audio is ready, it can be uploaded and added as an audio track in the same way as manually uploaded tracks.
+- This feature allows you to **expand your content’s accessibility** by providing dubbed versions in multiple languages without manual voiceover work.
+
+For more details about AI dubbing, you can refer to the [AI Plugin Documentation](https://github.com/WWBN/AVideo/wiki/AI-Plugin).
 
 ## Download Protection
 
-The Download Protection feature in the VideoHLS Plugin is specifically designed to ensure that your video content remains secure and accessible only through the designated player. This feature aims to protect the HLS `.key` file, which contains the decryption key necessary to access your videos. Without this `.key` file, the associated `.m3u8` playlist and `.ts` segments are rendered useless, preventing unauthorized playback.
+The **Download Protection** feature ensures that your video content remains secure and accessible only through the designated player. This feature aims to protect the **HLS `.key` file**, which contains the decryption key necessary to access your videos.
 
 ### How Download Protection Works
 
-1. **Exclusive Player Access**:
-   - Download Protection ensures that only the designated player can play the HLS videos. This guarantees that even if someone gains access to the `.m3u8` and `.ts` files, they won't be able to decrypt and play the video without the `.key` file.
+1. **Exclusive Player Access**: Only the designated player can play the HLS videos, preventing unauthorized access even if someone gains access to the `.m3u8` and `.ts` files.
+   
+2. **Tokenized Key Access**: A token is added to the `.key` file within the `.m3u8` playlist, ensuring that only your AVideo platform can access it.
+   
+3. **Performance Considerations**: While each request for the `.key` file adds some CPU overhead, it is minimal due to efficient request handling.
 
-2. **Tokenized Key Access**:
-   - Our player adds a token to the `.key` file within the `.m3u8` playlist. This token is essential for decrypting the key, ensuring that only your AVideo platform can access it.
-   - The token includes:
-     - **Client IP Information**: Ensures the request is coming from the authorized user.
-     - **Token Time**: Provides a timeout for the token, typically set to 30 seconds. This short validity period minimizes the risk of unauthorized access.
+If you wish to disable download protection, you can do so by unchecking the **'downloadProtection'** option in the VideoHLS plugin settings.
 
-3. **Performance Considerations**:
-   - Each request for the `.key` file requires some CPU processing by the AVideo platform, as it involves database checks to validate the token. While this adds a small overhead, it is necessary to maintain the security of your content.
-   - During HLS video playback, the `.key` file is requested multiple times, but the impact on CPU usage remains minimal due to the efficient handling of these requests.
+## Adaptive Bitrate
 
-By implementing Download Protection, you fortify your video content against unauthorized downloads and access, ensuring that your videos remain exclusive to your platform and are viewed only through the designated player. This adds a robust layer of security, making it significantly more challenging for unauthorized users to capture or distribute your content.
-
-### Authorize other players
-
-If you wish for the HLS videos to play in another player, you must disable the Download Protection. To do this, simply uncheck the option 'downloadProtection' in the VideoHLS plugin. However, please be aware that by doing so, your video will become unprotected and more susceptible to unauthorized downloads.
-
-Of course, while our download protection is a powerful deterrent, it's worth noting that no technology can fully prevent every method of video capture, such as screen recordings. However, these methods are more cumbersome and don't detract from the efficacy of our download protection.
-
-Harnessing the VideoHLS Plugin with download protection fortifies your content's security, enabling you to deliver high-quality VOD content with minimal risks.
-
-## Benefits of Adaptive Bitrate
-
-The adaptive bitrate feature ensures that each viewer receives the best video quality possible based on their internet speed. This means that your video quality will adjust dynamically, providing a seamless viewing experience regardless of the viewer's internet connection.
+The **adaptive bitrate** feature ensures that each viewer receives the best video quality based on their internet speed, dynamically adjusting to provide a seamless viewing experience.
 
 ## Automatic HLS Resolutions
 
-With the automatic HLS encoding activated, your videos will be automatically converted to various resolutions to accommodate different devices and internet speeds. The following resolutions are supported:
+Your videos will automatically be converted to various resolutions, such as:
 
-* 2160p (4K)
-* 1440p (2K)
-* 1080p (Full HD)
-* 720p (HD)
-* 480p (SD)
-* 360p
-* 240p
+- 2160p (4K)
+- 1440p (2K)
+- 1080p (Full HD)
+- 720p (HD)
+- 480p (SD)
+- 360p
+- 240p
 
-Nevertheless, to maximize disk space and bandwidth efficiency, the plugin thoroughly analyzes the video's original resolution before proceeding with encoding. When you upload a video, say at 720p, the plugin selectively converts it to suitable lower resolutions like 480p, 360p, and 240p. This provides an uninterrupted viewing experience for those on slower internet connections by giving them access to lower-resolution options. 
-
-### Why not Upscale
-
-Importantly, the plugin does not upscale videos. Upscaling artificially increases the resolution of a video, which can lead to a loss in clarity and detail, resulting in a poor viewing experience. By avoiding this, we ensure only the best quality for your viewers.
+This ensures an optimal viewing experience for all users, regardless of their internet speed.
 
 ## Storage Options
 
-While the HLS format does not support AWS_S3, BlackBlaze_B2, or FTP_Storage plugins, you have other storage options available. You can use the [YPTStorage](https://github.com/YouPHPTube/YouPHPTube-Storage) plugin or the [CDN Storage](https://github.com/WWBN/AVideo/wiki/CDN-Storage) to store your HLS-encoded videos and expand your storage capabilities.
+While the HLS format does not support **AWS_S3**, **BlackBlaze_B2**, or **FTP_Storage** plugins, you can use other options such as the [YPTStorage](https://github.com/YouPHPTube/YouPHPTube-Storage) plugin or the [CDN Storage](https://github.com/WWBN/AVideo/wiki/CDN-Storage) plugin to expand your storage capabilities.
 
-The VideoHLS Plugin is a valuable addition to your video platform, enhancing video quality, protection, and adaptive streaming capabilities for VOD content. By using HLS encoding, you can deliver an optimized and secure viewing experience for your audience while minimizing buffering and maximizing video performance.
+---
+
+By using the **VideoHLS Plugin**, you can deliver an optimized and secure viewing experience, provide multilingual audio options, and ensure smooth, adaptive streaming for VOD content.
