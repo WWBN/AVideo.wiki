@@ -19,6 +19,9 @@ The **Audio Track** feature allows you to upload additional audio tracks (in MP3
 ### How to Upload an Audio Track
 
 1. Go to the **Videos Manager** and click on the **"Upload Audio Tracks"** button.
+
+![chrome-capture-2024-8-9 (1)](https://github.com/user-attachments/assets/c30f0b25-3ec9-49a8-b644-560865c9d9a8)
+
 2. In the upload form:
     - Select the MP3 file to upload.
     - Enter the language name (e.g., "English", "Spanish").
