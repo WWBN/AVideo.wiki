@@ -27,6 +27,8 @@ The **Audio Track** feature allows you to upload additional audio tracks (in MP3
 
 The audio tracks will be available for viewers to choose from while playing the video.
 
+![chrome-capture-2024-8-9](https://github.com/user-attachments/assets/41e31944-9748-4603-b264-d448c5c5e09d)
+
 ### AI Dubbing Integration
 
 In addition to manually uploading audio tracks, the **AI Dubbing** feature allows you to automatically generate and upload dubbed audio tracks in different languages using artificial intelligence.
