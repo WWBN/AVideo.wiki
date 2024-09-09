@@ -13,7 +13,7 @@ Receive detailed and tailored suggestions for meta-information elements like tit
 ### Translation:
 By translating your automatically generated transcriptions into any language, this feature allows your content to reach a global audience, breaking down language barriers and engaging viewers worldwide.
 
-### AI Dubbing (New Feature):
+### AI Dubbing:
 With the **AI Dubbing** feature, you can automatically translate and dub your videos into different languages using artificial intelligence.
 
 > **Important**: The **AI Dubbing feature** is only available for videos encoded in **HLS format** using **Encoder version 6.0** or later, and requires the **VideoHLS Plugin**. Be sure to update your encoder and enable the VideoHLS plugin to use this feature. For more details, refer to the [VideoHLS Plugin Wiki](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin#ai-dubbing-integration).
