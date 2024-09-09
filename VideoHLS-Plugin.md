@@ -45,8 +45,8 @@ In addition to manually uploading audio tracks, the **AI Dubbing** feature allow
 
 Here are some examples of how the AI dubbing feature works:
 
-- [Sample 1](https://tutorials.avideo.com/video/172/harris-trump-campaign-ahead-of-tuesday-s-abc-news-debate)
-- [Sample 2](https://tutorials.avideo.com/video/171/harris-trump-campaign-ahead-of-tuesday-s-abc-news-debate)
+- [Sample 1](https://tutorials.avideo.com/video/172/)
+- [Sample 2](https://tutorials.avideo.com/video/171/)
 
 You can also refer to the [AI Plugin Documentation](https://github.com/WWBN/AVideo/wiki/AI-Plugin) for more information.
 
