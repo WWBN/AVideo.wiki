@@ -182,6 +182,8 @@ With the **Redirect URL** feature, live stream owners can redirect all live view
 
 Your viewers will receive a message and be redirected to the URL.
 
+![chrome-capture-2024-9-1 (1)](https://github.com/user-attachments/assets/be29720f-4754-4cef-a4e6-e99f413c84b7)
+
 This feature requires the [Socket Plugin](https://github.com/WWBN/AVideo/wiki/Socket-Plugin).
 
 ---
