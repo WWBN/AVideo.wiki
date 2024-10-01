@@ -27,12 +27,12 @@ The following parameters are used to configure the Live Plugin. If you have inst
 
 - **playerServer**:  
   *HTML5 Player URL*  
-  Default: `http://your-domain:8080/live`  
+  Default: `https://your-domain:8443/live`  
   This URL is used by your HTML5 player to serve HLS streams. Ensure it uses HTTPS if your site is HTTPS.
 
 - **stats**:  
   *Stats Page URL*  
-  Default: `http://your-domain:8080/stat`  
+  Default: `https://your-domain:8443/stat`  
   This URL is used to retrieve statistics about your live stream (e.g., whether it’s online).
 
 - **restreamerURL**:  
