@@ -176,7 +176,7 @@ For live broadcasts with a large audience, we recommend using a **dedicated serv
 
 ---
 
-### 4. 🎯 Redirect URL Feature (Requires Socket Plugin)
+### 4. 🎯 Redirect URL Feature
 
 With the **Redirect URL** feature, live stream owners can redirect all live viewers to a specified URL.
 
