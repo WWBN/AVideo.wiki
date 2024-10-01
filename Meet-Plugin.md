@@ -1,95 +1,121 @@
-This plugin is based on the [Jitsi platform] (https://jitsi.org/)
+Here’s an updated and clearer version of your document with a new section on how to share a meeting link:
 
-# Create a Meet
+---
 
-When you enable this plugin you will have a meet button on the top menu. when you click on this button you will be redirected to the Meet page
+## Meet Plugin Documentation
 
-In the Meet page, you will find the options to create a new meet (instantly) or schedule one
+This plugin is based on the [Jitsi platform](https://jitsi.org/).
 
-While you are in a meet and if you are the meet owner and you have the right to live stream you will see the "Start Livestream Button". if you click on it, you will go live with your Live configurations ([Premium Servers Only](https://github.com/WWBN/AVideo/wiki/Meet-Plugin#premium-servers)).
+### 1. Create a Meet
 
-![image](https://user-images.githubusercontent.com/18009293/92325091-3eb5ac00-f01e-11ea-9048-b1606076bbcc.png)
+Once you enable this plugin, a **Meet** button will appear on the top menu. Clicking this button will redirect you to the **Meet** page.
 
-Also if you have the [SendRecordedToEncoder](https://github.com/WWBN/AVideo/wiki/Record-Live-Stream) plugin, your meet will be auto-recorded and saved in your videos library.
+On the **Meet** page, you can:
+- Instantly create a new meet
+- Schedule a future meet
 
-## The Meet page
+If you are the meet owner and have the necessary permissions to live stream, you will see the **Start Livestream** button during the meet. Clicking this button allows you to go live with your configured livestream settings ([Premium Servers Only](https://github.com/WWBN/AVideo/wiki/Meet-Plugin#premium-servers)).
 
-### 1. The meet button
+![Meet interface](https://user-images.githubusercontent.com/18009293/92325091-3eb5ac00-f01e-11ea-9048-b1606076bbcc.png)
 
-When you click there you will go to this Meet page
+Additionally, if you have the [SendRecordedToEncoder](https://github.com/WWBN/AVideo/wiki/Record-Live-Stream) plugin enabled, your meet will automatically be recorded and saved to your video library.
 
-### 2. The server you are connected
+---
 
-You can check if your server is ready for the meet or not, also switch servers on this button
+### 2. The Meet Page Overview
 
-### 3. The meetings you created or you can attend today
+#### 2.1 The Meet Button
+Clicking this button will take you to the Meet page.
 
-The meets are available to start or join, you can also create new meets on the **Schedule** tab or instant start a new meet on the **New Meet** tab
+#### 2.2 Server Status
+You can check the server status to see if it is ready for the meet. You can also switch servers from this button.
 
-![image](https://user-images.githubusercontent.com/18009293/92325048-d49d0700-f01d-11ea-8a4d-6b3ae04beac5.png)
+#### 2.3 Meetings List
+Here, you will find meetings that you have created or are invited to join. You can start or join meetings from this list. You can also:
+- Create new meets in the **New Meet** tab.
+- Schedule future meets in the **Schedule** tab.
 
-# Types of servers
+![Meet page](https://user-images.githubusercontent.com/18009293/92325048-d49d0700-f01d-11ea-8a4d-6b3ae04beac5.png)
 
-| Features | [Custom Jitsi](https://github.com/WWBN/AVideo/wiki/Meet-Plugin#custom-jitsi) | [Premium Server](https://github.com/WWBN/AVideo/wiki/Meet-Plugin#premium-servers) | |
-| -------------: |:-------------:|:-----:|:-----|
-| Control User Access | x |x| Requires [JWT configuration](https://github.com/jitsi/lib-jitsi-meet/blob/master/doc/tokens.md#installing-token-plugin) (Already Included on Premium Servers) |
-| Schedule Meet | x |x||
-| Protect Meet with Password | x |x||
-| Live Stream |  |x| Requires the [Live Plugin](https://github.com/WWBN/AVideo/wiki/Live-Plugin) |
-| Record |  |x| Requires the [SendRecordedToEncoder Plugin](https://github.com/WWBN/AVideo/wiki/Record-Live-Stream) |
-| Use the Meet Webcam to Live |  |x| Requires the [Live Plugin](https://github.com/WWBN/AVideo/wiki/Live-Plugin) |
-| Restream Meet |  |x| Requires the [Live Plugin](https://github.com/WWBN/AVideo/wiki/Live-Plugin) and Restream configuration |
-| Custom Logo |  |x|  |
+---
 
-## Premium Servers
+### 3. Types of Servers
 
-If you use our Premium servers, you don't need to install Jitsi. You can switch servers here anytime you decide and see which server is best suited for your connection location. We currently have servers in North America and Europe and we are sure to grow soon
+| Features                        | [Custom Jitsi](https://github.com/WWBN/AVideo/wiki/Meet-Plugin#custom-jitsi) | [Premium Server](https://github.com/WWBN/AVideo/wiki/Meet-Plugin#premium-servers) |
+| ------------------------------- |:-------------:|:-----:|
+| Control User Access              | x             | x     |
+| Schedule Meet                    | x             | x     |
+| Protect Meet with Password       | x             | x     |
+| Live Stream                      |               | x     |
+| Record                           |               | x     |
+| Use the Meet Webcam to Live      |               | x     |
+| Restream Meet                    |               | x     |
+| Custom Logo                      |               | x     |
 
-![image](https://user-images.githubusercontent.com/18009293/92111613-f189ce00-edc2-11ea-9fe8-0fa807c15198.png)
+#### 3.1 Premium Servers
 
-### Benefits of premium servers
+Premium servers come with additional features. With Premium, you don't need to install Jitsi; you can switch between servers for better performance. Servers are currently available in North America and Europe, with plans to expand.
 
-You will have all the benefits of your "own Jitsi installation", and you will also be able to broadcast live directly to your AVideo platform.
+![Server selection](https://user-images.githubusercontent.com/18009293/92111613-f189ce00-edc2-11ea-9fe8-0fa807c15198.png)
 
-Make sure to check the Meet limits here
+##### Benefits of Premium Servers:
+- All the features of your own Jitsi installation
+- Ability to broadcast live directly to your AVideo platform
 
-![Image](https://user-images.githubusercontent.com/18009293/92112959-f51e5480-edc4-11ea-97b5-7c962b575a7f.png)
+**Check Meet limits here:**
 
-### Limits (free/public servers)
+![Meet Limits](https://user-images.githubusercontent.com/18009293/92112959-f51e5480-edc4-11ea-97b5-7c962b575a7f.png)
 
-#### Maximum of participants on a meet (Default 30)
+#### 3.2 Free/Public Servers
 
-You can make unlimited meetings, but the maximum of participants on a meet can change depends on your plan
+With free/public servers, you can:
+- Hold unlimited meetings, but there are some restrictions:
+  - **Maximum participants:** Default is 30.
+  - **Streamer services:** Default is 1 simultaneous service.
+  - **Stream time limit:** Default is 30 minutes per live stream.
 
-#### Quantity of streamer services (Default 1)
+If using free servers, there might be a short wait (~2 minutes) if the server has to restart after being inactive.
 
-Streamer services are required to let you Livestream/Record your meet.
-That defines how many meetings you can live stream at the same time
+---
 
-#### Stream Services time limit  (Default 30 minutes)
+### 4. Premium Server Packages
 
-This defines how long your Live stream meet can be. after that time, the Livestream service will be interrupted.
+We offer two Premium Server packages:
 
-> In the future, we will release paid plans to allow you to upgrade/increase the limits 
+- **$100/month**: Use your own server.
+- **$120/month**: Use our managed server.
 
-### Free/Public Servers
+Both packages offer unlimited meetings, with no wait times. The only limitation is the server’s hardware capacity.
 
-With free/public servers, you can hold unlimited meetings. However, due to CPU and memory usage, we may need to shut down your meet server when not in use. When you return, there may be a wait time of approximately 2 minutes while the server prepares to host your meeting again. This delay is not present with Premium servers.
+---
 
-Upgrade to a Premium server today for seamless, uninterrupted meetings, and say goodbye to wait times.
+### 5. Live Directly Through the Webcam
 
-### Premium Server Packages
+You can use your webcam to broadcast live. After starting your webcam stream, you can decide to share the live stream link or the meet link with others.
 
-To bring you more value, we offer two Premium Server packages. For $100/month, you can use your server. If you'd prefer to use our server, the package costs $120/month. Both packages offer unlimited access with no waiting time. The only limitation is the hardware capacity of the server.
+This feature requires the **Livestream Service** to enable live broadcasting.
 
-### Live directly thru the Webcam
+![Webcam Livestream](https://user-images.githubusercontent.com/18009293/92117809-0cad0b80-edcc-11ea-9fc5-b3d83c94e254.png)
 
-In addition, you can use your webcam to broadcast live and then decide whether to share the Livelink link or the Meet link with others.
+---
 
-This requires the Livestream Service to allow you to go live.
+### 6. How to Share a Meeting Link
 
-![image](https://user-images.githubusercontent.com/18009293/92117809-0cad0b80-edcc-11ea-9fc5-b3d83c94e254.png)
+Sharing a meeting link is simple. Here’s how to do it:
 
-## Custom Jitsi
+- **Option 1:** Copy the meeting link from the meeting panel.
+- **Option 2:** Copy the URL from the browser's address bar.
 
-Our installation was done using [Jitsi Docker] (https://github.com/jitsi/docker-jitsi-meet), Please [check this tutorial](https://github.com/WWBN/AVideo/wiki/Custom-Jitsi).
+![chrome-capture-2024-9-1](https://github.com/user-attachments/assets/6f0ca2cd-8b8b-4b58-81e1-5775a177aa53)
+
+If a user isn't logged in, they will be prompted to enter their name before joining the meeting. If they are logged in, the system will automatically use their site profile information (name and photo) for the meet.
+
+---
+
+### 7. Custom Jitsi
+
+Our installation uses [Jitsi Docker](https://github.com/jitsi/docker-jitsi-meet). You can learn more about setting up a custom Jitsi installation by following [this tutorial](https://github.com/WWBN/AVideo/wiki/Custom-Jitsi).
+
+---
+
+This updated documentation is more organized and includes a new section explaining how to share meeting links, which simplifies the process for users.
