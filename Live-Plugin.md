@@ -1,9 +1,3 @@
-Here’s the updated version of the documentation, with the **NGINX Configuration** section removed and the **Redirect URL Feature** moved to the **Usage** section:
-
----
-
-# Live Streaming Plugin Documentation
-
 This plugin allows you to broadcast live streams from your device to your AVideo platform, providing real-time video to viewers.
 
 ---
@@ -248,7 +242,3 @@ http {
 ```
 
 The control logic is handled by the `control.json.php` file, which must be placed on the same server as the NGINX RTMP server.
-
----
-
-This version simplifies the flow, moving directly from configuration to usage, and includes the **Redirect URL** feature within the **Usage** section, making it more accessible to end-users.
