@@ -20,92 +20,96 @@ The following parameters are used to configure the Live Plugin. If you have inst
 
 ### Core Parameters:
 
-- **server**:  
+- **🖥️ server**:  
   *RTMP Server URL*  
   Default: `rtmp://your-domain/live`  
   This is the URL where your RTMP server listens for incoming streams.
 
-- **playerServer**:  
+- **🌐 playerServer**:  
   *HTML5 Player URL*  
   Default: `https://your-domain:8443/live`  
   This URL is used by your HTML5 player to serve HLS streams. Ensure it uses HTTPS if your site is HTTPS.
 
-- **stats**:  
+- **📊 stats**:  
   *Stats Page URL*  
   Default: `https://your-domain:8443/stat`  
   This URL is used to retrieve statistics about your live stream (e.g., whether it’s online).
 
-- **restreamerURL**:  
+- **🔁 restreamerURL**:  
   *Restreamer URL*  
   Default: `your-domain/plugin/Live/standAloneFiles/restreamer.json.php`  
   This URL handles the restreaming process. If you plan to restream your live stream to platforms like YouTube or Facebook, this is where the configuration occurs.
 
-- **controlURL**:  
+- **🔧 controlURL**:  
   *Control URL*  
   Default: `your-domain/plugin/Live/standAloneFiles/control.json.php`  
   This URL is used to manage live stream control features like starting/stopping recording or dropping publishers.
 
-- **controlServer**:  
+- **🛠️ controlServer**:  
   *Control Server*  
   Default: `http://localhost:8080/`  
   URL used for live stream control. You can keep the default if NGINX RTMP is installed on the same server.
 
-- **useLiveServers**:  
+- **🌐 useLiveServers**:  
   *Use Live Servers*  
   Default: `false`  
   Enable this if you plan to use external live servers. Otherwise, leave it disabled.
 
-- **hls_path**:  
+- **📂 hls_path**:  
   *HLS Path*  
   Default: `/HLS/live`  
   This is the path where HLS segments are stored when a live stream is stopped.
 
+---
+
 ### Optional Parameters:
 
-- **disableDVR**:  
+- **⏪ disableDVR**:  
   *Disable DVR*  
   Default: `false`  
   Enabling this will disable the DVR functionality, preventing users from rewinding the live stream. Control DVR length in `nginx.conf`.
 
-- **disableGifThumbs**:  
+- **🖼️ disableGifThumbs**:  
   *Disable GIF Thumbnails*  
   Default: `false`  
   Disabling this option will prevent animated GIF thumbnails from being generated for live streams, reducing server load.
 
-- **disableLiveThumbs**:  
+- **📷 disableLiveThumbs**:  
   *Disable Live Thumbnails*  
   Default: `false`  
   Disabling this option will use a static image for live streams instead of generating a live thumbnail, saving server resources.
 
-- **doNotShowLiveOnVideosList**:  
+- **📜 doNotShowLiveOnVideosList**:  
   *Do Not Show Live on Videos List*  
   Default: `false`  
   If enabled, live streams will not be listed on the main videos gallery page.
 
-- **protectLive**:  
+- **🔒 protectLive**:  
   *Live Protection*  
   Default: `false`  
   Enabling this will protect your live stream encryption key, so only your site’s player can play the video. Download tools will be blocked.
 
-- **limitLiveOnVideosList**:  
+- **🔢 limitLiveOnVideosList**:  
   *Limit Live on Videos List*  
   Default: `12`  
   Limits the number of live videos shown on the videos list page.
+
+---
 
 ### Advanced Parameters (Use with Caution):
 
 If you are not familiar with these options, it's best to leave them unchanged.
 
-- **useAadaptiveMode**:  
+- **🌀 useAadaptiveMode**:  
   *Adaptive Mode*  
   Default: `false`  
   This mode adjusts the live stream quality based on the viewer's bandwidth. It consumes more CPU resources.
 
-- **autoFishLiveEveryHour**:  
+- **⏰ autoFishLiveEveryHour**:  
   Default: `false`  
   This option checks every hour for offline live sessions and ends them automatically if they are still marked as live.
 
-- **controllButtonsShowOnlyToAdmin_*:**  
+- **🛡️ controllButtonsShowOnlyToAdmin_*:**  
   These options control whether certain buttons (e.g., for starting/stopping recording or dropping the publisher) are visible to admins only.  
 
 ---
@@ -115,7 +119,7 @@ If you are not familiar with these options, it's best to leave them unchanged.
 For most users, the default configuration will work if NGINX RTMP is installed on the same server as AVideo. The plugin is designed to handle most of the configuration automatically. If you need to customize your setup (e.g., restreaming to other platforms or using external servers), you can adjust the parameters listed above.
 
 For advanced options such as **Adaptive Mode** and **control buttons**, it's recommended to only modify them if you're familiar with how they impact performance.
-  
+
 ---
 
 ### 3. Live Stream Server Balance
@@ -160,7 +164,7 @@ The plugin allows for **unlimited** simultaneous live streams and users, but har
 
 For live broadcasts with a large audience, we recommend using a **dedicated server**. VPS providers may suspend your account due to high resource usage.
 
-#### Estimated Bandwidth Usage
+#### 📶 Estimated Bandwidth Usage
 
 | Video Resolution  | Bandwidth | Simultaneous Users (100Mbps) | Simultaneous Users (1Gbps) | [YPT CDN](https://github.com/WWBN/AVideo/wiki/CDN-Plugin) |
 | -----------------:| ---------:| ----------------------------:| ---------------------------:| -------------------------:|
@@ -172,25 +176,28 @@ For live broadcasts with a large audience, we recommend using a **dedicated serv
 
 ---
 
-### 4. Redirect URL Feature (Requires Socket Plugin)
+### 4. 🎯 Redirect URL Feature (Requires Socket Plugin)
 
 With the **Redirect URL** feature, live stream owners can redirect all live viewers to a specified URL.
 
-**How to use:**
-1. Set a URL in the live panel.
-2. Click the **Redirect Viewers** button.
-
-Your viewers will receive a message and be redirected to the URL.
-
-![chrome-capture-2024-9-1 (1)](https://github.com/user-attachments/assets/be29720f-4754-4cef-a4e6-e99f413c84b7)
+#### **How to Use:**
+1. **Open the Live Panel**: Inside the live panel, you will find the option to redirect viewers.
+2. **Add a URL**: You can choose from a list of your available live streams or manually enter a URL, including external sites.
+3. **Click the Redirect Viewers Button**: Once you set a URL, click the redirect button to send all live viewers to the URL.  
+   
+Your viewers will receive a message notifying them about the redirection, and then they will be redirected to the specified link.
 
 This feature requires the [Socket Plugin](https://github.com/WWBN/AVideo/wiki/Socket-Plugin).
+
+![chrome-capture-2024-9-1 (1)](https://github.com/user-attachments/assets/be29720f-4754-4cef-a4e6-e99f413c84b7)
 
 ---
 
 ### 5. YPT CDN
 
-To avoid bottlenecks when delivering live streams, use the [YPT CDN Plugin](https://github.com/WWBN/AVideo/wiki/CDN-Plugin). CDNs distribute your video across servers worldwide, improving scalability and performance for your live streams.
+To avoid bottlenecks when delivering live streams, use the [YPT CDN Plugin](https://
+
+github.com/WWBN/AVideo/wiki/CDN-Plugin). CDNs distribute your video across servers worldwide, improving scalability and performance for your live streams.
 
 ---
 
