@@ -178,17 +178,17 @@ For live broadcasts with a large audience, we recommend using a **dedicated serv
 
 ### 4. 🎯 Redirect URL Feature
 
-With the **Redirect URL** feature, live stream owners can redirect all live viewers to a specified URL.
+WThe **Redirect URL** feature allows live stream owners to redirect all live viewers to a specified URL. Now, with an additional custom message field, you can provide a custom message that viewers will see before being redirected.
 
 #### **How to Use:**
 1. **Open the Live Panel**: Inside the live panel, you will find the option to redirect viewers.
-2. **Add a URL**: You can choose from a list of your available live streams or manually enter a URL, including external sites.
-3. **Click the Redirect Viewers Button**: Once you set a URL, click the redirect button to send all live viewers to the URL.  
-   
+2. **Add a URL**: Choose from a list of your available live streams or manually enter a URL, including external sites.
+3. **Set a Custom Message** (optional): You can now include a custom message that viewers will see before being redirected. If no message is provided, a default message will be displayed.
+4. **Click the Redirect Viewers Button**: Once the URL and message (if any) are set, click the redirect button to send all live viewers to the specified URL. 
+
 Your viewers will receive a message notifying them about the redirection, and then they will be redirected to the specified link.
 
-This feature requires the [Socket Plugin](https://github.com/WWBN/AVideo/wiki/Socket-Plugin).
-
+**Note:** This feature requires the [Socket Plugin](https://github.com/WWBN/AVideo/wiki/Socket-Plugin).
 ![chrome-capture-2024-9-1 (1)](https://github.com/user-attachments/assets/be29720f-4754-4cef-a4e6-e99f413c84b7)
 
 ---
