@@ -12,7 +12,7 @@ Upon each manual request, the administrator's specified email will receive a not
 
 Users can top up their wallets if the site administrator accepts payment through various means. After making the payment, users need to notify the administrator, who can then approve or cancel the request. Once the payment is approved, the credits are automatically added to the user's wallet.
 
-### Withdrawing Funds - Explained
+### Withdrawing Funds
 
 The **Withdrawing Funds** feature in the YPTWallet Plugin allows users to request a withdrawal of their virtual credits from their wallet to be transferred to them outside of the platform. Here is a detailed explanation of how this process works and some best practices:
 
