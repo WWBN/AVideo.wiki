@@ -12,9 +12,33 @@ Upon each manual request, the administrator's specified email will receive a not
 
 Users can top up their wallets if the site administrator accepts payment through various means. After making the payment, users need to notify the administrator, who can then approve or cancel the request. Once the payment is approved, the credits are automatically added to the user's wallet.
 
-#### Withdrawing Funds
+### Withdrawing Funds - Explained
 
-Users can request to withdraw funds from their wallets. Upon request, the requested amount will be deducted from the user's wallet and set as 'pending' in their transaction history. If the admin cancels the request, the deducted amount will be refunded to the user. If approved, the credits will be transferred to the admin's wallet.
+The **Withdrawing Funds** feature in the YPTWallet Plugin allows users to request a withdrawal of their virtual credits from their wallet to be transferred to them outside of the platform. Here is a detailed explanation of how this process works and some best practices:
+
+#### Manual Withdrawals (Recommended)
+- **How It Works:**
+  When a user requests a withdrawal, the requested amount is deducted from their wallet and marked as 'pending' in their transaction history. The site administrator then manually processes the request, typically by transferring the funds to the user’s bank account or preferred payment method.
+  
+- **Why It's Recommended:**
+  Manual withdrawals provide the site administrator with greater control over the process, allowing them to ensure that all requests are legitimate and processed securely. Additionally, this method does not require the user or admin to have any third-party accounts such as PayPal, making it a more flexible option for managing user funds.
+
+- **How To Process:**
+  After reviewing the withdrawal request, the admin can either approve or cancel the transaction:
+  - **Approval:** Once approved, the funds are deducted from the user’s wallet, and the transfer is completed manually (e.g., via bank transfer).
+  - **Cancellation:** If the admin cancels the request, the deducted amount is refunded to the user’s wallet automatically.
+
+#### Automatic Withdrawals (via PayPal)
+- **How It Works:**
+  It is also possible to automate withdrawals using PayPal. In this case, when a user requests a withdrawal, the system can automatically transfer the funds from the admin’s PayPal account to the user’s PayPal account.
+  
+- **Requirements:**
+  Both the user and the admin must have valid PayPal accounts linked to the system for automatic withdrawals to work.
+
+- **Why Manual Withdrawals are Preferred:**
+  While automatic withdrawals can be convenient, manual withdrawals are generally recommended for enhanced security and control. Manual processing allows the admin to review each request, ensuring that no errors or fraudulent transactions occur. It also provides more flexibility in handling different types of payment methods beyond PayPal.
+
+In summary, while **automatic withdrawals** offer a more streamlined option for PayPal users, **manual withdrawals** are the safer, more customizable method. The admin can transfer funds directly to the requester’s bank account, allowing for better oversight of each transaction.
 
 ### Configuration Options
 
