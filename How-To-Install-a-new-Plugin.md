@@ -32,12 +32,21 @@ Make sure the uploaded directory name matches the name of the file inside it. Fo
        |_ VideoResolutionSwitcher.php
        |_ Other files ...
 
-## Addressing Permission Issues
+### Addressing Permission Issues for Plugin Uploads
 
-If you're experiencing issues where nothing changes upon uploading a new plugin version, this might be due to a permission problem. In such cases, it's recommended to delete the plugin folder, then upload it again. For instance, to delete the folder, you can use the following command:
+If you're encountering issues where nothing changes after uploading a new plugin version, this could be due to permission problems. To resolve this, you can follow these steps:
 
-`rm -R /var/www/html/AVideo/plugin/Notifications/`
+1. **Delete the existing plugin folder** to ensure no conflicts with old files. For example, to remove the `Notifications` plugin folder, you can use the following command:
+   ```bash
+   rm -R /var/www/html/AVideo/plugin/Notifications/
+   ```
 
-Then, you can use the AVideo interface to upload the plugin again.
+2. **Ensure Apache has write permissions** on the `/var/www/html/AVideo/plugin/` directory. This allows the AVideo interface to upload and manage plugins properly. You can set the correct permissions by running:
+   ```bash
+   chown -R www-data:www-data /var/www/html/AVideo/plugin/
+   chmod -R 755 /var/www/html/AVideo/plugin/
+   ```
 
-Following these steps should allow you to smoothly download, install, and use your new AVideo plugins.
+3. **Re-upload the plugin** using the AVideo interface. Once permissions are set correctly, you should be able to download, install, and use your new plugins without any issues.
+
+By following these steps, you can prevent permission-related issues and ensure that your plugins function as expected.
