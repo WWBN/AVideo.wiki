@@ -187,7 +187,8 @@ The **Redirect URL** feature allows live stream owners to redirect all live view
 4. **Click the Redirect Viewers Button**: Once the URL and message (if any) are set, click the **Redirect Viewers** button to send all live viewers to the specified URL. 
 
 ##### Important:
->  Make sure to click the **Redirect Viewers** button **before ending the livestream**. If you finish the live stream without clicking the button, it will be disabled, and the viewers will not receive the redirection message or be redirected.
+> - The **Redirect Viewers** button will only be **active if the live stream is running and active**.
+> - Make sure to click the **Redirect Viewers** button **before ending the livestream**. If you finish the live stream without clicking the button, it will be disabled, and the viewers will not receive the redirection message or be redirected.
 
 Your viewers will receive a message notifying them about the redirection, and then they will be redirected to the specified link.
 
