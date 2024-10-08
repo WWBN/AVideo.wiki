@@ -178,21 +178,20 @@ For live broadcasts with a large audience, we recommend using a **dedicated serv
 
 ### 4. 🎯 Redirect URL Feature
 
-WThe **Redirect URL** feature allows live stream owners to redirect all live viewers to a specified URL. Now, with an additional custom message field, you can provide a custom message that viewers will see before being redirected.
+The **Redirect URL** feature allows live stream owners to redirect all live viewers to a specified URL. Now, with an additional custom message field, you can provide a custom message that viewers will see before being redirected.
 
 #### **How to Use:**
 1. **Open the Live Panel**: Inside the live panel, you will find the option to redirect viewers.
 2. **Add a URL**: Choose from a list of your available live streams or manually enter a URL, including external sites.
 3. **Set a Custom Message** (optional): You can now include a custom message that viewers will see before being redirected. If no message is provided, a default message will be displayed.
-4. **Click the Redirect Viewers Button**: Once the URL and message (if any) are set, click the redirect button to send all live viewers to the specified URL. 
+4. **Click the Redirect Viewers Button**: Once the URL and message (if any) are set, click the **Redirect Viewers** button to send all live viewers to the specified URL. 
+
+##### Important:
+>  Make sure to click the **Redirect Viewers** button **before ending the livestream**. If you finish the live stream without clicking the button, it will be disabled, and the viewers will not receive the redirection message or be redirected.
 
 Your viewers will receive a message notifying them about the redirection, and then they will be redirected to the specified link.
 
 **Note:** This feature requires the [Socket Plugin](https://github.com/WWBN/AVideo/wiki/Socket-Plugin).
-
-![chrome-capture-2024-9-2 (2)](https://github.com/user-attachments/assets/858ca162-9cda-401a-97be-665dcf4d141b)
-
----
 
 ### 5. YPT CDN
 
