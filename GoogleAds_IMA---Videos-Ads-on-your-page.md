@@ -69,13 +69,29 @@ By leveraging these placeholders, you can achieve greater flexibility and precis
 
 ## Troubleshooting
 
-It's common to encounter issues where a VAST provider company promises video ads but fails to deliver them. This is typically an issue you need to address with your ad provider. However, to ensure that your GoogleAds_IMA plugin is configured correctly, you can use the following VAST tag for testing:
+It's common to experience situations where a VAST provider promises video ads but fails to deliver them. In such cases, it's important to check with your ad provider to resolve the issue. However, before doing so, you can ensure that your GoogleAds_IMA plugin is correctly configured by using this test VAST tag:
 
 ```plaintext
 https://vast.forjesus.tv/vast.xml
 ```
 
-This tag will always return an ad. If the plugin works with this tag, it means your configuration is correct. If you still cannot see any ads from your ad provider, it indicates a restriction or issue on their side.
+This tag is guaranteed to return an ad. If the plugin works with this tag, it confirms that your configuration is correct. If you still don't see ads from your provider, it likely means there's an issue or restriction on their side.
+
+### Using Multiple VAST Feeds
+
+The GoogleAds_IMA plugin supports using multiple VAST feed URLs, separated by a semicolon (`;`). The plugin will attempt to load ads from all the provided feeds in sequence. If an ad fails to load from one feed, it moves on to the next.
+
+Here’s an example using multiple VAST feeds:
+
+```plaintext
+https://vast.forjesus.tv/vast.xml;https://company1.vast.xml;https://company2.vast.xml
+```
+
+Using multiple VAST feeds is also useful for identifying issues with specific providers. In the example above:
+- The `https://vast.forjesus.tv/vast.xml` feed will always return an ad.
+- If ads from other feeds (like `https://company1.vast.xml` or `https://company2.vast.xml`) fail to load, but the ForJesus feed still delivers ads, it confirms that your configuration is working, and the problem lies with the specific ad provider(s).
+
+This method helps pinpoint whether the issue is with your setup or with a provider not delivering ads as promised.
 
 ## Conclusion
 
