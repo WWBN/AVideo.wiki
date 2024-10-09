@@ -1,98 +1,102 @@
 # GoogleAds_IMA Plugin for AVideo
 
-The GoogleAds_IMA plugin provides seamless integration with the Google IMA SDK, allowing for compliance with VAST 3.0 and VPAID 2 JS standards. While the plugin name features 'GoogleAds', **it's important to note that this plugin is not restricted to Google's services. You can use it with any ad server or company that adheres to the VAST standards.**
+The **GoogleAds_IMA** plugin provides integration with the **Google IMA SDK**, enabling compliance with **VAST 3.0** and **VPAID 2 JS** standards. Although the plugin name mentions "GoogleAds," it is **not limited to Google's services**. You can use it with any ad server or provider that follows VAST standards.
 
 ## Configuration and Usage
 
-1. To use this plugin, you must first apply for an AdSense account or another VAST-compatible service, and follow their respective approval processes. 
+1. **Apply for an AdSense account or another VAST-compatible service**:
+   - Follow the service's approval process.
+   - After approval, you'll receive a publisher ID for live video ads.
 
-2. After approval, you'll receive a unique publisher ID that can be used to request live video ads. Remember to remove all instances of the adtest=on parameter to ensure proper operation. 
+2. **Remove testing parameters**:
+   - Make sure to remove all instances of the `adtest=on` parameter to ensure your ads function correctly in a live environment.
 
-3. Should you need more information about the Google AdSense process, you can refer to their tutorial [here](https://support.google.com/adsense/answer/1705823).
+3. **Refer to Google AdSense if needed**:
+   - For more information on the Google AdSense setup process, check out their tutorial [here](https://support.google.com/adsense/answer/1705823).
 
-## Utilization Beyond Google
+## Working Beyond Google
 
-This plugin works with any VAST-compatible company. If you're exploring alternatives, consider checking out this [list of ad server companies](https://www.adglare.com/top-ad-server-list).
+The plugin works with any **VAST-compliant ad server**. You can explore various ad providers if you're not using Google. Here’s a useful [list of ad server companies](https://www.adglare.com/top-ad-server-list) to consider.
 
 ## User Customization
 
-By enabling a particular option in this plugin, you can provide users with the ability to set their own VAST URLs. This is particularly useful for publishers as it allows them to use custom VAST URLs and align their advertising efforts more closely with their content.
+The plugin allows for user customization, enabling users to set their own VAST URLs. This feature is particularly useful for publishers, as it gives them the flexibility to use custom ad URLs that align with their specific advertising goals.
 
 ## Adding Multiple VAST URLs
 
-The GoogleAds_IMA plugin allows you to add more than one VAST URL. To do this, simply separate each VAST URL with a semicolon (`;`). This feature provides flexibility in serving ads from multiple sources.
+The GoogleAds_IMA plugin supports multiple VAST feed URLs. You can list them in a single field, separated by a semicolon (`;`). This allows the plugin to try loading ads from multiple sources, providing more flexibility.
 
-### Example
-
-```plaintext
-https://example.com/vast1.xml;https://example.com/vast2.xml;https://example.com/vast3.xml
-```
-
-## Advanced Customization Options 
-
-This plugin supports the use of macros, allowing for dynamic replacements in the ad provider's VAST URL. It's even possible to use PHP code in VMAP tags, providing greater flexibility and precision in how ads are served. 
-
-Also, you can use different ad tags (up to 10), which is particularly useful when you want to use the VMAP script for different apps. You can request the VMAP from the different tags using the API.
-
-### Customizable VAST URL Placeholders
-
-The GoogleAds_IMA plugin offers the flexibility to dynamically replace specific placeholders within your VAST URLs, allowing you to tailor ad content and tracking data to your needs. These placeholders can be utilized to enhance the ad-serving experience on the AVideo platform.
-
-Here are the available placeholders and their descriptions:
-
-1. `{ip}`: Replaced with the viewer's IP address.
-2. `{ChannelName}`: Substituted with the URL-encoded channel name.
-3. `{Category}`: Replaced with the URL-encoded category name.
-4. `{content_page_url}`: Replaced with the content page URL.
-5. `{cb}`: Substituted with the cache buster value.
-6. `{video_duration}`: Replaced with the video's duration.
-7. `{width}`, `[CONTENT-DISPLAY-WIDTH]`, `{{WIDTH}}`: Substituted with the content display width.
-8. `{height}`, `[CONTENT-DISPLAY-HEIGHT]`, `{{HEIGHT}}`: Replaced with the content display height.
-9. `{device_id}`: Substituted with the device ID.
-
-Additionally, you can use the following placeholders for further customization:
-
-1. `[VIDEO-TITLE-HERE]`: Replaced with the clean title of the video.
-2. `[ADS-TRACKING-ID]`: Substituted with the cache buster value (similar to `{cb}`).
-3. `[DEVICE-USER-AGENT]`: Replaced with the URL-encoded user agent of the device.
-4. `[LIMIT-TRACKING]`: Substituted with a value of 0.
-
-In addition to the above placeholders, you can also use these placeholders for further customization:
-
-1. `{{ENCODED_URL}}`: Replaced with the content page URL.
-2. `{{CACHEBUSTER}}`: Substituted with the cache buster value (similar to `{cb}`).
-3. `{{DURATION}}`: Replaced with the video's duration.
-
-To use these placeholders, simply incorporate them within your VAST URL. The GoogleAds_IMA plugin will automatically replace these placeholders with their respective values, ensuring that your ad content and tracking parameters align seamlessly with your AVideo content.
-
-By leveraging these placeholders, you can achieve greater flexibility and precision in how ads are served, enhancing the user experience and maximizing advertising revenue on the AVideo platform.
-
-## Troubleshooting
-
-It's common to experience situations where a VAST provider promises video ads but fails to deliver them. In such cases, it's important to check with your ad provider to resolve the issue. However, before doing so, you can ensure that your GoogleAds_IMA plugin is correctly configured by using this test VAST tag:
-
-```plaintext
-https://vast.forjesus.tv/vast.xml
-```
-
-This tag is guaranteed to return an ad. If the plugin works with this tag, it confirms that your configuration is correct. If you still don't see ads from your provider, it likely means there's an issue or restriction on their side.
-
-### Using Multiple VAST Feeds
-
-The GoogleAds_IMA plugin supports using multiple VAST feed URLs, separated by a semicolon (`;`). The plugin will attempt to load ads from all the provided feeds in sequence. If an ad fails to load from one feed, it moves on to the next.
-
-Here’s an example using multiple VAST feeds:
+### Example of Multiple VAST URLs
 
 ```plaintext
 https://vast.forjesus.tv/vast.xml;https://company1.vast.xml;https://company2.vast.xml
 ```
 
-Using multiple VAST feeds is also useful for identifying issues with specific providers. In the example above:
-- The `https://vast.forjesus.tv/vast.xml` feed will always return an ad.
-- If ads from other feeds (like `https://company1.vast.xml` or `https://company2.vast.xml`) fail to load, but the ForJesus feed still delivers ads, it confirms that your configuration is working, and the problem lies with the specific ad provider(s).
+In this example:
+- The `https://vast.forjesus.tv/vast.xml` feed always returns an ad.
+- If ads from other feeds (e.g., `https://company1.vast.xml` or `https://company2.vast.xml`) fail to load, the ForJesus feed will still deliver an ad, confirming that your configuration is working correctly.
 
-This method helps pinpoint whether the issue is with your setup or with a provider not delivering ads as promised.
+This approach helps determine whether an ad provider is failing to deliver ads.
+
+## Advanced Customization Options
+
+The plugin supports the use of macros for **dynamic VAST URL replacements**. You can even use **PHP code in VMAP tags**, giving you more control over ad serving. You can define up to **10 different ad tags**, ideal for using VMAP scripts across different apps. The plugin provides an API to request VMAP from various tags.
+
+### Customizable VAST URL Placeholders
+
+To further enhance ad serving and tracking, the plugin provides several placeholders for dynamic VAST URL customization:
+
+1. `{ip}`: Viewer’s IP address.
+2. `{ChannelName}`: URL-encoded channel name.
+3. `{Category}`: URL-encoded category name.
+4. `{content_page_url}`: Content page URL.
+5. `{cb}`: Cache buster value.
+6. `{video_duration}`: Video duration.
+7. `{width}`, `[CONTENT-DISPLAY-WIDTH]`, `{{WIDTH}}`: Content display width.
+8. `{height}`, `[CONTENT-DISPLAY-HEIGHT]`, `{{HEIGHT}}`: Content display height.
+9. `{device_id}`: Device ID.
+10. `[VIDEO-TITLE-HERE]`: Clean video title.
+11. `[ADS-TRACKING-ID]`: Cache buster value (similar to `{cb}`).
+12. `[DEVICE-USER-AGENT]`: URL-encoded user agent.
+13. `[LIMIT-TRACKING]`: Tracking limit (0 or 1).
+
+You can also use:
+- `{{ENCODED_URL}}`: Encoded content page URL.
+- `{{CACHEBUSTER}}`: Cache buster value.
+- `{{DURATION}}`: Video duration.
+
+To use these placeholders, include them in your VAST URL. The plugin automatically replaces these placeholders with the corresponding values during ad requests.
+
+## Troubleshooting
+
+If your ad provider is not delivering ads, follow these steps to troubleshoot:
+
+1. **Check your ad provider**:
+   - Confirm there are no restrictions or issues with your ad provider.
+
+2. **Test your configuration**:
+   - Use the following test VAST tag to ensure the plugin is working:
+
+   ```plaintext
+   https://vast.forjesus.tv/vast.xml
+   ```
+
+   This tag always returns an ad. If it works, your plugin setup is correct. If you're still not seeing ads from other providers, the problem likely lies with your provider.
+
+### Using Multiple VAST Feeds to Identify Provider Issues
+
+The plugin can handle multiple VAST feeds, which helps you identify issues with specific providers. By separating each feed with a semicolon (`;`), the plugin will try loading ads from each source sequentially.
+
+For example:
+
+```plaintext
+https://vast.forjesus.tv/vast.xml;https://company1.vast.xml;https://company2.vast.xml
+```
+
+In this case:
+- The **ForJesus feed** always returns an ad.
+- If the other feeds fail to deliver ads, you’ll know the issue lies with those specific ad providers, not your plugin configuration.
 
 ## Conclusion
 
-By harnessing the GoogleAds_IMA plugin, you can enhance user experience, give more control to your publishers, and boost your advertising revenue on the AVideo platform.
+The GoogleAds_IMA plugin offers flexibility and powerful customization features to help you serve video ads effectively. Whether you are using Google services or another VAST-compatible provider, this plugin gives you the tools to enhance user experience and maximize your advertising revenue on the AVideo platform.
