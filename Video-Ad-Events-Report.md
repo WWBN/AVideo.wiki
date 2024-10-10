@@ -21,7 +21,7 @@ This guide will walk you through how to generate and use the **Video Ad Events R
 
 To access the **Video Ad Events Report**:
 1. Log in to your admin account.
-2. Navigate to the `AD Reports` section.
+2. Find the **Advertising Reports** button located in either the **AD_Server** plugin or the **GoogleAds_IMA** plugin.
 3. You will see a form allowing you to select filters and generate reports for ad events.
 
 ---
@@ -44,20 +44,35 @@ If none of these options fit your needs, you can manually enter the dates using 
 Choose which ad campaign source you want to analyze:
 
 - **All Campaigns**: Includes all ads.
-- **Own Videos (AD_Server)**: Shows ads served through your own video content.
-- **Third Party Ads (GoogleAds_IMA)**: Displays ads from third-party sources, such as Google Ads.
+- **Own Videos (AD_Server)**: Ads served through your own video content, originating from the **AD_Server** plugin.
+- **Third Party Ads (GoogleAds_IMA)**: Ads from external sources, including **GoogleAds_IMA**, but this can also include ads from any external VAST ad company.
 
 ### Event Type
-Select specific types of ad events to include in the report, such as:
+Event types help you analyze the specific stages and actions related to an ad. Select the event type(s) you want to focus on, or choose **All Event Types** to include all.
 
-- **AdStarted**: When an ad starts playing.
-- **AdCompleted**: When an ad finishes.
-- **AdClicked**: When a user clicks on the ad.
+Below is a description of the available event types:
 
-You can also choose **All Event Types** to see every ad event.
+- **AdStarted**: The ad has started playing.
+- **AdFirstQuartile**: The user has watched the first 25% of the ad.
+- **AdMidpoint**: The user has watched 50% of the ad.
+- **AdThirdQuartile**: The user has watched 75% of the ad.
+- **AdCompleted**: The ad was watched to completion.
+- **AdPaused**: The ad was paused by the user.
+- **AdResumed**: The ad was resumed after being paused.
+- **AdSkipped**: The user skipped the ad before completion.
+- **AdClicked**: The user clicked on the ad.
+- **AdError**: There was an error during the ad playback.
+- **AdMuted**: The ad's sound was muted by the user.
+- **AdUnmuted**: The ad's sound was unmuted by the user.
+- **AdRewind**: The ad was rewound.
+- **AdFullscreen**: The user switched the ad to fullscreen mode.
+- **AdCreativeView**: The user viewed the creative (non-linear) ad content.
+- **AdExitFullscreen**: The user exited fullscreen mode.
+- **AdAcceptInvitationLinear**: The user accepted an invitation for a linear ad.
+- **AdCloseLinear**: The user closed a linear ad.
 
 ### Report Type
-Select what type of report you want to generate:
+Select the type of report you want to generate:
 
 - **Ads Per Video**: Shows ads by individual video.
 - **Ad Types Overview**: Provides an overview of all ad types.
@@ -91,7 +106,7 @@ The report generates results in two formats: a **chart** and a **data table**.
   - **Label**: Identifies the video or event type.
   - **Total**: Total number of ads for that video or event.
   - **User**: The user associated with the video or ad campaign.
-  
+
 You can click on specific **videos** or **users** in the table to generate more focused reports.
 
 ---
