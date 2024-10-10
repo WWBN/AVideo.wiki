@@ -1,119 +1,85 @@
-There are two ways to update the Streamer and Encoder. It's important to keep these components up to date to avoid problems with the encoding process.
+# Updating AVideo: Streamer and Encoder
 
-## 1. Git Pull (Recommended)
+To maintain optimal performance and security, it is crucial to keep the Streamer and Encoder components of AVideo up-to-date. Here are detailed instructions for updating your AVideo installation using the most reliable methods.
 
-### Why Using Git Pull is the Best Method
+## 1. Using Git Pull (Recommended)
 
-Manually copying files using FTP or other file transfer tools can be risky because it may cause conflicts with existing files and directories. It can also be time-consuming and error-prone, especially if you have to copy multiple files or directories.
+### Why Git Pull is the Best Method
 
-Using Git pull, on the other hand, guarantees that you have the latest version of AVideo and all its dependencies. Git pull also ensures that all changes are applied in a consistent and organized way, making it easier to track and manage updates.
+- **Safety and Consistency**: Git pull ensures that your local files are synchronized with the latest version from the repository, avoiding conflicts that often arise with manual file transfers.
+- **Efficiency**: Updates through Git are handled automatically, reducing the likelihood of errors and saving time.
+- **Transparency**: Git provides clear records of changes, allowing easy tracking and management of updates.
 
-Additionally, when you manually copy files, it can be difficult to identify which files were modified or deleted, which can cause problems down the line. Using Git pull allows you to see exactly what changes were made and when they were made, which makes it easier to identify and fix any issues that may arise.
+### How to Update Using Git
 
-Overall, using Git pull is the recommended method for updating AVideo because it ensures that you have the latest version of the software and all its dependencies, and it simplifies the update process by applying changes in a consistent and organized way.
-
-### Updating
-The easiest way to update AVideo is by using Git pull. Here's how you can update the Streamer:
-
-````
+#### Update the Streamer
+To update the Streamer, navigate to its directory and execute the following commands:
+```bash
 cd /var/www/html/AVideo/
 sudo git pull
-````
+```
 
-To update the Encoder, use the same command:
-
-````
+#### Update the Encoder
+For the Encoder, use the same approach:
+```bash
 cd /var/www/html/AVideo/Encoder
 sudo git pull
-````
+```
 
-Git pull fetches the latest changes from the remote repository and merges them with your local copy. You can use `git fetch` to update your remote-tracking branches, without changing your local working copy.
+#### Resolving Update Conflicts
+If you encounter errors during the `git pull`, you can reset your local copy to match the repository exactly:
+```bash
+sudo git fetch --all
+sudo git reset --hard origin/master
+```
 
-If you encounter an error when running `git pull`, you can force Git to overwrite your local files with the remote copy by running this command:
+### Important: Update the Database
+Don’t forget to update the database after updating the software. Go to **AVideo menu -> Update version** and run the script update for each version sequentially.
 
-````
-sudo git fetch --all && sudo git reset --hard origin/master
-````
+## 2. Manual Download and Upload (Not Recommended)
 
-For more information about Git pull, see the [Git documentation](https://git-scm.com/docs/git-pull).
+While it is possible to manually download and upload files to update AVideo, this method is **not recommended** due to several potential issues:
 
-### Important: Always Update the Database
+- **Risk of Errors**: Manual updates are prone to mistakes such as incorrectly copying files, which can disrupt your system.
+- **Time Consuming**: This process requires more time and effort compared to automated methods.
+- **Potential Conflicts**: Manually replacing files can lead to conflicts and inconsistencies, especially if some files are missed or improperly overwritten.
 
-After updating AVideo, be sure to update the database. Check the **AVideo menu -> Update version** option and run the script update. Don't skip any versions!
+If you must update manually, ensure you handle files carefully and backup your current installation before proceeding:
 
-## 2. Download and Upload Files
-
-Another way to update AVideo is by downloading a master copy from [GitHub](https://github.com/WWBN/AVideo/archive/master.zip) and uploading it to your site using your preferred file transfer method.
+1. **Download**: Obtain the latest version from GitHub:
+   [Download AVideo](https://github.com/WWBN/AVideo/archive/master.zip)
+2. **Upload**: Use an FTP or SSH method to upload and replace files on your server.
 
 ## 3. Update Plugins
 
-Whenever you update AVideo, it's crucial to also check your plugins for any available updates or new tables to install.
+Regularly check and update any plugins you are using with AVideo.
 
-### Find Version Updates
+### Check for Plugin Updates
+Access the plugin management section within AVideo to see if updates are necessary:
+- Download the latest versions from the [AVideo Marketplace](https://youphp.tube/marketplace/).
+- Follow the instructions to install or update the plugins.
 
-To check if there are updates available for your plugins, please follow the steps as shown in the GIF below:
+### Run Plugin Tables
+Always execute the install tables for plugins, even for those not currently active, to ensure compatibility and readiness.
 
-![Checking for version updates](https://user-images.githubusercontent.com/18009293/147356872-bc90f645-c7a3-4ae3-8290-c01f6cb72aa6.gif)
+## Rollback Options
 
-### Install Tables
+If an update causes issues, consider these rollback options:
 
-Remember to run the install tables even if the specific plugin is not enabled. This is important to keep all functionalities running smoothly and to be prepared for any potential future plugin activations.
-
-![Installing Tables](https://user-images.githubusercontent.com/18009293/147356927-394c08e8-e1a0-4001-aec3-46e02d992c14.png)
-
-# Paid Plugin Updates
-
-For the plugins that you've purchased, updates are released to improve functionality and add new features. 
-
-![Paid Plugin Updates](https://user-images.githubusercontent.com/18009293/147356955-8ed3ce66-e888-44bd-b828-dffaafa1ae51.png)
-
-To access these updates, please visit our marketplace at [youphp.tube/marketplace](https://youphp.tube/marketplace/). Make sure to log in to your account. Once logged in, you'll be able to see any available purchased plugins. 
-
-You will be able to download it directly from the marketplace. Always make sure you have the latest versions to benefit from all the updates and enhancements we make to our plugins. 
-
-# Rollback an Update
-
-If you need to rollback an update, you have two options:
-
-## Rollback Option 1
-
-First, connect to your MySQL:
-
-
-````
+### Option 1: Adjust the Database Version
+Directly modify the version in your database to allow re-running update scripts:
+```bash
 mysql -u root -p youPHPTube
-````
+UPDATE configurations SET version = '6.5' WHERE id = 1;
+```
 
-Then, update the database:
-
-````
-UPDATE configurations SET version = '6.5' WHERE id = 1
-````
-
-This will set your site's version to 6.5 and allow you to run updates again.
-
-## Rollback Option 2
-
-You can manually run the updates. Navigate to the update directory:
-
-````
-cd /var/www/html/avideo/updatedb/
-````
-
-Execute a MySQL command to run the update:
-
-````
+### Option 2: Manually Run Update Scripts
+Navigate to the update directory and execute the required SQL script:
+```bash
+cd /var/www/html/AVideo/updatedb/
 mysql -u root -p youPHPTube < updateDb.v6.5.sql
-````
+```
 
-## Plugin Updates
+## Conclusion
 
-You can check for available updates for your plugins in the Plugins Manager. The following image can help you understand the different scenarios:
-
-![Plugin Update Example](https://user-images.githubusercontent.com/18009293/89536923-f2810d00-d7ce-11ea-8f4d-e5665f1e7c01.png)
-
-Here are the different scenarios and how to handle them:
-
-1. **Multiple versions available:** If there are multiple versions available, you can update them by following the instructions on this page.
-2. **New version available in the marketplace:** If there is a newer version of the plugin in the [marketplace](https://youphp.tube/marketplace/), you will need to download the plugin again and overwrite the existing files.
-3. **Newest version already installed, but database needs update:** If you already have the newest files on your Streamer site but it requires some database update, simply click on the button to update it.
+For maintaining your AVideo installation, using Git for updates is highly recommended over manual methods to ensure a stable, secure, and efficient update process. Always keep your database updated following software updates and manage plugins carefully to maintain system integrity and functionality.
