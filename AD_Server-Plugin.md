@@ -1,6 +1,6 @@
-**Make sure you know all types of ads possible on the AVideo Platform, click [here](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-Advertising)**
+The **AD_Server** plugin allows you to create advertisements using the videos in your libraries. It is based on **VMAP** and **VAST** standards, ensuring a structured and effective way to manage and deliver video ads on your AVideo platform.
 
-This plugin allows you to create advertisements using the videos in your libraries. It is based on VMAP and VAST standards, ensuring a structured and effective way to manage and deliver video ads.
+**Make sure you know all types of ads possible on the AVideo Platform, click [here](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-Advertising).**
 
 ## VMAP (Video Multiple Ad Playlist)
 
@@ -21,7 +21,7 @@ VMAP and VAST provide a standardized approach for ad delivery across various pla
 
 ## Limitations
 
-Campaigns can now play ads on both VOD (Video on Demand) and live videos. Previously, ads were limited to VOD videos only, but the latest version also supports preroll ads on livestreams, broadening the scope of ad delivery.
+Campaigns can now play ads on both **VOD (Video on Demand)** and **live videos**. Previously, ads were limited to VOD videos only, but the latest version also supports preroll ads on livestreams, broadening the scope of ad delivery.
 
 ## Global Campaigns and Campaigns per User
 
@@ -35,7 +35,7 @@ By default, ads will not be shown to users who have paid subscriptions (PPV or s
 
 ## How to Use the Plugin
 
-To access the plugin configuration screen, click on the red **Advertising Manager** button at the top of the videos manager, or click on the Plugin button next to the AD_Server plugin in the plugin manager.
+To access the plugin configuration screen, click on the red **Advertising Manager** button at the top of the videos manager, or click on the Plugin button next to the **AD_Server** plugin in the plugin manager.
 
 To have your ad videos play, you need to do two things:
 1. **Create a campaign.**
@@ -59,11 +59,11 @@ On the right side, you can see a list of campaigns with buttons to:
 
 ### Add Videos
 
-In the first field, type the name of a video. A list will appear below—choose a video, fill in the other fields, and click the green Add Video button. The videos chosen here will randomly appear in your campaign.
+In the first field, type the name of a video. A list will appear below—choose a video, fill in the other fields, and click the green **Add Video** button. The videos chosen here will randomly appear in your campaign.
 
 ### Sample Site
 
-You may have noticed we have a plugin called AdsForJesus. This plugin automatically adds ads to your videos, and it is powered by the website [https://videos.forjesus.tv/](https://videos.forjesus.tv/).
+You may have noticed we have a plugin called **AdsForJesus**. This plugin automatically adds ads to your videos, and it is powered by the website [https://videos.forjesus.tv/](https://videos.forjesus.tv/).
 
 Here’s how the site’s plugin configuration looks:
 
@@ -88,3 +88,8 @@ Here’s how the site’s plugin configuration looks:
 
 - **skipoffset**: Percentage of the video watched before the skip button appears.
 - **showMarkers**: Show yellow markers on the video timeline where ads will appear.
+
+## Ad Performance Reports
+
+Once you have set up your campaigns and started delivering ads, you can monitor ad performance using the **Video Ad Events Report**. This report provides insights into how ads are performing, including data on event types and campaigns. You can find the tutorial for the report here:  
+[Video Ad Events Report Tutorial](https://github.com/WWBN/AVideo/wiki/Video-Ad-Events-Report).
