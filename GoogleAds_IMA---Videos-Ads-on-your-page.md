@@ -1,5 +1,3 @@
-# GoogleAds_IMA Plugin for AVideo
-
 The **GoogleAds_IMA** plugin provides integration with the **Google IMA SDK**, enabling compliance with **VAST 3.0** and **VPAID 2 JS** standards. Although the plugin name mentions "GoogleAds," it is **not limited to Google's services**. You can use it with any ad server or provider that follows VAST standards.
 
 ## Configuration and Usage
@@ -66,6 +64,11 @@ You can also use:
 - `{{DURATION}}`: Video duration.
 
 To use these placeholders, include them in your VAST URL. The plugin automatically replaces these placeholders with the corresponding values during ad requests.
+
+## Ad Performance Reports
+
+Once you have set up the plugin and started delivering ads, you can monitor ad performance using the **Video Ad Events Report**. This report provides detailed insights into how ads are performing, including data on event types and campaigns. You can find the tutorial for the report here:  
+[Video Ad Events Report Tutorial](https://github.com/WWBN/AVideo/wiki/Video-Ad-Events-Report).
 
 ## Troubleshooting
 
