@@ -176,23 +176,34 @@ For live broadcasts with a large audience, we recommend using a **dedicated serv
 
 ---
 
-### 4. 🎯 Redirect URL Feature
+### 4. 🎯 Redirect URL Feature with Auto-Redirect Option
 
-The **Redirect URL** feature allows live stream owners to redirect all live viewers to a specified URL. Now, with an additional custom message field, you can provide a custom message that viewers will see before being redirected.
+The **Redirect URL** feature allows live stream owners to redirect all live viewers to a specified URL at any time or automatically at the end of the live stream. You can now customize this experience with an additional message field and an auto-redirect option for seamless post-stream transitions.
 
 #### **How to Use:**
 1. **Open the Live Panel**: Inside the live panel, you will find the option to redirect viewers.
-2. **Add a URL**: Choose from a list of your available live streams or manually enter a URL, including external sites.
-3. **Set a Custom Message** (optional): You can now include a custom message that viewers will see before being redirected. If no message is provided, a default message will be displayed.
-4. **Click the Redirect Viewers Button**: Once the URL and message (if any) are set, click the **Redirect Viewers** button to send all live viewers to the specified URL. 
+2. **Add a URL**: Choose from a list of available live streams or manually enter a URL, including external websites.
+3. **Set a Custom Message** (optional): You can include a custom message that viewers will see before being redirected. If no message is provided, a default message will be displayed.
+4. **Enable Auto-Redirect** (optional): You can enable the **Auto-redirect at the end of the livestream** option, which will automatically redirect all viewers when the stream ends.
+5. **Click the Redirect Viewers Button**: **Regardless of whether the Auto-redirect option is checked or not**, clicking the **Redirect Viewers** button will **immediately** redirect all live viewers to the specified URL, even if the live stream is still running.
 
 ##### Important:
 > - The **Redirect Viewers** button will only be **active if the live stream is running and active**.
-> - Make sure to click the **Redirect Viewers** button **before ending the livestream**. If you finish the live stream without clicking the button, it will be disabled, and the viewers will not receive the redirection message or be redirected.
+> - If you finish the live stream without clicking the button and auto-redirect is disabled, viewers will not receive the redirection message or be redirected.
+> - If **Auto-redirect** is enabled, the viewers will automatically be redirected when the live stream ends, even if you don’t manually click the button.
+> - **Clicking the Redirect Viewers Button** will **immediately** redirect viewers, whether or not the **Auto-Redirect** option is enabled, and regardless of whether the stream is still active.
 
-Your viewers will receive a message notifying them about the redirection, and then they will be redirected to the specified link.
+Your viewers will receive the custom message you provided (or the default message), and then they will be redirected to the specified link.
 
 **Note:** This feature requires the [Socket Plugin](https://github.com/WWBN/AVideo/wiki/Socket-Plugin).
+
+#### **Key Features Recap:**
+- **Manual Redirect**: Click the button to manually redirect all viewers during a live stream, regardless of whether Auto-redirect is enabled.
+- **Custom Message**: Add a custom message that viewers will see before being redirected.
+- **Auto-Redirect**: Enable this option to automatically send viewers to the specified URL when the live stream ends, but clicking the manual redirect button will still immediately redirect viewers.
+- **Socket Plugin Required**: The redirection functionality relies on the Socket Plugin to notify viewers in real-time.
+
+This **Auto-Redirect** option enhances control over your livestream experience, ensuring that viewers are directed to the desired location when the broadcast ends, while the **Redirect Viewers Button** allows for immediate manual redirection at any time, offering flexibility in managing live viewers.
 
 ### 5. YPT CDN
 
