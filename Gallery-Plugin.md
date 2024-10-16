@@ -120,8 +120,6 @@ Here is an example of the "Sort Sections" feature in action:
 ### **Switch Theme Button**
 You can add a button allowing users to switch between different themes on your platform.
 
-![chrome-capture-2024-9-16 (2)](https://github.com/user-attachments/assets/5d1a3a57-dd51-4b3b-af9a-0b2d1c434338)
-
 ---
 
 ### **Fullscreen Video Option**
