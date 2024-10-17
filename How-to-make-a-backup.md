@@ -1,27 +1,33 @@
-To ensure the safety and security of your AVideo platform, it is important to regularly backup your database and videos directory. Here are the steps to do so:
+To ensure the safety and security of your AVideo platform, it is crucial to perform regular backups of your database and videos directory. Below is a detailed guide on how to effectively back up your platform:
 
-## File and folder locations
+## File and Folder Locations
 
-1. The videos directory is typically located at `/var/www/html/AVideo/videos`.
-2. Your database details can be found in the `configuration.php` file located at `/var/www/html/AVideo/videos/`.
+1. **Videos Directory**: Typically located at `/var/www/html/AVideo/videos`.
+2. **Database Details**: Found in the `configuration.php` file, which is located at `/var/www/html/AVideo/`.
 
-## Backup Details
+## Backup Instructions
 
-1. To backup your AVideo platform, you must backup both the **videos directory** and the **database**. You can download the software again from GitHub, and the paid plugins from the [marketplace site](https://youphp.tube/marketplace/).
-2. After the backup is complete, it is recommended to copy the files to a separate location, such as a local computer or external hard drive.
-3. If you use external storage like S3, B2, FTP, or AVideo-Storage, you also need to back up those files. If you use YPTStorage, back up its videos directory. See more about [storage options here](https://github.com/WWBN/AVideo/wiki/Storage-Options).
-4. To restore your AVideo platform, simply overwrite the videos directory (you may need to change the `configuration.php` file) and restore your MySQL database.
+1. **What to Backup**:
+   - Make sure to back up both the **videos directory** and the **database**. You can always re-download the platform software from GitHub, and any paid plugins from the [marketplace site](https://youphp.tube/marketplace/).
+   
+2. **External Backup Recommendations**:
+   - Once the backup is complete, it is recommended to copy the files to a separate, secure location such as a local computer, an external hard drive, or cloud storage.
+   - If you are using external storage like **S3**, **B2**, **FTP**, or **AVideo-Storage**, ensure that those files are also backed up.
+   - If you use **YPTStorage**, make sure to back up its specific videos directory. For more details, refer to the [storage options documentation](https://github.com/WWBN/AVideo/wiki/Storage-Options).
 
-> Note: The `videos/cache` directory does not need to be backed up and can be safely deleted before backup.
+3. **Restoring Your Platform**:
+   - To restore your AVideo platform, simply overwrite the videos directory with your backup files (you may need to adjust the `configuration.php` file) and restore your MySQL database.
 
-# Backup Tools
+   > **Note**: The `videos/cache` directory does not need to be included in your backup. It can be safely deleted before the backup process to save space and reduce backup time.
 
-We offer several tools to help you backup your AVideo platform.
+## Backup Tools
 
-## Backup Plugin
+We offer several tools to assist with backing up your AVideo platform:
 
-The Backup plugin will zip the videos directory file and extract your database, then save it in a subdirectory in your plugin. You can use this subdirectory to be synced to another server, ensuring that you will be able to recover your data in case of an incident.
+### 1. Backup Plugin
+The **Backup Plugin** automates the backup process by zipping the videos directory and extracting your database, saving everything in a subdirectory within your plugin. You can then sync this subdirectory to another server, ensuring that your data remains recoverable in case of an incident. For more details, see the [Backup Plugin documentation](https://github.com/WWBN/AVideo/wiki/Backup-Plugin).
 
-## Clone Site Plugin
+### 2. Clone Site Plugin
+If you are not using **VideoHLS**, you can utilize the **Clone Site Plugin** to create a complete backup of your AVideo platform.
 
-If you are not using VideoHLS, you can use the Clone Site Plugin to backup your AVideo platform.
+Following these steps and tools will help keep your AVideo platform secure and ensure a quick recovery if needed.
