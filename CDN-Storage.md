@@ -67,8 +67,6 @@ You can connect to your CDN Storage using any external FTP client. To do this, u
 - **FTP Host**: `storage_hostname`
 - **FTP Password**: `storage_password`
 
-This allows you to manage your files directly through your preferred FTP client, ensuring flexibility and convenience in accessing and managing your CDN storage.
-
 # How is the transfer
 
 When you submit a video, using the encoder or direct upload, it always goes first to your streamer. 
