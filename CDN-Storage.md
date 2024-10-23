@@ -59,6 +59,15 @@ in case you have some of these credentials empty, click on the save button again
 
 ![image](https://user-images.githubusercontent.com/18009293/168801186-7aa758c7-46f2-4702-8682-6631103fa8e8.png)
 
+### 4. Accessing CDN Storage via FTP
+
+You can connect to your CDN Storage using any external FTP client. To do this, use the following credentials:
+
+- **FTP Username**: `storage_username`
+- **FTP Host**: `storage_hostname`
+- **FTP Password**: `storage_password`
+
+This allows you to manage your files directly through your preferred FTP client, ensuring flexibility and convenience in accessing and managing your CDN storage.
 
 # How is the transfer
 
