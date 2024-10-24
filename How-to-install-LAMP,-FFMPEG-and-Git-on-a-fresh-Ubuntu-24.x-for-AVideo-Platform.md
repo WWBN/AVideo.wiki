@@ -46,7 +46,7 @@ cd ~/build && \
 sudo git clone https://github.com/arut/nginx-rtmp-module.git && \
 sudo git clone https://github.com/nginx/nginx.git && \
 cd nginx && \
-sudo ./auto/configure --with-http_ssl_module --with-http_stub_status_module --add-module=../nginx-rtmp-module --with-cc-opt="-Wimplicit-fallthrough=0" && \
+sudo ./auto/configure --with-http_ssl_module --with-http_stub_status_module --with-http_auth_request_module --add-module=../nginx-rtmp-module --with-cc-opt="-Wimplicit-fallthrough=0" && \
 sudo make && \
 sudo make install && \
 cd /usr/local/nginx/html && \
