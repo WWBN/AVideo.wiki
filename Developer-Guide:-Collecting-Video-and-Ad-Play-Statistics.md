@@ -120,10 +120,10 @@ POST {webSiteRootURL}/plugin/AD_Server/log.php
 | `AdMidpoint`                 | When the ad reaches 50% completion.            | **Important**      | ✅              |
 | `AdThirdQuartile`            | When the ad reaches 75% completion.            | **Important**      | ✅              |
 | `AdCompleted`                | When the ad finishes playing.                  | **Important**      | ✅              |
-| `AdPaused`                   | When the ad is paused.                         | **Optional**       | 🟡             |
-| `AdResumed`                  | When the ad resumes after a pause.             | **Optional**       | 🟡             |
 | `AdSkipped`                  | When the ad is skipped.                        | **Important**      | ✅             |
 | `AdClicked`                  | When the ad is clicked by the user.            | **Important**      | ✅             |
+| `AdPaused`                   | When the ad is paused.                         | **Optional**       | 🟡             |
+| `AdResumed`                  | When the ad resumes after a pause.             | **Optional**       | 🟡             |
 | `AdError`                    | When an error occurs during ad playback.       | **Optional**       | 🟡              |
 | `AdMuted`                    | When the ad is muted.                          | **Optional**       | 🟡             |
 | `AdUnmuted`                  | When the ad is unmuted.                        | **Optional**       | 🟡             |
