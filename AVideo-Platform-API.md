@@ -52,6 +52,7 @@ https://demo.avideo.com/plugin/API/get.json.php?APIName=video&catName=default&ro
 ```json
 {
     "error": false,
+    "message": "",
     "response": {
         "rowCount": 1,
         "totalRows": 60,
@@ -59,18 +60,165 @@ https://demo.avideo.com/plugin/API/get.json.php?APIName=video&catName=default&ro
             {
                 "id": 7618408,
                 "isLive": 1,
+                "categories_id": 1,
+                "description": "",
                 "user": "movieclips",
                 "name": "Daniel Neto",
-                "type": "Live",
-                "title": "Live 24 hours",
-                "poster": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&u=movieclips&format=jpg",
+                "email": "movies@youphptube.com",
+                "isAdmin": 0,
+                "photoURL": "videos/userPhoto/photo5.png",
+                "canStream": 1,
+                "canUpload": 1,
+                "channelName": "MovieclipsTrailers",
+                "emailVerified": 1,
                 "views_count": 0,
+                "rrating": "",
+                "users_id": 5,
+                "type": "Live",
+                "title": "&zwnj;Live 24 hours",
+                "clean_title": "zwnj-live-24-hours",
+                "poster": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&playlists_id_live=&live_index=&u=movieclips&format=jpg",
+                "thumbsJpgSmall": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&playlists_id_live=&live_index=&u=movieclips&format=jpg",
+                "href": "https://demo.avideo.com/live/0/MovieclipsTrailers",
+                "link": "https://demo.avideo.com/live/0/MovieclipsTrailers",
+                "imgGif": "",
+                "className": "live_0_5c5d5402641e9",
+                "galleryCallback": "",
+                "stats": {
+                    "type": "live",
+                    "photo": "https://demoavideocom.cdn.ypt.me/videos/userPhoto/photo5.png?cache=1675861349_1675861447",
+                    "UserPhoto": "https://demoavideocom.cdn.ypt.me/videos/userPhoto/photo5.png?cache=1675861349_1675861447",
+                    "title": "&zwnj;Live 24 hours",
+                    "users_id": 5,
+                    "name": "Movieclips Trailers",
+                    "href": "https://demo.avideo.com/live/0/MovieclipsTrailers",
+                    "link": "https://demo.avideo.com/live/0/MovieclipsTrailers",
+                    "callback": "",
+                    "poster": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&playlists_id_live=&live_index=&u=movieclips&format=jpg",
+                    "imgGif": "",
+                    "categories_id": 1,
+                    "className": "live_0_5c5d5402641e9",
+                    "comingsoon": false,
+                    "description": false,
+                    "timezone": "America/Sao_Paulo",
+                    "live_servers_id": 0,
+                    "key": "5c5d5402641e9",
+                    "isPrivate": false,
+                    "isPasswordProtected": false,
+                    "method": "Live::_getStats"
+                },
+                "embedlink": "https://demo.avideo.com/live/0/MovieclipsTrailers?embed=1",
+                "images": {
+                    "poster": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&playlists_id_live=&live_index=&u=movieclips&format=jpg",
+                    "posterPortrait": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&playlists_id_live=&live_index=&u=movieclips&format=jpg",
+                    "posterPortraitPath": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&playlists_id_live=&live_index=&u=movieclips&format=jpg",
+                    "posterPortraitThumbs": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&playlists_id_live=&live_index=&u=movieclips&format=jpg",
+                    "posterPortraitThumbsSmall": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&playlists_id_live=&live_index=&u=movieclips&format=jpg",
+                    "thumbsGif": "",
+                    "gifPortrait": "",
+                    "thumbsJpg": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&playlists_id_live=&live_index=&u=movieclips&format=jpg",
+                    "thumbsJpgSmall": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&playlists_id_live=&live_index=&u=movieclips&format=jpg",
+                    "spectrumSource": false,
+                    "posterLandscape": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&playlists_id_live=&live_index=&u=movieclips&format=jpg",
+                    "posterLandscapePath": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&playlists_id_live=&live_index=&u=movieclips&format=jpg",
+                    "posterLandscapeThumbs": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&playlists_id_live=&live_index=&u=movieclips&format=jpg",
+                    "posterLandscapeThumbsSmall": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&playlists_id_live=&live_index=&u=movieclips&format=jpg"
+                },
+                "videos": {
+                    "m3u8": {
+                        "url": "https://demoavideocomlive.cdn.ypt.me/5c5d5402641e9/index.m3u8",
+                        "url_noCDN": "https://demoavideocomlive.cdn.ypt.me/5c5d5402641e9/index.m3u8",
+                        "type": "video",
+                        "format": "m3u8",
+                        "resolution": "auto"
+                    }
+                },
+                "Poster": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&playlists_id_live=&live_index=&u=movieclips&format=jpg",
+                "Thumbnail": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&playlists_id_live=&live_index=&u=movieclips&format=jpg",
+                "createdHumanTiming": "Live",
+                "videoLink": "",
+                "next_videos_id": null,
+                "isSuggested": 0,
+                "trailer1": "",
+                "trailer2": "",
+                "trailer3": "",
+                "total_seconds_watching": 0,
                 "duration": "Live",
-                "videoLink": "https://demo.avideo.com/live/0/MovieclipsTrailers",
-                ...
-            }
-        ]
-    }
+                "duration_in_seconds": 0,
+                "likes": 0,
+                "dislikes": 0,
+                "users_id_company": null,
+                "iconClass": "fa fa-folder",
+                "category": "Default",
+                "clean_category": "default",
+                "category_description": "",
+                "videoCreation": "2023-02-08 11:13:47",
+                "videoModified": "2023-02-08 11:13:47",
+                "groups": [],
+                "tags": [],
+                "videoTags": [
+                    {
+                        "type_name": "Starring",
+                        "name": ""
+                    },
+                    {
+                        "type_name": "Language",
+                        "name": "English"
+                    },
+                   ...
+                ],
+                "videoTagsObject": {
+                    "Starring": [],
+                    "Language": [
+                        "English"
+                    ],
+                    "Release_Date": [
+                        "2023"
+                    ],
+                    "Running_Time": [
+                        "0"
+                    ],
+                    "Genres": [
+                        "Default"
+                    ]
+                },
+                "descriptionHTML": "",
+                "progress": {
+                    "percent": 0,
+                    "lastVideoTime": 0
+                },
+                "isFavorite": null,
+                "isWatchLater": null,
+                "favoriteId": null,
+                "watchLaterId": null,
+                "total_seconds_watching_human": "",
+                "views_count_short": "",
+                "identification": "Movieclips Trailers",
+                "UserPhoto": "videos/userPhoto/photo5.png",
+                "isSubscribed": true,
+                "subtitles": [],
+                "subtitlesSRT": [],
+                "comments": [],
+                "commentsTotal": 0,
+                "subscribers": 1,
+                "relatedVideos": [],
+                "wwbnURL": "https://demo.avideo.com/live/0/MovieclipsTrailers",
+                "wwbnEmbedURL": "https://demo.avideo.com/live/0/MovieclipsTrailers?embed=1",
+                "wwbnImgThumbnail": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&playlists_id_live=&live_index=&u=movieclips&format=jpg",
+                "wwbnImgPoster": "https://demo.avideo.com/plugin/Live/getImage.php?live_servers_id=0&playlists_id_live=&live_index=&u=movieclips&format=jpg",
+                "wwbnTitle": "&zwnj;Live 24 hours",
+                "wwbnDescription": "",
+                "wwbnChannelURL": "https://demo.avideo.com/channel/TheAdminChannel",
+                "wwbnImgChannel": "https://demoavideocom.cdn.ypt.me/videos/userPhoto/photo1.png?cache=1675861349_1675861447",
+                "wwbnType": "live"
+            },
+            ...
+        ],
+        "current": 1,
+        "hasMore": true
+    },
+    "msg": "",
+    "users_id": 1
 }
 ```
 
