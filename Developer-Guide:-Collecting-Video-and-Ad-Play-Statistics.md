@@ -122,8 +122,8 @@ POST {webSiteRootURL}/plugin/AD_Server/log.php
 | `AdCompleted`                | When the ad finishes playing.                  | **Important**      | ✅              |
 | `AdPaused`                   | When the ad is paused.                         | **Optional**       | 🟡             |
 | `AdResumed`                  | When the ad resumes after a pause.             | **Optional**       | 🟡             |
-| `AdSkipped`                  | When the ad is skipped.                        | **Optional**       | 🟡             |
-| `AdClicked`                  | When the ad is clicked by the user.            | **Optional**       | 🟡             |
+| `AdSkipped`                  | When the ad is skipped.                        | **Important**      | ✅             |
+| `AdClicked`                  | When the ad is clicked by the user.            | **Important**      | ✅             |
 | `AdError`                    | When an error occurs during ad playback.       | **Optional**       | 🟡              |
 | `AdMuted`                    | When the ad is muted.                          | **Optional**       | 🟡             |
 | `AdUnmuted`                  | When the ad is unmuted.                        | **Optional**       | 🟡             |
