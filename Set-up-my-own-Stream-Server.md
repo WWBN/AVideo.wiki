@@ -1,189 +1,158 @@
-# Install Nginx and Nginx-RTMP. Understanding the limitations and possible options
+# Install Nginx RTMP: Standalone Installation Guide
 
-Source Information : 
-* https://github.com/arut/nginx-rtmp-module/wiki/Getting-started-with-nginx-rtmp
-* https://github.com/arut/nginx-rtmp-module/wiki/Directives
+**Source Information:**  
+- [Nginx-RTMP Getting Started](https://github.com/arut/nginx-rtmp-module/wiki/Getting-started-with-nginx-rtmp)  
+- [Nginx-RTMP Directives](https://github.com/arut/nginx-rtmp-module/wiki/Directives)  
 
-**Additional Information:** _I'll be installing it on Ubuntu 18.04_
+**Note:** This guide recommends using Ubuntu 24.04 or newer for optimal performance and compatibility.
 
-### 1. You need to have AVideo installed : 
-For new installations : 
+### 1. Prerequisites
 
-Ubuntu 16.04: https://github.com/WWBN/AVideo/wiki/How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-16.x-For-AVideo-Platform-version-4.x-or-newer
-
-Ubuntu 18.04: https://github.com/WWBN/AVideo/wiki/How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-18.x-for-AVideo-Platform-version-4.x-or-newer
-
-Ubuntu 20.04: https://github.com/WWBN/AVideo/wiki/How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-20.x-for-AVideo-Platform-version-11.x-or-newer
-
-#### Making it clear
-
-* Install the Apache webserver for the streamer and encoder
-* Install Nginx webserver/live server
-* Both web servers Apache/Nginx can coexist on the same server (Virtual or dedicated) just make sure they have different ports, we recommend you to follow the [default ports](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-Hardware-Requirements#what-ports-do-i-need-to-open).
-
+Before installing Nginx RTMP, ensure your server is up-to-date. This guide is designed for Ubuntu 24.04 but is adaptable for other versions.
 
 ### 2. Install Nginx and Nginx-RTMP
 
-`sudo apt-get install -y build-essential libpcre3 libpcre3-dev zlib1g zlib1g-dev libssl-dev php7.2-xml`
+Run the following commands to install the required packages and set up Nginx RTMP:
 
-`sudo mkdir ~/build && cd ~/build && sudo git clone git://github.com/arut/nginx-rtmp-module.git`
+```bash
+sudo apt-get update -y && sudo apt-get upgrade -y
+sudo apt-get install -y build-essential libpcre3 libpcre3-dev zlib1g zlib1g-dev libssl-dev
+sudo mkdir ~/build && cd ~/build
+sudo git clone https://github.com/arut/nginx-rtmp-module.git
+sudo wget http://nginx.org/download/nginx-1.16.1.tar.gz && sudo tar xzf nginx-1.16.1.tar.gz
+cd nginx-1.16.1
+sudo ./configure --with-http_ssl_module --with-http_stub_status_module --with-http_auth_request_module --add-module=../nginx-rtmp-module
+sudo make && sudo make install
+```
 
-`sudo wget http://nginx.org/download/nginx-1.16.1.tar.gz && sudo tar xzf nginx-1.16.1.tar.gz`
+### 3. Configure Nginx RTMP
 
-`cd nginx-1.16.1 && sudo ./configure --with-http_ssl_module --with-http_stub_status_module --with-http_auth_request_module --add-module=../nginx-rtmp-module `
+1. Download the RTMP statistics stylesheet:
 
-`sudo make && sudo make install`
+```bash
+cd /usr/local/nginx/html
+sudo wget https://raw.githubusercontent.com/WWBN/AVideo/master/plugin/Live/install/stat.xsl
+```
 
-`sudo mkdir /usr/local/nginx/ssl/ && sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /usr/local/nginx/ssl/nginx.key -out /usr/local/nginx/ssl/nginx.crt`
+2. Set up the RTMP configuration by replacing the existing Nginx configuration file:
 
-`sudo /etc/init.d/apache2 restart && sudo mkdir /HLS && sudo mkdir /HLS/live`
+```bash
+sudo mv /usr/local/nginx/conf/nginx.conf /usr/local/nginx/conf/nginx.conf.old
+cd /usr/local/nginx/conf/
+sudo wget https://raw.githubusercontent.com/WWBN/AVideo/master/plugin/Live/install/nginx.conf
+```
 
+3. Open and edit the configuration file to add your domain name:
 
-**Additional Notes:** 
+```bash
+sudo nano /usr/local/nginx/conf/nginx.conf
+```
 
-_For Ubuntu 18.04 you need the php7.2-xml , Ubuntu 16.04 php7.0-xml_
+### 4. Add Your Domain Name in `nginx.conf`
 
-_For Ubuntu 18.04 I recommend using version 1.16.1 at the least. Older versions may result in errors during the installation_
+Before proceeding with SSL setup, ensure that your domain name is correctly set in the `nginx.conf` file:
 
-_The packages_ `zlib1g zlib1g-dev` _are installed to avoid error_ `the HTTP gzip module requires the zlib library.`
+1. In the `server` block under the `http` section, add your domain name as follows:
 
-### 3. Enable Nginx RTMP statistics and set up RTMP support
+```nginx
+server {
+    listen 8080;
+    server_name yourdomain.com; # Replace with your actual domain name
 
-`cd /usr/local/nginx/html && sudo wget https://raw.githubusercontent.com/WWBN/AVideo/master/plugin/Live/install/stat.xsl`
+    location /live {
+        root /HLS; # HLS root path
+        # Additional location configurations as needed...
+    }
+}
+```
 
-`sudo mv /usr/local/nginx/conf/nginx.conf /usr/local/nginx/conf/nginx.conf.old`
+Replace `yourdomain.com` with your actual domain name. This step is crucial as Let's Encrypt will use this domain to validate and issue the SSL certificate.
 
-`cd /usr/local/nginx/conf/ && sudo wget https://raw.githubusercontent.com/WWBN/AVideo/master/plugin/Live/install/nginx.conf`
+### 5. Create Directories for HLS
 
-_Open the config file, and replace_ `[AVideoURL]` _with your domain name or IP_
+Ensure that the directories for HLS segments exist:
 
-`sudo nano /usr/local/nginx/conf/nginx.conf`
+```bash
+sudo mkdir /HLS && sudo mkdir /HLS/live
+```
 
-_**The result should look something like this:**_ 
+These directories will store HLS fragments generated by the Nginx RTMP server.
 
-![image](https://user-images.githubusercontent.com/52116577/83956025-0dccac00-a862-11ea-8119-d93e8f8b9819.png)
+### 6. Obtain SSL Certificate Using Let's Encrypt
 
-**IMPORTANT NOTE:** _NGINX does not recognize HTTPS URLs, even if your site does support SSL, you will have to use the HTTP URL. On point 10 of this guide, you will find how to configure the SLL_.
+Once your domain is correctly set in the `nginx.conf` file, you can proceed to obtain an SSL certificate:
 
-### 4. Install Live Plugin and Live Chat plugin
+1. Install Certbot for Nginx:
 
-_Access to your AVideo website, log in with your admin account. Browse to Plugins, and install the tables for the plugins_ **Live (Live)** _and_ **LiveChat (LiveChat)**, _then enable them_.
+```bash
+sudo apt install -y certbot python3-certbot-nginx
+```
 
-![image](https://user-images.githubusercontent.com/52116577/83956196-0a3a2480-a864-11ea-92f8-b4db1cad0d25.png)
+2. Run Certbot to obtain and configure the SSL certificate:
 
-**Note:** 
-_The Live Chat plugin is deprecated and will be removed next version. In case you're reading this in the future, this feature could be missing. We strongly recommend upgrading to_  **Chat2 (Chat2)**. _You can find it here_: https://youphp.tube/plugins/
+```bash
+sudo certbot --nginx --nginx-server-root /usr/local/nginx/conf --no-redirect
+```
 
-### 5. Setup variables on Plugin manager. Understanding the listed option : 
+Certbot will read the domain name from the `nginx.conf` file and issue an SSL certificate for it. Make sure your domain's DNS is correctly configured to point to your server's IP address before running Certbot.
 
-![image](https://user-images.githubusercontent.com/52116577/83956255-9ba99680-a864-11ea-9e38-9a0ec004c22b.png)
+### 7. Update SSL Configuration to Use Port 8443
 
-**button_title:** _The text that gonna be displayed on the live's button ._
+After obtaining the certificate, modify the SSL configuration in `nginx.conf` to use **port 8443**:
 
-**server:** _The RTMP root url_
+1. Edit the `nginx.conf` file:
 
-**playerServer:** _Where is the server gonna be listening_
+```bash
+sudo nano /usr/local/nginx/conf/nginx.conf
+```
 
-**stats:** _Url where to check/monitor/display the streams stats_
+2. Add or modify the SSL block to look like this:
 
-**Enable/Disable RVD:** _Feature to playback streams_. _This feature requires_ `hls_playlist_length` . _More information at the Extra Settings ( NGINX.CONF ) section ( at the bottom )_
+```nginx
+server {
+    listen 8443 ssl;
+    ssl_certificate /etc/letsencrypt/live/yourdomain.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/yourdomain.com/privkey.pem;
+    server_name yourdomain.com;
 
-**disableGifThumbs** _If enabled the AVideo script will automatically generate GifThumbs from streams_.
+    location /live {
+        root /HLS; # HLS root path
+        # Additional location configurations as needed...
+    }
+}
+```
 
-**useAadaptiveMode** _To use this feature you will need the HLS plugin_ https://youphp.tube/marketplace/, _and configure live transcoding; We have a guide here_ : https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream
+Ensure `yourdomain.com` matches the domain name you used with Certbot.
 
-**experimentalWebcam** _Experimental feature for webcam_
+### 8. Start and Manage Nginx
 
-**doNotShowLiveOnVideosList** _If enabled, live streams will not be displayed on the welcome page ._
+Start Nginx with the following command:
 
-**doNotProcessNotifications** _In case you have the Notification plugin but you don't wanna send a notification, you may want to select this option. Default disabled ._
+```bash
+sudo /usr/local/nginx/sbin/nginx
+```
 
-**hls_path:** _The path we have set earlier on the_ `nginx.conf` _for the hls fragments. Default_ `/HLS/live`
+**Notes:**
+- If Nginx is already running, you may receive a message indicating it. This is not an error.
+- To stop Nginx:
 
+```bash
+sudo /usr/local/nginx/sbin/nginx -s stop
+```
 
+- To restart Nginx:
 
-### 6. Make the chat-server.php run
+```bash
+sudo /usr/local/nginx/sbin/nginx -s stop && sudo /usr/local/nginx/sbin/nginx
+```
 
-_Execute the command line ( on the server's terminal ) that you have on your plugin section. This will initialize the connection of your chat plugin ._
+### 9. Test the RTMP Module
 
-![image](https://user-images.githubusercontent.com/52116577/83956635-e200f480-a868-11ea-8d8b-307c501741b5.png)
+Check the RTMP statistics page to ensure the server is running correctly:
 
-`nohup php /var/www/YouPHPTube/plugin/LiveChat/chat-server.php &`
+```
+http://[your IP or domain]:8080/stat
+```
 
-_Then press_ Ctrl+C 
+This page displays the status of your RTMP server and active streams.
 
-### 7. Start Nginx
-
-`sudo /usr/local/nginx/sbin/nginx`
-
-**Note:** _If you're getting this type of ''errors'' when you start Nginx, that means your Nginx is already running. Is not an error or issue._
-
-![image](https://user-images.githubusercontent.com/52116577/83956730-c77b4b00-a869-11ea-9388-a8ec1d3bb297.png)
-
-_To stop nginx_ : `sudo /usr/local/nginx/sbin/nginx -s stop`
-
-_To restart nginx_ : `sudo /usr/local/nginx/sbin/nginx -s stop && sudo /usr/local/nginx/sbin/nginx`
-
-### 8. Test RTMP module on http://[your address]:[8080]/stats
-
-_Check if the server is running. We can check that by accessing the stat page we indicated on our plugin. Default:_ `http://YourIP:8080/stat`
-
-### 9. in case you use an HTTPS connection you may need to Enable secure WebSocket
-
-`sudo nano /etc/apache2/mods-available/proxy.conf`
-
-_Add_ : `ProxyPass /wss/ ws://127.0.0.1:8888/`
-
-_Make the file looks like this_ :
-
-![image](https://user-images.githubusercontent.com/52116577/83956841-bf6fdb00-a86a-11ea-81ac-66ec4142f8c5.png)
-
-_Enable the module and restart apache_
-
-`sudo a2enmod proxy_wstunnel`
-
-`/etc/init.d/apache2 restart`
-
-### 10. Configure SSL certificate for the Nginx config
-
-_I'm assuming that you already have a signed certificate. Now you need to include it on the_ `nginx.conf`
-
-`sudo nano /usr/local/nginx/conf/nginx.conf`
-
-_Find the HTTP section. You will need to indicate the SSL port that you wanna use. Avoid using 443, since it's already used by Apache. In this case, we will use port 444 ._
-
-_Lines to be added_ : 
-
-`listen 444 SSL;`
-
-`ssl_certificate /etc/letsencrypt/live/demo.avideo.com/fullchain.pem;`
-
-`ssl_certificate_key /etc/letsencrypt/live/demo.avideo.com/privkey.pem;`
-
-`server_name demo.avideo.com;`
-
-_Replace demo.avideo.com with your path to the certificate or your domain name. The result should look like this_ : 
-
-![image](https://user-images.githubusercontent.com/52116577/83957049-d0215080-a86c-11ea-9ceb-e8f64bb1c01d.png)
-
-### 11. Extra Settings ( NGINX.CONF )
-
-_these settings are not required, but I'll share them with you and explain some of the features ._
-
-![image](https://user-images.githubusercontent.com/52116577/83957160-4d999080-a86e-11ea-8f6b-7c42a0e5b535.png)
-
-_I'll not explain everything. If you need to understand some parameters, remove them or change them take a look at the source information_ : https://github.com/arut/nginx-rtmp-module/wiki/Directives
-
-_Important things that you may wanna consider are the latency ( stream delay ). You may wanna consider adding:_
-
-`hls_fragment 2s;` _( make sure your keyframe is double the video's framerate video )_
-
-`max_streams 32;` _The maximum streams you wanna allow_ 
-
-`hls_nested on;` _This is important if you wanna enable DVR. Will create a sub-directory for each streamer_.
-
-`hls_playlist_length 120m;` _This feature is for DVR . How many minutes do you want NGINX to save for playback. All the fragments will be saved under the ID streamer_.
-
-`hls_cleanup on;` Clear the HLS fragment at the restart of the Nginx server. NGINX will handle it.
-
-_Those are the most important feature to consider. After changing the config , don't forget to restart nginx_ . `sudo /usr/local/nginx/sbin/nginx -s stop && sudo /usr/local/nginx/sbin/nginx`
