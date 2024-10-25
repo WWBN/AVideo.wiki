@@ -1,13 +1,9 @@
-I understand. Below is an updated version that provides guidance for developers to build similar functionality for collecting video and ad play statistics on their apps, based on the AVideo model. This guide focuses on the structure and logic required so developers can adapt the solution to different environments such as mobile apps or Smart TVs.
-
-# AVideo Developer Guide: Collecting Video and Ad Play Statistics
-
-This guide provides developers with instructions for accurately collecting and sending video and ad play statistics to AVideo, helping generate reliable reports on user interactions and ad performance.
+This guide provides developers with instructions for accurately collecting and sending video and ad play statistics to AVideo. These statistics are crucial for generating reliable reports on user interactions and ad performance.
 
 ## 📊 Overview
 
 AVideo tracks:
-- **Video Play Statistics**: Monitors when videos start and end, and logs viewing duration. Requests should be sent every **30 seconds** while the video is playing to log progress.
+- **Video Play Statistics**: Monitors when videos start, end, and logs viewing duration. Requests should be sent every **30 seconds** while the video is playing to log progress.
 - **Ad Play Statistics**: Captures events and interactions with ads for detailed reporting.
 
 ---
@@ -16,11 +12,12 @@ AVideo tracks:
 
 ### Tracking Requirements
 
-For video tracking, developers must capture two key events:
+For video tracking, developers must capture:
 - **Play Event**: When the video starts.
 - **End Event**: When the video finishes.
+- **Progress Tracking**: Send a request every **30 seconds** when the video is playing to log the current playback position (`currentTime`) and accumulated play duration (`seconds_watching_video`).
 
-Additionally, while the video is playing, a request should be sent every **30 seconds** to log the current progress. The logged `seconds_watching_video` should only count if the video is actively playing; if paused or stopped, it should not accumulate.
+The seek action should not be treated as a distinct event but should be incorporated as part of the regular progress tracking process, along with the play and end events.
 
 ### Endpoint
 **URL**: `{webSiteRootURL}/objects/videoAddViewCount.json.php`
@@ -80,24 +77,9 @@ POST {webSiteRootURL}/objects/videoAddViewCount.json.php
 }
 ```
 
-### Implementation Guide for Other Platforms (Mobile Apps, Smart TVs)
-
-To build a similar feature for mobile apps or Smart TVs:
-
-1. **Set Up Tracking**:
-   - Use native APIs to monitor the play state of the video (e.g., **AVPlayer** for iOS, **ExoPlayer** for Android, or specific SDKs for Smart TVs).
-   - Track events like `play`, `pause`, `seek`, and `end` using platform-specific event listeners.
-
-2. **Create a Timer for Interval Tracking**:
-   - Use a timer that runs every 30 seconds to log the video’s current position and the duration watched (`seconds_watching_video`).
-   - Make sure the timer increments `seconds_watching_video` only if the video is actively playing.
-
-3. **Structure the API Call**:
-   - On each interval, send an HTTP POST request to the AVideo endpoint (`videoAddViewCount.json.php`), passing the video ID, current time, and watching duration.
-   - Ensure that the user’s session ID (`PHPSESSID`), `user`, and `pass` parameters are included for authentication.
-
 ### Important Implementation Notes 📝
-- If the `user` and `pass` parameters are not provided, the system will still log the event, but it will not identify the user who watched the video.
+- **seconds_watching_video** should only increment while the video is playing. If the video is paused or stopped, this value should not increase.
+- If the `user` and `pass` parameters are not provided, the system will still log the event, but the user who watched the video will not be identifiable.
 
 ---
 
@@ -131,24 +113,41 @@ POST {webSiteRootURL}/plugin/AD_Server/log.php
 
 ### Ad Event Labels
 
-| **Label**                     | **Description**                                | **Importance**      |
-|------------------------------|------------------------------------------------|--------------------|
-| `AdStarted`                  | When an ad starts playing.                     | **Important**      |
-| `AdFirstQuartile`            | When the ad reaches 25% completion.            | **Important**      |
-| `AdMidpoint`                 | When the ad reaches 50% completion.            | **Important**      |
-| `AdThirdQuartile`            | When the ad reaches 75% completion.            | **Important**      |
-| `AdCompleted`                | When the ad finishes playing.                  | **Important**      |
-| `AdPaused`                   | When the ad is paused.                         | **Optional**       |
-| `AdResumed`                  | When the ad resumes after a pause.             | **Optional**       |
-| `AdSkipped`                  | When the ad is skipped.                        | **Optional**       |
-| `AdClicked`                  | When the ad is clicked by the user.            | **Optional**       |
-| `AdError`                    | When an error occurs during ad playback.       | **Important**      |
+| **Label**                     | **Description**                                | **Importance**      | **Icon**        |
+|------------------------------|------------------------------------------------|--------------------|----------------|
+| `AdStarted`                  | When an ad starts playing.                     | **Important**      | ✅              |
+| `AdFirstQuartile`            | When the ad reaches 25% completion.            | **Important**      | ✅              |
+| `AdMidpoint`                 | When the ad reaches 50% completion.            | **Important**      | ✅              |
+| `AdThirdQuartile`            | When the ad reaches 75% completion.            | **Important**      | ✅              |
+| `AdCompleted`                | When the ad finishes playing.                  | **Important**      | ✅              |
+| `AdPaused`                   | When the ad is paused.                         | **Optional**       | 🟡             |
+| `AdResumed`                  | When the ad resumes after a pause.             | **Optional**       | 🟡             |
+| `AdSkipped`                  | When the ad is skipped.                        | **Optional**       | 🟡             |
+| `AdClicked`                  | When the ad is clicked by the user.            | **Optional**       | 🟡             |
+| `AdError`                    | When an error occurs during ad playback.       | **Important**      | ✅              |
+| `AdMuted`                    | When the ad is muted.                          | **Optional**       | 🟡             |
+| `AdUnmuted`                  | When the ad is unmuted.                        | **Optional**       | 🟡             |
+| `AdRewind`                   | When the ad is rewound.                        | **Optional**       | 🟡             |
+| `AdFullscreen`               | When the ad is played in fullscreen mode.      | **Optional**       | 🟡             |
+| `AdCreativeView`             | When the ad creative is viewed.                | **Optional**       | 🟡             |
+| `AdExitFullscreen`           | When the ad exits fullscreen mode.             | **Optional**       | 🟡             |
+| `AdAcceptInvitationLinear`   | When an invitation to interact with a linear ad is accepted. | **Optional**       | 🟡             |
+| `AdCloseLinear`              | When a linear ad is closed.                    | **Optional**       | 🟡             |
 
-### Implementation Guide for Other Platforms
+### Icon Legend
+- **✅**: Important (Critical for comprehensive ad tracking)
+- **🟡**: Optional (Additional insights but not mandatory)
 
-To track ad events on different platforms:
+### Notes:
+- **Important** events are critical for logging comprehensive ad performance metrics.
+- **Optional** events provide additional insights but are not mandatory for basic ad tracking.
+- If the `user` and `pass` parameters are not provided, the system will log the event, but it will not identify the user interacting with the ad.
+
+### Implementation Guide for Other Platforms (Mobile Apps, Smart TVs)
+
+To track ad events on other platforms:
 1. **Monitor Ad Events**:
-   - Use ad-specific APIs provided by the platform (e.g., Google IMA SDK for mobile apps) to listen for ad events like `AdStarted`, `AdCompleted`, etc.
+   - Use the native APIs provided by the platform (e.g., Google IMA SDK for mobile apps) to listen for ad events such as `AdStarted`, `AdCompleted`, etc.
    
 2. **Log Events**:
    - Structure the data to match the AVideo API parameters (`label`, `videos_id`, `video_position`).
@@ -156,9 +155,6 @@ To track ad events on different platforms:
 
 3. **Handle Authentication**:
    - Ensure that the `PHPSESSID`, `user`, and `pass` parameters are included in the request for proper logging.
-
-### Important Implementation Notes 📝
-- If `user` and `pass` are not provided, the system logs the event but does not identify the user who interacted with the ad.
 
 ---
 
