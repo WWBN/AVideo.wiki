@@ -3,8 +3,8 @@ This guide provides developers with detailed instructions for accurately collect
 > **Note:** If you are developing a custom application using our API, it is essential to implement these statistics tracking methods to ensure accurate reporting. On the **AVideo** platform, these events and statistics are already implemented, so following these guidelines ensures consistency and completeness in your custom app.
 
 ### 📌 Quick Links
-- [**🎥 Video Play Statistics Guide**](#1-video-play-statistics-🎥)
-- [**🛑 Ad Play Statistics Guide**](#2-ad-play-statistics-🛑)
+- [**🎥 Video Play Statistics Guide**](#1-video-play-statistics-)
+- [**🛑 Ad Play Statistics Guide**](#2-ad-play-statistics-)
 
 ---
 
