@@ -1,4 +1,12 @@
-This guide provides developers with instructions for accurately collecting and sending video and ad play statistics to AVideo. These statistics are crucial for generating reliable reports on user interactions and ad performance.
+This guide provides developers with detailed instructions for accurately collecting and sending video and ad play statistics to AVideo. These statistics are crucial for generating reliable reports on user interactions and ad performance.
+
+> **Note:** If you are developing a custom application using our API, it is essential to implement these statistics tracking methods to ensure accurate reporting. On the **AVideo** platform, these events and statistics are already implemented, so following these guidelines ensures consistency and completeness in your custom app.
+
+### 📌 Quick Links
+- [**🎥 Video Play Statistics Guide**](#1-video-play-statistics-🎥)
+- [**🛑 Ad Play Statistics Guide**](#2-ad-play-statistics-🛑)
+
+---
 
 ## 📊 Overview
 
@@ -120,11 +128,11 @@ POST {webSiteRootURL}/plugin/AD_Server/log.php
 | `AdMidpoint`                 | When the ad reaches 50% completion.            | **Important**      | ✅              |
 | `AdThirdQuartile`            | When the ad reaches 75% completion.            | **Important**      | ✅              |
 | `AdCompleted`                | When the ad finishes playing.                  | **Important**      | ✅              |
-| `AdSkipped`                  | When the ad is skipped.                        | **Important**      | ✅             |
-| `AdClicked`                  | When the ad is clicked by the user.            | **Important**      | ✅             |
+| `AdSkipped`                  | When the ad is skipped.                        | **Important**      | ✅              |
+| `AdClicked`                  | When the ad is clicked by the user.            | **Important**      | ✅              |
 | `AdPaused`                   | When the ad is paused.                         | **Optional**       | 🟡             |
 | `AdResumed`                  | When the ad resumes after a pause.             | **Optional**       | 🟡             |
-| `AdError`                    | When an error occurs during ad playback.       | **Optional**       | 🟡              |
+| `AdError`                    | When an error occurs during ad playback.       | **Optional**       | 🟡             |
 | `AdMuted`                    | When the ad is muted.                          | **Optional**       | 🟡             |
 | `AdUnmuted`                  | When the ad is unmuted.                        | **Optional**       | 🟡             |
 | `AdRewind`                   | When the ad is rewound.                        | **Optional**       | 🟡             |
@@ -162,5 +170,7 @@ To track ad events on other platforms:
 
 To ensure consistent behavior across all devices and platforms:
 - **Mobile Apps**: Implement the API calls and tracking logic using native video player APIs (e.g., **AVPlayer** for iOS and **ExoPlayer** for Android).
+-
+
 - **Smart TVs**: Utilize SDKs specific to each platform (e.g., Roku, Amazon Fire TV) to implement tracking logic.
 - **Web Players**: Follow the JavaScript guidelines as detailed in the [AVideo JS event tracking guide](https://github.com/WWBN/AVideo/blob/master/plugin/PlayerSkins/events/playerAdsEvents.js).
