@@ -246,11 +246,11 @@ For more information, see the complete example [nginx.conf](https://github.com/W
 
 ## 6. Live Streaming Features
 
-- **Recording Live Streams**: Save and store live broadcasts automatically. [Learn more](https://github.com/WWBN/AVideo/wiki/Record-Live-Stream).
-- **Restreaming**: Broadcast your stream to other platforms like YouTube or Facebook. [Restream Guide](https://github.com/WWBN/AVideo/wiki/Restream).
-- **Adaptive Bitrates**: Adjust stream quality dynamically based on user bandwidth. [Setup Guide](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream).
-- **Livestream Playlists**: Schedule video playlists to stream live. [Details here](https://github.com/WWBN/AVideo/wiki/VideoPlaylistScheduler-plugin).
-- **Pay-Per-View (PPV)**: Charge users for accessing live streams. [Setup PPV](https://github.com/WWBN/AVideo/wiki/PayPerView-Live-Plugin).
-- **Rebroadcast Videos**: Rebroadcast stored videos as live content. [Rebroadcaster Guide](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin).
-
----
+| Feature                              | Description                                                                                                                                       |
+|-------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
+| **💰 Pay-Per-View (PPV)**           | Charge users for accessing live streams, enabling monetization of live events. [Setup PPV](https://github.com/WWBN/AVideo/wiki/PayPerView-Live-Plugin). |
+| **🔄 Restreaming**                  | Broadcast your stream simultaneously to other platforms like YouTube or Facebook. [Restream Guide](https://github.com/WWBN/AVideo/wiki/Restream).       |
+| **📼 Recording Live Streams**       | Save and store live broadcasts automatically for future viewing. [Learn more](https://github.com/WWBN/AVideo/wiki/Record-Live-Stream).                  |
+| **⚙️ Adaptive Bitrates**            | Dynamically adjust stream quality based on the viewer's bandwidth for optimal viewing experience. [Setup Guide](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream). |
+| **🗓️ Livestream Playlists**         | Schedule video playlists to stream live, allowing for automated broadcasting. [Details here](https://github.com/WWBN/AVideo/wiki/VideoPlaylistScheduler-plugin). |
+| **♻️ Rebroadcast Videos**           | Rebroadcast stored videos as live content, creating the effect of a live event for pre-recorded material. [Rebroadcaster Guide](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin). |
