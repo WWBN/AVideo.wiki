@@ -12,9 +12,24 @@ The **VideoHLS Plugin** is designed specifically for VOD (Video-On-Demand) video
 
 ## Uploading Audio Tracks
 
-The **Audio Track** feature allows you to upload additional audio tracks (in MP3 format) for your videos, enabling multilingual support or alternative voiceovers.
+The **Audio Track** feature allows you to upload additional audio tracks (in MP3 format) for your videos, supporting multilingual audio options or alternative voiceovers.
 
-> **Important:** The Audio Track feature will only work if the video was encoded with **Encoder version 6.0 or higher**. Be sure to update your encoder using `git pull` to take advantage of this feature.
+### Compatibility Requirements
+
+1. **Encoder Version**:  
+   - This feature requires videos to be encoded with **Encoder version 6.0 or higher**.  
+   - To update your encoder, use the command: `git pull`.
+
+2. **Storage Compatibility**:
+   - **Supported**: 
+     - **CDN Storage** ([View Documentation](https://github.com/WWBN/AVideo/wiki/CDN-Storage))
+     - **Local Storage**
+   - **Not Supported**:  
+     - **YPT Storage** ([View Documentation](https://github.com/WWBN/AVideo/wiki/YPTStorage-Plugin))
+
+> **Note**: If your video storage uses **YPT Storage**, the Audio Track feature will not function.
+
+Please ensure both the encoder version and storage type meet these requirements to fully utilize the Audio Track feature.
 
 ### How to Upload an Audio Track
 
