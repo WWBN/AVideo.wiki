@@ -12,24 +12,28 @@ The **VideoHLS Plugin** is designed specifically for VOD (Video-On-Demand) video
 
 ## Uploading Audio Tracks
 
-The **Audio Track** feature allows you to upload additional audio tracks (in MP3 format) for your videos, supporting multilingual audio options or alternative voiceovers.
+The **Audio Track** feature allows you to upload additional audio tracks (in MP3 format) for your videos, enabling multilingual support or alternative voiceovers.
 
 ### Compatibility Requirements
 
-1. **Encoder Version**:  
-   - This feature requires videos to be encoded with **Encoder version 6.0 or higher**.  
-   - To update your encoder, use the command: `git pull`.
+1. **Encoder Version**  
+   The Audio Track feature requires videos to be encoded with **Encoder version 6.0 or higher**.  
+   
+   - **How to Update the Encoder**:
+     Follow the instructions on [How to Update your AVideo Platform](https://github.com/WWBN/AVideo/wiki/How-to-Update-your-AVideo-Platform#update-the-encoder) to ensure your encoder is up-to-date. You can run the update by navigating to your encoder directory and using:
+     ```bash
+     git pull
+     ```
 
-2. **Storage Compatibility**:
-   - **Supported**: 
-     - **CDN Storage** ([View Documentation](https://github.com/WWBN/AVideo/wiki/CDN-Storage))
+2. **Storage Compatibility**  
+   The Audio Track feature is compatible with:
+   - **Supported Storage**: 
+     - **CDN Storage** ([CDN Storage Documentation](https://github.com/WWBN/AVideo/wiki/CDN-Storage))
      - **Local Storage**
-   - **Not Supported**:  
-     - **YPT Storage** ([View Documentation](https://github.com/WWBN/AVideo/wiki/YPTStorage-Plugin))
+   - **Not Supported**:
+     - **YPT Storage** ([YPT Storage Documentation](https://github.com/WWBN/AVideo/wiki/YPTStorage-Plugin))
 
-> **Note**: If your video storage uses **YPT Storage**, the Audio Track feature will not function.
-
-Please ensure both the encoder version and storage type meet these requirements to fully utilize the Audio Track feature.
+> **Important Note**: The Audio Track feature will **not work** with **YPT Storage**. Please ensure your storage method is either **CDN Storage** or **Local Storage** to use this feature.
 
 ### How to Upload an Audio Track
 
