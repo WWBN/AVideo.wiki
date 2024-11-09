@@ -20,10 +20,7 @@ The **Audio Track** feature allows you to upload additional audio tracks (in MP3
    The Audio Track feature requires videos to be encoded with **Encoder version 6.0 or higher**.  
    
    - **How to Update the Encoder**:
-     Follow the instructions on [How to Update your AVideo Platform](https://github.com/WWBN/AVideo/wiki/How-to-Update-your-AVideo-Platform#update-the-encoder) to ensure your encoder is up-to-date. You can run the update by navigating to your encoder directory and using:
-     ```bash
-     git pull
-     ```
+     Follow the instructions on [How to Update your AVideo Platform](https://github.com/WWBN/AVideo/wiki/How-to-Update-your-AVideo-Platform#update-the-encoder) 
 
 2. **Storage Compatibility**  
    The Audio Track feature is compatible with:
