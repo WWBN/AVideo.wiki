@@ -29,11 +29,32 @@ The plugin includes a calendar interface that displays scheduled shows to end us
 ### Using the Plugin
 1. Navigate to the plugins manager page and click on the calendar button in the VideoPlaylistScheduler plugin.
 
+![image](https://github.com/user-attachments/assets/4e5ef2c1-2129-4b98-8b08-ea48b2b0031a)
+
 ### Managing Video Status Post-Playback
-This plugin offers an option to automatically change the status of a video after it has been played. By default, all videos are set to active after playback. To disable this feature or choose a different status change:
-1. Go to the plugins manager page.
-2. Find the VideoPlaylistScheduler plugin and click on its edit parameters button.
-3. Edit the parameters to adjust how video statuses are managed post-playback.
+
+The VideoPlaylistScheduler plugin provides options to automatically update the status of a video after it has been played. By default, videos remain active post-playback. You can adjust these settings to either prevent automatic status changes or choose a different post-playback status.
+
+#### Steps to Configure Status Management:
+1. **Navigate to Plugins Manager:**
+   - Go to the plugins manager page on your platform.
+
+2. **Edit Plugin Parameters:**
+   - Locate the **VideoPlaylistScheduler** plugin.
+   - Click the **Edit Parameters** button to customize the post-playback behavior.
+
+3. **Configure Status Change Options:**
+   - Under **After the video play in a show change its status**, choose from the dropdown menu:
+     - **Do Not Change**: Retains the current status post-playback.
+     - **Active**: Keeps the video visible and active.
+     - **Unlisted**: Removes the video from public listings, making it accessible only via direct link.
+     - **Unlisted but Searchable**: Hides the video from listings but keeps it searchable.
+     - **FansOnly**: Limits visibility to fans only.
+     - **Inactive**: Disables the video post-playback.
+
+4. **Additional Settings:**
+   - **Play Calendar Live**: Enable or disable live calendar playback by checking or unchecking the box.
+   - **Rebroadcast to Specific User ID**: Enter a User ID in this field to rebroadcast all calendar lives to the specified profile. 
 
 ### Creating a Show
 1. On the right panel, navigate to the Playlist Show tab.
