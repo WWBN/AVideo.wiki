@@ -4,13 +4,13 @@ The Rebroadcast Schedule Tool is an advanced feature designed to simulate a live
 
 ### Scheduling a Video Broadcast
 
-1. Navigate to the **Videos Manager** within your AVideo platform.
+#### 1. Navigate to the **Videos Manager** within your AVideo platform.
 
-2. In the Videos Manager, locate and select the video you want to schedule for broadcast.
+#### 2. In the Videos Manager, locate and select the video you want to schedule for broadcast.
 
-3. Click on the button labeled **"Schedule Broadcast"** to initiate the scheduling process.
+#### 3. Click on the button labeled **"Schedule Broadcast"** to initiate the scheduling process.
 
-4. A new window will open, providing options for scheduling the broadcast:
+#### 4. A new window will open, providing options for scheduling the broadcast:
 
    - **Date:** Select the specific date and time when you want the broadcast to occur.
    - **Status:** Choose one of the following status options:
@@ -18,12 +18,12 @@ The Rebroadcast Schedule Tool is an advanced feature designed to simulate a live
      - **Inactive:** The broadcast will be ignored and not executed.
      - **Executed:** Indicates that the broadcast has already been completed.
 
-5. Once you've configured the date and status, save your settings.
+#### 5. Once you've configured the date and status, save your settings.
 
-6. **Immediate Execution:**  
+#### 6. **Immediate Execution:**  
    - If the selected date and time are in the past or the current time, the broadcast will begin immediately upon saving.
 
-7. **How It Works:**  
+#### 7. **How It Works:**  
    - The Scheduler Plugin automatically checks for scheduled broadcasts every minute.
    - When the scheduled time arrives, it plays the selected VOD (Video on Demand) video as a live broadcast.
 
