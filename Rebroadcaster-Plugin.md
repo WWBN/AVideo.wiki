@@ -23,6 +23,8 @@ The Rebroadcast Schedule Tool is an advanced feature designed to simulate a live
 
 6. If the selected date and time are equal to or earlier than the current time, the broadcast will be executed immediately.
 
+![chrome-capture-2024-10-15](https://github.com/user-attachments/assets/715f9eca-b584-4a91-815f-6046a8d2feca)
+
 ### Rebroadcast a Playlist
 
 Check the [Playlist wiki](https://github.com/WWBN/AVideo/wiki/Program-(Playlist)-to-series#playing-a-live-playlist)
