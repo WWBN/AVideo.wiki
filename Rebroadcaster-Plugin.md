@@ -35,4 +35,8 @@ Check the [Playlist wiki](https://github.com/WWBN/AVideo/wiki/Program-(Playlist)
 
 ### Dependencies
 
-This plugin relies on the [Scheduler Plugin](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin) being properly configured and installed in your AVideo system. Ensure that the Scheduler Plugin is set up correctly to make full use of the Rebroadcaster AVideo Plugin.
+To ensure the plugin functions correctly, the following plugins must be installed:
+
+1. **Scheduler Plugin**: Provides core scheduling functionality. [Scheduler Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin)
+1. **Playlist Plugin**: Manages playlists, essential for show scheduling.
+1. **Live Plugin**: Manages live streaming, ensuring smooth broadcasts.
