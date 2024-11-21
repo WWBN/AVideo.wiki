@@ -26,6 +26,8 @@ The Nginx RTMP server must be running for live streaming.
    ```
    Replace `mysite.com` with your domain. It should show active streams.
 
+![image](https://github.com/user-attachments/assets/5b3006e5-97c6-4a7f-8c14-8b0dc4e04ba0)
+
 ---
 
 ## 2. Check Nginx Error Logs
