@@ -106,6 +106,8 @@ You can use your browser’s developer tools to check the `.m3u8` file.
    - `200 OK` means the file is accessible.
    - Errors like `404 Not Found` indicate a problem with the file path or stream.
 
+![image](https://github.com/user-attachments/assets/1970aebe-89d9-4d4a-9f11-c0341fcf45b0)
+
 For more details, see [Using Your Browser Console to Diagnose JavaScript Errors](https://github.com/WWBN/AVideo/wiki/Using-Your-Browser-Console-to-Diagnose-JavaScript-Errors).
 
 ---
