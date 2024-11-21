@@ -100,7 +100,7 @@ http {
 
         location = /auth_key_check {
             internal;
-            proxy_pass http://avideo/plugin/Live/authorizeKeyAccess.php;
+            proxy_pass http://localhost/AVideo/plugin/Live/authorizeKeyAccess.php;
             proxy_pass_request_body off;
             proxy_set_header Content-Length "";
             proxy_set_header X-Original-URI $request_uri;
