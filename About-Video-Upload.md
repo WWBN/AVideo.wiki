@@ -115,28 +115,51 @@ For example, if a 720p video is uploaded, automatic encoding will generate lower
 
 ---
 
-### Disabling Automatic Resolutions  
+### Why Use Automatic Resolutions  
 
-While it is possible to disable automatic resolutions, this is **not recommended** due to several drawbacks:  
+Enabling **automatic resolutions** is critical for ensuring that your videos are accessible across various devices and network conditions while optimizing resource usage. When videos are uploaded in **standard formats**, AVideo automatically generates additional resolutions (if enabled), ensuring compatibility and providing viewers with multiple quality options.  
 
-- Disabling this feature may result in **upscaling** lower-quality videos to higher resolutions (e.g., 1080p or 4K). Upscaling leads to:  
-  - **Inefficient Resource Usage**: Encoding higher resolutions increases CPU and processing time.  
-  - **Excessive Storage Consumption**: Higher-resolution files occupy more disk space and consume additional bandwidth.  
-  - **No Quality Improvement**: The visual fidelity remains limited to the original file's quality, providing no tangible benefit to end users.  
+### Important Notes on Uploading Video Resolutions  
 
-To disable automatic resolutions, follow these steps:  
+1. **Using Standard Formats**  
+   - If you upload a video in a **standard resolution** (e.g., 720p), AVideo will encode it into **720p**, **480p**, **360p**, and **240p** (if enabled). This ensures all common formats are covered.  
+   - Standard formats maximize the use of automatic resolution encoding and provide optimal playback compatibility.  
 
-1. Uncheck **`showOnlyEncoderAutomaticResolutions`** in the **CustomizeAdvanced plugin**.  
-2. If needed, disable specific resolutions by enabling the following options:  
-   - **`doNotShowEncoderResolutionLow`**: Disables 360p.  
-   - **`doNotShowEncoderResolutionSD`**: Disables 540p.  
-   - **`doNotShowEncoderResolutionHD`**: Disables 720p.  
+2. **Uploading Non-Standard Formats**  
+   - If you upload a video in a **non-standard resolution** (e.g., 718p), AVideo will skip the closest higher resolution (e.g., 720p) and only generate lower resolutions such as **480p**, **360p**, and **240p** (if enabled).  
+   - This limitation can lead to missed opportunities for higher-quality playback at the intended resolution and may confuse users expecting standard options.  
 
 ---
 
-### Professional Recommendation  
+### Disabling Automatic Resolutions  
 
-Maintaining automatic resolutions is highly advised to ensure optimal video quality and compatibility while minimizing unnecessary use of resources. Disabling this feature should only be considered in exceptional circumstances where specific operational requirements demand such adjustments.
+While it is possible to disable automatic resolutions, doing so is **not recommended**. Disabling this feature can lead to:  
+- **Upscaling Inefficiencies**: If higher resolutions are manually enabled, non-standard videos may be upscaled to resolutions like 720p or 1080p, resulting in:  
+  - **No Quality Improvement**: The video quality remains limited to the original file.  
+  - **Resource Wastage**: Upscaling consumes additional CPU, storage, and bandwidth unnecessarily.  
+
+#### How to Disable Automatic Resolutions  
+1. **Uncheck** `showOnlyEncoderAutomaticResolutions` in the **CustomizeAdvanced plugin**.  
+2. To disable specific resolutions selectively:  
+   - **`doNotShowEncoderResolutionLow`**: Disables **360p**.  
+   - **`doNotShowEncoderResolutionSD`**: Disables **540p**.  
+   - **`doNotShowEncoderResolutionHD`**: Disables **720p**.  
+
+---
+
+### Recommendations  
+
+1. **Always Upload Standard Formats**  
+   - To take full advantage of AVideo's automatic encoding, ensure videos are uploaded in standard resolutions (e.g., 720p, 1080p).  
+   - Avoid non-standard resolutions (e.g., 718p) to prevent skipped or incomplete resolution options.  
+
+2. **Keep Automatic Resolutions Enabled**  
+   - Automatic encoding ensures compatibility across devices, optimizes resources, and provides viewers with multiple playback quality options.  
+
+3. **Avoid Upscaling**  
+   - Do not rely on upscaling, as it increases processing and storage demands without improving video quality.  
+
+By adhering to these guidelines, you can maintain a high level of efficiency and provide a seamless user experience on your platform.
 
 ## Video Format
 
