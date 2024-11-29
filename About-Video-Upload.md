@@ -107,8 +107,36 @@ With the automatic HLS encoding activated, AVideo will automatically convert you
 | 360p &#x1F4FA; | Older devices, low bandwidth connections | Low definition, can appear pixelated on larger screens |
 | 240p &#x1F4FA; | Very old devices, extremely low bandwidth connections | Very low definition, very pixelated video |
 
+### Why Use Automatic Resolutions  
 
-To ensure we do not waste disk space and bandwidth, we will examine the file source before encoding and will not upconvert the video. For example, if you upload a 720p video, we will only convert it into 720p, 480p, 360p, and 240p. This guarantees the best experience for your users, as even those with slower connections will be able to play a 240p video. It also ensures that we do not waste your resources on unnecessary encoding. 
+Enabling **automatic resolutions** is strongly recommended as it optimizes video accessibility and resource efficiency. This feature ensures videos are available in multiple resolutions (e.g., 720p, 480p, 360p, 240p), allowing seamless playback across a wide range of devices and network conditions.  
+
+For example, if a 720p video is uploaded, automatic encoding will generate lower-resolution versions such as 480p, 360p, and 240p. Crucially, this process avoids unnecessary upscaling to higher resolutions, which would not enhance the video quality and would waste storage and bandwidth resources.  
+
+---
+
+### Disabling Automatic Resolutions  
+
+While it is possible to disable automatic resolutions, this is **not recommended** due to several drawbacks:  
+
+- Disabling this feature may result in **upscaling** lower-quality videos to higher resolutions (e.g., 1080p or 4K). Upscaling leads to:  
+  - **Inefficient Resource Usage**: Encoding higher resolutions increases CPU and processing time.  
+  - **Excessive Storage Consumption**: Higher-resolution files occupy more disk space and consume additional bandwidth.  
+  - **No Quality Improvement**: The visual fidelity remains limited to the original file's quality, providing no tangible benefit to end users.  
+
+To disable automatic resolutions, follow these steps:  
+
+1. Uncheck **`showOnlyEncoderAutomaticResolutions`** in the **CustomizeAdvanced plugin**.  
+2. If needed, disable specific resolutions by enabling the following options:  
+   - **`doNotShowEncoderResolutionLow`**: Disables 360p.  
+   - **`doNotShowEncoderResolutionSD`**: Disables 540p.  
+   - **`doNotShowEncoderResolutionHD`**: Disables 720p.  
+
+---
+
+### Professional Recommendation  
+
+Maintaining automatic resolutions is highly advised to ensure optimal video quality and compatibility while minimizing unnecessary use of resources. Disabling this feature should only be considered in exceptional circumstances where specific operational requirements demand such adjustments.
 
 ## Video Format
 
