@@ -23,7 +23,7 @@ curl https://yourSite/objects/encryptPass.json.php?pass=123
 This request returns an encrypted password that looks like this:
 
 ```json
-{"encrypted_password":"ENCRYPTED_PASSWORD_HERE"}
+{"encryptedPassword":"ENCRYPTED_PASSWORD_HERE"}
 ```
 
 ## Uploading the File
