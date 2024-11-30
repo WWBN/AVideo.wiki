@@ -2,6 +2,8 @@
 
 This tutorial provides step-by-step instructions for third-party applications to upload files to AVideo, ensuring secure authentication and detailed video metadata submission.
 
+---
+
 ## Obtaining the Password Hash
 
 To interact with AVideo's API, you'll need to use an encrypted password. This is how you can obtain it:
@@ -28,9 +30,13 @@ This request returns an encrypted password that looks like this:
 {"encryptedPassword":"ENCRYPTED_PASSWORD_HERE"}
 ```
 
+---
+
 ## Uploading the File
 
 To upload files, use the Mobile Plugin Upload File endpoint. Here’s how:
+
+---
 
 ### 1. **Construct the Upload URL**:  
 Your URL will include your username and the encrypted password obtained previously:
@@ -40,6 +46,8 @@ yourSite/plugin/MobileManager/upload.php?user=USERNAME&pass=ENCRYPTED_PASSWORD
 ```
 
 Replace `yourSite` with your AVideo site URL, `USERNAME` with your actual username, and `ENCRYPTED_PASSWORD` with the encrypted password you received.
+
+---
 
 ### 2. **Submit the File Using `curl`**:  
 
@@ -66,13 +74,94 @@ curl -X POST \
   - `can_share=1`: Set to `1` if the video can be shared; otherwise, omit this field or set it to `0`.
   - `video_password=YourVideoPassword`: If the video requires a password, include it here; otherwise, omit this field.
 
-### 3. **Video Metadata Parameters**:  
-You can also send additional metadata alongside your file using either GET or POST parameters:
+---
+
+### 3. **Submit the File Using an HTML Form**:  
+
+You can also use an HTML form to submit files and metadata. Below is a sample form:
+
+```html
+<form enctype="multipart/form-data" method="post" action="https://yourSite/plugin/MobileManager/upload.php?user=USERNAME&pass=ENCRYPTED_PASSWORD">
+    <input name="title" type="text" placeholder="Video Title" /><br>
+    <input name="description" type="text" placeholder="Video Description" /><br>
+    <input name="categories_id" type="text" placeholder="Category ID" /><br>
+    <input name="can_share" type="checkbox" value="1" /> Can Share<br>
+    <input name="video_password" type="password" placeholder="Video Password" /><br>
+    <input name="upl" type="file" accept="video/*" /><br>
+    <input type="submit" value="Upload Video" />
+</form>
+```
+
+Replace `https://yourSite` with your AVideo site URL, `USERNAME` with your username, and `ENCRYPTED_PASSWORD` with your encrypted password.
+
+---
+
+### 4. **Submit the File Using PHP**:  
+
+Below is an example of how to upload a file using PHP:
+
+```php
+<?php
+// Configuration
+$uploadUrl = "https://yourSite/plugin/MobileManager/upload.php";
+$username = "USERNAME";
+$encryptedPassword = "ENCRYPTED_PASSWORD";
+
+// File and Metadata
+$filePath = "/path/to/your/video.mp4"; // Full path to the video file
+$title = "Your Video Title";
+$description = "A brief description of the video";
+$categoriesId = 1; // Category ID
+$canShare = 1; // Set to 1 for sharing; 0 otherwise
+$videoPassword = "YourVideoPassword";
+
+// Build the full URL with credentials
+$uploadUrl .= "?user=" . urlencode($username) . "&pass=" . urlencode($encryptedPassword);
+
+// Prepare the POST data
+$postData = [
+    'upl' => new CURLFile($filePath, mime_content_type($filePath), basename($filePath)),
+    'title' => $title,
+    'description' => $description,
+    'categories_id' => $categoriesId,
+    'can_share' => $canShare,
+    'video_password' => $videoPassword,
+];
+
+// Initialize cURL
+$ch = curl_init();
+curl_setopt($ch, CURLOPT_URL, $uploadUrl);
+curl_setopt($ch, CURLOPT_POST, true);
+curl_setopt($ch, CURLOPT_POSTFIELDS, $postData);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+// Execute the request
+$response = curl_exec($ch);
+
+// Check for errors
+if ($response === false) {
+    die('Upload failed: ' . curl_error($ch));
+}
+
+// Close cURL
+curl_close($ch);
+
+// Output the response
+echo "Server Response: " . $response;
+?>
+```
+
+---
+
+### 5. **Video Metadata Parameters**:  
+You can send additional metadata for the video using either GET or POST parameters:
 - `title`: The title of the video.
 - `description`: A brief description of the video.
 - `categories_id`: The ID for the video category.
 - `can_share`: Set this to `1` to allow sharing of the video.
 - `video_password`: If you wish to protect the video with a password.
+
+---
 
 ## Webhooks and Notifications
 
