@@ -64,27 +64,3 @@ Follow these steps to configure the external FFMPEG server:
 1. **Main Server:** Handles all website operations, ensuring a smooth user experience.
 2. **External Server:** Processes video streams and encoding tasks delegated by the main server.
 3. **API Communication:** Securely connects the main and external servers, ensuring tasks are performed as expected.
-
----
-
-## Frequently Asked Questions
-
-### Q: What hardware requirements does the external server need?  
-A: The external server should have sufficient resources (CPU, RAM, and bandwidth) to handle the FFMPEG tasks based on your usage. It doesn’t need to be as powerful as your main server unless you are processing high-resolution or multiple simultaneous streams.
-
-### Q: What happens if the external server goes offline?  
-A: The FFMPEG tasks, such as rebroadcasting or restreaming, will stop until the external server is back online. Ensure the server is properly monitored for uptime.
-
-### Q: Can I configure multiple external servers?  
-A: No. Currently, only one external FFMPEG server is supported.
-
-### Q: Is this setup secure?  
-A: Yes. The communication between the main and external servers is secured through the API, ensuring only authorized servers can execute FFMPEG commands.
-
----
-
-## Summary
-
-The External FFMPEG Server feature enhances the performance and scalability of your AVideo platform by delegating video processing to a dedicated server. This separation of responsibilities improves user experience, reduces server downtime, and allows for better resource management.
-
-For detailed setup instructions or troubleshooting, refer to the official [[AVideo documentation](https://github.com/WWBN/AVideo/wiki)](https://github.com/WWBN/AVideo/wiki).
