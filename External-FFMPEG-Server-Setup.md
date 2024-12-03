@@ -27,7 +27,7 @@ Currently, **only one external FFMPEG server** is supported. You can configure a
 Follow these steps to configure the external FFMPEG server:
 
 ### 1. **Set Up the External Server**
-   - Install AVideo on a separate server. Follow the standard installation process outlined in the [[AVideo documentation](https://github.com/WWBN/AVideo/)](https://github.com/WWBN/AVideo?tab=readme-ov-file#installation-guide-for-avideo-on-ubuntu).
+   - Install AVideo on a separate server. Follow the standard installation process outlined in the [(https://github.com/WWBN/AVideo?tab=readme-ov-file#installation-guide-for-avideo-on-ubuntu)](AVideo documentation).
    - After installation, navigate to the `videos` directory on the new server.
 
 ### 2. **Create the Standalone Configuration File**
