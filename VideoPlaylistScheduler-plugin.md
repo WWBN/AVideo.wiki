@@ -51,6 +51,8 @@ To let regular users schedule their playlists, follow these steps:
 
    - When creating or editing a user group, check the box labeled **"Can use Calendar."**
 
+![chrome-capture-2024-11-5 (2)](https://github.com/user-attachments/assets/d8b1b555-233e-4498-b915-8b09cc10ba9d)
+
 3. **Assign Users to the Group**:
 
    - Add users to the group. Any user in this group can schedule playlists they created.
