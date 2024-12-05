@@ -2,6 +2,8 @@
 
 The **VideoPlaylistScheduler** plugin allows video broadcasting platforms to schedule and manage playlists as live shows. With features like calendar-based scheduling, user group permissions, and time zone adaptation, it ensures a seamless and user-friendly experience for both administrators and regular users.
 
+![chrome-capture-2024-11-5 (1)](https://github.com/user-attachments/assets/488cc015-928b-4269-b3d3-ae86d4dfd832)
+
 ---
 
 ### Feature Overview
