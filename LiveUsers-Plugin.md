@@ -1,13 +1,25 @@
-The LiveUsers Plugin brings real-time user interaction tracking to your AVideo platform. Designed to work seamlessly with both Video-On-Demand (VOD) and live video streams, this plugin provides a real-time viewer count, giving you and your viewers valuable insights into the popularity and viewership of your content.
+### Updated Wiki for the LiveUsers Plugin
 
-## Key Features of the LiveUsers Plugin
+**The LiveUsers Plugin** enhances the AVideo platform by providing real-time insights into viewer interactions. Designed to integrate seamlessly with both Video-On-Demand (VOD) and live video streams, the plugin enables real-time viewer count displays and offers configurations for visibility control, making it indispensable for user engagement and content strategy management.
 
-1. **Real-Time Viewer Count:** This plugin continuously updates the number of viewers watching a video or live stream, providing real-time insight into the audience size. 
+#### Key Features and Configurations of the LiveUsers Plugin
 
-2. **Versatility:** It operates across all video types, whether they are Video-On-Demand (VOD) or live streams, making it a universal tool for your AVideo platform.
+1. **Real-Time Viewer Count:**
+   - The plugin updates viewer counts in real-time, offering insights into audience size for both live streams and VOD content.
 
-3. **Viewer Engagement:** By displaying the number of current viewers, other users can see the popularity of the content, which can pique interest and potentially increase viewership.
+2. **Configurable Viewer Visibility:**
+   - **Hide Total Views and Live Viewers (`doNotDisplayCounter`):** When enabled, this option hides both total and live viewer counts, providing a cleaner interface.
+   - **Hide Total Views Only (`doNotDisplayTotal`):** This setting allows the admin to hide the total view count across the platform.
+   - **Hide Live Viewers Only (`doNotDisplayLiveCounter`):** Activating this setting will hide only the live viewer counts during streams.
 
-4. **Creator Insights:** For content creators, the LiveUsers plugin offers an immediate understanding of how their content is performing in real time, which is a valuable metric for adjusting and improving their content strategy.
+3. **Targeted Visibility Options:**
+   - **Show Live users only for admin (`showLiveUsersOnlyForAdmin`):** Restricts the visibility of live user counts to administrators only, ensuring privacy and discretion in viewer metrics.
+   - **Show Live users on Livestreams (`showLiveUsersOnLivestream`):** Displays live viewer counts specifically on livestreams, enhancing the dynamic interaction during live events.
+   - **Show Live users on VOD videos (`showLiveUsersOnVODVideo`):** Enables live viewer counts on Video-On-Demand content, providing ongoing engagement metrics.
+   - **Show Live users on LiveLinks (`showLiveUsersOnLiveLinks`):** This option shows how many users are watching through LiveLinks, expanding insights across various content delivery methods.
 
-In an era where live interaction and real-time data are crucial, the LiveUsers Plugin is an essential tool for enhancing the capabilities of your AVideo platform, providing immediate viewer feedback to creators, and fostering a sense of community among viewers.
+4. **Enhanced Data Management:**
+   - **Save Total Views When Saving a Recorded Live (`saveTotalViewsWhenSaveARecordedLive`):** Ensures that total views are preserved when live sessions are recorded and saved, important for historical viewership analysis.
+
+5. **Operational Settings:**
+   - **Timeout (`timeout`):** This parameter controls the update frequency of viewer counts, allowing adjustments for performance optimization.
