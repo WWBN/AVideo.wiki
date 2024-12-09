@@ -8,7 +8,8 @@ This tutorial provides step-by-step instructions for third-party applications to
 
 To interact with AVideo's API, you'll need to use an encrypted password. This is how you can obtain it:
 
-### 1. **Locate the Encryption Script**:  
+### 1. **Locate the Encryption Script**:
+
 Each AVideo installation comes with a script to encode passwords. It can vary, especially if the installation uses a salt for enhanced security. Typically, you would access it like so:
 
 ```
@@ -17,7 +18,8 @@ https://yourSite/objects/encryptPass.json.php?pass=YOUR_PASSWORD
 
 Replace `yourSite` with your AVideo installation URL and `YOUR_PASSWORD` with the actual password you wish to encrypt.
 
-### 2. **Encrypt Your Password**:  
+### 2. **Encrypt Your Password**:
+
 Navigate to the URL from step 1. This will return your encrypted password in JSON format. For example, using a browser or a tool like `curl`:
 
 ```bash
@@ -38,7 +40,8 @@ To upload files, use the Mobile Plugin Upload File endpoint. Here’s how:
 
 ---
 
-### 1. **Construct the Upload URL**:  
+### 1. **Construct the Upload URL**:
+
 Your URL will include your username and the encrypted password obtained previously:
 
 ```
@@ -49,7 +52,7 @@ Replace `yourSite` with your AVideo site URL, `USERNAME` with your actual userna
 
 ---
 
-### 2. **Submit the File Using `curl`**:  
+### 2. **Submit the File Using `curl`**:
 
 Here’s an example of a `curl` command to upload the file:
 
@@ -65,6 +68,7 @@ curl -X POST \
 ```
 
 #### Explanation of the Parameters:
+
 - **`-X POST`**: Specifies that the request is a POST request.
 - **`-F`**: Sends form data.
   - `upl=@/path/to/your/video.mp4`: Replace `/path/to/your/video.mp4` with the full path to your video file.
@@ -76,7 +80,7 @@ curl -X POST \
 
 ---
 
-### 3. **Submit the File Using an HTML Form**:  
+### 3. **Submit the File Using an HTML Form**:
 
 You can also use an HTML form to submit files and metadata. Below is a sample form:
 
@@ -96,7 +100,7 @@ Replace `https://yourSite` with your AVideo site URL, `USERNAME` with your usern
 
 ---
 
-### 4. **Submit the File Using PHP**:  
+### 4. **Submit the File Using PHP**:
 
 Below is an example of how to upload a file using PHP:
 
@@ -109,11 +113,11 @@ $encryptedPassword = "ENCRYPTED_PASSWORD";
 
 // File and Metadata
 $filePath = "/path/to/your/video.mp4"; // Full path to the video file
-$title = "Your Video Title";
-$description = "A brief description of the video";
-$categoriesId = 1; // Category ID
-$canShare = 1; // Set to 1 for sharing; 0 otherwise
-$videoPassword = "YourVideoPassword";
+title = "Your Video Title";
+description = "A brief description of the video";
+categoriesId = 1; // Category ID
+canShare = 1; // Set to 1 for sharing; 0 otherwise
+videoPassword = "YourVideoPassword";
 
 // Build the full URL with credentials
 $uploadUrl .= "?user=" . urlencode($username) . "&pass=" . urlencode($encryptedPassword);
@@ -153,8 +157,10 @@ echo "Server Response: " . $response;
 
 ---
 
-### 5. **Video Metadata Parameters**:  
+### 5. **Video Metadata Parameters**:
+
 You can send additional metadata for the video using either GET or POST parameters:
+
 - `title`: The title of the video.
 - `description`: A brief description of the video.
 - `categories_id`: The ID for the video category.
@@ -165,27 +171,69 @@ You can send additional metadata for the video using either GET or POST paramete
 
 ## Webhooks and Notifications
 
-AVideo supports webhooks through the Notifications Plugin for events like new video uploads. For setup and more details, refer to the [[Notifications Plugin documentation](https://github.com/WWBN/AVideo/wiki/Notifications-Plugin#webhooks)](https://github.com/WWBN/AVideo/wiki/Notifications-Plugin#webhooks).
+AVideo supports webhooks through the Notifications Plugin for events like new video uploads. For setup and more details, refer to the [[Notifications Plugin documentation](https://github.com/WWBN/AVideo/wiki/Notifications-Plugin#webhooks)]
+(https://github.com/WWBN/AVideo/wiki/Notifications-Plugin#webhooks).
 
 ---
 
 ## Important Notes on Server Configuration
 
 ### **Check the `LimitRequestBody` Configuration**:
+
 Ensure the `LimitRequestBody` directive in your server configuration allows uploads of large files. This directive sets the maximum size of the request body (in bytes) allowed by the server. If it is set too low, uploads will fail.
 
-- **Default Value**: The default value for `LimitRequestBody` is typically **0**, which means there is no limit.
-- **Recommended Value**: For large video files, set this directive to an appropriately high value, such as `1073741824` (1 GB).
+- **Default Value**: The default value for `LimitRequestBody` is **1 GB** if it is not set or is set to `0`.
+- **Recommended Value for AVideo**: Set this directive to a minimum of **5 GB**. For enhanced performance and larger uploads, consider setting it to **10 GB**, as used in many high-performance servers.
 
 To update this setting:
-1. Locate your Apache configuration file (e.g., `httpd.conf` or a `.htaccess` file).
-2. Add or update the directive:
 
-```apache
-LimitRequestBody 1073741824
+1. Locate your Apache configuration file. This is typically `httpd.conf` or included files (e.g., `/etc/apache2/apache2.conf` or `.htaccess`).
+2. Open the file for editing. For example:
+
+```bash
+sudo nano /etc/apache2/apache2.conf
 ```
 
-3. Restart your Apache server to apply the changes.
+3. Add or update the directive:
 
-Ensure whoever implements this upload process verifies this configuration to avoid unexpected issues with file size limitations.
+```apache
+LimitRequestBody 10737418240  # 10 GB
+```
+
+4. Save and exit the file (`CTRL+O`, then `CTRL+X`).
+
+5. Restart your Apache server to apply the changes:
+
+```bash
+sudo systemctl restart apache2
+```
+
+### **Check PHP Configuration for Uploads**:
+
+Ensure the PHP configuration allows for large file uploads. Update the following parameters in the PHP configuration file (`php.ini`):
+
+1. Open the `php.ini` file for editing:
+
+```bash
+sudo nano /etc/php/7.4/apache2/php.ini
+```
+
+Replace `7.4` with your PHP version if different.
+
+2. Locate and modify the following parameters:
+
+```ini
+upload_max_filesize = 5G
+post_max_size = 5G
+```
+
+3. Save and exit the file (`CTRL+O`, then `CTRL+X`).
+
+4. Restart Apache to apply the changes:
+
+```bash
+sudo systemctl restart apache2
+```
+
+Ensure these settings match the intended maximum upload size for your application.
 
