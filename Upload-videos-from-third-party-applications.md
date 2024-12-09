@@ -172,7 +172,6 @@ You can send additional metadata for the video using either GET or POST paramete
 ## Webhooks and Notifications
 
 AVideo supports webhooks through the Notifications Plugin for events like new video uploads. For setup and more details, refer to the [[Notifications Plugin documentation](https://github.com/WWBN/AVideo/wiki/Notifications-Plugin#webhooks)]
-(https://github.com/WWBN/AVideo/wiki/Notifications-Plugin#webhooks).
 
 ---
 
