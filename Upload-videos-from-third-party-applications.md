@@ -166,3 +166,26 @@ You can send additional metadata for the video using either GET or POST paramete
 ## Webhooks and Notifications
 
 AVideo supports webhooks through the Notifications Plugin for events like new video uploads. For setup and more details, refer to the [[Notifications Plugin documentation](https://github.com/WWBN/AVideo/wiki/Notifications-Plugin#webhooks)](https://github.com/WWBN/AVideo/wiki/Notifications-Plugin#webhooks).
+
+---
+
+## Important Notes on Server Configuration
+
+### **Check the `LimitRequestBody` Configuration**:
+Ensure the `LimitRequestBody` directive in your server configuration allows uploads of large files. This directive sets the maximum size of the request body (in bytes) allowed by the server. If it is set too low, uploads will fail.
+
+- **Default Value**: The default value for `LimitRequestBody` is typically **0**, which means there is no limit.
+- **Recommended Value**: For large video files, set this directive to an appropriately high value, such as `1073741824` (1 GB).
+
+To update this setting:
+1. Locate your Apache configuration file (e.g., `httpd.conf` or a `.htaccess` file).
+2. Add or update the directive:
+
+```apache
+LimitRequestBody 1073741824
+```
+
+3. Restart your Apache server to apply the changes.
+
+Ensure whoever implements this upload process verifies this configuration to avoid unexpected issues with file size limitations.
+
