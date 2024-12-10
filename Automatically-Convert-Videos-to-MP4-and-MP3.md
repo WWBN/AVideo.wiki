@@ -1,65 +1,101 @@
-## Where to Enable These Features
+This guide explains how to enable and use features like converting videos to MP4 and MP3. These options make it easy to download, watch offline, or listen to audio content.
 
-### HLS to MP4 Conversion
-1. Go to the **VideoHLS Plugin** settings.
-2. Find the option called **`autoConvertToMp4`**.
-3. Check the box to turn it on.
+---
 
-For more details about the VideoHLS plugin, [click here](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin).
+### 🎥 **HLS to MP4 Conversion**
 
-### Video to MP3 Conversion
+#### 📌 **Why Convert to MP4?**
+- HLS videos are optimized for streaming but difficult to download or watch offline.
+- Converting them to MP4 makes downloading and offline viewing simple.
+
+#### ✅ **How to Enable**
+1. Open the **VideoHLS Plugin** settings.
+2. Look for the option **`autoConvertToMp4`**.
+3. Check the box to activate this feature.
+
+📖 [[Learn more about the VideoHLS Plugin](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin)](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin).
+
+#### ⚙️ **How to Convert Manually**
+If you prefer to convert videos yourself:
+1. Open your terminal and go to this folder:
+   ```bash
+   cd /var/www/html/AVideo/plugin/VideoHLS/tools
+   ```
+2. Run this command:
+   ```bash
+   php convertToMP4.php
+   ```
+   - This will only convert if the MP4 file doesn’t already exist.
+3. To force a conversion, even if the MP4 file exists:
+   ```bash
+   php convertToMP4.php 1
+   ```
+
+---
+
+### 🎵 **Video to MP3 Conversion**
+
+#### 📌 **Why Convert to MP3?**
+- MP3 files allow users to listen to the audio from videos, perfect for podcasts.
+- Especially useful for mobile users who want to listen with the screen locked.
+
+#### ✅ **How to Enable**
 1. Go to the **CustomizeAdvanced Plugin** settings.
-2. Find the option called **`autoConvertVideosToMP3`**.
-3. Check the box to turn it on.
+2. Locate the **`autoConvertVideosToMP3`** option.
+3. Check the box to enable it.
 
-For more details about enabling MP3 downloads, [click here](https://github.com/WWBN/AVideo/wiki/How-to-Enable-MP3-Download-on-AVideo).
+📖 [[Learn more about enabling MP3 downloads](https://github.com/WWBN/AVideo/wiki/How-to-Enable-MP3-Download-on-AVideo)](https://github.com/WWBN/AVideo/wiki/How-to-Enable-MP3-Download-on-AVideo).
 
----
+#### ⚙️ **How to Convert Manually**
+1. Open your terminal and navigate to:
+   ```bash
+   cd /var/www/html/AVideo/install
+   ```
+2. Run the command:
+   ```bash
+   php getMp3FromAll.php
+   ```
+   - Converts videos to MP3 only if the MP3 doesn’t already exist.
 
-## What Does Each Feature Do?
-
-### HLS to MP4 Conversion
-
-**Why Convert?**
-HLS videos are great for streaming but hard to download or watch offline. Converting them to MP4 is required if you want to enable features like downloading or offline viewing.
-
-For more information about offline viewing, [click here](https://github.com/WWBN/AVideo/wiki/VideoOffline-Plugin).
-
-**How It Works**
-- The system checks for new HLS videos **every minute** and converts them to MP4.
-
-### Video to MP3 Conversion
-
-**What Types of Videos?**
-This feature works for both **HLS** and **MP4** videos.
-
-**Why Convert?**
-If you are using our mobile app, it is recommended to enable this feature so your users can listen to podcasts with the screen locked. 
-
-**Benefits**:
-- **Listen to Audios with Screen Locked**: Enjoy your favorite audio without having to keep your screen on.
-- **Car-Friendly**: Connect your device to your car player and listen to the audio while driving, making your journey more enjoyable.
-
-For more details about the mobile app, [click here](https://github.com/WWBN/AVideo/wiki/YPT-Media-Mobile-app).
-
-**How It Works**
-- The system checks for new videos **every hour** and converts them to MP3.
+#### 🔍 **Check for MP3 Errors**
+If an MP3 file’s length doesn’t match the video’s:
+1. Run this command to identify and fix errors:
+   ```bash
+   php verifyAllMP3Lengths.php
+   ```
+   - **Note**: This process may take longer.
 
 ---
 
-## Additional Resources
+### 🌟 **Benefits of These Features**
 
-- To enable video downloading, [click here](https://github.com/WWBN/AVideo/wiki/Enable-Video-Download).
-- To enable MP3 downloading, [click here](https://github.com/WWBN/AVideo/wiki/How-to-Enable-MP3-Download-on-AVideo).
+#### 🎥 **HLS to MP4 Conversion**:
+- **Easier Downloads**: Enables users to download HLS videos as MP4.
+- **Offline Viewing**: Watch videos anywhere, even without internet access.
+
+📖 [[Learn more about offline viewing](https://github.com/WWBN/AVideo/wiki/VideoOffline-Plugin)](https://github.com/WWBN/AVideo/wiki/VideoOffline-Plugin).
+
+#### 🎵 **Video to MP3 Conversion**:
+- **Listen Anywhere**: Perfect for podcasts, audiobooks, or lectures.
+- **Screen Locked Listening**: Save battery on mobile devices.
+- **Car-Friendly**: Connect to your car’s audio system for hands-free listening.
+
+📖 [[Learn more about the mobile app](https://github.com/WWBN/AVideo/wiki/YPT-Media-Mobile-app)](https://github.com/WWBN/AVideo/wiki/YPT-Media-Mobile-app).
 
 ---
 
-## What Happens During Conversion?
+### 🔄 **How It Works Automatically**
 
-1. **Trigger**: The conversion starts as soon as the video is uploaded.
-2. **Retry Logic**:
-   - If the conversion fails, the system retries based on the following schedules:
-     - **HLS to MP4**: Retries every minute.
-     - **Video to MP3**: Retries every hour.
+1. **HLS to MP4 Conversion**:
+   - The system checks for new HLS videos **every minute** and converts them.
+   - If the conversion fails, it retries **every minute**.
 
+2. **Video to MP3 Conversion**:
+   - The system checks for new videos **every hour** and converts them.
+   - If the conversion fails, it retries **every hour**.
 
+---
+
+### 📂 **Additional Resources**
+- 📥 [[Enable Video Download](https://github.com/WWBN/AVideo/wiki/Enable-Video-Download)](https://github.com/WWBN/AVideo/wiki/Enable-Video-Download).
+- 🎧 [[Enable MP3 Download](https://github.com/WWBN/AVideo/wiki/How-to-Enable-MP3-Download-on-AVideo)](https://github.com/WWBN/AVideo/wiki/How-to-Enable-MP3-Download-on-AVideo).
