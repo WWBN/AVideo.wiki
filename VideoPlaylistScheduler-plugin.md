@@ -14,6 +14,7 @@ The **VideoPlaylistScheduler** plugin enables video broadcasting platforms to sc
 
 2. **Playlist Management**:
    - Each "show" is linked to a playlist, with **individual videos treated as episodes**.
+   - The **sequence of episodes is determined by the playlist order**. Episodes are played in the exact order they appear in the playlist.
    - **Episodes are not played continuously**; each episode must be scheduled manually in its own time slot.
    - The playlist owner is assigned as the show host.
 
@@ -30,7 +31,7 @@ The **VideoPlaylistScheduler** plugin enables video broadcasting platforms to sc
    - Notes can include text styles, colors, or other customizations.
 
 6. **Sequential Playback and VOD**:
-   - Episodes in a playlist are broadcasted one at a time based on their scheduled slots.
+   - Episodes in a playlist are broadcasted **one at a time in the order defined by the playlist**.
    - Episodes are available as Video on Demand (VOD) after the live stream ends.
 
 ---
@@ -40,8 +41,9 @@ The **VideoPlaylistScheduler** plugin enables video broadcasting platforms to sc
 #### How Episodes Work:
 - **Playlists are not continuous streams**: Each video (episode) in the playlist must be scheduled **individually**.
   - For example, to play 10 episodes, you must schedule 10 separate time slots, specifying when each episode will play.
+- Episodes are played **in the exact order they are arranged in the playlist**.
 - Once an episode finishes in its scheduled time slot, the next episode will not play automatically unless it is also scheduled in a subsequent slot.
-- If a playlist is scheduled to span multiple days, it will start with the first video in the sequence during each session.
+- If a playlist is scheduled to span multiple days, it will start with the first unscheduled video in the sequence during each session.
 
 #### Why Manual Scheduling?  
 This approach gives administrators and users complete control over:
@@ -136,10 +138,10 @@ The plugin allows control over a video's status after playback. This can be cust
 ### Advanced Scheduling Techniques
 
 - **Cross-Day Scheduling**:
-  - Schedule shows to span multiple days. For example, a playlist scheduled for Monday at 3 PM and Wednesday at 5 PM will resume sequentially in each session.
+  - Schedule shows to span multiple days. For example, a playlist scheduled for Monday at 3 PM and Wednesday at 5 PM will resume with the next unscheduled video in the sequence during each session.
 
 - **Recurring Playlist Scheduling**:
-  - Playlists set for different days and times start with the first video in the sequence during each session.
+  - Playlists set for different days and times will always play videos in the order defined by the playlist.
 
 ---
 
@@ -165,5 +167,4 @@ Ensure the following plugins are installed for full functionality:
 
 ### Conclusion
 
-The **VideoPlaylistScheduler** plugin is designed to schedule and broadcast playlists one episode at a time. It ensures flexibility by allowing precise scheduling for each video, empowering users and administrators with full control over content delivery.
-
+The **VideoPlaylistScheduler** plugin is designed to schedule and broadcast playlists one episode at a time, always in the **sequence defined by the playlist**. It ensures flexibility by allowing precise scheduling for each video, empowering users and administrators with full control over content delivery. 
