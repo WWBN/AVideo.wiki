@@ -1,6 +1,6 @@
 ### Introduction
 
-The **VideoPlaylistScheduler** plugin allows video broadcasting platforms to schedule and manage playlists as live shows. With features like calendar-based scheduling, user group permissions, and time zone adaptation, it ensures a seamless and user-friendly experience for both administrators and regular users.
+The **VideoPlaylistScheduler** plugin enables video broadcasting platforms to schedule and manage playlists as live shows. With a calendar-based interface, user group permissions, and time zone adaptation, it delivers a seamless and user-friendly experience for both administrators and regular users.
 
 ![chrome-capture-2024-11-5 (1)](https://github.com/user-attachments/assets/488cc015-928b-4269-b3d3-ae86d4dfd832)
 
@@ -9,33 +9,44 @@ The **VideoPlaylistScheduler** plugin allows video broadcasting platforms to sch
 ### Feature Overview
 
 1. **Calendar Interface**:
-
    - Displays scheduled shows with a clear and intuitive layout.
    - Automatically adjusts to the viewer’s time zone.
 
 2. **Playlist Management**:
-
-   - Each "show" is linked to a playlist, with individual videos treated as episodes.
+   - Each "show" is linked to a playlist, with **individual videos treated as episodes**.
+   - **Episodes are not played continuously**; each episode must be scheduled manually in its own time slot.
    - The playlist owner is assigned as the show host.
 
 3. **Administrative Control**:
-
    - Administrators can schedule any playlist and manage all time slots.
    - Scheduling is done in 30-minute increments, and slots can be extended across multiple durations.
 
 4. **Regular User Permissions**:
-
    - Users in specific user groups can also schedule their playlists.
    - Regular users can only schedule the playlists they created.
 
 5. **Customization Options**:
-
    - HTML-enabled notes can be added to time slots for additional context.
    - Notes can include text styles, colors, or other customizations.
 
 6. **Sequential Playback and VOD**:
+   - Episodes in a playlist are broadcasted one at a time based on their scheduled slots.
+   - Episodes are available as Video on Demand (VOD) after the live stream ends.
 
-   - Playlists are broadcasted in order, and episodes are available as Video on Demand (VOD) after the live stream ends.
+---
+
+### Important Notes About Playlist Scheduling
+
+#### How Episodes Work:
+- **Playlists are not continuous streams**: Each video (episode) in the playlist must be scheduled **individually**.
+  - For example, to play 10 episodes, you must schedule 10 separate time slots, specifying when each episode will play.
+- Once an episode finishes in its scheduled time slot, the next episode will not play automatically unless it is also scheduled in a subsequent slot.
+- If a playlist is scheduled to span multiple days, it will start with the first video in the sequence during each session.
+
+#### Why Manual Scheduling?  
+This approach gives administrators and users complete control over:
+- When and how often each episode is broadcasted.
+- The ability to pause between episodes or adjust the schedule based on the audience's preferences.
 
 ---
 
@@ -44,21 +55,17 @@ The **VideoPlaylistScheduler** plugin allows video broadcasting platforms to sch
 To let regular users schedule their playlists, follow these steps:
 
 1. **Create a User Group**:
-
    - Go to the user group settings and create a new group.
 
 2. **Enable Calendar Permissions**:
-
    - When creating or editing a user group, check the box labeled **"Can use Calendar."**
 
 ![chrome-capture-2024-11-5 (2)](https://github.com/user-attachments/assets/d8b1b555-233e-4498-b915-8b09cc10ba9d)
 
 3. **Assign Users to the Group**:
-
    - Add users to the group. Any user in this group can schedule playlists they created.
 
 4. **Access the Calendar**:
-
    - Regular users can access the calendar on the **Organize Programs** page. If they have the necessary permissions, they will see a button labeled **"Schedule to play live."**
 
 ![chrome-capture-2024-11-5](https://github.com/user-attachments/assets/4b3abd69-4bd9-4738-b348-6304f92ce4c3)
@@ -74,7 +81,6 @@ To let regular users schedule their playlists, follow these steps:
 2. **Open the Calendar**:
    - Click the **Calendar** button in the VideoPlaylistScheduler plugin to access the scheduling interface.
 
-
 ![image](https://github.com/user-attachments/assets/4e5ef2c1-2129-4b98-8b08-ea48b2b0031a)
 
 ---
@@ -86,11 +92,9 @@ The plugin allows control over a video's status after playback. This can be cust
 #### Steps to Configure Video Status:
 
 1. **Open Plugin Parameters**:
-
    - In the plugins manager, locate **VideoPlaylistScheduler** and click **Edit Parameters.**
 
 2. **Set Status Options**:
-
    - In the dropdown labeled **"After the video play in a show change its status,"** select one of the following:
      - **Do Not Change**: The video’s status remains the same after playback.
      - **Active**: The video stays visible and accessible.
@@ -100,7 +104,6 @@ The plugin allows control over a video's status after playback. This can be cust
      - **Inactive**: The video becomes unavailable after playback.
 
 3. **Additional Options**:
-
    - **Play Calendar Live**: Enable or disable live calendar playback.
    - **Rebroadcast to Specific User ID**: Enter a User ID to rebroadcast calendar events to a specific profile.
 
@@ -109,15 +112,12 @@ The plugin allows control over a video's status after playback. This can be cust
 ### Creating a Show
 
 1. **Select Time Slots**:
-
    - In the calendar, choose one or more time slots for your show.
 
 2. **Configure Show Details**:
-
    - In the **Playlist Show** tab (right panel), search for your playlist, add a title, and select a color to categorize your show.
 
 3. **Save**:
-
    - Click **Save** to confirm the show and time slots.
 
 ---
@@ -125,11 +125,9 @@ The plugin allows control over a video's status after playback. This can be cust
 ### Managing and Editing Shows
 
 1. **Multiple Scheduling**:
-
    - Select multiple time slots to schedule the same playlist at different times or days.
 
 2. **Editing Shows**:
-
    - Drag and drop shows within the calendar to adjust timing.
    - Resize shows to change their duration.
 
@@ -138,11 +136,9 @@ The plugin allows control over a video's status after playback. This can be cust
 ### Advanced Scheduling Techniques
 
 - **Cross-Day Scheduling**:
-
   - Schedule shows to span multiple days. For example, a playlist scheduled for Monday at 3 PM and Wednesday at 5 PM will resume sequentially in each session.
 
 - **Recurring Playlist Scheduling**:
-
   - Playlists set for different days and times start with the first video in the sequence during each session.
 
 ---
@@ -152,27 +148,22 @@ The plugin allows control over a video's status after playback. This can be cust
 Ensure the following plugins are installed for full functionality:
 
 1. **Rebroadcaster Plugin**:
-
    - Manages stream rebroadcasts.
-   - [Rebroadcaster Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin)
+   - [[Rebroadcaster Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin)](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin)
 
 2. **Scheduler Plugin**:
-
    - Provides core scheduling features.
-   - [Scheduler Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin)
+   - [[Scheduler Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin)](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin)
 
 3. **Playlist Plugin**:
-
    - Manages playlists, essential for scheduling.
 
 4. **Live Plugin**:
-
    - Manages live streaming and ensures smooth broadcasts.
 
 ---
 
 ### Conclusion
 
-The **VideoPlaylistScheduler** plugin streamlines the process of scheduling and broadcasting playlists. With user group permissions, intuitive scheduling, and integration with essential plugins, it provides an all-in-one solution for managing live shows and VOD content. Whether you’re an administrator or a regular user, this plugin makes organizing and delivering content simple and efficient.
-
+The **VideoPlaylistScheduler** plugin is designed to schedule and broadcast playlists one episode at a time. It ensures flexibility by allowing precise scheduling for each video, empowering users and administrators with full control over content delivery. For more information, refer to the [[plugin documentation](https://github.com/WWBN/AVideo/wiki/VideoPlaylistScheduler-plugin)](https://github.com/WWBN/AVideo/wiki/VideoPlaylistScheduler-plugin).
 
