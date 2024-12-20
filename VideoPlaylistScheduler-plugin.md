@@ -165,5 +165,5 @@ Ensure the following plugins are installed for full functionality:
 
 ### Conclusion
 
-The **VideoPlaylistScheduler** plugin is designed to schedule and broadcast playlists one episode at a time. It ensures flexibility by allowing precise scheduling for each video, empowering users and administrators with full control over content delivery. For more information, refer to the [[plugin documentation](https://github.com/WWBN/AVideo/wiki/VideoPlaylistScheduler-plugin)](https://github.com/WWBN/AVideo/wiki/VideoPlaylistScheduler-plugin).
+The **VideoPlaylistScheduler** plugin is designed to schedule and broadcast playlists one episode at a time. It ensures flexibility by allowing precise scheduling for each video, empowering users and administrators with full control over content delivery.
 
