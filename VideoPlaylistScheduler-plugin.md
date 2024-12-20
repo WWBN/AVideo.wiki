@@ -1,3 +1,4 @@
+
 ### Introduction
 
 The **VideoPlaylistScheduler** plugin enables video broadcasting platforms to schedule and manage playlists as live shows. With a calendar-based interface, user group permissions, and time zone adaptation, it delivers a seamless and user-friendly experience for both administrators and regular users.
@@ -15,8 +16,8 @@ The **VideoPlaylistScheduler** plugin enables video broadcasting platforms to sc
 2. **Playlist Management**:
    - Each "show" is linked to a playlist, with **individual videos treated as episodes**.
    - The **sequence of episodes is determined by the playlist order**. Episodes are played in the exact order they appear in the playlist.
-   - **Episodes are not played continuously**; each episode must be scheduled manually in its own time slot.
-   - The playlist owner is assigned as the show host.
+   - Episodes must fit within **standard calendar time slots** (30 minutes, 1 hour, 1.5 hours, 2 hours, etc.) for efficient scheduling.
+   - Playlists with episodes of **consistent length** are recommended to ensure seamless looping and prevent overlap when repeating schedules.
 
 3. **Administrative Control**:
    - Administrators can schedule any playlist and manage all time slots.
@@ -42,13 +43,22 @@ The **VideoPlaylistScheduler** plugin enables video broadcasting platforms to sc
 - **Playlists are not continuous streams**: Each video (episode) in the playlist must be scheduled **individually**.
   - For example, to play 10 episodes, you must schedule 10 separate time slots, specifying when each episode will play.
 - Episodes are played **in the exact order they are arranged in the playlist**.
-- Once an episode finishes in its scheduled time slot, the next episode will not play automatically unless it is also scheduled in a subsequent slot.
-- If a playlist is scheduled to span multiple days, it will start with the first unscheduled video in the sequence during each session.
+- Playlists with **consistent episode lengths** (e.g., all 30 minutes or all 1 hour) work best:
+  - This ensures that episodes align perfectly with the calendar's time slots.
+  - When playlists loop, the consistent durations prevent overlaps or gaps in scheduling.
+- If a playlist spans multiple sessions (e.g., across different days), the next unscheduled episode will start in the following time slot.
 
-#### Why Manual Scheduling?  
-This approach gives administrators and users complete control over:
-- When and how often each episode is broadcasted.
-- The ability to pause between episodes or adjust the schedule based on the audience's preferences.
+#### Calendar Time Slots:
+- Scheduling is based on fixed calendar increments:
+  - Available durations include **30 minutes**, **1 hour**, **1.5 hours**, **2 hours**, etc.
+  - Episodes should match one of these durations for smooth scheduling.
+  - If an episode does not fit within the selected slot, it may result in idle time or overlap when looping.
+
+#### Behavior of Live Streams:
+- **Single Show Rule**:
+  - If a live stream from the **same show** starts while another instance is already running, the current live stream will be dropped, and the new one will begin.
+- **Parallel Live Streams**:
+  - To run multiple live streams simultaneously, they must belong to **different shows**.
 
 ---
 
@@ -124,17 +134,6 @@ The plugin allows control over a video's status after playback. This can be cust
 
 ---
 
-### Managing and Editing Shows
-
-1. **Multiple Scheduling**:
-   - Select multiple time slots to schedule the same playlist at different times or days.
-
-2. **Editing Shows**:
-   - Drag and drop shows within the calendar to adjust timing.
-   - Resize shows to change their duration.
-
----
-
 ### Advanced Scheduling Techniques
 
 - **Cross-Day Scheduling**:
@@ -167,4 +166,9 @@ Ensure the following plugins are installed for full functionality:
 
 ### Conclusion
 
-The **VideoPlaylistScheduler** plugin is designed to schedule and broadcast playlists one episode at a time, always in the **sequence defined by the playlist**. It ensures flexibility by allowing precise scheduling for each video, empowering users and administrators with full control over content delivery. 
+The **VideoPlaylistScheduler** plugin is designed to schedule and broadcast playlists one episode at a time, always in the **sequence defined by the playlist**. To ensure the best experience:
+- Use playlists with episodes of **consistent lengths** that match calendar slots (e.g., 30 minutes, 1 hour).
+- Avoid overlaps by aligning schedules with the looping mechanism.
+- For simultaneous live streams, create **different shows** to prevent conflicts.
+
+This approach empowers administrators and users with full control over content delivery. 
