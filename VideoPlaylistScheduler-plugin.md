@@ -21,6 +21,8 @@ The **VideoPlaylistScheduler** plugin enables video broadcasting platforms to sc
   - **Play One Episode Per Timeslot**: Only a single episode from the playlist will be broadcast during the selected timeslot.
   - **Play Sequentially to Fill Timeslot**: Episodes from the playlist will play in sequence and loop until the timeslot ends.
 
+![image](https://github.com/user-attachments/assets/2b7a2d9e-9466-4a07-8df2-d89d688179b6)
+
 #### Administrative Control
 - Administrators can schedule any playlist and manage all time slots.
 - Scheduling is done in 30-minute increments, and slots can be extended across multiple durations.
