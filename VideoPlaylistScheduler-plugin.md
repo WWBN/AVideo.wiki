@@ -1,4 +1,3 @@
-
 ### Introduction
 
 The **VideoPlaylistScheduler** plugin enables video broadcasting platforms to schedule and manage playlists as live shows. With a calendar-based interface, user group permissions, and time zone adaptation, it delivers a seamless and user-friendly experience for both administrators and regular users.
@@ -18,6 +17,9 @@ The **VideoPlaylistScheduler** plugin enables video broadcasting platforms to sc
    - The **sequence of episodes is determined by the playlist order**. Episodes are played in the exact order they appear in the playlist.
    - Episodes must fit within **standard calendar time slots** (30 minutes, 1 hour, 1.5 hours, 2 hours, etc.) for efficient scheduling.
    - Playlists with episodes of **consistent length** are recommended to ensure seamless looping and prevent overlap when repeating schedules.
+   - **Playback Modes**:
+     - **Play One Episode Per Timeslot**: Only a single episode from the playlist will be broadcast during the selected timeslot.
+     - **Play Sequentially to Fill Timeslot**: Episodes from the playlist will play in sequence and loop until the timeslot ends.
 
 3. **Administrative Control**:
    - Administrators can schedule any playlist and manage all time slots.
@@ -40,19 +42,20 @@ The **VideoPlaylistScheduler** plugin enables video broadcasting platforms to sc
 ### Important Notes About Playlist Scheduling
 
 #### How Episodes Work:
-- **Playlists are not continuous streams**: Each video (episode) in the playlist must be scheduled **individually**.
-  - For example, to play 10 episodes, you must schedule 10 separate time slots, specifying when each episode will play.
+- **Playlists are not continuous streams unless configured**: Each video (episode) in the playlist must be scheduled **individually**, unless the sequential playback mode is enabled.
+  - For example, to play 10 episodes using the default mode, you must schedule 10 separate time slots, specifying when each episode will play.
+  - With the **Play Sequentially to Fill Timeslot** mode, the playlist will play episodes in sequence and loop automatically until the timeslot ends.
 - Episodes are played **in the exact order they are arranged in the playlist**.
 - Playlists with **consistent episode lengths** (e.g., all 30 minutes or all 1 hour) work best:
   - This ensures that episodes align perfectly with the calendar's time slots.
-  - When playlists loop, the consistent durations prevent overlaps or gaps in scheduling.
+  - When playlists loop, consistent durations prevent overlaps or gaps in scheduling.
 - If a playlist spans multiple sessions (e.g., across different days), the next unscheduled episode will start in the following time slot.
 
 #### Calendar Time Slots:
 - Scheduling is based on fixed calendar increments:
   - Available durations include **30 minutes**, **1 hour**, **1.5 hours**, **2 hours**, etc.
   - Episodes should match one of these durations for smooth scheduling.
-  - If an episode does not fit within the selected slot, it may result in idle time or overlap when looping.
+  - If using sequential playback, the episodes will loop to fill the entire selected time slot.
 
 #### Behavior of Live Streams:
 - **Single Show Rule**:
@@ -128,6 +131,11 @@ The plugin allows control over a video's status after playback. This can be cust
 
 2. **Configure Show Details**:
    - In the **Playlist Show** tab (right panel), search for your playlist, add a title, and select a color to categorize your show.
+   - Select the **Playback Mode**:
+     - **Play One Episode Per Timeslot**: A single episode will be played during the scheduled time slot.
+     - **Play Sequentially to Fill Timeslot**: Episodes will play in sequence and loop until the time slot ends.
+
+![image](https://github.com/user-attachments/assets/d8b1b555-233e-4498-b915-8b09cc10ba9d)
 
 3. **Save**:
    - Click **Save** to confirm the show and time slots.
@@ -150,11 +158,11 @@ Ensure the following plugins are installed for full functionality:
 
 1. **Rebroadcaster Plugin**:
    - Manages stream rebroadcasts.
-   - [[Rebroadcaster Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin)](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin)
+   - [Rebroadcaster Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin)
 
 2. **Scheduler Plugin**:
    - Provides core scheduling features.
-   - [[Scheduler Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin)](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin)
+   - [Scheduler Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin)
 
 3. **Playlist Plugin**:
    - Manages playlists, essential for scheduling.
@@ -166,9 +174,6 @@ Ensure the following plugins are installed for full functionality:
 
 ### Conclusion
 
-The **VideoPlaylistScheduler** plugin is designed to schedule and broadcast playlists one episode at a time, always in the **sequence defined by the playlist**. To ensure the best experience:
-- Use playlists with episodes of **consistent lengths** that match calendar slots (e.g., 30 minutes, 1 hour).
-- Avoid overlaps by aligning schedules with the looping mechanism.
-- For simultaneous live streams, create **different shows** to prevent conflicts.
-
-This approach empowers administrators and users with full control over content delivery. 
+The **VideoPlaylistScheduler** plugin now supports advanced playback modes, allowing for more flexible scheduling:
+- Use the **Play One Episode Per Timeslot** mode for precise control.
+- Choose the **Play Sequentially to Fill Timeslot** mode to loop episodes and fill the scheduled time automatically.  
