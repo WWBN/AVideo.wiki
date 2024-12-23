@@ -152,11 +152,11 @@ The **VideoPlaylistScheduler** plugin enables video broadcasting platforms to sc
 
 #### Rebroadcaster Plugin
 - Manages stream rebroadcasts.
-- [[Rebroadcaster Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin)](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin)
+- [Rebroadcaster Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin)
 
 #### Scheduler Plugin
 - Provides core scheduling features.
-- [[Scheduler Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin)](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin)
+- [Scheduler Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin)
 
 #### Playlist Plugin
 - Manages playlists, essential for scheduling.
