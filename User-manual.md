@@ -1,73 +1,44 @@
-Video Upload
-------
+### My Account
 
-If you have questions how to use our uploads features (we have some) check this https://github.com/WWBN/AVideo/wiki/About-Video-Upload
+The **"My Account"** button is your personal area where you can update your information and make your channel look great. Here’s what you can do:
 
+1. **Edit Your Details**:
+   - Change your name, email address, password, and other basic information.
 
-## Channels and Programs (Playlists)
+2. **Change Your Profile Picture**:
+   - Scroll down to the bottom of the page.
+   - Look for the section called **"Profile Photo."**
+   - Click **"Select Photo"** to upload a picture from your computer or phone.
+   - Once you pick a photo, click **"Save Profile Photo"** to keep it.
 
-### Channels are account based and Programs are playlists with broadcast programming content.
-------
+3. **Change Your Channel Banner**:
+   - Just below the profile picture area, you’ll see a section for **"Channel Art."**
+   - Click **"Select new Channel Art"** to upload a new banner image (this is like a background for your channel).
+   - Click **"Save Channel Art"** when you’re done.
 
-This section explain, how you can modify your channel and programs (playlists).
+4. **Save Everything**:
+   - After making changes, don’t forget to scroll to the bottom and click **"Save"** so everything is updated!
 
-* You can create a program playlist or add video to existing program playlist
+---
 
-* Go to a video you want to add. 
-* Under the video, press the button "+Add to". 
-* If you have no program playlist, you can create a new in the provided field.
-* After creating the program playlist, it will show up above. 
-* There, enable the checkbox to add the video finally to the program (playlist).
+### Buttons on the Left Side Menu
 
-### Sort Programs Playlists
+Here’s what all the buttons on the left side do:
 
-* Go to "My channel" and there down to the bottom. 
-* You will see your program playlists there. 
-* For sorting, simply drag and drop them there.
+1. **My Account**:
+   - This is where you edit your personal info and customize your channel (see above for details).
 
-### Set background for My channel
+2. **My Videos**:
+   - Here’s where all your videos live. You can manage them by editing, deleting, or organizing them.
 
-As you may recognize, there is a background in your channel. This can be set under the menu point "My account".
+3. **My Channel**:
+   - This is the link you can share with others to show them your content. Think of it as your public profile where everyone can see what you’ve uploaded.
 
-Videos
-------
+4. **Watch Later**:
+   - Sometimes you don’t have time to watch a video right away. Use this to save videos for later viewing.
 
-Here you find information about how to handle videos. Uploading videos need upload-rights for the concrete user.
+5. **Favorite**:
+   - Mark your favorite videos here so they’re easy to find when you want to watch them again.
 
-### Add videos
-
-There are various kinds of media you can integrate here. They are working different:
-
-|Mediatype|How to set|Notes|
-|--- |--- |--- |
-|Audio|Via encoder or direct upload|Via encoder, most formats are possible, but you need to enable the Extract audio-option. With direct upload, only MP3 and OGG is allowed|
-|Video|Via encoder or direct upload|Via encoder, most formats are possible. With direct upload, only MP4 is allowed|
-|Embeded|My videos->Embed a video link->Embeded|Only direct mp3- or ogg-files - if you download it with the link, it should be a movie-file. No google-drive or stream-hoster. Also, do not mix https and http.|
-|Direct audio-link (mp3 or ogg)|My videos->Embed a video link->Choose Direct audio-link (mp3 or ogg)|Only direct mp3- or ogg-files - if you download it with the link, it should be a audio-file. No google-drive or stream-hoster. Also, do not mix https and http.|
-|Direct video-link (mp4)|My videos->Embed a video->Choose Direct video-link (mp4)|Only direct mp4-files - if you download it with the link, it should be a movie-file. No google-drive or stream-hoster. Also, do not mix https and http.|
-
-
-### Edit videos
-
-After you add any kind of video, you can find it in My videos
-
-On the right site, you find various symbols, means edit.
-
-There, you can set
-
-*   Preview-picture and gif
-*   Title and description
-*   Category
-*   Next video
-
-With the other options, you can delete, rotate and promote a video
-
-* * *
-
-### Use a video as a ad
-
-Now the old ads system is replaced by the new [Ads Server Plugin](https://github.com/WWBN/AVideo/wiki/Ad-Server-Plugin)
-> **Old versions**
-> To use a video as a ad, go to My videos -> Edit-symbol and enable Create an Advertising.
-> After enabling this, you can directly set some options, like the name, link and active category for example.
-> When the video is saved like this, it will show up under the menu-point Video Advertising, where you can edit the ad-options
+6. **Organize Program**:
+   - This is where you’ll find all your playlists. You can move them around, edit them, or delete ones you don’t need.
