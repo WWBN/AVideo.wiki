@@ -1,143 +1,177 @@
-The **GoogleAds_IMA** plugin provides integration with the **Google IMA SDK**, enabling compliance with **VAST 3.0** and **VPAID 2 JS** standards. Although the plugin name mentions "GoogleAds," it is **not limited to Google's services**. You can use it with any ad server or provider that follows VAST standards.
+The **GoogleAds_IMA** plugin integrates with the **Google IMA SDK**, supporting **VAST 3.0** and **VPAID 2 JS** standards. Despite its name, the plugin is **not limited to Google Ads services**. It works with any ad server or provider that follows VAST standards, offering powerful customization and control over video ad placement.
 
-## Configuration and Usage
+---
 
-1. **Apply for an AdSense account or another VAST-compatible service**:
-   - Follow the service's approval process.
-   - After approval, you'll receive a publisher ID for live video ads.
+## **Configuration and Usage**
 
-2. **Remove testing parameters**:
-   - Make sure to remove all instances of the `adtest=on` parameter to ensure your ads function correctly in a live environment.
+### **1. Apply for an AdSense account or another VAST-compatible service**
+   - Complete the service's approval process.
+   - Upon approval, you will receive a publisher ID for live video ads.
 
-3. **Refer to Google AdSense if needed**:
-   - For more information on the Google AdSense setup process, check out their tutorial [here](https://support.google.com/adsense/answer/1705823).
+### **2. Remove testing parameters**
+   - Ensure all `adtest=on` parameters are removed from your ad tag URLs for live environments.
 
-## Working Beyond Google
+### **3. Refer to Google AdSense**
+   - For more details on setting up AdSense for video ads, check out [[Google's tutorial](https://support.google.com/adsense/answer/1705823)](https://support.google.com/adsense/answer/1705823).
 
-The plugin works with any **VAST-compliant ad server**. You can explore various ad providers if you're not using Google. Here’s a useful [list of ad server companies](https://www.adglare.com/top-ad-server-list) to consider.
+---
 
-## Show AD in a Specific Time
+## **Plugin Features**
 
-The plugin allows you to define when ads should play during the video using the following rules:
+### **Ad Tag URLs**
+- Add one or more VAST URLs to display ads. Separate multiple URLs with a semicolon (`;`).
+  - Example:
+    ```plaintext
+    https://myvasttag.com/vast.xml;https://anotheradtag.net/vast.xml
+    ```
 
-1. **Specific moments**:
-   - Provide exact times, separated by commas (e.g., `10,60,130,190`). Ads will play at these specific moments: 10, 60, 130, and 190 seconds.
-   - **Note**: If more than 4 times are specified, ads will play only at these specific moments and will not repeat at regular intervals.
+### **Special Ad Tags**
+- **Default Ad Tag URL**:
+  - The main tag used for serving ads unless overridden.
+- **Ad Tag URL for Kids**:
+  - A specific tag used when the video is marked as "made for kids."
+- **Pre-Roll Ad Tag**:
+  - An optional tag for pre-roll ads that will always be played first in any ad request.
 
-2. **Repeating intervals**:
-   - If the input contains 1, 2, or 3 values:
-     - For a **single value** (e.g., `60`): Ads will repeat every 60 seconds.
-     - For **two values**:
-       - Must be in one of the following formats:
-         - `0,60`: Pre-roll at 0 seconds, then every 60 seconds.
-         - `-1,60`: Post-roll at the end and every 60 seconds.
-         - `60,0`: Every 60 seconds and pre-roll at 0 seconds.
-         - `60,-1`: Every 60 seconds and post-roll at the end.
-       - **Invalid combinations** (e.g., `10,60`) are not allowed.
-     - For **three values**:
-       - Same rules as two values apply. Valid formats include:
-         - `0,60,-1`: Pre-roll at 0 seconds, post-roll at the end, and every 60 seconds.
-         - `60,0,-1`: Every 60 seconds, with both pre-roll at the start and post-roll at the end.
-         - **Invalid combinations** (e.g., `10,60,130`) are not allowed.
-       - Only one positive integer is allowed for intervals (e.g., `60` in the examples above).
+---
 
-   **Examples**:
-   - Input: `60`
-     - Ads will repeat every 60 seconds (e.g., 60, 120, 180...).
-   - Input: `0,60`
-     - Ads will play at 0 seconds (pre-roll) and every 60 seconds thereafter.
-   - Input: `0,60,-1`
+## **Show AD in a Specific Time**
+
+You can configure ads to play at specific times using the following rules:
+
+1. **Exact Times**:
+   - List the times separated by commas (e.g., `10,60,130`).
+   - Ads will play exactly at these moments during the video.
+   - **Example**:
+     - Input: `10,60,130`
+     - Ads will play at 10, 60, and 130 seconds.
+
+2. **Repeating Intervals**:
+   - **Single Value**: Ads will repeat every X seconds (e.g., `60` for every 60 seconds).
+   - **Two or Three Values**:
+     - Must include valid combinations like:
+       - `0,60`: Pre-roll at 0 seconds, then every 60 seconds.
+       - `60,-1`: Every 60 seconds and post-roll at the end.
+       - Invalid combinations (e.g., `10,60,130`) are not allowed.
+   - **Example**:
+     - Input: `0,60,-1`
      - Ads will play at 0 seconds (pre-roll), every 60 seconds, and at the end of the video (post-roll).
 
-3. **Special cases**:
-   - `0`: Start of the video (pre-roll ad).
-   - `-1`: End of the video (post-roll ad).
-   - Any positive number: The interval at which ads will repeat.
+3. **Special Cases**:
+   - `0`: Pre-roll at the start of the video.
+   - `-1`: Post-roll at the end of the video.
+   - Any positive number: Defines the interval for repeating ads.
 
-## User Customization
+---
 
-The plugin allows for user customization, enabling users to set their own VAST URLs. This feature is particularly useful for publishers, as it gives them the flexibility to use custom ad URLs that align with their specific advertising goals.
+## **Advanced Customization**
 
-## Adding Multiple VAST URLs
+### **Dynamic VAST URL Placeholders**
 
-The GoogleAds_IMA plugin supports multiple VAST feed URLs. You can list them in a single field, separated by a semicolon (`;`). This allows the plugin to try loading ads from multiple sources, providing more flexibility.
+The plugin supports the following placeholders for dynamic customization of VAST URLs. These placeholders are replaced with actual values during ad requests:
 
-### Example of Multiple VAST URLs
+#### **General Placeholders**
+- `{ip}`: Viewer’s IP address.
+- `{content_page_url}`, `{{ENCODED_URL}}`: The content page URL (encoded).
 
+#### **Video Metadata**
+- `{video_duration}`, `{{DURATION}}`: Video duration.
+- `[VIDEO-TITLE-HERE]`: Clean video title.
+- `{Category}`: URL-encoded video category.
+- `{ChannelName}`: URL-encoded channel name.
+
+#### **Ad Tracking**
+- `{cb}`, `[ADS-TRACKING-ID]`, `{{CACHEBUSTER}}`: Cache buster values.
+
+#### **Device and User Information**
+- `{device_id}`: Device ID.
+- `[DEVICE-USER-AGENT]`: URL-encoded user agent.
+- `{os}`: Operating system.
+- `{Country}`: Country (URL-encoded).
+- `{u_paln}`: User plan.
+- `{ifa}`: Identifier for advertisers.
+
+#### **Geolocation Data**
+- `{lat}`: Latitude.
+- `{lon}`: Longitude.
+
+#### **Display Dimensions**
+- `{width}`, `[CONTENT-DISPLAY-WIDTH]`, `{{WIDTH}}`: Content display width.
+- `{height}`, `[CONTENT-DISPLAY-HEIGHT]`, `{{HEIGHT}}`: Content display height.
+
+#### **Additional Tracking**
+- `[LIMIT-TRACKING]`: Tracking limit (0 or 1).
+
+---
+
+### **Example**
 ```plaintext
-https://vast.forjesus.tv/vast.xml;https://company1.vast.xml;https://company2.vast.xml
+https://adserver.com/vast?ip={ip}&duration={video_duration}&title=[VIDEO-TITLE-HERE]&cb={cb}&country={Country}&device={device_id}
 ```
 
-In this example:
-- The `https://vast.forjesus.tv/vast.xml` feed always returns an ad.
-- If ads from other feeds (e.g., `https://company1.vast.xml` or `https://company2.vast.xml`) fail to load, the ForJesus feed will still deliver an ad, confirming that your configuration is working correctly.
 
-This approach helps determine whether an ad provider is failing to deliver ads.
+### **Predefined Time Intervals for Ads**
+- You can set specific intervals for each tag, allowing different schedules for different ad tags.
+  - Example:
+    ```plaintext
+    10,60,130
+    ```
+  - These intervals will define when ads appear for the corresponding tag.
 
-## Advanced Customization Options
+---
 
-The plugin supports the use of macros for **dynamic VAST URL replacements**. You can even use **PHP code in VMAP tags**, giving you more control over ad serving. You can define up to **10 different ad tags**, ideal for using VMAP scripts across different apps. The plugin provides an API to request VMAP from various tags.
+## **Ad Tag URL Options**
 
-### Customizable VAST URL Placeholders
+The plugin allows the definition of up to **10 different ad tags** with optional fallbacks:
 
-To further enhance ad serving and tracking, the plugin provides several placeholders for dynamic VAST URL customization:
+1. **Optional Ad Tag URLs**:
+   - Define up to 10 optional ad tag URLs (`optionalAdTagUrl1`, `optionalAdTagUrl2`, etc.).
+   - Example:
+     ```plaintext
+     https://myvasttag.com/vast.xml
+     ```
 
-1. `{ip}`: Viewer’s IP address.
-2. `{ChannelName}`: URL-encoded channel name.
-3. `{Category}`: URL-encoded category name.
-4. `{content_page_url}`: Content page URL.
-5. `{cb}`: Cache buster value.
-6. `{video_duration}`: Video duration.
-7. `{width}`, `[CONTENT-DISPLAY-WIDTH]`, `{{WIDTH}}`: Content display width.
-8. `{height}`, `[CONTENT-DISPLAY-HEIGHT]`, `{{HEIGHT}}`: Content display height.
-9. `{device_id}`: Device ID.
-10. `[VIDEO-TITLE-HERE]`: Clean video title.
-11. `[ADS-TRACKING-ID]`: Cache buster value (similar to `{cb}`).
-12. `[DEVICE-USER-AGENT]`: URL-encoded user agent.
-13. `[LIMIT-TRACKING]`: Tracking limit (0 or 1).
+2. **Fallback Mechanism**:
+   - If an optional tag URL is blank, the plugin will fall back to the default tag URL.
+   - Separate fallbacks for "kids" content are also supported.
 
-You can also use:
-- `{{ENCODED_URL}}`: Encoded content page URL.
-- `{{CACHEBUSTER}}`: Cache buster value.
-- `{{DURATION}}`: Video duration.
+---
 
-To use these placeholders, include them in your VAST URL. The plugin automatically replaces these placeholders with the corresponding values during ad requests.
+## **Ad Performance Reporting**
 
-## Ad Performance Reports
+Monitor the performance of your ads using the **Video Ad Events Report**. This report provides insights into:
+- Ad impressions.
+- Click-through rates.
+- Skipped ads.
 
-Once you have set up the plugin and started delivering ads, you can monitor ad performance using the **Video Ad Events Report**. This report provides detailed insights into how ads are performing, including data on event types and campaigns. You can find the tutorial for the report here:  
-[Video Ad Events Report Tutorial](https://github.com/WWBN/AVideo/wiki/Video-Ad-Events-Report).
+For more information, refer to the [[Video Ad Events Report Tutorial](https://github.com/WWBN/AVideo/wiki/Video-Ad-Events-Report)](https://github.com/WWBN/AVideo/wiki/Video-Ad-Events-Report).
 
-## Troubleshooting
+---
 
-If your ad provider is not delivering ads, follow these steps to troubleshoot:
+## **Additional Features**
 
-1. **Check your ad provider**:
-   - Confirm there are no restrictions or issues with your ad provider.
+1. **Exempt Paid Users**:
+   - Prevent ads from being displayed to paid users.
 
-2. **Test your configuration**:
-   - Use the following test VAST tag to ensure the plugin is working:
+2. **Live Stream Ads**:
+   - Enable pre-roll ads for live streams.
 
-   ```plaintext
-   https://vast.forjesus.tv/vast.xml
-   ```
+3. **Percentage-Based Ads**:
+   - Automatically display ads at 25%, 50%, and 75% of video progress.
 
-   This tag always returns an ad. If it works, your plugin setup is correct. If you're still not seeing ads from other providers, the problem likely lies with your provider.
+---
 
-### Using Multiple VAST Feeds to Identify Provider Issues
+## **Troubleshooting**
 
-The plugin can handle multiple VAST feeds, which helps you identify issues with specific providers. By separating each feed with a semicolon (`;`), the plugin will try loading ads from each source sequentially.
+1. **Check Ad Provider**:
+   - Ensure your ad provider does not have restrictions or configuration issues.
 
-For example:
+2. **Test with a Reliable Ad Tag**:
+   - Use this test tag to verify your setup:
+     ```plaintext
+     https://vast.forjesus.tv/vast.xml
+     ```
 
-```plaintext
-https://vast.forjesus.tv/vast.xml;https://company1.vast.xml;https://company2.vast.xml
-```
+3. **Use Multiple VAST Feeds**:
+   - Separate feeds with semicolons to ensure fallback options.
 
-In this case:
-- The **ForJesus feed** always returns an ad.
-- If the other feeds fail to deliver ads, you’ll know the issue lies with those specific ad providers, not your plugin configuration.
-
-## Conclusion
-
-The GoogleAds_IMA plugin offers flexibility and powerful customization features to help you serve video ads effectively. Whether you are using Google services or another VAST-compatible provider, this plugin gives you the tools to enhance user experience and maximize your advertising revenue on the AVideo platform.
