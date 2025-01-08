@@ -59,45 +59,57 @@ These parameters define when ads will play during a video.
 
 #### **Show AD in a Specific Time**
 
-The plugin allows you to define when ads should play during the video using the following rules:
+The plugin allows you to define when ads should play during videos or live streams. The configuration works seamlessly for both **Video On Demand (VOD)** and **live streams** using the following rules:
 
-1. **Specific moments**:
-   - Provide exact times, separated by commas (e.g., `10,60,130,190`). Ads will play at these specific moments: 10, 60, 130, and 190 seconds.
-   - **Note**: If more than 4 times are specified, ads will play only at these specific moments and will not repeat at regular intervals.
+---
 
-2. **Repeating intervals**:
-   - If the input contains 1, 2, or 3 values:
-     - For a **single value** (e.g., `60`): Ads will repeat every 60 seconds.
-     - For **two values**:
-       - Must be in one of the following formats:
-         - `0,60`: Pre-roll at 0 seconds, then every 60 seconds.
-         - `-1,60`: Post-roll at the end and every 60 seconds.
-         - `60,0`: Every 60 seconds and pre-roll at 0 seconds.
-         - `60,-1`: Every 60 seconds and post-roll at the end.
-       - **Invalid combinations** (e.g., `10,60`) are not allowed.
-     - For **three values**:
-       - Same rules as two values apply. Valid formats include:
-         - `0,60,-1`: Pre-roll at 0 seconds, post-roll at the end, and every 60 seconds.
-         - `60,0,-1`: Every 60 seconds, with both pre-roll at the start and post-roll at the end.
-         - **Invalid combinations** (e.g., `10,60,130`) are not allowed.
-       - Only one positive integer is allowed for intervals (e.g., `60` in the examples above).
+### **1. Specific Moments**
+- Provide exact times, separated by commas (e.g., `10,60,130,190`). Ads will play at these specific moments during the video or live stream:
+  - **Example**: `10,60,130,190` will play ads at 10, 60, 130, and 190 seconds.
+- **Important**: If more than 4 times are specified, ads will play only at these specific moments and will not repeat at regular intervals.
 
-   **Examples**:
-   - Input: `60`
-     - Ads will repeat every 60 seconds (e.g., 60, 120, 180...).
-   - Input: `0,60`
-     - Ads will play at 0 seconds (pre-roll) and every 60 seconds thereafter.
-   - Input: `0,60,-1`
-     - Ads will play at 0 seconds (pre-roll), every 60 seconds, and at the end of the video (post-roll).
+---
 
-3. **Special cases**:
-   - `0`: Start of the video (pre-roll ad).
-   - `-1`: End of the video (post-roll ad).
-   - Any positive number: The interval at which ads will repeat.
+### **2. Repeating Intervals**
+- For repeating ads during videos or live streams, provide 1, 2, or 3 values:
+  - **Single Value**:
+    - **Example**: `60`  
+      Ads will repeat every 60 seconds (e.g., 60, 120, 180...).
+  - **Two Values**:
+    - Valid formats specify pre-roll or post-roll combined with an interval:
+      - `0,60`: Pre-roll at 0 seconds and repeat every 60 seconds.
+      - `-1,60`: Post-roll at the end and repeat every 60 seconds.
+      - `60,0`: Repeat every 60 seconds and include a pre-roll.
+      - `60,-1`: Repeat every 60 seconds and include a post-roll.
+    - **Invalid combinations**: Custom intervals like `10,60` are not allowed.
+  - **Three Values**:
+    - Valid combinations include one positive interval with pre-roll and/or post-roll:
+      - `0,60,-1`: Pre-roll at 0 seconds, repeat every 60 seconds, and post-roll at the end.
+      - `60,0,-1`: Repeat every 60 seconds, with both pre-roll and post-roll.
+    - **Invalid combinations**: Custom intervals like `10,60,130` are not allowed.
 
-### **4. Live Stream Ads**
-- **Parameter**: `prerollLive`
-- **Description**: Enables pre-roll ads for live streams.
+---
+
+### **3. Special Cases**
+- `0`: Pre-roll at the start of the video or live stream.
+- `-1`: Post-roll at the end of the video or live stream.
+- Any positive number: Specifies the interval at which ads will repeat.
+
+---
+
+### **Examples**
+- **Input: `60`**  
+  Ads will repeat every 60 seconds (e.g., 60, 120, 180...). Works for both live streams and VOD.
+  
+- **Input: `0,60`**  
+  Ads will play at 0 seconds (pre-roll) and repeat every 60 seconds thereafter. Applies to both live and VOD content.
+  
+- **Input: `0,60,-1`**  
+  Ads will play at 0 seconds (pre-roll), repeat every 60 seconds, and include a post-roll at the end. Suitable for VOD and live streams.
+
+---
+
+This configuration ensures ads are delivered at the right times for both live streaming and on-demand videos, providing flexibility for your monetization strategy.
 
 ### **5. User Customization**
 - **Parameter**: `usersCanSetTheirOwnVideoAdsVASTURL`
