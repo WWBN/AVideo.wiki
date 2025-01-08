@@ -178,21 +178,58 @@ Monitor your ads with detailed reports on:
 - Skipped ads  
 Refer to the [Ad Performance Report Tutorial](https://github.com/WWBN/AVideo/wiki/Video-Ad-Events-Report).
 
-## Troubleshooting
+## **Troubleshooting**
 
-1. **Check your ad provider**:
-   - Ensure no restrictions or issues exist with your provider.
+If you're not seeing ads, the most common issues are:
 
-2. **Test your configuration**:
-   - Use this test VAST tag to verify setup:
-     ```plaintext
-     https://vast.forjesus.tv/vast.xml
-     ```
-   - This feed always returns an ad. If it works but other providers fail, the issue lies with those providers.
+### **1. The Ad Tag is Not Delivering Ads**
+- Sometimes, the ad tag you are using may not be providing ads, making it unclear whether the plugin is set up correctly or if the issue is with the ad provider.  
 
-3. **Using Multiple VAST Feeds**:
-   - Configure multiple feeds for fallback using semicolons (`;`). Example:
-     ```plaintext
-     https://vast.forjesus.tv/vast.xml;https://company1.vast.xml;https://company2.vast.xml
-     ```
-   - The first feed ensures ads are always delivered.
+#### **How to Test Your Setup**
+1. **Use a Reliable Test Tag**:  
+   To confirm your setup is working, use the following test ad tag:  
+   ```plaintext
+   https://vast.forjesus.tv/vast.xml
+   ```  
+   This tag will **always deliver ads**, allowing you to verify that everything is configured correctly.  
+
+   - If ads appear with this test tag, the plugin is working as expected.
+   - If ads still don’t appear, the issue is likely with your plugin configuration.
+
+2. **Check Your Ad Provider**:  
+   - If the test tag works but your own ad tag doesn’t deliver ads:
+     - Contact your ad provider.
+     - Ask them to check why their tag isn’t delivering ads.
+
+---
+
+### **2. Pay-Per-View or Subscription Plugins**
+- If you are using the **PayPerView** or **Subscription** plugins, they may block ads for users who are subscribed to one of your plans or have purchased content.  
+
+#### **How to Test This**
+1. Temporarily disable the **PayPerView** and **Subscription** plugins.
+2. Check if ads appear after disabling these plugins.  
+
+   - If ads start working, the issue is related to one of these plugins.
+   - Review the settings in these plugins to ensure they are not blocking ads for your account.
+
+---
+
+### **3. Using Multiple Ad Tags**
+You can add multiple ad tags to ensure ads are always delivered. The plugin will try each tag in order until one works.  
+**Example**:  
+```plaintext
+https://vast.forjesus.tv/vast.xml;https://company1.vast.xml;https://company2.vast.xml
+```  
+In this case:
+- The first tag (`https://vast.forjesus.tv/vast.xml`) ensures ads are delivered if other tags fail.
+
+---
+
+### **Summary**
+1. **Test with the reliable tag**:  
+   Use `https://vast.forjesus.tv/vast.xml` to ensure the plugin is working.  
+2. **Check other plugins**:  
+   Temporarily disable the **PayPerView** or **Subscription** plugins to confirm they’re not blocking ads.  
+3. **Contact your ad provider**:  
+   If the test tag works but your own tag doesn’t, reach out to the provider to resolve the issue.  
