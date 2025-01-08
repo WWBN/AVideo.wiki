@@ -46,7 +46,7 @@ If you prefer to convert videos yourself:
 
 📖 [[Learn more about enabling MP3 downloads](https://github.com/WWBN/AVideo/wiki/How-to-Enable-MP3-Download-on-AVideo)](https://github.com/WWBN/AVideo/wiki/How-to-Enable-MP3-Download-on-AVideo).
 
-#### ⚙️ **How to Convert Manually**
+#### ⚙️ **How to Convert All Videos Manually**
 1. Open your terminal and navigate to:
    ```bash
    cd /var/www/html/AVideo/install
@@ -56,6 +56,29 @@ If you prefer to convert videos yourself:
    php getMp3FromAll.php
    ```
    - Converts videos to MP3 only if the MP3 doesn’t already exist.
+
+#### ⚙️ **How to Convert a Specific Video**
+To convert a specific video to MP3:
+1. Run this command:
+   ```bash
+   php getMp3FromVideo.php
+   ```
+2. Follow the prompts:
+   - Enter the video ID to specify the video.
+   - If the MP3 already exists, the script will ask if you want to delete it and retry.
+3. Example interaction:
+   ```bash
+   cd /var/www/html/AVideo/install
+   php getMp3FromVideo.php
+   Enter the video ID: 123
+   MP3 file already exists at: /path/to/mp3/file.mp3
+   Do you want to remove and try again? (y/n): y
+   Conversion successful!
+   Execution Steps:
+   - Step 1
+   - Step 2
+   MP3 Duration: 3:15
+   ```
 
 #### 🔍 **Check for MP3 Errors**
 If an MP3 file’s length doesn’t match the video’s:
@@ -99,3 +122,4 @@ If an MP3 file’s length doesn’t match the video’s:
 ### 📂 **Additional Resources**
 - 📥 [[Enable Video Download](https://github.com/WWBN/AVideo/wiki/Enable-Video-Download)](https://github.com/WWBN/AVideo/wiki/Enable-Video-Download).
 - 🎧 [[Enable MP3 Download](https://github.com/WWBN/AVideo/wiki/How-to-Enable-MP3-Download-on-AVideo)](https://github.com/WWBN/AVideo/wiki/How-to-Enable-MP3-Download-on-AVideo).
+
