@@ -13,7 +13,7 @@ This guide explains how to enable and use features like converting videos to MP4
 2. Look for the option **`autoConvertToMp4`**.
 3. Check the box to activate this feature.
 
-📖 [[Learn more about the VideoHLS Plugin](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin)](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin).
+📖 [Learn more about the VideoHLS Plugin](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin).
 
 #### ⚙️ **How to Convert Manually**
 If you prefer to convert videos yourself:
@@ -44,7 +44,7 @@ If you prefer to convert videos yourself:
 2. Locate the **`autoConvertVideosToMP3`** option.
 3. Check the box to enable it.
 
-📖 [[Learn more about enabling MP3 downloads](https://github.com/WWBN/AVideo/wiki/How-to-Enable-MP3-Download-on-AVideo)](https://github.com/WWBN/AVideo/wiki/How-to-Enable-MP3-Download-on-AVideo).
+📖 [Learn more about enabling MP3 downloads](https://github.com/WWBN/AVideo/wiki/How-to-Enable-MP3-Download-on-AVideo).
 
 #### ⚙️ **How to Convert All Videos Manually**
 1. Open your terminal and navigate to:
@@ -96,14 +96,14 @@ If an MP3 file’s length doesn’t match the video’s:
 - **Easier Downloads**: Enables users to download HLS videos as MP4.
 - **Offline Viewing**: Watch videos anywhere, even without internet access.
 
-📖 [[Learn more about offline viewing](https://github.com/WWBN/AVideo/wiki/VideoOffline-Plugin)](https://github.com/WWBN/AVideo/wiki/VideoOffline-Plugin).
+📖 [Learn more about offline viewing](https://github.com/WWBN/AVideo/wiki/VideoOffline-Plugin).
 
 #### 🎵 **Video to MP3 Conversion**:
 - **Listen Anywhere**: Perfect for podcasts, audiobooks, or lectures.
 - **Screen Locked Listening**: Save battery on mobile devices.
 - **Car-Friendly**: Connect to your car’s audio system for hands-free listening.
 
-📖 [[Learn more about the mobile app](https://github.com/WWBN/AVideo/wiki/YPT-Media-Mobile-app)](https://github.com/WWBN/AVideo/wiki/YPT-Media-Mobile-app).
+📖 [Learn more about the mobile app](https://github.com/WWBN/AVideo/wiki/YPT-Media-Mobile-app).
 
 ---
 
@@ -120,6 +120,6 @@ If an MP3 file’s length doesn’t match the video’s:
 ---
 
 ### 📂 **Additional Resources**
-- 📥 [[Enable Video Download](https://github.com/WWBN/AVideo/wiki/Enable-Video-Download)](https://github.com/WWBN/AVideo/wiki/Enable-Video-Download).
-- 🎧 [[Enable MP3 Download](https://github.com/WWBN/AVideo/wiki/How-to-Enable-MP3-Download-on-AVideo)](https://github.com/WWBN/AVideo/wiki/How-to-Enable-MP3-Download-on-AVideo).
+- 📥 [Enable Video Download](https://github.com/WWBN/AVideo/wiki/Enable-Video-Download).
+- 🎧 [Enable MP3 Download](https://github.com/WWBN/AVideo/wiki/How-to-Enable-MP3-Download-on-AVideo).
 
