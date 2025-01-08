@@ -16,6 +16,44 @@ The **GoogleAds_IMA** plugin provides integration with the **Google IMA SDK**, e
 
 The plugin works with any **VAST-compliant ad server**. You can explore various ad providers if you're not using Google. Here’s a useful [list of ad server companies](https://www.adglare.com/top-ad-server-list) to consider.
 
+## Show AD in a Specific Time
+
+The plugin allows you to define when ads should play during the video using the following rules:
+
+1. **Specific moments**:
+   - Provide exact times, separated by commas (e.g., `10,60,130,190`). Ads will play at these specific moments: 10, 60, 130, and 190 seconds.
+   - **Note**: If more than 4 times are specified, ads will play only at these specific moments and will not repeat at regular intervals.
+
+2. **Repeating intervals**:
+   - If the input contains 1, 2, or 3 values:
+     - For a **single value** (e.g., `60`): Ads will repeat every 60 seconds.
+     - For **two values**:
+       - Must be in one of the following formats:
+         - `0,60`: Pre-roll at 0 seconds, then every 60 seconds.
+         - `-1,60`: Post-roll at the end and every 60 seconds.
+         - `60,0`: Every 60 seconds and pre-roll at 0 seconds.
+         - `60,-1`: Every 60 seconds and post-roll at the end.
+       - **Invalid combinations** (e.g., `10,60`) are not allowed.
+     - For **three values**:
+       - Same rules as two values apply. Valid formats include:
+         - `0,60,-1`: Pre-roll at 0 seconds, post-roll at the end, and every 60 seconds.
+         - `60,0,-1`: Every 60 seconds, with both pre-roll at the start and post-roll at the end.
+         - **Invalid combinations** (e.g., `10,60,130`) are not allowed.
+       - Only one positive integer is allowed for intervals (e.g., `60` in the examples above).
+
+   **Examples**:
+   - Input: `60`
+     - Ads will repeat every 60 seconds (e.g., 60, 120, 180...).
+   - Input: `0,60`
+     - Ads will play at 0 seconds (pre-roll) and every 60 seconds thereafter.
+   - Input: `0,60,-1`
+     - Ads will play at 0 seconds (pre-roll), every 60 seconds, and at the end of the video (post-roll).
+
+3. **Special cases**:
+   - `0`: Start of the video (pre-roll ad).
+   - `-1`: End of the video (post-roll ad).
+   - Any positive number: The interval at which ads will repeat.
+
 ## User Customization
 
 The plugin allows for user customization, enabling users to set their own VAST URLs. This feature is particularly useful for publishers, as it gives them the flexibility to use custom ad URLs that align with their specific advertising goals.
