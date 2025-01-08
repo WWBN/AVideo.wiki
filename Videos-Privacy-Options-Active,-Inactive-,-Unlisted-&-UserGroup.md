@@ -1,34 +1,62 @@
+1. **_Active_ Videos**  
+   Active videos are accessible to anyone.  
 
-1- _Active_ videos anyone can watch.
+2. **_Inactive_ Videos**  
+   Inactive videos completely disable the video page. These videos are not visible to users and cannot be accessed.  
 
-2- _Inactive_ video will COMPLETELY disable the video page.
+3. **_Unlisted_ Videos**  
+   Unlisted videos function similarly to the unlisted option on YouTube. Anyone with the link can watch the video.  
+   **3.1 How to Protect Unlisted Videos?**  
+   Set a password to protect the video.  
 
-3- _Unlisted_, is like the unlisted option ( on youtube ), anyone with the link can watch it.
+   ![Unlisted Password](https://user-images.githubusercontent.com/18009293/99549342-4daec800-2998-11eb-8023-0e95f2e33262.png)  
 
-3.1- How to protect it then? _Set a password_ 
+4. **Hiding Videos from Front Pages**  
+   To hide videos from the front pages and all pages, configure the **Gallery Plugin**. This action hides videos marked as _UserGroup_, _Private_, or _Unlisted_ and excludes them from the sitemap.  
 
-![image](https://user-images.githubusercontent.com/18009293/99549342-4daec800-2998-11eb-8023-0e95f2e33262.png)
+   - **Gallery Plugin Configuration:**  
+     ![Gallery Plugin](https://user-images.githubusercontent.com/52116577/102792046-964f0c00-43b0-11eb-8511-ff902d32314c.png)  
 
-4- How do you hide it from the front pages and all pages? On plugin theme ( gallery in my case, yours probably too ).
-This will hide all videos in _UserGroup_ / _Private_ / _Unlisted_. Also will not be generated on the sitemap if you indicate it!
+   - **CustomizeAdvanced Plugin Configuration:**  
+     ![CustomizeAdvanced Plugin](https://user-images.githubusercontent.com/52116577/102792247-eb8b1d80-43b0-11eb-865c-8c3435773316.png)  
 
-_**Gallery Plugin:**_ 
+5. **_UserGroup_ Restriction**  
+   Videos restricted to specific UserGroups require the user to be logged in and belong to the appropriate UserGroup. If a user does not belong to the required group, they cannot watch the video, even if they have the link.  
 
-![image](https://user-images.githubusercontent.com/52116577/102792046-964f0c00-43b0-11eb-8511-ff902d32314c.png)
+   For more information on creating non-public videos and using UserGroups, refer to:  
+   [[Create Non-Public Videos and Deal with User Groups](https://github.com/WWBN/AVideo/wiki/Create-non-public-videos-and-deal-with-user-groups)](https://github.com/WWBN/AVideo/wiki/Create-non-public-videos-and-deal-with-user-groups)  
 
+6. **Pay-Per-View Options**  
+   - **PayPerView for Live Streams:**  
+     [[PayPerView Live Plugin](https://github.com/WWBN/AVideo/wiki/PayPerView-Live-Plugin)](https://github.com/WWBN/AVideo/wiki/PayPerView-Live-Plugin)  
+   - **PayPerView for Videos:**  
+     [[PayPerView Plugin](https://github.com/WWBN/AVideo/wiki/PayPerView-Plugin)](https://github.com/WWBN/AVideo/wiki/PayPerView-Plugin)  
 
-_**CustomizeAdvanced Plugin:**_ 
+---
 
-![image](https://user-images.githubusercontent.com/52116577/102792247-eb8b1d80-43b0-11eb-865c-8c3435773316.png)
+### Using the Command-Line Tool to Check Video Access
 
-5- _UserGroup_. This is the most common usage to restrict a video. If the user is not logged in with the account belonging to that UserGroup can NOT watch the video, even if it has a link.
+You can use the command-line tool to check if a specific user can watch a particular video.  
 
-Please read this for more information https://github.com/WWBN/AVideo/wiki/Create-non-public-videos-and-deal-with-user-groups
+**Steps to Run the Script:**
+1. Navigate to the installation directory:
+   ```bash
+   cd /var/www/html/AVideo/install
+   ```
+2. Run the `canWatchVideo.php` script:
+   ```bash
+   php canWatchVideo.php
+   ```
 
-More option? Please check 
+**Example Output:**
+```bash
+root@a613eba988a8:/var/www/html/AVideo/install# php canWatchVideo.php
+Enter the User ID: 2
+Enter the Video ID: 920
 
-**PayPerView ( for live-stream )** : https://github.com/WWBN/AVideo/wiki/PayPerView-Live-Plugin
+Can User ID 2 watch Video ID 920?
+Yes
+Reason: User is allowed by plugin to watch the video: No plugins approved or disapprove access for user 2 to video 920
+```
 
-**PayPerView ( for videos ) :** https://github.com/WWBN/AVideo/wiki/PayPerView-Plugin
-
-Hope you have everything clear now!
+This script evaluates if a user can watch a video and provides a detailed reason for approval or denial. Use it to troubleshoot and validate video access restrictions effectively.
