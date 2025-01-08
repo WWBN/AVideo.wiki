@@ -1,9 +1,3 @@
-Here’s the corrected version with appropriate heading levels for clarity:
-
----
-
-# **GoogleAds_IMA Plugin Documentation**
-
 The **GoogleAds_IMA** plugin integrates with the **Google IMA SDK**, supporting **VAST 3.0** and **VPAID 2 JS** standards. Despite its name, the plugin is **not limited to Google Ads services**. It works with any VAST-compliant ad server, offering powerful customization and control over video ad placement.
 
 ---
