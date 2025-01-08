@@ -1,25 +1,34 @@
+Here’s the corrected version with appropriate heading levels for clarity:
+
+---
+
+# **GoogleAds_IMA Plugin Documentation**
+
 The **GoogleAds_IMA** plugin integrates with the **Google IMA SDK**, supporting **VAST 3.0** and **VPAID 2 JS** standards. Despite its name, the plugin is **not limited to Google Ads services**. It works with any VAST-compliant ad server, offering powerful customization and control over video ad placement.
 
-## Configuration and Usage
+---
 
-1. **Apply for an AdSense account or another VAST-compatible service**:
+## **Configuration and Usage**
+
+### **1. Apply for an AdSense account or another VAST-compatible service**
    - Follow the service's approval process.
    - Upon approval, you will receive a publisher ID for live video ads.
 
-2. **Remove testing parameters**:
+### **2. Remove testing parameters**
    - Ensure all instances of `adtest=on` are removed for ads to function in a live environment.
 
-3. **Refer to Google AdSense if needed**:
+### **3. Refer to Google AdSense if needed**
    - For help with the AdSense setup process, refer to their tutorial [here](https://support.google.com/adsense/answer/1705823).
 
-## Working Beyond Google
+---
+
+## **Working Beyond Google**
 
 The plugin is compatible with any **VAST-compliant ad server**. If you’re not using Google Ads, consider exploring other providers. A useful [list of ad server companies](https://www.adglare.com/top-ad-server-list) is available for reference.
 
+---
 
 ## **Configuration Parameters**
-
-Below are the parameters available for configuring the plugin, their purpose, and how they work.
 
 ### **1. Ad Tag URLs**
 - **Parameter**: `adTagUrl`
@@ -32,13 +41,16 @@ Below are the parameters available for configuring the plugin, their purpose, an
 - **Description**: Used for videos marked as "made for kids."
 - **Configuration**: Provide a separate URL tailored for kid-safe ads.
 
+---
+
 ### **2. Pre-Roll Ads**
 - **Parameter**: `preAdTagUrl`
 - **Description**: This URL is used specifically for pre-roll ads, which play before the video starts.
 - **Configuration**: Add a dedicated pre-roll tag if required.
 
+---
+
 ### **3. Ad Timing Settings**
-These parameters define when ads will play during a video.
 
 #### **Ad Timing Options**
 - **Start**:
@@ -63,14 +75,14 @@ The plugin allows you to define when ads should play during videos or live strea
 
 ---
 
-### **1. Specific Moments**
+##### **1. Specific Moments**
 - Provide exact times, separated by commas (e.g., `10,60,130,190`). Ads will play at these specific moments during the video or live stream:
   - **Example**: `10,60,130,190` will play ads at 10, 60, 130, and 190 seconds.
 - **Important**: If more than 4 times are specified, ads will play only at these specific moments and will not repeat at regular intervals.
 
 ---
 
-### **2. Repeating Intervals**
+##### **2. Repeating Intervals**
 - For repeating ads during videos or live streams, provide 1, 2, or 3 values:
   - **Single Value**:
     - **Example**: `60`  
@@ -90,14 +102,14 @@ The plugin allows you to define when ads should play during videos or live strea
 
 ---
 
-### **3. Special Cases**
+##### **3. Special Cases**
 - `0`: Pre-roll at the start of the video or live stream.
 - `-1`: Post-roll at the end of the video or live stream.
 - Any positive number: Specifies the interval at which ads will repeat.
 
 ---
 
-### **Examples**
+##### **Examples**
 - **Input: `60`**  
   Ads will repeat every 60 seconds (e.g., 60, 120, 180...). Works for both live streams and VOD.
   
@@ -109,32 +121,29 @@ The plugin allows you to define when ads should play during videos or live strea
 
 ---
 
-This configuration ensures ads are delivered at the right times for both live streaming and on-demand videos, providing flexibility for your monetization strategy.
-
-### **5. User Customization**
+### **4. User Customization**
 - **Parameter**: `usersCanSetTheirOwnVideoAdsVASTURL`
 - **Description**: Allows users to provide their own VAST URLs for video ads.  
 - **How to Use**: Users can set their VAST URL in the **"My Account"** page.
 
-### **6. Paid User Exemption**
+---
+
+### **5. Paid User Exemption**
 - **Parameter**: `doNotShowAdsForPaidUsers`
 - **Description**: Prevents ads from being shown to paid users.  
 - **How to Use**: Works with plugins like:
   - [PayPalYPT Plugin](https://github.com/WWBN/AVideo/wiki/PayPalYPT-Plugin)
   - [Subscription Plugin](https://github.com/WWBN/AVideo/wiki/Subscription-Plugin)
 
-### **7. Optional Ad Tags**
+---
+
+### **6. Optional Ad Tags**
 - **Parameters**: `optionalAdTagUrl1`, `optionalAdTagUrl2`, ..., `optionalAdTagUrl10`
 - **Description**: These advanced parameters allow different VAST tags for different apps.
 - **Use Case**: Only useful for building custom apps with specific ad configurations.  
   - **Note**: These tags are not typically used for the website.
 
-#### **Dynamic Timing for Optional Tags**
-- **Parameter**: `timeIntervalInSeconds_1`, `timeIntervalInSeconds_2`, ..., `timeIntervalInSeconds_10`
-- **Description**: Define unique intervals for each optional ad tag.
-- **Example**:
-  - `timeIntervalInSeconds_1`: `10,60,130`  
-  - Ads for `optionalAdTagUrl1` will play at these times.
+---
 
 ## **How These Parameters Are Updated**
 
