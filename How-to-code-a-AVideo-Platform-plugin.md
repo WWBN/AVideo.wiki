@@ -98,7 +98,7 @@ You can view all available events in the `Plugin.abstract.php` file here: [Plugi
          error_log("A new video was created with ID: {$videos_id}");
      }
      ```
-   - [[See full example here](https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plugin/AD_Server/AD_Server.php#L165-L170)](https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plugin/AD_Server/AD_Server.php#L165-L170).
+   - [See full example here](https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plugin/AD_Server/AD_Server.php#L165-L170)
 
 2. **onUploadIsDone**
    - Triggered when a direct upload (e.g., MP4 or MP3) finishes.
@@ -108,7 +108,7 @@ You can view all available events in the `Plugin.abstract.php` file here: [Plugi
          error_log("Direct upload completed for video ID: {$videos_id}");
      }
      ```
-   - [[See full example here](https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plugin/CDN/CDN.php#L255-L258)](https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plugin/CDN/CDN.php#L255-L258).
+   - [See full example here](https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plugin/CDN/CDN.php#L255-L258)
 
 3. **onEncoderNotifyIsDone**
    - Triggered when the encoder finishes its work.
@@ -118,7 +118,7 @@ You can view all available events in the `Plugin.abstract.php` file here: [Plugi
          error_log("Encoding process completed for video ID: {$videos_id}");
      }
      ```
-   - [[See full example here](https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plugin/CDN/CDN.php#L250-L253)](https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plugin/CDN/CDN.php#L250-L253).
+   - [See full example here](https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plugin/CDN/CDN.php#L250-L253)
 
 ---
 
