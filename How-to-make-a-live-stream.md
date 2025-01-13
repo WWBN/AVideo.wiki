@@ -7,8 +7,34 @@ In this wiki, we will guide you on how to livestream from our platform. We will 
 | Method                | Encoding Location | CPU Impact on Server | Pros                                         | Cons                                           | Learn More |
 |-----------------------|-------------------|-----------------------|---------------------------------------------|-----------------------------------------------|------------|
 | **Browser**           | Server           | Medium               | Easy to set up, no software needed          | Medium server resource usage                    | [Go to Browser-Based Method](#livestreaming-from-your-browser) |
-| **PC (e.g., OBS)**    | PC               | Low                  | Advanced features, low server load          | Requires software setup and more technical knowledge | [Go to PC Method](#from-pc) |
 | **Mobile (YPT Media)**| Mobile Device    | Low                  | Highly portable, no server impact, easy to use | Requires a compatible mobile device          | [Go to Mobile Method](#stream-from-your-mobile-device-with-ypt-media-live) |
+| **PC (e.g., OBS)**    | PC               | Low                  | Advanced features, low server load          | Requires software setup and more technical knowledge | [Go to PC Method](#from-pc) |
+
+---
+
+# Livestreaming From Your Browser
+
+The simplest way to broadcast live is directly from your browser. To do this, you’ll need to enable the **[WebRTC plugin](https://github.com/WWBN/AVideo/wiki/WebRTC-plugin)** in your AVideo platform. Once enabled, you can start a livestream with a single click without needing to copy any stream keys or install additional software.
+
+![chrome-capture-2025-0-13 (3)](https://github.com/user-attachments/assets/0a49aaf5-8ebf-4f7b-8105-52b0dbeae9d6)
+
+### Why Choose Browser-Based Livestreaming?
+
+- **Ease of Use**: No software installation required—just enable the WebRTC plugin.
+- **Quick Start**: Log in, click, and go live instantly.
+- **High CPU Impact on Server**: Since the browser offloads encoding to the server, this method requires a powerful server to handle the livestream.
+- **No Parameters Needed**: With the browser-based method, you don’t have to worry about setting up stream keys or URLs.
+
+### Pros and Cons
+
+**Pros:**
+- No installation or advanced setup needed
+- Works directly in the browser
+- Suitable for quick and simple livestreams
+
+**Cons:**
+- High CPU usage on the server
+- Limited advanced features compared to PC-based solutions
 
 ---
 
@@ -39,32 +65,6 @@ To purchase the **white-label version** of YPT Media Live, visit the **[marketpl
 **Cons:**
 - Requires a compatible mobile device
 - Limited customization compared to PC-based solutions
-
----
-
-# Livestreaming From Your Browser
-
-The simplest way to broadcast live is directly from your browser. To do this, you’ll need to enable the **[WebRTC plugin](https://github.com/WWBN/AVideo/wiki/WebRTC-plugin)** in your AVideo platform. Once enabled, you can start a livestream with a single click without needing to copy any stream keys or install additional software.
-
-![chrome-capture-2025-0-13 (3)](https://github.com/user-attachments/assets/0a49aaf5-8ebf-4f7b-8105-52b0dbeae9d6)
-
-### Why Choose Browser-Based Livestreaming?
-
-- **Ease of Use**: No software installation required—just enable the WebRTC plugin.
-- **Quick Start**: Log in, click, and go live instantly.
-- **High CPU Impact on Server**: Since the browser offloads encoding to the server, this method requires a powerful server to handle the livestream.
-- **No Parameters Needed**: With the browser-based method, you don’t have to worry about setting up stream keys or URLs.
-
-### Pros and Cons
-
-**Pros:**
-- No installation or advanced setup needed
-- Works directly in the browser
-- Suitable for quick and simple livestreams
-
-**Cons:**
-- High CPU usage on the server
-- Limited advanced features compared to PC-based solutions
 
 ---
 
