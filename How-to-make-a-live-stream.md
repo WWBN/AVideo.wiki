@@ -1,10 +1,16 @@
-# Comparison of CPU Costs for Each Method
+# Livestreaming Guide: Choose the Best Method for You
 
-| Method                | Encoding Location | CPU Impact on Server | Ideal For                                |
-|-----------------------|-------------------|-----------------------|------------------------------------------|
-| **Browser**           | Server           | Medium               | Quick and easy setup, minimal hardware   |
-| **PC (e.g., OBS)**    | PC               | Low                  | Advanced users needing more control      |
-| **Mobile (YPT Media)**| Mobile Device    | Low                  | On-the-go streaming with portability     |
+In this wiki, we will guide you on how to livestream from our platform. We will show you **three different methods**, each with its own pros and cons. By understanding these methods, you can choose the one that best fits your needs.
+
+---
+
+# Overview: Comparison of CPU Costs for Each Method
+
+| Method                | Encoding Location | CPU Impact on Server | Pros                                         | Cons                                           | Learn More |
+|-----------------------|-------------------|-----------------------|---------------------------------------------|-----------------------------------------------|------------|
+| **Browser**           | Server           | Medium               | Easy to set up, no software needed          | Medium server resource usage                    | [Go to Browser-Based Method](#livestreaming-from-your-browser) |
+| **PC (e.g., OBS)**    | PC               | Low                  | Advanced features, low server load          | Requires software setup and more technical knowledge | [Go to PC Method](#from-pc) |
+| **Mobile (YPT Media)**| Mobile Device    | Low                  | Highly portable, no server impact, easy to use | Requires a compatible mobile device          | [Go to Mobile Method](#stream-from-your-mobile-device-with-ypt-media-live) |
 
 ---
 
@@ -25,15 +31,16 @@ To purchase the **white-label version** of YPT Media Live, visit the **[marketpl
 - **User-Friendly Interface**: Log in, tap the camera button, and go live instantly—no need for copying stream keys or URLs.
 - **On-the-Go Streaming**: Ideal for content creators who need high-quality mobile streaming capabilities anywhere.
 
----
+### Pros and Cons
 
-### Why Choose YPT Media Live?
+**Pros:**
+- Portable and user-friendly
+- No server CPU load
+- No need for stream keys or URL setup
 
-With **YPT Media Live**, you can enjoy a convenient and high-performance mobile streaming experience. Whether you’re a content creator, business owner, or platform administrator, this app’s white-label version helps you stand out by offering premium, branded streaming solutions.
-
-- **Mobile Advantage**: Perfect for creators who prioritize mobility and ease of use.
-- **Low CPU Impact on Server**: Streaming from mobile means the processing happens on the device, reducing the load on your server.
-- **No Parameters Needed**: You don’t have to worry about stream keys or server URLs—just log in and go live!
+**Cons:**
+- Requires a compatible mobile device
+- Limited customization compared to PC-based solutions
 
 ---
 
@@ -49,6 +56,17 @@ The simplest way to broadcast live is directly from your browser. To do this, yo
 - **Quick Start**: Log in, click, and go live instantly.
 - **High CPU Impact on Server**: Since the browser offloads encoding to the server, this method requires a powerful server to handle the livestream.
 - **No Parameters Needed**: With the browser-based method, you don’t have to worry about setting up stream keys or URLs.
+
+### Pros and Cons
+
+**Pros:**
+- No installation or advanced setup needed
+- Works directly in the browser
+- Suitable for quick and simple livestreams
+
+**Cons:**
+- High CPU usage on the server
+- Limited advanced features compared to PC-based solutions
 
 ---
 
@@ -69,6 +87,17 @@ To livestream using third-party software like OBS, you’ll need to provide the 
 ![image](https://github.com/user-attachments/assets/5b03ea50-c904-429b-b4fc-a16c7c390607)
 
 Note: Changing your password will also update the **Server URL**, so ensure you update the streaming app settings accordingly.
+
+### Pros and Cons
+
+**Pros:**
+- Advanced customization options
+- Low server CPU usage
+- Supports multiple layouts and transitions
+
+**Cons:**
+- Requires software installation
+- Steeper learning curve for beginners
 
 ---
 
@@ -110,7 +139,7 @@ To enable livestreaming for your users, follow these steps:
 1. Go to the **User Management Panel**.
 2. Edit the user and enable live streaming permissions.
 
-![image](https://user-images.githubusercontent.com/18009293/191079740-e5bc9289-64da-4fa0-8d17-3130e385ef82.png)
+![image](https://user-images.githubusercontent.com/18009293/191079740-e5bc9289-64da-4f7b-8d17-3130e385ef82.png)
 
 To grant live streaming permissions to all new users automatically, use the **customizeUser plugin**:
 
