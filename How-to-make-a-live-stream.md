@@ -3,7 +3,7 @@ To broadcast live to your AVideo Platform, you’ll need an app or use the easie
 AVideo also supports RTMP Publisher tools for more advanced users. These tools are sometimes called “live streaming video encoders” or “live video tools.”
 
 
-# Livestreaming From Your Browser (The Easiest Way)
+# Livestreaming From Your Browser
 
 The simplest way to broadcast live is directly from your browser. To do this, you’ll need to enable the [[WebRTC plugin](https://github.com/WWBN/AVideo/wiki/WebRTC-plugin)](https://github.com/WWBN/AVideo/wiki/WebRTC-plugin) in your AVideo platform. Once enabled, you can start a livestream with a single click without needing to copy any stream keys or install additional software. This method is perfect for anyone looking for a quick and easy way to go live.
 
