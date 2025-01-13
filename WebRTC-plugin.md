@@ -57,12 +57,16 @@ You can find the live streaming options in two places:
 1. **"Go Live" Menu**:
    - Look for an item called **"Go Live"** with a camera icon in the top menu. It is located alongside other options like "Encoder," "Upload," and "Meet."
 
+![image](https://github.com/user-attachments/assets/6712b1b8-b280-41f6-b9f3-bfe1abce47be)
+
 2. **Live Configuration Page**:
    - When you visit your live configuration page, you will see two options:
      1. **Live Stream with Software**:
         - This option provides your streaming credentials. Use these credentials with software like OBS to start your live stream.
      2. **Live Stream with Webcam**:
         - This option allows you to go live directly from your webcam. When you click on it, your webcam will open automatically, and you can start streaming immediately.
+
+![chrome-capture-2025-0-13 (3)](https://github.com/user-attachments/assets/0a49aaf5-8ebf-4f7b-8105-52b0dbeae9d6)
 
 Both options are designed to make live streaming simple. You can start a live stream with a single click, without needing to copy or paste any information.
 
@@ -73,6 +77,8 @@ If something doesn't seem to be working, you can check the server status:
 1. In the WebRTC plugin settings, click the **Server Status** button.
 2. You will see detailed information about the server, including its current status and any errors.
 3. If you need further help, check the **Log Section** on the Server Status page.
+
+![image](https://github.com/user-attachments/assets/e84d6b4c-b547-4117-b71b-907bce5d0a5f)
 
 ### Common Issues
 
