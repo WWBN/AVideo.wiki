@@ -1,4 +1,4 @@
-In this wiki, we will guide you on how to livestream from our platform. We will show you **three different methods**, each with its own pros and cons. By understanding these methods, you can choose the one that best fits your needs.
+In this wiki, we will guide you on how to livestream from our platform. We will show you three different methods, each with its own pros and cons. You can choose the method that best fits your needs, or even use multiple methods depending on your requirements. Whether you prefer streaming from your browser, PC, or mobile device, our platform offers flexibility to suit your workflow.
 
 ---
 
