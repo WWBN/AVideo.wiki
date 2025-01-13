@@ -86,102 +86,58 @@ To create event-based functionality, you need to add a function to your plugin c
 
 You can view all available events in the `Plugin.abstract.php` file here: [Plugin.abstract.php](https://github.com/WWBN/AVideo/blob/master/plugin/Plugin.abstract.php).
 
-#### List of Available Events
+---
 
-1. **onEncoderNotifyIsDone**: Triggered when the encoder finishes its work.
-   ```php
-   public function onEncoderNotifyIsDone($videos_id) {
-       return false;
-   }
-   ```
+### List of Available Events and Examples
 
-https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plugin/CDN/CDN.php#L250-L253
+1. **afterNewVideo**
+   - Triggered after any new video, audio, article, etc., is created.
+   - Example:
+     ```php
+     public function afterNewVideo($videos_id) {
+         error_log("A new video was created with ID: {$videos_id}");
+     }
+     ```
+   - [[See full example here](https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plugin/AD_Server/AD_Server.php#L165-L170)](https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plugin/AD_Server/AD_Server.php#L165-L170).
 
-2. **onEncoderReceiveImage**: Triggered when the encoder receives an image.
-   ```php
-   public function onEncoderReceiveImage($videos_id) {
-       return false;
-   }
-   ```
+2. **onUploadIsDone**
+   - Triggered when a direct upload (e.g., MP4 or MP3) finishes.
+   - Example:
+     ```php
+     public function onUploadIsDone($videos_id) {
+         error_log("Direct upload completed for video ID: {$videos_id}");
+     }
+     ```
+   - [[See full example here](https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plugin/CDN/CDN.php#L255-L258)](https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plugin/CDN/CDN.php#L255-L258).
 
-3. **onUploadIsDone**: Triggered when a direct upload (e.g., MP4 or MP3) finishes.
-   ```php
-   public function onUploadIsDone($videos_id) {
-       return false;
-   }
-   ```
+3. **onEncoderNotifyIsDone**
+   - Triggered when the encoder finishes its work.
+   - Example:
+     ```php
+     public function onEncoderNotifyIsDone($videos_id) {
+         error_log("Encoding process completed for video ID: {$videos_id}");
+     }
+     ```
+   - [[See full example here](https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plugin/CDN/CDN.php#L250-L253)](https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plugin/CDN/CDN.php#L250-L253).
 
-https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plugin/CDN/CDN.php#L255-L258
+---
 
-4. **onReceiveFile**: Triggered when a file is received by the platform.
-   ```php
-   public function onReceiveFile($videos_id) {
-       return false;
-   }
-   ```
+### Additional Events
 
-5. **afterNewVideo**: Triggered after any new video, audio, article, etc., is created.
-   ```php
-   public function afterNewVideo($videos_id) {
-       return false;
-   }
-   ```
+Here are other events available for use in your plugin:
 
-6. **onNewVideo**: Triggered when a new video is created.
-   ```php
-   public function onNewVideo($videos_id) {
-       return false;
-   }
-   ```
+- **onEncoderReceiveImage**
+- **onReceiveFile**
+- **onNewVideo**
+- **onUpdateVideo**
+- **onDeleteVideo**
+- **onVideoLikeDislike**
+- **onNewSubscription**
+- **afterDonation**
+- **afterNewComment**
+- **afterNewResponse**
 
-7. **onUpdateVideo**: Triggered when a video is updated.
-   ```php
-   public function onUpdateVideo($videos_id) {
-       return false;
-   }
-   ```
-
-8. **onDeleteVideo**: Triggered when a video is deleted.
-   ```php
-   public function onDeleteVideo($videos_id) {
-       return false;
-   }
-   ```
-
-9. **onVideoLikeDislike**: Triggered when a user likes or dislikes a video.
-   ```php
-   public function onVideoLikeDislike($videos_id, $users_id, $isLike) {
-       return false;
-   }
-   ```
-
-10. **onNewSubscription**: Triggered when a new subscription is created.
-   ```php
-   public function onNewSubscription($users_id, $subscriber_users_id) {
-       return false;
-   }
-   ```
-
-11. **afterDonation**: Triggered after a donation is made.
-   ```php
-   public function afterDonation($from_users_id, $how_much, $videos_id, $users_id, $extraParameters) {
-       return false;
-   }
-   ```
-
-12. **afterNewComment**: Triggered after a new comment is added.
-   ```php
-   public function afterNewComment($comments_id) {
-       return false;
-   }
-   ```
-
-13. **afterNewResponse**: Triggered after a response to a comment is added.
-   ```php
-   public function afterNewResponse($comments_id) {
-       return false;
-   }
-   ```
+Each event can be used by defining a function in your plugin that matches the exact signature in the `Plugin.abstract.php`.
 
 ---
 
@@ -189,18 +145,7 @@ https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plu
 
 - **Plugin Must Be Enabled**: Event functions are only called when the plugin is enabled. If the plugin is disabled, the events will not trigger.
 - **Function Signatures Must Match**: Ensure the function signature matches exactly as defined in `Plugin.abstract.php`.
-- **Use Logs for Debugging**: You can use `error_log` or similar methods to debug and verify that your event functions are working as expected.
+- **Use Logs for Debugging**: Use `error_log` or similar methods to debug and verify that your event functions are working as expected.
 
-#### Example of Adding an Event Function
+---
 
-Here’s an example of how to implement the `afterNewVideo` event in your plugin:
-```php
-class SamplePlugin extends PluginAbstract {
-    public function afterNewVideo($videos_id) {
-        error_log("A new video was created with ID: {$videos_id}");
-        // Add your custom logic here
-    }
-}
-```
-
-https://github.com/WWBN/AVideo/blob/4956c5f15b19617eafafaa02834d864300ae42de/plugin/AD_Server/AD_Server.php#L165-L170
