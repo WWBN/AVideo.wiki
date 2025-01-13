@@ -22,7 +22,7 @@ The simplest way to broadcast live is directly from your browser. To do this, yo
 
 - **Ease of Use**: No software installation required—just enable the WebRTC plugin.
 - **Quick Start**: Log in, click, and go live instantly.
-- **High CPU Impact on Server**: Since the browser offloads encoding to the server, this method requires a powerful server to handle the livestream.
+- **Medium CPU Impact on Server**: Since the browser offloads encoding to the server, this method requires more server resources to handle the livestream.
 - **No Parameters Needed**: With the browser-based method, you don’t have to worry about setting up stream keys or URLs.
 
 ### Pros and Cons
@@ -33,7 +33,7 @@ The simplest way to broadcast live is directly from your browser. To do this, yo
 - Suitable for quick and simple livestreams
 
 **Cons:**
-- High CPU usage on the server
+- Medium CPU usage on the server
 - Limited advanced features compared to PC-based solutions
 
 ---
