@@ -10,8 +10,8 @@ The AVideo WebRTC plugin enables real-time streaming and includes the WebRTC2RTM
 
 The WebRTC plugin requires the following plugins to function properly:
 
-1. [[Live Plugin](https://github.com/WWBN/AVideo/wiki/Live-Plugin)](https://github.com/WWBN/AVideo/wiki/Live-Plugin)
-2. [[Scheduler Plugin](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin)](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin)
+1. [Live Plugin](https://github.com/WWBN/AVideo/wiki/Live-Plugin)
+2. [Scheduler Plugin](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin)
 
 Make sure these plugins are installed and activated before enabling the WebRTC plugin.
 
