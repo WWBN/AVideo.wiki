@@ -32,6 +32,24 @@ No complex configurations are required. The only configurable option is the port
 
 The WebRTC2RTMP server, as part of the WebRTC plugin, does consume some CPU resources, but the usage is minimal for most setups. The number of live streams you can run simultaneously depends on your server's capacity. Ensure your server has sufficient resources if you plan to host multiple live streams at the same time.
 
+## Free Version Limitations
+
+The free version of the WebRTC plugin is a great way to get started with live streaming. It offers all the basic functionality you need to stream, but with some limitations:
+
+- **One Stream at a Time**: Perfect for testing or occasional use, the free version allows only one RTMP stream to run at a time.
+- **1-Hour Stream Limit**: Great for short broadcasts or quick updates, but longer sessions may require an upgrade.
+- **Watermark Included**: Your streams will display a watermark, ensuring you can try the plugin risk-free before committing to a premium plan.
+
+### Why Upgrade?
+
+Upgrading to a premium version unlocks a host of additional features, such as:
+
+- **Multiple Simultaneous Streams**: Expand your capabilities to stream more than one event or camera angle at the same time.
+- **Longer or Unlimited Stream Durations**: Ideal for events, webinars, or 24/7 streams.
+- **Watermark-Free Streaming**: Deliver a professional, clean look for your audience.
+
+For detailed pricing and plan options, visit the [[WebRTC2RTMP Marketplace](https://youphp.tube/marketplace/WebRTC2RTMP/)](https://youphp.tube/marketplace/WebRTC2RTMP/). Explore plans that fit your needs and take your live streaming to the next level.
+
 ## How to Use
 
 You can find the live streaming options in two places:
