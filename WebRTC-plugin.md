@@ -1,8 +1,10 @@
-The AVideo WebRTC plugin enables real-time streaming and includes the WebRTC2RTMP server as a core component. This plugin is designed to facilitate seamless integration of WebRTC-based live streaming with platforms that rely on RTMP protocols.
+
+The **AVideo WebRTC plugin** enables real-time streaming and includes the **WebRTC2RTMP server** as a core component. Additionally, it provides functionality for **video calls between users**, making it a versatile tool for both live streaming and real-time communication.
 
 ## Key Features
 
 - **WebRTC to RTMP Conversion**: Real-time conversion of WebRTC streams into RTMP streams via the WebRTC2RTMP server.
+- **Video Calls**: Allows users to make unlimited video calls for unlimited durations, even in the free version.
 - **Automatic Start**: The WebRTC2RTMP server starts automatically when the WebRTC plugin is enabled.
 - **User-Friendly**: Simple setup and minimal configuration.
 
@@ -39,6 +41,13 @@ The free version of the WebRTC plugin is a great way to get started with live st
 - **One Stream at a Time**: Perfect for testing or occasional use, the free version allows only one RTMP stream to run at a time.
 - **1-Hour Stream Limit**: Great for short broadcasts or quick updates, but longer sessions may require an upgrade.
 - **Watermark Included**: Your streams will display a watermark, ensuring you can try the plugin risk-free before committing to a premium plan.
+
+### Video Call Feature
+
+The **video call functionality** included in the WebRTC plugin has **no limitations** in the free version:
+- **Unlimited Calls**: Users can make an unlimited number of calls.
+- **Unlimited Duration**: Calls can last as long as needed without restrictions.
+- **High Quality**: Video and audio quality depend only on the network and device capabilities, not the plugin version.
 
 ### Why Upgrade?
 
