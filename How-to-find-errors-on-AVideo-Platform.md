@@ -22,6 +22,22 @@ Checking the Apache log can be an important step in troubleshooting installation
 5. Look for any errors or warnings related to AVideo. These errors will usually include information about what went wrong and where the issue occurred.
 6. Once you have identified the issue, you can take steps to resolve it.
 
+---
+
+## Video Resolution Considerations
+
+When uploading a video, it is essential to ensure that the resolution adheres to standard configurations. For example, if you upload a non-standard resolution, such as **478p**, it will not be considered a valid **480p** resolution. If you did not select lower resolutions such as **240p** or **360p**, your video will not be detected and may be flagged as broken or missing files. For more details, refer to: [Understanding the Broken Missing Files Status](https://github.com/WWBN/AVideo/wiki/Understanding-the-Broken-Missing-Files-Status).
+
+### Why Does This Happen?
+
+This issue occurs because the platform does not upscale videos. If you select **480p** or higher resolutions, ensure your video meets the minimum resolution requirements:
+- **480p** requires the video to be at least **480 pixels** in height. A video with **479 pixels** will not work.
+- For resolutions above **480p**, ensure your video meets the minimum height for the selected resolution.
+
+By adhering to these guidelines, you can avoid errors related to video resolution and ensure your videos are processed correctly.
+
+---
+
 ## Encoding Video Errors
 
 If you're encountering problems during the video encoding process, it is imperative to inspect both the encoder and streamer logs, as these logs provide critical information about the operations taking place behind the scenes.
