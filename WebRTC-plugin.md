@@ -89,6 +89,8 @@ If something doesn't seem to be working, you can check the server status:
 
 ![image](https://github.com/user-attachments/assets/e84d6b4c-b547-4117-b71b-907bce5d0a5f)
 
+![chrome-capture-2025-0-14](https://github.com/user-attachments/assets/08985363-cded-4728-a6a9-a9ebc1be4e42)
+
 ### Common Issues
 
 1. **Server Not Starting**:
