@@ -37,7 +37,7 @@ sudo git reset --hard origin/master
 
 If you encounter an issue like the one below:
 ```
-root@ns517846:/var/www/html/t.ypt.me# git pull
+root@ns5146:/var/www/html/AVideo# git pull
 remote: Enumerating objects: 144, done.
 remote: Counting objects: 100% (16/16), done.
 remote: Compressing objects: 100% (13/13), done.
