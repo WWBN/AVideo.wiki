@@ -33,6 +33,56 @@ sudo git fetch --all
 sudo git reset --hard origin/master
 ```
 
+### Resolving Specific Git Conflict: WebRTC2RTMP Permission Issue
+
+If you encounter an issue like the one below:
+```
+root@ns517846:/var/www/html/t.ypt.me# git pull
+remote: Enumerating objects: 144, done.
+remote: Counting objects: 100% (16/16), done.
+remote: Compressing objects: 100% (13/13), done.
+remote: Total 144 (delta 3), reused 3 (delta 3), pack-reused 128 (from 3)
+Receiving objects: 100% (144/144), 39.15 MiB | 38.00 MiB/s, done.
+Resolving deltas: 100% (80/80), completed with 1 local object.
+From https://github.com/WWBN/AVideo
+   fb70c2730d..6d0daad7b2  master     -> origin/master
+Updating fb70c2730d..6d0daad7b2
+error: Your local changes to the following files would be overwritten by merge:
+        plugin/WebRTC/WebRTC2RTMP
+Please commit your changes or stash them before you merge.
+Aborting
+```
+
+The issue occurs because the `WebRTC2RTMP` file has changed permissions or has been modified locally. Resolve it as follows:
+
+```bash
+cd /var/www/html/AVideo/plugin/WebRTC
+pkill WebRTC2RTMP
+sudo git fetch --all
+sudo git reset --hard origin/master
+chmod +x WebRTC2RTMP
+./WebRTC2RTMP
+```
+
+#### Explanation of Commands:
+1. **`cd /var/www/html/AVideo/plugin/WebRTC`**:
+   - Navigates to the `WebRTC` plugin directory where the `WebRTC2RTMP` file is located.
+
+2. **`pkill WebRTC2RTMP`**:
+   - Terminates any running instance of `WebRTC2RTMP` to ensure it is not in use during the update process.
+
+3. **`sudo git fetch --all`**:
+   - Retrieves the latest changes from the remote repository without altering local files yet.
+
+4. **`sudo git reset --hard origin/master`**:
+   - Resets the local files to exactly match the remote repository, discarding any local changes, including the permission changes.
+
+5. **`chmod +x WebRTC2RTMP`**:
+   - Ensures that the `WebRTC2RTMP` file has execute permissions, which might be required after the reset.
+
+6. **`./WebRTC2RTMP`**:
+   - Runs the `WebRTC2RTMP` script to verify it works correctly after the update.
+
 ### Important: Update the Database
 Don’t forget to update the database after updating the software. Go to **AVideo menu -> Update version** and run the script update for each version sequentially.
 
