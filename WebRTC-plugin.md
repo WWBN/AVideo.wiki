@@ -99,3 +99,6 @@ If something doesn't seem to be working, you can check the server status:
 2. **Port Issues**:
    - Verify that the port (default: 3000) is not blocked by a firewall.
 
+### Resolving Update Issues with Git Pull
+
+If you encounter issues while updating the WebRTC plugin, such as conflicts or permission errors, refer to the detailed guide here: [[Resolving Specific Git Conflict: WebRTC2RTMP Permission Issue](https://github.com/WWBN/AVideo/wiki/How-to-Update-your-AVideo-Platform#resolving-specific-git-conflict-webrtc2rtmp-permission-issue)](https://github.com/WWBN/AVideo/wiki/How-to-Update-your-AVideo-Platform#resolving-specific-git-conflict-webrtc2rtmp-permission-issue).
