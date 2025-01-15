@@ -117,13 +117,13 @@ If the WebRTC server is not functioning as expected or you need to update it man
    Example output:  
    ```plaintext
    Starting WebRTC Server
-   Searching for port: 3001
+   Searching for port: 3000
    No Need to kill, port NOT found
    WebRTC::checkAndUpdate: You are already running the latest version.
    Starting WebRTC Server
    [15-Jan-2025 12:54:46 Africa/Abidjan] Socket error: Connection refused
-   [15-Jan-2025 12:54:46 Africa/Abidjan] Port 3001 is not open, start the server
-   execAsync Linux: nohup sh -c "/var/www/html/AVideo/plugin/WebRTC/WebRTC2RTMP --port=3001 > /var/www/html/AVideo/videos/WebRTC2RTMP.log  & echo \$!" > /dev/null 2>&1 &
+   [15-Jan-2025 12:54:46 Africa/Abidjan] Port 3000 is not open, start the server
+   execAsync Linux: nohup sh -c "/var/www/html/AVideo/plugin/WebRTC/WebRTC2RTMP --port=3000 > /var/www/html/AVideo/videos/WebRTC2RTMP.log  & echo \$!" > /dev/null 2>&1 &
    Command output: []
    Return value: 0
    ```
