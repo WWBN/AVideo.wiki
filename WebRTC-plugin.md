@@ -91,6 +91,58 @@ If something doesn't seem to be working, you can check the server status:
 
 ![chrome-capture-2025-0-14](https://github.com/user-attachments/assets/08985363-cded-4728-a6a9-a9ebc1be4e42)
 
+#### Forcing Stop, Update, and Restart of the WebRTC Server  
+
+If the WebRTC server is not functioning as expected or you need to update it manually, follow these steps:  
+
+1. **Navigate to the Tools Directory**:  
+   Open a terminal and go to the tools folder inside the WebRTC plugin directory:
+   ```bash
+   cd /var/www/html/AVideo/plugin/WebRTC/tools
+   ```
+
+2. **Run the `forceAll.php` Script**:  
+   Execute the script to forcefully stop, update, and restart the WebRTC server:
+   ```bash
+   php forceAll.php
+   ```
+
+3. **Expected Output**:  
+   The script performs the following actions:  
+   - Searches for the WebRTC server's port (default: 3000 or configured port).  
+   - Stops the server if it's already running.  
+   - Checks and applies updates to ensure the latest version is running.  
+   - Restarts the server.  
+
+   Example output:  
+   ```plaintext
+   Starting WebRTC Server
+   Searching for port: 3001
+   No Need to kill, port NOT found
+   WebRTC::checkAndUpdate: You are already running the latest version.
+   Starting WebRTC Server
+   [15-Jan-2025 12:54:46 Africa/Abidjan] Socket error: Connection refused
+   [15-Jan-2025 12:54:46 Africa/Abidjan] Port 3001 is not open, start the server
+   execAsync Linux: nohup sh -c "/var/www/html/AVideo/plugin/WebRTC/WebRTC2RTMP --port=3001 > /var/www/html/AVideo/videos/WebRTC2RTMP.log  & echo \$!" > /dev/null 2>&1 &
+   Command output: []
+   Return value: 0
+   ```
+
+4. **Verify the Server Status**:  
+   After running the script, check the WebRTC server status to confirm it's running correctly.  
+   - Navigate to the **Server Status** section in the WebRTC plugin settings.  
+   - Look for confirmation that the server is active and ready to use.
+
+5. **Log File**:  
+   If there are issues, consult the log file for more details:
+   ```bash
+   /var/www/html/AVideo/videos/WebRTC2RTMP.log
+   ```
+
+6. **Important Notes**:  
+   - Ensure the configured port is not blocked by a firewall.  
+   - If the server still doesn't start, verify that the WebRTC plugin is enabled and properly configured.
+
 ### Common Issues
 
 1. **Server Not Starting**:
