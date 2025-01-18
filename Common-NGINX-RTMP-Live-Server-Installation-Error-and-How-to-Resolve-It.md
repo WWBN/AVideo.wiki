@@ -1,9 +1,11 @@
-### Common NGINX RTMP Live Server Installation Error and How to Resolve It
+### Common NGINX RTMP Live Server Installation Errors and How to Resolve Them
 
 #### Overview
-There is a common error that occurs during the installation of the NGINX live server, particularly involving SSL and the `on_publish` parameter. This guide will help you identify and resolve these issues to ensure your live streaming server functions correctly.
+There are several common errors that occur during the installation and configuration of the NGINX live server, particularly involving SSL, the `on_publish` parameter, and incorrect server start/stop commands. This guide will help you identify and resolve these issues to ensure your live streaming server functions correctly.
 
-#### Symptoms
+---
+
+### Symptoms of Misconfiguration
 - Your NGINX live server redirects all traffic from HTTP to HTTPS.
 - Live streaming functions are not working correctly.
 - The stats image displays incorrectly, indicating a misconfiguration.
@@ -16,19 +18,47 @@ There is a common error that occurs during the installation of the NGINX live se
 
 ![Correct Stats Image](https://github.com/WWBN/AVideo/assets/18009293/d68d32ac-dc44-4387-a3ef-37f45ed443e5)
 
-#### Common Issues and Resolutions
+---
 
-1. **HTTP to HTTPS Redirection**
+### Common Issues and Resolutions
 
-    - **Issue:** The NGINX server is configured to redirect all HTTP traffic to HTTPS. This is a common misconfiguration.
-    - **Resolution:** The NGINX RTMP server must be configured to work with both HTTP and HTTPS. Ensure that your NGINX configuration allows for both protocols without forced redirection.
+#### HTTP to HTTPS Redirection
 
-2. **`on_publish` Parameter Misconfiguration**
+- **Issue:** The NGINX server is configured to redirect all HTTP traffic to HTTPS. This is a common misconfiguration.
+- **Resolution:** The NGINX RTMP server must be configured to work with both HTTP and HTTPS. Ensure that your NGINX configuration allows for both protocols without forced redirection.
 
-    - **Issue:** The `on_publish` parameter and other `on_*` parameters in the `nginx.conf` file are set to use HTTPS.
-    - **Resolution:** All `on_*` parameters in the `nginx.conf` must use HTTP, not HTTPS. They must not redirect to HTTPS. 
+#### `on_publish` Parameter Misconfiguration
 
-#### Steps to Correct Configuration
+- **Issue:** The `on_publish` parameter and other `on_*` parameters in the `nginx.conf` file are set to use HTTPS.
+- **Resolution:** All `on_*` parameters in the `nginx.conf` must use HTTP, not HTTPS. They must not redirect to HTTPS. 
+
+#### Incorrect NGINX Start/Stop Commands
+
+- **Issue:** A very common error is attempting to start NGINX using the following command:
+
+    ```bash
+    /etc/init.d/nginx start
+    ```
+
+    This does not work because NGINX in this setup is a compiled version, not the default system version.
+
+- **Resolution:** Use the correct start/stop commands for the compiled NGINX version:
+
+    - Stop NGINX:
+
+        ```bash
+        sudo /usr/local/nginx/sbin/nginx -s stop
+        ```
+
+    - Start NGINX:
+
+        ```bash
+        sudo /usr/local/nginx/sbin/nginx
+        ```
+
+---
+
+### Steps to Correct Configuration
 
 1. **Edit NGINX Configuration:**
 
@@ -74,18 +104,22 @@ There is a common error that occurs during the installation of the NGINX live se
     sudo /usr/local/nginx/sbin/nginx -s stop && sudo /usr/local/nginx/sbin/nginx
     ```
 
-#### Additional Information
+---
+
+### Additional Information
 
 If you access the URL `http://localhost/AVideo/plugin/Live/on_publish.php` (which could also be your IP address or domain name, depending on your `on_publish` parameter) directly in your browser, an HTTP error code 401 is expected. This means you did not send the correct credentials. Your RTMP publisher, like OBS, will send the correct credentials to NGINX, which will then forward them to the `on_publish` script.
 
 - If the credentials are correct, it will return HTTP code 200, allowing the connection.
 - If your `on_publish` is correctly configured, when you use the RTMP publisher, you will see some lines in your AVideo logs with the string:
 
-```
-AVideoLog::DEBUG: NGINX ON Publish
-```
+    ```
+    AVideoLog::DEBUG: NGINX ON Publish
+    ```
 
-#### Testing the Configuration
+---
+
+### Testing the Configuration
 
 To ensure your configuration is correct and the `on_publish` script is working properly, follow these steps:
 
