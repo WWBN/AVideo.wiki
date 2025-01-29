@@ -63,6 +63,21 @@ But in my experience, with the [Adaptive Bitrates on Livestream](https://github.
 
 if you want details about how to improve your Live Stream try to ask it at https://github.com/arut/nginx-rtmp-module
 
+# Type of Servers
+
+## VPS vs. Dedicated Servers
+
+**VPS (Virtual Private Servers) are not recommended for running AVideo**, especially for tasks such as encoding and live streaming, due to the following limitations:
+
+1. **CPU Limitations**: VPS environments are shared, meaning that CPU resources are not guaranteed and can be throttled when under heavy load. AVideo’s tasks, such as video encoding and live streaming, are CPU-intensive. High and constant CPU usage may cause your VPS provider to suspend your service.
+
+2. **Encoding Tasks**: Video encoding requires substantial processing power. If your VPS does not provide sufficient resources, you may experience poor performance or disruptions. Make sure your VPS provider's terms of service allow sustained high CPU usage.
+
+3. **Live Streaming**: Similar to encoding, live streaming consumes a lot of CPU, especially with multiple concurrent streams. VPS environments may not be able to handle the load over time, which can lead to performance issues or service suspension.
+
+## Dedicated Servers Are Recommended
+For optimal performance, especially for encoding and live streaming, **dedicated servers** are the recommended option. Dedicated servers provide you exclusive access to CPU resources, ensuring better performance and scalability without the risks associated with resource sharing in VPS environments.
+
 # How should the CPU be?
 
 The CPU is mainly used to encode VOD videos. The faster your processor is faster you will encode your videos. Also, you can have [multiple encoders](https://github.com/WWBN/AVideo-Encoder-Network/blob/master/README.md) on the same server or in a separate server (we recommend keeping them separated)
