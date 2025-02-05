@@ -16,8 +16,9 @@ With this plugin, you will be able to schedule and presell Live events.
 ### 2. Fill in the Plan Details
 - **Name**: Enter the name of the plan. (e.g., *Plano ao vivo*)
 - **Description**: Provide a brief description of the plan (optional).
-- **Value**: Set the price of the plan. (e.g., `1` means $1 or the defined currency)
-- **Hours Valid**: Define the duration (in hours) for which the plan is valid after purchase.
+- **Value**: Set the price of the plan. (e.g., `1` means $1 or the defined currency).
+- **Hours Valid**: Define the total duration (in hours) the plan will be valid **after the scheduled start time of the live stream**.
+  - ⚠️ **Important**: Ensure that **Hours Valid covers the entire duration of the live event**, otherwise access may expire before the stream ends.
 - **Status**: Select whether the plan is **Active** or **Inactive**.
 - **% Site Owner**: Define the percentage of the payment that goes to the site owner.
 - **% User**: Define the percentage of the payment that goes to the content creator or user.
