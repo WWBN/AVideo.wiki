@@ -37,6 +37,149 @@ The response will provide the hash:
   https://demo.avideo.com/plugin/API/get.json.php?APIName=signIn&user=admin&pass=f321d14cdeeb7cded7489f504fa8862b&encodedPass=true
   ```
 
+### Simple and reusable login script:
+
+1. Provides a **login form**.
+2. Authenticates the user using **raw or encoded password**.
+3. Stores the session after successful login.
+4. Includes a function to **check if the user is logged in**.
+
+---
+
+### **PHP File: `login.php`**
+```php
+<?php
+session_start();
+
+// AVideo API Base URL
+define('API_URL', 'https://demo.avideo.com/plugin/API/get.json.php');
+
+// Function to authenticate the user
+function authenticateUser($username, $password) {
+    $apiUrl = API_URL . "?APIName=signIn&user=" . urlencode($username) . "&pass=" . urlencode($password);
+
+    // Perform API request
+    $response = file_get_contents($apiUrl);
+    $data = json_decode($response, true);
+
+    // Check if authentication was successful
+    if (!empty($data['status']) && $data['status'] === "1") {
+        $_SESSION['user'] = [
+            'id' => $data['id'],
+            'user' => $data['user'],
+            'name' => $data['name'],
+            'email' => $data['email']
+        ];
+        return true;
+    }
+    return false;
+}
+
+// Function to check if the user is logged in
+function isUserLoggedIn() {
+    return isset($_SESSION['user']);
+}
+
+// Handle logout
+if (isset($_GET['logout'])) {
+    session_destroy();
+    header("Location: login.php");
+    exit;
+}
+
+// Handle form submission
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = $_POST['username'] ?? '';
+    $password = $_POST['password'] ?? '';
+
+    if (authenticateUser($username, $password)) {
+        header("Location: dashboard.php"); // Redirect to a dashboard or protected page
+        exit;
+    } else {
+        $error = "Invalid username or password.";
+    }
+}
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 50px; }
+        form { max-width: 300px; margin: auto; }
+        input { display: block; width: 100%; padding: 10px; margin: 10px 0; }
+        button { width: 100%; padding: 10px; background-color: blue; color: white; border: none; cursor: pointer; }
+        .error { color: red; text-align: center; }
+    </style>
+</head>
+<body>
+
+<h2>Login</h2>
+
+<?php if (!empty($error)) echo "<p class='error'>$error</p>"; ?>
+
+<form method="POST">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+</form>
+
+</body>
+</html>
+```
+
+---
+
+### **Dashboard (Protected Page) - `dashboard.php`**
+This page **checks if the user is logged in** and displays their info.
+
+```php
+<?php
+session_start();
+
+// Redirect if not logged in
+if (!isset($_SESSION['user'])) {
+    header("Location: login.php");
+    exit;
+}
+
+$user = $_SESSION['user'];
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<body>
+
+<h2>Welcome, <?php echo htmlspecialchars($user['name']); ?>!</h2>
+<p>User: <?php echo htmlspecialchars($user['user']); ?></p>
+<p>Email: <?php echo htmlspecialchars($user['email']); ?></p>
+
+<a href="login.php?logout=true">Logout</a>
+
+</body>
+</html>
+```
+
+---
+
+### **How It Works:**
+1. **User visits `login.php`** and enters their credentials.
+2. The script calls **AVideo API** to authenticate.
+3. If successful, a **session is created** with user details.
+4. The user is redirected to `dashboard.php`.
+5. The dashboard verifies if the **session exists** before displaying user details.
+6. Clicking **Logout** destroys the session and redirects back to `login.php`.
+
+
 ## 3. Uploading Videos
 
 The API allows you to upload videos from third-party applications. The Streamer handles all security, permissions, and encoding tasks. Follow the detailed [guide for uploading videos](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications) to learn how to set up video uploads.
