@@ -8,7 +8,7 @@ To follow this tutorial, ensure you have:
 3. If **Streamer** and **Nginx** are on separate servers, configure `getRecordedFile.php` accordingly.
 
 ## Step 1: Update Your Streamer and Encoder
-Make sure your Streamer and Encoder are up to date. Follow [[this tutorial](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/How-to-Update-your-YouPHPTube)](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/How-to-Update-your-YouPHPTube) if you are unsure how to update them.
+Make sure your Streamer and Encoder are up to date. Follow [this tutorial](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/How-to-Update-your-YouPHPTube) if you are unsure how to update them.
 
 ## Step 2: Create a Directory for Recorded Streams
 Create a directory where your recorded streams will be stored and grant Apache and Nginx permission to write to it. Ensure this path matches the `record_path` parameter in your **Nginx** configuration.
@@ -77,7 +77,7 @@ You can manually trigger the recording using the following URL:
 ```
 {$global['webSiteRootURL']}plugin/SendRecordedToEncoder/recordStart.json.php?key={live key/name}
 ```
-If you are an admin or the video owner, the recording will start immediately. If triggered from a third-party app, you may need to validate it with the [[Start Recorder Callback](https://github.com/WWBN/AVideo/wiki/Record-Live-Stream#start-recorder-callback)](https://github.com/WWBN/AVideo/wiki/Record-Live-Stream#start-recorder-callback).
+If you are an admin or the video owner, the recording will start immediately. If triggered from a third-party app, you may need to validate it with the [Start Recorder Callback](https://github.com/WWBN/AVideo/wiki/Record-Live-Stream#start-recorder-callback).
 
 # Plugin Configuration Options
 
