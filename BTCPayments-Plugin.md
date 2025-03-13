@@ -25,7 +25,7 @@ For more details, visit: [AVideo Wallet Guide](https://github.com/WWBN/AVideo/wi
 
 | Payment Method  | Fees  |
 |----------------|---------------|
-| **BTCPayments** | $0.50 + 0.5% service fee + Bitcoin network mining fee (**~$0.70**). Transactions **≤ 0.000020 BTC** (~$1.40 at a $70,000 BTC price) **have no service charge**, but the **mining fee always applies**. |
+| **BTCPayments** | $0.50 + 0.5% service fee + Bitcoin network mining fee (**~$0.30** for High-Speed transactions). Transactions **≤ 0.000020 BTC** (~$1.40 at a $70,000 BTC price) **have no service charge**, but the **mining fee always applies**. |
 | **Stripe**      | 2.9% + $0.30 per transaction, plus extra fees for international cards and currency conversion. |
 | **PayPal**      | 3.49% + $0.49 per transaction, with higher fees for international transactions. |
 
@@ -37,9 +37,9 @@ For more details, visit: [AVideo Wallet Guide](https://github.com/WWBN/AVideo/wi
 
 **BTCPayments transactions are processed as fast as possible, typically in ~10 minutes.**
 
-| Payment Method  | Transaction Amount | Gateway Fee ($0.50) | Service Fee (0.5%) | Mining Fee (~10 min) | Total Fees | Net Received |
+| Payment Method  | Transaction Amount | Gateway Fee ($0.50) | Service Fee (0.5%) | Mining Fee (High-Speed, ~10 min) | Total Fees | Net Received |
 |----------------|--------------------|------------------|----------------|----------------|-------------|---------------|
-| **BTCPayments (HighSpeed, ~10 min)** | $100 | **$0.50** | **$0.50** | **$0.70** | **$1.70** | **$98.30** |
+| **BTCPayments (High-Speed, ~10 min)** | $100 | **$0.50** | **$0.50** | **$0.30** | **$1.30** | **$98.70** |
 | **Stripe**      | $100 | N/A | N/A | N/A | $2.90 + $0.30 = $3.20 | **$96.80** |
 | **PayPal**      | $100 | N/A | N/A | N/A | $3.49 + $0.49 = $3.98 | **$96.02** |
 
@@ -53,29 +53,31 @@ For more details, visit: [AVideo Wallet Guide](https://github.com/WWBN/AVideo/wi
 ## Bitcoin Mining Fee: How Much Will It Cost?
 
 Bitcoin transactions **always** include a **mining fee**, which varies based on network conditions.  
-BTCPayments uses **"HighSpeed" mode**, ensuring fast confirmation **typically in ~10 minutes**.
+BTCPayments uses **"High-Speed" mode**, ensuring fast confirmation **typically in ~10 minutes**.
 
-### Estimated Mining Fee for HighSpeed Mode:
+### Estimated Mining Fee for High-Speed Mode:
 
 | Speed Mode  | Estimated Mining Fee |
 |------------|----------------------|
-| **HighSpeed (~10 min)** | **$0.70** |
+| **High-Speed (~10 min)** | **$0.30** (May vary based on network congestion) |
+
+*Note: The mining fee is dynamic and can change depending on blockchain activity. During high congestion, fees may increase.*
 
 ### Example: Fees for Different Payment Amounts
 
-| Transaction Amount | Gateway Fee ($0.50) | Service Fee (0.5%) | Mining Fee (~10 min) | Total Fees | Net Received | Total % Discounted |
+| Transaction Amount | Gateway Fee ($0.50) | Service Fee (0.5%) | Mining Fee (High-Speed) | Total Fees | Net Received | Total % Discounted |
 |--------------------|------------------|----------------|----------------|-------------|---------------|----------------------|
-| **$20**   | $0.50 | $0.10 | **$0.70** | **$1.30** | **$18.70** | **6.50%** |
-| **$50**   | $0.50 | $0.25 | **$0.70** | **$1.45** | **$48.55** | **2.90%** |
-| **$100**  | $0.50 | $0.50 | **$0.70** | **$1.70** | **$98.30** | **1.70%** |
-| **$200**  | $0.50 | $1.00 | **$0.70** | **$2.20** | **$197.80** | **1.10%** |
-| **$500**  | $0.50 | $2.50 | **$0.70** | **$3.70** | **$496.30** | **0.74%** |
+| **$20**   | $0.50 | $0.10 | **$0.30** | **$0.90** | **$19.10** | **4.50%** |
+| **$50**   | $0.50 | $0.25 | **$0.30** | **$1.05** | **$48.95** | **2.10%** |
+| **$100**  | $0.50 | $0.50 | **$0.30** | **$1.30** | **$98.70** | **1.30%** |
+| **$200**  | $0.50 | $1.00 | **$0.30** | **$1.80** | **$198.20** | **0.90%** |
+| **$500**  | $0.50 | $2.50 | **$0.30** | **$3.30** | **$496.70** | **0.66%** |
 
 ### **Key Takeaways:**
 - **Smaller transactions have a higher percentage of fees** due to the fixed $0.50 gateway fee and mining fee.
 - **Larger transactions have a lower percentage deducted**, making BTCPayments **the most cost-effective option for high-value payments**.
 - **Mining fees are fixed per transaction, not per amount sent**, so larger payments benefit the most.
-- **HighSpeed mode ensures fast processing (~10 min confirmation)**.
+- **High-Speed mode ensures fast processing (~10 min confirmation)**.
 - **For real-time fees, check:** [Bitcoin Network Fee Estimator](https://mempool.space/).
 
 ---
@@ -110,7 +112,7 @@ BTCPayments uses **"HighSpeed" mode**, ensuring fast confirmation **typically in
 
 - **Service fee:** 0.5% per transaction.
 - **Gateway fee:** $0.50 per transaction.
-- **Network mining fee:** **~$0.70 per transaction** (processed in ~10 minutes).
+- **Network mining fee:** **~$0.30 per transaction** (processed in ~10 minutes, but can change).
 - **Transactions ≤ 0.000020 BTC** are **free of service fees**, but the **mining fee still applies**.
 
 For the latest fees, visit: [BTC Payment Terms](https://youphp.tube/marketplace/BTC/TermsOfService.php).
