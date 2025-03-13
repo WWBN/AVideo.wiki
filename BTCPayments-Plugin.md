@@ -43,50 +43,25 @@ For more details, visit: [AVideo Wallet Guide](https://github.com/WWBN/AVideo/wi
 
 ---
 
-## Understanding Bitcoin Mining Fees 
+## Bitcoin Mining Fee: How Much Will It Cost?
 
-Bitcoin transactions require a **mining fee** to be processed by the blockchain. This fee is paid to Bitcoin miners, who confirm and add transactions to the public ledger. 
+Bitcoin transactions **always** include a **mining fee**, which varies based on network conditions. BTCPayments uses **"HighSpeed" mode**, ensuring fast confirmation but potentially higher fees.
 
-### Why is there a mining fee?
-- The **Bitcoin network** is decentralized—there is no bank or company approving transactions.
-- Miners do the work of verifying transactions and are rewarded with mining fees.
-- The fee depends on **network congestion**—when many people are sending Bitcoin, fees go up.
+### Estimated Mining Fee (HighSpeed Mode)
 
-### How much is the mining fee?
+| Transaction Amount | Gateway Fee ($0.50) | Service Fee (0.5%) | Mining Fee (Estimated) | Total Fees | Net Received |
+|--------------------|------------------|----------------|----------------|-------------|---------------|
+| **$100** | $0.50 | $0.50 | **$10.00** | **$11.00** | **$89.00** |
+| **$50**  | $0.50 | $0.25 | **$10.00** | **$10.75** | **$39.25** |
+| **$20**  | $0.50 | $0.10 | **$10.00** | **$10.60** | **$9.40** |
 
-Mining fees vary, but here’s a simple example:
+### Key Points:
+- **HighSpeed mode ensures fast transactions**, but mining fees may be **$10 or more**.
+- The **mining fee is deducted from the transaction**, reducing the final amount received.
+- **Smaller transactions may not be cost-effective** due to the fixed mining fee.
 
-| Network Congestion  | Estimated Mining Fee |
-|--------------------|----------------------|
-| **Low (fast & cheap)**  | ~$0.50 – $1.50 |
-| **Medium (average)**  | ~$2 – $5 |
-| **High (busy network)**  | ~$10 – $30+ |
+For real-time mining fee estimates, check: [Bitcoin Network Fee Estimator](https://mempool.space/).
 
-*Example Calculation:*  
-- If the mining fee is **$2**, and you're sending **$100**, your final amount received would be:
-  \[
-  100 - (0.50 + 0.50 + 2) = 97.00
-  \]
-  You receive **$97** in Bitcoin.
-
-- If the mining fee is **$10**, then:
-  \[
-  100 - (0.50 + 0.50 + 10) = 89.00
-  \]
-  You receive **$89** in Bitcoin.
-
-### How to reduce mining fees?
-- **Wait for low network activity** (fees drop when fewer people are using Bitcoin).
-- **Use the Lightning Network** (if supported, much cheaper transactions).
-- **Send larger amounts** instead of many small transactions (mining fees apply per transaction, not per amount sent).
-
-*Remember:* Mining fees are not controlled by BTCPayments or AVideo. They are required by the **Bitcoin network**.
-
-## Understanding Bitcoin Transaction Fees
-
-All Bitcoin transactions require a **mining fee** to be processed on the blockchain. This fee varies depending on network congestion and **cannot be avoided**.
-
-To reduce costs, consider using **Lightning Network**, which allows **faster and cheaper transactions** when supported.
 
 ---
 
