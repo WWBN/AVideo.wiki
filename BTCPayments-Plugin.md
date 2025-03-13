@@ -10,58 +10,53 @@ BTCPayments is the best option for monetizing content on your AVideo site. Unlik
 
 | Payment Method  | Fee Structure  |
 |----------------|---------------|
-| **BTCPayments** | Lower service fee with a fixed rate and percentage per transaction. |
-| **Stripe**      | Higher percentage-based fees with additional charges per transaction. |
-| **PayPal**      | Higher processing fees with extra charges per transaction. |
+| **BTCPayments** | 0.5% service fee + Bitcoin network fee (varies). Transactions **≤ 0.000020 BTC** are fee-free. |
+| **Stripe**      | 2.9% + $0.30 per transaction; additional fees for international cards and currency conversion. |
+| **PayPal**      | 3.49% + $0.49 per transaction; higher fees for international transactions. |
 
+*Note: BTCPayments fees are subject to network conditions and may vary. Check the latest fee structure for precise details.*
 
-With BTCPayments, you keep more of your earnings, making it the best choice for AVideo site owners.
+## Sample Fee Comparison for a $100 Payment
 
-Check the latest fee structure [here](https://youphp.tube/marketplace/BTC/TermsOfService.php).
+| Payment Method  | Transaction Amount | Fees Charged | Net Amount Received |
+|----------------|--------------------|--------------|---------------------|
+| **BTCPayments** | $100               | **$1.00** (0.5% service fee + estimated $0.50 network fee) | **$99.00** |
+| **Stripe**      | $100               | $2.90 + $0.30 = $3.20 | $96.80 |
+| **PayPal**      | $100               | $3.49 + $0.49 = $3.98 | $96.02 |
+
+*Note: Transactions **≤ 0.000020 BTC** (~$1.40 at a $70,000 BTC price) are processed without service fees, making micropayments more affordable.*
 
 ## How to Configure BTCPayments
 Follow these steps to enable BTC payments on your AVideo platform:
 
 ### 1. Login to the Marketplace
-
 - Go to [YouPHPTube Marketplace](https://youphp.tube/marketplace/).
 - Use your AVideo account credentials to log in.
 
-
 ### 2. Access the BTC Payment Menu
-
 - Click on the **BTC** menu at the top of the page.
 - Add your AVideo site to the system.
 
-
 ### 3. Obtain Your BTCMarketPlaceKey
-
 - Once your site is added, you will receive a **BTCMarketPlaceKey**.
 - Copy this key for use in the next step.
 
-
 ### 4. Activate the BTCPayments Plugin
-
 - Log into your AVideo admin panel.
 - Navigate to **Plugins > BTCPayments**.
 - Paste the **BTCMarketPlaceKey** into the plugin settings.
 - Save the configuration.
 
-
 ### 5. Start Accepting Bitcoin Payments
-
 - Your AVideo platform is now ready to accept Bitcoin payments.
 - Transactions will be processed instantly, and the remaining BTC will be transferred to the wallet you specified in the plugin.
 
-
 ## Transaction Fees
-
-- Service fees are competitive and lower than traditional payment gateways.
-- Transactions below a specific threshold are fee-free.
-- Standard Bitcoin network fees apply.
+- **Service fee:** 0.5% per transaction.
+- **Network fee:** Varies based on blockchain congestion.
+- **Transactions ≤ 0.000020 BTC** are **fee-free**.
 - No hidden costs.
 
-
-For updated fee details, please check [this link](https://youphp.tube/marketplace/BTC/TermsOfService.php)
+For updated fee details, please check [this link](https://youphp.tube/marketplace/BTC/TermsOfService.php).
 
 By choosing BTCPayments, you get **lower fees, instant payments, and complete control over your funds**, making it the most reliable and cost-effective payment gateway for AVideo site owners.
