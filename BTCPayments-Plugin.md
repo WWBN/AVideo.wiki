@@ -25,7 +25,7 @@ For more details, visit: [AVideo Wallet Guide](https://github.com/WWBN/AVideo/wi
 
 | Payment Method  | Fees  |
 |----------------|---------------|
-| **BTCPayments** | 0.5% service fee + Bitcoin network mining fee (varies). Transactions **≤ 0.000020 BTC** (~$1.40 at a $70,000 BTC price) **have no service charge**, but the **mining fee always applies**. |
+| **BTCPayments** | $0.50 + 0.5% service fee + Bitcoin network mining fee (varies). Transactions **≤ 0.000020 BTC** (~$1.40 at a $70,000 BTC price) **have no service charge**, but the **mining fee always applies**. |
 | **Stripe**      | 2.9% + $0.30 per transaction, plus extra fees for international cards and currency conversion. |
 | **PayPal**      | 3.49% + $0.49 per transaction, with higher fees for international transactions. |
 
@@ -35,11 +35,11 @@ For more details, visit: [AVideo Wallet Guide](https://github.com/WWBN/AVideo/wi
 
 ## Example: Fees for a $100 Payment
 
-| Payment Method  | Transaction Amount | Gateway Fee (0.5%) | Mining Fee (Estimated) | Total Fees | Net Received |
-|----------------|--------------------|------------------|----------------|-------------|---------------|
-| **BTCPayments** | $100 | **$0.50** | Varies | **$0.50 + mining fee** | **$99.50 - mining fee** |
-| **Stripe**      | $100 | N/A | N/A | $2.90 + $0.30 = $3.20 | $96.80 |
-| **PayPal**      | $100 | N/A | N/A | $3.49 + $0.49 = $3.98 | $96.02 |
+| Payment Method  | Transaction Amount | Gateway Fee ($0.50) | Service Fee (0.5%) | Mining Fee (Estimated) | Total Fees | Net Received |
+|----------------|--------------------|------------------|----------------|----------------|-------------|---------------|
+| **BTCPayments** | $100 | **$0.50** | **$0.50** | Varies | **$1.00 + mining fee** | **$99.00 - mining fee** |
+| **Stripe**      | $100 | N/A | N/A | N/A | $2.90 + $0.30 = $3.20 | $96.80 |
+| **PayPal**      | $100 | N/A | N/A | N/A | $3.49 + $0.49 = $3.98 | $96.02 |
 
 ---
 
@@ -80,7 +80,7 @@ To reduce costs, consider using **Lightning Network**, which allows **faster and
 ## Transaction Fees Summary
 
 - **Service fee:** 0.5% per transaction.
-- **Gateway fee:** $0.50 per $100 transaction.
+- **Gateway fee:** $0.50 per transaction.
 - **Network mining fee:** Always applies and varies based on blockchain congestion.
 - **Transactions ≤ 0.000020 BTC** are **free of service fees**, but the **mining fee still applies**.
 
