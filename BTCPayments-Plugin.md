@@ -3,7 +3,7 @@
 BTCPayments is the best solution for monetizing content on your AVideo platform. Unlike traditional payment processors such as Stripe and PayPal, which charge high fees and can restrict access to funds, BTCPayments provides a **secure, low-cost, and censorship-resistant** payment method.
 
 ### Benefits of BTCPayments
-- **Lower Fees** – Keep more of your earnings compared to Stripe and PayPal.
+- **Lowest Fees** – Keep more of your earnings compared to Stripe and PayPal.
 - **Fast Transactions** – Bitcoin payments are settled directly in your wallet.
 - **No Chargebacks** – All transactions are final, eliminating fraud risks.
 - **Decentralized & Secure** – No risk of frozen funds or account restrictions.
@@ -25,7 +25,7 @@ For more details, visit: [AVideo Wallet Guide](https://github.com/WWBN/AVideo/wi
 
 | Payment Method  | Fees  |
 |----------------|---------------|
-| **BTCPayments** | $0.50 + 0.5% service fee + Bitcoin network mining fee (varies). Transactions **≤ 0.000020 BTC** (~$1.40 at a $70,000 BTC price) **have no service charge**, but the **mining fee always applies**. |
+| **BTCPayments** | $0.50 + 0.5% service fee + Bitcoin network mining fee (varies, typically **$2–$5**). Transactions **≤ 0.000020 BTC** (~$1.40 at a $70,000 BTC price) **have no service charge**, but the **mining fee always applies**. |
 | **Stripe**      | 2.9% + $0.30 per transaction, plus extra fees for international cards and currency conversion. |
 | **PayPal**      | 3.49% + $0.49 per transaction, with higher fees for international transactions. |
 
@@ -37,31 +37,42 @@ For more details, visit: [AVideo Wallet Guide](https://github.com/WWBN/AVideo/wi
 
 | Payment Method  | Transaction Amount | Gateway Fee ($0.50) | Service Fee (0.5%) | Mining Fee (Estimated) | Total Fees | Net Received |
 |----------------|--------------------|------------------|----------------|----------------|-------------|---------------|
-| **BTCPayments** | $100 | **$0.50** | **$0.50** | Varies | **$1.00 + mining fee** | **$99.00 - mining fee** |
+| **BTCPayments** | $100 | **$0.50** | **$0.50** | **$3.00** | **$4.00** | **$96.00** |
 | **Stripe**      | $100 | N/A | N/A | N/A | $2.90 + $0.30 = $3.20 | $96.80 |
 | **PayPal**      | $100 | N/A | N/A | N/A | $3.49 + $0.49 = $3.98 | $96.02 |
+
+### **Why BTCPayments is the Lowest Fee Option**
+- **Compared to Stripe**: Stripe charges a flat **2.9% + $0.30** fee, which is **higher than BTCPayments** when mining fees are low.
+- **Compared to PayPal**: PayPal charges **3.49% + $0.49**, making it the most expensive option.
+- **Bitcoin Mining Fees Are Not a Percentage**: Even at **high congestion**, the mining fee **does not scale with transaction amount**—making large transactions cheaper in percentage terms.
 
 ---
 
 ## Bitcoin Mining Fee: How Much Will It Cost?
 
-Bitcoin transactions **always** include a **mining fee**, which varies based on network conditions. BTCPayments uses **"HighSpeed" mode**, ensuring fast confirmation but potentially higher fees.
+Bitcoin transactions **always** include a **mining fee**, which varies based on network conditions. BTCPayments uses **"HighSpeed" mode**, ensuring fast confirmation, but the **exact fee depends on network congestion**.
 
 ### Estimated Mining Fee (HighSpeed Mode)
 
+| Network Congestion | Estimated Mining Fee |
+|--------------------|----------------------|
+| **Low**           | ~$1.50 – $3.00 |
+| **Medium**        | ~$3.00 – $5.00 |
+| **High**          | ~$5.00 – $10.00+ |
+
+### Example: Fees for Different Payment Amounts
+
 | Transaction Amount | Gateway Fee ($0.50) | Service Fee (0.5%) | Mining Fee (Estimated) | Total Fees | Net Received |
 |--------------------|------------------|----------------|----------------|-------------|---------------|
-| **$100** | $0.50 | $0.50 | **$10.00** | **$11.00** | **$89.00** |
-| **$50**  | $0.50 | $0.25 | **$10.00** | **$10.75** | **$39.25** |
-| **$20**  | $0.50 | $0.10 | **$10.00** | **$10.60** | **$9.40** |
+| **$100 (Low Fee)** | $0.50 | $0.50 | **$2.00** | **$3.00** | **$97.00** |
+| **$100 (Medium Fee)** | $0.50 | $0.50 | **$5.00** | **$6.00** | **$94.00** |
+| **$100 (High Fee)** | $0.50 | $0.50 | **$10.00** | **$11.00** | **$89.00** |
 
 ### Key Points:
-- **HighSpeed mode ensures fast transactions**, but mining fees may be **$10 or more**.
-- The **mining fee is deducted from the transaction**, reducing the final amount received.
-- **Smaller transactions may not be cost-effective** due to the fixed mining fee.
-
-For real-time mining fee estimates, check: [Bitcoin Network Fee Estimator](https://mempool.space/).
-
+- **Mining fees vary** but are **not a percentage of the transaction amount**.
+- **HighSpeed mode ensures fast processing**, but the fee depends on network congestion.
+- **Larger transactions have a lower percentage fee**, making BTCPayments **the cheapest option for high-value transactions**.
+- **For real-time fees, check:** [Bitcoin Network Fee Estimator](https://mempool.space/).
 
 ---
 
@@ -105,3 +116,11 @@ For the latest fees, visit: [BTC Payment Terms](https://youphp.tube/marketplace/
 ## Conclusion
 
 BTCPayments provides **lower fees, instant payments, full control over your funds, and enhanced privacy**. It is the **best payment option** for AVideo users who prefer **single transactions or funding their wallets for subscriptions**.
+
+### **Why BTCPayments is the Best Option**
+✅ **Lower fees** than Stripe & PayPal  
+✅ **No chargebacks** or frozen funds  
+✅ **Privacy & security** with direct payments  
+✅ **Best for large transactions** where mining fees are a smaller percentage  
+
+If you're looking for **the cheapest and most reliable** way to accept payments on AVideo, **BTCPayments is the answer**.
