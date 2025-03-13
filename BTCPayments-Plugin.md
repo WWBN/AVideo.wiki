@@ -43,6 +43,45 @@ For more details, visit: [AVideo Wallet Guide](https://github.com/WWBN/AVideo/wi
 
 ---
 
+## Understanding Bitcoin Mining Fees 
+
+Bitcoin transactions require a **mining fee** to be processed by the blockchain. This fee is paid to Bitcoin miners, who confirm and add transactions to the public ledger. 
+
+### Why is there a mining fee?
+- The **Bitcoin network** is decentralized—there is no bank or company approving transactions.
+- Miners do the work of verifying transactions and are rewarded with mining fees.
+- The fee depends on **network congestion**—when many people are sending Bitcoin, fees go up.
+
+### How much is the mining fee?
+
+Mining fees vary, but here’s a simple example:
+
+| Network Congestion  | Estimated Mining Fee |
+|--------------------|----------------------|
+| **Low (fast & cheap)**  | ~$0.50 – $1.50 |
+| **Medium (average)**  | ~$2 – $5 |
+| **High (busy network)**  | ~$10 – $30+ |
+
+*Example Calculation:*  
+- If the mining fee is **$2**, and you're sending **$100**, your final amount received would be:
+  \[
+  100 - (0.50 + 0.50 + 2) = 97.00
+  \]
+  You receive **$97** in Bitcoin.
+
+- If the mining fee is **$10**, then:
+  \[
+  100 - (0.50 + 0.50 + 10) = 89.00
+  \]
+  You receive **$89** in Bitcoin.
+
+### How to reduce mining fees?
+- **Wait for low network activity** (fees drop when fewer people are using Bitcoin).
+- **Use the Lightning Network** (if supported, much cheaper transactions).
+- **Send larger amounts** instead of many small transactions (mining fees apply per transaction, not per amount sent).
+
+*Remember:* Mining fees are not controlled by BTCPayments or AVideo. They are required by the **Bitcoin network**.
+
 ## Understanding Bitcoin Transaction Fees
 
 All Bitcoin transactions require a **mining fee** to be processed on the blockchain. This fee varies depending on network congestion and **cannot be avoided**.
