@@ -63,16 +63,19 @@ BTCPayments uses **"HighSpeed" mode**, ensuring fast confirmation **typically in
 
 ### Example: Fees for Different Payment Amounts
 
-| Transaction Amount | Gateway Fee ($0.50) | Service Fee (0.5%) | Mining Fee (~10 min) | Total Fees | Net Received |
-|--------------------|------------------|----------------|----------------|-------------|---------------|
-| **$100** | $0.50 | $0.50 | **$0.70** | **$1.70** | **$98.30** |
-| **$50**  | $0.50 | $0.25 | **$0.70** | **$1.45** | **$48.55** |
-| **$20**  | $0.50 | $0.10 | **$0.70** | **$1.30** | **$18.70** |
+| Transaction Amount | Gateway Fee ($0.50) | Service Fee (0.5%) | Mining Fee (~10 min) | Total Fees | Net Received | Total % Discounted |
+|--------------------|------------------|----------------|----------------|-------------|---------------|----------------------|
+| **$20**   | $0.50 | $0.10 | **$0.70** | **$1.30** | **$18.70** | **6.50%** |
+| **$50**   | $0.50 | $0.25 | **$0.70** | **$1.45** | **$48.55** | **2.90%** |
+| **$100**  | $0.50 | $0.50 | **$0.70** | **$1.70** | **$98.30** | **1.70%** |
+| **$200**  | $0.50 | $1.00 | **$0.70** | **$2.20** | **$197.80** | **1.10%** |
+| **$500**  | $0.50 | $2.50 | **$0.70** | **$3.70** | **$496.30** | **0.74%** |
 
-### Key Points:
-- **Mining fees are fixed per transaction, not per amount sent**.
+### **Key Takeaways:**
+- **Smaller transactions have a higher percentage of fees** due to the fixed $0.50 gateway fee and mining fee.
+- **Larger transactions have a lower percentage deducted**, making BTCPayments **the most cost-effective option for high-value payments**.
+- **Mining fees are fixed per transaction, not per amount sent**, so larger payments benefit the most.
 - **HighSpeed mode ensures fast processing (~10 min confirmation)**.
-- **Larger transactions have a lower percentage fee**, making BTCPayments **the cheapest option for high-value transactions**.
 - **For real-time fees, check:** [Bitcoin Network Fee Estimator](https://mempool.space/).
 
 ---
