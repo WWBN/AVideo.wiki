@@ -13,7 +13,7 @@ BTCPayments is the best option for monetizing content on your AVideo site. Unlik
 
 | Payment Method  | Fee Structure  |
 |----------------|---------------|
-| **BTCPayments** | 0.5% service fee + Bitcoin network fee (varies). Transactions **≤ 0.000020 BTC** are fee-free. |
+| **BTCPayments** | 0.5% service fee + Bitcoin network mining fee (varies). Transactions **≤ 0.000020 BTC** are fee-free from service charges, but the Bitcoin network mining fee **will always apply**. |
 | **Stripe**      | 2.9% + $0.30 per transaction; additional fees for international cards and currency conversion. |
 | **PayPal**      | 3.49% + $0.49 per transaction; higher fees for international transactions. |
 
@@ -23,11 +23,16 @@ BTCPayments is the best option for monetizing content on your AVideo site. Unlik
 
 | Payment Method  | Transaction Amount | Fees Charged | Net Amount Received |
 |----------------|--------------------|--------------|---------------------|
-| **BTCPayments** | $100               | **$1.00** (0.5% service fee + estimated $0.50 network fee) | **$99.00** |
+| **BTCPayments** | $100               | **$1.00** (0.5% service fee + estimated $0.50 mining fee) | **$99.00** |
 | **Stripe**      | $100               | $2.90 + $0.30 = $3.20 | $96.80 |
 | **PayPal**      | $100               | $3.49 + $0.49 = $3.98 | $96.02 |
 
-*Note: Transactions **≤ 0.000020 BTC** (~$1.40 at a $70,000 BTC price) are processed without service fees, making micropayments more affordable.*
+*Note: Transactions **≤ 0.000020 BTC** (~$1.40 at a $70,000 BTC price) are processed without service fees, but the Bitcoin network **mining fee will still apply**, as it is required for all Bitcoin transactions.*
+
+## Important: Mining Fees Apply to All Bitcoin Transactions
+Every Bitcoin transaction requires a **mining fee** to be processed by the network. This fee varies based on network congestion but **is unavoidable**. Whether you are sending a small or large amount, a mining fee will always be deducted to confirm the transaction on the blockchain.
+
+If you want to reduce mining costs, you may consider using **Lightning Network**, which allows for **faster and cheaper transactions** when supported.
 
 ## How to Configure BTCPayments
 Follow these steps to enable BTC payments on your AVideo platform:
@@ -56,8 +61,8 @@ Follow these steps to enable BTC payments on your AVideo platform:
 
 ## Transaction Fees
 - **Service fee:** 0.5% per transaction.
-- **Network fee:** Varies based on blockchain congestion.
-- **Transactions ≤ 0.000020 BTC** are **fee-free**.
+- **Network mining fee:** Always applies and varies based on blockchain congestion.
+- **Transactions ≤ 0.000020 BTC** are **fee-free** from service charges, but the **mining fee still applies**.
 - No hidden costs.
 
 For updated fee details, please check [this link](https://youphp.tube/marketplace/BTC/TermsOfService.php).
