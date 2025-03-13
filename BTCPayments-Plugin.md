@@ -21,11 +21,11 @@ BTCPayments is the best option for monetizing content on your AVideo site. Unlik
 
 ## Sample Fee Comparison for a $100 Payment
 
-| Payment Method  | Transaction Amount | Fees Charged | Net Amount Received |
-|----------------|--------------------|--------------|---------------------|
-| **BTCPayments** | $100               | **$1.00** (0.5% service fee + estimated $0.50 mining fee) | **$99.00** |
-| **Stripe**      | $100               | $2.90 + $0.30 = $3.20 | $96.80 |
-| **PayPal**      | $100               | $3.49 + $0.49 = $3.98 | $96.02 |
+| Payment Method  | Transaction Amount | Gateway Fee (0.5%) | Mining Fee (Estimated) | Total Fees Charged | Net Amount Received |
+|----------------|--------------------|------------------|----------------|-----------------|---------------------|
+| **BTCPayments** | $100               | **$0.50**        | Varies         | **$0.50 + mining fee** | **$99.50 - mining fee** |
+| **Stripe**      | $100               | N/A              | N/A            | $2.90 + $0.30 = $3.20 | $96.80 |
+| **PayPal**      | $100               | N/A              | N/A            | $3.49 + $0.49 = $3.98 | $96.02 |
 
 *Note: Transactions **≤ 0.000020 BTC** (~$1.40 at a $70,000 BTC price) are processed without service fees, but the Bitcoin network **mining fee will still apply**, as it is required for all Bitcoin transactions.*
 
@@ -61,6 +61,7 @@ Follow these steps to enable BTC payments on your AVideo platform:
 
 ## Transaction Fees
 - **Service fee:** 0.5% per transaction.
+- **Gateway fee:** $0.50 per $100 transaction.
 - **Network mining fee:** Always applies and varies based on blockchain congestion.
 - **Transactions ≤ 0.000020 BTC** are **fee-free** from service charges, but the **mining fee still applies**.
 - No hidden costs.
