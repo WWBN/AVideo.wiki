@@ -17,7 +17,7 @@ BTCPayments is the best option for monetizing content on your AVideo site. Unlik
 
 With BTCPayments, you keep more of your earnings, making it the best choice for AVideo site owners.
 
-Check the latest fee structure [[here](https://youphp.tube/marketplace/BTC/TermsOfService.php)](https://youphp.tube/marketplace/BTC/TermsOfService.php).
+Check the latest fee structure [here](https://youphp.tube/marketplace/BTC/TermsOfService.php).
 
 ## How to Configure BTCPayments
 Follow these steps to enable BTC payments on your AVideo platform:
@@ -62,6 +62,6 @@ Follow these steps to enable BTC payments on your AVideo platform:
 - No hidden costs.
 
 
-For updated fee details, please check [[this link](https://youphp.tube/marketplace/BTC/TermsOfService.php)](https://youphp.tube/marketplace/BTC/TermsOfService.php).
+For updated fee details, please check [this link](https://youphp.tube/marketplace/BTC/TermsOfService.php)
 
 By choosing BTCPayments, you get **lower fees, instant payments, and complete control over your funds**, making it the most reliable and cost-effective payment gateway for AVideo site owners.
