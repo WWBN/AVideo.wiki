@@ -25,6 +25,23 @@ The response will provide the hash:
 }
 ```
 
+
+## 6️⃣ 🎉 **React Sample for AVideo API**
+
+We have built a **React-based frontend sample** for AVideo!  
+This project **integrates AVideo’s API** to provide a modern, responsive UI.
+
+🔗 **Check out the GitHub Repository:**  
+👉 **[AVideo-React-Sample](https://github.com/WWBN/AVideo-React-Sample)**  
+
+**Features of the React Sample:**
+✔ Full API integration for video listing & playback  
+✔ Login/logout system using AVideo API  
+✔ Built with **React + TailwindCSS + Vite**  
+✔ Supports **Dark Mode & Responsive UI**  
+
+🚀 **Try it out and contribute!**
+
 ### Example API Calls
 
 - **Raw Password**:
