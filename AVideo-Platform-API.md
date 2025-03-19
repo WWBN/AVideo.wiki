@@ -148,7 +148,7 @@ $user = $_SESSION['user'];
 
 The API allows **third-party applications** to upload videos securely. The **Streamer** handles permissions, encoding, and security.  
 
-🔗 Follow the guide: **[[Uploading Videos from Third-Party Applications](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications)](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications)**
+🔗 Follow the guide: **[Uploading Videos from Third-Party Applications](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications)**
 
 ---
 
@@ -191,7 +191,7 @@ Want to **track user engagement** with videos and ads?
 - **Track ad impressions, clicks, and completions**
 - **Send data via API for analytics & reporting**
 
-📖 **[[Developer Guide: Collecting Video & Ad Play Statistics](https://github.com/WWBN/AVideo/wiki/Developer-Guide:-Collecting-Video-and-Ad-Play-Statistics)](https://github.com/WWBN/AVideo/wiki/Developer-Guide:-Collecting-Video-and-Ad-Play-Statistics)**  
+📖 **[Developer Guide: Collecting Video & Ad Play Statistics](https://github.com/WWBN/AVideo/wiki/Developer-Guide:-Collecting-Video-and-Ad-Play-Statistics)**  
 
 ---
 
@@ -201,7 +201,7 @@ We have built a **React-based frontend sample** for AVideo!
 This project **integrates AVideo’s API** to provide a modern, responsive UI.
 
 🔗 **Check out the GitHub Repository:**  
-👉 **[[AVideo-React-Sample](https://github.com/WWBN/AVideo-React-Sample)](https://github.com/WWBN/AVideo-React-Sample)**  
+👉 **[AVideo-React-Sample](https://github.com/WWBN/AVideo-React-Sample)**  
 
 **Features of the React Sample:**
 ✔ Full API integration for video listing & playback  
@@ -215,15 +215,15 @@ This project **integrates AVideo’s API** to provide a modern, responsive UI.
 
 ## 7️⃣ Additional Resources
 
-- 📌 **API Plugin Documentation**: [[AVideo API Plugin](https://github.com/WWBN/AVideo/wiki/API)](https://github.com/WWBN/AVideo/wiki/API)  
-- 📤 **Upload Guide**: [[Upload Videos via API](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications)](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications)  
-- 📊 **Statistics Guide**: [[Tracking Video & Ad Performance](https://github.com/WWBN/AVideo/wiki/Developer-Guide:-Collecting-Video-and-Ad-Play-Statistics)](https://github.com/WWBN/AVideo/wiki/Developer-Guide:-Collecting-Video-and-Ad-Play-Statistics)  
+- 📌 **API Plugin Documentation**: [AVideo API Plugin](https://github.com/WWBN/AVideo/wiki/API) 
+- 📤 **Upload Guide**: [Upload Videos via API](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications)s)  
+- 📊 **Statistics Guide**: [Tracking Video & Ad Performance](https://github.com/WWBN/AVideo/wiki/Developer-Guide:-Collecting-Video-and-Ad-Play-Statistics)
 
 ---
 
 ## 🤝 Contributing  
 Contributions are welcome! Submit a **pull request** or open an **issue** if you have suggestions.  
 
-👨‍💻 Developed by [[Daniel Neto](https://github.com/DanielnetoDotCom)](https://github.com/DanielnetoDotCom)  
+👨‍💻 Developed by [Daniel Neto](https://github.com/DanielnetoDotCom)
 ```
 
