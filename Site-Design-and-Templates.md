@@ -1,42 +1,85 @@
-# AVideo Platform Template and Design
-## What designs options do I have?
+## What design options do I have?
 
-We currently have:
+You have multiple customization options available on the AVideo platform:
 
-* 4 types of home page
-* 19 themes
-* and 10 different skins for the player
+- **4 types of home page designs**, including:
 
-this gives you almost 800 different combinations of design
+  1. **Gallery style**
+     A clean grid layout that showcases the latest videos and categories.  
+     🔗 [Live sample](https://tutorials.avideo.com/)  
+     ![gallery](https://github.com/user-attachments/assets/4f13036b-80ac-4338-9546-6bf774a29b57)
 
-# Add a custom CSS or javascript
+  2. **Netflix (Flix) style**  
+     Horizontal sliders by category, similar to the Netflix interface.  
+     🔗 [Live sample](https://flix.avideo.com/)  
+     ![flix](https://github.com/user-attachments/assets/90e9c777-2016-4968-bf4f-1a923c4b80f8)
 
-Besides you can mix all of them, you can also add some custom CSS or Javascript.
+  3. **Channel-focused style**  
+     The homepage displays videos grouped and prioritized by channel.  
+     ![channel](https://github.com/user-attachments/assets/91c469ea-d6ed-4191-9625-65c6ea220be0)
 
-for this, we made available, on the site, a place for you to put any CSS or Javascript code
+  4. **Player First Page**  
+     The main page is a full video player focused on a specific video.  
 
-Just go to the site configuration menu -> in the section Script Code -> Head Code, you will find a text area to place your code
+- **19 themes**
+- **10 different player skins**
 
-![image](https://user-images.githubusercontent.com/18009293/112020724-59a9c280-8b0f-11eb-8cdd-b4fddb9c337f.png)
+> This provides you with nearly **800 possible combinations** of layout and appearance.
 
-Also you can add some code into the plugin
+You can switch designs:
 
-![image](https://user-images.githubusercontent.com/18009293/112020594-3c74f400-8b0f-11eb-913c-eea77ddc80e1.png)
+- Directly from the **plugin manager**
+- Or by accessing:  
+  **Admin Panel → Customize Advanced → Design First Page**
+![settings](https://github.com/user-attachments/assets/31806aca-96f4-43a7-ad70-b708f77ba89d)
 
-> We do not recommend you to edit the AVideo files. if you do that you will not be able to follow the updates without losing all your modifications.
 
-# Do you need more customization?
+---
 
-If you are still not satisfied you can create plugins to customize your home page.
+## Add custom CSS or JavaScript
 
-for this, you will need previous knowledge in PHP, HTML, and CSS, preferable knowledge in Bootstrap 3.
+In addition to combining existing designs, you can also inject your own **custom CSS or JavaScript**.
 
-If you have this knowledge recommend you to copy the Gallery plugin, rename the plugin with your knowledge you can understand how it was done and create your own design
+There are two recommended ways to do this:
 
-# Can I hire you to create a design for me?
+### 1. Via Admin Panel
 
-Sorry, at the moment we do not offer design customization services.
+Go to:  
+**Admin Panel → Customize Advanced → Script Code → Head Code**
 
-# Can I hire you to teach me how to code?
+You'll find a text area to paste your custom code:
 
-Sorry, at the moment we do not teach development, but you can use GitHub to make questions, including development questions.
+![Head Code](https://user-images.githubusercontent.com/18009293/112020724-59a9c280-8b0f-11eb-8cdd-b4fddb9c337f.png)
+
+### 2. Via Plugins
+
+Some plugins allow injecting code as well:
+
+![Plugin Custom Code](https://user-images.githubusercontent.com/18009293/112020594-3c74f400-8b0f-11eb-913c-eea77ddc80e1.png)
+
+> ⚠️ **Do not modify core AVideo files directly.** Doing so will prevent future updates from working properly and may result in lost changes.
+
+---
+
+## Do you need more customization?
+
+If the built-in options are not enough, you can develop your own **custom plugin** to control the home page design.
+
+To do this, you will need:
+
+- Knowledge of **PHP**, **HTML**, and **CSS**
+- Preferably experience with **Bootstrap 3**
+
+I recommend copying the existing **Gallery** plugin, renaming it, and using it as a starting point to build your own design.
+
+---
+
+## Can I hire you to create a design for me?
+
+At the moment, **we do not offer design customization services**.
+
+---
+
+## Can I hire you to teach me how to code?
+
+Currently, **we do not provide coding instruction**, but you are welcome to use our GitHub repository to ask questions, including technical and development-related inquiries.
