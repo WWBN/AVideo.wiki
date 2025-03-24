@@ -4,22 +4,26 @@ You have multiple customization options available on the AVideo platform:
 
 - **4 types of home page designs**, including:
 
-  1. **Gallery style**
-     A clean grid layout that showcases the latest videos and categories.  
-     🔗 [Live sample](https://tutorials.avideo.com/)  
-     ![gallery](https://github.com/user-attachments/assets/4f13036b-80ac-4338-9546-6bf774a29b57)
+### 1. Gallery style
+A clean grid layout that showcases the latest videos and categories.  
 
-  2. **Netflix (Flix) style**  
-     Horizontal sliders by category, similar to the Netflix interface.  
-     🔗 [Live sample](https://flix.avideo.com/)  
-     ![flix](https://github.com/user-attachments/assets/90e9c777-2016-4968-bf4f-1a923c4b80f8)
+#### 🔗 Live sample  
+[https://tutorials.avideo.com/](https://tutorials.avideo.com/)  
+![gallery](https://github.com/user-attachments/assets/4f13036b-80ac-4338-9546-6bf774a29b57)
 
-  3. **Channel-focused style**  
-     The homepage displays videos grouped and prioritized by channel.  
-     ![channel](https://github.com/user-attachments/assets/91c469ea-d6ed-4191-9625-65c6ea220be0)
+### 2. Netflix (Flix) style
+Horizontal sliders by category, similar to the Netflix interface.  
 
-  4. **Player First Page**  
-     The main page is a full video player focused on a specific video.  
+#### 🔗 Live sample  
+[https://flix.avideo.com/](https://flix.avideo.com/)  
+![flix](https://github.com/user-attachments/assets/90e9c777-2016-4968-bf4f-1a923c4b80f8)
+
+### 3. Channel-focused style
+The homepage displays videos grouped and prioritized by channel.  
+![channel](https://github.com/user-attachments/assets/91c469ea-d6ed-4191-9625-65c6ea220be0)
+
+### 4. Player First Page
+The main page is a full video player focused on a specific video.
 
 - **19 themes**
 - **10 different player skins**
@@ -30,9 +34,8 @@ You can switch designs:
 
 - Directly from the **plugin manager**
 - Or by accessing:  
-  **Admin Panel → Customize Advanced → Design First Page**
+  **Admin Panel → Customize Advanced → Design First Page**  
 ![settings](https://github.com/user-attachments/assets/31806aca-96f4-43a7-ad70-b708f77ba89d)
-
 
 ---
 
@@ -47,17 +50,27 @@ There are two recommended ways to do this:
 Go to:  
 **Admin Panel → Customize Advanced → Script Code → Head Code**
 
-You'll find a text area to paste your custom code:
-
+You'll find a text area to paste your custom code:  
 ![Head Code](https://user-images.githubusercontent.com/18009293/112020724-59a9c280-8b0f-11eb-8cdd-b4fddb9c337f.png)
 
 ### 2. Via Plugins
 
-Some plugins allow injecting code as well:
-
+Some plugins allow injecting code as well:  
 ![Plugin Custom Code](https://user-images.githubusercontent.com/18009293/112020594-3c74f400-8b0f-11eb-913c-eea77ddc80e1.png)
 
 > ⚠️ **Do not modify core AVideo files directly.** Doing so will prevent future updates from working properly and may result in lost changes.
+
+---
+
+## Want to build your own layout or front page?
+
+If you'd like full control over your site's layout, you can build your own frontend using our official API:
+
+- 🔗 [AVideo Platform API documentation](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-API)
+- 🧩 [AVideo React Sample (Frontend using the API)](https://github.com/WWBN/AVideo-React-Sample)
+
+> ⚠️ **We do not provide design jobs or frontend development services.**  
+> You're welcome to use our API and samples to create your own solution.
 
 ---
 
