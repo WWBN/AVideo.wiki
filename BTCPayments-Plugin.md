@@ -35,19 +35,21 @@ For more details, visit: [AVideo Wallet Guide](https://github.com/WWBN/AVideo/wi
 
 ## Example: Fees for a $100 Payment
 
-**BTCPayments transactions are processed as fast as possible, typically in ~10 minutes.**
+| Payment Method                    | Transaction Amount | Processing Time              | Fixed Gateway Fee | Service Fee (0.5%) | Mining Fee (approx.) | Total Fees | Net Received |
+|----------------------------------|--------------------|------------------------------|-------------------|--------------------|----------------------|------------|--------------|
+| **BTCPayments (High-Speed)**     | $100               | ~10 minutes (1 confirmation) | $0.50             | $0.50              | ~$0.30               | $1.30      | $98.70       |
+| **Stripe**                       | $100               | 1–3 business days            | $0.30             | $2.90 (2.9%)       | N/A                  | $3.20      | $96.80       |
+| **PayPal**                       | $100               | Instant to 24 hours          | $0.49             | $3.49 (3.49%)      | N/A                  | $3.98      | $96.02       |
 
-| Payment Method                    | Transaction Amount | Processing Time              | Gateway Fee                   | Total Fees | Net Received |
-|----------------------------------|--------------------|------------------------------|-------------------------------|-------------|---------------|
-| **BTCPayments (High-Speed)**     | $100               | ~10 minutes (1 confirmation) | $0.50 + 0.5% ($0.50) + ~$0.30 mining fee | **$1.30**   | **$98.70**    |
-| **Stripe**                       | $100               | 1–3 business days            | 2.9% ($2.90) + $0.30          | **$3.20**   | **$96.80**    |
-| **PayPal**                       | $100               | Instant to 24 hours          | 3.49% ($3.49) + $0.49         | **$3.98**   | **$96.02**    |
-
-*Note: Fee structures and processing times were accurate at the time of writing.  
-Stripe generally settles to bank accounts within 1–3 business days.  
-PayPal may allow instant transfers, but bank withdrawals can take up to 24 hours.  
-BTCPayments uses Bitcoin High-Speed mode (~10 min confirmation).  
-**Always check the official documentation of each payment gateway** for the most up-to-date fees and processing rules.*
+*Notes:*
+- **BTCPayments**  
+  - **Fixed Gateway Fee:** $0.50 flat per transaction.  
+  - **Service Fee:** 0.5% of the transaction amount ($0.50 for $100).  
+  - **Mining Fee:** Approx. $0.30 depending on Bitcoin network conditions.
+- **Stripe and PayPal**  
+  - The total fee includes the percentage-based fee and a fixed fee per transaction.  
+  - No additional mining or network fees apply.
+- **Important:** This information was accurate at the time of writing. **Always refer to the official documentation** of each payment gateway for the latest fees and processing times.
 
 ### **Why BTCPayments is the Lowest Fee Option**
 - **Compared to Stripe**: Stripe charges **2.9% + $0.30**, which is **higher than BTCPayments**.
