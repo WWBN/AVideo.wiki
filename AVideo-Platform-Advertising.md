@@ -17,9 +17,9 @@ you can see more details about it [here](https://github.com/WWBN/AVideo/wiki/AD_
 
 # Google IMA plugin
 
-That is a video ad, that can pre-roll, mid-roll or post-roll your videos, you can find more details [here](https://github.com/WWBN/AVideo/wiki/Plugin:-GoogleAds_IMA---Videos-Ads-on-your-page)
+That is a video ad, that can pre-roll, mid-roll or post-roll your videos, you can find more details [here](https://github.com/WWBN/AVideo/wiki/GoogleAds_IMA---Videos-Ads-on-your-page)
 
 # Ad Server Plugin
 
 With this plugin you can make your own videos work like Google AdSense for videos, your videos will be the advertisements, you can also share your VMAP/VAST link to display your video ads in other platforms
-check more details [here](https://github.com/WWBN/AVideo/wiki/Ad-Server-Plugin)
+check more details [here](https://github.com/WWBN/AVideo/wiki/AD_Server-Plugin)
