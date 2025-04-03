@@ -35,12 +35,15 @@ If a user is not logged in, they will be prompted to enter their name before joi
 ### 3. The Meet Page Overview
 
 #### 3.1 The Meet Button
+
 Clicking the **Meet** button will take you to the Meet Page, where you can manage your meetings.
 
 #### 3.2 Server Status
+
 On the Meet Page, you can check the status of your server to see if it is ready to host meetings. If needed, you can switch to another server directly from this button.
 
 #### 3.3 Meetings List
+
 This section displays:
 - **Upcoming Meetings**: Meetings that you have scheduled or can attend.
 - **New Meet Tab**: Create a new meet instantly.
@@ -50,81 +53,50 @@ This section displays:
 
 ---
 
-### 4. Live Streaming with Your Webcam
+### 4. Types of Servers
 
-You can use your webcam to broadcast live directly from the meet:
-- Simply start your webcam, and then you can share either the **Live Link** or the **Meet Link** with others.
+The plugin allows you to host meetings on either custom servers or our managed infrastructure.
 
-This feature requires the **Livestream Service** to enable live broadcasting.
-
-![Webcam Livestream](https://user-images.githubusercontent.com/18009293/92117809-0cad0b80-edcc-11ea-9fc5-b3d83c94e254.png)
-
----
-
-### 5. Types of Servers
-
-The plugin allows you to host meetings on either custom servers or our Premium servers.
-
-
-
-| Feature                           | Public Meet Server                      | Premium Meet Server         | Custom Jitsi                           |
-|-----------------------------------|-----------------------------------------|---------------------------------------|----------------------------------------|
-| **Maximum Participants**          | 30 participants per meet               | Unlimited (hardware-dependent)       | Unlimited (hardware-dependent)        |
-| **Simultaneous Livestreams**      | 1 livestream service                   | Unlimited (hardware-dependent)       | Not supported        |
-| **Livestream Time Limit**         | 30 minutes per livestream              | Unlimited                            | Not supported                              |
-| **Wait Time for Inactive Servers**| 2 minutes if server restarts           | No wait time                         | No wait time                          |
-| **Custom Logo**                   | Supported                              | Supported                            | Not supported                             |
-| **Recording Meetings**            | Not supported                          | Supported                            | Supported                             |
-| **Server Performance**            | Shared server with other users         | Dedicated server for better performance | Depends on the server infrastructure  |
-| **Monthly Cost**                  | Free                                   | Starts at $100/month                | Custom setup costs only (no monthly fees) |
+| Feature                           | Free Public Meet Server              | Premium Meet Server              | Custom Jitsi                         |
+|-----------------------------------|--------------------------------------|----------------------------------|--------------------------------------|
+| **Maximum Participants**          | 5 participants per meet              | Unlimited (hardware-dependent)   | Unlimited (hardware-dependent)       |
+| **Simultaneous Livestreams**      | 1 livestream (shared)                | Unlimited (hardware-dependent)   | Not supported                        |
+| **Livestream Time Limit**         | 10 minutes per livestream            | Unlimited                        | Not supported                        |
+| **Wait Time for Inactive Servers**| Up to 2 minutes                      | No wait time                     | No wait time                         |
+| **Custom Logo**                   | Supported                            | Supported                        | Not supported                        |
+| **Recording Meetings**            | Not supported                        | Supported                        | Not supported                        |
+| **Server Performance**            | Shared with other users              | Dedicated performance            | Depends on your setup                |
+| **Monthly Cost**                  | Free                                 | Starts at $100/month             | Custom setup only (no monthly fee)   |
 
 ### Notes:
-- **Custom Jitsi**: Requires technical knowledge to set up and manage using tools like [Jitsi Docker](https://github.com/jitsi/docker-jitsi-meet). No recurring fees but depends on your server's infrastructure and maintenance. 
-- **Premium Meet Server **: Offers the best convenience and performance but comes with a higher cost. 
-- **Public Meet Server**: Free to use but with significant limitations on features and performance.
 
----
+- **Free Public Servers** are great to get started, but have strong limitations: only **5 participants** per meeting and a **10-minute livestream** cap. You may also face delays due to inactivity.
+- **Premium Servers** remove all limits: unlimited participants, no livestream time limits, and reliable performance.
+- **Custom Jitsi Installations** are possible via [Jitsi Docker](https://github.com/jitsi/docker-jitsi-meet), but **livestream and recording features are not supported** unless you develop complex custom solutions.
 
-### 6. Premium Servers
+If you're serious about hosting meetings and livestreaming, a **Premium Server** is the best choice:
 
-#### 6.1 Benefits of Premium Servers
-
-With **Premium Servers**, you don’t need to install Jitsi yourself. You can switch between servers for better performance, and we currently offer servers in North America and Europe, with more regions to be added soon.
-
-![Server selection](https://user-images.githubusercontent.com/18009293/92111613-f189ce00-edc2-11ea-9fe8-0fa807c15198.png)
-
-##### Premium Server Benefits:
-- All the features of your own Jitsi installation.
-- Ability to broadcast live directly to your AVideo platform.
-
-**Check Meet limits here:**
+- No participant or duration limits
+- Full access to livestreaming and recording
+- Better performance and no waiting times
+- Brandable and stable infrastructure
 
 ![Meet Limits](https://user-images.githubusercontent.com/18009293/92112959-f51e5480-edc4-11ea-97b5-7c962b575a7f.png)
 
 ---
 
-### 7. Free/Public Servers
+### 5. Premium Server Packages
 
-With **free/public servers**, you can host unlimited meetings. However, some restrictions apply:
-- **Maximum participants per meet**: Default is 30 participants.
-- **Streamer services**: Default allows 1 simultaneous livestreaming service.
-- **Livestream time limit**: Default is 30 minutes per livestream.
+We offer two Premium Server plans:
 
-If you’re using free servers, there may be a 2-minute wait time if the server has to restart after being inactive.
+- **$100/month**: Use your own server with our optimized Jitsi configuration.
+- **$120/month**: Use our fully managed server (recommended).
 
----
+**Both include:**
 
-### 8. Premium Server Packages
+- Unlimited meetings and livestreams
+- No time or user limits
+- High performance and uptime
+- All features enabled (recording, livestream, branding, etc.)
 
-We offer two Premium Server packages:
-
-- **$100/month**: Use your own server.
-- **$120/month**: Use our managed server.
-
-Both packages allow unlimited meetings without wait times, limited only by the server’s hardware capacity.
-
----
-
-### 9. Custom Jitsi Installation
-
-If you prefer to use your own Jitsi installation, we support it through [Jitsi Docker](https://github.com/jitsi/docker-jitsi-meet). You can follow [this tutorial](https://github.com/WWBN/AVideo/wiki/Custom-Jitsi) to set up your custom Jitsi environment.
+➡️ Contact us to upgrade and unlock the full power of the Meet Plugin.
