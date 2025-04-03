@@ -49,8 +49,6 @@ This section displays:
 - **New Meet Tab**: Create a new meet instantly.
 - **Schedule Tab**: Schedule a meet for the future.
 
-![Meet page](https://user-images.githubusercontent.com/18009293/92325048-d49d0700-f01d-11ea-8a4d-6b3ae04beac5.png)
-
 ---
 
 ### 4. Types of Servers
