@@ -13,7 +13,7 @@
 Make sure the **API** plugin is active on your server.
 
 * In the admin dashboard go to **Plugins ➜ API ➜ Info** to browse all resources.
-* **Demo site:** <https://demo.avideo.com/plugin/API/info.php>
+* **Demo site:** <https://demo.avideo.com/plugin/API/>
 
 ![API‑info‑demo](https://user-images.githubusercontent.com/18009293/217550724-0aa59b4d-3f7d-46ad-abdb-eb1da0a80c79.gif)
 
