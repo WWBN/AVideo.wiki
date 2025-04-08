@@ -1,229 +1,208 @@
-This document provides an overview of the AVideo API, including usage examples and authentication methods. The API enables third-party applications to interact with the AVideo platform. You can use this API to build custom applications or integrate with our mobile and web applications.
+## 🚀 Quick‑Start Checklist
+
+1. **Enable the API plugin** (Admin ➜ *Plugins* ➜ **API** ➜ *Enable*).
+2. Choose the **endpoint style** you prefer (legacy or simplified).
+3. **Authenticate** users (raw password, encoded password, or bearer token).
+4. Call the required **endpoint** (see the reference below).
+5. Handle the **JSON response** in your application.
+
+---
 
 ## 1️⃣ Enabling the API Plugin
 
-Ensure the **API plugin** is enabled on your AVideo installation. Access the **Info** button within the plugin settings to explore available resources. You must have admin privileges to access this information.  
+Make sure the **API** plugin is active on your server.
 
-Here’s an example from the demo site:  
-🔗 [API Info](https://demo.avideo.com/plugin/API/info.php)  
+* In the admin dashboard go to **Plugins ➜ API ➜ Info** to browse all resources.
+* **Demo site:** <https://demo.avideo.com/plugin/API/info.php>
 
-![chrome-capture-2023-1-8](https://user-images.githubusercontent.com/18009293/217550724-0aa59b4d-3f7d-46ad-abdb-eb1da0a80c79.gif)
-
----
-
-## 2️⃣ Authentication
-
-Most API calls require user authentication. You can submit either a raw password or an encoded password:
-
-- **Raw Password**: Use the plain password directly.
-- **Encoded Password**: Use a hashed password. Password hashes are unique per website.  
-
-To generate a hash for a password, use the `encryptPass` endpoint:  
-
-```
-https://demo.avideo.com/objects/encryptPass.json.php?pass=123
-```
-
-**Response Example:**
-```json
-{
-    "hash": "f321d14cdeeb7cded7489f504fa8862b"
-}
-```
+![API‑info‑demo](https://user-images.githubusercontent.com/18009293/217550724-0aa59b4d-3f7d-46ad-abdb-eb1da0a80c79.gif)
 
 ---
 
-### 🔹 **Example API Calls**
+## 2️⃣ Endpoint Formats
 
-- **Raw Password Login:**
-  ```
-  https://demo.avideo.com/plugin/API/get.json.php?APIName=signIn&user=admin&pass=123
-  ```
+| Purpose | Legacy Format | **Simplified Format (recommended)** |
+|---------|---------------|-------------------------------------|
+| Sign‑in | `/plugin/API/get.json.php?APIName=signIn&user=admin&pass=123` | `/api/signIn?user=admin&pass=123` |
+| Any API | `/plugin/API/get.json.php?APIName={name}&…` | `/api/{name}?…` |
 
-- **Encoded Password Login:**
-  ```
-  https://demo.avideo.com/plugin/API/get.json.php?APIName=signIn&user=admin&pass=f321d14cdeeb7cded7489f504fa8862b&encodedPass=true
-  ```
+> **Tip:** To migrate, simply replace `…/plugin/API/get.json.php?APIName=` with `…/api/`.
 
 ---
 
-### 🛠 **Simple Reusable Login Script**
-A complete PHP login script using AVideo API:
+## 3️⃣ Authentication Methods
 
-- **Authenticates users with raw or encoded passwords**
-- **Stores session after successful login**
-- **Includes session validation and logout functionality**
+### 3.1 Raw Password
 
-#### **📄 `login.php`**
+Send the plain password in the `pass` parameter.
+
+### 3.2 Encoded Password
+
+1. Generate an MD5 hash:
+
+   ```http
+   GET https://demo.avideo.com/objects/encryptPass.json.php?pass=123
+   ```
+2. Use the hash in `pass` and add `encodedPass=true`.
+
+### 3.3 Bearer Token
+
+If you generated an API secret, send it in the header:
+
+```
+Authorization: Bearer YOUR_API_SECRET
+```
+
+---
+
+## 4️⃣ Example Sign‑In Calls
+
+```http
+# Raw password
+GET https://demo.avideo.com/api/signIn?user=admin&pass=123
+
+# Encoded password
+GET https://demo.avideo.com/api/signIn?user=admin&pass=f321d14cdeeb7cded7489f504fa8862b&encodedPass=true
+```
+
+---
+
+## 5️⃣ Reusable PHP Login Helper
+
 ```php
 <?php
+/** Simple AVideo API login helper. */
 session_start();
+const API_BASE = 'https://demo.avideo.com/api/';
 
-// AVideo API Base URL
-define('API_URL', 'https://demo.avideo.com/plugin/API/get.json.php');
-
-// Function to authenticate the user
-function authenticateUser($username, $password) {
-    $apiUrl = API_URL . "?APIName=signIn&user=" . urlencode($username) . "&pass=" . urlencode($password);
-
-    // Perform API request
-    $response = file_get_contents($apiUrl);
-    $data = json_decode($response, true);
-
-    // Check if authentication was successful
-    if (!empty($data['status']) && $data['status'] === "1") {
-        $_SESSION['user'] = [
-            'id' => $data['id'],
-            'user' => $data['user'],
-            'name' => $data['name'],
-            'email' => $data['email']
-        ];
+function signIn(string $user, string $pass): bool {
+    $url = API_BASE . 'signIn?user=' . urlencode($user) . '&pass=' . urlencode($pass);
+    $json = @file_get_contents($url);
+    $data = json_decode($json, true);
+    if (!empty($data['status']) && $data['status'] === '1') {
+        $_SESSION['user'] = $data;
         return true;
     }
     return false;
 }
 
-// Function to check if the user is logged in
-function isUserLoggedIn() {
-    return isset($_SESSION['user']);
-}
-
-// Handle logout
-if (isset($_GET['logout'])) {
-    session_destroy();
-    header("Location: login.php");
-    exit;
-}
-
-// Handle form submission
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = $_POST['username'] ?? '';
-    $password = $_POST['password'] ?? '';
-
-    if (authenticateUser($username, $password)) {
-        header("Location: dashboard.php"); // Redirect to dashboard
+function requireLogin(): void {
+    if (empty($_SESSION['user'])) {
+        header('Location: login.php');
         exit;
-    } else {
-        $error = "Invalid username or password.";
     }
 }
 ?>
 ```
 
-#### **📄 `dashboard.php`**
-This page **validates the session** and displays the user details:
+---
 
-```php
-<?php
-session_start();
-if (!isset($_SESSION['user'])) {
-    header("Location: login.php");
-    exit;
-}
+## 6️⃣ Uploading Videos
 
-$user = $_SESSION['user'];
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
-</head>
-<body>
+Use the **Streamer** API to upload videos from external systems.
 
-<h2>Welcome, <?php echo htmlspecialchars($user['name']); ?>!</h2>
-<p>User: <?php echo htmlspecialchars($user['user']); ?></p>
-<p>Email: <?php echo htmlspecialchars($user['email']); ?></p>
-
-<a href="login.php?logout=true">Logout</a>
-
-</body>
-</html>
-```
+**Guide:** <https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications>
 
 ---
 
-## 3️⃣ Uploading Videos via API
+## 7️⃣ Sample Video Query
 
-The API allows **third-party applications** to upload videos securely. The **Streamer** handles permissions, encoding, and security.  
-
-🔗 Follow the guide: **[Uploading Videos from Third-Party Applications](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications)**
-
----
-
-## 4️⃣ Sample API Response (Video Data)
-
-Example API call for fetching videos:
-```
-https://demo.avideo.com/plugin/API/get.json.php?APIName=video&catName=default&rowCount=1
+```http
+GET https://demo.avideo.com/api/video?catName=default&rowCount=1
 ```
 
-**Response Example:**
 ```json
 {
-    "error": false,
-    "response": {
-        "rows": [
-            {
-                "id": 7618408,
-                "title": "&zwnj;Live 24 hours",
-                "channelName": "MovieclipsTrailers",
-                "poster": "https://demo.avideo.com/plugin/Live/getImage.php?u=movieclips&format=jpg",
-                "link": "https://demo.avideo.com/live/0/MovieclipsTrailers",
-                "views_count": 0,
-                "duration": "Live",
-                "likes": 0,
-                "dislikes": 0
-            }
-        ]
-    }
+  "error": false,
+  "response": {
+    "rows": [
+      {
+        "id": 7618408,
+        "title": "Live 24 hours",
+        "channelName": "MovieclipsTrailers",
+        "poster": "https://demo.avideo.com/plugin/Live/getImage.php?u=movieclips&format=jpg",
+        "link": "https://demo.avideo.com/live/0/MovieclipsTrailers",
+        "views_count": 0,
+        "duration": "Live",
+        "likes": 0,
+        "dislikes": 0
+      }
+    ]
+  }
 }
 ```
 
 ---
 
-## 5️⃣ Collecting Video & Ad Play Statistics
+## 8️⃣ Collecting Video & Ad Statistics
 
-Want to **track user engagement** with videos and ads?  
-🔹 Learn how to:
-- **Monitor watch time, last position, and total views**
-- **Track ad impressions, clicks, and completions**
-- **Send data via API for analytics & reporting**
+Track user engagement (watch time, last position, ad impressions, etc.) and push the data back via API.
 
-📖 **[Developer Guide: Collecting Video & Ad Play Statistics](https://github.com/WWBN/AVideo/wiki/Developer-Guide:-Collecting-Video-and-Ad-Play-Statistics)**  
+**Guide:** <https://github.com/WWBN/AVideo/wiki/Developer-Guide:-Collecting-Video-and-Ad-Play-Statistics>
 
 ---
 
-## 6️⃣ 🎉 **React Sample for AVideo API**
+## 9️⃣ React Front‑End Sample
 
-We have built a **React-based frontend sample** for AVideo!  
-This project **integrates AVideo’s API** to provide a modern, responsive UI.
+A ready‑to‑fork **React + Tailwind + Vite** project that consumes the AVideo API.
 
-🔗 **Check out the GitHub Repository:**  
-👉 **[AVideo-React-Sample](https://github.com/WWBN/AVideo-React-Sample)**  
+GitHub: <https://github.com/WWBN/AVideo-React-Sample>
 
-**Features of the React Sample:**
-✔ Full API integration for video listing & playback  
-✔ Login/logout system using AVideo API  
-✔ Built with **React + TailwindCSS + Vite**  
-✔ Supports **Dark Mode & Responsive UI**  
+Key features:
 
-🚀 **Try it out and contribute!**
+* Video listing & playback
+* API‑based login/logout
+* Dark‑mode support & responsive UI
 
 ---
 
-## 7️⃣ Additional Resources
+## 🔟 Viewing the OpenAPI 3.1 Specification
 
-- 📌 **API Plugin Documentation**: [AVideo API Plugin](https://github.com/WWBN/AVideo/wiki/API) 
-- 📤 **Upload Guide**: [Upload Videos via API](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications)s)  
-- 📊 **Statistics Guide**: [Tracking Video & Ad Performance](https://github.com/WWBN/AVideo/wiki/Developer-Guide:-Collecting-Video-and-Ad-Play-Statistics)
+> **You must be logged in as an admin to view the live spec.**  
+> **Demo credentials:** `user: admin`  `pass: 123`
 
----
+1. Log in to the demo site: <https://demo.avideo.com/>
+2. Navigate to: <https://demo.avideo.com/plugin/API/>
+3. The page automatically loads the **Swagger UI**, displaying the full **OpenAPI 3.1** specification—endpoints, parameters, schemas, and example responses.
 
-## 🤝 Contributing  
-Contributions are welcome! Submit a **pull request** or open an **issue** if you have suggestions.  
+You can access the same documentation on any self‑hosted AVideo instance at:
 
-👨‍💻 Developed by [Daniel Neto](https://github.com/DanielnetoDotCom)
+```
+https://YOUR‑DOMAIN/plugin/API/
 ```
 
+---
+
+## 1️⃣1️⃣ Common Endpoints (Cheat‑Sheet)
+
+| Endpoint | Purpose |
+|----------|---------|
+| `signIn` | Authenticate a user |
+| `signUp` | Create an account |
+| `video` | List videos |
+| `videoAddView` | Register a view |
+| `categories` | List categories |
+| `encryptPass` | MD5 hash generator |
+| `live` | List live streams |
+| `search` | Search videos & channels |
+| `user` | User profile data |
+
+> Refer to the **OpenAPI 3.1** spec for complete details.
+
+---
+
+## 1️⃣2️⃣ Additional Resources
+
+* **API Plugin Wiki** – <https://github.com/WWBN/AVideo/wiki/API>
+* **Upload Guide** – <https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications>
+* **Statistics Guide** – <https://github.com/WWBN/AVideo/wiki/Developer-Guide:-Collecting-Video-and-Ad-Play-Statistics>
+
+---
+
+## 🤝 Contributing
+
+Pull requests and issues are welcome. If you spot an error or want to extend the API, open a ticket or PR on GitHub.
+
+---
+
+*Authored & maintained by [[Daniel Neto](https://github.com/DanielnetoDotCom)](https://github.com/DanielnetoDotCom)*
