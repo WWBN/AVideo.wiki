@@ -163,7 +163,7 @@ Key features:
 
 1. Log in to the demo site: <https://demo.avideo.com/>
 2. Navigate to: <https://demo.avideo.com/plugin/API/>
-3. The page automatically loads the **Swagger UI**, displaying the full **OpenAPI 3.1** specification—endpoints, parameters, schemas, and example responses.
+3. The page automatically loads the full **OpenAPI 3.1** specification—endpoints, parameters, schemas, and example responses.
 
 You can access the same documentation on any self‑hosted AVideo instance at:
 
