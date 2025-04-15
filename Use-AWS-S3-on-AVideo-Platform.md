@@ -1,26 +1,68 @@
-# Configure S3 
+# 🗂️ How to Configure the AWS_S3 Plugin
 
-Basically the plugin works with any S3 storage compatible. 
+## 📦 What does this plugin do?
 
-**Details:**
-* Only videos will be saved on S3, all images will be saved locally.
-* Dummy video with 10 bytes will be locally saved, for system reference only.
+- Uploads **videos only** to Amazon S3 or any S3-compatible storage provider.
+- **Images and small files** are stored locally.
+- A **dummy 10-byte file** is stored locally to maintain internal references in AVideo.
 
-## Configure S3
-1. Log into your console and go to the S3 tool and click create a bucket.
-1. Create a user with credentials who has permissions to read/write to this new bucket. Also, add AmazonS3FullAccess policy for the AWS user.
-1. Record your Access Key ID and show your secret access key.
-1. Make sure you grab the correct region from [this doc](https://docs.aws.amazon.com/general/latest/gr/s3.html)
+---
 
-> If you are using Amazon S3 the endpoint must be blank. endpoint is only for third parties S3 companies.
+## ✅ Step-by-Step Setup
 
-# Enable your AWS_S3 plugin
-## Edit the plugin parameters
+### 1. Create a Bucket
 
-Add the credentials into the plugin fields
+- Log in to your S3 provider (e.g., AWS, Wasabi).
+- Go to **S3 → Create bucket**.
+- Choose a **region** (e.g., `us-west-2`).
+- Set the **bucket name** (e.g., `avideo`).
 
-## Details for Wasabi S3
+### 2. Create a User with Access
 
-https://github.com/WWBN/AVideo/wiki/How-do-I-use-the-AWS-S3-plugin-with-Wasabi
+- Go to **IAM → Users → Add user**.
+- Enable **Programmatic access**.
+- Attach the **AmazonS3FullAccess** policy (or similar for non-AWS).
+- Save your **Access Key ID** and **Secret Access Key**.
 
+---
 
+## 🔧 Plugin Configuration (in AVideo)
+
+Go to **Plugins → AWS_S3 → Edit parameters**, and fill out the form:
+
+| Field | Description |
+|-------|-------------|
+| `region` | Your bucket region (e.g., `us-west-2`) |
+| `bucket_name` | Name of the bucket (e.g., `avideo`) |
+| `key` | Access Key ID |
+| `secret` | Secret Access Key |
+| `endpoint` | Leave blank for Amazon S3. Use a full endpoint URL (e.g., `s3.wasabisys.com`) for third-party providers |
+| `profile` | Optional; leave blank unless using a named AWS CLI profile |
+| `useS3DirectLink` | Recommended: check this to enable direct S3 access |
+| `presignedRequestSecondsTimeout` | Default: `43200` (12 hours) |
+| `CDN_Link` | Optional: add CDN URL if you're using CloudFront or similar |
+| `makeMyFilesPublicRead` | Optional: check to make uploaded videos public |
+
+After filling it out, click **Save changes**.
+
+---
+
+## 🧪 Test the Connection
+
+You’ll see these test buttons beside the plugin:
+
+- ✅ **Upload to S3** – Uploads a test file
+- 📥 **Download from S3** – Downloads a test file
+- 🧪 **Upload Test** – Full test (upload & download)
+
+---
+
+## 🔁 For Non-AWS S3 Providers
+
+If using **Wasabi**, **Backblaze**, or others:
+
+- You **must** set the `endpoint` field (e.g., `s3.wasabisys.com`)
+- All other fields work the same
+
+See detailed Wasabi instructions here:  
+👉 [How do I use the AWS S3 plugin with Wasabi](https://github.com/WWBN/AVideo/wiki/How-do-I-use-the-AWS-S3-plugin-with-Wasabi)
