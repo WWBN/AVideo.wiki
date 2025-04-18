@@ -1,34 +1,56 @@
-In an effort to enhance the security and performance of your AVideo platform, we provide a feature to block unwanted bots from accessing your site. This guide will walk you through how to enable bot blocking on your site by configuring the `stopBotsList` and `stopBotsWhiteList` parameters.
+## 🚫 How to Block Unwanted Bots from Your AVideo Site
 
-### Configuration Steps
+To protect your AVideo site and make it run better, you can block bots (automated programs) that try to access your site without permission. Some bots are helpful (like Google), but many just slow down your site or scrape your content.
 
-1. **Access Configuration File:**
-   - Navigate to your AVideo installation directory.
-   - Locate the `videos/configuration.php` file. This is where you'll add your bot blocking configurations.
+This guide shows how to block bad bots and allow good ones.
 
-2. **Define Bots to Block:**
-   - Within the `configuration.php` file, you need to specify which user agents (bots) you wish to block. 
-   - Add the `$global['stopBotsList']` array with values representing parts of the user agent strings of the bots you want to block. 
+---
 
-   Example:
-   ```php
-   $global['stopBotsList'] = array('headless', 'bot', 'spider', 'rouwler', 'Nuclei', 'MegaIndex', 'NetSystemsResearch', 'CensysInspect', 'slurp', 'crawler', 'curl', 'fetch', 'loader');
-   ```
+### 🛠 Steps to Set Up Bot Blocking
 
-3. **Define Bots to Whitelist:**
-   - In some cases, you might want to allow certain bots (e.g., search engine crawlers) to access your site for SEO purposes.
-   - Use the `$global['stopBotsWhiteList']` array to specify user agent strings for bots that should bypass the block.
+#### 1. **Open the Configuration File**
+- Go to your AVideo folder on the server.
+- Find and open the file called `configuration.php` (it's inside the `videos` folder).
 
-   Example:
-   ```php
-   $global['stopBotsWhiteList'] = array('facebook', 'google', 'bing', 'yahoo', 'yandex', 'twitter');
-   ```
+#### 2. **List the Bad Bots You Want to Block**
+- Look for a line that starts with `$global['stopBotsList']`.
+- If it doesn’t exist, add this line with the bots you want to block:
 
-4. **Save Your Changes:**
-   - After adding the arrays to your `configuration.php` file, save your changes.
+```php
+$global['stopBotsList'] = array('headless', 'bot', 'spider', 'rouwler', 'Nuclei', 'MegaIndex', 'NetSystemsResearch', 'CensysInspect', 'slurp', 'crawler', 'curl', 'fetch', 'loader');
+```
 
-### How It Works
+> These names match parts of the visitor's browser (User-Agent). If a bot uses one of these, it will be blocked.
 
-- The script checks the `User-Agent` header of incoming requests against the list of bots you've defined in the `$global['stopBotsList']`.
-- If a match is found, and the bot is not in the `$global['stopBotsWhiteList']`, the request is terminated, and a message "Bot Found" along with the bot's user agent is displayed.
-- Bots that are listed in the `stopBotsWhiteList` will be allowed access, overriding the block list.
+#### 3. **Allow Good Bots (Optional)**
+- Some bots are helpful (like search engines). You can allow them by adding this line:
+
+```php
+$global['stopBotsWhiteList'] = array('facebook', 'google', 'bing', 'yahoo', 'yandex', 'twitter');
+```
+
+> Bots on this list will **not be blocked**, even if their name is in the block list above.
+
+#### 4. **Save the File**
+- After adding the lines above, save the file.
+
+---
+
+### ✅ What Happens Next?
+
+- Every time someone visits your site, the system checks if their browser looks like a bot.
+- If it finds a match in your blocked list, and **not** in the allowed list, it stops the request and shows a message:  
+  **"Bot Found"**
+
+---
+
+### 👨‍💻 Example
+
+If a bot with user agent **"MegaIndexBot"** visits your site:
+- It matches `"MegaIndex"` in your block list ✅
+- It's **not** in your allowed list ❌
+- So it will be **blocked**
+
+But if Google visits your site:
+- It matches `"google"` in the allowed list ✅
+- So it will be **allowed**, even if `"bot"` is in the blocked list
