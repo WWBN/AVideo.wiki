@@ -1,56 +1,109 @@
-## 🚫 How to Block Unwanted Bots from Your AVideo Site
+# AVideo – Bot Blocking Configuration
 
-To protect your AVideo site and make it run better, you can block bots (automated programs) that try to access your site without permission. Some bots are helpful (like Google), but many just slow down your site or scrape your content.
-
-This guide shows how to block bad bots and allow good ones.
+AVideo includes a native mechanism to identify and block unwanted automated access based on the `User-Agent` header sent by HTTP clients. This feature helps mitigate abusive crawling, bandwidth waste, content scraping, and bot-based attacks, while allowing reputable crawlers (e.g., Googlebot) to function normally.
 
 ---
 
-### 🛠 Steps to Set Up Bot Blocking
+## 🔐 Purpose
 
-#### 1. **Open the Configuration File**
-- Go to your AVideo folder on the server.
-- Find and open the file called `configuration.php` (it's inside the `videos` folder).
+- Protect your server resources from abusive or unknown bots.
+- Reduce unnecessary traffic and CPU usage.
+- Maintain compatibility with trusted bots like search engine crawlers.
 
-#### 2. **List the Bad Bots You Want to Block**
-- Look for a line that starts with `$global['stopBotsList']`.
-- If it doesn’t exist, add this line with the bots you want to block:
+---
+
+## ⚙️ How It Works
+
+1. AVideo inspects every incoming HTTP request’s `User-Agent` header during early initialization (in `include_config.php`).
+2. If the header **matches any pattern listed in** `$global['stopBotsList']`, the request is blocked immediately.
+3. If the header **also matches a value in** `$global['stopBotsWhiteList']`, the request is **allowed**.
+4. If the `User-Agent` is empty or unrecognized, the system ignores bot checks.
+
+The check is enforced **before sessions are started or the database is connected**, ensuring low resource impact.
+
+---
+
+## 📂 Configuration
+
+Edit the file:  
+```
+/var/www/html/AVideo/videos/configuration.php
+```
+
+### 1. Define Bot Block List
+
+Add the following array to define patterns of unwanted bots:
 
 ```php
+$global['stopBotsList'] = array(
+    'headless', 'bot', 'spider', 'rouwler', 'Nuclei', 'MegaIndex',
+    'NetSystemsResearch', 'CensysInspect', 'slurp', 'crawler',
+    'curl', 'fetch', 'loader'
+);
+```
+
+These entries will be matched **case-insensitively** against the incoming `User-Agent` string.
+
+---
+
+### 2. Define Bot Whitelist (Optional)
+
+To allow specific bots, even if they match the blocked terms, define:
+
+```php
+$global['stopBotsWhiteList'] = array(
+    'google', 'facebook', 'bing', 'yahoo', 'yandex', 'twitter'
+);
+```
+
+These bots are allowed regardless of partial matches in the block list.
+
+---
+
+## 🧾 Example Configuration Snippet
+
+Here’s how your configuration might look with both lists added:
+
+```php
+<?php
+$global['webSiteRootURL'] = 'https://example.com/';
+$global['systemRootPath'] = '/var/www/html/AVideo/';
+
 $global['stopBotsList'] = array('headless', 'bot', 'spider', 'rouwler', 'Nuclei', 'MegaIndex', 'NetSystemsResearch', 'CensysInspect', 'slurp', 'crawler', 'curl', 'fetch', 'loader');
+$global['stopBotsWhiteList'] = array('google', 'facebook', 'bing', 'yahoo', 'yandex', 'twitter');
+
+require_once $global['systemRootPath'].'objects/include_config.php';
 ```
 
-> These names match parts of the visitor's browser (User-Agent). If a bot uses one of these, it will be blocked.
-
-#### 3. **Allow Good Bots (Optional)**
-- Some bots are helpful (like search engines). You can allow them by adding this line:
-
-```php
-$global['stopBotsWhiteList'] = array('facebook', 'google', 'bing', 'yahoo', 'yandex', 'twitter');
-```
-
-> Bots on this list will **not be blocked**, even if their name is in the block list above.
-
-#### 4. **Save the File**
-- After adding the lines above, save the file.
+> 🛑 **Do not modify** other global variables like `$global['salt']`, database credentials, or system paths unless instructed.
 
 ---
 
-### ✅ What Happens Next?
+## 🔍 Behavior Examples
 
-- Every time someone visits your site, the system checks if their browser looks like a bot.
-- If it finds a match in your blocked list, and **not** in the allowed list, it stops the request and shows a message:  
-  **"Bot Found"**
+### Example 1 – Unwanted Bot Blocked
+
+- **User-Agent:** `Mozilla/5.0 (compatible; MegaIndexBot/1.0)`
+- **Matches:** `MegaIndex` (in `stopBotsList`) ✅
+- **Not in:** `stopBotsWhiteList` ❌  
+➡️ **Blocked with response:**  
+```text
+Bot Found [MegaIndex] Mozilla/5.0 (compatible; MegaIndexBot/1.0)
+```
 
 ---
 
-### 👨‍💻 Example
+### Example 2 – Allowed Search Bot
 
-If a bot with user agent **"MegaIndexBot"** visits your site:
-- It matches `"MegaIndex"` in your block list ✅
-- It's **not** in your allowed list ❌
-- So it will be **blocked**
+- **User-Agent:** `Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)`
+- **Matches:** `bot` (in `stopBotsList`) ✅
+- **Also matches:** `google` (in `stopBotsWhiteList`) ✅  
+➡️ **Allowed.** Request continues as normal.
 
-But if Google visits your site:
-- It matches `"google"` in the allowed list ✅
-- So it will be **allowed**, even if `"bot"` is in the blocked list
+---
+
+## 📌 Important Notes
+
+- Matching is based on `stripos()` (case-insensitive substring match).
+- If the request method is `HEAD` and `$global['stopHeadRequests']` is set, the request will be blocked regardless of bot rules.
+- You may log rejected bot attempts by customizing the `error_log()` line inside `include_config.php`.
