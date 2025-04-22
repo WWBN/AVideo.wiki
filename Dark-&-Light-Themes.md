@@ -21,7 +21,9 @@ AVideo provides built-in support for dark and light themes with a user-selectabl
 2. Enable: `canToogleDarkAndLightMode`
 
 📸  
-- Menu switch: ![image](https://github.com/user-attachments/assets/08cd12be-f47d-491d-90e5-1f502b5c9028)  
-- Plugin settings: ![image](https://github.com/user-attachments/assets/80f563ac-5b67-4578-a72f-5e42df30139a)
+![Dark Mode](https://github.com/user-attachments/assets/08cd12be-f47d-491d-90e5-1f502b5c9028)  
+![Plugin Settings](https://github.com/user-attachments/assets/80f563ac-5b67-4578-a72f-5e42df30139a)
 
-Explore more: [Homepage Layouts](Home-Page-Layouts.md) | [Custom Code](Custom-Code.md)
+Explore more:  
+👉 [Homepage Layouts](https://github.com/WWBN/AVideo/wiki/Homepage-Layout-Options)  
+👉 [Custom Code](https://github.com/WWBN/AVideo/wiki/Add-Custom-CSS-or-JavaScript)
