@@ -37,6 +37,40 @@ You can switch designs:
   **Admin Panel → Customize Advanced → Design First Page**  
 ![settings](https://github.com/user-attachments/assets/31806aca-96f4-43a7-ad70-b708f77ba89d)
 
+## Dark & Light Themes
+
+In addition to layout and style combinations, AVideo also allows you to fully customize the **visual theme** of your site by choosing between **dark and light themes**, with an optional toggle switch for users.
+
+### How to set a default light or dark theme
+
+1. Open the **top-left sandwich menu**  
+2. Navigate to **Admin panel → Design → Themes**  
+3. You will see two theme sections:
+   - Left: **Dark themes** (e.g., Cyborg, Netflix, Slate)
+   - Right: **Light themes** (e.g., Cerulean, Flatly, Readable)
+4. At the top of each section, there's a toggle:
+   - `Dark is Default` or `Light is Default`
+   - This defines the **default theme group** used on your site
+
+5. Below that, click on the theme you prefer to activate it:  
+![image](https://github.com/user-attachments/assets/87b4106d-d124-4344-ba9e-aac958cbc3f5)
+
+
+---
+
+### How to allow users to switch between light and dark mode
+
+You can also enable a **theme toggle switch** so users can manually switch between dark and light modes:
+
+1. Go to **Admin panel → Plugins → Layout plugin**
+2. Enable the option: `canToogleDarkAndLightMode`
+
+> This will add a **Dark Mode switcher** to your site menu:  
+![image](https://github.com/user-attachments/assets/08cd12be-f47d-491d-90e5-1f502b5c9028)
+
+> You can configure additional layout features within the Layout plugin settings:  
+![image](https://github.com/user-attachments/assets/80f563ac-5b67-4578-a72f-5e42df30139a)
+
 ---
 
 ## Add custom CSS or JavaScript
