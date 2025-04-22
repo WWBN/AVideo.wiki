@@ -1,6 +1,6 @@
 # Homepage Layout Options
 
-[← Back to Main Index](AVideo-Design-Customization.md)
+[← Back to Main Index](https://github.com/WWBN/AVideo/wiki/Site-Design-and-Templates/)
 
 AVideo supports multiple homepage layout styles to suit different content strategies.
 
