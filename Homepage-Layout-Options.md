@@ -1,19 +1,17 @@
 # Homepage Layout Options
 
-[← Back to Main Index](https://github.com/WWBN/AVideo/wiki/Site-Design-and-Templates/)
+[← Back to Main Index](https://github.com/WWBN/AVideo/wiki/Site-Design-and-Templates)
 
 AVideo supports multiple homepage layout styles to suit different content strategies.
 
 ## Available Layouts
 
 ### 1. Gallery Style
-A clean grid that showcases the latest videos and categories.
-
+A clean grid that showcases the latest videos and categories.  
 🔗 [Live sample](https://tutorials.avideo.com/)
 
 ### 2. Netflix (Flix) Style
-Category-based horizontal sliders.
-
+Category-based horizontal sliders.  
 🔗 [Live sample](https://flix.avideo.com/)
 
 ### 3. Channel-Focused Style
@@ -33,4 +31,6 @@ You can switch layouts by:
 📸 Example:  
 ![settings](https://github.com/user-attachments/assets/31806aca-96f4-43a7-ad70-b708f77ba89d)
 
-Explore more: [Dark & Light Themes](Themes.md) | [Custom Code](Custom-Code.md)
+Explore more:  
+👉 [Dark & Light Themes](https://github.com/WWBN/AVideo/wiki/Dark-&-Light-Themes)  
+👉 [Custom CSS or JS](https://github.com/WWBN/AVideo/wiki/Add-Custom-CSS-or-JavaScript)
