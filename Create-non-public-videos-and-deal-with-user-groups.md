@@ -63,7 +63,23 @@ To ensure that only registered and logged-in users can view videos, follow these
 
 ![image](https://github.com/WWBN/AVideo/assets/18009293/b8e08d6d-c296-492a-a4bd-f6299dbab9f9)
 
+## Example 5: Multi-Level Access – Free, Registered, Subscribers, and Premium
 
-By implementing these steps, you effectively restrict video access to users who are logged in, enhancing privacy and content security on your platform.
+This scenario describes a video platform with four levels of access and monetization:
 
-These examples illustrate how user groups can be used to control video access and ensure privacy. The possibilities are endless, depending on your specific use case and requirements.
+- **Completely Free with Ads (No Login)**  
+  Upload videos without associating them with any group and leave them as "public". Ads will be shown to all viewers.
+
+- **Free with Ads (Login Required)**  
+  Create a group named `Registered Viewers`. Mark these videos as private and associate them with this group. Use the CustomizeUser plugin to automatically add new users to this group.
+
+- **Subscribers (No Ads)**  
+  Create a `Subscribers` group. Use the [Subscription Plugin](https://github.com/WWBN/AVideo/wiki/Subscription-Plugin) to add users to this group upon payment. Users in this group can access public and registered videos without ads.
+
+- **Premium (More Expensive Subscription)**  
+  Create a `Premium` group. Create a separate subscription plan that adds users to this group. Associate premium videos only with this group.
+
+- **Optional One-Time Access**  
+  Use the [PayPerView Plugin](https://github.com/WWBN/AVideo/wiki/PayPerView-Plugin) for users who prefer one-time payments instead of a subscription. Access will be granted temporarily based on payment.
+
+
