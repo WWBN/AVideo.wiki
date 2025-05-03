@@ -39,14 +39,14 @@ The Chat2 plugin allows users to **ignore specific users** in the chat interface
 
 ### How It Works
 
-* Each chat message includes an "Ignore" button (🚫).
+* Each chat message includes an "Ignore".
 * When clicked, the sender’s messages are visually **muted**: the text is hidden and the message appears with a faded or gray style, indicating it's from an ignored user.
 * A tooltip or placeholder such as *"Message from ignored user"* is shown instead of the original content.
 * This behavior is **local to the user** — it doesn’t affect what other users see.
 
 ### Unignoring a User
 
-* To reverse the action, click the **"Unignore"** button (✅) on any muted message.
+* To reverse the action, click the **"Unignore"** on any muted message.
 * The previously hidden messages will be restored instantly in the chat.
 
 
@@ -60,4 +60,28 @@ In the animation below, you can see:
 
 
 ![chrome-capture-2025-5-3 (1)](https://github.com/user-attachments/assets/666166bd-2873-42b3-921a-1ff24a40e723)
+
+## How to Create a Poll
+
+Admins can create polls and display them in the chat to gather viewer opinions.
+
+### Step-by-step:
+
+1. Click the **Actions menu** (⋮) at the top-right corner of the chat.
+2. Select **Poll Opinions**.
+3. You will see a form like this:
+
+![image](https://github.com/user-attachments/assets/4271bd17-8ba3-4aff-b319-5d7b2ff50a63)
+
+* **Poll Question**: Type your question.
+* **Poll Options**: Add at least two answer options.
+* Use drag-and-drop to reorder options if needed.
+* Click **+ Add Option** to insert more choices.
+
+4. Navigate to the **My Polls** tab.
+5. Click the green **Add to Chat Room** button next to the poll.
+
+The poll will appear immediately in the current chat and users will be able to vote in real time.
+
+![chrome-capture-2025-5-3 (2)](https://github.com/user-attachments/assets/f98e8c48-0340-4697-a29b-80cb157124b9)
 
