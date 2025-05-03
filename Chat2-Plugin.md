@@ -58,7 +58,6 @@ In the animation below, you can see:
 * A user being ignored, causing their messages to fade and show a placeholder.
 * The same user being unignored, restoring their full message text.
 
-![Ignored Message Example](replace-with-link-if-hosted)
 
-![chrome-capture-2025-5-3](https://github.com/user-attachments/assets/957fd4f9-d43f-473c-8748-7f993a6b8ad1)
+![chrome-capture-2025-5-3 (1)](https://github.com/user-attachments/assets/666166bd-2873-42b3-921a-1ff24a40e723)
 
