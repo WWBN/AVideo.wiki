@@ -85,3 +85,10 @@ The poll will appear immediately in the current chat and users will be able to v
 
 ![chrome-capture-2025-5-3 (2)](https://github.com/user-attachments/assets/f98e8c48-0340-4697-a29b-80cb157124b9)
 
+#### Add the Poll in the chat
+
+make sure you click this button to add the poll into the chat
+
+![image](https://github.com/user-attachments/assets/c34154a3-e969-42a2-aef2-e9cb36610cd7)
+
+
