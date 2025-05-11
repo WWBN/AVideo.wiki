@@ -162,10 +162,22 @@ Once confirmed on the blockchain:
 
 ### 📥 Where Does the Payment Go?
 
-* All payments are forwarded to:
+All payments are forwarded to the wallet addresses you configure in the plugin:
 
-  * `siteWallet` when using mainnet.
-  * `siteWalletTest` when using testnet.
+- `siteWallet` when using **mainnet** (real Bitcoin).
+- `siteWalletTest` when using **testnet** (for testing only).
+
+> 💰 This is how your platform earns money:  
+> When a user completes a BTC payment, the amount is sent directly to your wallet address (`siteWallet`).  
+> This ensures full control and ownership of the funds, allowing you to monetize your AVideo platform without intermediaries.
+
+However, the final amount you receive in your `siteWallet` will have **fees automatically deducted**, including:
+
+- A fixed **gateway fee** (`$0.50` per transaction).
+- A **service fee** (0.5% of the transaction amount).
+- The standard **Bitcoin mining fee** (network fee).
+
+> 📉 These deductions are processed before the funds reach your wallet.
 
 ---
 
