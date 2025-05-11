@@ -88,3 +88,95 @@ BTCPayments is the **most cost-effective and privacy-friendly** solution for AVi
 ✅ **Full control of your funds**  
 ✅ **Privacy and security by design**
 
+## 🔧 How to Use BTCPayments Plugin (Mainnet vs Testnet)
+
+BTCPayments allows users to fund their wallets directly with Bitcoin. Below is a step-by-step explanation of how to use the plugin, including **how to test using Testnet**.
+
+---
+
+### ⚙️ Plugin Configuration
+
+In your plugin parameters, you’ll find the following options:
+
+```ini
+siteWallet        = <your mainnet Bitcoin address>
+siteWalletTest    = <your testnet Bitcoin address>
+BTCMarketPlaceKey = <unique gateway key – do not change>
+useTestNet        = 0 or 1 (0 = mainnet, 1 = testnet)
+````
+
+* Set `useTestNet = 1` to test payments without using real Bitcoin.
+* When you’re ready for real payments, set `useTestNet = 0`.
+
+---
+
+### 🧪 Testing with Testnet
+
+To test the payment process:
+
+1. Set `useTestNet = 1` in the plugin parameters.
+2. Use a **Bitcoin Testnet wallet**, such as:
+
+   * [Electrum Testnet](https://electrum.org/#download)
+   * [BitPay Testnet](https://test.bitpay.com/)
+3. Get free testnet coins from a faucet:
+
+   * [https://testnet-faucet.mempool.co/](https://testnet-faucet.mempool.co/)
+   * [https://bitcoinfaucet.uo1.net/](https://bitcoinfaucet.uo1.net/)
+
+---
+
+### 💵 Adding Funds as a User
+
+1. Go to your AVideo account and click **"Add Funds"**.
+
+2. Choose the USD amount you want to add (e.g., `$5.00`).
+
+3. Click the **Bitcoin** button.
+  
+![chrome-capture-2025-5-11](https://github.com/user-attachments/assets/24df2966-2311-407a-b7e5-71fc68abb1a8)
+
+4. You’ll be redirected to the **payment interface**:
+
+   * Click **"Make a New Payment"**.
+   * A **QR code** and **BTC address** will appear.
+
+![image](https://github.com/user-attachments/assets/66102248-34fc-4e0c-bbad-1d406ef0a9c8)
+
+
+---
+
+### 📤 Completing the Payment
+
+* Open your Bitcoin wallet (Testnet or Mainnet depending on setup).
+* **Scan the QR code** or copy the BTC address shown.
+* Send the **exact BTC amount** displayed.
+
+> 💡 The plugin automatically converts from USD (or your local currency) to BTC at the current market rate. You do **not** need to calculate BTC manually.
+
+Once confirmed on the blockchain:
+
+* The payment will appear as **"Paid"**.
+* Funds are credited to the user's AVideo wallet.
+
+---
+
+### 📥 Where Does the Payment Go?
+
+* All payments are forwarded to:
+
+  * `siteWallet` when using mainnet.
+  * `siteWalletTest` when using testnet.
+
+---
+
+### 🧾 Invoice History
+
+After payment, users can:
+
+* See all transactions in the **BTC Invoices** table.
+* Click **“View Receipt”** to verify details.
+
+![image](https://github.com/user-attachments/assets/3b321adb-108a-4f3c-b964-13a6e0208569)
+
+
