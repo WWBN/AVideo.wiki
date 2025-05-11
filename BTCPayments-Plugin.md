@@ -115,14 +115,13 @@ useTestNet        = 0 or 1 (0 = mainnet, 1 = testnet)
 To test the payment process:
 
 1. Set `useTestNet = 1` in the plugin parameters.
-2. Use a **Bitcoin Testnet wallet**, such as:
+2. Use a **Bitcoin Testnet-compatible wallet** (e.g., any wallet that supports Bitcoin Testnet addresses).
+3. You will need **Testnet coins** to simulate the payment.  
+   These coins are free and can be obtained from online faucets.  
+   > 🔍 Search online for “Bitcoin Testnet faucet” to find a site that distributes testnet BTC.
 
-   * [Electrum Testnet](https://electrum.org/#download)
-   * [BitPay Testnet](https://test.bitpay.com/)
-3. Get free testnet coins from a faucet:
+> ⚠️ Testnet coins have no real-world value and are only used for development and testing purposes.
 
-   * [https://testnet-faucet.mempool.co/](https://testnet-faucet.mempool.co/)
-   * [https://bitcoinfaucet.uo1.net/](https://bitcoinfaucet.uo1.net/)
 
 ---
 
