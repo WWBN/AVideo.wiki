@@ -58,10 +58,8 @@ This feature lets you configure a maximum number of uploads **per user** in a **
 2. Open the **“Max Uploads Per Hour”** tab  
 3. Click **“Create”**  
 4. Fill out the following:
-   - **User Group** – select one (e.g., `Default`, `Premium`, `Subscriber`)
-   - **Max Uploads** – select:
-     - From 1 to 9 (in steps of 1)
-     - From 10 to 90 (in steps of 10)
+   - **User Group**
+   - **Max Uploads**
 5. Click **Save**
 
 Once saved, the rule will be applied to all users in the selected group.
