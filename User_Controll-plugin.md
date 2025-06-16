@@ -48,8 +48,6 @@ The **User_Controll** plugin empowers administrators to secure and manage their 
 
 This feature lets you configure a maximum number of uploads **per user** in a **specific user group**, within a 1-hour window.
 
-> ⚠️ The plugin stores these limits, but **does not enforce them on its own**. You must integrate the validation manually into your upload workflow if enforcement is required.
-
 ---
 
 ### How to Configure
@@ -73,37 +71,3 @@ Once saved, the rule will be applied to all users in the selected group.
 | Default | 5 uploads/hour    | Each user in the `Default` group can upload 5 videos per hour.  |
 | Premium | 20 uploads/hour   | Premium users can upload up to 20 videos every 60 minutes.      |
 
----
-
-### ⚠️ Enforcement Disclaimer
-
-> The upload limit rule is saved and can be viewed in the admin interface, but **this plugin does not enforce it automatically** during uploads.
-
-You must manually integrate the logic in your upload controller (e.g., during `video::save`) to check:
-- Current time  
-- User’s group  
-- Number of videos uploaded in the last hour  
-- Apply restriction accordingly
-
-Let me know if you'd like help implementing this enforcement check.
-
----
-
-## 🧹 Managing Rules and Bans
-
-| Action                | Location                                         |
-|-----------------------|--------------------------------------------------|
-| Remove IP Ban         | `User_Controll → IP List → Remove`               |
-| Delete Upload Limit   | `User_Controll → Max Uploads Per Hour → 🗑️`      |
-
----
-
-## 📌 Summary
-
-| Area                     | Description                                     |
-|--------------------------|-------------------------------------------------|
-| Plugin Location          | Admin Panel → Plugins → User_Controll           |
-| Required Role            | Admin                                            |
-| Requires NGINX Control   | Only for stopping live streams                  |
-| Upload Limit Scope       | Per user group (not per individual user)        |
-| Enforcement              | Manual integration required for upload limiting |
