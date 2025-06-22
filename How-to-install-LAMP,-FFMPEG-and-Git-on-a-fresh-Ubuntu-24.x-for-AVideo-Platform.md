@@ -178,6 +178,30 @@ sudo mv /etc/nginx/nginx.conf /etc/nginx/nginx.conf.old && sudo cp /usr/local/ng
 
 ### Install SSL for Nginx
 
+> **⚠️ Before running the SSL installation command**, you must edit your nginx configuration file and add your domain name.
+
+Open the config file:
+
+```bash
+sudo nano /usr/local/nginx/conf/nginx.conf
+```
+
+Find the line:
+
+```nginx
+server_name localhost;
+```
+
+Replace it with:
+
+```nginx
+server_name localhost mysite.com;
+```
+
+> Replace `mysite.com` with your actual domain name.
+
+Save the file and then run:
+
 ```bash
 sudo certbot --nginx --nginx-server-root /usr/local/nginx/conf --no-redirect
 ```
