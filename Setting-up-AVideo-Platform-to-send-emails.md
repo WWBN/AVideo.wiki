@@ -31,7 +31,7 @@ The **Allow less secure apps** setting is not available for accounts with 2-Step
 
 Use this instead https://support.google.com/accounts/answer/185833
 
-We also made a video tutorial to help you configure it: https://tutorials.avideo.com/video/82/setup-gmail-smtp-with-2fa
+We also made a video tutorial to help you configure it: https://tutorials.avideo.com/video/188/email-setup-tutorial
 
 # Alternatives SMTP providers
 
