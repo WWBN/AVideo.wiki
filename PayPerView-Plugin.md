@@ -1,55 +1,111 @@
-With The Pay-per-view (PPV) plugin you can let your users purchase exclusive content for a certain amount of time.
+## 🧾 Pay-Per-View (PPV) Plugin – AVideo
 
-you can define the price and how long it will take to expire
+The **Pay-Per-View** plugin allows you to sell exclusive video content for a limited amount of time.
 
-## Payment gateways
+---
 
-## All payments go to the site owner
+### 🎯 What Can You Do with PPV?
 
-PayPerView plugin works connected to the [Wallet](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage), so it supports Stripe, PayPal and any other payment gateway connected to the [Wallet plugin](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage). this means all payments made for a PPV will go directly to the site owner, and if you need to pay something to your users, they will need to request a withdrawal from the wallet balance, and you will manually pay them. (PayPal has an automatic withdrawal option)
+* Set a price and expiration time for video access.
+* Allow free videos with ads and remove ads via payment.
+* Restrict access to only paid videos across the entire site.
+* Let content creators define PPV prices on their own videos (requires Stripe).
+* Automatically split earnings between the site admin and content creators.
 
-## Each user will receive their PPV payment directly (requires Stripe)
+---
 
-But if you want the PPV payment to go directly to your users/publisher, it requires Stripe from all your users. each user will need to enter their stripe API key on their account
+## 💳 Payment Gateways
 
-To enable PPV payment to go directly to your users you must enable usersCanSetPPV
+* The plugin connects to the [[YPTWallet](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage)](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage), supporting:
 
-https://github.com/WWBN/AVideo/wiki/PayPerView-Plugin#userscansetppv
+  * **Stripe**
+  * **PayPal**
+  * Any other gateway integrated via Wallet.
 
-# The plugin options
+---
 
-### allowFreePlayWithAds
+## 💰 How Are Payments Handled?
 
-You can have free videos and make money with ads, for this check the option allowFreePlayWithAds what means if you try to play a video with a PPV active, the video will play, but with ads. If the user wants to remove the ad, he will need to purchase the PPV plan.
+### 🔹 Option 1: All Payments Go to the Site Admin
 
-### usersCanSetPPV
+* Payments go directly to the site owner’s wallet.
+* If you want to pay content creators, they must request a **withdrawal**.
+* **PayPal** supports automatic withdrawals if configured.
 
-Your Users can set up PPV for their own videos with the option usersCanSetPPV. They will need to add their Stripe account and the money will go directly to them. For now, is not possible to get a cut from the payment to the site owner.
+### 🔹 Option 2: Payments Go Directly to Creators (Stripe Required)
 
-## The options below are good if you want to make all your site PPV, without any free video.
+* Enable the `usersCanSetPPV` option.
+* Each user must provide their **Stripe API key** in their account.
+* Payments go directly to their Stripe account.
+* **Note:** Admin **does not receive a cut** in this mode.
 
-### onlyPlayVideosWithPayPerViewActive
+---
 
-If you check the option onlyPlayVideosWithPayPerViewActive videos that do not have PPV active will not play, they will be displayed on the first page, but will not be possible to play
+## 🤝 PPV Revenue Split Between Admin and Creators (Optional)
 
-### onlyShowVideosWithPayPerViewActive
+You can configure automatic revenue sharing between the admin and content creators.
 
-If you check the option onlyShowVideosWithPayPerViewActive that does not have PPV active will not appear on the main page.
+### ✅ Requirements
 
-## Prepare the PPV
+* **YPTWallet Plugin** must be enabled.
+* **PayPerView Plugin** must be active.
+* Admin access is required to configure splits.
 
-Click on the blue button with the label "Edit" on the right side of the PPV Plugin
+### 🛠️ Setup Guide
 
-![image](https://user-images.githubusercontent.com/18009293/88927099-5181d780-d24d-11ea-909f-32d0ae1ceb55.png)
+1. Go to PPV plugin settings.
+2. Enable the following options:
+   - `usersCanCreatePPVPlans`: allows users to create custom PPV plans.
+   - `usersCanSetPPV`: lets users assign PPV plans to their own videos.
+3. Customize split labels if desired:
+   - `adminSplitlabel`: e.g., "Site Share"
+   - `publisherSplitlabel`: e.g., "Creator Share"
+4. When creating/editing a PPV Plan:
+   - Set the **Admin Split** (e.g., 30)
+   - Set the **Publisher Split** (e.g., 70)
+   - **The total must be 100%.**
 
-### Create a PPV Plan
+### 🔄 How Does It Work?
 
-Click on the **PPV Plans** Tab, and create or edit plans for your PPV
+* When a user purchases PPV, the **full amount** goes to the content creator.
+* The system runs `transferAndSplitBalanceWithSiteOwner()` from the Wallet plugin.
+* It automatically deducts the **admin’s percentage** from the creator’s balance.
+* Result: both parties get their share without manual processing.
 
-![image](https://user-images.githubusercontent.com/18009293/88927193-72e2c380-d24d-11ea-91c6-b6783d5aced4.png)
+---
 
-### Select the videos that will charge for PPV
+## ⚙️ Additional Plugin Options
 
-Once you already have a PPV plan, you can refresh your page, go to the **PPV Videos** tab and you will see a list with all your videos. just click on the **checkbox X plan** that you want to activate and then click on the Save button.
+- `allowFreePlayWithAds`: allows free playback with ads unless PPV is purchased.
+- `onlyPlayVideosWithPayPerViewActive`: blocks playback for videos without PPV.
+- `onlyShowVideosWithPayPerViewActive`: hides non-PPV videos from homepage.
 
-![image](https://user-images.githubusercontent.com/18009293/88927282-93ab1900-d24d-11ea-8a38-be4b2eadf698.png)
+---
+
+## 🧑‍💻 How to Configure PPV
+
+1. Click the **Edit** button in the PPV plugin.
+
+2. Go to the **PPV Plans** tab
+   Create or edit a plan:
+
+   * Name
+   * Price
+   * Duration (in hours)
+   * Admin and Creator split
+
+   ![PPV Plan](https://user-images.githubusercontent.com/18009293/88927193-72e2c380-d24d-11ea-91c6-b6783d5aced4.png)
+
+3. Go to the **PPV Videos** tab
+   Select which videos should be pay-per-view by checking the appropriate plan and clicking **Save**.
+
+   ![PPV Videos](https://user-images.githubusercontent.com/18009293/88927282-93ab1900-d24d-11ea-8a38-be4b2eadf698.png)
+
+---
+
+## 🧪 How to Test
+
+- Purchase access to a video using a low price plan.
+- Check the Wallet balances of the admin and the content creator.
+- Confirm that the revenue split was processed.
+- Review transaction logs in the Wallet plugin.
