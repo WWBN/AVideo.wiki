@@ -16,7 +16,7 @@ The **Pay-Per-View** plugin allows you to sell exclusive video content for a lim
 
 ## 💳 Payment Gateways
 
-* The plugin connects to the [[YPTWallet](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage)](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage), supporting:
+* The plugin connects to the [YPTWallet](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage), supporting:
 
   * **Stripe**
   * **PayPal**
