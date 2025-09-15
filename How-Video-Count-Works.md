@@ -30,13 +30,13 @@ Once we find it in the database we will call it a **Session** and then we can id
 
 ### Why is My Video View Not Added?
 
-1. **Bot Access**: If the system identifies a bot trying to access, it won't count as a view.
+1. **Bot Access**: If the system detects that the request comes from a bot, the view will not be counted.
 
-2. **No Video ID**: If there isn't a valid video ID provided in the request, no view is added.
+2. **Missing Video ID**: A valid video ID must be included in the request. Without it, the system cannot register the view.
 
-3. **Cookies Disabled**: Our system relies on cookies to track views. If cookies are disabled, it won't register a view.
+3. **Cookies Blocked or Disabled**: Our system relies on cookies to track views. If cookies are disabled in the browser, or if the video is embedded on a different domain where cross-site cookies are blocked by the browser, the view may not be registered.
 
-4. **Repeated Views in a Session**: If a user has already viewed the video in their current session, it might not add another view. Instead, it may just update the last viewed time.
+4. **Repeated Views in the Same Session**: If a user already watched the video during their current session, the system may not add another view. Instead, it may only update the last viewed timestamp.
 
 ## How to Troubleshoot
 
