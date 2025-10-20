@@ -65,7 +65,7 @@ nano /etc/apache2/mods-enabled/mpm_prefork.conf
 
 Here is a sample configuration the apache2buddy will let you know the MaxRequestWorkers value
 
-```bash
+```ini
     <IfModule mpm_prefork_module>
         ServerLimit             5000
         StartServers            5
@@ -109,7 +109,7 @@ sudo /etc/init.d/mysql restart
 
 ### 8 GB RAM:
 
-```bash
+```ini
 # General
 skip-name-resolve = ON
 max_connections = 100
@@ -132,7 +132,7 @@ expire_logs_days = 2
 
 ### 16 GB RAM:
 
-```bash
+```ini
 # General
 skip-name-resolve = ON
 max_connections = 150
@@ -155,7 +155,7 @@ expire_logs_days = 2
 
 ### 32 GB RAM:
 
-```bash
+```ini
 # General
 skip-name-resolve = ON
 max_connections = 250
@@ -178,7 +178,7 @@ expire_logs_days = 2
 
 ### 64 GB RAM:
 
-```bash
+```ini
 # General
 skip-name-resolve = ON
 max_connections = 350
@@ -200,7 +200,7 @@ expire_logs_days = 2
 ```
 ### 128 GB RAM:
 
-````
+````ini
 # General
 skip-name-resolve = ON
 max_connections = 500
