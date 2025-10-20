@@ -221,6 +221,22 @@ join_buffer_size=2M
 expire_logs_days = 2
 ````
 
+# MySQL Binary Log Configuration (When Not Using Replication)
+
+If your MySQL server **does not use replication** and you **don’t need binary logs for point-in-time recovery**, you can safely disable binary logging to improve performance and reduce disk usage.
+
+Use the following configuration in your `my.cnf` file:
+
+```ini
+binlog_format=ROW
+binlog_row_image=MINIMAL
+binlog_transaction_compression=ON
+binlog_expire_logs_seconds=172800
+expire_logs_days=0
+max_binlog_size=268435456
+log_bin=OFF
+```
+
 # YPTSocket
 
 If you will have over 1k users at the same time you may need to follow this http://socketo.me/docs/deploy#ulimit
