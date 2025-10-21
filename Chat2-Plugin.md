@@ -58,7 +58,6 @@ In the animation below, you can see:
 * A user being ignored, causing their messages to fade and show a placeholder.
 * The same user being unignored, restoring their full message text.
 
-
 ![chrome-capture-2025-5-3 (1)](https://github.com/user-attachments/assets/666166bd-2873-42b3-921a-1ff24a40e723)
 
 ## How to Create a Poll
@@ -172,6 +171,8 @@ The **Chat2 plugin** allows users to share images in chat conversations. Users c
 4. Select your user group
 5. Find **Chat2** in the list
 6. Enable **"Can Attach Files"** permission
+
+![chrome-capture-2025-10-21 (5)](https://github.com/user-attachments/assets/847f2690-b9fc-4a61-862d-5a2dca8ace17)
 
 **Permission levels:**
 - **Admins**: Always can attach files
