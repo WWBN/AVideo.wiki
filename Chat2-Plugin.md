@@ -92,3 +92,154 @@ make sure you click this button to add the poll into the chat
 ![image](https://github.com/user-attachments/assets/c34154a3-e969-42a2-aef2-e9cb36610cd7)
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# 📎 Chat2 Plugin – File Attachments
+
+The **Chat2 plugin** allows users to share images in chat conversations. Users can upload JPG, JPEG, GIF, and PNG files to enhance their communication.
+
+---
+
+## 🔧 Admin Configuration
+
+### Global Settings
+
+**To configure attachments for your site:**
+
+1. Go to **Admin Menu** → **Plugins** → **Chat2**
+2. Configure these settings:
+
+- **Disable Attachments Globally**: Turn this ON to completely disable file sharing across all chats
+- **Maximum Upload File Size**: Set the maximum file size users can upload (in MB)
+- **No Attachment Permission Message**: Customize the message shown to users who don't have permission to attach files in chat.
+
+---
+
+## 👥 Setting User Group Permissions
+
+**To control who can attach files:**
+
+1. Go to **Admin Menu** → **User Groups**
+2. Create or edit a user group (e.g., "Premium Users")
+3. Go to **Admin Menu** → **Permissions** → **User Groups Permissions**
+4. Select your user group
+5. Find **Chat2** in the list
+6. Enable **"Can Attach Files"** permission
+
+**Permission levels:**
+- **Admins**: Always can attach files
+- **Users with permission**: Can attach files in rooms that allow it
+- **Chat owners**: Can enable/disable attachments in their own chat rooms
+- **Regular users**: Can only attach files if they have permission AND the room allows it
+
+---
+
+## 🏠 Chat Room Settings
+
+### For Chat Room Owners
+
+**To enable/disable attachments in your chat room:**
+
+1. Open your chat room
+2. Click the actions menu (⋮) at the top
+3. Look for "Attachment Settings"
+4. Toggle attachments on/off for your room
+
+---
+
+## 🗑️ Managing Attachments
+
+### Delete User Attachments in Your Room
+
+**For chat room owners:**
+
+1. Find a message from the user in your chat
+2. Use the moderation options on their message
+3. Select "Delete attachments in this room"
+4. Confirm to remove all their attachments from your chat room
+
+### Delete All User Attachments (Admin Only)
+
+**For administrators:**
+
+1. Go to **Admin Menu** → **Chat2** → **Attachment Management**
+2. Search for and select the user
+3. Click "Delete ALL Attachments"
+4. Confirm the action
+
+⚠️ **Warning**: This removes ALL attachments from the user across your entire site!
+
+---
+
+## � File Requirements
+
+**Allowed file types:**
+- JPG, JPEG images
+- GIF images (including animated)
+- PNG images
+
+**File size**: Limited by your admin's settings
+
+---
+
+## ❓ Common Issues
+
+**"You don't have permission to attach files"**
+→ Contact your admin to add you to a user group with attachment permissions
+
+**"Attachments disabled for this chat room"**
+→ Contact the chat room owner to enable attachments
+
+**"File size too large"**
+→ Resize your image or contact admin about the file size limit
+
+**"Attachments disabled globally"**
+→ The site admin has disabled all file attachments
+
+
+
