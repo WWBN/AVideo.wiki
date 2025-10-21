@@ -16,12 +16,12 @@ You can allow users to send donations directly through the chat interface.
 
 To enable this:
 
-1. Activate the donation feature via the [[CustomizeUser Plugin](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage#donation-from-wallet)](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage#donation-from-wallet).
+1. Activate the donation feature via the [CustomizeUser Plugin](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage#donation-from-wallet).
 2. Ensure the user wallet is funded and the donation button will appear alongside their chat messages.
 
 ---
 
-## ⚡ The [[Sockets Plugin](https://github.com/WWBN/AVideo/wiki/Socket-Plugin)](https://github.com/WWBN/AVideo/wiki/Socket-Plugin): Required for Performance
+## ⚡ The [Sockets Plugin](https://github.com/WWBN/AVideo/wiki/Socket-Plugin): Required for Performance
 
 The **Sockets plugin** is essential for enabling and optimizing real-time features such as:
 
