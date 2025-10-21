@@ -158,6 +158,8 @@ The **Chat2 plugin** allows users to share images in chat conversations. Users c
 - **Maximum Upload File Size**: Set the maximum file size users can upload (in MB)
 - **No Attachment Permission Message**: Customize the message shown to users who don't have permission to attach files in chat.
 
+![chrome-capture-2025-10-21 (1)](https://github.com/user-attachments/assets/8bba8fb6-b8f9-4fdd-a1f3-c59e628de6b5)
+
 ---
 
 ## 👥 Setting User Group Permissions
@@ -190,6 +192,8 @@ The **Chat2 plugin** allows users to share images in chat conversations. Users c
 3. Look for "Attachment Settings"
 4. Toggle attachments on/off for your room
 
+![chrome-capture-2025-10-21 (4)](https://github.com/user-attachments/assets/c5e3cfdc-aff6-40f6-9c8b-f6290fe3273a)
+
 ---
 
 ## 🗑️ Managing Attachments
@@ -203,6 +207,8 @@ The **Chat2 plugin** allows users to share images in chat conversations. Users c
 3. Select "Delete attachments in this room"
 4. Confirm to remove all their attachments from your chat room
 
+![chrome-capture-2025-10-21 (3)](https://github.com/user-attachments/assets/8c2ce0d8-7c22-4d6a-ad84-34c713a634a8)
+
 ### Delete All User Attachments (Admin Only)
 
 **For administrators:**
@@ -213,6 +219,8 @@ The **Chat2 plugin** allows users to share images in chat conversations. Users c
 4. Confirm the action
 
 ⚠️ **Warning**: This removes ALL attachments from the user across your entire site!
+
+![chrome-capture-2025-10-21 (2)](https://github.com/user-attachments/assets/87a1f25a-31a5-420a-8a6f-5e139a62fd7f)
 
 ---
 
