@@ -44,10 +44,22 @@ We can limit access to our video with embed contents,
 
 No direct access is allowed but you can whitelist some server to use it in an Iframe or you can whitelist some headers so you can allow some apps to embed your videos.
 
-* embedWhiteList: you can add one domain per row, so those sites will be able to access your embed content.
-* userAgentWhitelist: you can add some user agents, for this you must use the JSON array format `["UserAgent1","UserAgent2"]`
-* HTTP_X_REQUESTED_WITHWhitelist: you can add some REQUESTED_WITH headers, commonly sent from apps, for this you must use the JSON array format with you app domain `["com.myandroidapp","com.myappleapp"]`
+* **embedWhiteList**: Add one domain per row. Supports wildcards for flexible matching:
+  - `*.mysite.com` - Matches all subdomains (e.g., `sub.mysite.com`, `any.sub.mysite.com`)
+  - `mysite*.com` - Matches prefix patterns (e.g., `mysite1.com`, `mysite-test.com`)
+  - `*.mysite.*` - Matches any subdomain with any TLD (e.g., `sub.mysite.com`, `sub.mysite.net`)
+  - `example.com` - Exact domain match only
 
-If you are not sure what values to add on the fields above, you may find some clue in your log file
+* **userAgentWhitelist**: Add user agents using JSON array format: `["UserAgent1","UserAgent2"]`
+
+* **HTTP_X_REQUESTED_WITHWhitelist**: Add REQUESTED_WITH headers (commonly sent from apps) using JSON array format with your app domain: `["com.myandroidapp","com.myappleapp"]`
+
+### Example embedWhiteList configuration:
+```
+*.mycompany.com
+partner1.com
+partner*.net
+*.trusted.*
+```
 
 ![image](https://user-images.githubusercontent.com/18009293/89545475-c74feb00-d7d9-11ea-8936-12c32412d87a.png)
