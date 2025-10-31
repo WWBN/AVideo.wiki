@@ -62,4 +62,6 @@ partner*.net
 *.trusted.*
 ```
 
+If you are not sure what values to add on the fields above, you may find some clue in your log file
+
 ![image](https://user-images.githubusercontent.com/18009293/89545475-c74feb00-d7d9-11ea-8936-12c32412d87a.png)
