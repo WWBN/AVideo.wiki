@@ -106,7 +106,7 @@ Regularly check and update any plugins you are using with AVideo.
 
 ### Check for Plugin Updates
 Access the plugin management section within AVideo to see if updates are necessary:
-- Download the latest versions from the [AVideo Marketplace](https://youphp.tube/marketplace/).
+- Download the latest versions from the [AVideo Marketplace](https://streamphp.com/marketplace/).
 - Follow the instructions to install or update the plugins.
 
 ### Run Plugin Tables
