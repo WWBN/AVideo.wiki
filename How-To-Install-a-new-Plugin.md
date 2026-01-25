@@ -1,6 +1,6 @@
 Plugins are powerful tools that extend the capabilities of AVideo. They're simple to install - you just need to upload the zip file of the plugin. Once installed, you can easily manage your plugins, including activation and deactivation, from the Plugin Manager in your AVideo interface.
 
-You can explore and purchase a variety of commercial plugins directly from our marketplace at https://youphp.tube/marketplace/.
+You can explore and purchase a variety of commercial plugins directly from our marketplace at https://streamphp.com/marketplace/.
 
 ## How to Download the Plugin
 

@@ -165,7 +165,7 @@ By adhering to these guidelines, you can maintain a high level of efficiency and
 
 ### MP4
 
-MP4 is the most compatible format. To switch resolutions on this format, you will need the VideoResolutionSwitcher plugin which can be purchased on the [Marketplace](https://youphp.tube/marketplace/). 
+MP4 is the most compatible format. To switch resolutions on this format, you will need the VideoResolutionSwitcher plugin which can be purchased on the [Marketplace](https://streamphp.com/marketplace/). 
 
 In some cases, the MP4 format will be necessary.
 

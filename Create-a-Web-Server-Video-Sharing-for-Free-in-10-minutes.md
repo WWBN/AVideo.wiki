@@ -2,7 +2,7 @@ This tutorial will show you how to create a web server to have your own video sh
 
 To host the site, we recommend use Amazon's **Amazon Web Services (AWS)**.
 At least as of today, April 2017, they are not charging anything to give us a Linux Virtual Machine.
-![](http://youphptube.com/docs/HostOnAws/img/img3.PNG)
+![](http://streamphp.com/docs/HostOnAws/img/img3.PNG)
 
 To start our project you will need an account on https://aws.amazon.com/
 

@@ -31,7 +31,7 @@ You will need the Blackblaze_B2 plugin and this details: https://github.com/WWBN
 
 # Considerations
 
-All the plugins you can find here https://www.youphptube.com/plugins/
+All the plugins you can find here https://www.streamphp.com/plugins/
 
 Personally, I believe that Amazon's services are more stable, however, it is the most expensive service currently.
 

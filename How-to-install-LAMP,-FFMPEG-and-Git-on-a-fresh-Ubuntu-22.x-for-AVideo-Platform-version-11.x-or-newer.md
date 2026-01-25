@@ -3,7 +3,7 @@
 ## Help on the installation
 
 ### Feel free to ask us for help, you can hire us to do it for you:
-### https://youphp.tube/marketplace/?tab=services
+### https://streamphp.com/marketplace/?tab=services
 
 ## Install Streamer + Encoder + Live (Nginx RTMP)
 

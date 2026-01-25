@@ -55,7 +55,7 @@ AVideo Platform is an audio and video platform for easy media surfing, streaming
 
 Initially, the open-source offering of our platform was known as YouPHPTube and marketed as a clone of the popular video-sharing site, YouTube. After careful consideration, we decided to rebrand our open-source audio-video platform project from YouPHPTube to AVideo Platform, which accurately reflects its purpose as an Audio-Video Platform.
 
-Please note that in some plugins, forks, versions, modules, APIs, documentation, and file names, there may be references to YouPHPTube, YouPHP.tube, YouTube Clone, Clone Script, SearchTube, AdTube, ShowTube, or Searchmercials. It's important to note that WWBN owns the trademarks for Searchmercials, SearchTube, AdTube, ShowTube, AVideo, and WWBN, among others. Any other trademarks or similarities referenced in any files, documents, wikis, plugins, code, modules, APIs, integrations, technologies, or links belong to their respective owners.
+Please note that in some plugins, forks, versions, modules, APIs, documentation, and file names, there may be references to YouPHPTube, streamphp.com, YouTube Clone, Clone Script, SearchTube, AdTube, ShowTube, or Searchmercials. It's important to note that WWBN owns the trademarks for Searchmercials, SearchTube, AdTube, ShowTube, AVideo, and WWBN, among others. Any other trademarks or similarities referenced in any files, documents, wikis, plugins, code, modules, APIs, integrations, technologies, or links belong to their respective owners.
 
 Thank you for considering our platform, and we welcome you to follow us on [Facebook](https://www.facebook.com/avideo/) for the latest updates and information.
 
@@ -85,7 +85,7 @@ The AVideo Platform Plugin Design allows you to get exactly the solution that ad
 ## Certified Help
 With over 5 years of experience in AVideo Platform installations, WWBN was designed with this goal in mind, bringing companies together through technology. Our installers are highly experienced and can help companies integrate with each other in many ways. Feel free to ask us for help from the AVideo Platform Authorized & Certified Techs:
 
-* <a href="https://youphp.tube/">Daniel Neto</a>
+* <a href="https://streamphp.com/">Daniel Neto</a>
 
 ## Create Your Own Broadcast Network With AVideo Platform
 

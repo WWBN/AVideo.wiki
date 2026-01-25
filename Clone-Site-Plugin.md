@@ -2,7 +2,7 @@ This Plugin helps you to clone YouPHPTube sites
 
 This plugin requires from you that you have 2 instances of AVideo running. also you will need SSH access to both servers
 
-Check our video tutorial: https://tutorials.youphptube.com/video/backup-or-clone-your-site
+Check our video tutorial: https://tutorials.streamphp.com/video/backup-or-clone-your-site
 
 # The Feature
 

@@ -44,7 +44,7 @@ The simplest way to broadcast live is directly from your browser. To do this, yo
 
 Our older mobile streaming apps are now **deprecated**. For the best experience, we highly recommend switching to the **[YPT Media Live](https://github.com/WWBN/AVideo/wiki/YPT-Media-Mobile-app)** app. This modern, professional-grade app provides a seamless way to livestream directly from your mobile device to the AVideo platform.
 
-To purchase the **white-label version** of YPT Media Live, visit the **[marketplace](https://youphp.tube/marketplace/?tab=mobile)**. This option allows you to customize the app with your branding, elevating your platform’s professionalism and usability.
+To purchase the **white-label version** of YPT Media Live, visit the **[marketplace](https://streamphp.com/marketplace/?tab=mobile)**. This option allows you to customize the app with your branding, elevating your platform’s professionalism and usability.
 
 ---
 

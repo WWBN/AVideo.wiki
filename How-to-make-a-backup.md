@@ -8,7 +8,7 @@ To ensure the safety and security of your AVideo platform, it is crucial to perf
 ## Backup Instructions
 
 1. **What to Backup**:
-   - Make sure to back up both the **videos directory** and the **database**. You can always re-download the platform software from GitHub, and any paid plugins from the [marketplace site](https://youphp.tube/marketplace/).
+   - Make sure to back up both the **videos directory** and the **database**. You can always re-download the platform software from GitHub, and any paid plugins from the [marketplace site](https://streamphp.com/marketplace/).
    
 2. **External Backup Recommendations**:
    - After completing the backup, copy the files to a separate, secure location such as a local computer, external hard drive, or cloud storage.

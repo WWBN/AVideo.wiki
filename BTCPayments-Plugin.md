@@ -26,7 +26,7 @@ BTCPayments is the most efficient and secure way to monetize your AVideo platfor
 | **Stripe**      | 2.9% + $0.30 per transaction (+ additional international/currency fees). |
 | **PayPal**      | 3.49% + $0.49 per transaction (+ higher fees for international use). |
 
-> ⚠️ Fees may change. Always refer to [official documentation](https://youphp.tube/marketplace/BTC/TermsOfService.php) for the latest rates.
+> ⚠️ Fees may change. Always refer to [official documentation](https://streamphp.com/marketplace/BTC/TermsOfService.php) for the latest rates.
 
 ---
 
@@ -58,7 +58,7 @@ BTCPayments is the most efficient and secure way to monetize your AVideo platfor
 
 ## How to Enable BTCPayments on AVideo
 
-1. Go to [YouPHPTube Marketplace](https://youphp.tube/marketplace/) and log in.
+1. Go to [YouPHPTube Marketplace](https://streamphp.com/marketplace/) and log in.
 2. Click the **BTC** menu and register your AVideo site.
 3. Copy the **BTCMarketPlaceKey** generated for your site.
 4. In the AVideo admin panel, go to **Plugins > BTCPayments**, and paste the key.
@@ -76,7 +76,7 @@ BTCPayments is the most efficient and secure way to monetize your AVideo platfor
 | Free Service Tier | ≤ 0.000020 BTC         |
 
 > Transactions below ~0.000020 BTC have no service fee, but the mining fee still applies.  
-> For current rates, visit the [Terms of Service](https://youphp.tube/marketplace/BTC/TermsOfService.php).
+> For current rates, visit the [Terms of Service](https://streamphp.com/marketplace/BTC/TermsOfService.php).
 
 ---
 

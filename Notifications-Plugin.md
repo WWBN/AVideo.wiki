@@ -1,6 +1,6 @@
 **Notification Setup Guide**
 
-To enable notifications on your platform, you will need to acquire the Notification plugin from [here](https://www.youphptube.com/plugins/).
+To enable notifications on your platform, you will need to acquire the Notification plugin from [here](https://www.streamphp.com/plugins/).
 
 ## Notification by Email
 

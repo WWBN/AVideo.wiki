@@ -4,14 +4,14 @@ Our CDN will give you the best performance in your live streams, in your on-dema
 
 In addition, our CDN will drastically reduce the latency of your videos and you will no longer have to worry about your server's and customer's bandwidth (For best results, also use the [VideoHLS](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin) + [CDN Storage](https://github.com/WWBN/AVideo/wiki/CDN-Storage))
 
-To be able to use our CDN you will need an account on our [marketplace site](https://youphp.tube/marketplace/). 
+To be able to use our CDN you will need an account on our [marketplace site](https://streamphp.com/marketplace/). 
 
 ![image](https://user-images.githubusercontent.com/18009293/122074600-ba276380-cdcf-11eb-9669-9847b7923e17.png)
 
 
-<a href="https://youphptube.com/marketplace/CDN/prices" target="_blank">Prices</a> &amp; 
-<a href="https://youphptube.com/marketplace/CDN/termsOfService" target="_blank">Terms of Service</a> &amp;
-<a href="https://youphptube.com/marketplace/CDN/acceptableUsePolicy" target="_blank">Acceptable use Policy</a>
+<a href="https://streamphp.com/marketplace/CDN/prices" target="_blank">Prices</a> &amp; 
+<a href="https://streamphp.com/marketplace/CDN/termsOfService" target="_blank">Terms of Service</a> &amp;
+<a href="https://streamphp.com/marketplace/CDN/acceptableUsePolicy" target="_blank">Acceptable use Policy</a>
 
 
 ### Adding credits

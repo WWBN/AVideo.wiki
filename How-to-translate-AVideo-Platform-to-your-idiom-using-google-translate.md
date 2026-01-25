@@ -19,20 +19,20 @@ However, if you don't mind reading a bit more, continue with this written guide.
 
 - On the locale page, copy all lines from the first column (use `Ctrl+C`).
 
-![Copy Original Text](http://youphptube.com/img/translation/translation1.png)
+![Copy Original Text](http://streamphp.com/img/translation/translation1.png)
 
 ### 3. Translate the Text
 
 - Open Google Translate and paste the copied content into the translation box.
 - Select the target language for translation. In this example, we are translating to Spanish.
 
-![Translate Text](http://youphptube.com/img/translation/translation2.png)
+![Translate Text](http://streamphp.com/img/translation/translation2.png)
 
 ### 4. Copy the Translated Text Back
 
 - Copy all the translated lines from Google Translate.
 
-![Copy Translated Text](http://youphptube.com/img/translation/translation3.png)
+![Copy Translated Text](http://streamphp.com/img/translation/translation3.png)
 
 ### 5. Create a Translation File
 

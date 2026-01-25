@@ -1,12 +1,12 @@
 # Adding Credits to Your CDN
 
-This wiki will guide you through the steps of adding credits to your CDN (Content Delivery Network) on [YouPHPTube Marketplace](https://youphp.tube/marketplace/). Please note that our CDN operates on a prepaid basis, so it's crucial to maintain some balance before you start using it.
+This wiki will guide you through the steps of adding credits to your CDN (Content Delivery Network) on [YouPHPTube Marketplace](https://streamphp.com/marketplace/). Please note that our CDN operates on a prepaid basis, so it's crucial to maintain some balance before you start using it.
 
 ## Step-by-Step Guide
 
 ### 1. **Login to YouPHPTube Marketplace**
 
-   Visit the following link to log in: [https://youphp.tube/marketplace/](https://youphp.tube/marketplace/)
+   Visit the following link to log in: [https://streamphp.com/marketplace/](https://streamphp.com/marketplace/)
 
 ![chrome-capture-2023-5-4](https://github.com/WWBN/AVideo/assets/18009293/eb0bdd2d-c53f-4bda-9d7e-7bb798062720)
 

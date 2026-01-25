@@ -4,7 +4,7 @@ This Virtual Machine was created in 17-Jul-2018 with Ubuntu Server 18 and YouPHP
 
 It has the Streamer, Encoder and Livestream (NGINX) Ready
 
-Download it here https://youphptube.com/YouPHPTube_VirtualBox_Ubuntu18.zip
+Download it here https://streamphp.com/YouPHPTube_VirtualBox_Ubuntu18.zip
 
 # Instructions
 

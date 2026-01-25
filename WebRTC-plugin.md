@@ -57,7 +57,7 @@ Upgrading to a premium version unlocks a host of additional features, such as:
 - **Longer or Unlimited Stream Durations**: Ideal for events, webinars, or 24/7 streams.
 - **Watermark-Free Streaming**: Deliver a professional, clean look for your audience.
 
-For detailed pricing and plan options, visit the [WebRTC2RTMP Marketplace](https://youphp.tube/marketplace/WebRTC2RTMP/). Explore plans that fit your needs and take your live streaming to the next level.
+For detailed pricing and plan options, visit the [WebRTC2RTMP Marketplace](https://streamphp.com/marketplace/WebRTC2RTMP/). Explore plans that fit your needs and take your live streaming to the next level.
 
 ## How to Use
 

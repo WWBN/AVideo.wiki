@@ -1,7 +1,7 @@
 **This Tutorial will teach you how to install AVideo Platform Streamer Site what means it is the front end of AVideo Platform . You can watch it running at https://demo.avideo.com/ or https://tutorials.avideo.com/**
 
 ### If for any reason you need help to set up the AVideo Platform app or the server, fell free to ask us for help:
-### https://www.youphptube.com/services
+### https://www.streamphp.com/services
 
 Just copy and paste this:
 

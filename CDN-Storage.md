@@ -11,12 +11,12 @@ Thanks to replication across 4 continents, **Edge Storage** offers:
 ### **Step 1: Signup and Account Creation**
 To enable CDN Storage, you must:
 1. Signup for our **[CDN](https://github.com/WWBN/AVideo/wiki/CDN-Plugin)**.
-2. Create an account on the **[Marketplace](https://youphp.tube/marketplace/)**.
+2. Create an account on the **[Marketplace](https://streamphp.com/marketplace/)**.
 
 > For more details:
-   - **[Prices](https://youphptube.com/marketplace/CDN/prices)**  
-   - **[Terms of Service](https://youphptube.com/marketplace/CDN/termsOfService)**  
-   - **[Acceptable Use Policy](https://youphp.tube/marketplace/CDN/acceptableUsePolicy)**  
+   - **[Prices](https://streamphp.com/marketplace/CDN/prices)**  
+   - **[Terms of Service](https://streamphp.com/marketplace/CDN/termsOfService)**  
+   - **[Acceptable Use Policy](https://streamphp.com/marketplace/CDN/acceptableUsePolicy)**  
 
 ---
 
@@ -41,7 +41,7 @@ Seamless integration with our CDN system for optimized internal connectivity.
 - **CDN Usage:** Charged separately based on location.
 - **No Hidden Fees:** No upload or additional hidden charges.
 
-For detailed pricing, visit **[CDN Storage Prices](https://youphp.tube/marketplace/CDN/iframeTemplate.php)**.
+For detailed pricing, visit **[CDN Storage Prices](https://streamphp.com/marketplace/CDN/iframeTemplate.php)**.
 
 ---
 
@@ -141,7 +141,7 @@ For detailed guidance on backup and replication strategies, visit:
 ## 💬 **Need Help?**
 
 If you need assistance configuring CDN Storage or enabling replication:
-- Email us at **developer@youphptube.com** with:
+- Email us at **developer@streamphp.com** with:
    - Your Marketplace User ID.
    - Your Streamer Site Domain.
 - Free support is available for this configuration.

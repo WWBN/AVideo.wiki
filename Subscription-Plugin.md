@@ -33,7 +33,7 @@ Configure PayPal IPN
 
 https://developer.paypal.com/api/nvp-soap/ipn/IPNSetup/
 
-> You can buy our commercial plugins here https://www.youphptube.com/plugins/
+> You can buy our commercial plugins here https://www.streamphp.com/plugins/
 >
 > If you are not sure how to install plugins, please read this https://github.com/WWBN/AVideo/wiki/How-To-Install-a-new-Plugin
 

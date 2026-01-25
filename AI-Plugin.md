@@ -71,7 +71,7 @@ Additionally, you can utilize the PayPerView (PPV) Plugin ([documentation](https
 ## How to Use:
 
 ### Setting Up:
-1. Register for a marketplace account at [YouPHPTube Marketplace](https://youphp.tube/marketplace/).
+1. Register for a marketplace account at [YouPHPTube Marketplace](https://streamphp.com/marketplace/).
 2. Add funds to your wallet as detailed [here](https://github.com/WWBN/AVideo/wiki/Add-Credits-for-CDN-Services). CDN and AI credits are unified.
 3. Obtain your Access Token from the marketplace's AI section (Image 3).
 4. Input the Access Token into the AI plugin parameters (Image 4).
@@ -90,7 +90,7 @@ Additionally, you can utilize the PayPerView (PPV) Plugin ([documentation](https
 
 ![chrome-capture-2024-2-11 (1)](https://github.com/WWBN/AVideo/assets/18009293/c28a499c-d789-4349-93c4-1089b2d0b558)
 
-For detailed pricing, visit [AI Services Pricing](https://youphp.tube/marketplace/AI/privacyPolicy.php).
+For detailed pricing, visit [AI Services Pricing](https://streamphp.com/marketplace/AI/privacyPolicy.php).
 
 ## Conclusion:
 

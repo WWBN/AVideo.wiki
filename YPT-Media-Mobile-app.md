@@ -20,7 +20,7 @@ YPT Media app is free to use and contains ads. However, there are two excellent 
 
 1. **Host Your Server with Us:** By hosting your server with us, you can enjoy a smoother, ad-free media experience. This option also ensures more reliable streaming and better data security.
 
-2. **Purchase the Whitelabeled Version:** For a completely customized experience, you can purchase the **whitelabeled version** of the YPT Media app. This version is entirely ad-free and can be tailored to your brand's look and feel. The whitelabeled app is available for purchase in the [Mobile Apps](https://youphp.tube/marketplace/) tab on our marketplace.
+2. **Purchase the Whitelabeled Version:** For a completely customized experience, you can purchase the **whitelabeled version** of the YPT Media app. This version is entirely ad-free and can be tailored to your brand's look and feel. The whitelabeled app is available for purchase in the [Mobile Apps](https://streamphp.com/marketplace/) tab on our marketplace.
 
 ## Whitelabeled Version
 - **Ad-Free Experience:** Enjoy uninterrupted media content without any ads.
