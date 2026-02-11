@@ -1,23 +1,87 @@
 ## Introduction
-The MessageOfTheDay (MOTD) plugin for AVideo allows site administrators to set a message that will be shown to users when they access the site. This can be a useful feature to broadcast important announcements, updates, or any relevant information.
+
+The **MessageOfTheDay** (MOTD) plugin for AVideo lets site administrators display popup messages to users when they visit the site. Use it to share important announcements, updates, promotions, or any information you want your audience to see.
+
+Messages appear as popups and are shown only **once per user** — after a user sees and closes the message, it will not appear again.
 
 ## Types of Messages
-In the MessageOfTheDay plugin, there are two types of messages:
 
-1. **Scheduled Messages**: 
-    - These messages can be set to display on specific dates. 
-    - It's possible to target these messages to all users or to a specific user group. 
-    - To set a scheduled message, click on the **edit button**.
-    
-2. **Default Message**: 
-    - This is a generic message that will be shown to all users. 
-    - The uniqueness of this message is that it repeats every day unless overridden by a scheduled message. 
-    - To set this default message, click on the **edit parameters button**.
+The plugin supports two types of messages:
 
-## Usage
+### 1. Scheduled Messages
 
-### Setting a Message
-For both types of messages, you have the flexibility to set both a title and a text. This allows you to capture the attention of your users with a compelling title and then provide detailed information or instructions in the text.
+These are messages you create with full control over **when** they appear and **who** sees them.
 
-## Conclusion
-The MessageOfTheDay plugin for AVideo is a powerful tool for site administrators to communicate directly with their users. Whether you want to convey something important on specific dates or have a generic daily message, this plugin offers the flexibility to do both. Always remember to craft your messages in a clear and engaging manner to ensure maximum impact.
+- **Date Range**: Set a **Start Date** and an optional **End Date** to control exactly when the message is active.
+  - By default, the start date is set to "now" and the end date is left empty (meaning the message stays active indefinitely until you set an end date).
+  - Dates use **your local timezone** — if you set a message to start at 8:00 AM in your timezone, it starts at that exact moment regardless of where your users are located.
+- **User Group Targeting**: Choose to show the message to **all users** or only to members of specific **user groups**. This is useful when you need to communicate with a particular audience (e.g., subscribers, premium members).
+- **View Statistics**: Track how many times each message has been viewed, including detailed charts and viewer information.
+
+### 2. Default Message (Static Global Message)
+
+This is a simple, always-on message configured directly in the plugin settings.
+
+- It is shown to **all users** (no user group targeting).
+- Unlike scheduled messages, this one **repeats once per day** — users will see it again the next day.
+- Useful for recurring daily reminders or ongoing notices.
+
+## How to Use
+
+### Accessing the Plugin
+
+1. Go to **Admin Panel** → **Plugins** → **MessageOfTheDay**.
+2. You will see two buttons:
+   - **Edit** — Opens the message editor where you create and manage scheduled messages.
+   - **Statistics** — Opens the statistics dashboard to view message performance.
+
+### Creating a Scheduled Message
+
+1. Click the **Edit** button to open the message editor.
+2. Fill in the form on the left side:
+   - **Title**: A short headline for your message (required).
+   - **Text**: The full message content. You can use the rich text editor to format your text, add links, images, and more.
+   - **Start Date**: When the message should start appearing. Defaults to "now." Pick a future date and time to schedule it in advance.
+   - **End Date**: When the message should stop appearing. Leave empty if you want it to stay active indefinitely.
+   - **User Groups**: Toggle "All users" to show the message to everyone, or turn it off and select specific user groups.
+3. Click **Save**.
+
+Your message will appear in the table on the right side with its current **Status**:
+
+| Status        | Meaning                                           |
+| ------------- | ------------------------------------------------- |
+| **Active**    | The message is currently being shown to users.     |
+| **Scheduled** | The start date is in the future; it will activate automatically. |
+| **Expired**   | The end date has passed; the message is no longer shown. |
+
+### Editing or Deleting a Message
+
+- In the messages table, click the **Edit** button on any message to load it back into the form, make your changes, and click **Save**.
+- Click the **Delete** button to permanently remove a message.
+
+### Setting the Default Message
+
+1. Go to **Admin Panel** → **Plugins** → **MessageOfTheDay**.
+2. Click the **Edit Parameters** button (gear icon).
+3. Fill in:
+   - **Static Global Message Title**: The title for the daily message.
+   - **Static Global Message Text**: The content (supports HTML formatting).
+   - **Show to Logged Users Only**: Enable this if you only want logged-in users to see messages.
+4. Click **Save**.
+
+### Viewing Statistics
+
+1. Click the **Statistics** button from the plugin menu, or click the **Stats** button next to any individual message.
+2. The **Statistics Dashboard** shows:
+   - **Total views** and **unique viewers** for each message.
+   - **Views by day** — a line chart showing how views trend over time.
+   - **Views by hour** — a bar chart showing which hours of the day get the most views.
+   - **Recent viewers** — a table listing who saw the message and when.
+3. The **Overall Statistics** view shows a summary across all messages, including a 30-day trend chart and a ranking of your most viewed messages.
+
+## Important Notes
+
+- **One-time display**: Each scheduled message is shown to a user only once. After the user sees and closes the popup, it will not appear again (a cookie is stored in the user's browser for 365 days).
+- **Non-blocking**: Messages are loaded in the background via AJAX after the page finishes loading, so they do not slow down your site.
+- **Timezone handling**: Dates are always based on the timezone of the administrator who creates the message. What you see in the date picker is exactly when the message will start or end.
+- **No end date = infinite**: If you leave the end date empty, the message will remain active until you either set an end date or delete it.
