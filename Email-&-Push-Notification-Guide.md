@@ -1,18 +1,22 @@
-This document explains **what notifications exist in AVideo**, **when they are triggered**, and **where to configure them in the admin panel**.
+# AVideo — Email & Notification Guide
 
-## Important
-
-Emails will **not work until you configure email sending first**.
-
-You must configure SMTP following this guide:
-
-https://github.com/WWBN/AVideo/wiki/Setting-up-AVideo-Platform-to-send-emails
-
-If this is not configured, **no emails will be sent**, even if notifications are enabled.
+This guide explains **which notifications exist in AVideo**, **when they happen**, and **where to configure them in the admin panel**.
 
 ---
 
-# Where to Configure
+# Important — Email Must Be Configured First
+
+Emails will **not work until email sending is configured**.
+
+You must configure SMTP first using this guide:
+
+https://github.com/WWBN/AVideo/wiki/Setting-up-AVideo-Platform-to-send-emails
+
+If this step is not done, **no emails will be sent**, even if notifications are enabled in the admin panel.
+
+---
+
+# Where to Configure Notifications
 
 | Plugin | Location |
 |------|------|
@@ -24,203 +28,287 @@ If this is not configured, **no emails will be sent**, even if notifications are
 
 # Email Verification
 
-Configured in: **Admin Panel → Plugins → CustomizeUser → Edit**
+Configured in:
 
-> Also quick-access via: **Admin Panel → General Settings → User Settings**
+**Admin Panel → Plugins → CustomizeUser → Edit**
 
-AVideo can require users to verify their email address after registration.
+You can also access it here:
+
+**Admin Panel → General Settings → User Settings**
+
+AVideo can require users to **verify their email after registering**.
 
 ## How it works
 
-1. User registers on the site.
-2. If `Send Verification Email Automatically` is enabled, a verification email is sent immediately.
-3. The email contains a button that links to `objects/userVerifyEmail.php?code=...`.
-4. When the user clicks the button, their email is marked as verified.
-5. The verification link has a **30-minute cooldown** — it will not re-send within that window.
+1. A user creates an account.
+2. If **Send Verification Email Automatically** is enabled, the system sends a verification email.
+3. The email contains a verification button.
+4. When the user clicks the button, the email is marked as verified.
 
-> Users can also manually trigger re-sending the verification email from their profile page (`objects/userVerifyEmail.php?users_id=...`).
+The verification link uses:
 
-## Settings
+```
+
+objects/userVerifyEmail.php?code=...
+
+```
+
+There is a **30-minute cooldown**, so the system will not send another verification email during that time.
+
+Users can also resend the verification email from their profile page.
+
+---
+
+## Verification Settings
 
 | Setting | Description |
 |------|------|
-| **Send Verification Email Automatically** | Sends a verification email immediately after sign-up |
-| **Unverified Emails Cannot Login** | Blocks login until the user verifies their email |
-| **Unverified Emails Cannot Comment** | Blocks commenting for unverified users |
-| **Unverified Emails Cannot Live Stream** | Blocks live streaming for unverified users |
-| **Only Verified Emails Can Upload** | Blocks video uploading for unverified users |
-| **Auto-Delete Unverified Users After X Days** | Automatically deletes accounts that were never verified |
-| **Show Email Verified Mark** | Shows a checkmark icon on verified user profiles and channels |
-
-## Customizing the Verification Email Content
-
-These settings control the text of the verification email:
-
-| Setting | Default Value |
-|------|------|
-| **Verification Email Text Line 1** | "Just a quick note to say a big welcome..." |
-| **Verification Email Text Line 2** | "Cheers, %s Team." *(site name is injected)* |
-| **Verification Email Text Line 3** | "You are just one click away from starting your journey with %s!" |
-| **Verification Email Text Line 4** | "All you need to do is to verify your e-mail by clicking the link below" |
-| **Verification Button Label** | "Verify" |
+Send Verification Email Automatically | Send verification email right after registration |
+Unverified Emails Cannot Login | User cannot login until email is verified |
+Unverified Emails Cannot Comment | Block comments for unverified users |
+Unverified Emails Cannot Live Stream | Block live streaming |
+Only Verified Emails Can Upload | Block video uploads |
+Auto-Delete Unverified Users After X Days | Remove accounts that never verified their email |
+Show Email Verified Mark | Show a checkmark on verified users |
 
 ---
 
-# Password Recovery
+## Verification Email Text
 
-Configured in: **Admin Panel → Plugins → CustomizeUser → Edit**
+These fields control the content of the verification email.
 
-Triggered when the user clicks "Forgot Password".
+| Setting | Default |
+|------|------|
+Verification Email Text Line 1 | Welcome message |
+Verification Email Text Line 2 | Team signature |
+Verification Email Text Line 3 | Intro message |
+Verification Email Text Line 4 | Instruction to verify email |
+Verification Button Label | "Verify" |
+
+---
+
+# Password Recovery Email
+
+Configured in:
+
+**Admin Panel → Plugins → CustomizeUser → Edit**
+
+Triggered when a user clicks **Forgot Password**.
 
 | Setting | Description |
 |------|------|
-| **Recovery Email Subject** | Customizable subject line for the recovery email |
-| **Recovery Email Text** | Customizable body text shown above the recovery link |
+Recovery Email Subject | Subject of the recovery email |
+Recovery Email Text | Message shown above the reset link |
 
 ---
 
-# Plugin: Notifications
+# Notifications Plugin
 
-Main plugin responsible for:
+This plugin handles:
 
-- sending **emails**
-- showing **bell notifications**
-- sending **push notifications (OneSignal)**
+- Email notifications
+- Bell notifications inside the site
+- Push notifications (OneSignal)
 
 ---
 
-# General Settings
+# General Notification Settings
 
 | Setting | Description |
 |------|------|
-| Email Enabled | Master switch — enables or disables all email sending |
-| Bell Notification Enabled | Enables in-site bell notifications (requires UserNotifications plugin) |
-| Email Logo | Logo shown in notification emails |
-| Notify Verified Users Only | Send notifications only to users with verified emails |
+Email Enabled | Enable or disable all email notifications |
+Bell Notification Enabled | Enable notifications in the site bell icon |
+Email Logo | Logo displayed in notification emails |
+Notify Verified Users Only | Send notifications only to verified users |
 
 ---
 
-# 1. New Video Published
+# New Video Published
 
-Triggered when **a video is published** (direct upload or finished encoding).
+Triggered when a **video becomes public**.
 
 | Setting | Description |
 |------|------|
-| Notify Video Owner | Email sent to the channel owner confirming the upload |
-| Notify Subscribers | Email sent to all users subscribed to that channel |
-| Notify Tag Subscribers | Email sent to users subscribed to the video's tags |
-| Notify Extra Email | Additional fixed email address(es) to always notify |
-| Subject | Customizable email subject |
-| Message Text | Customizable email body |
-| Webhook URL | HTTP POST to an external URL with the full video data |
+Notify Video Owner | Email sent to the uploader |
+Notify Subscribers | Email sent to channel subscribers |
+Notify Tag Subscribers | Email sent to users following the video's tags |
+Notify Extra Email | Always send to these email addresses |
+Subject | Email subject |
+Message Text | Email message |
+Webhook URL | Send video data to an external system |
 
-Variables available: `{user}`, `{videoName}`, `{videoLink}`
+Available variables:
 
-> Also sends a **bell notification** and a **OneSignal web push** (if enabled).
+```
+
+{user}
+{videoName}
+{videoLink}
+
+```
+
+This event can also trigger:
+
+- Bell notifications
+- OneSignal push notifications
 
 ---
 
-# 2. New Comment on Video
+# New Comment on Video
 
-Triggered when **a user posts a top-level comment**.
+Triggered when a **new comment is posted on a video**.
 
 | Setting | Description |
 |------|------|
-| Notify Video Owner | Email sent to the owner of the video |
-| Notify Extra Email | Additional fixed email address(es) |
-| Subject | Customizable email subject |
-| Message Text | Customizable email body |
+Notify Video Owner | Notify the video owner |
+Notify Extra Email | Send to extra email addresses |
+Subject | Email subject |
+Message Text | Email message |
 
-Variables available: `{user}`, `{videoName}`, `{videoLink}`
+Variables available:
 
-> The email includes a quoted block with the comment text.
+```
+
+{user}
+{videoName}
+{videoLink}
+
+```
+
+The email includes the comment text.
 
 ---
 
-# 3. Reply to a Comment
+# Reply to a Comment
 
-Triggered when **a user replies to an existing comment**.
+Triggered when someone **replies to a comment**.
 
 | Setting | Description |
 |------|------|
-| Notify Video Owner | Notifies the video owner |
-| Notify Original Commenter | Notifies the user who received the reply |
-| Notify Extra Email | Additional fixed email address(es) |
-| Subject | Customizable email subject |
-| Message Text | Customizable email body |
+Notify Video Owner | Notify the video owner |
+Notify Original Commenter | Notify the person who wrote the original comment |
+Notify Extra Email | Send to extra email addresses |
+Subject | Email subject |
+Message Text | Email message |
 
-Variables available: `{user}`, `{videoName}`, `{videoLink}`
+Variables available:
 
-> The email includes a threaded quote showing the full reply chain.
+```
+
+{user}
+{videoName}
+{videoLink}
+
+```
 
 ---
 
-# 4. Live Stream Started
+# Live Stream Started
 
-Triggered when **a user starts a public live stream**.
+Triggered when someone **starts a public live stream**.
 
 | Setting | Description |
 |------|------|
-| Notify Subscribers When Someone Goes Live | Master toggle (disabled by default) |
-| Subject | Customizable email subject. Supports `{user}` |
-| Message Text | Customizable email body. Supports `{user}`, `{siteURL}`, `{siteTitle}` |
+Notify Subscribers When Someone Goes Live | Enable or disable |
+Subject | Email subject (supports `{user}`) |
+Message Text | Email message |
 
-> Emails are sent in batches of 100. A **5-minute cooldown** prevents duplicates on reconnects. Also triggers a **bell notification** and **OneSignal push** (if enabled).
+Variables supported:
+
+```
+
+{user}
+{siteURL}
+{siteTitle}
+
+```
+
+Notes:
+
+- Emails are sent in batches of 100
+- There is a **5-minute cooldown** to prevent duplicates
+
+This can also trigger:
+
+- Bell notifications
+- OneSignal push notifications
 
 ---
 
-# 5. New User Sign-Up (Admin Notifications)
+# New User Registration (Admin Notification)
 
-Triggered when **a new user creates an account**.
+Triggered when a **new user creates an account**.
 
 | Setting | Description |
 |------|------|
-| Notify Admin on New Sign-Up | Sends registration data to the site contact email |
-| Notify When User Requests Upload Rights | Admin notification when the new user requests upload permissions |
-| Notify When User Requests Livestream Rights | Admin notification when the new user requests livestream permissions |
-| Sign-Up Auto-Response Message | Welcome email sent to the new user. Supports `{user}`, `{siteURL}`, `{siteTitle}` |
+Notify Admin on New Sign-Up | Email sent to the site contact email |
+Notify When User Requests Upload Rights | Notify admin |
+Notify When User Requests Livestream Rights | Notify admin |
+Sign-Up Auto Response Message | Welcome email sent to the new user |
+
+Variables supported:
+
+```
+
+{user}
+{siteURL}
+{siteTitle}
+
+```
 
 ---
 
-# 6. Web Push — OneSignal
+# Web Push Notifications (OneSignal)
 
-Push notifications delivered to browsers and native apps.
+Push notifications sent to browsers and mobile apps.
 
 | Setting | Description |
 |------|------|
-| OneSignal Enabled | Enable the OneSignal integration |
-| Push on New Video | Send a push when a new video is published |
-| Push on Live Stream | Send a push when someone goes live |
-| App ID | Your OneSignal App ID |
-| REST API Key | Your OneSignal REST API Key |
-| Firebase Sender ID | Firebase Cloud Messaging Sender ID (for Android) |
-| Debug Mode | Enables verbose logging for troubleshooting |
+OneSignal Enabled | Enable push notifications |
+Push on New Video | Send push when a video is published |
+Push on Live Stream | Send push when someone goes live |
+App ID | OneSignal App ID |
+REST API Key | OneSignal REST API Key |
+Firebase Sender ID | Firebase Sender ID |
+Debug Mode | Enable logs for troubleshooting |
 
-See the [OneSignal setup guide](https://github.com/WWBN/AVideo/wiki/Notifications-Plugin#onesignal).
+Setup guide:
 
----
-
-# 7. In-App Bell Notifications
-
-The bell icon 🔔 in the top navigation shows real-time notifications to logged-in users.
-
-Requires both **Notifications** and **UserNotifications** plugins to be enabled.
-
-| Event | Who is notified |
-|------|------|
-| New video published | Channel subscribers |
-| Live stream started | Channel subscribers |
-
-Notification types: `success` (green), `info` (blue), `warning` (yellow), `danger` (red)
+https://github.com/WWBN/AVideo/wiki/Notifications-Plugin#onesignal
 
 ---
 
-# Variable Reference
+# Bell Notifications (Inside the Site)
 
-| Variable | Replaced with |
+The bell icon 🔔 shows notifications to logged-in users.
+
+Requires both plugins:
+
+- Notifications
+- UserNotifications
+
+| Event | Who receives it |
 |------|------|
-| `{user}` | Display name of the user who triggered the action |
-| `{videoName}` | Title of the video |
-| `{videoLink}` | Direct URL to the video |
-| `{siteURL}` | Root URL of the site |
-| `{siteTitle}` | Site title from General Settings |
+New video published | Channel subscribers |
+Live stream started | Channel subscribers |
+
+Notification colors:
+
+| Type | Color |
+|------|------|
+success | green |
+info | blue |
+warning | yellow |
+danger | red |
+
+---
+
+# Variables Available in Messages
+
+| Variable | Meaning |
+|------|------|
+{user} | Name of the user who triggered the action |
+{videoName} | Video title |
+{videoLink} | Link to the video |
+{siteURL} | Site URL |
+{siteTitle} | Site title |
