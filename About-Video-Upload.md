@@ -1,15 +1,85 @@
-For this, you have 4 options
+# About Video Upload
 
-1. Encode video and audio *
-1. Upload an MP4 or WebM video *
-1. Embed a video link *
-1. From Third-party ([Instructions](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications))
+This guide explains the different ways to upload videos to your AVideo platform.
 
-> *Enable/Disable on CustomizeAdvanced plugin
+---
 
-To find those options click on the Camera Icon on the top right on the navbar.
+## Quick Guide: Which Upload Method Should I Use?
 
-## AVideo: Pros and Cons of Different Video Types
+| I want to... | Use this method |
+|--------------|-----------------|
+| Upload a video file from my computer | **Encode video** (recommended) |
+| Upload without waiting for encoding | **Direct MP4 upload** |
+| Share a video from YouTube/Vimeo | **Embed video link** |
+| Use external software | **Third-party upload** |
+
+> 💡 **Not sure?** Use **Encode video**—it works best for most users and ensures your video plays correctly on all devices.
+
+---
+
+## How to Upload a Video (Recommended Method)
+
+Follow these simple steps to upload your first video using the encoder:
+
+### Step 1: Click the Camera Icon
+
+Look for the **camera icon** in the top right corner of the navigation bar and click it.
+
+[Screenshot: Camera icon location in navbar]
+
+### Step 2: Select "Encode Video and Audio"
+
+From the dropdown menu, choose **"Encode video and audio"**.
+
+[Screenshot: Upload menu with Encode option highlighted]
+
+### Step 3: Choose Your File
+
+Click **"Select File"** or **"Choose File"** and pick the video from your computer.
+
+[Screenshot: File selection dialog]
+
+### Step 4: Fill in Title and Description
+
+- **Title**: Give your video a clear, descriptive name
+- **Description**: Tell viewers what your video is about
+- **Category**: Choose the best category for your content
+- **Tags**: Add keywords to help people find your video
+
+[Screenshot: Video details form]
+
+### Step 5: Click Upload
+
+Click the **"Upload"** or **"Submit"** button to start the process.
+
+[Screenshot: Upload button]
+
+### Step 6: Wait for Encoding to Complete
+
+Your video will be processed automatically. This may take a few minutes depending on the file size. You'll see a progress indicator, and you'll be notified when it's ready.
+
+[Screenshot: Encoding progress]
+
+> ⏱️ **How long does encoding take?** A 10-minute video typically takes 5-15 minutes to encode, depending on your server's processing power.
+
+---
+
+## Upload Methods Overview
+
+AVideo offers 4 ways to add videos:
+
+1. **Encode video and audio** ✅ (recommended)
+2. **Upload an MP4 or WebM video directly**
+3. **Embed a video link** (YouTube, Vimeo, etc.)
+4. **From Third-party applications** ([Instructions](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications))
+
+> *Options 1-3 can be enabled/disabled in the CustomizeAdvanced plugin
+
+To find these options, click on the **Camera Icon** in the top right of the navbar.
+
+---
+
+## Detailed Comparison: Pros and Cons
 
 AVideo offers multiple methods for users to include video content on their platform. Each method has its own advantages and disadvantages. Understanding these can help users make the most informed decision based on their needs and resources.
 

@@ -1,3 +1,7 @@
+> ⚠️ **DEPRECATED**: Ubuntu 16.x and 18.x are no longer supported by Canonical. Please use [Ubuntu 22.x](https://github.com/WWBN/AVideo/wiki/How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-22.x-for-AVideo-Platform-version-11.x-or-newer) or [Ubuntu 24.x](https://github.com/WWBN/AVideo/wiki/How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) installation guides for new installations.
+
+---
+
 **This Tutorial will teach you how to install AVideo Platform Streamer Site what means it is the front end of AVideo Platform . You can watch it running at https://demo.avideo.com/ or https://tutorials.avideo.com/**
 
 ### If for any reason you need help to set up the AVideo Platform app or the server, fell free to ask us for help:
