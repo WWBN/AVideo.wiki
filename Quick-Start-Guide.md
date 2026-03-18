@@ -183,7 +183,7 @@ Consider enabling these later:
 |--------|---------|
 | **VideoHLS** | Better video delivery and security |
 | **Live** | Enable live streaming |
-| **Subscription** | Allow users to subscribe to channels |
+| **Subscription** | Paid memberships with recurring payments |
 | **Comments** | Let users comment on videos |
 
 > 🔌 **Learn more:** [How To Install a New Plugin](https://github.com/WWBN/AVideo/wiki/How-To-Install-a-new-Plugin)

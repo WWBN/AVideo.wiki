@@ -424,14 +424,16 @@ Join the conversation:
 
 ---
 
-### Subscribing to Channels
+### Following Channels
 
-Never miss new content from your favorite creators:
+Never miss new content from your favorite creators by following their channels:
 
-#### How to Subscribe
+> 💡 **Note:** Following a channel is free! This is different from paid subscriptions/memberships that some sites may offer.
+
+#### How to Follow a Channel
 
 1. Visit a channel you like (click on a creator's name)
-2. Click the **"Subscribe"** button
+2. Click the **"Subscribe"** or **"Follow"** button
 
    [Screenshot: Subscribe button on channel page]
 

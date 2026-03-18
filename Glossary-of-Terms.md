@@ -21,6 +21,8 @@ A simple guide to understanding AVideo terminology. No technical background requ
 | [UserGroup](#usergroup) | User organization tool |
 | [Embed](#embed) | Video on other websites |
 | [DVR](#dvr) | Live stream recording |
+| [Following a Channel](#subscription-plugin-vs-following-a-channel) | Get updates from creators (free) |
+| [Subscription Plugin](#subscription-plugin-vs-following-a-channel) | Paid membership system |
 
 ---
 
@@ -158,7 +160,26 @@ A **playlist** is a collection of videos grouped together, played in order. User
 
 ### Channel
 
-A **channel** is a user's personal page on your platform where all their videos are displayed. Each user who uploads videos has their own channel that viewers can subscribe to.
+A **channel** is a user's personal page on your platform where all their videos are displayed. Each user who uploads videos has their own channel that viewers can follow to receive updates when new content is posted.
+
+> 💡 **Note:** Following a channel is free and different from the Subscription Plugin (paid memberships).
+
+---
+
+### Subscription Plugin vs Following a Channel
+
+These are two different features that can be confusing:
+
+| Feature | What It Does | Cost |
+|---------|--------------|------|
+| **Following a Channel** | Get notified when a creator posts new videos | Free |
+| **Subscription Plugin** | Pay recurring fees to access premium content | Paid |
+
+**Following a channel** is like subscribing on YouTube—you follow creators to see their new videos in your feed.
+
+**The Subscription Plugin** is for monetization. Site owners can create paid membership plans where users pay monthly/yearly to access exclusive content.
+
+→ Related: [Subscription Plugin](https://github.com/WWBN/AVideo/wiki/Subscription-Plugin) | [How To Make Money on AVideo](https://github.com/WWBN/AVideo/wiki/How-To-Make-Money-on-AVideo-Platform)
 
 ---
 
