@@ -1,1 +1,0 @@
-This was moved to https://github.com/DanielnetoDotCom/YouPHPTube/wiki/youtube-dl-failed-to-extract-signature
