@@ -25,7 +25,6 @@
 
 | Service | Description | Link |
 |:-------:|:------------|:----:|
-| 🏢 | **WWBN Solutions** - Enterprise consulting and custom development | [Visit](https://wwbn.com/Solutions) |
 | 🎯 | **Professional Support** - Direct assistance from core developers | [Contact](mailto:developer@streamphp.com) |
 | ☁️ | **AVideo CDN** - High-performance video delivery network | [Pricing](https://streamphp.com/marketplace/CDN/prices) |
 
