@@ -12,15 +12,6 @@
 
 ---
 
-#### 🔗 Connect With Us
-
-[![Twitter](https://img.shields.io/badge/Twitter-@avideoplatform-1DA1F2?style=flat-square&logo=twitter&logoColor=white)](https://twitter.com/avideoplatform)
-[![Facebook](https://img.shields.io/badge/Facebook-AVideo-1877F2?style=flat-square&logo=facebook&logoColor=white)](https://facebook.com/avideo/)
-[![GitHub](https://img.shields.io/badge/GitHub-WWBN/AVideo-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/WWBN/AVideo)
-[![Discord](https://img.shields.io/badge/Discord-Community-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/avideo)
-
----
-
 #### 💼 Enterprise & Support
 
 | Service | Description | Link |
