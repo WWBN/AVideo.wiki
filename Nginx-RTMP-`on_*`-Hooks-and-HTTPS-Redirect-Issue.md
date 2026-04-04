@@ -85,42 +85,11 @@ on_done    http://127.0.0.1/plugin/Live/on_done.php;
 
   * **MUST be HTTP**
   * **MUST NOT redirect**
-  * **MUST return 200 directly**
 
 If any redirect or HTTPS is involved:
 
 * ❌ It will not work
 * ❌ There is no workaround inside nginx-rtmp
-
----
-
-## How to test
-
-Run:
-
-```
-curl -I http://your-server/plugin/Live/on_publish.php
-```
-
-### Correct
-
-```
-HTTP/1.1 200 OK
-```
-
-### Wrong
-
-```
-301 Moved Permanently
-```
-
-or
-
-```
-302 Found
-```
-
-→ This means it is broken
 
 ---
 
