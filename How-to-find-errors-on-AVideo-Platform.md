@@ -101,6 +101,57 @@ https://github.com/WWBN/AVideo/wiki/What-to-do-if-your-video-does-not-play
 For live streams, refer to the following guide:
 https://github.com/WWBN/AVideo/wiki/What-to-do-if-your-live-does-not-play
 
+## Nginx RTMP Hooks and HTTPS Redirect Issue
+
+If your live stream is not working correctly even when Nginx is running, you may be facing a very common issue related to RTMP hooks.
+
+**Read full details here:**
+[https://github.com/WWBN/AVideo/wiki/Nginx-RTMP-Hooks-and-HTTPS-Redirect-Issue](https://github.com/WWBN/AVideo/wiki/Nginx-RTMP-Hooks-and-HTTPS-Redirect-Issue)
+
+### Summary
+
+* The `on_publish`, `on_play`, `on_done` and similar hooks:
+
+  * **ONLY work with HTTP**
+  * **DO NOT support HTTPS**
+* If your server redirects HTTP → HTTPS:
+
+  * Hooks will **fail**
+  * AVideo will not receive stream events
+  * Live streaming will not behave correctly
+
+### Important
+
+* The hook URLs:
+
+  * **Must be HTTP**
+  * **Must NOT redirect**
+
+### Recommended setup
+
+* If Nginx RTMP and AVideo are on the same server:
+
+  * Use:
+
+    ```
+    http://127.0.0.1
+    ```
+* This avoids:
+
+  * redirects
+  * SSL issues
+  * DNS problems
+
+### How to identify the issue
+
+* Access your stats page (`/stats`)
+* If the stream appears but behaves incorrectly:
+
+  * Most likely the hooks are failing due to redirect
+
+You must ensure that the RTMP hooks are accessible via **plain HTTP with no redirection**, otherwise the live streaming integration will not work.
+
+
 ### Check if Nginx is Running
 
 To check if your Nginx RTMP server is running, you can follow these steps:
