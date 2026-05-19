@@ -1,6 +1,6 @@
 This guide explains how an admin can send an email message to all active users on the AVideo site.
 
-<img width="1481" height="732" alt="image" src="https://github.com/user-attachments/assets/fe385f71-3412-4098-adfc-de29d625185e" />
+<img src="https://github.com/user-attachments/assets/fe385f71-3412-4098-adfc-de29d625185e" />
 
 
 ## Before You Start
