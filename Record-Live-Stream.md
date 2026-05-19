@@ -82,7 +82,30 @@ If you are an admin or the video owner, the recording will start immediately. If
 # Plugin Configuration Options
 
 ## **Convert Chat Into Comments After Live** (`convertChatIntoCommentsAfterLive`)
-This option allows you to convert the live chat into comments once the stream ends. If enabled, chat messages during the stream will be automatically transferred and displayed as comments on the recorded video, preserving audience interaction.
+
+Enable this option in the **SendRecordedToEncoder** plugin if you want the live chat to be saved as video comments after a live stream is recorded.
+
+This feature requires the **Chat2** plugin: [WWBN/AVideo Chat2 Plugin](https://github.com/WWBN/AVideo/wiki/Chat2-Plugin).
+
+When this option is enabled, AVideo waits until the live stream ends and the recorded video is created. Then it takes the messages from **Chat2** for that live session and adds them as comments on the recorded video. This helps preserve the live audience interaction for viewers who watch the recording later.
+
+### How to enable it
+
+1. Go to the **Plugin Menu**.
+2. Find **SendRecordedToEncoder**.
+3. Click **Edit**.
+4. Enable **Convert Chat Into Comments After Live**.
+5. Save the plugin configuration.
+
+### What to expect
+
+- The **[Chat2](https://github.com/WWBN/AVideo/wiki/Chat2-Plugin)** plugin is required and must be enabled.
+- The live stream must be recorded through **SendRecordedToEncoder**.
+- Comments are created after the live ends and the recorded video is saved.
+- Chat messages are not converted in real time during the live stream.
+- Existing chat messages are not deleted; they are copied into the comments area.
+- Duplicate comments are avoided because each converted comment is linked to the original chat message.
+- If enabled, the video manager may also show a **Live Chat to Comments** button for manual conversion on recorded live videos.
 
 ## **Automatic Record Modes** (`automaticRecord`)
 The plugin provides different automatic recording modes:
