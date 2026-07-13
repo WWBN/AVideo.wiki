@@ -23,4 +23,5 @@ Some plugins allow code injection as well:
 
 Explore more:  
 👉 [Themes](https://github.com/WWBN/AVideo/wiki/Dark-&-Light-Themes)  
-👉 [Frontend Customization](https://github.com/WWBN/AVideo/wiki/Build-Your-Own-Frontend)
+👉 [Frontend Customization](https://github.com/WWBN/AVideo/wiki/Build-Your-Own-Frontend)  
+👉 [React Frontend Sample](https://github.com/WWBN/AVideo-React-Sample) — build a fully custom React + Tailwind + Vite frontend using the AVideo API

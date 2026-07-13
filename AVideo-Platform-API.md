@@ -1,4 +1,4 @@
-## 🚀 Quick‑Start Checklist
+##  Quick‑Start Checklist
 
 1. **Enable the API plugin** (Admin ➜ *Plugins* ➜ **API** ➜ *Enable*).
 2. Choose the **endpoint style** you prefer (legacy or simplified).

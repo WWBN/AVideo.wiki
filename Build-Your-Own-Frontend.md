@@ -12,6 +12,8 @@ You can build your own layout and front page using the official API.
 
 🧩 [AVideo React Frontend Sample](https://github.com/WWBN/AVideo-React-Sample)
 
+A production-ready starter built with **React + Tailwind CSS + Vite** that consumes the AVideo API. Features video listing, playback, login/logout, dark mode, and responsive design — ideal as a portfolio project or base for a custom platform frontend.
+
 ## Create Your Own Plugin Layout
 
 If you're experienced with:

@@ -212,6 +212,23 @@ You can add:
 
 ---
 
+## 11. Can I build a fully custom frontend with React?
+
+**Quick Answer:** Yes! Use the AVideo API with the official React sample project.
+
+The **AVideo React Sample** is a ready-to-fork project built with **React + Tailwind CSS + Vite** that consumes the AVideo API. It's a great starting point if you want to build a completely custom frontend instead of using the built-in layout/templates.
+
+Key features:
+- Video listing & playback
+- API-based login/logout
+- Dark-mode support & responsive UI
+
+🧩 [AVideo React Frontend Sample on GitHub](https://github.com/WWBN/AVideo-React-Sample)  
+📖 [AVideo Platform API](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-API)  
+📖 [Build Your Own Frontend](https://github.com/WWBN/AVideo/wiki/Build-Your-Own-Frontend)
+
+---
+
 ## General Questions
 
 ### Can I hire you to create a design for me?
