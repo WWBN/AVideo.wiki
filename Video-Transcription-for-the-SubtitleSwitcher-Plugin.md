@@ -1,9 +1,9 @@
 # SubtitleSwitcher Plugin for AVideo
 
-**SubtitleSwitcher** is a powerful plugin for the AVideo platform. It allows users to upload or manually create subtitles, supporting `.srt` and `.vtt` files. In addition to these features, SubtitleSwitcher integrates with the offline speech recognition toolkit **Vosk**, enabling automatic transcription of videos and audios.
+**SubtitleSwitcher** lets users upload or manually create `.srt` and `.vtt` subtitle tracks. It can also use the offline **Vosk** speech-recognition service for automatic transcription.
 
-> ⚠️ **Note:** The Vosk transcription functionality is **deprecated**.  
-> ✅ For improved transcription quality, it is recommended to use the **AI Plugin**:  
+> ⚠️ **Note:** The Vosk transcription functionality is **deprecated**.
+> ✅ For improved transcription quality, it is recommended to use the **AI Plugin**:
 > [AI Plugin – Automatic Transcription](https://github.com/WWBN/AVideo/wiki/AI-Plugin#automatic-transcription)
 
 This tutorial will guide you through the installation and configuration of the SubtitleSwitcher plugin and the Vosk transcriber.
@@ -37,7 +37,7 @@ Once the plugin is enabled, two new options will appear in the video manager:
 
 **Vosk** is an offline speech recognition toolkit that supports multiple languages. The **Vosk-transcriber** is a Python package that utilizes the Vosk library to transcribe audio files. By installing Vosk-transcriber in Ubuntu, you can enable the SubtitleSwitcher plugin to automatically transcribe videos and audio.
 
-> ⚠️ **Important**: The Vosk integration is deprecated.  
+> ⚠️ **Important**: The Vosk integration is deprecated.
 > For a modern and more accurate alternative, please refer to the [AI Plugin – Automatic Transcription](https://github.com/WWBN/AVideo/wiki/AI-Plugin#automatic-transcription)
 
 ### Update your system
@@ -80,3 +80,11 @@ wget https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
 ```
 unzip vosk-model-small-en-us-0.15.zip
 ```
+
+## Common questions
+
+**Why is transcription empty or inaccurate?** Check audio presence/quality, language/model match, Vosk service status, permissions, and logs.
+
+**Should generated captions be published without review?** No. Review timing, names, punctuation, and sensitive terms.
+
+**Why does the player not list the subtitle?** Check file format/encoding, language label, video assignment, SubtitleSwitcher status, and file access.

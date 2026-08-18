@@ -1,148 +1,92 @@
-In this wiki, we will guide you on how to livestream from our platform. We will show you three different methods, each with its own pros and cons. You can choose the method that best fits your needs, or even use multiple methods depending on your requirements. Whether you prefer streaming from your browser, PC, or mobile device, our platform offers flexibility to suit your workflow.
+# How to start a live stream
 
----
+AVideo supports live broadcasting from a web browser, a mobile device, or encoder software such as OBS. The best method depends on how much control the broadcaster needs.
 
-# Overview: Comparison of CPU Costs for Each Method
+## Compare the methods
 
-| Method                | Encoding Location | CPU Impact on Server | Pros                                         | Cons                                           | Learn More |
-|-----------------------|-------------------|-----------------------|---------------------------------------------|-----------------------------------------------|------------|
-| **Browser**           | Server           | Medium               | Easy to set up, no software needed          | Medium server resource usage                    | [Go to Browser-Based Method](#livestreaming-from-your-browser) |
-| **Mobile (YPT Media)**| Mobile Device    | Low                  | Highly portable, no server impact, easy to use | Requires a compatible mobile device          | [Go to Mobile Method](#stream-from-your-mobile-device-with-ypt-media-live) |
-| **PC (e.g., OBS)**    | PC               | Low                  | Advanced features, low server load          | Requires software setup and more technical knowledge | [Go to PC Method](#from-pc) |
+| Method | Best for | What the broadcaster does | Main limitation |
+| --- | --- | --- | --- |
+| Browser with WebRTC | A quick webcam or screen broadcast | Signs in and selects **Go Live** | Requires the WebRTC and Live services to be healthy |
+| YPT Media Live | Broadcasting from a phone or tablet | Signs in, selects the camera, and starts | Requires a compatible mobile device |
+| OBS or another encoder | Multiple sources, scenes, overlays, and detailed control | Copies the server URL and stream key into the encoder | Requires software setup |
 
----
+## Before the first broadcast
 
-# Livestreaming From Your Browser
+An administrator should:
 
-The simplest way to broadcast live is directly from your browser. To do this, you’ll need to enable the **[WebRTC plugin](https://github.com/WWBN/AVideo/wiki/WebRTC-plugin)** in your AVideo platform. Once enabled, you can start a livestream with a single click without needing to copy any stream keys or install additional software.
-
-![chrome-capture-2025-0-13 (3)](https://github.com/user-attachments/assets/0a49aaf5-8ebf-4f7b-8105-52b0dbeae9d6)
-
-### Why Choose Browser-Based Livestreaming?
-
-- **Ease of Use**: No software installation required—just enable the WebRTC plugin.
-- **Quick Start**: Log in, click, and go live instantly.
-- **Medium CPU Impact on Server**: Since the browser offloads encoding to the server, this method requires more server resources to handle the livestream.
-- **No Parameters Needed**: With the browser-based method, you don’t have to worry about setting up stream keys or URLs.
-
-### Pros and Cons
-
-**Pros:**
-- No installation or advanced setup needed
-- Works directly in the browser
-- Suitable for quick and simple livestreams
-
-**Cons:**
-- Medium CPU usage on the server
-- Limited advanced features compared to PC-based solutions
-
----
-
-# Stream from Your Mobile Device with YPT Media Live
-
-### Why Switch to YPT Media Live?
-
-Our older mobile streaming apps are now **deprecated**. For the best experience, we highly recommend switching to the **[YPT Media Live](https://github.com/WWBN/AVideo/wiki/YPT-Media-Mobile-app)** app. This modern, professional-grade app provides a seamless way to livestream directly from your mobile device to the AVideo platform.
-
-To purchase the **white-label version** of YPT Media Live, visit the **[marketplace](https://streamphp.com/marketplace/?tab=mobile)**. This option allows you to customize the app with your branding, elevating your platform’s professionalism and usability.
-
----
-
-### Key Features of YPT Media Live
-
-- **Direct Livestreaming**: Stream directly from the app to the AVideo platform without needing to worry about any parameters or additional setups.
-- **White-Label Option**: Customize the app with your branding to deliver a professional-grade streaming experience.
-- **User-Friendly Interface**: Log in, tap the camera button, and go live instantly—no need for copying stream keys or URLs.
-- **On-the-Go Streaming**: Ideal for content creators who need high-quality mobile streaming capabilities anywhere.
-
-### Pros and Cons
-
-**Pros:**
-- Portable and user-friendly
-- No server CPU load
-- No need for stream keys or URL setup
-
-**Cons:**
-- Requires a compatible mobile device
-- Limited customization compared to PC-based solutions
-
----
-
-# From PC
-
-The best free way to make a live stream is to use **[OBS Studio](https://obsproject.com/)**. OBS is a free and open-source software for video recording and live streaming available for Windows, Mac, or Linux.
-
-### Why Choose PC-Based Livestreaming?
-
-- **Advanced Features**: Allows advanced configurations like multiple video sources, green screens, and custom transitions.
-- **Low CPU Impact on Server**: The encoding and processing are handled by your PC, not the server.
-- **Ideal for Advanced Users**: Best for those who want maximum control over their livestream setup.
-
-## Parameters
-
-To livestream using third-party software like OBS, you’ll need to provide the **Server URL** and the **Stream name/key** from your **Devices Stream Info** section.
-
-![image](https://github.com/user-attachments/assets/5b03ea50-c904-429b-b4fc-a16c7c390607)
-
-Note: Changing your password will also update the **Server URL**, so ensure you update the streaming app settings accordingly.
-
-### Pros and Cons
-
-**Pros:**
-- Advanced customization options
-- Low server CPU usage
-- Supports multiple layouts and transitions
-
-**Cons:**
-- Requires software installation
-- Steeper learning curve for beginners
-
----
-
-# Ideal Configuration for Live Streaming to Reduce Buffering
-
-For the smoothest streaming experience, use the following settings:
-
-- **Resolution**: 1280x720
-- **Video Bitrate**: 2500-4000 kbps
-- **Audio Bitrate**: 128-256 kbps
-- **Encoder Preset**: "faster" or "veryfast"
-- **Keyframe Interval**: 2 seconds
-
-For compatibility and performance:
-- Use **H.264/AAC** for video and audio.
-- Ensure the stream includes both video and audio data.
-- Avoid exceeding 8-hour broadcasts.
-
-### Video Settings
-
-| Resolution | Frame Rate | Dimensions   | Video Bitrate Range |
-|------------|------------|--------------|---------------------|
-| 1080p      | 60 FPS     | 1920x1080    | 4,500-9,000 Kbps    |
-| 1080p      | 30 FPS     | 1920x1080    | 3,000-6,000 Kbps    |
-| 720p       | 60 FPS     | 1280x720     | 2,250-6,000 Kbps    |
-| 720p       | 30 FPS     | 1280x720     | 1,500-4,000 Kbps    |
-| 480p       | 30 FPS     | 854x480      | 600-2,000 Kbps      |
-| 360p       | 30 FPS     | 640x360      | 400-1,000 Kbps      |
-
-**Protocol**: RTMPS Streaming  
-**Aspect Ratio**: 16:9
-
----
-
-# Permissions
-
-To enable livestreaming for your users, follow these steps:
-
-1. Go to the **User Management Panel**.
-2. Edit the user and enable live streaming permissions.
+1. Open **Admin → Plugins** and enable/configure **Live**.
+2. Enable **WebRTC** only if users will broadcast directly from a browser.
+3. Open **Admin → Users**, edit the broadcaster, and grant live-stream permission.
+4. Confirm the site uses HTTPS and that the live server status is healthy.
+5. Run a private test before announcing an event.
 
 ![image](https://user-images.githubusercontent.com/18009293/191079740-e5bc9289-64da-4f7b-8d17-3130e385ef82.png)
 
-To grant live streaming permissions to all new users automatically, use the **customizeUser plugin**:
+To give new accounts live permission by default, review the relevant option in **CustomizeUser**. Grant it only when new users should be allowed to broadcast.
 
 ![image](https://user-images.githubusercontent.com/18009293/191080083-29f9ca5e-8993-405a-9876-300d7fa476e0.png)
 
----
+## Broadcast from a browser
 
-Whether you choose browser-based streaming, PC software, or **YPT Media Live**, you now have everything you need to get started with livestreaming today!
+1. Sign in with an account that has live permission.
+2. Open **Go Live**.
+3. Choose the webcam/browser option.
+4. Allow access to the camera and microphone.
+5. Check the preview, then start the broadcast.
+
+The browser workflow requires the [WebRTC plugin](WebRTC-plugin). It avoids copying stream credentials, but the WebRTC-to-live service still uses server resources.
+
+![chrome-capture-2025-0-13 (3)](https://github.com/user-attachments/assets/0a49aaf5-8ebf-4f7b-8105-52b0dbeae9d6)
+
+## Broadcast from YPT Media Live
+
+The older mobile streaming apps are deprecated. Use [YPT Media Live](YPT-Media-Mobile-app) on a compatible mobile device:
+
+1. Open the app and sign in to the AVideo site.
+2. Select the camera/live option.
+3. Check camera, microphone, orientation, and network connection.
+4. Start the live stream.
+
+A [white-label version](https://streamphp.com/marketplace/?tab=mobile) is available when the application must use your own name and branding.
+
+## Broadcast with OBS or another encoder
+
+1. In AVideo, open **Go Live** and choose the software/encoder option.
+2. Find **Devices Stream Info**.
+3. Copy the current **Server URL** and **Stream name/key**.
+4. Paste them into the streaming settings of OBS or the selected encoder.
+5. Start the encoder and confirm that AVideo receives the stream before sharing the watch page.
+
+![image](https://github.com/user-attachments/assets/5b03ea50-c904-429b-b4fc-a16c7c390607)
+
+Treat the stream key as a password. Do not put it in screenshots or support tickets. If account or live settings change, copy the current values from AVideo again.
+
+## Safe starting settings for OBS
+
+Start with a moderate profile and increase quality only after a complete test:
+
+| Setting | Starting value |
+| --- | --- |
+| Video | H.264 |
+| Audio | AAC, 128 Kbps |
+| Resolution | 1280 × 720 |
+| Frame rate | 30 FPS |
+| Video bitrate | About 2,500 Kbps |
+| Keyframe interval | 2 seconds |
+| Aspect ratio | 16:9 |
+
+Available upload speed, live-server capacity, transcoding, and viewer connections can require a lower bitrate. A higher number is not automatically better.
+
+## Common questions
+
+**Why is Go Live missing?** Confirm that Live is enabled and that the signed-in user has live permission. Browser broadcasting also requires WebRTC.
+
+**Why does the camera or microphone not open?** Use HTTPS, allow browser permission, close other applications using the device, and test a supported browser.
+
+**Why does AVideo not receive the OBS stream?** Copy the current server URL and stream key again, then check the live-server status, firewall, protocol, and the first related log error.
+
+**Why does the stream buffer?** Lower the video bitrate or resolution and test the broadcaster's upload speed as well as live-server capacity.
+
+**Why is there video but no sound?** Confirm that the encoder is sending an AAC audio track and that the correct microphone/source is not muted.
+
+**Should I publish the event before testing?** No. Test the complete broadcaster-to-viewer path, preferably with an unlisted/private event and a second device.

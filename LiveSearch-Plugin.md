@@ -1,15 +1,30 @@
-The LiveSearch Plugin for AVideo enhances your platform's search functionality, offering real-time results as users type their search queries. This instant feedback improves the user experience, making content discovery faster and more intuitive.
+# LiveSearch plugin
 
-![chrome-capture-2023-6-29 (1)](https://github.com/WWBN/AVideo/assets/18009293/03e22536-9a85-4228-8661-306cc57438b9)
+LiveSearch shows matching videos while a visitor types in the site search box. It uses its own search index so results can appear without loading a separate results page.
 
-## Key Features of the LiveSearch Plugin
+![Live search results while typing](https://github.com/WWBN/AVideo/assets/18009293/03e22536-9a85-4228-8661-306cc57438b9)
 
-1. **Instant Search Results:** The LiveSearch Plugin immediately begins suggesting results as soon as users start typing into the search bar. This dynamic approach to content discovery facilitates a seamless, efficient search experience.
+## Enable and configure it in the UI
 
-2. **Adaptive Suggestions:** The plugin generates suggestions based on the ongoing search query, adapting its suggestions in real-time as the user continues to type. This interactive feature ensures that users always receive the most relevant suggestions for their query.
+1. Sign in as an administrator.
+2. Open **Admin → Plugins**.
+3. Find **Livesearch**, enable it, and open its parameters.
+4. Save the desired options.
+5. Use **Recreate Search Table** on the plugin row after first installation or when results are incomplete.
+6. Open the public site and type part of a known video title in the search box.
 
-3. **Streamlined Navigation:** By providing immediate and relevant search suggestions, the LiveSearch Plugin enables users to navigate to their desired content quickly and efficiently, enhancing the overall user experience on your AVideo platform.
+| Setting | Effect |
+| --- | --- |
+| `ResultsShown` | Maximum number of suggestions displayed |
+| `Description` | Includes the video description in searchable content/results |
+| `BlockEnter` | Controls the normal Enter-key search behavior |
+| `hidePrivateVideos` | Keeps private videos out of live suggestions |
+| `clickResistantResult` | Changes how easily a result closes while being selected |
 
-4. **Enhanced User Engagement:** With its dynamic, adaptive functionality, the LiveSearch Plugin encourages users to engage more deeply with your content, improving platform engagement and retention rates.
+## Common questions
 
-The LiveSearch Plugin is a powerful tool for improving your platform's usability and user experience, making content discovery a quick, intuitive process for your users. By implementing this feature, you'll not only enhance user satisfaction but also encourage deeper engagement with your content.
+**Why is a new video missing?** Recreate the search table, then confirm that the video is active and visible to the test user.
+
+**Does it replace the normal search page?** It adds suggestions while typing. The normal search page may still be used when the visitor submits a query.
+
+**Can it reveal private videos?** Enable `hidePrivateVideos` and test while signed out. Normal video permissions must still be configured correctly.

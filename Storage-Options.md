@@ -1,56 +1,44 @@
-For AVideo we have 6 different options for storage.
+# Choose where AVideo stores videos
 
-# In the same server
+Choose storage by library size, existing infrastructure, delivery needs, backup plan, and who will operate it. Test with disposable MP4 and HLS videos before moving a production library.
 
-## 1. In the same drive 
+## Storage comparison
 
-The more basic one is to store the videos on the same server where you have your platform installed. The videos will be stored inside the videos directory, also the image files and subtitles.
+| Option | Good fit | Main responsibility | CDN included |
+| --- | --- | --- | --- |
+| Local disk | Small site on one server | Monitor space, disk failure, backup, and bandwidth | No |
+| Attached disk | More local capacity on the same server | Mounting, permissions, failure recovery, and migration | No |
+| Self-managed AVideo Storage | Team operating several storage servers | Servers, networking, updates, monitoring, and backups | No |
+| FTP Storage | Existing remote web/FTP infrastructure | Secure transfer, capacity, URLs, and availability | No |
+| S3-compatible storage | Existing object-storage account | Provider setup, requests, permissions, delivery, and cost | Depends on provider/setup |
+| Backblaze B2 | Existing B2 account | Buckets, application keys, delivery, and cost | Depends on setup |
+| AVideo CDN Storage | Managed storage integrated with the CDN plugin | Usage credit, region choice, transfer checks, and backup | Yes |
 
-## 2. In a different drive
+## Where each option is configured
 
-You can try to store your videos in an extra drive attached to your server. check this link for more instructions: https://github.com/WWBN/AVideo/wiki/Can-I-store-my-videos-in-another-location
+| Option | AVideo UI or guide |
+| --- | --- |
+| Local/attached disk | Server filesystem; see [move videos to another disk](Can-I-store-my-videos-in-another-location) |
+| Self-managed AVideo Storage | [YPTStorage plugin](YPTStorage-Plugin) |
+| FTP | [FTP Storage plugin](FTP_Storage-Plugin) |
+| S3-compatible | [AWS S3 plugin](AWS_S3-Plugin) |
+| Backblaze B2 | [Blackblaze B2 plugin](Blackblaze_B2-Plugin) |
+| CDN Storage | **Admin → Plugins → CDN**; see [CDN Storage](CDN-Storage) |
 
-# Separated (External) servers
+## Important differences
 
-## 3. CDN Storage
+- Remote storage does not replace the AVideo database or configuration backup.
+- HLS contains many small files; confirm that the selected plugin supports transfer, authorization, cleanup, and seeking.
+- A storage provider and a CDN solve different problems unless the chosen product explicitly combines them.
+- Keep the original media until playback and deletion have been tested from the new location.
 
-You can have unlimited space to store your files also you will have a CDN to delivery your videos. Also this storage support [protected HLS files](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin)
+## Before moving existing videos
 
-[Read more here](https://github.com/WWBN/AVideo/wiki/CDN-Storage)
+1. Back up the database, configuration, and media.
+2. Record the current storage/plugin settings.
+3. Test one disposable MP4 and one HLS video.
+4. Check playback, seeking, qualities, subtitles, thumbnails, privacy, and deletion while signed out.
+5. Move a small batch and verify it before continuing.
+6. Keep a recovery copy until restoration has also been tested.
 
-## 4. AVideo-Storage
-
-This is our Storage platform https://github.com/WWBN/AVideo-Storage, with this solution you will need to have one or more extra servers. The main advantage of this option is because you can have servers spread over the world and use their bandwidth to feed the viewers.
-
-It is designed to make web-scalable storage. For example when one of your storage is full, just plug in one more storage and your videos will continue to be saved to the new storage.
-
-Please check this scenario to have a clear understanding of what this option offers: https://github.com/WWBN/AVideo-Storage/wiki/Scenario-Description
-
-## 5. FTP Server
-
-With this plugin you can set up an external server (With FTP) and host your videos there, the requirements for this option are that you will need an FTP service and a web server running on it. 
-
-For FTP details please check here: https://github.com/WWBN/AVideo/wiki/FTP_Storage-Plugin
-
-## 6. S3 Services
-
-This service offers unlimited storage, and you can find different providers with different prices 
-The main provider is Amazon, but you can find a big amount of S3 compatible companies.
-
-Here are some companies that provide this service, I am sure you can find more on google.
-
-* [AWS](https://aws.amazon.com/s3/)
-* [Wasabi](https://wasabi.com/)
-* [Digital Ocean](https://www.digitalocean.com/community/tools/backupsheep)
-* [Min.io](https://min.io/)
-* [Dreamhost](https://www.dreamhost.com/cloud/storage/)
-* [Cloudian](https://cloudian.com/blog/s3-compatible-storage/)
-* [Scality](https://www.scality.com/topics/what-is-s3-compatible-storage/)
-
-For S3 details please check here: https://github.com/WWBN/AVideo/wiki/Use-AWS-S3-on-AVideo-Platform
-
-## 7. B2 Services
-
-www.backblaze.com. Backblaze is a data storage provider. It offers B2 Cloud Storage - An object storage service similar to Amazon's S3. 
-
-For B2 details please check here: https://github.com/WWBN/AVideo/wiki/BackBlaze-B2-plugin
+For administrators who do not want to operate storage infrastructure, [AVideo CDN Storage](CDN-Storage) is the managed option. Planning and migration assistance are available through [professional support](mailto:developer@streamphp.com).

@@ -65,7 +65,7 @@ The plugin is compatible with any **VAST-compliant ad server**. If you’re not 
 
 #### **Show AD in a Specific Time**
 
-The plugin allows you to define when ads should play during videos or live streams. The configuration works seamlessly for both **Video On Demand (VOD)** and **live streams** using the following rules:
+The plugin lets you define when ads play. The following rules apply to both **Video On Demand (VOD)** and **live streams**:
 
 ---
 
@@ -79,7 +79,7 @@ The plugin allows you to define when ads should play during videos or live strea
 ##### **2. Repeating Intervals**
 - For repeating ads during videos or live streams, provide 1, 2, or 3 values:
   - **Single Value**:
-    - **Example**: `60`  
+    - **Example**: `60`
       Ads will repeat every 60 seconds (e.g., 60, 120, 180...).
   - **Two Values**:
     - Valid formats specify pre-roll or post-roll combined with an interval:
@@ -104,27 +104,27 @@ The plugin allows you to define when ads should play during videos or live strea
 ---
 
 ##### **Examples**
-- **Input: `60`**  
+- **Input: `60`**
   Ads will repeat every 60 seconds (e.g., 60, 120, 180...). Works for both live streams and VOD.
-  
-- **Input: `0,60`**  
+
+- **Input: `0,60`**
   Ads will play at 0 seconds (pre-roll) and repeat every 60 seconds thereafter. Applies to both live and VOD content.
-  
-- **Input: `0,60,-1`**  
+
+- **Input: `0,60,-1`**
   Ads will play at 0 seconds (pre-roll), repeat every 60 seconds, and include a post-roll at the end. Suitable for VOD and live streams.
 
 ---
 
 ### **4. User Customization**
 - **Parameter**: `usersCanSetTheirOwnVideoAdsVASTURL`
-- **Description**: Allows users to provide their own VAST URLs for video ads.  
+- **Description**: Allows users to provide their own VAST URLs for video ads.
 - **How to Use**: Users can set their VAST URL in the **"My Account"** page.
 
 ---
 
 ### **5. Paid User Exemption**
 - **Parameter**: `doNotShowAdsForPaidUsers`
-- **Description**: Prevents ads from being shown to paid users.  
+- **Description**: Prevents ads from being shown to paid users.
 - **How to Use**: Works with plugins like:
   - [PayPalYPT Plugin](https://github.com/WWBN/AVideo/wiki/PayPalYPT-Plugin)
   - [Subscription Plugin](https://github.com/WWBN/AVideo/wiki/Subscription-Plugin)
@@ -134,7 +134,7 @@ The plugin allows you to define when ads should play during videos or live strea
 ### **6. Optional Ad Tags**
 - **Parameters**: `optionalAdTagUrl1`, `optionalAdTagUrl2`, ..., `optionalAdTagUrl10`
 - **Description**: These advanced parameters allow different VAST tags for different apps.
-- **Use Case**: Only useful for building custom apps with specific ad configurations.  
+- **Use Case**: Only useful for building custom apps with specific ad configurations.
   - **Note**: These tags are not typically used for the website.
 
 ---
@@ -175,61 +175,33 @@ The placeholders in your ad URLs are dynamically replaced with real values. Here
 Monitor your ads with detailed reports on:
 - Impressions
 - Click-through rates
-- Skipped ads  
+- Skipped ads
 Refer to the [Ad Performance Report Tutorial](https://github.com/WWBN/AVideo/wiki/Video-Ad-Events-Report).
 
-## **Troubleshooting**
+## Troubleshooting
 
-If you're not seeing ads, the most common issues are:
+### No ad appears
 
-### **1. The Ad Tag is Not Delivering Ads**
-- Sometimes, the ad tag you are using may not be providing ads, making it unclear whether the plugin is set up correctly or if the issue is with the ad provider.  
+Test with a VAST tag that is intended for testing. The following tag has been used for AVideo tests, but it is an external service and its availability is not guaranteed:
 
-#### **How to Test Your Setup**
-1. **Use a Reliable Test Tag**:  
-   To confirm your setup is working, use the following test ad tag:  
-   ```plaintext
-   https://vast.forjesus.tv/vast.xml
-   ```  
-   This tag will **always deliver ads**, allowing you to verify that everything is configured correctly.  
-
-   - If ads appear with this test tag, the plugin is working as expected.
-   - If ads still don’t appear, the issue is likely with your plugin configuration.
-
-2. **Check Your Ad Provider**:  
-   - If the test tag works but your own ad tag doesn’t deliver ads:
-     - Contact your ad provider.
-     - Ask them to check why their tag isn’t delivering ads.
-
----
-
-### **2. Pay-Per-View or Subscription Plugins**
-- If you are using the **PayPerView** or **Subscription** plugins, they may block ads for users who are subscribed to one of your plans or have purchased content.  
-
-#### **How to Test This**
-1. Temporarily disable the **PayPerView** and **Subscription** plugins.
-2. Check if ads appear after disabling these plugins.  
-
-   - If ads start working, the issue is related to one of these plugins.
-   - Review the settings in these plugins to ensure they are not blocking ads for your account.
-
----
-
-### **3. Using Multiple Ad Tags**
-You can add multiple ad tags to ensure ads are always delivered. The plugin will try each tag in order until one works.  
-**Example**:  
 ```plaintext
-https://vast.forjesus.tv/vast.xml;https://company1.vast.xml;https://company2.vast.xml
-```  
-In this case:
-- The first tag (`https://vast.forjesus.tv/vast.xml`) ensures ads are delivered if other tags fail.
+https://vast.forjesus.tv/vast.xml
+```
 
----
+| Result | What to check next |
+| --- | --- |
+| The test tag works, but your tag does not | Ask the ad provider about VAST validity, campaign dates, geographic/device targeting, consent, and inventory/no-fill responses |
+| Neither tag works | Check plugin status and parameters, HTTPS/mixed content, browser console/network errors, consent rules, and ad blockers |
+| Ads appear for one account but not another | Review paid-user, subscription, PPV, and user-specific ad settings |
 
-### **Summary**
-1. **Test with the reliable tag**:  
-   Use `https://vast.forjesus.tv/vast.xml` to ensure the plugin is working.  
-2. **Check other plugins**:  
-   Temporarily disable the **PayPerView** or **Subscription** plugins to confirm they’re not blocking ads.  
-3. **Contact your ad provider**:  
-   If the test tag works but your own tag doesn’t, reach out to the provider to resolve the issue.  
+Do not disable payment plugins on a production site just to test an ad. Use a separate test account or maintenance environment and compare a user with access against one without access.
+
+### Multiple ad tags
+
+When the parameter accepts multiple tags, the plugin can try them in order. A fallback tag improves the chance of a response but cannot guarantee that an ad will be available or allowed for every viewer.
+
+```plaintext
+https://test-provider.example/vast.xml;https://company1.example/vast.xml;https://company2.example/vast.xml
+```
+
+If a test tag works while the production tag does not, send the provider the request time, affected page/device, and its VAST or network error. Remove cookies, credentials, and private viewer data before sharing logs.

@@ -1,13 +1,26 @@
-The Video Location Block Plugin adds a powerful geo-targeting capability to your AVideo platform. This unique feature allows you to control video availability based on the viewer's geographical location, enabling tailored content delivery to diverse audiences across the globe.
+# Video Location Block plugin
 
-## Key Features of the Video Location Block Plugin
+Video Location Block limits a video to selected countries. It depends on the **User_Location** plugin to determine the viewer's country.
 
-1. **Geo-Targeted Content Control:** This plugin adds an option in the video manager to select the countries where a video will be available. This allows you to distribute content to targeted regions, ensuring the right content reaches the right audience.
+## Configure a video in the UI
 
-2. **Enhanced Content Strategy:** By controlling where your videos are available, you can curate your content to suit specific cultural, legal, or commercial requirements of different regions. This can help boost viewer engagement and increase your platform's effectiveness in global markets.
+1. Sign in as an administrator or video owner with permission to edit the video.
+2. Open **Video Manager** and edit the video.
+3. Open the **Geo-blocking** tab.
+4. Select the countries where the video may be watched, or select **Worldwide** to remove the restriction.
+5. Save the video.
+6. Test with a normal user from an allowed location and, when possible, from a blocked location.
 
-3. **Compliance with Regional Regulations:** Certain content may need to be restricted in certain regions due to local regulations or cultural sensitivities. This plugin ensures that you maintain compliance by allowing you to block content in specific countries.
+| Selection | Viewer result |
+| --- | --- |
+| Worldwide/no country rule | The plugin does not add a country restriction |
+| One or more countries | Only viewers detected in one of those countries are allowed |
+| Administrator account | Administrators bypass this availability check |
 
-4. **Tailored Viewer Experience:** By managing the geographical availability of your videos, you can provide a more personalized user experience, tailored to the regional preferences and norms.
+## Common questions
 
-The Video Location Block Plugin greatly enhances the versatility of your AVideo platform, enabling a more strategic and region-specific content distribution approach. This increased control over where your videos can be viewed helps improve audience engagement and ensures compliance with regional regulations.
+**Why does it have no effect?** Confirm that both Video Location Block and User_Location are enabled, then verify the country detected for the viewer.
+
+**Is country detection exact?** No. It is based on network location and can be wrong or affected by VPNs and proxies.
+
+**Does this replace privacy or payment rules?** No. Use video privacy, user groups, subscriptions, or pay-per-view separately. A viewer must pass every applicable rule.

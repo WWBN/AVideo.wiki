@@ -1,4 +1,4 @@
-This will guide you on how to configure a Netflix site as we did here https://flix.avideo.com/.
+This guide shows how to create a clear Netflix-style catalog with AVideo.
 
 This is just a sample you can customize your site with colors and different plugins.
 
@@ -18,7 +18,6 @@ Also, there is a user that you can use to see how it works **user: test and pass
 * LoginFacebook (Free)
 * LoginGoogle (Free)
 * LoginTwitter (Free)
-* [IMDbScrape](https://github.com/DanielnetoDotCom/YouPHPTube/wiki/IMDbScrape-Plugin) (Free)
 * Livesearch
 * MP4ThumbsAndGif
 * PayPalYPT (Free)

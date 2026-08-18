@@ -1,17 +1,29 @@
-The VideoResolutionSwitcher Plugin is a crucial feature for AVideo that enhances your viewers' experience by providing them with the flexibility to select their preferred video resolution. This plugin works with MP4 and HLS video files, allowing users to switch between different resolution options manually.
+# Video Resolution Switcher plugin
 
-Please note, the VideoResolutionSwitcher Plugin does not automatically adjust video resolution based on the viewer's bandwidth. If you're seeking an automatic resolution adjustment feature based on available bandwidth, you should consider using the [VideoHLS Plugin](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin).
+Video Resolution Switcher adds a player control for manually choosing among the video qualities that already exist. It does not create missing resolutions.
 
-## Advantages of VideoResolutionSwitcher Plugin
+## Use it in the UI
 
-Providing viewers with the ability to choose their video resolution offers several advantages:
+1. Sign in as an administrator.
+2. Open **Admin → Plugins** and enable **VideoResolutionSwitcher**.
+3. Play a video that has more than one encoded quality.
+4. Open the player's quality/resolution control and select a value such as 360p, 720p, or 1080p.
 
-1. **Bandwidth Flexibility:** By allowing users to choose their video resolution, they can adjust the video quality based on their current internet connection's bandwidth. This flexibility ensures an uninterrupted viewing experience, particularly for users with lower-speed internet connections.
+If only one quality exists, there is nothing for the plugin to switch.
 
-2. **Device Compatibility:** Users can select a lower resolution for smaller devices or when they don't require high-definition viewing. This feature enhances the viewing experience on various devices.
+## Manual switching compared with adaptive HLS
 
-3. **Data Usage Control:** For viewers who have data usage limits, the ability to switch to lower resolution helps them manage their data consumption.
+| Feature | VideoResolutionSwitcher | [VideoHLS](VideoHLS-Plugin) |
+| --- | --- | --- |
+| Viewer selects a quality | Yes | Usually available |
+| Player changes quality automatically | No | Yes, when adaptive variants exist |
+| Creates additional resolutions | No | No; the Encoder creates them |
+| Best use | Giving the viewer direct control | Playback on connections that change speed |
 
-4. **User-Centric Experience:** Giving users control over video resolution caters to their individual preferences and needs, enhancing overall user satisfaction.
+## Common questions
 
-Remember, the main aim is to deliver an exceptional, user-centric viewing experience. The VideoResolutionSwitcher Plugin, when coupled with other AVideo plugins, allows you to provide your viewers with a high-quality, customizable viewing experience that suits their individual needs.
+**Why is the button missing?** Confirm the plugin is enabled and the video has multiple valid resolutions.
+
+**Why is 1080p not listed?** The 1080p file was not created, was not returned by storage, or is unavailable to that viewer.
+
+**Does selecting a lower quality save data?** Usually yes, provided the selected source has a lower bitrate.

@@ -1,4 +1,6 @@
-With this plugin, you will be able to schedule and presell Live events.
+# PayPerView Live plugin
+
+PayPerView Live sells time-limited access plans for scheduled or active livestreams.
 
 # Install and edit the plugin configurations
 
@@ -129,5 +131,13 @@ Streamers can set up a **PayPerView (PPV) plan** for their own live streams with
 # Once a user tries to play the Live, he will be prompt for choosing the plan and a payment
 
 ![image](https://user-images.githubusercontent.com/18009293/99106367-e58c6a80-25c2-11eb-8752-4666b086a0e6.png)
+
+## Common questions
+
+**Why can a paid user not watch?** Check plan/event association, payment/wallet record, access dates, account used for purchase, live status, and video-player errors.
+
+**Can tickets be sold before the stream starts?** Yes, when the plan and event sale/start dates are configured accordingly.
+
+**What happens if the event time changes?** Update the event/plan carefully and communicate the change; confirm existing purchasers retain the intended access.
 
 

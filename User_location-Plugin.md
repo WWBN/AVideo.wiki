@@ -1,9 +1,33 @@
-The User_location Plugin uses IP2Location™ LITE IP-COUNTRY-REGION-CITY Database http://lite.ip2location.com/
+# User_Location Plugin
 
-IP2Location™ LITE IP-COUNTRY-REGION-CITY Database provides a solution to determine the country, region or state, and city of origin for any IP address.
+User_Location estimates a visitor's country/location from their IP address using IP2Location LITE data. Other plugins can use that result for language selection, advertising, or location-based features.
 
-This plugin by default changes the language of your site based on the Client IP Location.
+## Before enabling it
 
-This plugin will also be a dependency of several other plugins. For example, the AD_Server_location Plugin, that you will be able to choose what location your campaign will appear.
+- IP location is an estimate and can be wrong, especially with VPNs, mobile networks, proxies, and corporate gateways.
+- An IP address may be personal data under applicable privacy law. Document the purpose and retention behavior in your privacy information.
+- Do not use IP location as the only control for legal eligibility, identity, billing, or emergency decisions.
 
-Also, that plugin will be used for future features.
+## Installation requirement
+
+The plugin description identifies the installation archive/database tables that must be imported. A server administrator should follow the paths shown by the plugin on your installation and make a database backup first. Do not paste a database password into screenshots or shell history.
+
+After installation, test IPv4 and IPv6 visitors and confirm the fallback when no location is found.
+
+## Language selection
+
+The plugin can choose language from the browser preference or estimated IP location. Browser preference is usually more respectful of a user's choice. Always leave a visible language selector so users can correct an inaccurate automatic choice.
+
+## Related location and user plugins
+
+| Plugin | Added value |
+| --- | --- |
+| [AD_Server_Location](AD_Server_Location-Plugin) | Chooses where an advertising campaign may appear. |
+| [Video Location Block](Video_Location_Block-Plugin) | Controls the countries where a video is available. |
+| [CustomizeUser](CustomizeUser-Plugin) | Controls registration, verification, and user options. |
+
+## Common questions
+
+**Why is the country wrong?** IP databases are estimates and can be affected by VPNs, proxies, mobile networks, IPv6, and stale data.
+
+**What happens when no country is detected?** Test the dependent plugin's fallback; advertising and video-block rules may behave differently.

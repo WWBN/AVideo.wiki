@@ -1,53 +1,30 @@
-### Creating Bookmarks in Videos
+# Bookmark plugin
 
-To enhance your video-watching experience, AVideo offers a bookmarking feature that allows you to mark important moments in a video. Follow these steps to create and use bookmarks:
+Bookmark adds named time points (chapters) to a video. A viewer can select a chapter to jump to that moment, and a shared URL can start at the selected time.
 
-**Step 1: Accessing Bookmark Feature**
+## Add bookmarks in the UI
 
-1. Log in to your AVideo account.
-2. Navigate to the "Videos" section in the menu.
+1. Sign in and open **Video Manager/My Videos**.
+2. Find a video you can edit and select **Add Bookmark**.
 
-**Step 2: Adding a Bookmark**
+![Add Bookmark button](https://github.com/WWBN/AVideo/assets/18009293/dbbcb6d9-7d43-4fd8-bdc8-d9f1e7ef2ea1)
 
-1. In the videos list, locate the video you want to add a bookmark to.
-2. On the right side of the video entry, you'll find an "Add Bookmark" button. Click on this button to start creating a bookmark.
+3. Play or seek to the desired time.
+4. Enter the time and a short chapter title.
+5. Select **Add** and repeat for the remaining chapters.
 
-![image](https://github.com/WWBN/AVideo/assets/18009293/dbbcb6d9-7d43-4fd8-bdc8-d9f1e7ef2ea1)
+![Bookmark editor](https://github.com/WWBN/AVideo/assets/18009293/cbeb90ee-ecd6-43a0-bbec-179ed7bcc062)
 
-**Step 3: Creating the Bookmark**
+## Use bookmarks in the player
 
-1. After clicking "Add Bookmark," a new page will open.
-2. At the top, you'll see the video you're working with.
-3. Below the video, you'll find an input box for the current video time.
-4. There's also an input field for adding a brief description or title for your bookmark.
-5. Once you've entered the time and text, click the "Add" button to save the bookmark.
+Open the chapters/bookmarks control in the player or select a timestamp listed on the video page. The player seeks to that moment and the URL can include a `t=` time value.
 
-![image](https://github.com/WWBN/AVideo/assets/18009293/cbeb90ee-ecd6-43a0-bbec-179ed7bcc062)
+![Chapter selection in the player](https://github.com/WWBN/AVideo/assets/18009293/7f346ede-5e10-4e5b-9d8b-fd20925cced5)
 
-### Using Bookmarks
+## Common questions
 
-**Step 1: Accessing Bookmarks List**
+**Why is Add Bookmark missing?** Confirm the plugin is enabled and that the account can edit the video.
 
-1. After creating bookmarks for a video, they will appear as "chapters."
-2. These chapters can be accessed through a button located in the video's progress bar.
+**Why does a chapter start slightly early or late?** Check the saved time and the source video's seeking/keyframe behavior.
 
-**Step 2: Viewing Bookmarked Chapters**
-
-1. Clicking the chapters button will open a submenu.
-2. This submenu will list all the bookmarks you've created for that specific video.
-
-**Step 3: Navigating with Bookmarks**
-
-1. On the video details page, you'll see a list of your bookmarks (chapters) along with their respective timestamps.
-2. Clicking on a timestamp will take you to the exact position in the video where the bookmark was created.
-
-![chrome-capture-2023-8-1](https://github.com/WWBN/AVideo/assets/18009293/7f346ede-5e10-4e5b-9d8b-fd20925cced5)
-
-**Step 4: Sharing Bookmark Links**
-
-1. When you navigate to a specific bookmarked time, the video's URL will update with a time variable (t=) representing that bookmarked time.
-2. If you share this URL with others, the video will play from the exact bookmark position you've set.
-
-You can see an example of bookmarked chapters in action [here](https://tutorials.avideo.com/video/134/marketplace).
-
-With this guide, you should have a solid understanding of how to create, access, and utilize bookmarks within the AVideo plugin. Feel free to explore and make your video watching experience more interactive and efficient!
+**Can I share one chapter?** Open the chapter and copy the updated video URL. The recipient must still have permission to watch the video.

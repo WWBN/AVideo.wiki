@@ -1,4 +1,4 @@
-### How to Create a New Plugin in AVideo: Step-by-Step Guide for Beginners
+# Create an AVideo plugin (developer guide)
 
 Follow these steps to create a simple plugin for AVideo.
 
@@ -34,7 +34,7 @@ class SamplePlugin extends PluginAbstract {
     public function getUUID() {
         return "sample-plugin-44fb-aa33-51cba620d92e";
     }
-    
+
     public function getEmptyDataObject() {
         $obj = new stdClass();
         $obj->option = false;  // Add your own options here
@@ -146,6 +146,13 @@ Each event can be used by defining a function in your plugin that matches the ex
 - **Plugin Must Be Enabled**: Event functions are only called when the plugin is enabled. If the plugin is disabled, the events will not trigger.
 - **Function Signatures Must Match**: Ensure the function signature matches exactly as defined in `Plugin.abstract.php`.
 - **Use Logs for Debugging**: Use `error_log` or similar methods to debug and verify that your event functions are working as expected.
+
+## Common questions
+
+- **Do I need to change AVideo core files?** No. Keep custom code inside the plugin folder so normal AVideo updates do not overwrite it.
+- **Why does the plugin not appear in the manager?** Confirm that the folder, PHP filename and class name match exactly, then check the AVideo log for the first PHP error.
+- **Can two plugins use the same UUID?** No. Give every plugin its own stable UUID.
+- **Why is an event not called?** Enable the plugin and compare the method name and full signature with the current `Plugin.abstract.php` file.
 
 ---
 

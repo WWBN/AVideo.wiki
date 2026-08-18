@@ -1,13 +1,20 @@
-This tutorial will show you how to create a web server to have your own video sharing site, most importantly, we will teach you how to do it without spending no money
+# “Free video server in 10 minutes” — archived guide
 
-To host the site, we recommend use Amazon's **Amazon Web Services (AWS)**.
-At least as of today, April 2017, they are not charging anything to give us a Linux Virtual Machine.
-![](http://streamphp.com/docs/HostOnAws/img/img3.PNG)
+The original 2017 tutorial depended on an old cloud free-tier offer, an obsolete Ubuntu release and a retired AVideo installation guide. It no longer represents the cost, time or security work needed for a public video platform.
 
-To start our project you will need an account on https://aws.amazon.com/
+This historical image is preserved so readers can recognize the cloud virtual-machine step. The provider's current screen may look different.
 
-Details to create a virtual machine that you use to host AVideo Platform you can find here: https://aws.amazon.com/getting-started/tutorials/launch-a-virtual-machine/
+![Historical cloud virtual-machine selection screen](images/aws-free-tier-historical.png)
 
-Details to install AVideo Platform you can find here: https://github.com/WWBN/AVideo/wiki/How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-16.x-For-AVideo-Platform-version-4.x-or-newer
+![Original historical cloud setup image](http://streamphp.com/docs/HostOnAws/img/img3.PNG)
 
-But we will not let you like that... To help you step by step to create your free server media sharing we did a [Video Tutorial](http://tutorials.avideo.com/video/create-a-web-server-video-sharing-for-free-in-10-minutes).
+A production AVideo site normally has costs for compute, storage, outbound bandwidth, backups, domain name, e-mail and administration. Encoding and live audiences can exceed small free-tier limits quickly. Provider pricing and free-tier rules can also change.
+
+For a current installation, start with:
+
+- [Hardware and bandwidth requirements](AVideo-Platform-Hardware-Requirements)
+- [Ubuntu 24.x installation](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform)
+- [Docker Compose installation](Running-AVideo-with-Docker)
+- [Quick start after installation](Quick-Start-Guide)
+
+Do not expose a new server until HTTPS, backups, updates, firewall rules and strong unique credentials are configured.

@@ -1,19 +1,23 @@
 
-The **AVideo WebRTC plugin** enables real-time streaming and includes the **WebRTC2RTMP server** as a core component. Additionally, it provides functionality for **video calls between users**, making it a versatile tool for both live streaming and real-time communication.
+# WebRTC plugin
+
+The **AVideo WebRTC plugin** enables browser-based real-time streaming and can use the **WebRTC2RTMP server** to feed the Live system. Available video-call, stream-duration, watermark and concurrency features depend on the installed plugin/server version and current service plan.
 
 ## Key Features
 
-- **WebRTC to RTMP Conversion**: Real-time conversion of WebRTC streams into RTMP streams via the WebRTC2RTMP server.
-- **Video Calls**: Allows users to make unlimited video calls for unlimited durations, even in the free version.
-- **Automatic Start**: The WebRTC2RTMP server starts automatically when the WebRTC plugin is enabled.
-- **User-Friendly**: Simple setup and minimal configuration.
+| Feature | Benefit |
+| --- | --- |
+| WebRTC to RTMP conversion | Broadcast from a browser into the AVideo Live workflow |
+| Video calls | Offer real-time conversations when the required network services are available |
+| Automatic start | The WebRTC2RTMP service starts with the enabled plugin |
+| Simple browser experience | Reduces the need for a separate broadcasting program for basic use |
 
 ## Prerequisite Plugins
 
 The WebRTC plugin requires the following plugins to function properly:
 
-1. [Live Plugin](https://github.com/WWBN/AVideo/wiki/Live-Plugin)
-2. [Scheduler Plugin](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin)
+1. [Live Plugin](Live-Plugin)
+2. [Scheduler Plugin](Scheduler-Plugin)
 
 Make sure these plugins are installed and activated before enabling the WebRTC plugin.
 
@@ -25,39 +29,37 @@ Make sure these plugins are installed and activated before enabling the WebRTC p
 
 ## Configuration
 
-No complex configurations are required. The only configurable option is the port number:
+The visible plugin form may be short, but production also requires HTTPS, firewall/NAT, browser permissions and server capacity. Review the current parameters, including the service port:
 
 - By default, the server uses **port 3000**.
 - To change the port, go to the WebRTC plugin settings in the Plugin Manager and set your desired port.
 
 ## Performance Note
 
-The WebRTC2RTMP server, as part of the WebRTC plugin, does consume some CPU resources, but the usage is minimal for most setups. The number of live streams you can run simultaneously depends on your server's capacity. Ensure your server has sufficient resources if you plan to host multiple live streams at the same time.
+The WebRTC2RTMP server consumes CPU, memory and network resources. Usage varies with codec, resolution, duration and concurrency; measure it on your server before an event.
 
-## Free Version Limitations
+## Choose the plan that fits your service
 
-The free version of the WebRTC plugin is a great way to get started with live streaming. It offers all the basic functionality you need to stream, but with some limitations:
+Plans and limits can change, so use the values shown in the plugin or Marketplace account when buying. The starter option is a low-risk way to test, while a paid plan can turn browser broadcasting into a professional product.
 
-- **One Stream at a Time**: Perfect for testing or occasional use, the free version allows only one RTMP stream to run at a time.
-- **1-Hour Stream Limit**: Great for short broadcasts or quick updates, but longer sessions may require an upgrade.
-- **Watermark Included**: Your streams will display a watermark, ensuring you can try the plugin risk-free before committing to a premium plan.
+| Plan type | Good for | Reason to upgrade |
+| --- | --- | --- |
+| Starter/free option | A first test, demonstration, or occasional short broadcast | Confirm the browser, microphone, camera, and Live connection work |
+| Paid service | Longer events, more simultaneous use, and branding options | Use limits and features available in the selected plan |
 
 ### Video Call Feature
 
-The **video call functionality** included in the WebRTC plugin has **no limitations** in the free version:
-- **Unlimited Calls**: Users can make an unlimited number of calls.
-- **Unlimited Duration**: Calls can last as long as needed without restrictions.
-- **High Quality**: Video and audio quality depend only on the network and device capabilities, not the plugin version.
+Video-call capacity can grow with your business. Choose a plan and server capacity for the participant count and call duration you want to offer; viewer devices, connection quality, and TURN availability also affect the experience.
 
-### Why Upgrade?
+### Plan differences
 
-Upgrading to a premium version unlocks a host of additional features, such as:
+Depending on the current plan, paid options may include:
 
-- **Multiple Simultaneous Streams**: Expand your capabilities to stream more than one event or camera angle at the same time.
-- **Longer or Unlimited Stream Durations**: Ideal for events, webinars, or 24/7 streams.
-- **Watermark-Free Streaming**: Deliver a professional, clean look for your audience.
+- **Multiple Simultaneous Streams**: Run more than one supported stream at the same time.
+- **Longer Stream Durations**: Depending on the current purchased plan.
+- **Watermark-Free Streaming**: Remove the service watermark when the selected plan allows it.
 
-For detailed pricing and plan options, visit the [WebRTC2RTMP Marketplace](https://streamphp.com/marketplace/WebRTC2RTMP/). Explore plans that fit your needs and take your live streaming to the next level.
+See the [WebRTC2RTMP Marketplace](https://streamphp.com/marketplace/WebRTC2RTMP/) for current plan limits and prices.
 
 ## How to Use
 
@@ -91,30 +93,26 @@ If something doesn't seem to be working, you can check the server status:
 
 ![chrome-capture-2025-0-14](https://github.com/user-attachments/assets/08985363-cded-4728-a6a9-a9ebc1be4e42)
 
-#### Forcing Stop, Update, and Restart of the WebRTC Server  
+#### Forcing Stop, Update, and Restart of the WebRTC Server
 
-If the WebRTC server is not functioning as expected or you need to update it manually, follow these steps:  
+If the WebRTC server is not functioning as expected or you need to update it manually, follow these steps:
 
-1. **Navigate to the Tools Directory**:  
-   Open a terminal and go to the tools folder inside the WebRTC plugin directory:
+1. **Run the maintenance tool with one copy and paste:**
+
    ```bash
-   cd /var/www/html/AVideo/plugin/WebRTC/tools
+   cd /var/www/html/AVideo/plugin/WebRTC/tools && php forceAll.php
    ```
 
-2. **Run the `forceAll.php` Script**:  
-   Execute the script to forcefully stop, update, and restart the WebRTC server:
-   ```bash
-   php forceAll.php
-   ```
+   This tool stops, updates, and restarts the WebRTC server.
 
-3. **Expected Output**:  
-   The script performs the following actions:  
-   - Searches for the WebRTC server's port (default: 3000 or configured port).  
-   - Stops the server if it's already running.  
-   - Checks and applies updates to ensure the latest version is running.  
-   - Restarts the server.  
+2. **Expected Output**:
+   The script performs the following actions:
+   - Searches for the WebRTC server's port (default: 3000 or configured port).
+   - Stops the server if it's already running.
+   - Checks and applies updates to ensure the latest version is running.
+   - Restarts the server.
 
-   Example output:  
+   Example output:
    ```plaintext
    Starting WebRTC Server
    Searching for port: 3000
@@ -128,19 +126,16 @@ If the WebRTC server is not functioning as expected or you need to update it man
    Return value: 0
    ```
 
-4. **Verify the Server Status**:  
-   After running the script, check the WebRTC server status to confirm it's running correctly.  
-   - Navigate to the **Server Status** section in the WebRTC plugin settings.  
+3. **Verify the Server Status**:
+   After running the script, check the WebRTC server status to confirm it's running correctly.
+   - Navigate to the **Server Status** section in the WebRTC plugin settings.
    - Look for confirmation that the server is active and ready to use.
 
-5. **Log File**:  
-   If there are issues, consult the log file for more details:
-   ```bash
-   /var/www/html/AVideo/videos/WebRTC2RTMP.log
-   ```
+4. **Log File**:
+   If there are issues, consult `/var/www/html/AVideo/videos/WebRTC2RTMP.log` for more details.
 
-6. **Important Notes**:  
-   - Ensure the configured port is not blocked by a firewall.  
+5. **Important Notes**:
+   - Ensure the configured port is not blocked by a firewall.
    - If the server still doesn't start, verify that the WebRTC plugin is enabled and properly configured.
 
 ### Common Issues
@@ -153,4 +148,4 @@ If the WebRTC server is not functioning as expected or you need to update it man
 
 ### Resolving Update Issues with Git Pull
 
-If you encounter issues while updating the WebRTC plugin, such as conflicts or permission errors, refer to the detailed guide here: [Resolving Specific Git Conflict: WebRTC2RTMP Permission Issue](https://github.com/WWBN/AVideo/wiki/How-to-Update-your-AVideo-Platform#resolving-specific-git-conflict-webrtc2rtmp-permission-issue)
+If you encounter update conflicts or permission errors, follow [the update-failure checklist](How-to-Update-your-AVideo-Platform#if-the-update-fails) and review the WebRTC service account and file ownership before retrying.

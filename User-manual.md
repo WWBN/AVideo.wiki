@@ -1,514 +1,292 @@
-# AVideo Platform User Manual
+# AVideo User Manual
 
-Welcome to AVideo! This guide will help you get started with everything you need to know—from creating your account to sharing your first video. No technical experience required!
+This guide is for viewers and content creators using an AVideo site that is already installed. Each site can enable different themes, plugins, registration rules, and menu names, so you may not see every feature described here.
 
----
+## Create or access an account
 
-## Table of Contents
+### Create an account
 
-1. [Getting Started](#getting-started)
-2. [Uploading Your First Video](#uploading-your-first-video)
-3. [Managing Your Channel](#managing-your-channel)
-4. [Watching Videos](#watching-videos)
-5. [Interacting with Content](#interacting-with-content)
-6. [Your Account Settings](#your-account-settings)
-7. [Navigation Menu Guide](#navigation-menu-guide)
+1. Select **Sign Up**, **Register**, or **Create Account**.
+2. Enter the requested information.
+3. Choose a unique password that you do not use on another site.
+4. Accept the site's terms if required.
+5. Complete email verification if the site sends a verification message.
 
----
+If registration is missing, the administrator may have disabled public sign-up. Contact the site owner; creating an account is not possible from the viewer side when registration is closed.
 
-## Getting Started
+### Verification email did not arrive
 
-### Creating Your Account
+Check spam/junk, confirm the email address was typed correctly, and wait a few minutes before requesting another message. If password recovery and verification messages both fail, the site's outgoing email may not be configured; contact its administrator.
 
-Getting started with AVideo is quick and easy:
+### Sign in or recover a password
 
-1. **Go to the website** and look for the **"Sign Up"** or **"Create Account"** button (usually in the top right corner)
+Use **Login** or **Sign In**. If the password is forgotten, use the recovery link and follow [Password Recovery](Reset-a-Password). Never send your password to a site administrator or include it in a screenshot.
 
-   [Screenshot: Sign up button location]
+## Profile and channel
 
-2. **Fill in your details**:
-   - Choose a username (this is how others will see you)
-   - Enter your email address
-   - Create a strong password
-   - Fill in any other required fields
+Open the user/profile menu and choose **My Account**, **Profile**, or a similar option. Depending on the site, you may be able to change:
 
-   [Screenshot: Registration form]
+- Display name and biography
+- Profile image and channel banner
+- Email address and password
+- Notification preferences
+- Social links
+- Channel identification
 
-3. **Click "Create Account"** or **"Sign Up"** to finish
+Your login username, display name, and channel identification may be different. Changing one does not necessarily change the channel URL. See [User Identification](User-Identification).
 
-   [Screenshot: Completed registration]
+Before uploading a large image, check the size shown by the site. A banner and a square profile photo use different shapes; cropping is normal.
 
-> 💡 **Tip:** Choose a username that's easy to remember—you can't change it later!
+### Make your channel easy to recognize
 
----
+| What to change | Where to look | Simple recommendation |
+| --- | --- | --- |
+| Profile picture | **My Account** > **Profile Photo** | Use a clear square photo or logo |
+| Channel banner | **My Account** > **Channel Art** | Use a wide image; `2560 x 1440` pixels is a useful starting size when the site does not show another requirement |
+| Display name | **My Account** or **Profile** | Use the name viewers should see on videos and comments |
+| About/Bio | **My Account** > **About** | Say what you publish and who the channel is for |
+| Social links | **My Account** or the social-links area | Add only accounts you control |
 
-### Verifying Your Email
+After saving, open **My Channel** to see what visitors see. If an old picture remains, reload the page without browser cache or try a private window.
 
-After signing up, you'll receive an email to confirm your account:
+## Upload a video
 
-1. **Check your inbox** for an email from the AVideo site
-2. **Open the email** and click the verification link
-3. You'll be redirected back to the site with a success message
+You need upload permission. If the camera/upload menu is missing, ask the administrator whether your account is allowed to upload.
 
-   [Screenshot: Email verification success]
+### Recommended method
 
-> ⚠️ **Can't find the email?** Check your spam or junk folder. If it's not there, look for a "Resend verification email" option on the login page.
+For files from a phone, camera, screen recorder, or video editor, choose **Encode video and audio**:
 
----
+1. Open the upload/camera menu.
+2. Choose the encoding option.
+3. Select the source file.
+4. Keep the browser page open until the file upload finishes.
+5. Enter a title, category, description, and any requested tags.
+6. Choose the intended visibility/access settings.
+7. Submit the job and wait for processing.
 
-### Setting Up Your Profile
+The browser upload and server encoding are separate stages. Closing the page during the browser upload can interrupt it. After the upload reaches the Encoder, processing can continue without keeping that page open.
 
-Make your profile stand out so people know who you are:
+### Fill in the video information
 
-1. **Log in** to your account
-2. **Click on your username** or profile icon in the top right
-3. **Select "My Account"** from the dropdown menu
+| Field | What to enter | Beginner tip |
+| --- | --- | --- |
+| Title | A short name that tells viewers exactly what the video contains | Keep it clear; **under 100 characters** is a useful target when the site does not show another limit |
+| Description | A plain explanation, useful links, chapters, or timestamps | Put the most important information first |
+| Tags/keywords | Words people may use to search for the topic | Use specific words and avoid repeating unrelated popular terms |
+| Category | The closest subject offered by the site | A correct category helps people browse to the video |
+| Thumbnail | A clear image representing the video | Use a readable image that still works when shown small |
+| Visibility/access | Public, unlisted, inactive/private, group, password, or paid rules available on the site | Test the result while signed out; **unlisted is not private** |
 
-   [Screenshot: Accessing My Account]
+Review these values before selecting **Upload**, **Save**, or **Publish**. A good title and thumbnail help more people understand and choose the video, while the correct access setting prevents accidental publication.
 
-4. **Add your information**:
-   - **Display Name**: The name shown on your videos and comments
-   - **About Me**: Tell viewers a little about yourself
-   - **Profile Photo**: Upload a picture (see detailed steps below)
-   - **Social Links**: Add links to your other social media (if available)
+### Choosing an upload option
 
-5. **Click "Save"** at the bottom to keep your changes
+| Option | Use it when... |
+| --- | --- |
+| Encode video and audio | You want the safest browser compatibility and generated resolutions/thumbnails |
+| Direct upload | The file is already compatible and the administrator specifically recommends it |
+| Import URL | The Encoder supports the source and you have permission to copy it |
+| Embed link | The media should remain hosted by an external provider |
 
-   [Screenshot: Profile settings page]
+Direct upload does not mean “faster encoding”; it may skip encoding entirely. An MP4 filename alone does not guarantee that its internal video and audio codecs work in browsers.
 
----
+See [About Video Upload](About-Video-Upload).
 
-## Uploading Your First Video
+### Processing takes a long time
 
-Ready to share your first video? Here's how to do it!
+Duration is only one factor. Resolution, source codec, number of output qualities, Encoder workload, CPU, and disk speed affect the time. Check whether the job is queued, processing, completed, or failed before uploading it again.
 
-### Step-by-Step Upload Guide
+### Video is uploaded but not visible
 
-#### Step 1: Find the Upload Button
+Check the video manager for its status, release date, category, access groups, and broken/missing-file warning. Test the video while signed out if it should be public.
 
-Look for the **"Upload"** button—it's usually:
-- In the top navigation bar
-- Or in your account menu
+## Edit and organize your content
 
-   [Screenshot: Upload button location]
+Open **My Videos** or the video manager to edit content you own. Available actions may include:
 
-#### Step 2: Choose Your Upload Method
+- Change title, description, category, and tags
+- Replace or select a thumbnail
+- Change visibility or user-group access
+- Allow or prevent download/sharing
+- Schedule a release
+- Add subtitles
+- Delete or deactivate the video
 
-AVideo offers several ways to add videos:
+Deleting a video may remove files permanently. If you only want to hide it temporarily, use an inactive/restricted status when available.
 
-| Method | Best For |
-|--------|----------|
-| **Direct Upload** | Videos from your computer or phone |
-| **Import from URL** | Videos hosted elsewhere online |
-| **Embed Link** | YouTube, Vimeo, or other platforms |
-| **Record Webcam** | Quick recordings directly in browser |
+### Playlists and programs
 
-   [Screenshot: Upload method selection]
+A playlist groups videos. A program can provide ordering or scheduling features when the relevant plugin is enabled. Use **Add to playlist**, **Playlists**, or **Organize Program** according to the site's menus.
 
-**For your first video, we recommend "Direct Upload":**
+To create a playlist:
 
-1. Click **"Select File"** or **"Choose File"**
-2. Find the video on your computer
-3. Select it and click **"Open"**
+1. Open **Playlists**, **My Channel**, or **Organize Program**.
+2. Select **Create New Playlist** or the **+** button.
+3. Enter a name and, when available, a description.
+4. Save the playlist.
 
-   [Screenshot: File selection dialog]
+To add a video, open the video and select **Add to Playlist**, then choose the playlist. You may also open an existing playlist and select **Add Videos**. In **Organize Program**, use the available move or drag controls to set the order.
 
-#### Step 3: Add Video Details
+### My Videos
 
-While your video uploads, fill in the important information:
+**My Videos** is the creator's main content list. Use it to find your uploads, correct information, change access, review statistics, or remove content. If you cannot find a recent upload, clear any search or status filter and check whether it is still encoding.
 
-**Title** (Required)
-- Make it clear and descriptive
-- Keep it under 100 characters
-- Example: "How to Make the Perfect Pancakes"
+See [Programs and Series](<Program-(Playlist)-to-series>) for advanced organization.
 
-   [Screenshot: Title field]
+## Understand video access
 
-**Description**
-- Explain what your video is about
-- Include any relevant links or timestamps
-- Add keywords naturally to help people find it
+Do not assume that “not listed on the home page” means private.
 
-   [Screenshot: Description field]
+- **Active/public:** normally visible according to site and category rules.
+- **Unlisted:** normally accessible to someone who has the link.
+- **Inactive:** not intended for public playback.
+- **User-group restricted:** available only to members of selected groups.
+- **Password protected:** requires the configured video password when that feature is enabled.
 
-**Tags/Keywords**
-- Add words that describe your video
-- Separate each tag with a comma
-- Example: cooking, breakfast, pancakes, recipe, easy
+Exact options depend on the site. See [Video Statuses](Video-Statuses) and [Video Privacy](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup).
 
-   [Screenshot: Tags field]
+## Watch videos
 
-**Category**
-- Choose the category that best fits your content
-- This helps viewers find your video when browsing
+The player can show play/pause, volume, timeline, quality, speed, captions, picture-in-picture, casting, and fullscreen controls. Only controls supported and enabled for that video appear.
 
-   [Screenshot: Category dropdown]
+### Watch Later and Favorites
 
-**Thumbnail** (Optional but recommended)
-- Upload a custom image that represents your video
-- Good thumbnails get more clicks!
+These lists have different purposes:
 
-   [Screenshot: Thumbnail upload area]
+| List | Use it for | How to add or remove a video |
+| --- | --- | --- |
+| Watch Later | A video you plan to watch later | Select the clock or **Watch Later** button; select it again to remove the video |
+| Favorites | A video you want to keep easy to find | Select the heart or **Favorite** button; select it again to remove the video |
+| Playlist | A named collection you organize or share | Select **Add to Playlist** and choose a list |
 
-#### Step 4: Choose Privacy Settings
+Open the profile or side menu to find **Watch Later**, **Favorites**, and **Playlists**. These entries may be hidden when the site has disabled the related feature.
 
-Decide who can see your video:
+### Player controls
 
-- **Public**: Anyone can find and watch it
-- **Unlisted**: Only people with the link can watch
-- **Private**: Only you can see it
+| Control | What it does |
+| --- | --- |
+| Play/Pause | Starts or pauses playback |
+| Volume/Mute | Changes or turns off the sound |
+| Progress bar | Moves to another point in the video |
+| Quality | Changes resolution, such as 720p or 1080p, when more than one is available |
+| Speed | Plays faster or slower when the player supports it |
+| Captions/Subtitles | Shows available text tracks |
+| Picture-in-picture | Keeps a small player visible over other windows when supported by the browser |
+| Cast | Sends playback to a compatible device when available |
+| Fullscreen | Uses the full screen |
 
-   [Screenshot: Privacy options]
+Common keyboard shortcuts include **Space** for play/pause, **M** for mute, **F** for fullscreen, and the **left/right arrow keys** to move backward or forward when supported. Shortcuts can vary by player and may not work while you are typing in a form.
 
-#### Step 5: Publish!
+### A video does not play
 
-1. Review all your information
-2. Click **"Save"** or **"Publish"**
-3. Wait for the video to finish processing
+Try these quick checks:
 
-   [Screenshot: Publish button]
+1. Reload the page once.
+2. Confirm you are signed in if the content is restricted.
+3. Try a private/incognito window to rule out stale cookies or extensions.
+4. Check whether another video on the same site plays.
+5. Check device volume and the player's mute control.
+6. Record the exact error instead of repeatedly clicking play.
 
-> 💡 **Tip:** Larger videos take longer to process. You'll get a notification when it's ready!
+Then use [Video Playback Troubleshooting](What-to-do-if-your-video-does-not-play).
 
----
+### Autoplay starts muted or does not start
 
-### Choosing the Right Upload Method
+This is often browser policy, not an AVideo error. Browsers commonly block automatic playback with sound. Interact with the page or press play, and see [Autoplay and Browser Policies](Autoplay-and-Browser-Policies).
 
-Not sure which upload method to use? Here's a quick guide:
+## Interact with creators
 
-**Direct Upload** ✅ Recommended for most users
-- Best quality
-- Full control over your content
-- Supports most video formats (MP4, AVI, MOV, MKV, etc.)
+Depending on enabled features, you may be able to like, dislike, comment, bookmark a moment, save to a playlist, or follow a channel.
 
-**Import from URL**
-- Great for videos already hosted online
-- Saves time if you have a direct link to a video file
+Following a channel is normally free. It is different from purchasing a paid Subscription plan. If comments or likes are missing, the site or video owner may have disabled them.
 
-**Embed Link**
-- Perfect for sharing YouTube/Vimeo videos
-- The video stays on the original platform
+Be careful with links and personal information in comments. Use the site's report/block controls for abuse rather than posting private information publicly.
 
-**Record Webcam**
-- Quick videos without any editing
-- Good for vlogs or announcements
+### Like or comment
 
----
+To like a video, select the thumbs-up or **Like** button below the player. To comment, open the comments area, enter the message, and select **Post** or **Comment**. Use **Reply** below a comment when you want your answer to stay in that conversation.
 
-## Managing Your Channel
+If the button is missing, the site owner or video owner may have disabled that feature. Some sites also require you to sign in or verify your email first.
 
-Your channel is your home on AVideo—make it yours!
+### Follow a channel
 
-### Customizing Your Channel Page
+1. Open the creator's channel or one of their videos.
+2. Select **Follow**, **Subscribe**, or the equivalent button near the channel name.
+3. Open **Following** or **Subscriptions** in your menu to see the channels you follow.
+4. To stop following, select the active **Following/Subscribed** button and confirm when asked.
 
-Make your channel look professional and inviting:
+The word “subscribe” can mean two different things. Following a channel is normally free and helps you find new videos. A paid subscription or membership is a separate purchase and should show a price before payment.
 
-#### Adding a Profile Picture
+## Notifications
 
-1. Go to **My Account**
-2. Scroll down to **"Profile Photo"**
-3. Click **"Select Photo"**
-4. Choose an image from your device
-5. Click **"Save Profile Photo"**
+Email, browser push, and in-site notifications are separate. Receiving one does not mean all are enabled. Browser push requires permission on that browser/device, while email requires a valid address and working site mail configuration.
 
-   [Screenshot: Profile photo upload]
+See [Email and Push Notifications](Email-&-Push-Notification-Guide).
 
-> 💡 **Tip:** Use a clear, recognizable image—your face or logo works great!
+## Account security
 
-#### Adding a Channel Banner
+- Use a unique password.
+- Enable OTP/2FA if the site offers it.
+- Sign out on shared devices.
+- Do not share stream keys, video passwords, or recovery links.
+- Review connected sessions or applications when available.
+- Contact the site owner if your email or channel changes unexpectedly.
 
-Your banner is the large image at the top of your channel page:
+To delete an account, read [Delete Your User Account](How-to-Delete-Your-User-Account-from-AVideo) first; deletion can affect uploaded content and may not be reversible.
 
-1. Go to **My Account**
-2. Find **"Channel Art"** section
-3. Click **"Select new Channel Art"**
-4. Upload your banner image
-5. Click **"Save Channel Art"**
+## Menu guide
 
-   [Screenshot: Channel art upload]
+Your theme may use a side menu, a top menu, or icons. These are the most common destinations:
 
-> 💡 **Recommended size:** 2560 x 1440 pixels for best results on all devices
+| Menu item | What you can do there |
+| --- | --- |
+| My Account/Profile | Change your personal details, password, photo, banner, and preferences |
+| My Channel | View the public channel page that other people see |
+| My Videos | Manage the videos you uploaded |
+| Upload/Camera | Add or import a video when your account has permission |
+| Watch Later | Return to videos saved for later |
+| Favorites | Find videos marked as favorites |
+| Playlists/Organize Program | Create lists and set their order |
+| Following/Subscriptions | Find channels you follow |
+| Notifications | Review notices created by enabled notification features |
 
-#### Writing Your Channel Description
+## Common questions
 
-Tell visitors what your channel is about:
+### Why do I not see the Upload button?
 
-1. Go to **My Account**
-2. Find the **"About"** or **"Bio"** field
-3. Write a short description of your channel
-4. Click **"Save"**
+The administrator may have disabled uploads for your account or user group. Sign in, check the camera/profile menus, and ask the site owner whether you have upload permission.
 
-   [Screenshot: Channel description field]
+### Can I close the browser after uploading?
 
----
+Keep the page open until the file finishes uploading to the Encoder. After the site says the job was accepted and processing started, the server can usually continue without that page.
 
-### Creating Playlists
+### Why does my video say Encoding or Processing?
 
-Playlists help organize your videos into collections:
+The server is converting it into browser-friendly formats and possibly creating multiple qualities and thumbnails. Wait for the current job; uploading the same file again can create duplicates and more work.
 
-1. Go to your **channel page** or find the **"Playlists"** section
-2. Click **"Create New Playlist"** or the **"+"** button
+### Why can I see my video but another person cannot?
 
-   [Screenshot: Create playlist button]
+You may be seeing it as its owner. Check status, release date, user groups, password protection, and paid-access rules, then test the direct link in a private window.
 
-3. Give your playlist a name and description
-4. Click **"Create"** or **"Save"**
+### Is Unlisted the same as Private?
 
-   [Screenshot: Playlist creation form]
+No. An unlisted video can normally be watched by anyone who receives its link. Use a restricted status, selected user group, or password feature when the content must be protected.
 
-#### Adding Videos to a Playlist
+### Why is a quality, subtitle, download, comment, or cast button missing?
 
-**From the video page:**
-1. Click the **"Add to Playlist"** button (usually looks like a + or list icon)
-2. Select which playlist to add it to
-3. Done!
+The video may not have that resource, or the site owner may have disabled the control. Player features can also depend on the browser and device.
 
-   [Screenshot: Add to playlist button]
+### Why did my profile or thumbnail image get cropped?
 
-**From your playlist:**
-1. Open the playlist
-2. Click **"Add Videos"**
-3. Search for or select videos to add
+The site fits images into fixed shapes. Use a square image for a profile photo and a wide image for a banner or thumbnail, keeping important content away from the edges.
 
-   [Screenshot: Adding videos to playlist]
+### Where can I see what visitors see?
 
----
+Open **My Channel**, then also test while signed out or in a private browser window. This avoids administrator/owner permissions hiding an access problem.
 
-### Organizing Your Content
+## When contacting the site administrator
 
-Keep your channel tidy with these tips:
+Include the page URL, video title or ID, time of the problem, browser/device, exact message, and whether it happens while signed out. Never include your password, cookies, payment details, API keys, or stream key.
 
-#### Using "My Videos"
-
-This is your video management hub:
-
-1. Click **"My Videos"** in the menu
-2. Here you can:
-   - **Edit** any video's details
-   - **Delete** videos you no longer want
-   - **See statistics** like views and likes
-   - **Change privacy** settings
-
-   [Screenshot: My Videos page]
-
-#### Using "Organize Program"
-
-Access all your playlists in one place:
-
-1. Click **"Organize Program"** in the menu
-2. Drag and drop to reorder playlists
-3. Click on a playlist to edit or delete it
-
-   [Screenshot: Organize Program page]
-
----
-
-## Watching Videos
-
-### Using Watch Later
-
-Found a video but don't have time to watch it now? Save it for later!
-
-#### Adding a Video to Watch Later
-
-1. Find a video you want to save
-2. Look for the **clock icon** or **"Watch Later"** button
-3. Click it—the video is now saved!
-
-   [Screenshot: Watch Later button on video]
-
-#### Finding Your Watch Later List
-
-1. Click on your **profile icon** or **menu**
-2. Select **"Watch Later"**
-3. All your saved videos appear here
-
-   [Screenshot: Watch Later page]
-
-#### Removing from Watch Later
-
-- Click the **clock icon** again on the video
-- Or go to your Watch Later list and click **"Remove"**
-
----
-
-### Using Favorites
-
-Favorites are for videos you love and want to find easily again.
-
-#### Adding a Video to Favorites
-
-1. While watching a video, look for the **heart icon** or **"Favorite"** button
-2. Click it to add to your favorites
-
-   [Screenshot: Favorite button]
-
-#### Finding Your Favorites
-
-1. Go to your **profile menu**
-2. Click **"Favorites"**
-3. Browse all your favorite videos
-
-   [Screenshot: Favorites page]
-
----
-
-### Playback Controls
-
-Get the most out of your viewing experience:
-
-   [Screenshot: Video player with controls labeled]
-
-| Control | What It Does |
-|---------|--------------|
-| **Play/Pause** | Start or stop the video |
-| **Volume** | Adjust how loud the video is |
-| **Progress Bar** | Jump to any part of the video |
-| **Fullscreen** | Watch in full screen mode |
-| **Quality** | Choose video quality (720p, 1080p, etc.) |
-| **Speed** | Watch faster or slower (0.5x to 2x) |
-| **Subtitles** | Turn captions on/off (if available) |
-
-> 💡 **Keyboard shortcuts:**
-> - **Space** = Play/Pause
-> - **F** = Fullscreen
-> - **M** = Mute
-> - **← →** = Skip backward/forward
-
----
-
-## Interacting with Content
-
-### Liking Videos
-
-Show appreciation for videos you enjoy:
-
-1. Below the video, find the **thumbs up** 👍 or **"Like"** button
-2. Click it to like the video
-3. The button changes color to show your like was counted
-
-   [Screenshot: Like button before and after]
-
-> 💡 Liking videos helps creators know what content you enjoy and helps others discover great videos!
-
----
-
-### Leaving Comments
-
-Join the conversation:
-
-#### Writing a Comment
-
-1. Scroll down below the video to the **comments section**
-2. Click on the **comment box** (it might say "Add a comment...")
-3. Type your message
-4. Click **"Post"** or **"Comment"**
-
-   [Screenshot: Comment box and post button]
-
-#### Replying to Comments
-
-1. Find the comment you want to reply to
-2. Click **"Reply"** below that comment
-3. Type your response
-4. Click **"Post"**
-
-   [Screenshot: Reply button on a comment]
-
-#### Comment Etiquette
-
-- Be respectful and constructive
-- Stay on topic
-- No spam or self-promotion
-- Report inappropriate comments using the flag icon
-
----
-
-### Following Channels
-
-Never miss new content from your favorite creators by following their channels:
-
-> 💡 **Note:** Following a channel is free! This is different from paid subscriptions/memberships that some sites may offer.
-
-#### How to Follow a Channel
-
-1. Visit a channel you like (click on a creator's name)
-2. Click the **"Subscribe"** or **"Follow"** button
-
-   [Screenshot: Subscribe button on channel page]
-
-3. The button changes to **"Subscribed"** ✓
-
-You can also subscribe from any video:
-- Look for the **Subscribe button** next to the creator's name below the video
-
-   [Screenshot: Subscribe button on video page]
-
-#### Finding Your Subscriptions
-
-1. Go to your **profile menu**
-2. Look for **"Subscriptions"** or **"Following"**
-3. See all channels you're subscribed to
-
-   [Screenshot: Subscriptions page]
-
-#### Unsubscribing
-
-1. Go to the channel or find them in your subscriptions
-2. Click the **"Subscribed"** button
-3. Confirm you want to unsubscribe
-
----
-
-## Your Account Settings
-
-The **"My Account"** section is your personal area where you can update your information and make your channel look great.
-
-### What You Can Do Here
-
-1. **Edit Your Details**:
-   - Change your name, email address, password, and other basic information
-
-2. **Change Your Profile Picture**:
-   - Scroll down to **"Profile Photo"**
-   - Click **"Select Photo"** to upload a picture
-   - Click **"Save Profile Photo"** to keep it
-
-   [Screenshot: Profile photo settings]
-
-3. **Change Your Channel Banner**:
-   - Find **"Channel Art"** section
-   - Click **"Select new Channel Art"** to upload a banner
-   - Click **"Save Channel Art"** when done
-
-   [Screenshot: Channel art settings]
-
-4. **Save Everything**:
-   - After making changes, scroll to the bottom and click **"Save"**!
-
----
-
-## Navigation Menu Guide
-
-Here's what all the buttons on the left side menu do:
-
-| Menu Item | What It Does |
-|-----------|--------------|
-| **My Account** | Edit your personal info and customize your channel |
-| **My Videos** | Manage all your uploaded videos—edit, delete, or organize them |
-| **My Channel** | View your public channel page (what others see) |
-| **Watch Later** | Videos you've saved to watch another time |
-| **Favorites** | Videos you've marked as favorites |
-| **Organize Program** | Manage all your playlists |
-
-   [Screenshot: Left side navigation menu]
-
----
-
-## Need More Help?
-
-- **Browse other wiki articles** for specific features
-- **Contact support** if you're stuck
-- **Check the FAQ** for common questions
-
-Happy watching and creating! 🎬
+For additional short answers, see the [Frequently Asked Questions](Frequently-Asked-Questions).

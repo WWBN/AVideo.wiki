@@ -1,38 +1,30 @@
-The PredefinedCategory plugin provides an easy way to set the default category for video submissions on your site. To configure this plugin, follow the steps below:
+# PredefinedCategory plugin
 
-1. **Access the Plugin Menu:**
-   - Go to the plugin menu in your admin dashboard.
-   - Locate the "PredefinedCategory" plugin.
+PredefinedCategory assigns a default category, and optionally a default user group, to newly submitted videos. Defaults can apply site-wide or to a specific uploader.
 
-2. **Set the Default Category:**
-   - Click on the blue button labeled "Default Category" to access the Default Category page.
-   - On this page, you will find two columns:
+## Configure it in the UI
 
-     - **Left Column (Site Default Category):**
-       - Here, you can select the default category that will be assigned to all videos submitted to your site globally.
-       - Choose a category that best represents the overall theme or content of your site.
+1. Sign in as an administrator.
+2. Open **Admin → Plugins → PredefinedCategory**.
+3. Select **Default Category**.
+4. In the site-default column, choose the category used when no user-specific default exists.
+5. In the user-default column, assign a different category to selected uploaders when needed.
+6. Configure a default user group only when new videos must inherit that access group.
+7. Save, upload a test video as a normal user, and inspect its category/privacy.
 
-     - **Right Column (User Default Category):**
-       - In this column, you can specify a default category for each user.
-       - For example, if you want the user "Guns Specialist" to always submit videos to the "Guns" category, you can assign that as their default category.
+## Site default compared with user default
 
-   - The default category ensures consistency and helps organize your video content effectively.
+| Rule | Applies to | Priority |
+| --- | --- | --- |
+| Site default | Uploaders without a specific assignment | Fallback |
+| User default | The selected uploader | Overrides the site default for that uploader |
 
-3. **User's Category Selection:**
-   - It is important to note that users have the flexibility to change the category selection for their own videos.
-   - After uploading a video, users can navigate to the "My Videos" section, where they have the option to modify the category if needed.
+The uploader may still be able to change the category later, depending on normal video-edit permissions. A user-group default affects access; it is not just an organizational label.
 
-Additionally, the PredefinedCategory plugin offers the following features:
+## Common questions
 
-## Usergroup Predefinition:
-   - Usergroups can be associated with the PredefinedCategory plugin.
-   - Usergroups play a crucial role in making videos private and can be used in conjunction with subscription or pay-per-view plugins.
-   - By assigning a usergroup to specific videos, you can restrict access to those videos to only members of that usergroup.
+**Why did the video use another category?** Check whether that uploader has a user-specific default or changed the category after upload.
 
-   Usergroups provide the following benefits:
+**Does a category make a video private?** Not by itself. Privacy comes from video status and user-group access rules.
 
-   - **Private Videos:** Associate usergroups with specific videos to make them accessible only to members of the respective usergroup.
-   - **Subscription Integration:** Link usergroups with a subscription plugin to offer exclusive content to subscribed users within that usergroup.
-   - **Pay-per-view Integration:** Associate usergroups with a pay-per-view plugin to enable users within that usergroup to access paid video content.
-
-By utilizing the PredefinedCategory plugin along with usergroups, you can streamline the categorization process for video submissions on your site, ensure a consistent user experience, and control access to private videos. This integration allows for seamless implementation of subscription or pay-per-view functionalities, enhancing the overall user experience on your site.
+**Can this sell access automatically?** It can assign a user group used by another workflow, but subscriptions/pay-per-view must be configured separately.

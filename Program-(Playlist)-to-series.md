@@ -28,4 +28,4 @@ Please note that this "Play Live" feature is contingent on the [Rebroadcaster pl
 
 For more information on the [Rebroadcaster plugin](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin), you can refer to its documentation on GitHub: [Rebroadcaster Plugin](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin).
 
-By leveraging Programs and Playlists, AVideo empowers you to seamlessly manage and showcase your video content, while the "Play Live" functionality enhances your ability to engage with your audience through live broadcasts.
+Programs organize related videos. **Play Live** sends the selected program through the configured live workflow.

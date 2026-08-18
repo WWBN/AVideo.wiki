@@ -1,10 +1,12 @@
-Before using the **Live Plugin**, ensure your server is configured correctly. Below is a structured guide to set up and integrate the **Live Plugin** effectively.
+# Live plugin
+
+Before using the **Live Plugin**, get a single-quality test stream working and confirm that your server is configured correctly. Then add recording, adaptive quality, payment or restreaming one feature at a time.
 
 ---
 
 ## 1. NGINX RTMP Server Setup
 
-The Live Plugin requires an **NGINX RTMP Server** for handling live streams. Follow [this tutorial](https://github.com/WWBN/AVideo/wiki/Set-up-my-own-Stream-Server) to set it up. While other RTMP servers are supported, **NGINX RTMP** offers the best integration. For third-party RTMP servers, use the **LiveLinks Plugin** for compatibility.
+The Live Plugin requires an **NGINX RTMP Server** for handling live streams. Follow the [stream-server tutorial](Set-up-my-own-Stream-Server) to set it up. While other RTMP servers are supported, **NGINX RTMP** offers the best integration. For third-party RTMP servers, use the **LiveLinks Plugin** for compatibility.
 
 ---
 
@@ -12,12 +14,12 @@ The Live Plugin requires an **NGINX RTMP Server** for handling live streams. Fol
 
 | Feature                              | Description                                                                                                                                       |
 |-------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| **💰 Pay-Per-View (PPV)**           | Charge users for accessing live streams, enabling monetization of live events. [Setup PPV](https://github.com/WWBN/AVideo/wiki/PayPerView-Live-Plugin). |
-| **🔄 Restreaming**                  | Broadcast your stream simultaneously to other platforms like YouTube or Facebook. [Restream Guide](https://github.com/WWBN/AVideo/wiki/Restream).       |
-| **📼 Recording Live Streams**       | Save and store live broadcasts automatically for future viewing. [Learn more](https://github.com/WWBN/AVideo/wiki/Record-Live-Stream).                  |
-| **⚙️ Adaptive Bitrates**            | Dynamically adjust stream quality based on the viewer's bandwidth for optimal viewing experience. [Setup Guide](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream). |
-| **🗓️ Livestream Playlists**         | Schedule video playlists to stream live, allowing for automated broadcasting. [Details here](https://github.com/WWBN/AVideo/wiki/VideoPlaylistScheduler-plugin). |
-| **♻️ Rebroadcast Videos**           | Rebroadcast stored videos as live content, creating the effect of a live event for pre-recorded material. [Rebroadcaster Guide](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin). |
+| **💰 Pay-Per-View (PPV)**           | Charge users for accessing live streams, enabling monetization of live events. [Set up PPV](PayPerView-Live-Plugin). |
+| **🔄 Restreaming**                  | Broadcast your stream simultaneously to other platforms like YouTube or Facebook. [Restream guide](Restream).       |
+| **📼 Recording Live Streams**       | Save and store live broadcasts automatically for future viewing. [Learn more](Record-Live-Stream).                  |
+| **⚙️ Adaptive Bitrates**            | Dynamically adjust stream quality based on the viewer's bandwidth for optimal viewing experience. [Setup guide](Adaptive-Bitrates-on-Livestream). |
+| **🗓️ Livestream Playlists**         | Schedule video playlists to stream live, allowing for automated broadcasting. [Details](VideoPlaylistScheduler-plugin). |
+| **♻️ Rebroadcast Videos**           | Rebroadcast stored videos as live content, creating the effect of a live event for pre-recorded material. [Rebroadcaster guide](Rebroadcaster-Plugin). |
 
 ---
 
@@ -53,7 +55,7 @@ These configurations are required for protecting your live streams and managing 
 
 ### 5.1 Protecting Your Live Stream
 
-To secure your live streams, especially for **Live PPV**, you need the **VideoHLS Plugin**. This plugin encrypts and protects your streams, ensuring only authorized viewers have access. 
+For supported protected HLS delivery, including **Live PPV**, use the **VideoHLS plugin**. It controls access to the HLS key for authorized requests, but it is not DRM and cannot prevent screen recording.
 
 #### NGINX Configuration for HLS Key Protection
 
@@ -114,7 +116,7 @@ http {
 - **`/live`**: Serves `.m3u8` and `.key` files, securing key files with authorization checks.
 - **`/auth_key_check`**: Validates key file access to ensure only authenticated users retrieve keys.
 
-For detailed instructions on setting up PPV and further protecting live streams, see the [PayPerView Live Plugin Guide](https://github.com/WWBN/AVideo/wiki/PayPerView-Live-Plugin).
+For detailed instructions on setting up PPV and further protecting live streams, see the [PayPerView Live Plugin guide](PayPerView-Live-Plugin).
 
 ### 5.2 Control Module
 
@@ -134,18 +136,18 @@ http {
 }
 ```
 
-For further configuration details, refer to the [Complete nginx.conf Example](https://github.com/WWBN/AVideo/blob/master/plugin/Live/install/nginx.conf).
+For further configuration details, use the [stream-server setup guide](Set-up-my-own-Stream-Server) and the example included with your installed Live plugin version.
 
 ---
 
 ## 6. Usage
 
 ### Publishing a Live Stream
-- Publish using mobile devices or RTMP software (e.g., OBS).  
-- Direct webcam publishing via the website interface is **not supported**. [More Details](https://github.com/WWBN/AVideo/wiki/How-to-make-a-live-stream).
+- Publish using mobile devices or RTMP software (e.g., OBS).
+- Direct webcam publishing via the website interface is **not supported**. [More details](How-to-make-a-live-stream).
 
 ### Recording and Saving Streams
-- Save live streams automatically for future viewing. [Learn More](https://github.com/WWBN/AVideo/wiki/Record-Live-Stream).
+- Save live streams automatically for future viewing. [Learn more](Record-Live-Stream).
 
 Here's the revised section for **Bandwidth Estimates** with a clear explanation:
 
@@ -153,16 +155,32 @@ Here's the revised section for **Bandwidth Estimates** with a clear explanation:
 
 ### Bandwidth Estimates
 
-This table helps you calculate how much bandwidth your server needs to handle a certain number of viewers at different video resolutions. It shows the amount of data (bandwidth) each viewer will use, helping you determine if your server can support your expected audience size. 
+This table helps you calculate how much bandwidth your server needs to handle a certain number of viewers at different video resolutions. It shows the amount of data (bandwidth) each viewer will use, helping you determine if your server can support your expected audience size.
 
-For example, if you plan to stream in **1080p**, each viewer will use **5 Mbps** of bandwidth. If your server has a **100 Mbps** internet connection, it can support up to **20 viewers** simultaneously at that resolution. Similarly, if your server has a **1 Gbps** connection, it can support up to **200 viewers**. If you use a **CDN** like **YPT CDN**, the number of viewers is **unlimited** since the load is distributed.
+Use the **actual encoded bitrate**, not the resolution label, for planning. A useful first estimate is:
 
-| Resolution | Bandwidth per Viewer | Max Viewers (100 Mbps Connection) | Max Viewers (1 Gbps Connection) | YPT CDN Users |
-|------------|----------------------|-----------------------------------|---------------------------------|---------------|
-| 1080p      | 5 Mbps              | 20                                | 200                             | unlimited     |
-| 720p       | 2.5 Mbps            | 40                                | 400                             | unlimited     |
-| 480p       | 1 Mbps              | 100                               | 1000                            | unlimited     |
-| 360p       | 500 kbps            | 200                               | 2000                            | unlimited     |
-| 240p       | 300 kbps            | 350                               | 3500                            | unlimited     |
+```text
+required outbound Mbps = viewers × delivered Mbps per viewer
+```
 
-**Note**: These estimates are approximate and depend on the actual network conditions and server performance. This table is a guide to help you plan your streaming setup based on the expected number of viewers and available bandwidth.
+For adaptive streaming, estimate the distribution of viewers among qualities or use the highest delivered bitrate for a conservative test. Do not plan to consume 100% of a network port: protocol overhead, traffic spikes, origin requests and other services need capacity too.
+
+The table below is a simple planning estimate before protocol overhead and other server traffic:
+
+| Video quality | Approximate bandwidth per viewer | Viewers on 100 Mbps | Viewers on 1 Gbps | With AVideo CDN |
+| --- | ---: | ---: | ---: | --- |
+| 1080p | 5 Mbps | About 20 | About 200 | Depends on the CDN plan and tested route |
+| 720p | 2.5 Mbps | About 40 | About 400 | Depends on the CDN plan and tested route |
+| 480p | 1 Mbps | About 100 | About 1,000 | Depends on the CDN plan and tested route |
+| 360p | 0.5 Mbps | About 200 | About 2,000 | Depends on the CDN plan and tested route |
+| 240p | 0.3 Mbps | About 330 | About 3,300 | Depends on the CDN plan and tested route |
+
+Real connections need a safety margin, and encoding several qualities also increases CPU, disk, and network work. AVideo CDN can move repeated viewer traffic away from the origin. Run a realistic end-to-end load test before an important event.
+
+## Common questions
+
+**Why does OBS connect but no viewer video appears?** Check the live-server application/key, callback authorization, HLS segment creation, HTTPS playback URL, and browser network error.
+
+**Why does one quality work and another fail?** Inspect the transcoder process and the missing quality's playlist/segments, CPU capacity, and source codec.
+
+**How many viewers can one server support?** Measure bitrate × concurrent viewers against safe outbound bandwidth, then include transcoding and protocol overhead. Use a load test.

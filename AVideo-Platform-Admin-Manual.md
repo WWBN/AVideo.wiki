@@ -1,99 +1,79 @@
-### Recommended Configuration
+# AVideo Platform Admin Manual — Previous Link
 
-* 2 CPU cores
-* 2 GB Ram
-* Ubuntu 16+
+The maintained administration guide is:
 
-### Installation
+➡️ [AVideo Administration Manual](Admin-Manual)
 
-#### LAMP
+Older links on this page referenced obsolete operating systems, old AVideo/YouPHPTube names, and renamed pages. Use the maintained manual and its task-based links instead.
 
-LAMP means Linux Apache Mysql and PHP. Those manuals are great if you set it up from scratch.
+## What the maintained manual explains
 
-* [How to install LAMP, FFMPEG and Git on a fresh Ubuntu 16.x For AVIdeo Platform version 3.x or older](How-to-install-LAMP,--FFMPEG-and-Git-on-a-fresh-Ubuntu-16.x---For-AVIdeo-Platform-version-3.x-or-older) (YPT deprececated)
-* [How to install LAMP, FFMPEG and Git on a fresh Ubuntu 16.x For AVIdeo Platform version 4.x or newer](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-16.x-For-AVIdeo-Platform-version-4.x-or-newer)
-* [How to install LAMP, FFMPEG and Git on a fresh Ubuntu 18.x for AVIdeo Platform version 4.x or newer](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-18.x-for-AVIdeo-Platform-version-4.x-or-newer)
-* [Install AVIdeo Platform in Debian 9.3](Install-AVIdeo-Platform-in-Debian-9.3)
+| Administrator question | Go directly to |
+| --- | --- |
+| Where is the Admin area and what is on the dashboard? | [Access and dashboard overview](Admin-Manual#access-the-administration-area) |
+| How do I create, edit, disable, or give permissions to a user? | [Manage users](Admin-Manual#manage-users) |
+| How do I approve, edit, restrict, or remove a video? | [Manage videos](Admin-Manual#manage-videos) |
+| How do I install, enable, configure, disable, or reset a plugin? | [Manage plugins](Admin-Manual#manage-plugins) |
+| How do I change the site name, logo, colors, or home page? | [Cache and design changes](Admin-Manual#cache-and-design-changes) |
+| Why is an upload or Encoder job failing? | [Encoder administration](Admin-Manual#encoder-administration) |
+| How do I check live streaming? | [Live-stream administration](Admin-Manual#live-stream-administration) |
+| Why are password-reset messages not arriving? | [Email and scheduled tasks](Admin-Manual#email-and-scheduled-tasks) |
+| How do I update or make a backup safely? | [Updates](Admin-Manual#updates) and [Backups](Admin-Manual#backups) |
+| What should I collect before asking for help? | [Diagnose problems](Admin-Manual#diagnose-problems) |
 
-#### Nginx
+## Important beginner reminders
 
-Nginx is only experimental supported for the moment.
+- A successful login does not mean the account is an administrator.
+- Do not give full administrator access merely to let someone upload or moderate.
+- An enabled plugin may still need configuration, database tables, another plugin, a scheduled task, or external credentials.
+- Test privacy and permissions with a normal account or private browser window; administrators may bypass ordinary rules.
+- Use the application's supported cache control before deleting directories manually.
+- Back up files **and** database before updates, plugin resets, storage moves, or other structural changes.
+- Never share passwords, cookies, API keys, database configuration, payment secrets, or stream keys in screenshots or tickets.
 
-Since we have php-routing enable, this should be possible:
+## Subjects from the previous page
 
-https://github.com/skipperbent/simple-php-router#setting-up-nginx
+The previous page mixed installation, day-to-day administration, performance, live streaming, and troubleshooting. None of those subjects should disappear; they now have focused guides:
 
-Thanks to patriclougheed, there are also two config-files for nginx (this solution surround the php-router above):
+| Previous subject | Current guide | What the reader will find there |
+| --- | --- | --- |
+| Recommended server size | [Hardware requirements](AVideo-Platform-Hardware-Requirements) | CPU, RAM, disk, bandwidth, live capacity, and real storage examples |
+| LAMP installation | [Ubuntu 24.x installation](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) | Supported web, PHP, database, FFmpeg, HTTPS, and AVideo setup |
+| Nginx, IIS, and alternative servers | [Ubuntu Apache installation](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) and [Docker Compose](Running-AVideo-with-Docker) | The maintained beginner paths; alternative web servers require an experienced administrator to adapt routing, PHP, media, and HTTPS |
+| Paid and optional features | [Plugin Documentation Index](Plugin-Documentation-Index) | Related plugin guides, requirements, and business uses |
+| Performance and cache | [Speed up your page](Speed-up-your-page) | Cache, database, media, and server-performance checks |
+| Live streaming | [Live plugin](Live-Plugin) and [Live troubleshooting](What-to-do-if-your-live-does-not-play) | Live-server setup concepts, bandwidth, recording, and failure stages |
+| Updates | [Update AVideo safely](How-to-Update-your-AVideo-Platform) | Backup-first Streamer, Encoder, database, and plugin updates |
+| Troubleshooting | [Frequently Asked Questions](Frequently-Asked-Questions) and [How to find errors](How-to-find-errors-on-AVideo-Platform) | Common symptoms, logs, and what to send when asking for help |
 
-* [Streamer](https://gist.github.com/patriclougheed/706677ffe2459df3b6587e54fd4a0923)
-* [Encoder](https://gist.github.com/patriclougheed/29a6d997a1371952e29bd8384ea9bf4e) (this is needed anyway, until php-router also reaches the encoder)
+When origin bandwidth or disk capacity becomes a limit, compare [AVideo CDN](CDN-Plugin) and [CDN Storage](CDN-Storage) with the other available delivery and storage options.
 
-Both methods should work. You can find it's issue here: https://github.com/WWBN/AVideo/issues/691
+### Specific links retained from the older admin index
 
-#### Microsofts IIS
+| Task or symptom | Guide |
+| --- | --- |
+| Install a plugin ZIP or folder | [Install a New Plugin](How-To-Install-a-new-Plugin) |
+| Configure advanced site options | [CustomizeAdvanced](Advanced-Customization-Plugin) |
+| Improve repeated page performance | [Cache Plugin](Cache-Plugin) |
+| Configure LDAP/Active Directory login | [Configure LDAP](Configure-LDAP-Plugin) |
+| Redirect every public page to HTTPS | [Redirect HTTP to HTTPS](Redirect-http-to-https) |
+| Record a live broadcast | [Record Live Stream](Record-Live-Stream) |
+| Configure live output resolutions | [Configure NGINX Stream Resolutions](Configure-NGINX-Stream-Resolutions) |
+| Encoder cannot find the Streamer | [Encoder Connection Error](Encoder-Error-We-could-not-found-your-streamer-site!) |
+| Database connection/limit errors | [MySQL Troubleshooting](Mysql-Troubleshooting) and [QUERY Packet Error](Error-while-sending-QUERY-packet-cpanel) |
+| Rewrite/404 errors | [URL Rewrite Is Not Set](Message-when-rewrite-is-not-set) |
+| A button/request fails silently | [Check the AJAX Response](Check-Ajax-answer) |
 
-This should work, but it's more a side-effect of implement simple-php-router than something else (eventualy it will never be tested?).
+## Common questions
 
-The web.config-file is already added, a direct copy-paste of this:
+### Why is this page shorter than the old administrator manual?
 
-https://github.com/skipperbent/simple-php-router#setting-up-iis
+There were two administrator-manual pages containing overlapping instructions. The full maintained instructions now live in [AVideo Administration Manual](Admin-Manual) so corrections are not made in one copy while the other becomes outdated.
 
-#### Configuration
+### Are the old menu names still valid?
 
-* [Advanced Customization Plugin](Advanced-Customization-Plugin)
-* [GoogleAds_IMA-Video-Ads on your page](https://github.com/WWBN/AVideo/wiki/Plugin:-GoogleAds_IMA---Videos-Ads-on-your-page)
-* [Configure LDAP-Plugin](Configure-LDAP-Plugin)
-* [Automatic Thumbs (JPG-GIF) on direct uploaded MP4 videos](Automatic-Thumbs-(JPG-GIF)-on-direct-uploaded-MP4-videos)
-* [Setting up YouPHPTube to send emails](Setting-up-YouPHPTube-to-send-emails)
-* [Use AWS S3 on YouPHPTube](Use-AWS-S3-on-YouPHPTube)
-* [Redirect http to https](Redirect-http-to-https)
+Some are. Menu names and positions vary by theme, screen size, version, permissions, and enabled plugins. The maintained manual lists the common alternatives and explains what the action does.
 
-#### Paid plugins
-We have some advanced functionality in form of plugins, we sell. Please have a look at https://easytube.club .
+### Where did the old screenshots go?
 
-Some examples:
-* Change resolutions
-* Subtitles
-* Secure videos folder
-* VR360-Video
-* Livesearch
-* and many more...
-
-### Update avideo
-* [How to update your AVideo](How-to-Update-your-AVideo-Platform)
-
-### Performance
-When you have a lot of users, your server can reach it's limits. To prevent this, there are some things possible.
-* Use a host with mysqlnd enabled! We provide support for non-mysqlnd-host's, but we have a SQL-cache for mysqlnd only. Also, this is a fast, native driver (better performance anyway). If you are unshure if you have this, ask your hoster.
-* Enable minify of javascript! This helps only, to reduce the bandwidth a little. Go to advanced customization-plugin and enable "Minify JS". Clear videos/cache after this!
-* Enable the [Cache-Plugin](Cache-Plugin)
-* Disable (Gallery- and Youphpflix-plugin) and not set gifs (use less bandwidth)
-
-### Livestream
-* [Setup streamer (video-tutorial)](https://tutorials.avideo.com/video/10-min-youphptube-stream-server-installation)
-* [Record Live Stream](Record-Live-Stream)
-* [Configure NGINX Stream Resolutions](Configure-NGINX-Stream-Resolutions)
-
-### Various
-* [Howto Install a new Plugin](How-To-Install-a-new-Plugin)
-* 
-### Troubleshooting
-
-Various things can cause problems. Here, you find steps that eventually fix your problem. If it doesn't, please read [Check Ajax answer](Check-Ajax-answer) and [How to find errors on AVideo Platform](How-to-find-errors-on-AVideo-Platform) for a useful issue - this makes it easier for us to help you.
-
-* Recheck, if all database-upgrades are done (**Menu -> Update version**)
-* Clear the cache-folder (delete all files in **videos/cache/**)
-* Ad-managment is broken? Try disable your adblocker
-* Increase **default_socket_timeout** in **php.ini** (**default_socket_timeout =900** seems to do a good job)
-* In case of changed tmp-dir, change it back to default
-* [How to find errors on AVideo Platform](How-to-find-errors-on-AVideo-Platform)
-* [Check Ajax answer](Check-Ajax-answer)
-* [Mysql Troubleshooting](Mysql-Troubleshooting)
-* [Message when rewrite is not set / 404-Errors / install rewrite-modules](Message-when-rewrite-is-not-set)
-* [Error while sending QUERY packet cpanel](Error-while-sending-QUERY-packet-cpanel)
-* [How To Install a new Plugin](How-To-Install-a-new-Plugin)
-* [youdtube dl failed to extract signature](youdtube-dl-failed-to-extract-signature)
-* [Encoder-Error We could not found your streamer-site!](Encoder-Error-We-could-not-found-your-streamer-site!)
-
-### Known problems
-* If the chart is not counting videos, try disable the [Cache-Plugin](Cache-Plugin).
+Screenshots hosted on retired domains were replaced where possible in the maintained manual. The interface may look different today, so follow the label/action as well as the image.

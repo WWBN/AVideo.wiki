@@ -123,4 +123,12 @@ crontab -l
 
 This command displays all cron jobs scheduled under your user. You should see the line you just added.
 
+## Common questions
+
+**Why did paid access not activate?** Check gateway transaction, subscription/plan status, user group assignment, account, start/end date, and callback/log errors.
+
+**Why did expired access remain active?** Confirm Scheduler/cron runs, plan expiration logic, user-group cleanup, and the current time zone.
+
+**Can I change a plan used by existing subscribers?** Review gateway and AVideo behavior for existing agreements before changing price, duration, or group access.
+
 

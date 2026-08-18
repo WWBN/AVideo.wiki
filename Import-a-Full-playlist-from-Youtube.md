@@ -1,49 +1,66 @@
-Go to the server where you have hosted the Encoder
+# Importing an authorized playlist with the Encoder
 
-Created a directory called /playList
+This workflow downloads playlist files on the Encoder server and then adds those local files to **Bulk Encode**. Use it only for media you own or are authorized to copy, and comply with the source service's terms and applicable law.
 
-`mkdir /playList`
+## Before starting
 
-then get into the dir
+- Install and test [yt-dlp](Install-yt‐dlp) and FFmpeg on the Encoder server.
+- Confirm **Bulk Encode** is enabled and restricted to trusted administrators.
+- Estimate temporary space for all source files plus encoded outputs.
+- Use a dedicated directory outside the public web root.
 
-`cd /playList`
+## Download to a dedicated directory
 
-execute the youtube-dl command
+Paste this once. It asks for the authorized playlist URL, creates a dedicated directory, and downloads safe filenames while remembering completed items.
 
-`youtube-dl -f best -citw -v "https://www.youtube.com/watch?v=Your-PlayList"`
+```bash
+set -e
+read -r -p "Authorized playlist URL: " PLAYLIST_URL
+sudo install -d -m 0750 /var/lib/avideo-import/playlist-001
+cd /var/lib/avideo-import/playlist-001
+yt-dlp --yes-playlist --continue --ignore-errors --no-overwrites \
+  --restrict-filenames --download-archive downloaded.txt \
+  -o '%(playlist_index)05d-%(title)s-%(id)s.%(ext)s' \
+  "$PLAYLIST_URL"
+```
 
-Go to the encoder, select the **Bulk Encode** tab on the right side 
+Review the output for skipped, private, or failed items and play a sample file locally before encoding.
 
-On the text field put the absolute path of the directory, in my case "/playList" then click in **List Files** button
+### What the download options mean
 
-A list of files will appear below, select the files you want to encode and click on **add on queue** button
+| Option in the one-paste command | Plain-language meaning |
+| --- | --- |
+| `--yes-playlist` | Downloads the playlist, not only one item from it |
+| `--continue` | Continues a partially downloaded file when possible |
+| `--ignore-errors` | Skips an unavailable item and continues with the remaining authorized items |
+| `--no-overwrites` | Does not replace a completed file with the same name |
+| `--restrict-filenames` | Uses simpler server-friendly filenames |
+| `--download-archive downloaded.txt` | Records completed item IDs so a later run does not download them again |
+| `-o ...` | Names files with playlist order, title, item ID, and extension |
 
-### Details
+The old command used `-f best`; current yt-dlp already selects an appropriate best available result by default. Add an explicit format rule only when you understand the source formats and Encoder requirements.
 
-> The URL must be into quotes
+## Add files to the Encoder
 
-### Explanation
+1. Sign in to the Encoder as administrator.
+2. Open **Bulk Encode**.
+3. Enter the exact absolute import directory.
+4. Select **List Files**.
+5. Review the detected files, choose a small first batch and add it to the queue.
+6. Confirm titles, ordering, privacy and target Streamer before adding the rest.
 
-`-f, --format FORMAT`
-    `video format code. The special name "best" will pick the best quality.`
+The Encoder/PHP service account must be able to read the directory. Do not solve access errors by making it world-writable.
 
-`-c, --continue                   `
-    `force resume of partially downloaded files`
+## Cleanup
 
-`-i, --ignore-errors              `
-    `continue on download errors, for example to skip unavailable videos in a channel `
+Wait until every required job has completed, transferred to the Streamer and played successfully. Then archive or remove the **specific task directory** according to your retention policy. Never run a wildcard deletion from an unverified current directory.
 
-`-t, --title`
-    `use title in file name (default) `
+## Common problems
 
-`-w, --no-overwrites`
-    `do not overwrite files`
+**Only one item downloads:** confirm `--yes-playlist` and that the supplied URL is the playlist URL.
 
-`-v, --verbose`
-    `print various debugging information`
+**Bulk Encode sees no files:** check the path from the Encoder's environment. A host path is not automatically visible inside Docker.
 
-### Deleting Downloaded files
+**Items repeat:** keep `downloaded.txt` with the task until the import is complete.
 
-Make sure you are in the "/playList" dir and type
-
-`sudo rm *`
+**Extractor/signature error:** update yt-dlp using the same installation method and see [URL extraction errors](youtube-dl-failed-to-extract-signature).

@@ -1,135 +1,172 @@
-# Updating AVideo: Streamer and Encoder
+# Update AVideo Safely
 
-To maintain optimal performance and security, it is crucial to keep the Streamer and Encoder components of AVideo up-to-date. Here are detailed instructions for updating your AVideo installation using the most reliable methods.
+An AVideo update may include application files, database changes, dependencies, and plugin updates. Plan a maintenance window for production sites.
 
-## 1. Using Git Pull (Recommended)
+> Do not use `git reset --hard`, delete local changes, or overwrite the live directory unless you have confirmed exactly what will be lost and have a tested backup.
 
-### Why Git Pull is the Best Method
+## Before the update
 
-- **Safety and Consistency**: Git pull ensures that your local files are synchronized with the latest version from the repository, avoiding conflicts that often arise with manual file transfers.
-- **Efficiency**: Updates through Git are handled automatically, reducing the likelihood of errors and saving time.
-- **Transparency**: Git provides clear records of changes, allowing easy tracking and management of updates.
+1. Read the release/update notes relevant to your current version.
+2. Back up the database, `videos/configuration.php`, media, and custom or paid plugins/themes.
+3. Copy the backup away from the live server.
+4. Record the current commit/version and PHP version.
+5. Confirm there is enough free disk space.
+6. Pause or account for active uploads, encoding jobs, live streams, and scheduled tasks.
 
-### How to Update Using Git
+Your path may differ. Confirm it from `systemRootPath` in `videos/configuration.php`.
 
-#### Update the Streamer
-To update the Streamer, navigate to its directory and execute the following commands:
-```bash
-cd /var/www/html/AVideo/
-sudo git pull
-```
+## Check and update with one paste
 
-#### Update the Encoder
-For the Encoder, use the same approach:
-```bash
-cd /var/www/html/AVideo/Encoder
-sudo git pull
-```
-
-#### Resolving Update Conflicts
-If you encounter errors during the `git pull`, you can reset your local copy to match the repository exactly:
-```bash
-sudo git fetch --all
-sudo git reset --hard origin/master
-```
-
-### Resolving Specific Git Conflict: WebRTC2RTMP Permission Issue
-
-If you encounter an issue like the one below:
-```
-root@ns5146:/var/www/html/AVideo# git pull
-remote: Enumerating objects: 144, done.
-remote: Counting objects: 100% (16/16), done.
-remote: Compressing objects: 100% (13/13), done.
-remote: Total 144 (delta 3), reused 3 (delta 3), pack-reused 128 (from 3)
-Receiving objects: 100% (144/144), 39.15 MiB | 38.00 MiB/s, done.
-Resolving deltas: 100% (80/80), completed with 1 local object.
-From https://github.com/WWBN/AVideo
-   fb70c2730d..6d0daad7b2  master     -> origin/master
-Updating fb70c2730d..6d0daad7b2
-error: Your local changes to the following files would be overwritten by merge:
-        plugin/WebRTC/WebRTC2RTMP
-Please commit your changes or stash them before you merge.
-Aborting
-```
-
-The issue occurs because the `WebRTC2RTMP` file has changed permissions or has been modified locally. Resolve it as follows:
+After making and copying the backup, paste this block. It updates a clean installation. If it finds a changed or new file, it saves a report and patch next to the AVideo directory, then stops without pulling.
 
 ```bash
-cd /var/www/html/AVideo/plugin/WebRTC
-pkill WebRTC2RTMP
-sudo git fetch --all
-sudo git reset --hard origin/master
-chmod +x WebRTC2RTMP
-./WebRTC2RTMP
+bash <<'AVIDEO_UPDATE'
+set -euo pipefail
+cd /var/www/html/AVideo
+STAMP="$(date +%Y%m%d-%H%M%S)"
+STATUS_FILE="../avideo-local-status-${STAMP}.txt"
+PATCH_FILE="../avideo-local-changes-${STAMP}.patch"
+
+git status --short | tee "$STATUS_FILE"
+if [[ -s "$STATUS_FILE" ]]; then
+  git diff > "$PATCH_FILE"
+  echo "Update stopped: local changes were found."
+  echo "Review $STATUS_FILE and $PATCH_FILE, and copy any untracked custom files separately."
+  exit 2
+fi
+
+git pull --ff-only
+git status --short
+echo "Files updated. Now open the AVideo administration update page and run the offered database updates."
+AVIDEO_UPDATE
 ```
 
-#### Explanation of Commands:
-1. **`cd /var/www/html/AVideo/plugin/WebRTC`**:
-   - Navigates to the `WebRTC` plugin directory where the `WebRTC2RTMP` file is located.
+`--ff-only` stops instead of creating an unexpected merge. If it fails, read the message and resolve the branch or local-change problem before continuing.
 
-2. **`pkill WebRTC2RTMP`**:
-   - Terminates any running instance of `WebRTC2RTMP` to ensure it is not in use during the update process.
+Local changes may be custom code, emergency fixes, permissions represented as Git changes, or an incomplete previous update. Do not discard them merely to make an update continue. The patch does not include untracked files; copy those separately before deciding what to do.
 
-3. **`sudo git fetch --all`**:
-   - Retrieves the latest changes from the remote repository without altering local files yet.
+### WebRTC2RTMP permission-only conflict
 
-4. **`sudo git reset --hard origin/master`**:
-   - Resets the local files to exactly match the remote repository, discarding any local changes, including the permission changes.
+An older version of this guide used `git reset --hard` after a conflict involving `plugin/WebRTC/WebRTC2RTMP`. That could erase unrelated local changes. First determine whether Git sees only an executable-permission difference or actual file-content changes:
 
-5. **`chmod +x WebRTC2RTMP`**:
-   - Ensures that the `WebRTC2RTMP` file has execute permissions, which might be required after the reset.
-
-6. **`./WebRTC2RTMP`**:
-   - Runs the `WebRTC2RTMP` script to verify it works correctly after the update.
-
-### Important: Update the Database
-Don’t forget to update the database after updating the software. Go to **AVideo menu -> Update version** and run the script update for each version sequentially.
-
-## 2. Manual Download and Upload (Not Recommended)
-
-While it is possible to manually download and upload files to update AVideo, this method is **not recommended** due to several potential issues:
-
-- **Risk of Errors**: Manual updates are prone to mistakes such as incorrectly copying files, which can disrupt your system.
-- **Time Consuming**: This process requires more time and effort compared to automated methods.
-- **Potential Conflicts**: Manually replacing files can lead to conflicts and inconsistencies, especially if some files are missed or improperly overwritten.
-
-If you must update manually, ensure you handle files carefully and backup your current installation before proceeding:
-
-1. **Download**: Obtain the latest version from GitHub:
-   [Download AVideo](https://github.com/WWBN/AVideo/archive/master.zip)
-2. **Upload**: Use an FTP or SSH method to upload and replace files on your server.
-
-## 3. Update Plugins
-
-Regularly check and update any plugins you are using with AVideo.
-
-### Check for Plugin Updates
-Access the plugin management section within AVideo to see if updates are necessary:
-- Download the latest versions from the [AVideo Marketplace](https://streamphp.com/marketplace/).
-- Follow the instructions to install or update the plugins.
-
-### Run Plugin Tables
-Always execute the install tables for plugins, even for those not currently active, to ensure compatibility and readiness.
-
-## Rollback Options
-
-If an update causes issues, consider these rollback options:
-
-### Option 1: Adjust the Database Version
-Directly modify the version in your database to allow re-running update scripts:
 ```bash
-mysql -u root -p youPHPTube
-UPDATE configurations SET version = '6.5' WHERE id = 1;
+cd /var/www/html/AVideo && \
+git status --short -- plugin/WebRTC/WebRTC2RTMP && \
+git diff --summary -- plugin/WebRTC/WebRTC2RTMP && \
+git diff -- plugin/WebRTC/WebRTC2RTMP
 ```
 
-### Option 2: Manually Run Update Scripts
-Navigate to the update directory and execute the required SQL script:
+| Result | Safe next decision |
+| --- | --- |
+| Only `old mode` / `new mode` appears and the content diff is empty | Record the required executable mode, consider `git config core.fileMode false` for that checkout, then rerun the normal `--ff-only` update and verify the executable afterward |
+| Text/binary content also changed | Preserve the file and determine whether it is a local customization or damaged/outdated binary before replacing it |
+| A WebRTC process is running | Stop/restart it through its actual service manager during the maintenance window, not with a broad process-kill command |
+
+After updating, confirm the installed WebRTC documentation's required owner and execute permission, then test a real WebRTC connection. Do not apply recursive `chmod 777` permissions.
+
+Do not assume the Encoder is inside `/var/www/html/AVideo/Encoder`. Many installations use a separate `/var/www/html/AVideo-Encoder` directory or another server. Update it in its actual installation directory using its own documentation and backup.
+
+### Update a clean Encoder checkout with one paste
+
+Run this on the Encoder server after backing up its configuration and custom files. The block asks for the real directory and stops if Git finds local or untracked changes.
+
 ```bash
-cd /var/www/html/AVideo/updatedb/
-mysql -u root -p youPHPTube < updateDb.v6.5.sql
+bash <<'AVIDEO_ENCODER_UPDATE'
+set -euo pipefail
+read -r -p "Encoder directory [/var/www/html/AVideo-Encoder]: " ENCODER_DIR
+ENCODER_DIR="${ENCODER_DIR:-/var/www/html/AVideo-Encoder}"
+cd -- "$ENCODER_DIR"
+STAMP="$(date +%Y%m%d-%H%M%S)"
+STATUS_FILE="../encoder-local-status-${STAMP}.txt"
+PATCH_FILE="../encoder-local-changes-${STAMP}.patch"
+git status --short | tee "$STATUS_FILE"
+if [[ -s "$STATUS_FILE" ]]; then
+  git diff > "$PATCH_FILE"
+  echo "Update stopped: review $STATUS_FILE and $PATCH_FILE. Copy untracked files separately."
+  exit 2
+fi
+git pull --ff-only
+git status --short
+echo "Encoder files updated. Test one short encoding job before reopening uploads."
+AVIDEO_ENCODER_UPDATE
 ```
 
-## Conclusion
+If the Encoder is on another server, updating the Streamer does not update it automatically. Keep compatible Streamer and Encoder versions and test the complete upload/return path.
 
-For maintaining your AVideo installation, using Git for updates is highly recommended over manual methods to ensure a stable, secure, and efficient update process. Always keep your database updated following software updates and manage plugins carefully to maintain system integrity and functionality.
+## Run application and database updates
+
+After updating files:
+
+1. Open the AVideo administration update/version page.
+2. Run the offered database updates in the order shown.
+3. Do not manually change the database version to force a script to run.
+4. Review plugin updates and run plugin table/install updates only as instructed for those plugins.
+5. Clear AVideo cache.
+
+Manually importing an old SQL update file or editing the configuration version can apply changes twice or leave the schema inconsistent.
+
+### Update plugins without losing settings
+
+| Step | What to do |
+| --- | --- |
+| 1. Inventory | Record enabled plugins, versions, licenses, and business-critical settings |
+| 2. Compatibility | Confirm the plugin release supports the new AVideo/PHP version and required dependencies |
+| 3. Back up | Include paid/custom plugin files, database, and configuration; keep the copy off-server |
+| 4. Install/update | Use the trusted package or supported update method for that plugin |
+| 5. Database action | Run **Plugin Tables**, **Install**, or migration only when the plugin instructions request it |
+| 6. Test | Use a normal account to test the feature, payment, storage, notification, or other complete workflow |
+
+Do not reset a plugin merely because its version changed. Reset can remove configuration or plugin data. See [Install a Plugin](How-To-Install-a-new-Plugin), [Reset a Plugin](How-to-Reset-an-AVideo-Plugin), and the [Plugin Documentation Index](Plugin-Documentation-Index).
+
+## Test before ending maintenance
+
+Test at least:
+
+- Public home page and administrator login
+- Normal-user login and permissions
+- Playback of MP4/HLS content used by the site
+- A short upload through the Encoder
+- Live streaming, if used
+- Email/password recovery
+- Scheduled tasks
+- Payment, subscription, ads, storage, and other business-critical plugins
+
+Check logs during these tests. A page loading successfully does not prove background jobs or permissions work.
+
+## If the update fails
+
+1. Preserve the exact error and relevant logs.
+2. Do not continue applying random older SQL scripts.
+3. Put the site in maintenance mode if users could create inconsistent data.
+4. Restore the matching application files and database from the same pre-update backup.
+5. Investigate the failure in a separate copy when possible.
+
+A reliable rollback restores code, database, configuration, and compatible plugins together. Rolling back only the PHP files after a database migration may not be safe.
+
+## Common questions
+
+### Can I update directly through several old releases at once?
+
+Do not assume so. Read the release and migration instructions for the versions between your installation and the target. Very old PHP, database, plugin, or Encoder versions may require an intermediate migration or professional review.
+
+### Why did `git pull --ff-only` stop?
+
+The checkout has local changes, untracked files, a different branch/history, or commits that Git cannot fast-forward. Preserve the report and custom files, identify why they exist, and reconcile them deliberately instead of discarding them.
+
+### Can I update only the files and skip the database page?
+
+Not when the release includes database updates. Files and schema must match. Open the supported update/version page and run only the offered migrations in order.
+
+### Can I change the database version number to make an error disappear?
+
+No. That can tell AVideo that a migration ran when the schema never changed. Preserve the error and restore the matching backup if the migration cannot be completed safely.
+
+### Why did WebRTC or another executable stop working after an update?
+
+First confirm that the required file still exists and compare its documented owner/execute permissions with the pre-update record. Do not solve it with broad recursive permissions such as `chmod 777`; apply only the exact permission required by that component.
+
+### When is the update finished?
+
+Only after the code, database, Encoder, and used plugins are compatible and the test list above passes. A green home page alone is not enough.
+
+See [Back Up and Restore AVideo](How-to-make-a-backup) and [How to Find Errors](How-to-find-errors-on-AVideo-Platform).

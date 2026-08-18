@@ -37,3 +37,11 @@ In the plugin settings, enter the following details:
 ![image](https://user-images.githubusercontent.com/18009293/104765009-faae8280-5746-11eb-9839-0803b78922e3.png)
 
 After entering your credentials save your settings at the bottom of the page, then test the Backblaze settings
+
+## Common questions
+
+**Why does the connection test fail?** Check endpoint/region, bucket name, application-key ID/secret, bucket restriction, and server clock.
+
+**Why did upload work but playback fail?** Check public versus signed access, endpoint HTTPS/CORS, file availability, and seeking/range support.
+
+**Can I move the full library immediately?** Test MP4, HLS compatibility, privacy, deletion, and backup with a small batch first.

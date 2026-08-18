@@ -1,30 +1,30 @@
-With this plugin, you can add questions at specific times during video playback.
+# InteractiveVideo plugin
 
-## Plugin Description
+InteractiveVideo displays a question at a chosen point during video playback. Answers can be marked correct/incorrect and can optionally send the viewer to another video.
 
-The "InteractiveVideo" plugin empowers content creators to enhance their videos by seamlessly integrating interactive questions at specific moments. Engage your audience, test their knowledge, and provide a dynamic learning experience. With the ability to add questions, mark correct answers, display responses, and even redirect viewers based on their selections, this plugin takes video engagement to the next level. 
+## Add a question in the UI
 
-## Instructions for Adding Questions to Videos
+1. Open **Video Manager**.
+2. Find a video you can edit and select **Add Question**.
 
-1. Go to the "Videos Manager" menu located in the top left sandwich menu.
-2. On the right side of each video, you will find a group of buttons. Look for the button labeled "[?] Add Question."
+![Add Question button](https://github.com/WWBN/AVideo/assets/18009293/59517d7e-580b-4666-abc7-5e17e75aae2a)
 
-![image](https://github.com/WWBN/AVideo/assets/18009293/59517d7e-580b-4666-abc7-5e17e75aae2a)
+3. Create the question before creating its answers.
+4. Set **Show in Seconds** to the playback time where it should appear.
+5. Add the possible answers and mark the correct answer when applicable.
+6. Optionally assign a **Video Destination** to an answer.
+7. Save and test the complete video as a normal viewer.
 
-### Adding Questions:
+| `Show in Seconds` | Result |
+| ---: | --- |
+| `0` | Shows at the beginning |
+| Positive number | Shows at that playback time |
+| `-1` | Shows at the end |
 
-- If `Show in Seconds` is set to 0, the question will appear at the beginning of the video.
-- If `Show in Seconds` is set to -1, the question will appear at the end of the video.
+## Common questions
 
-Before adding an answer, you need to create a question. Click on the "Edit Question" button on the left side, and it will display all answers for that question on the right side.
+**Why is Add Question missing?** Confirm the plugin is enabled and the account can edit that video.
 
-### Answer Options:
+**What happens without a destination video?** The current video continues after the answer workflow.
 
-- Each answer can be marked as correct or incorrect. 
-- Once the user submits an answer, the response will be shown. The correct answer will be indicated with a check mark and a success color. If the user selects an incorrect answer, it will be highlighted with a danger color and a cross icon.
-
-### Video Destinations:
-
-- Each answer can have one assigned "Video Destination." 
-- If a video is set as the destination, clicking on that answer will redirect the user to the assigned video.
-- If no video is set for an answer, the current video will continue playing.
+**Does marking an answer correct create a course grade?** The plugin displays answer feedback. Verify separately whether the installed version/integrations persist the reporting required by your course.

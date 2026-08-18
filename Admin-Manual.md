@@ -1,389 +1,375 @@
 # AVideo Administration Manual
 
-This guide will help you manage your AVideo platform as an administrator. No technical experience is required - just follow the step-by-step instructions.
+This guide covers day-to-day administration through the AVideo interface. Server installation, Linux commands, database work, and web-server configuration are separate advanced tasks.
 
----
+Menu names can vary by theme, screen size, AVideo version, permissions, and enabled plugins.
 
-## Table of Contents
+## Administrator responsibilities
 
-1. [Accessing the Admin Panel](#1-accessing-the-admin-panel)
-2. [Dashboard Overview](#2-dashboard-overview)
-3. [User Management](#3-user-management)
-4. [Video Management](#4-video-management)
-5. [Plugin Management](#5-plugin-management)
-6. [Site Settings](#6-site-settings)
-7. [Encoder Configuration](#7-encoder-configuration)
-8. [Common Admin Tasks](#8-common-admin-tasks)
+An administrator can affect users, content, privacy, plugins, payments, storage, and site availability. Use a separate normal user account for testing what visitors see, and do not share an administrator account between people.
 
----
+Before major changes:
 
-## 1. Accessing the Admin Panel
+1. Record the current setting.
+2. Make a current backup when data or availability is at risk.
+3. Change one thing at a time.
+4. Test while signed out or as a normal user.
+5. Check logs if the expected result does not occur.
 
-### How to Login as Administrator
+## Access the administration area
 
-1. Go to your AVideo website
-2. Click **"Login"** in the top right corner
-3. Enter your admin credentials:
-   - **Username:** `admin` (default)
-   - **Password:** The password you set during installation
-4. Click **"Sign In"**
+1. Sign in with an administrator account.
+2. Open the profile/user menu.
+3. Select **Admin**, **Administration**, or the gear icon.
 
-### Identifying Admin Access
+If the administration entry is missing, verify the account's admin status with another administrator. A successful login alone does not grant admin access.
 
-Once logged in as an administrator, you'll see additional menu items that regular users don't have access to. Look for the **gear icon** or **"Admin"** menu in the top navigation bar.
+The administration design changes between versions, but the left side normally groups settings, content, design, monetization, and other tools.
 
-![Admin Menu items](https://platform.avideo.com/website/assets/151/images/admin_1.JPG)
+![Example of the AVideo administration settings](https://user-images.githubusercontent.com/12404245/112874803-9aaa5580-9080-11eb-8d50-c60a13340dad.jpg)
 
-> **Tip:** If you forgot your admin password, see [Reset a Password](https://github.com/WWBN/AVideo/wiki/Reset-a-Password).
+![Admin menu items](https://platform.avideo.com/website/assets/151/images/admin_1.JPG)
 
----
+![Make a user an administrator](https://platform.avideo.com/website/assets/151/images/admin_2.JPG)
 
-## 2. Dashboard Overview
+### What you normally find in the admin area
 
-After logging in as admin, you'll have access to these main sections:
+| Area | What it is for |
+| --- | --- |
+| Dashboard | A quick view of users, videos, recent activity, and server information made available by the current version/plugins |
+| Users | Create accounts, change status, and assign permissions |
+| Videos | Search, approve, edit, restrict, deactivate, or delete videos |
+| Plugins | Add and configure optional business and technical features |
+| Configuration/Site Settings | Change the site identity and general behavior |
+| Encoder | Check the connection used to process uploaded videos |
+| Update Version | Apply supported database/code updates after a backup |
 
-### Admin Menu Items
+Dashboard totals are useful for orientation, but they are not a replacement for monitoring. A growing site should also monitor disk space, failed encoding jobs, email delivery, backups, and live-stream health.
 
-| Menu Item | What It Does |
-|-----------|--------------|
-| **Dashboard** | Overview of your site statistics |
-| **Videos** | Manage all videos on your platform |
-| **Users** | Add, edit, or remove user accounts |
-| **Plugins** | Enable/disable features and extensions |
-| **Site Settings** | Change logo, title, and basic settings |
-| **Encoder** | Configure video encoding settings |
-| **Update Version** | Check for and apply AVideo updates |
+## First configuration
 
-### Quick Statistics
+Review these items before inviting users:
 
-The dashboard shows you:
-- Total number of videos
-- Total number of users
-- Recent uploads
-- Server status
+| Area | Simple check |
+| --- | --- |
+| Address and identity | The HTTPS address, website title, logo, language, and time zone are correct |
+| Email | A real test message reaches an inbox |
+| Users | Registration, upload, live-stream, and administrator permissions match your plan |
+| Videos | Default status, categories, playback, and Encoder connection work |
+| Growth | Storage has free-space monitoring; consider [CDN Storage](CDN-Storage) when you prefer managed capacity |
+| Reliability | Backups are stored away from the live server and a restore plan exists |
+| Automation | Scheduled tasks required by enabled plugins run successfully |
 
----
+Follow the [Quick Start Guide](Quick-Start-Guide) for the initial walkthrough.
 
-## 3. User Management
+## Manage users
 
-### Viewing All Users
+Open the user-management page to search, create, edit, enable/disable, or remove users according to your permissions.
 
-1. Click **"Users"** in the admin menu
-2. You'll see a list of all registered users
+### Common user actions
 
-![Make an user admin](https://platform.avideo.com/website/assets/151/images/admin_2.JPG)
+| Task | Simple path |
+| --- | --- |
+| Add an account | **Admin** > **Users** > **Add New User**; enter username, email, password, and the minimum required permissions; then save |
+| Edit an account | Find the user, select the pencil/**Edit** control, make the change, and save |
+| Temporarily block access | Edit the user and set the account to inactive when available |
+| Reset a forgotten password | Use the normal password-reset process; do not ask the user for the old password |
+| Make an administrator | Edit the user, enable **Is Admin** only for a fully trusted operator, and save |
+| Give limited admin tasks | Add the user to a group managed by the Permissions plugin |
 
-### Adding a New User
+An account can be active without having upload or live-stream permission. Check the individual account, its user groups, and permission plugins when a menu is missing for only one user.
 
-1. Go to **Users** → **Add New User**
-2. Fill in the required fields:
-   - Username
-   - Email
-   - Password
-3. Select the user's role (User, Admin, etc.)
-4. Click **"Save"**
+### Before granting permissions
 
-### Editing a User
+Use the least privilege needed. Do not grant full administrator access merely so someone can moderate content or perform one operational task. Review [Users Permissions](Users-Permissions) and the [Permissions Plugin](Permissions-Plugin).
 
-1. Go to **Users**
-2. Find the user you want to edit
-3. Click the **pencil icon** (Edit) next to their name
-4. Make your changes
-5. Click **"Save"**
+The Permissions plugin can create a role with only the administrator tasks that person needs.
 
-### Changing User Permissions
+![Choose administrator permissions for a user group](https://user-images.githubusercontent.com/18009293/97605015-e7fc9b00-19ec-11eb-8340-bd4a3caf0429.png)
 
-You can change what a user can do on your site:
+### User cannot sign in
 
-1. Go to **Users**
-2. Click **Edit** on the user
-3. Find the **"User Group"** or **"Status"** dropdown
-4. Select the appropriate level:
-   - **User** - Can watch and upload videos
-   - **Admin** - Full access to admin panel
-   - **Moderator** - Can approve/reject videos
+Check:
 
-[Screenshot: User Edit Screen with Permissions Highlighted]
+- Correct username/email for this site
+- Account is active
+- Email verification or approval requirement
+- Login plugin requirements such as LDAP, social login, OTP, or PGP
+- Whether password recovery email works
+- Relevant login-time error in the logs
 
-### Making Someone an Administrator
+Never ask a user to send their password. Use a reset workflow.
 
-1. Go to **Users**
-2. Find the user
-3. Click **Edit**
-4. Change **"Is Admin"** to **Yes**
-5. Click **"Save"**
+See [Reset a Password](Reset-a-Password) for e-mail recovery and the server-side emergency method.
 
-> ⚠️ **Warning:** Only give admin access to people you trust completely.
+### Deleting a user
 
-### Deleting a User
+Before deletion, determine what happens to the user's videos, channel, comments, subscriptions, wallet/payment records, and affiliations. Deactivation is safer when records must be retained. Test the process on a non-production account if plugin behavior is uncertain.
 
-1. Go to **Users**
-2. Find the user
-3. Click the **trash icon** (Delete)
-4. Confirm the deletion
+### Common permission questions
 
-For more details, see [Users Permissions](https://github.com/WWBN/AVideo/wiki/Users-Permissions).
+**Can a moderator approve videos without becoming a full administrator?** Use a limited role or user group through the [Permissions Plugin](Permissions-Plugin) when supported by that task.
 
----
+**Why can an administrator see a page that another staff member cannot?** The page may require full admin status, a plugin-specific permission, or membership in a particular user group. Compare those three items.
 
-## 4. Video Management
+## Manage videos
 
-### Viewing All Videos
+The video manager is the main place to search and edit content, inspect status, correct metadata, change access, and identify missing files.
 
-1. Click **"Videos"** in the admin menu
-2. You'll see a list of all videos with their status
+### What common statuses mean
 
-[Screenshot: Video List in Admin Panel]
+| Status or condition | Meaning | What the administrator should check |
+| --- | --- | --- |
+| Active/Public | Intended for normal viewing | Category, release time, and optional access rules still apply |
+| Inactive | Hidden from normal public playback | Confirm whether the owner or moderator changed it intentionally |
+| Unlisted | Normally available through its direct link | Do not describe it to users as private |
+| Encoding/Processing | The Encoder has not finished | Queue, Encoder log, free space, and output profile |
+| Pending | Waiting for approval when moderation is enabled | Preview it, then use the available approve/reject action |
+| Broken/Missing files | One or more expected media files are absent | Storage, transfer, migration, and Encoder history |
 
-### Video Statuses
+### Approve or correct a video
 
-| Status | Meaning |
-|--------|---------|
-| **Active** | Video is visible to everyone |
-| **Inactive** | Video is hidden from view |
-| **Encoding** | Video is being processed |
-| **Unlisted** | Only accessible with direct link |
+1. Open **Admin** > **Videos** and find the video.
+2. Preview it when review is required.
+3. Select **Edit** to correct title, description, category, tags, thumbnail, release time, or access.
+4. Select **Approve**, **Active**, or the equivalent control only after the content and files are ready.
+5. Save, then test its direct URL as a normal viewer.
 
-### Approving Videos
+### A video is not visible
 
-If you require video approval before publishing:
+Review, in this order:
 
-1. Go to **Videos**
-2. Find videos with **"Pending"** status
-3. Click to preview the video
-4. Click **"Approve"** or **"Reject"**
+1. Encoding/job status
+2. Video status and broken/missing-files indicator
+3. Release date/time and server time zone
+4. User-group or login restrictions
+5. Category restrictions
+6. Video password or paid-access plugins
+7. Whether the viewer is testing a direct link or only the home page
 
-### Editing Video Information
+See [Video Statuses](Video-Statuses) and [Video Privacy](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup).
 
-1. Go to **Videos**
-2. Find the video
-3. Click **Edit**
-4. You can change:
-   - Title
-   - Description
-   - Category
-   - Tags
-   - Thumbnail
-   - Privacy settings
-5. Click **"Save"**
+### Editing and deleting
 
-### Deleting a Video
+Metadata edits normally do not re-encode media. Deletion may remove files permanently and may also affect playlists, reports, or external storage. Use inactive status when temporary removal is enough, and back up important media before destructive actions.
 
-1. Go to **Videos**
-2. Find the video
-3. Click the **trash icon**
-4. Confirm deletion
+### Broken/missing files
 
-> **Note:** Deleted videos cannot be recovered. Consider setting to "Inactive" instead.
+Do not change the status just to hide the warning. Confirm which expected file is absent and whether storage, encoding, migration, or manual deletion caused it. See [Broken/Missing Files](Understanding-the-Broken-Missing-Files-Status).
 
----
+## Manage plugins
 
-## 5. Plugin Management
+Plugins add features and may add database tables, scheduled jobs, external services, permissions, or paid licenses.
 
-Plugins add extra features to your AVideo platform.
+### Safe plugin workflow
 
-### Accessing Plugin Manager
+1. Read the plugin page and prerequisites.
+2. Back up before installing or resetting a plugin that stores data.
+3. Install/update from the trusted source.
+4. Run the plugin's table/install action when instructed.
+5. Enable it.
+6. Configure required values.
+7. Test with an ordinary user.
+8. Check scheduled tasks and logs.
 
-1. Click **"Plugins"** in the admin menu
-2. You'll see a list of all available plugins
+Do not enable every plugin. If a feature fails, identify its dependency before resetting it. Reset can erase configuration and may affect plugin data.
 
-[Screenshot: Plugin Manager]
+See the [Plugin Documentation Index](Plugin-Documentation-Index), [Install a Plugin](How-To-Install-a-new-Plugin), and [Reset a Plugin](How-to-Reset-an-AVideo-Plugin).
 
-### Enabling a Plugin
+### Plugin actions at a glance
 
-1. Go to **Plugins**
-2. Find the plugin you want to enable
-3. Click the **toggle switch** or **"Enable"** button
-4. The plugin is now active
+| Action | What it does | Important detail |
+| --- | --- | --- |
+| Install | Adds the plugin files | It may also need a license, database tables, or another plugin |
+| Enable | Turns the feature on | Enabling is not the same as completing configuration |
+| Configure | Saves the feature's options and credentials | Test with a normal user after saving |
+| Disable | Stops the plugin from providing its feature | Data and settings normally remain, but confirm on the plugin page |
+| Reset | Recreates or clears plugin state | It can erase configuration or data; back up first |
 
-### Disabling a Plugin
+### Useful plugin combinations
 
-1. Go to **Plugins**
-2. Find the active plugin
-3. Click the **toggle switch** or **"Disable"** button
+| Goal | Plugins/services to consider | Business advantage |
+| --- | --- | --- |
+| Faster delivery to a large audience | [CDN](CDN-Plugin) | Adds edge delivery so one origin server does not handle every media request |
+| More video space | [CDN Storage](CDN-Storage) | Adds managed remote storage and optional regional replication |
+| Live events | [Live](Live-Plugin), [Rebroadcaster](Rebroadcaster-Plugin), and [Record Live Stream](Record-Live-Stream) | Broadcast, distribute, and reuse live content |
+| Branded design | [Customize](Customize-Plugin), [CustomizeAdvanced](CustomizeAdvanced-Plugin), and [Layout](Layout-Plugin) | Makes the service look like your own product |
+| Notifications | [Notifications](Notifications-Plugin), [User Notifications](UserNotifications-Plugin), and [Notification Integrations](Notification-Integration-Plugins) | Brings viewers back when new content or events are available |
+| Monetization | See [How to Make Money](How-To-Make-Money-on-AVideo-Platform) | Combines advertising, subscriptions, pay-per-view, promotion, and payment options |
 
-### Configuring a Plugin
+## Encoder administration
 
-1. Go to **Plugins**
-2. Find the plugin
-3. Click **"Settings"** or the **gear icon**
-4. Adjust the settings as needed
-5. Click **"Save"**
+The Encoder is separate from the main website even when both run on one server.
 
-### Essential Plugins for Most Sites
+For a healthy workflow:
 
-| Plugin | Purpose |
-|--------|---------|
-| **Gallery** | Controls homepage layout |
-| **CustomizeAdvanced** | Advanced customization options |
-| **Cache** | Improves site speed |
-| **Live** | Enables live streaming |
+- The Encoder can reach the public AVideo URL over HTTPS.
+- AVideo accepts the Encoder credentials/token.
+- Both systems have free disk space.
+- FFmpeg and required tools are available to the Encoder.
+- Output profiles match the desired resolutions/formats.
+- Server time is reasonably synchronized.
 
-For plugin installation, see [How To Install a new Plugin](https://github.com/WWBN/AVideo/wiki/How-To-Install-a-new-Plugin).
+When an upload fails, decide whether it failed in browser upload, Encoder queue, FFmpeg processing, or transfer back to AVideo. Each stage has a different log.
 
----
+See [About Video Upload](About-Video-Upload) and [Encoder Connection Error](Encoder-Error-We-could-not-found-your-streamer-site!).
 
-## 6. Site Settings
+### Test the complete upload path
 
-### Accessing Site Configuration
+1. Sign in as a normal user with upload permission.
+2. Upload a short video through the recommended **Encode video and audio** option.
+3. Confirm that it appears in the Encoder queue.
+4. Wait for the job to finish and return to AVideo.
+5. Confirm that a thumbnail appears and the video plays while signed out if it is public.
 
-1. Click **"Site Settings"** or **"Configuration"** in admin menu
-2. You'll see all basic site options
+| Where it stops | Most likely area to inspect |
+| --- | --- |
+| Browser never finishes sending the file | Browser network, upload limit, proxy, or PHP request size/time |
+| Job never enters the queue | AVideo-to-Encoder URL, credentials, HTTPS/DNS, or firewall |
+| Job enters the queue but fails | Encoder log, FFmpeg, source file, free disk, or output profile |
+| Encoding finishes but AVideo receives nothing | Encoder-to-AVideo HTTPS, credentials, permissions, or storage destination |
+| Video returns but does not play | Generated files, codec/playlist, web server, storage, CDN, or browser request error |
 
-[Screenshot: Site Settings Page]
+## Live-stream administration
 
-### Changing Your Site Name
+Enabling the Live plugin does not install or configure an RTMP server. Verify the live server separately, protect stream keys, monitor `/HLS` or equivalent temporary storage, and test with a normal viewer over HTTPS.
 
-1. Go to **Site Settings**
-2. Find **"Website Title"**
-3. Enter your new site name
-4. Click **"Save"**
+For incidents, distinguish:
 
-### Changing Your Logo
+- Broadcaster cannot connect
+- Server receives the stream but creates no output
+- AVideo does not show the live event
+- Player cannot request the HLS playlist/segments
+- Playback works locally but not through firewall/CDN/HTTPS
 
-1. Go to **Site Settings** or **Customize Plugin**
-2. Find **"Logo"** section
-3. Click **"Upload"** or **"Choose File"**
-4. Select your logo image
-5. Click **"Save"**
+See [Live Plugin](Live-Plugin) and [Live Troubleshooting](What-to-do-if-your-live-does-not-play).
 
-> **Tip:** Recommended logo size is 200x50 pixels (PNG with transparent background).
+## Email and scheduled tasks
 
-### Changing Site Colors
+Password resets and many notifications need working SMTP. Some notifications, cleanup, releases, and plugin actions also need Scheduler/cron execution.
 
-1. Go to **Plugins** → **CustomizeAdvanced**
-2. Find the color settings
-3. Choose your primary and secondary colors
-4. Click **"Save"**
+After saving email settings, send a real test and check delivery. After configuring Scheduler, confirm its last-run or log activity; creating a cron line does not prove it executes successfully.
 
-### Changing the Homepage Layout
+See [Email Setup](Setting-up-AVideo-Platform-to-send-emails), [Notification Guide](Email-&-Push-Notification-Guide), and [Scheduler Plugin](Scheduler-Plugin).
 
-1. Go to **Plugins** → **Gallery**
-2. Select your preferred layout style
-3. Configure the number of videos to display
-4. Click **"Save"**
+## Cache and design changes
 
-See also: [Homepage Layout Options](https://github.com/WWBN/AVideo/wiki/Homepage-Layout-Options)
+When a setting appears unchanged:
 
----
+1. Save and confirm there was no error.
+2. Clear AVideo/plugin cache from the interface.
+3. Reload without browser cache.
+4. Test in a private window.
+5. Check whether a theme or custom CSS/JavaScript overrides it.
 
-## 7. Encoder Configuration
+Avoid manually deleting broad directories. Use the application's clear-cache control unless a troubleshooting guide identifies an exact cache path.
 
-The encoder converts uploaded videos to web-friendly formats.
+### Change the visible site identity
 
-### What is the Encoder?
+| Change | Where to start | Check after saving |
+| --- | --- | --- |
+| Website name/title | **Configuration** or **Site Settings** | Browser title, header, emails, and mobile view |
+| Logo and favicon | **Customize** or the site's design settings | Light/dark backgrounds and small screens |
+| Colors and custom CSS | [Customize](Customize-Plugin) or [CustomizeAdvanced](CustomizeAdvanced-Plugin) | Login page, player page, menus, and accessibility/contrast |
+| Home-page arrangement | [Layout](Layout-Plugin), Gallery, or the active theme | Signed-out home page and mobile layout |
+| Netflix-style presentation | [Netflix Clone Page](Configure-a-Netflix-Clone-Page) | Categories, images, and navigation on television/mobile screens |
 
-- The **Streamer** is your main AVideo website
-- The **Encoder** converts videos to playable formats
-- They need to communicate with each other
+The original guide used `200 x 50` pixels as a simple starting point for a horizontal logo. The active theme may show a different preferred size, so use the dimensions displayed in your own settings when available.
 
-### Connecting Encoder to Streamer
+## Updates
 
-1. Go to your **Encoder** site (usually `/AVideo-Encoder/`)
-2. Login as admin
-3. Find **"Streamer URL"** setting
-4. Enter your main site URL (e.g., `https://yoursite.com/`)
-5. Save the settings
+Never update without a current database and file backup. Check for local source changes before Git operations, update the database through the supported administration workflow, then test core and business-critical features.
 
-[Screenshot: Encoder Configuration Panel]
+Do not use `git reset --hard` as a generic fix for update conflicts. See [Update AVideo Safely](How-to-Update-your-AVideo-Platform).
 
-### Testing the Connection
+## Backups
 
-1. Upload a test video on your main site
-2. Check if it appears in the encoder queue
-3. Wait for encoding to complete
-4. Verify the video plays on your site
+A complete recovery plan includes the database, `videos/configuration.php`, media wherever it is stored, custom/paid plugins and themes, and relevant server/Encoder configuration. Copy backups off the live server and test restoration.
 
-### Common Encoder Issues
+See [Back Up and Restore AVideo](How-to-make-a-backup).
 
-| Problem | Solution |
-|---------|----------|
-| Videos stuck in queue | Check encoder is running |
-| Encoding fails | Check server has enough disk space |
-| Videos don't appear | Verify streamer URL is correct |
+## Diagnose problems
 
-For troubleshooting, see [How to find errors on AVideo Platform](https://github.com/WWBN/AVideo/wiki/How-to-find-errors-on-AVideo-Platform).
+Capture:
 
----
+- Exact action and time
+- Affected user/video/plugin
+- Expected and actual result
+- Browser console/network error for front-end failures
+- AVideo, Apache, Encoder, live-server, database, or Scheduler log relevant to that action
 
-## 8. Common Admin Tasks
+Sanitize all logs. Remove passwords, database credentials, API keys, payment secrets, cookies, authorization headers, stream keys, and personal data.
 
-### Clearing the Cache
+See [How to Find Errors](How-to-find-errors-on-AVideo-Platform).
 
-Sometimes you need to clear the cache to see changes:
+### Common paths in a standard installation
 
-1. Go to your server via SSH or file manager
-2. Navigate to `/var/www/html/AVideo/videos/cache/`
-3. Delete all files in this folder
+| Item | Common example | Important note |
+| --- | --- | --- |
+| AVideo application log | `/var/www/html/AVideo/videos/avideo.log` | Your AVideo directory may be elsewhere; sanitize secrets before sharing lines |
+| AVideo cache | `/var/www/html/AVideo/videos/cache/` | Use the supported clear-cache control before deleting files manually |
+| Encoder application URL | `https://video.example.com/AVideo-Encoder/` | Use the exact installed URL and final subfolder/slash |
+| Encoder application log | The Encoder's own `videos/avideo.log` | It is separate from the main AVideo log even on the same server |
 
-Or use the Cache plugin:
-1. Go to **Plugins** → **Cache**
-2. Click **"Clear Cache"**
+Paths in Docker, hosting panels, or custom installations can differ. Read the active configuration and logs instead of assuming the example path exists.
 
-### Checking for Updates
+## Quick reference
 
-1. Go to **Admin** → **Update Version**
-2. Click **"Check for Updates"**
-3. If updates are available, click **"Update"**
+| Task | Where to start |
+| --- | --- |
+| Add or edit a user | **Admin** > **Users** |
+| Approve or edit a video | **Admin** > **Videos** |
+| Install or enable a plugin | **Admin** > **Plugins** |
+| Change logo/colors/layout | Site settings plus Customize/Layout plugins |
+| Clear application cache | The supported cache control in Admin/Cache plugin |
+| Send a test email | Email/SMTP configuration page |
+| Check an upload | AVideo video manager plus Encoder queue/log |
+| Check a live event | Live server input, generated HLS files, then viewer playback |
+| Update the platform | [Update AVideo Safely](How-to-Update-your-AVideo-Platform) |
+| Create a recoverable backup | [Back Up and Restore](How-to-make-a-backup) |
 
-> **Important:** Always backup before updating!
+## Common administration questions
 
-### Viewing Error Logs
+### Why does a saved setting appear unchanged?
 
-When something goes wrong:
+Confirm that saving produced no error, clear the supported application cache, reload without browser cache, and check whether the active theme or custom CSS/JavaScript overrides the setting.
 
-1. Connect to your server via SSH
-2. Run this command:
-   ```bash
-   tail -n 200 -f /var/www/html/AVideo/videos/avideo.log
-   ```
-3. Look for error messages
+### Why is a menu or button missing?
 
-See [How to find errors on AVideo Platform](https://github.com/WWBN/AVideo/wiki/How-to-find-errors-on-AVideo-Platform) for details.
+Menu items depend on full-admin status, delegated permissions, enabled plugins, theme, and screen size. Compare the same page with a full administrator account before changing files.
 
-### Creating a Backup
+### Should I enable every available plugin?
 
-1. Go to **Plugins** → **Backup**
-2. Choose what to backup (Database, Files, or Both)
-3. Click **"Create Backup"**
+No. Enable the features your service needs. Each active plugin can add settings, dependencies, scheduled work, and update responsibilities.
 
-See [How to make a backup](https://github.com/WWBN/AVideo/wiki/How-to-make-a-backup) for complete instructions.
+### Can I delete cache files, users, videos, or plugin tables to fix a problem?
 
-### Restarting Services
+Do not use deletion as the first test. Identify the exact failure, make a backup, and use the application's supported clear, deactivate, or reset action only when its documentation calls for it.
 
-If your site is having issues:
+### Why do password resets or notifications fail even though the site works?
 
-```bash
-# Restart Apache
-sudo systemctl restart apache2
+Web playback and outgoing email are separate systems. Send a test message, verify SMTP credentials and sender address, then review the mail error without exposing the password.
 
-# Restart MySQL
-sudo systemctl restart mysql
+### What information should I ask a user to send?
 
-# Restart Nginx (for live streaming)
-sudo /usr/local/nginx/sbin/nginx -s reload
-```
+Ask for the page URL, content ID/title, exact time, browser/device, exact visible message, and a screenshot with private information hidden. Never ask for passwords, cookies, stream keys, API keys, payment details, or database credentials.
 
----
+## Routine checklist
 
-## Quick Reference Card
+### Daily or automated
 
-| Task | Where to Go |
-|------|-------------|
-| Add user | Admin → Users → Add New |
-| Approve video | Admin → Videos → Pending |
-| Enable plugin | Admin → Plugins → Enable |
-| Change logo | Admin → Site Settings or Customize |
-| Clear cache | Delete files in `videos/cache/` |
-| Check logs | `videos/avideo.log` |
-| Update AVideo | Admin → Update Version |
-| Backup | Plugins → Backup |
+- Monitor site availability, HTTPS, disk space, queue failures, and live/storage health.
+- Confirm critical scheduled tasks run.
 
----
+### Weekly
 
-## Need More Help?
+- Review failed uploads, broken media, suspicious login/activity, and backup completion.
+- Test a public video and critical user journey.
 
-- [User Permissions Guide](https://github.com/WWBN/AVideo/wiki/Users-Permissions)
-- [How to find errors](https://github.com/WWBN/AVideo/wiki/How-to-find-errors-on-AVideo-Platform)
-- [FAQ](https://github.com/WWBN/AVideo/wiki)
-- [GitHub Issues](https://github.com/WWBN/AVideo/issues) - Report bugs or ask questions
+### Before every update or major plugin/storage change
+
+- Create and copy a backup off-server.
+- Record versions and current settings.
+- Plan rollback and a maintenance window.
+
+For quick answers, use the [Frequently Asked Questions](Frequently-Asked-Questions).

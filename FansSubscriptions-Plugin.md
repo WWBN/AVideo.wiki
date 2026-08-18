@@ -1,4 +1,6 @@
-The idea of this plugin is to allow each content creator to select some of their videos and make them available only to fans.
+# FansSubscriptions plugin
+
+FansSubscriptions lets a creator place selected videos behind a creator-specific fan subscription.
 
 ## Actors
 
@@ -22,4 +24,12 @@ The customer who will pay to watch the content (user)
 ## Creator view to enable fans only
 
 ![chrome-capture-2022-6-18 (1)](https://user-images.githubusercontent.com/18009293/179524213-707e0d56-60fd-4cf5-a4bf-74d95cb63a88.gif)
+
+## Common questions
+
+**Why is a Fans-only video still unavailable after payment?** Check plan status, creator association, payment, wallet/user-group record, expiration, and video privacy.
+
+**Who receives the actual gateway payment?** The configured administrator gateway receives it; creator earnings are represented in the AVideo wallet until withdrawal.
+
+**Can every creator make plans?** Plan creation and creator eligibility depend on administrator configuration and permissions.
 

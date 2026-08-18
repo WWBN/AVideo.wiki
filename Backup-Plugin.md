@@ -1,82 +1,46 @@
-The **Backup Plugin** for AVideo allows users to manage their site backups efficiently and securely. This plugin provides flexible options for backing up your site’s database, video files, or both. Below is a comprehensive guide explaining the features and configuration options available to users.
+# Backup plugin
 
----
+The Backup plugin can create a database backup, a compressed backup of locally stored video files, or both. It can also send generated backup files to a configured FTP destination.
 
-### Features
+A backup is useful only if it is stored away from the live server and restoration has been tested.
 
-- **Database Backup**:
-  - This option backs up your AVideo database, which includes user information, configurations, and other critical records needed for site operation.
-  
-- **Video Files Backup**:
-  - This feature compresses and backs up the video files stored in your system. 
-  - **Important**: Compressing large folders can be CPU-intensive and may require substantial disk space. Ensure your server host has adequate CPU power and enough disk space for the backup operation, especially if your videos folder contains many gigabytes of data.
-  
-- **Full Backup**:
-  - This option combines both database and video file backups into a single operation, providing a comprehensive backup solution for your site.
+## Backup types
 
-- **FTP Sync**:
-  - If configured, the plugin can automatically sync backup files to an external FTP server. This ensures that your backups are stored remotely, providing additional data protection.
-  - The FTP sync feature includes options for setting the FTP server, credentials, and target directory for storing backup files.
+| Option | Includes | Main concern |
+| --- | --- | --- |
+| **Backup Database** | Users, video records, configuration stored in the database, and plugin data | Does not include media or `videos/configuration.php` |
+| **Backup Files** | Supported locally stored video/media files | Compression can require substantial temporary disk and CPU |
+| **Backup All** | Database plus supported files | Longest run and largest temporary/output space |
+| FTP sync | Copies the generated backup to a remote FTP destination | Credentials, encryption support, remote capacity, and retention |
 
----
+## Create a backup in the UI
 
-### Configuration Options
+1. Sign in as an administrator.
+2. Open **Admin → Plugins → Backup**.
+3. Open the plugin's backup/configuration screen.
+4. Choose **Backup Database**, **Backup Files**, or **Backup All**.
+5. Confirm that the server has enough free space for both temporary and final files.
+6. Select **Create Backup Now** and wait for completion.
+7. Confirm the file exists and copy it off the live server.
 
-1. **Backup Options**:
-   - **Backup Database**: Choose this option to back up only the database. This is useful for saving the core data of your site without video files.
-   - **Backup Files**: Select this option to back up only video files. It will compress the video storage directory and create a backup file.
-   - **Backup All**: This option backs up both the database and video files, ensuring a complete site backup.
+If FTP sync is used, enter the host, username, password, and target directory, then use **Test FTP Credentials**. A successful connection test does not replace a restore test.
 
-2. **FTP Sync Settings** (if enabled):
-   - **FTP Server**: The address of the FTP server where the backups will be sent.
-   - **FTP Username** and **Password**: Credentials for accessing the FTP server.
-   - **FTP Directory**: The directory on the FTP server where backups will be stored.
-   
-   > **Note**: The plugin will test these credentials to ensure proper connectivity and file permissions. This includes checking if it can create, upload, and delete files and directories. The status of this test will be displayed to inform the user if the FTP settings are valid.
+## Schedule backups
 
-3. **Scheduling Backups**:
-   - Backups can be scheduled using a cron job, which runs the backup process automatically at the specified intervals. For example, you can set up a cron job to run every day at 1 am, ensuring regular automated backups. The cron command example provided in the plugin configuration panel is:
-     ```
-     0 1 * * * php /path/to/AVideo/plugin/Backup/execBackup.json.php yourAuthKey
-     ```
+The plugin interface shows a command containing the correct authentication value. A server administrator can schedule that exact command with cron, for example:
 
----
+```cron
+0 1 * * * php /actual/path/AVideo/plugin/Backup/execBackup.json.php YOUR_AUTH_KEY
+```
 
-### Accessing the Backup Plugin
+Protect the authentication key and use the real AVideo path. Plan retention so old archives do not fill either server.
 
-- **Location**: The plugin is accessed through the **Plugins Manager**, not the admin panel. Navigate to the Plugins Manager within your AVideo installation to find and configure the Backup Plugin.
+## Common questions
 
----
+**Why did a file backup fail halfway?** Check free disk space, PHP/command time limits, permissions, archive tools, and the AVideo log.
 
-### Important Considerations
+**Does it back up CDN/S3/B2 videos?** Do not assume remote media is copied into a local archive. Follow the remote provider's backup/export plan and test a full restoration.
 
-- **Disk Space**:
-  - Ensure your server host has enough disk space for backup operations. For video file backups, especially if the videos folder contains many gigabytes of data, adequate space is crucial for both storing and compressing the files.
+**Can I keep backups only on the AVideo server?** No. A server or disk failure could remove both production data and its backup.
 
-- **CPU Resources**:
-  - Compressing large folders can be CPU-intensive. Verify that your server host has sufficient CPU resources to handle large-scale compression efficiently. Inadequate CPU resources may slow down the backup process, especially for large video collections.
-
-- **FTP Connectivity**:
-  - The plugin provides an option to test FTP credentials to verify if the FTP server can be accessed and used correctly. This test checks if files can be created, uploaded, and deleted to ensure the FTP server's configuration is valid and permissions are correctly set.
-
----
-
-### Example Usage
-
-1. **Backing Up the Database Only**:
-   - Select the "Backup Database" option.
-   - Click "Create Backup Now" to start the backup process. 
-   - If FTP Sync is enabled, the backup file will be uploaded to the FTP server automatically.
-
-2. **Backing Up Video Files Only**:
-   - Select the "Backup Files" option.
-   - Ensure the server has sufficient disk space and CPU resources.
-   - Click "Create Backup Now" to start the compression and backup process.
-
-3. **Full Site Backup**:
-   - Choose the "Backup All" option to create a complete backup.
-   - This will include both database and video files for a comprehensive backup solution.
-
-4. **Testing FTP Sync**:
-   - If FTP Sync is configured, click the "Test FTP Credentials" button.
-   - The plugin will display the results, informing whether the FTP server can be accessed and if files and directories can be manipulated correctly.
+**What else must be protected?** At minimum, include the database, `videos/configuration.php`, media or remote-media recovery plan, custom themes/plugins, and relevant server/Encoder configuration. See [How to make a backup](How-to-make-a-backup).

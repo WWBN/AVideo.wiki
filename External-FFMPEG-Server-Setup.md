@@ -2,7 +2,7 @@
 
 The **External FFMPEG Server** feature allows you to offload video processing tasks (e.g., rebroadcasting and restreaming) to a separate server. This reduces the CPU load on your main server, ensuring better performance and scalability for your AVideo platform.
 
-By leveraging an external server, your main server can focus on delivering a seamless user experience while the external server handles resource-intensive operations like video encoding and streaming.
+The external server handles the configured processing work, leaving more CPU available on the main server for the website and video delivery.
 
 ### Important Note
 Currently, **only one external FFMPEG server** is supported. You can configure a single external server to handle all FFMPEG tasks.
@@ -11,13 +11,13 @@ Currently, **only one external FFMPEG server** is supported. You can configure a
 
 ## Key Benefits
 
-1. **Improved Performance**  
+1. **Improved Performance**
    Offloading FFMPEG tasks prevents your main server from being overwhelmed, ensuring smooth operations for other critical services.
 
-2. **Scalability**  
+2. **Scalability**
    Handle increased traffic by offloading video processing to a dedicated server.
 
-3. **Cost Efficiency**  
+3. **Cost Efficiency**
    Use a dedicated, cost-effective server for FFMPEG instead of upgrading your main server to handle additional load.
 
 ---

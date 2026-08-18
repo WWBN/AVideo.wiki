@@ -1,85 +1,35 @@
-# Tutorial on How to Install AVideo On Debian 10.x
+# Debian 10 Installation — Archived
 
+This historical guide is no longer recommended for a new AVideo server. It referenced obsolete downloader and package workflows.
 
-***
-## Installation In One line Copy/Past
-### Installing requirements for AVideo + AVideo-Encoder ( LAMP, FFMPEG , Git )
+The maintained installation path is [Ubuntu 24.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform). Experienced Debian administrators may adapt the requirements, but generic Ubuntu commands and paths should not be pasted into Debian without review.
 
-`sudo apt-get install -y apache2 php libapache2-mod-php php-mysql php-curl php-gd php-intl php-mbstring php-gettext php-xml php-zip default-mysql-server default-mysql-client ffmpeg git libimage-exiftool-perl nano iputils-ping && cd /var/www/html && sudo git clone https://github.com/WWBN/AVideo.git && cd /var/www/html && sudo git clone https://github.com/WWBN/AVideo-Encoder.git && sudo echo "ServerName localhost" >> /etc/apache2/apache2.conf && sudo service apache2 restart && sudo apt-get install -y python curl && sudo curl -L https://yt-dl.org/downloads/latest/youtube-dl -o /usr/local/bin/youtube-dl && sudo chmod a+rx /usr/local/bin/youtube-dl && sudo a2enmod rewrite && sudo a2enmod headers && sudo service apache2 restart && sudo service mysql start`
+## What the old guide covered
 
-**Note:** _If you're running this copy/past again on the same installation for any reason, remember to remove_ `sudo echo "ServerName localhost" >> /etc/apache2/apache2.conf` . _Don't duplicate this line to avoid errors._
+It prepared Debian packages for Apache/PHP, MySQL-compatible storage, FFmpeg, Git, AVideo, the Encoder, and URL-import tooling. Package names, PHP modules, service accounts, and repository policies differ from Ubuntu and change between Debian releases.
 
-***
+| Old section | What it was trying to accomplish | Current replacement |
+| --- | --- | --- |
+| One-line LAMP installation | Install Linux packages for Apache, MySQL/MariaDB, and PHP | Use the package list and PHP version required by the current AVideo release |
+| `mysql_secure_installation` and root-password recovery | Protect and recover the database administrator account | Use normal database recovery procedures and give AVideo a separate user limited to its database |
+| `AllowOverride All` / rewrite module | Let AVideo's `.htaccess` routes work | Configure the exact AVideo virtual-host directory and validate Apache before reload |
+| Clone Streamer and Encoder | Install the website and video-processing application | Install/test the Streamer first, then connect a separately managed [Private Encoder](Private-Encoder) |
+| `youtube-dl` | Import authorized remote URLs | Use the maintained yt-dlp guide |
 
-### Set your MySQL root password.
+**LAMP** means **Linux, Apache, MySQL/MariaDB, and PHP**. FFmpeg is an additional media tool required for video processing, while Git is normally used to obtain and update source code.
 
-`sudo mysql_secure_installation`
+## For an existing Debian 10 site
 
-* Output and procedure : 
+1. Record exact AVideo, Encoder, plugin, PHP, database, FFmpeg, and operating-system versions.
+2. Back up database, configuration, media, custom code, Encoder/live settings, and external-service credentials.
+3. Build and test a fresh supported target rather than pasting Ubuntu commands into the old host.
+4. Apply database migrations only through the supported AVideo update workflow.
+5. Test the entire site before changing DNS or retiring the old server.
 
-1. _Enter current password for root (enter for none):_ `Press Enter`
+**Can AVideo run on current Debian?** Experienced administrators may adapt requirements, but this wiki's maintained beginner installation path is Ubuntu 24.04. Debian-specific differences are the administrator's responsibility.
 
-2. _Set root password? [Y/n]_ `Y`
+**Should I reset the database root account with `--skip-grant-tables`?** Not as a routine installation step. It temporarily bypasses normal authentication and requires a careful local recovery procedure. Prefer a fresh dedicated AVideo database/user on the new host.
 
-3. _New password:_ `Enter your new password`
+**Why did the old rewrite step matter?** AVideo uses friendly routes that Apache must pass to the application. The current Ubuntu guide enables rewrite and places `AllowOverride All` only in the AVideo virtual-host directory.
 
-4. _Re-enter new password:_ `Same as above`
-
-5. _Remove anonymous users? [Y/n]_ `Y`
-
-6. _Disallow root login remotely? [Y/n]_ `Y`
-
-7. _Remove test database and access to it? [Y/n]_ `Y`
-
-8. _Reload privilege tables now? [Y/n]_ `Y`
-
-_All done!  If you've completed all of the above steps, your MariaDB_
-_installation should now be secure._
-
-**IF** the above method doesn't work for some reason, check a guide for mysql debian installation. Quick walk
-
-`sudo service mysql stop`
-
-`sudo mysqld_safe --skip-grant-tables --skip-networking &`
-
-Press `Ctrl+C` to keep using terminal
-
-`mysql -u root`
-
-`FLUSH PRIVILEGES;`
-
-`ALTER USER 'root'@'localhost' IDENTIFIED BY 'NEWPASSWORD';`
-
-`exit`
-
-`sudo killall -9 mysqld`
-
-`sudo service mysql restart`
-
-**Done**
-***
-
-## Rewrite-modules
-
-This is a important step.
-
-We need to allow Apache to read `.htaccess` files located under the directory. You can do this by editing the Apache configuration file:
-
-Find the section `<directory /var/www/>` **OR** create a new block for `<directory /var/www/html/>` and change `AllowOverride None` to `AllowOverride All`
-
-`sudo nano /etc/apache2/apache2.conf`
-
-After editing the above file your code should be like this:
-
-    <Directory /var/www/>
-              Options Indexes FollowSymLinks
-              AllowOverride All
-              Require all granted
-      </Directory>
-
-
-Restart apache2 after
-
-`sudo /etc/init.d/apache2 restart`
-
-**Done**
+**Can I keep the old downloader package?** Use the maintained [yt-dlp guide](Install-yt‐dlp) and test the exact executable as the web/Encoder service account.

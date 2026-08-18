@@ -1,168 +1,116 @@
-# AVideo - Set Up Email Sending
+# Setting up AVideo to send e-mails
 
-This guide explains how to configure AVideo to send emails.
+AVideo sends password resets, verification messages and notifications. It does not receive mail. For most sites, authenticated SMTP from a domain mail provider or transactional-mail service is more reliable than running a mail server yourself.
 
-AVideo sends email using **SMTP**. It does **not** receive email using IMAP or POP3.
+## Choose the simplest sending option
 
-You can configure email here:
+| Option | Good choice when... | Main advantage | Main limitation |
+| --- | --- | --- | --- |
+| Domain or hosting SMTP | Your provider already gives you a mailbox and SMTP details | Familiar address such as `support@example.com` | Hosting plans may have low sending limits or poor delivery reputation |
+| Gmail or Google Workspace SMTP | You send a small number of site messages and your account policy permits SMTP/app passwords | Easy to recognize and test | Personal accounts and Workspace policies have limits; it is not intended for large bulk campaigns |
+| Transactional SMTP provider | Password resets and notifications are important or volume will grow | Better delivery reporting, bounce handling, and scalable sending | Separate account, DNS verification, and possible usage charges |
+| Local Sendmail-compatible service | An experienced server administrator already manages mail delivery and DNS | No separate SMTP setting in AVideo | Hardest option to operate reliably; a new VPS is usually not ready to send trusted mail |
 
-**Menu -> Site Configurations -> Advanced Configurations**
+For a public or paid service, transactional SMTP is usually the easiest option to monitor as the audience grows.
 
----
+## Information to get from your provider
 
-# Choose One Option
+Ask for these exact values:
 
-Use one of these options:
+- SMTP hostname;
+- port;
+- encryption (`tls` or `ssl`);
+- whether authentication is required;
+- username, often the full e-mail address;
+- password, app password or SMTP-specific credential;
+- permitted From address/domain and sending limits.
 
-1. **Your own email server**
-Use this if you already have email hosting from cPanel, a VPS, your domain host, or another provider.
+Do not guess the security mode from the port alone. Common combinations are TLS with port 587 and SSL with port 465, but the provider's documentation is authoritative.
 
-2. **Gmail or Google Workspace SMTP**
-Use this if you want Google to send the emails for you.
+| AVideo field | What to enter |
+| --- | --- |
+| SMTP Host | The provider's outgoing-mail hostname, not your website URL |
+| SMTP Port | The port given by the provider, commonly `587` for TLS or `465` for SSL |
+| SMTP Secure | The provider's exact encryption value, normally `tls` or `ssl` |
+| SMTP Authentication | Enable it when the provider requires a username and password |
+| SMTP Username | Often the complete e-mail address, but some services provide a special SMTP username |
+| SMTP Password | The app password, SMTP key, or mail password supplied for this purpose |
+| From/Contact address | An address or domain the provider has authorized |
 
-3. **An external SMTP provider**
-Use this if you do not have your own mail server and do not want to use Gmail.
+Example values can look like `mail.example.com` for the host and `support@example.com` for the username/sender, but these are placeholders. Do not enter them literally; copy the real values from your e-mail provider.
 
-If you use Gmail or another SMTP provider, your sender address can still be something like `support@yourdomain.com`, depending on your provider setup.
+## Configure AVideo
 
----
+1. Sign in as an administrator.
+2. Open **Site Configurations → Advanced Configurations** and find the e-mail/SMTP section.
+3. Enable SMTP when using an SMTP provider.
+4. Set **SMTP Authentication**, **SMTP Secure**, **SMTP Port**, **SMTP Host**, **SMTP Username** and **SMTP Password** exactly as supplied.
+5. Set the site's contact/sender e-mail to an address the provider allows.
+6. Save and send a test to an address on a different mail provider.
+7. Check inbox, spam folder and AVideo's log.
 
-# Option 1 - Use Your Own Email Server
+If SMTP is disabled, the current AVideo code falls back to the server's local Sendmail-compatible service. That method works only when the host has correctly configured outbound mail and DNS; it is not automatically available on a new VPS or container.
 
-If you already have an email account on your domain, this is usually the simplest option.
+## Gmail and Google Workspace
 
-Use the SMTP details provided by your email service.
+For authenticated Gmail SMTP, Google documents `smtp.gmail.com`, TLS/587 or SSL/465, the complete account address and an app password where supported. Ordinary account passwords and old “less secure app” instructions should not be used.
 
-## Required SMTP Settings
+[Google's app-password documentation](https://support.google.com/accounts/answer/185833) explains that 2-Step Verification is required and that some managed or Advanced Protection accounts do not offer app passwords. Google Workspace administrators can instead evaluate the [Workspace SMTP relay](https://support.google.com/a/answer/176600), which has its own authorization and sending-limit configuration.
 
-| Setting | Example |
-|------|------|
-| SMTP Host | `mail.yourdomain.com` |
-| SMTP Port | `465` for SSL or `587` for TLS |
-| SMTP Username | `user@yourdomain.com` |
-| SMTP Password | Your email account password |
-| SMTP Authentication | Enabled |
-| Encryption | SSL or TLS |
+If the account cannot create an app password or the organization's policy requires OAuth, use a compatible SMTP relay/provider rather than weakening the Google account.
 
-## Important Notes
+## Deliverability: messages sent but not received
 
-- The username is usually the **full email address**.
-- Port `465` is commonly used with SSL.
-- Port `587` is commonly used with TLS.
-- Your server must allow outbound connections on the SMTP port you choose.
-- IMAP and POP3 settings are not needed for AVideo.
+A successful SMTP connection only means the provider accepted the message. To reduce spam/rejection:
 
-## Common Problems
+- authorize the sender domain with SPF;
+- enable DKIM signing at the mail provider;
+- publish an appropriate DMARC policy after monitoring;
+- use a From address permitted by the SMTP account;
+- keep reverse DNS/hostname correct when operating your own server;
+- process bounces and stay within rate/recipient limits;
+- do not send bulk mail through a personal mailbox.
 
-- Wrong SMTP host
-- Wrong port
-- SSL/TLS does not match the selected port
-- SMTP authentication is disabled
-- Invalid username or password
-- Firewall or hosting provider blocks outbound SMTP
+DNS records must come from your mail provider. Do not copy another domain's SPF or DKIM values.
 
-If you want to build your own mail server with Postfix, you can start with this tutorial:
+## Common errors
 
-https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-postfix-on-ubuntu-16-04
+| Symptom | Check first |
+| --- | --- |
+| Authentication failed | Full username, SMTP-specific/app password, provider policy. |
+| Connection timed out/refused | Host/port, outbound firewall and hosting-provider SMTP restrictions. |
+| TLS/certificate error | Correct hostname, encryption mode, server clock and certificate chain. |
+| Sender rejected | From address/domain is not authorized by the provider. |
+| Accepted but not delivered | Spam folder, SPF/DKIM/DMARC, bounce/provider logs and quotas. |
+| Password reset arrives with wrong URL | `webSiteRootURL`, HTTPS and proxy configuration. |
+| Some notifications work, others do not | Plugin/Scheduler configuration, recipient preference and application logs. |
 
----
+Do not disable TLS certificate validation as a permanent fix. Correct the SMTP hostname or certificate chain.
 
-# Option 2 - Use Gmail or Google Workspace
+## Safe troubleshooting
 
-Gmail can be used as your SMTP server, so you do not need to run your own outgoing mail server.
+Reproduce with one test message and inspect the matching lines in `videos/avideo.log` and the provider's delivery log. Share only the error category/code when asking for help. Never publish the SMTP password, app password, full configuration file, recovery link or recipient list.
 
-## Gmail SMTP Settings
+After changing an SMTP credential, update AVideo immediately and revoke the old credential at the provider.
 
-| Setting | Value |
-|------|------|
-| SMTP Host | `smtp.gmail.com` |
-| SMTP Port | `587` |
-| Encryption | TLS |
-| Username | Your Gmail or Google Workspace email address |
-| Password | Your Google password or app password |
+## Common questions
 
-## Important Note About Google Security
+### Does AVideo create an e-mail address for me?
 
-Google may block direct username and password login for SMTP, especially on accounts with modern security settings enabled.
+No. AVideo sends through a mail service you already have. Create the mailbox or transactional-mail account first, then copy its SMTP values into AVideo.
 
-If your Google account uses **2-Step Verification**, you usually need to create an **app password** and use that password in AVideo.
+### Can visitors reply to the messages?
 
-Google app password instructions:
+Only when the From/Reply-To address is a real address your organization receives. AVideo itself does not provide an inbox. You can use forwarding at your domain provider to deliver replies to an existing inbox.
 
-https://support.google.com/accounts/answer/185833
+### Why should I test with another provider?
 
-## Recommended Steps
+Sending from and to the same mail system can hide DNS, reputation, or routing problems. For example, send from your domain to an unrelated Gmail, Outlook, or other test inbox, then check spam and the provider's delivery log.
 
-1. Sign in to your Google account.
-2. Enable 2-Step Verification if it is required for your account.
-3. Create an app password for mail.
-4. Use your Google email address as the SMTP username.
-5. Use the app password as the SMTP password in AVideo.
-6. Set host to `smtp.gmail.com`, port to `587`, and encryption to TLS.
+### Can I use my normal Google password?
 
-We also have a video tutorial:
+Do not rely on an ordinary account password. Use an app password only when the account and administrator policy support it, or use Google Workspace SMTP relay/a transactional provider.
 
-https://tutorials.avideo.com/video/188/email-setup-tutorial
+### Will SMTP also fix browser push notifications?
 
----
-
-# Option 3 - Use an External SMTP Provider
-
-If you do not have your own mail server, an SMTP relay service is often the easiest option.
-
-Common providers include:
-
-- Mailgun: https://www.mailgun.com/
-- Mailjet: https://www.mailjet.com/
-
-Setup guides:
-
-- Mailgun SMTP credentials: https://help.mailgun.com/hc/en-us/articles/203409084-How-Do-I-Create-Additional-SMTP-Credentials-
-- Mailjet SMTP relay: https://www.mailjet.com/feature/smtp-relay/
-
-These services provide the same values you need in AVideo:
-
-- SMTP host
-- SMTP port
-- SMTP username
-- SMTP password
-- Encryption type
-
----
-
-# Optional - Use Your Domain With Gmail
-
-If you want to send email from your own domain while using Gmail, you can combine email forwarding with Gmail's "Send mail as" feature.
-
-## Step 1 - Set Up Email Forwarding
-
-One option is this service:
-
-https://forwardemail.net/en/faq?domain=mydomain.com#how-do-i-get-started-and-set-up-email-forwarding
-
-## Step 2 - Configure Gmail to Send As Your Domain
-
-After forwarding is working, configure Gmail here:
-
-https://forwardemail.net/en/faq?domain=mydomain.com#how-to-send-mail-as-using-gmail
-
----
-
-# Final Checklist
-
-Before testing, confirm all of these items:
-
-- SMTP host is correct
-- SMTP port is correct
-- Encryption matches the chosen port
-- SMTP authentication is enabled
-- Username is the full email address when required
-- Password is correct
-- Your server is allowed to make outbound SMTP connections
-
-If AVideo still does not send email, the problem is usually one of these:
-
-- Incorrect SMTP credentials
-- Incorrect port or encryption
-- Google account security restrictions
-- Firewall or hosting restriction
+No. E-mail, browser push, mobile notifications, and in-site notices are separate channels. See [Notifications](Notifications-Plugin), [User Notifications](UserNotifications-Plugin), and the [Notification Integration Plugins](Notification-Integration-Plugins).

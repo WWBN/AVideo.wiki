@@ -1,6 +1,6 @@
-## Chat2 Plugin – Interactive Communication for Creators and Viewers
+# Chat2 plugin
 
-The **Chat2 plugin** serves as a vital communication bridge between content creators and viewers, offering a real-time space for interaction during live streams, video playback, and more. Additionally, it allows users to chat with each other, enhancing community engagement on your platform.
+The **Chat2 plugin** adds chat rooms to supported live and video pages and can also support user-to-user conversations. Real-time performance depends on the Socket service.
 
 ### Key Features
 
@@ -29,7 +29,7 @@ The **Sockets plugin** is essential for enabling and optimizing real-time featur
 * Live status updates
 * Real-time interactions
 
-**Without it, the chat may not function or may perform poorly.** Installation and proper configuration are highly recommended.
+Without it, chat delivery may fail or become slow. Configure and test the Socket plugin before opening chat to users.
 
 ---
 
@@ -140,7 +140,7 @@ make sure you click this button to add the poll into the chat
 
 # 📎 Chat2 Plugin – File Attachments
 
-The **Chat2 plugin** allows users to share images in chat conversations. Users can upload JPG, JPEG, GIF, and PNG files to enhance their communication.
+The **Chat2 plugin** can allow JPG, JPEG, GIF, and PNG image attachments in chat conversations.
 
 ---
 
@@ -225,7 +225,7 @@ The **Chat2 plugin** allows users to share images in chat conversations. Users c
 
 ---
 
-## � File Requirements
+## File requirements
 
 **Allowed file types:**
 - JPG, JPEG images

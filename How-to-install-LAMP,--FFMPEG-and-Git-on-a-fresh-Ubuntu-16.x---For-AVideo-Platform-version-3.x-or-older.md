@@ -1,44 +1,35 @@
-> ⚠️ **DEPRECATED**: Ubuntu 16.x and 18.x are no longer supported by Canonical. Please use [Ubuntu 22.x](https://github.com/WWBN/AVideo/wiki/How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-22.x-for-AVideo-Platform-version-11.x-or-newer) or [Ubuntu 24.x](https://github.com/WWBN/AVideo/wiki/How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) installation guides for new installations.
+# Ubuntu 16.x / AVideo 3.x Installation — Archived
 
----
+This guide has been retired. Ubuntu 16.x and the referenced AVideo/YouPHPTube version are obsolete and should not be exposed to the internet.
 
-**Important: This tutorial is intended for versions 3.x or older, for version 4.x or newer go [here](https://github.com/WWBN/AVideo/wiki/How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-16.x-For-YouPHPTube-version-4.x-or-newer).**
+Do not copy package, PHP, database, `youtube-dl`, permission, or web-server commands from the old guide into a current server.
 
-**LAMP** is short for **L**inux, **A**pache, **M**ySQL, **P**HP. This tutorial shows how you can install an Apache web server on an Ubuntu 16.x server with PHP 7 (mod_php) and MySQL. A LAMP setup is a perfect basis for your AVideo Platform.
+- New installation: [Install AVideo on Ubuntu 24.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform)
+- Existing legacy site: [Back Up and Restore AVideo](How-to-make-a-backup), then plan a staged migration to a fresh supported server
 
-**FFmpeg** is a free software project that produces libraries and programs for handling multimedia data. FFmpeg includes libavcodec, an audio/video codec library used by several other projects, libavformat (Lavf), an audio/video container mux and demux library, and the ffmpeg command line program for transcoding multimedia files.
+Do not attempt a direct in-place jump without matching backups of files, media, configuration, and database.
 
-**Git** is a version control system (VCS) for tracking changes in computer files and coordinating work on those files among multiple people.
+## Historical scope
 
-If you dont have any web server yet, take a look on this tutorial for a free one: https://github.com/WWBN/AVideo/wiki/Create-a-Web-Server-Video-Sharing-for-Free-in-10-minutes
+This page was written for AVideo/YouPHPTube 3.x or older. It described a LAMP/FFmpeg installation for an application and operating-system generation that is now several major migrations behind.
 
-To install LAMP, FFMPEG and Git just open a terminal and type the following line:
+| Term from the old guide | Meaning | Migration note |
+| --- | --- | --- |
+| LAMP | Linux, Apache, MySQL, and PHP | Replace the whole obsolete package generation on a fresh supported host |
+| FFmpeg | Converts video and audio | Output profiles and codecs must match the current Encoder |
+| Git clone | Downloaded the Streamer/Encoder source | Preserve local/custom files before moving to a clean current checkout |
+| Rewrite module | Let Apache route friendly URLs to AVideo | Recreate it in the current virtual host; do not copy an entire old Apache file |
+| `youtube-dl` | Imported remote media | Replace it with the current yt-dlp workflow for authorized content |
 
-**Update since version 2.1** 
-libimage-exiftool-perl was added to deal with portrail videos
+## Safe migration outline
 
-`sudo apt-get install apache2 php7.0 libapache2-mod-php7.0 php7.0-mysql php7.0-curl php7.0-gd php7.0-intl mysql-server mysql-client ffmpeg git libimage-exiftool-perl`
+| Stage | Beginner explanation |
+| --- | --- |
+| Preserve | Snapshot the old host; dump the database; copy media, configuration, plugins, themes, Encoder/live settings |
+| Inventory | Record exact versions, custom code, domains, storage, Scheduler jobs, e-mail, and payment integrations |
+| Rebuild | Create a fresh supported server instead of layering new packages over the legacy host |
+| Migrate | Restore to a private test copy and apply supported application/database migrations in order |
+| Verify | Test users, privacy, playback, uploads, live, mail, payments, storage, and backups |
+| Cut over | Stop writes, perform the final synchronization, change traffic, and keep a rollback window |
 
-after all installations are complete type this command line:
-
-`cd /var/www/html && sudo git clone https://github.com/WWBN/AVideo.git`
-
-Here you are ready to install YouPHPTube upload and play videos, but if you want to be able to **download videos from other sites like Youtube, Vimeo, YouPHPTube sites and more, directly to your site**. You will need to install [youtube-dl](https://github.com/rg3/youtube-dl)
-
-Youtube-dl depends on Python, so first you will need [Python](https://www.python.org/)
-
-`sudo apt-get install python`
-
-Now to install youtube-dl right away for all UNIX users (Linux, OS X, etc.), type:
-
-`sudo curl -L https://yt-dl.org/downloads/latest/youtube-dl -o /usr/local/bin/youtube-dl && sudo chmod a+rx /usr/local/bin/youtube-dl`
-
-If you do not have curl, you can alternatively use a recent wget:
-
-`sudo wget https://yt-dl.org/downloads/latest/youtube-dl -O /usr/local/bin/youtube-dl && sudo chmod a+rx /usr/local/bin/youtube-dl`
-
-We have a video that can explain more details with this step by step. 
-[Video Tutorial](http://tutorials.avideo.com/video/how-to-install-youphptube-in-a-fresh-ubuntu-server)
-
-We hope you have fun!
-If you need help, have any question or Issue please open an Issue on [https://github.com/WWBN/AVideo/issues](https://github.com/WWBN/AVideo/issues)
+Do not reuse the original default/example credentials, old `youtube-dl` binary, or `chmod 777` recipes.

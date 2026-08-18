@@ -44,4 +44,12 @@ Finally, to allow video owners to create their own ads, you need to give them pe
 
 ![chrome-capture-2022-10-21 (5)](https://user-images.githubusercontent.com/18009293/203068562-f270ce5d-1c27-4288-a164-908238c35d1e.gif)
 
+## Common questions
+
+**Why is Advertising Manager missing?** Confirm the related advertising plugin is enabled and the account has the creator-ad permission.
+
+**Why is custom JavaScript not shown?** Check browser errors, content-security policy, HTTPS, ad blockers, and whether the code was saved in the correct ad/position.
+
+**Should every creator receive custom-code permission?** No. Limit it to trusted accounts because injected code can affect visitors and the site.
+
 

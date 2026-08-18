@@ -1,53 +1,94 @@
-# Configure NGINX-RTMP to Stream Multiple AVideo Platforms 
+# Use one NGINX-RTMP server for multiple AVideo sites
 
-_I'm suposing that you already have an AVideo Platform Running , also that you have installed and configured a working NGINX-RTMP server . If not , follow the guides bellow_ :
+One NGINX-RTMP server can serve more than one AVideo site by assigning a separate RTMP application and HLS directory to each site. This is an advanced server change; a syntax error can interrupt every live stream on that server.
 
-https://github.com/WWBN/AVideo/wiki/Set-up-my-own-Stream-Server
+| Item | Must be shared or unique? | Example for the second site |
+| --- | --- | --- |
+| NGINX server | Shared | `live.example.com` |
+| RTMP application | Unique | `live2` |
+| HLS directory | Unique | `/HLS/live2` |
+| AVideo callback destination | Unique | The second AVideo site's URL |
+| Statistics endpoint | Usually shared | `/stat` |
 
-https://github.com/WWBN/AVideo/wiki/How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-18.x-for-AVideo-Platform-version-4.x-or-newer
+Application names used by AVideo should begin with `live`, such as `live2` or `live_customer`, because the Live plugin derives the application name from the end of its RTMP Server URL.
 
-### 1. Understanding the NGINX-RTMP applications : 
+## Before changing NGINX
 
-_Rtmp-nginx does server with application . In our preconfigured configuration we have already used application named_ `application live` _and_ `application adaptive` . _So what we need are to create new application that nginx can handle , but we need to name them differently from other applications ; Example_ : `application livedemo` _( pick what ever name application you'd like )_
+1. Confirm that the first AVideo site already broadcasts and plays correctly.
+2. Back up the working NGINX configuration.
+3. Record the command used by your installation to test and reload NGINX.
+4. Plan a unique application name and HLS directory for every site.
+5. Make the change during a maintenance window if the server is already in production.
 
-### 2. Configuring our NGINX CONFIG FILE
+For a new live server, first use [Set up my own stream server](Set-up-my-own-Stream-Server).
 
-_What we need to do is make a copy of the default configuration that we had on `application live` , changing only name of the application :_
+## 1. Add another NGINX-RTMP application
 
-`sudo nano /usr/local/nginx/conf/nginx.conf`
+Open the NGINX configuration used by your live server. A source installation commonly uses:
 
-_The livedemo it's a copy of the live application . Should look something like this :_
+```bash
+sudo nano /usr/local/nginx/conf/nginx.conf
+```
 
-![image](https://user-images.githubusercontent.com/52116577/83975107-a878c980-a8fa-11ea-8649-b451039a2bb0.png)
+Copy the complete, working `application live` block and give the copy a unique name such as `application live2`. Do not copy only its first line: publishing callbacks, HLS settings, recording, access rules, and other directives inside the block may all be required.
 
+![NGINX applications example](https://user-images.githubusercontent.com/52116577/83975107-a878c980-a8fa-11ea-8649-b451039a2bb0.png)
 
-**Notes:**
+In the copied block:
 
-_You have to change the hls_path and indicate it on your configuration . Create a new directory for the new hls_path application . Example:_ `HLS/livedemo` ; `mkdir /HLS/livedemo`
+- Change the application name.
+- Change `hls_path` to a unique directory, such as `/HLS/live2`.
+- Point AVideo callbacks to the correct site.
+- Review `hls_base_url`, recording paths, and access rules if they are present.
+- Create the new HLS directory with the same owner and permissions as the working HLS directory.
 
-_You need to change the root path of the rtmp if you're using_ `hls_base_url`
+Do not reuse one HLS directory for two applications. Files with the same stream name could overwrite or expose content from another site.
 
-_On the second application I'm using subdomain demo2 as my second AVideo platform , so you need to indicate where the call is gonna be made ._
+## 2. Validate and reload NGINX
 
-_You need to restart NGINX_ `/usr/local/nginx/sbin/nginx -s stop && /usr/local/nginx/sbin/nginx`
+Use the test command appropriate for your installation before reloading. Common examples are:
 
-### 3. Configure the Plugin Live
+```bash
+sudo nginx -t
+sudo systemctl reload nginx
+```
 
-_Now that we have configured the config file , we need to let the plugin know that the application name has changed ! To do that , we need to open our Live Plugin , and indicate the new application name ( only on the new site/sites ) . The default is live ._
+A source installation may instead use `/usr/local/nginx/sbin/nginx`. Do not stop the working service until the configuration test succeeds and you know the correct start/reload command for that installation.
 
-_Make it look like this :_
+## 3. Configure the second AVideo site in the UI
 
-![image](https://user-images.githubusercontent.com/52116577/83975165-060d1600-a8fb-11ea-9d01-d909253de6c9.png)
+On the second site, open **Admin → Plugins → Live → Edit parameters** and match the new NGINX application.
 
-Now you should be ready to go ! 💯 
+| Live parameter | Example | Purpose |
+| --- | --- | --- |
+| **RTMP Server URL** (`server`) | `rtmp://live.example.com/live2` | Publishing destination; the final path defines the application name |
+| **Player URL** (`playerServer`) | `https://live.example.com:8443/live2` | HLS playback base; must use HTTPS when the AVideo site uses HTTPS |
+| **Stats Page URL** (`stats`) | `https://live.example.com:8443/stat` | Lets AVideo read current live-server statistics |
+| **HLS Path URL** (`hls_path`) | `/HLS/live2` | Lets AVideo clean the correct files when a live stream ends |
+| **RTMP Callback Secret** (`callbackSecret`) | Same strong secret used in this application's callbacks | Authenticates callbacks when NGINX is external |
 
+![Live plugin application example](https://user-images.githubusercontent.com/52116577/83975165-060d1600-a8fb-11ea-9d01-d909253de6c9.png)
 
-### 4. For demo purposes : 
+Save the parameters and reopen them to confirm the stored URLs.
 
-_I've created 10 different application , by names_ `live`,`live1`,`live2`,`live3`, ... `live9` _and this is how they look like on the rtmp stats :_
+## 4. Test one site at a time
 
-![image](https://user-images.githubusercontent.com/52116577/83975330-00fc9680-a8fc-11ea-8257-6e533d234e31.png)
+1. Start a private test broadcast on the first site and confirm it still plays.
+2. Stop it and confirm its HLS files are cleaned from the first directory only.
+3. Repeat on the second site.
+4. Open the NGINX statistics page and confirm that each stream appears under the expected application.
+5. Test two simultaneous private streams only after each site works separately.
 
-This is powerful tool . With 10 application less then 300MB of RAM . You will be limited only by the bandwidth .
+![Multiple applications in RTMP statistics](https://user-images.githubusercontent.com/52116577/83975330-00fc9680-a8fc-11ea-8257-6e533d234e31.png)
 
-One NGINX-RTMP Server for Multiple AVideo platforms .
+## Common questions
+
+**Why does the second site publish into the first application?** Check the final path of **RTMP Server URL**. It must match the new application name and begin with `live`.
+
+**Why does publishing work but playback fail?** Compare the NGINX `hls_path`, the Live plugin's Player URL, HTTPS certificate/port, and browser console errors.
+
+**Why does AVideo show the stream as offline?** Verify the Stats Page URL, firewall, certificate, and callbacks for that site. Check the first relevant NGINX and AVideo log errors.
+
+**Can every site use the same callback secret?** It is safer to use a different strong secret per site/application so one exposed value does not affect all sites.
+
+**How many sites can one server support?** There is no safe fixed number. Capacity depends on measured bandwidth, concurrent streams/viewers, recording, transcoding, HLS settings, CPU, memory, and disk performance.

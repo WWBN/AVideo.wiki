@@ -1,4 +1,4 @@
-The YPTWallet Plugin acts as a virtual wallet where users can store credits to use on the AVideo platform. These credits can be spent using additional plugins, providing a useful solution to circumvent third-party fees. The YPTWallet plugin integrates seamlessly with PayPal and Stripe.
+The YPTWallet plugin stores account credits that users can spend through compatible AVideo plugins. PayPalYPT and StripeYPT can add funds to the wallet; their payment providers may still charge transaction fees.
 
 You can refer to the PayPalYPT plugin setup [here](https://github.com/WWBN/AVideo/wiki/PayPalYPT-Plugin) and StripeYPT plugin setup [here](https://github.com/WWBN/AVideo/wiki/StripeYPT-Plugin).
 

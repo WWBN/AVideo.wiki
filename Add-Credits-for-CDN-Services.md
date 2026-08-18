@@ -1,51 +1,58 @@
-# Adding Credits to Your CDN
+# Add credit to AVideo CDN services
 
-This wiki will guide you through the steps of adding credits to your CDN (Content Delivery Network) on [YouPHPTube Marketplace](https://streamphp.com/marketplace/). Please note that our CDN operates on a prepaid basis, so it's crucial to maintain some balance before you start using it.
+AVideo CDN and CDN Storage use the balance shown in the Marketplace CDN dashboard. Add credit before enabling production traffic and assign a monitored billing e-mail address.
 
-## Step-by-Step Guide
+## Add credit in the UI
 
-### 1. **Login to YouPHPTube Marketplace**
+1. Open the [AVideo Marketplace](https://streamphp.com/marketplace/) and sign in to the account that owns the site.
 
-   Visit the following link to log in: [https://streamphp.com/marketplace/](https://streamphp.com/marketplace/)
+![Sign in to the CDN account](images/cdn-credit-sign-in.gif)
 
-![chrome-capture-2023-5-4](https://github.com/WWBN/AVideo/assets/18009293/eb0bdd2d-c53f-4bda-9d7e-7bb798062720)
+![Original sign-in example](https://github.com/WWBN/AVideo/assets/18009293/eb0bdd2d-c53f-4bda-9d7e-7bb798062720)
 
-### 2. **Creating an Account (If Necessary)**
+2. Create an account if necessary. Use a password manager and verify the account e-mail.
 
-   If you do not have an account, create one here: [https://tutorials.avideo.com/](https://tutorials.avideo.com/)
-   
-   In case you need to reset or change your password, you can also do it at the same link.
+![Create a CDN account](images/cdn-credit-create-account.gif)
 
-![chrome-capture-2023-5-4 (1)](https://github.com/WWBN/AVideo/assets/18009293/fbdbb87d-837f-486b-a7df-f1e000dc704c)
+![Original account-creation example](https://github.com/WWBN/AVideo/assets/18009293/fbdbb87d-837f-486b-a7df-f1e000dc704c)
 
-### 3. **Access the CDN Dashboard**
+3. Select **CDN** and confirm that the dashboard shows the intended site/account.
 
-   After logging in, click on the CDN button at the top of the marketplace dashboard. This will open a window where you can see your CDN statistics, create pull zones, and add credits.
+![Open the CDN dashboard](images/cdn-credit-dashboard.gif)
 
-![chrome-capture-2023-5-4 (2)](https://github.com/WWBN/AVideo/assets/18009293/b10219b1-aa36-4a27-92ba-964adc34653b)
+![Original CDN dashboard example](https://github.com/WWBN/AVideo/assets/18009293/b10219b1-aa36-4a27-92ba-964adc34653b)
 
-### 4. **Navigate to the Billing Tab**
+4. Open **Billing**.
 
-   In the CDN window, click on the 'Billing' tab.
+![Open CDN billing](images/cdn-credit-billing.gif)
 
-![chrome-capture-2023-5-4 (4)](https://github.com/WWBN/AVideo/assets/18009293/2a394032-7482-4114-b8a7-5b1315b92c3f)
+![Original billing-tab example](https://github.com/WWBN/AVideo/assets/18009293/2a394032-7482-4114-b8a7-5b1315b92c3f)
 
-### 5. **Recharge Account**
+5. Select **Recharge Account**, enter the amount and required billing information, review the displayed terms, and submit once.
 
-   Click on the 'Recharge Account' tab. In the "Recharge Now" section, you can add credit to your account. You will need to enter your credit card information, agree with the terms of service, and click the "Recharge Account" button.
+![Recharge the CDN balance](images/cdn-credit-recharge.gif)
 
-![chrome-capture-2023-5-4 (5)](https://github.com/WWBN/AVideo/assets/18009293/7ccafcfe-37c7-4b7c-89d2-426bf21c7e54)
+![Original recharge example](https://github.com/WWBN/AVideo/assets/18009293/7ccafcfe-37c7-4b7c-89d2-426bf21c7e54)
 
-### 6. **Confirm Your Recharge**
+6. Confirm the new balance, receipt, transaction status, and notification e-mail before sending production traffic.
 
-   Once you've successfully recharged, your card will be listed in the 'Cards' section. 
+## Manual recharge compared with auto-recharge
 
-### 7. **Enable Auto-Recharge (Optional but Recommended)**
+| Option | Advantage | Risk to manage |
+| --- | --- | --- |
+| Manual recharge | Every payment is explicitly approved | Service can stop if warnings are missed |
+| Auto-recharge | Reduces interruption caused by a low balance | Amount, card, limits, and billing e-mail must be monitored |
 
-   Although not mandatory, we strongly recommend enabling the Auto-Recharge option. With Auto-Recharge, your account will automatically be topped up when your balance gets low, is about to expire, or runs out within 5 days. This way, your CDN services will never be interrupted.
+Controls and billing rules can change. Read the values and conditions displayed in your account and use the [current price page](https://streamphp.com/marketplace/CDN/prices) instead of relying on an old screenshot.
 
-### 8. **Ensure Your Notification Email Is Correct**
+## Common questions
 
-   Lastly, please ensure your notification email is correct so that you can receive all important updates regarding your CDN services.
+**Why did the balance not change?** Check the selected account, payment status, card authorization, and receipt. Do not submit the same charge repeatedly while the first is pending.
 
-#### Following these steps should ensure you have a smooth experience with our CDN services.
+**Can CDN and storage use the same balance?** The dashboard shows which enabled services debit the account. Review traffic and storage separately when estimating usage.
+
+**What happens when credit is exhausted?** Follow the warning and service-state information shown in the current dashboard/terms. Keep an origin-capacity or maintenance plan for billing failures.
+
+**What may I send to support?** Send the Marketplace user ID, site domain, time, amount, and transaction reference. Never send a full card number, security code, password, or API key.
+
+Related guides: [CDN plugin](CDN-Plugin), [CDN Storage](CDN-Storage), and [storage comparison](Storage-Options). Billing assistance is available through [professional support](mailto:developer@streamphp.com).

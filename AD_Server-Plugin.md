@@ -1,4 +1,6 @@
-The **AD_Server** plugin allows you to create advertisements using the videos in your libraries. It is based on **VMAP** and **VAST** standards, ensuring a structured and effective way to manage and deliver video ads on your AVideo platform.
+# AD Server plugin
+
+AD Server creates advertising campaigns using videos in your AVideo library and supports VAST/VMAP delivery workflows.
 
 **Make sure you know all types of ads possible on the AVideo Platform, click [here](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-Advertising).**
 
@@ -12,7 +14,7 @@ VAST stands for Video Ad Serving Template, a standard for structuring ad tags th
 
 ## Why These Standards Are Important
 
-VMAP and VAST provide a standardized approach for ad delivery across various platforms and devices. VMAP defines when ads should be displayed during a video, while VAST ensures the ads are served correctly. These standards are crucial for publishers who need to scale their ad delivery effectively.
+VMAP defines when ad breaks occur; VAST describes the ad media/tracking returned for a break. Supporting the standards does not guarantee that every outside ad tag is compatible, so test the exact provider tag.
 
 ## Requirements
 
@@ -61,11 +63,9 @@ On the right side, you can see a list of campaigns with buttons to:
 
 In the first field, type the name of a video. A list will appear below—choose a video, fill in the other fields, and click the green **Add Video** button. The videos chosen here will randomly appear in your campaign.
 
-### Sample Site
+### Campaign interface example
 
-You may have noticed we have a plugin called **AdsForJesus**. This plugin automatically adds ads to your videos, and it is powered by the website [https://videos.forjesus.tv/](https://videos.forjesus.tv/).
-
-Here’s how the site’s plugin configuration looks:
+The following animation shows an earlier version of the campaign configuration interface. Labels may differ in the current version.
 
 ![chrome-capture (4)](https://user-images.githubusercontent.com/18009293/99834850-94d8bc80-2b42-11eb-89b8-4780aaac5bf8.gif)
 
@@ -91,5 +91,13 @@ Here’s how the site’s plugin configuration looks:
 
 ## Ad Performance Reports
 
-Once you have set up your campaigns and started delivering ads, you can monitor ad performance using the **Video Ad Events Report**. This report provides insights into how ads are performing, including data on event types and campaigns. You can find the tutorial for the report here:  
+Once you have set up your campaigns and started delivering ads, you can monitor ad performance using the **Video Ad Events Report**. This report provides insights into how ads are performing, including data on event types and campaigns. You can find the tutorial for the report here:
 [Video Ad Events Report Tutorial](https://github.com/WWBN/AVideo/wiki/Video-Ad-Events-Report).
+
+## Common questions
+
+**Why is a campaign not playing?** Check status, dates, inventory, placement, viewer targeting, frequency limits, video access, and whether an ad blocker stopped the request.
+
+**Why does an external VAST tag fail?** Inspect the browser network/console for HTTPS, CORS, wrapper, timeout, media-format, and tracking errors.
+
+**Are report events equal to unique people?** No. Impressions/events and unique viewers are different measurements.

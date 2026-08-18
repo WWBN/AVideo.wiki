@@ -1,31 +1,43 @@
-### Setup problems
+# MySQL/MariaDB troubleshooting
 
-If you have general mysql-problems on setup, it is always a good idea to put phpMyAdmin on the server and look, if you can login. 
+Start with the exact error, service status and logs. Installing a public database administration interface such as phpMyAdmin is not a diagnostic requirement and increases the attack surface.
 
-If this works, YouPHPTube should be able to use the database also.
+## Basic checks
 
-If not, recheck your setup.
+```bash
+sudo systemctl status mariadb
+sudo journalctl -u mariadb --since '15 minutes ago'
+mysql --version
+```
 
-### 2002 No such file or directory
+The service may be named `mysql`, run in Docker, or be hosted elsewhere. Test from the same server/container and with the same host, port, database and username used by AVideo. Do not expose the password on the command line or in a screenshot.
 
-This can only appear after setup.
+AVideo's database values are stored in `videos/configuration.php`; never publish this file. A successful administrator/root login does not prove AVideo's limited database user has access.
 
-Recheck, if the php-mysql-extension is installed.
+## Error 2002: no such file or directory / connection refused
 
-### SQLSTATE[08004] [1040] Too many connections
+Common causes are a stopped database, wrong host/port, using a local socket when TCP is required, missing PHP MySQL extension, container hostname confusion or firewall rules. `localhost` may select a Unix socket; `127.0.0.1` selects TCP, and neither points to another Docker container.
 
-If this error appears some times, the connection-limit of mysql-server is to low. This can disappear automaticly, when the visitors decreasing - this means, it can also break again, so prepare yourself.
+Verify the intended connection method before changing permissions or reinstalling packages.
 
-In your **my.conf** file (usually located **in /etc**) find the line that says:
+## Error 1040: too many connections
 
-`[mysqld]`
+This means the server's connection limit was reached. Increasing `max_connections` without finding the cause can consume more memory and postpone another outage.
 
-And somewhere below that set
+1. Check current/max connections and the process list.
+2. Identify slow queries, abandoned workers, traffic spikes or plugins opening excessive connections.
+3. Check database CPU, memory and disk latency.
+4. Correct the cause and size connection limits together with available memory.
+5. Change the correct active MariaDB/MySQL configuration file, validate it and restart during a maintenance window if required.
 
-`max_connections=500`
+Do not copy an arbitrary value such as `500`; each connection has memory cost and the safe value depends on workload and configuration.
 
-Or whatever numeric value you need.
+## Access denied
 
-More information here: [MySQL 5.5 Reference Manual: Too many connections](https://dev.mysql.com/doc/refman/5.5/en/too-many-connections.html).
+Confirm the exact database username, authentication host (for example `localhost` versus another service), password, database name and grants. Use a dedicated AVideo user with privileges only on its database. Reset the credential deliberately and update AVideo immediately; do not grant global/root access as a shortcut.
 
-Copy-paste from https://stackoverflow.com/questions/2229974/sqlstate08004-1040-too-many-connections
+## Database server has gone away / packet errors
+
+Check the first error and operation size, database uptime/restarts, network interruptions, `max_allowed_packet`, timeouts, disk/full conditions and slow transfers. See [Error while sending QUERY packet](Error-while-sending-QUERY-packet-cpanel).
+
+When asking for help, include the database product/version, deployment layout, exact numeric error code, timestamp and sanitized log lines. Remove queries containing personal data and all credentials.

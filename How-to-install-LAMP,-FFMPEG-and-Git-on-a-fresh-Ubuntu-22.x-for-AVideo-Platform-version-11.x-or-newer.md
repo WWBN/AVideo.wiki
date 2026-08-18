@@ -1,155 +1,46 @@
-**This Tutorial will guide you on the basic AVideo installation Streamer + Encoder + Live server (Nginx RTMP)**
+# Ubuntu 22.x Installation — Superseded Guide
 
-## Help on the installation
+The former page used a single large command that mixed the main site, Encoder, live-server compilation, unrelated utilities, obsolete `youtube-dl`, and broad writable permissions. Do not use that command for a new installation.
 
-### Feel free to ask us for help, you can hire us to do it for you:
-### https://streamphp.com/marketplace/?tab=services
+Use the maintained [Ubuntu 24.04 installation guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform). If you already operate AVideo on Ubuntu 22.x, use [Update AVideo Safely](How-to-Update-your-AVideo-Platform); do not rerun an installation guide over the live site.
 
-## Install Streamer + Encoder + Live (Nginx RTMP)
+## What the former all-in-one command tried to install
 
-Just copy and paste this:
+| Component | Purpose | Why the old command was retired |
+| --- | --- | --- |
+| Apache, PHP, and MySQL | Run the Streamer website/database | Package versions and security configuration change over time |
+| FFmpeg and metadata tools | Process uploaded media | Current AVideo/Encoder requirements must match the installed release |
+| AVideo Streamer and Encoder | Website plus video conversion | They should be backed up, updated, and tested as separate applications |
+| NGINX RTMP module | Live ingest and HLS generation | Compiling a live server needs its own configuration, TLS, firewall, hooks, and update plan |
+| yt-dlp/youtube-dl tools | Import authorized external URLs | `youtube-dl` instructions in the old block are obsolete; use [yt-dlp](Install-yt‐dlp) |
+| Certbot | Add HTTPS | Certificates require working DNS and an intentional Apache/Nginx virtual-host design |
 
-````
-sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp && sudo chmod a+rx /usr/local/bin/yt-dlp && sudo apt-get update -y && sudo apt-get upgrade -y && sudo apt install  ca-certificates apt-transport-https software-properties-common -y && sudo add-apt-repository ppa:ondrej/php -y && sudo apt-get install sshpass nano net-tools curl apache2 php libapache2-mod-php php-mysql php-curl php-gd php-intl php-zip mysql-server mysql-client ffmpeg git libimage-exiftool-perl libapache2-mod-xsendfile -y  && sudo a2enmod xsendfile && cd /var/www/html && sudo git clone https://github.com/WWBN/AVideo.git && cd /var/www/html && sudo git clone https://github.com/WWBN/AVideo-Encoder.git && sudo curl -L https://yt-dl.org/downloads/latest/youtube-dl -o /usr/local/bin/youtube-dl && sudo chmod a+rx /usr/local/bin/youtube-dl && sudo apt-get install build-essential libpcre3 libpcre3-dev libssl-dev php-xml -y && sudo a2enmod rewrite && sudo chown www-data:www-data /var/www/html/AVideo/plugin && sudo chmod 755 /var/www/html/AVideo/plugin && sudo apt-get install unzip -y && sudo apt-get install htop python3-pip -y && cd /var/www/html/AVideo/plugin/User_Location/install && sudo unzip install.zip && sudo pip3 install youtube-dl && sudo pip3 install --upgrade youtube-dl && sudo a2enmod expires && sudo a2enmod headers && sudo chmod 777 /var/www/html/AVideo/vendor/ezyang/htmlpurifier/library/HTMLPurifier/DefinitionCache/Serializer/ && sudo mkdir /var/www/tmp && sudo chmod 777 /var/www/tmp && sudo apt-get install --reinstall zlib1g zlib1g-dev -y && sudo mkdir ~/build && cd ~/build && sudo git clone https://github.com/arut/nginx-rtmp-module.git && sudo git clone https://github.com/nginx/nginx.git && cd nginx && sudo ./auto/configure --with-http_ssl_module --with-http_stub_status_module --add-module=../nginx-rtmp-module --with-cc-opt="-Wimplicit-fallthrough=0" && sudo make && sudo make install && cd /usr/local/nginx/html && sudo wget https://raw.githubusercontent.com/WWBN/AVideo/master/plugin/Live/install/stat.xsl && sudo pip3 install glances && sudo apt install certbot python3-certbot-apache software-properties-common snap snapd -y
+### Questions answered by the old step-by-step sections
 
-````
+| Question | Current answer |
+| --- | --- |
+| Which MySQL password goes into AVideo? | A dedicated AVideo database user's unique password, not the MySQL root/administrator account |
+| Why create an Apache virtual host? | It maps the real public domain to the AVideo directory and scopes rewrite/XSendFile rules |
+| Why does the domain need to be in NGINX? | A public Live/HLS hostname must match its server block, certificate, and URLs shown to viewers |
+| Should Apache and NGINX both listen on 443? | Not on the same IP/port without a proxy/container design; decide which service is public and where TLS terminates |
+| When should NGINX restart? | Only after its configuration test succeeds; prefer reload through the service manager |
+| Where do I open AVideo after setup? | At the exact HTTPS domain configured in DNS, Apache, the certificate, and AVideo's `webSiteRootURL` |
 
-# MySQL Password
+The retired commands used generic domains and a custom NGINX layout. Copying them without replacing every placeholder or understanding which service owns ports 443/8443 can break both the website and live playback.
 
-After that, you need to set your mysql-root-password. This step has moved from Ubuntu 16 (password set while install) to Ubuntu 18 (password can be set anytime).
+## If you already have an Ubuntu 22.x server
 
-The most simple seems to be this:
+1. Record the AVideo, Encoder, plugin, PHP, database, and operating-system versions.
+2. Back up the database, `videos/configuration.php`, media, custom/paid plugins, Encoder profiles, live configuration, and certificates.
+3. Copy the backup away from the server and test restoration.
+4. Review supported upgrade paths for the operating system and every AVideo component.
+5. Prefer testing the migration on a fresh supported server before moving production DNS.
+6. Do not rerun the old installer: it can conflict with the live database, files, users, ports, and custom configuration.
 
-    sudo mysql_secure_installation
+## Common questions
 
-or
+**Is Ubuntu 22.x itself the only problem?** No. This page was superseded mainly because its single command mixed several independently managed services and obsolete/insecure practices. Check the support status of both the operating system and your installed application stack.
 
-    sudo mysqladmin -u root OLDPASSWORD NEWPASSWORD
+**Can I copy only the old command's package list?** Do not assume it matches a current release. Start with the current requirements and add only the components your deployment uses.
 
-or, if none of them work
-
-    sudo mysql
-    ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'NEWPASSWORD';
-
-Replace NEWPASSWORD with your password.
-
-Source and more info are [here](https://linuxconfig.org/how-to-reset-root-mysql-password-on-ubuntu-18-04-bionic-beaver-linux), maybe also [Issue 796](https://github.com/WWBN/AVideo/issues/796) can help you.
-    
-## Apache Virtual Host
-
-Virtual hosting is a method for hosting multiple domain names (with separate handling of each name) on a single server (or pool of servers). This allows one server to share its resources, such as memory and processor cycles, without requiring all services provided to use the same hostname.
-
-### create the virtual host file
-
-Open a terminal or a console and write the following commands
-
-Go to your sites-available apache2 folder with:
-
-````
-cd /etc/apache2/sites-available/
-````
-
-Open that new file (mysite.com.conf) with your best text editor or use:
-
-````
-sudo nano mysite.com.conf
-````
-
-Copy and paste the text below into your mysite.com.conf file, do not forget to replace the mysite.com with your domain name
-
-````
-<VirtualHost *:80>
-    DocumentRoot "/var/www/html/AVideo"
-    ServerName mysite.com
-    # ServerAlias www.mysite.com
-    ServerAdmin webmaster@localhost
-    ErrorLog ${APACHE_LOG_DIR}/error.log
-    CustomLog ${APACHE_LOG_DIR}/access.log combined
-</VirtualHost>
-<VirtualHost *:443>
-    DocumentRoot "/var/www/html/AVideo"
-    ServerName mysite.com
-    # ServerAlias www.mysite.com
-    ErrorLog ${APACHE_LOG_DIR}/error.log
-    CustomLog ${APACHE_LOG_DIR}/access.log combined
-</VirtualHost>
-<Directory /var/www/html/AVideo/>
-    Options Indexes FollowSymLinks
-    XSendFile on
-    XSendFilePath /var/www/html/AVideo/
-    AllowOverride All
-    Require all granted
-    Order Allow,Deny
-    Allow from All
-</Directory>
-````
-
-Enable the site as follows:
-
-````
-sudo a2ensite mysite.com
-````
-
-Restart your apache2 web server
-
-````
-sudo /etc/init.d/apache2 restart
-````
-
-## Install the SSL with let's encrypt
-
-### Install certbot
-
-````
-sudo snap install --classic certbot
-sudo mv /usr/bin/certbot /usr/bin/certbot_old
-sudo ln -s /snap/bin/certbot /usr/bin/certbot
-````
-
-### Install the SSL
-
-Run this command and follow the steps
-
-````
-sudo certbot --apache --register-unsafely-without-email --redirect
-````
-
-### Install the certbot for Nginx
-
-````
-sudo apt-get install python3-certbot-nginx -y
-````
-
-To make sure you have the correct nginx.conf and the correct directories run those commends
-
-````
-sudo mv /usr/local/nginx/conf/nginx.conf /usr/local/nginx/conf/nginx.conf.old && cd /usr/local/nginx/conf/ && sudo wget https://raw.githubusercontent.com/WWBN/AVideo/master/plugin/Live/install/nginx.conf && sudo mkdir /HLS && sudo mkdir /HLS/live && sudo mkdir /HLS/low
-sudo mv /usr/sbin/nginx /usr/sbin/nginx.old && sudo cp /usr/local/nginx/sbin/nginx /usr/sbin/nginx
-sudo mv /etc/nginx/nginx.conf /etc/nginx/nginx.conf.old && sudo cp /usr/local/nginx/conf/nginx.conf /etc/nginx/nginx.conf
-````
-
-### Install the SSL for Nginx
-
-````
-sudo certbot --nginx --nginx-server-root /usr/local/nginx/conf --no-redirect
-````
-
-### Replace the port number on the nginx.conf 
-
-````
-sudo sed -i 's/listen 443 ssl/listen 8443 ssl/g' /usr/local/nginx/conf/nginx.conf 
-````
-
-### Restart Nginx
-
-````
-sudo /usr/local/nginx/sbin/nginx -s stop && sleep 1 && sudo /usr/local/nginx/sbin/nginx
-````
-
-
-## Open the site on the browser
-
-Open your best web browser and write in its address bar: mysite.com
-
-We hope you have fun!
-If you need help, have any question or Issue please open an Issue on [https://github.com/WWBN/AVideo/issues](https://github.com/WWBN/AVideo/issues)
+**Where are the Encoder and Live instructions?** Begin with [Private Encoder](Private-Encoder), [Live Plugin](Live-Plugin), and [Live server setup](Set-up-my-own-Stream-Server) after the main website works.

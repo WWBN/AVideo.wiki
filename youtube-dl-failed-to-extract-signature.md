@@ -1,86 +1,51 @@
-# Fixing "Unable to Extract Signature" Error
+# URL import fails with a signature or extractor error
 
-## What Error Are You Seeing?
+Messages such as “signature extraction failed” or “unable to extract video data” usually mean the external provider changed its site and the installed extractor no longer understands it. They can also mean the URL requires authorization, is unavailable in the server's region, or is not supported.
 
-You may see one of these error messages when trying to import videos from YouTube:
+| Symptom | Most useful first check |
+| --- | --- |
+| Signature/extractor error | Installed yt-dlp version and current official yt-dlp issues |
+| URL unsupported | Whether yt-dlp supports that provider/content type |
+| Login, age, or private-content error | Whether an authorized supported integration is available; never share personal cookies |
+| Works in SSH but not in AVideo | Exact executable path and service account shown in the Encoder log |
+| Works on your computer but not the server | Provider region/IP rules, DNS, firewall, and whether the browser depended on a signed-in session |
+| Started failing without an AVideo update | The external provider may have changed its page/API |
 
-- **"Unable to extract Initial JS player signature function name"**
-- **"ERROR: Signature extraction failed"**
-- **"Unable to extract video data"**
+## Check in this order
 
----
+1. Confirm the URL works and that you are authorized to copy its content.
+2. If the official release binary is installed at `/usr/local/bin/yt-dlp`, check and update it with one paste:
 
-## Why Does This Happen?
+   ```bash
+   /usr/local/bin/yt-dlp --version && sudo /usr/local/bin/yt-dlp -U && /usr/local/bin/yt-dlp --version
+   ```
 
-Google frequently changes how YouTube videos are accessed. This breaks video download tools like `youtube-dl` and `yt-dlp`. 
+   If it came from `apt`, `pipx`, a container, or another package manager, update it with that same method instead. Do not overwrite a managed package with a different installer.
 
-**The solution is simple: update your download tool to the latest version.**
+3. Test the exact executable as the account used by AVideo/Encoder (commonly `www-data`).
+4. Reproduce once and inspect the Encoder log for the real command/path and first error.
 
----
+See [Installing yt-dlp](Install-yt‐dlp) and the [official yt-dlp issue tracker](https://github.com/yt-dlp/yt-dlp/issues).
 
-## Solution 1: Update yt-dlp (Recommended)
+Do not install legacy `youtube-dl` over the current executable, use `sudo pip` against system Python, or paste personal cookies into a public ticket. If the latest official yt-dlp release still fails, check its current issues and wait for a supported fix rather than trying to bypass the provider's access controls.
 
-**yt-dlp** is the modern replacement for youtube-dl. It's faster and updated more frequently.
+When requesting help, include the provider (not a private URL), yt-dlp version, installation method and sanitized error. Remove cookies, tokens, usernames and private media details.
 
-### Install yt-dlp (if not installed)
+## Common questions
 
-```bash
-sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
-sudo chmod a+rx /usr/local/bin/yt-dlp
-```
+**Why does the URL work in my browser but fail on the server?** Your browser may have a signed-in session, cookies, a different region/IP, or JavaScript behavior that the server does not have.
 
-### Update yt-dlp to Latest Version
+**Will updating always fix a signature error?** No. An update often helps after a provider change, but the content may require authorization, block the server's region/IP, forbid extraction, or not be supported yet.
 
-```bash
-sudo yt-dlp -U
-```
+**Can I send my cookies to support?** No. Cookies can grant access to your account. Keep them private, revoke exposed sessions, and do not use them to bypass provider controls.
 
-Or reinstall with curl:
+**Why does AVideo still use an old version after I updated?** The web/Encoder service may call a different executable. Read the Encoder log for the exact path and test that path as the same service account.
 
-```bash
-sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
-```
+## Related import plugins and guides
 
----
-
-## Solution 2: Update youtube-dl (Legacy)
-
-> ⚠️ **Note:** youtube-dl is updated less frequently. We recommend switching to yt-dlp.
-
-### Update youtube-dl
-
-```bash
-sudo pip3 install --upgrade youtube-dl
-```
-
-Or using pip:
-
-```bash
-sudo pip install --upgrade youtube-dl
-```
-
----
-
-## Still Not Working?
-
-If updating doesn't fix the issue:
-
-1. **Wait a few days** - Sometimes a fix takes time to be released
-2. **Check for updates again** - New releases come out frequently
-3. **Try yt-dlp** if you're using youtube-dl
-4. **Check GitHub Issues:**
-   - [yt-dlp Issues](https://github.com/yt-dlp/yt-dlp/issues)
-   - [youtube-dl Issues](https://github.com/ytdl-org/youtube-dl/issues)
-
----
-
-## Quick Reference
-
-| Tool | Update Command |
-|------|----------------|
-| yt-dlp | `sudo yt-dlp -U` |
-| youtube-dl | `sudo pip3 install --upgrade youtube-dl` |
-
----
-
-**Remember:** Google changes YouTube frequently, so you may need to update these tools regularly (sometimes weekly).
+| Page/plugin | Use it for |
+| --- | --- |
+| [Install yt-dlp](Install-yt‐dlp) | Install, test, and update the extractor safely |
+| [Import a YouTube playlist](Import-a-Full-playlist-from-Youtube) | Queue multiple authorized items from a playlist |
+| [Bulk Embed](BulkEmbed-Plugin) | Add supported external embeds without copying/encoding each source file |
+| [YouTube API](YouTubeAPI-Plugin) | Configure YouTube API features that require official credentials |

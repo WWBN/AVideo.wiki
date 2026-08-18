@@ -1,51 +1,91 @@
-# Update - Deprecated tutorial
+# CDN for Videos Only — Legacy Method
 
-**This Tutorial is deprecated, as long as we now transfer files using chunks, feel free to configure any CDN in your whole website**
+This page previously described a 2020 workaround using a separate media domain and the `videosCDN` setting. It is retained as a concept for older installations, not as a current step-by-step configuration.
 
-# Why use a CDN?
+For a new setup, begin with [Storage Options](Storage-Options), [CDN Plugin](CDN-Plugin), and [CDN Storage](CDN-Storage).
 
-To minimize the distance between the visitors and your website’s server, a CDN stores a cached version of its content in multiple geographical locations, the benefits of the use of a CDN are:
+| Your goal | Recommended product | Advantage |
+| --- | --- | --- |
+| Faster delivery to a large or distant audience | [CDN](CDN-Plugin) | Keeps heavy viewer traffic away from one origin server |
+| Managed remote capacity for a growing library | [CDN Storage](CDN-Storage) | Avoids repeatedly buying and moving to larger local disks |
+| Both storage and global delivery | [CDN Storage](CDN-Storage) with [CDN](CDN-Plugin) | The simplest integrated growth path |
 
-* Faster load times for web and mobile users
-* Quickly scalable during times of heavy traffic
-* Minimizes risk of traffic spikes at point of origin, ensuring site stability
-* Decreases infrastructure costs due to traffic offloading (less load on origin)
-* Better site performance
+## Questions to answer before enabling a CDN
 
-# UPDATE on 2020-03-19
+1. Will browser uploads pass through the CDN/proxy, and what upload limits apply to your plan?
+2. Does the CDN support byte-range requests, HLS playlists/segments, CORS, and the required cache behavior?
+3. How will private, paid, password-protected, or signed media avoid being cached publicly?
+4. How will cache be purged when media is replaced or deleted?
+5. Who pays origin egress and CDN delivery costs?
+6. Is the CDN a cache only, or is it also the only copy of the media?
 
-> On streamer version 8.6 and encoder 3.1 you probably can use any CDN in the whole URL.
-> the upload limit is not an issue anymore as long as the videos are transferred in chunks
+Chunked uploads reduce per-request upload size but do not make every proxy/CDN configuration safe. Test a large upload, MP4 seeking, HLS playback, private content, deletion, and cache purge before sending production traffic through it.
 
-# For older versions 
+## Why the older guide used a separate media domain
 
-This tutorial will describe how we set up the CDN (Cloudflare https://www.cloudflare.com/) to our videos.
+The website upload request and the viewer's media request are different:
 
-# Why can't we use CDN direct into my AVideo Platform site?
+| Request | Direction | Typical concern |
+| --- | --- | --- |
+| Upload | User → AVideo/Encoder | Large request limits, timeouts, authentication, temporary storage |
+| Playback | AVideo/storage/CDN → viewer | Speed, range requests, HLS segments, cache, privacy tokens |
 
-The short answer is: Because we will not be able to upload videos.
+Older reverse-proxy/CDN plans could accept ordinary web pages but reject a large browser upload before it reached AVideo. The historical workaround created a media-only hostname such as `media.example.com`, enabled the third-party CDN there, and placed that URL in the legacy CustomizeAdvanced `videosCDN` setting. The main upload/site hostname remained outside that proxy path.
 
-We choose to use Cloudflare as our CDN, but enable Cloudflare on AVideo Platform sites, makes the site useless as long as Cloudflare limit the max upload file limit to 100 MB and is not hard to have videos larger than that.
+That design was for older versions and is not the recommended new AVideo CDN/CDN Storage setup. It also did not move the files to new storage by itself; it changed the public delivery hostname for supported static content.
 
-> Depending on the plan your domain is subscribed to, Cloudflare limits data uploads to the following sizes:
+## Historical upload-limit example
 
-> * 100MB Free
-> * 100MB Pro
-> * 200MB Business
-> * 500MB Enterprise
+The 2020 page documented these then-current Cloudflare per-request limits:
 
-> The upload limits apply only if you have Cloudflare enabled (Orange cloud next to the DNS records on the DNS settings page). For example, if your domain is subscribed to the Pro plan, a visitor to your website can upload data up to 100MB, per request. This limit overrides any upload limit you may have set over a 100MB at your origin.
+| Historical plan | Historical value shown in the old guide |
+| --- | ---: |
+| Free | 100 MB |
+| Pro | 100 MB |
+| Business | 200 MB |
+| Enterprise | 500 MB |
 
-This is also described here https://github.com/WWBN/AVideo/wiki/About-Video-Upload
+These are retained only to explain why the workaround existed. They are **not current pricing or plan guarantees**. Providers change limits, allow plan-specific adjustments, and may treat chunked uploads differently. Always check the current account dashboard/documentation for the proxy you actually use.
 
-# Our Solution
+## What changed with chunked uploads
 
-Create a separate domain or subdomain for your videos
+The original page noted that Streamer 8.6 and Encoder 3.1 introduced a workflow where video data could be transferred in smaller chunks. A large video was no longer necessarily one large HTTP request, reducing the chance that a per-request limit would reject it.
 
-This new domain will not be used to upload videos, only to host our static content, like videos and images
+Chunking does not remove every limit. A proxy can still restrict:
 
-For example for the demo site, I create a domain called https://demo.avideo.com/, it is basically a copy of the demo site, also the same host. but if you try to upload a video to that site, it will not work, due to the upload limit.
+- individual chunk size;
+- total request/session duration;
+- idle time between chunks;
+- request body inspection;
+- number/rate of requests;
+- WebSocket or long-polling behavior;
+- final transfer from Encoder to Streamer/storage.
 
-So we can enable Cloudflare on this domain, and tell AVideo Platform to use this domain to our static content. to do this you must go to the **CustomizeAdvanced** plugin and put your CDN site (https://demo.avideo.com./) on the **videosCDN** field.
+## Recommended current choices
 
-In essence, CDN puts your content in many places at once, providing superior coverage to your users. For example, when someone in London accesses your US-hosted website, it is done through a local UK PoP. This is much quicker than having the visitor’s requests, and your responses, travel the full width of the Atlantic and back.
+| Goal | Recommended path | Why it is easier |
+| --- | --- | --- |
+| Accelerate the complete supported AVideo delivery path | [AVideo CDN](CDN-Plugin) | Integrated edge-delivery configuration |
+| Remove local-disk growth from the media library | [CDN Storage](CDN-Storage) | Managed remote storage plus CDN delivery |
+| Keep a third-party web proxy | Test it first with the checklist below | You remain responsible for its upload, cache, privacy, and origin rules |
+
+## Test before enabling a proxy/CDN for the whole site
+
+1. Upload a file larger than the provider's smallest documented request threshold.
+2. Confirm the upload reaches 100%, enters the Encoder, returns, and becomes playable.
+3. Seek near the end of a large MP4 and confirm byte-range responses work.
+4. Play every HLS quality and inspect playlist/segment requests.
+5. Test a signed-out user, authorized user, unauthorized group member, password video, and paid video.
+6. Replace/delete a disposable video and confirm stale cached objects are purged or expire correctly.
+7. Test login, password recovery, administration, Socket/WebSocket, and Live/WebRTC features used by the site.
+8. Confirm the origin is not accidentally public when it was meant to accept only CDN traffic.
+
+## Common questions
+
+**Does `videosCDN` upload my existing library to another company?** No. In the historical design it changed the delivery base URL; file synchronization/storage still had to exist separately.
+
+**Does chunking mean every CDN is compatible?** No. It solves only part of the large-request problem.
+
+**Can a public cache expose private videos?** Yes, if cache keys, cookies, authorization, query tokens, or response headers are configured incorrectly. Test access rules before production.
+
+**Why use AVideo CDN instead?** It is the integrated product path, reduces origin traffic, and makes it easier to sell reliable global delivery without teaching customers to assemble unrelated proxy rules.

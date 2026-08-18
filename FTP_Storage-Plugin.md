@@ -1,28 +1,34 @@
-A flexible way to store your files in a different server location, using FTP or SSL-FTP to transmit the files
+# FTP Storage plugin
 
-This plugin is based on this project https://github.com/Nicolab/php-ftp-client
+FTP Storage transfers supported video files to a separate FTP/FTPS server. Viewers play the files through a public HTTPS endpoint served by that remote server.
 
-### Requiriments
+FTP credentials and the playback endpoint solve different tasks: FTP writes the files; HTTP/HTTPS delivers them to viewers.
 
-In addition to the FTP server, you will also need a web server on the same FTP server, this web server will be used as the endpoint.
+## Configure it in the UI
 
-The files will be stored in a separate server and will be transferred using the FTP protocol. But when a video is required to play we will play the video directly from your FTP server, so your client will need to access the file directly from the endpoint
+1. Create a restricted FTP account and a destination directory outside executable web paths.
+2. Confirm the same files can be served from an HTTPS URL.
+3. In AVideo, open **Admin → Plugins → FTP_Storage → parameters**.
+4. Replace every example/default hostname, user, password, port, path, and endpoint.
+5. Select SSL and passive mode according to the FTP server.
+6. Save and use the plugin's connection/test action.
+7. Upload one short test video and verify playback, seeking, privacy, and deletion while signed out.
 
-### Parameters
+| Parameter | Purpose |
+| --- | --- |
+| `hostname`, `port` | FTP/FTPS connection address |
+| `username`, `password` | Restricted transfer credential; keep private |
+| `path` | Remote directory where files are written after login |
+| `SSL` | Uses the server's supported encrypted FTP mode |
+| `passiveMode` | Selects passive FTP networking |
+| `endpoint` | Public HTTPS base URL used for viewer playback |
 
-1. hostname: the hostname used to connect to your FTP server
-1. username: the username used to connect to your FTP server
-1. password: the password used to connect to your FTP server
-1. port: the port used to connect to your FTP server
-1. path: This is where the FTP script should save the files after login
-1. SSL: check if your FTP requires SSL
-1. passiveMode: check if your FTP requires the passive mode
-1. endpoint: Your endpoint MUST be the FTP URL, the HTTP URL you use to access your files on the FTP server
+If AVideo uses HTTPS, the endpoint must also use a certificate trusted by browsers. Do not use a private IP such as `192.168.x.x` as a public viewer endpoint.
 
-### More about endpoint
+## Common questions
 
-For example, if you have an FTP server and a webserver hosted on the IP 192.168.0.2, and you upload your files to the path: ./myUploadedFiles/, your endpoint will be http://192.168.0.2/myUploadedFiles/
+**Why does the connection test fail?** Check DNS, port/firewall, FTP mode, credentials, path permissions, and passive-port configuration.
 
-### Important
+**Why did upload work but playback fail?** Check the HTTPS endpoint, URL-to-path mapping, certificate, MIME/range support, and public file permissions.
 
-If your Streamer is hosted using SSL (HTTPS) your FTP endpoint MUST also use SSL
+**Does this automatically provide a CDN or backup?** No. Plan delivery capacity and backups separately.

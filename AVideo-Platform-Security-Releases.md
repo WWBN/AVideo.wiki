@@ -1,237 +1,204 @@
-# AVideo Platform Security
+# AVideo security and incident response
 
-This page contains security best practices, known vulnerabilities, and security releases for the AVideo Platform. **Keeping your installation secure is critical** - please review this document regularly.
+This page is an operational checklist, not a complete security guarantee. Security depends on AVideo, its plugins, the operating system, web server, database, Encoder, live server, CDN and administrator practices.
 
-> ⚠️ **Important:** Always update your AVideo installation when security patches are released. Monitor the [GitHub releases page](https://github.com/WWBN/AVideo/releases) for security announcements.
+## Minimum production checklist
 
----
+- Keep AVideo, plugins, PHP, the operating system and other services on supported versions.
+- Use HTTPS with a valid certificate and redirect public HTTP traffic appropriately.
+- Use unique passwords and least-privilege accounts for administrators, databases, SMTP and integrations.
+- Enable multi-factor authentication where available.
+- Expose only required ports; never expose MySQL/MariaDB or Memcached to the public internet.
+- Store secrets outside public pages and repositories. Protect `.env` and `videos/configuration.php`.
+- Give the web server write access only where the application actually requires it. Never use `chmod 777` as a fix.
+- Back up databases, media, configuration and custom code, and test restoration.
+- Monitor failed logins, unexpected administrators, changed files, error logs, disk use and CPU use.
+- Follow the release channel supplied with your AVideo download and review each release before updating.
 
-## Table of Contents
+See [Why use HTTPS](Why-use-HTTPS), [How to update](How-to-Update-your-AVideo-Platform) and [How to make a backup](How-to-make-a-backup).
 
-1. [Security Best Practices](#security-best-practices)
-2. [How to Report Security Issues](#how-to-report-security-issues)
-3. [Checking for Vulnerabilities](#checking-for-vulnerabilities)
-4. [Security Releases History](#security-releases-history)
+## Security best practices explained
 
----
+### 1. Keep every component updated
 
-## Security Best Practices
+Updating only the AVideo folder is not enough. A production service also depends on plugins, PHP, Composer/vendor libraries, the database, Apache/Nginx, FFmpeg, the Encoder, the live server, Docker images when used, and the operating system.
 
-Follow these guidelines to keep your AVideo installation secure:
+| Component | Why an update matters | Safe habit |
+| --- | --- | --- |
+| AVideo and Encoder | Fixes application bugs and security weaknesses | Read release notes, back up, update both compatible components, run database updates, and test |
+| Plugins/themes | A plugin can process logins, payments, uploads, or private data | Inventory versions/licenses and update only from the trusted source |
+| PHP/web server/database | These services parse requests and store important data | Use supported packages and schedule maintenance instead of postponing indefinitely |
+| FFmpeg/import tools | They process complex files received from users or providers | Keep supported versions and limit which accounts can submit work |
+| Operating system/container images | Supplies libraries, certificates, and network services | Apply security updates and retire end-of-life images/releases |
 
-### 1. Always Keep AVideo Updated
+Use [Update AVideo Safely](How-to-Update-your-AVideo-Platform); never discard unknown local changes simply to make `git pull` succeed.
 
-- Regularly check for updates: **Admin → Update Version**
-- Monitor [GitHub Releases](https://github.com/WWBN/AVideo/releases) for security patches
-- Update immediately when security releases are announced
-- See: [How to Update your AVideo Platform](https://github.com/WWBN/AVideo/wiki/How-to-Update-your-AVideo-Platform)
+### 2. Use HTTPS everywhere users send secrets
 
-### 2. Use HTTPS (SSL/TLS)
+HTTPS protects passwords, cookies, payment/session data, API calls, WebSocket connections, and media tokens while they travel between the user and server. A valid certificate must cover the exact public hostname and include a complete trust chain.
 
-- **Always use HTTPS** - never run a production site on HTTP
-- Get a free SSL certificate from [Let's Encrypt](https://letsencrypt.org/)
-- Redirect all HTTP traffic to HTTPS
-- See: [Why use HTTPS](https://github.com/WWBN/AVideo/wiki/Why-use-HTTPS)
+An HTTPS home page is not enough if an iframe, API, media playlist, WebSocket, or callback still uses HTTP. Browsers may block mixed content, and unencrypted internal/public routes can expose credentials. See [Redirect HTTP to HTTPS](Redirect-http-to-https) and [Why use HTTPS](Why-use-HTTPS).
 
-### 3. Set Proper File Permissions
+### 3. Use strong accounts and least privilege
 
-```bash
-# Set ownership to web server user
-sudo chown -R www-data:www-data /var/www/html/AVideo/
+- Give each operator a separate account so actions can be attributed and access can be removed individually.
+- Use a unique password that is not reused on e-mail, hosting, or another website.
+- Enable OTP/WebAuthn or another supported second factor for administrators.
+- Use [Permissions](Permissions-Plugin) when a staff member needs only moderation or another limited task.
+- Keep one tested recovery method that does not depend on an outside social-login provider.
+- Remove or disable accounts immediately when a staff relationship ends.
 
-# Set directory permissions (755)
-sudo find /var/www/html/AVideo/ -type d -exec chmod 755 {} \;
+Never give full administrator access merely to let someone upload a video or approve one item.
 
-# Set file permissions (644)
-sudo find /var/www/html/AVideo/ -type f -exec chmod 644 {} \;
+### 4. Protect the database and secrets
 
-# Make videos directory writable
-sudo chmod 775 /var/www/html/AVideo/videos/
-```
+The database normally needs a dedicated AVideo account with access only to the AVideo database. It should not use a public example password or global administrative privileges. MySQL/MariaDB should listen only on the private interface/network required by the application, not on the public internet.
 
-### 4. Protect the Videos Directory
+Treat these as secrets:
 
-The `videos/` directory should **NOT** contain executable PHP files (except `configuration.php`).
+| Secret | What exposure can allow |
+| --- | --- |
+| `videos/configuration.php` or `.env` | Database access, paths, service settings, and other private configuration |
+| Administrator/session cookie | Acting as the signed-in administrator until the session is revoked/expires |
+| API secret/token | Server-to-server API actions allowed by that credential |
+| Stream key | Broadcasting into another user's channel/event |
+| SMTP password | Sending mail as the configured account and possibly accessing more mail services |
+| Storage/CDN credentials | Reading, changing, or deleting hosted media depending on the permission scope |
+| Payment/webhook secret | Forging or intercepting payment-related callbacks depending on the integration |
 
-```bash
-# Check for unauthorized PHP files
-ls -la /var/www/html/AVideo/videos/*.php
-```
+Do not paste complete configuration files, cookies, tokens, or private URLs into public tickets.
 
-Only `configuration.php` should exist. Delete any other PHP files immediately.
+### 5. Protect uploaded and generated files
 
-**Optional:** Use the [SecureVideosDirectory Plugin](https://github.com/WWBN/AVideo/wiki/SecureVideosDirectory-Plugin) to prevent direct access to video files.
+User-controlled upload paths must not become a place where the web server executes arbitrary PHP/scripts. Keep application source separate from media where the deployment permits, block directory listing, and investigate unexpected executable files under upload/media storage.
 
-### 5. Use Strong Passwords
+[SecureVideosDirectory](SecureVideosDirectory-Plugin) helps authorize local media delivery. It does not turn HLS/MP4 into DRM and does not replace correct filesystem/web-server rules.
 
-- Admin password should be at least 12 characters
-- Use a mix of letters, numbers, and symbols
-- Never use default passwords
-- Change passwords regularly
-- Consider enabling [2FA/OTP Login](https://github.com/WWBN/AVideo/wiki/UserOTPLogin-Plugin)
+### 6. Harden the server and network
 
-### 6. Database Security
+| Area | Beginner-friendly rule |
+| --- | --- |
+| Firewall | Allow only the ports that the real website, live, WebRTC, Socket, and administration design needs |
+| SSH | Restrict who can connect, protect keys/accounts, and do not expose passwordless privileged access |
+| Database/cache | Keep database and Memcached/Redis-style services private unless a documented protected network requires them |
+| Services | Disable packages and daemons the server does not use |
+| Logs | Keep enough history to investigate, but protect personal data and secrets contained in logs |
+| Backups | Store a recoverable copy away from the live server and test restoration |
+| Monitoring | Alert on downtime, low disk/inodes, high CPU, failed jobs, certificate expiry, and unusual administrator activity |
 
-- Use a unique MySQL user for AVideo (not root)
-- Set a strong database password
-- Limit database user permissions to only what's needed
+Changing a service to an unusual port is not a substitute for authentication, updates, and firewall restrictions.
 
-### 7. Server Hardening
+### 7. Review security regularly
 
-- Keep your server OS updated
-- Use a firewall (UFW, iptables)
-- Disable unnecessary services
-- Use SSH keys instead of passwords
-- Consider fail2ban for brute-force protection
+| Frequency | Simple review |
+| --- | --- |
+| Daily/automatic | Availability, certificate, free disk/inodes, failed encoding/live jobs, and backup result |
+| Weekly | Unknown administrators, failed logins, unusual CPU/network use, recent file changes, and error logs |
+| Before an update | Backup, current versions, local changes, plugin compatibility, and rollback plan |
+| After staff/provider changes | Remove access and rotate credentials that person/provider could know |
+| After a suspected incident | Preserve evidence, isolate, rotate from a clean device, rebuild when integrity is uncertain |
 
----
+## Helpful security-related plugins
 
-## How to Report Security Issues
+| Plugin | What it adds | Important limit |
+| --- | --- | --- |
+| [SecureVideosDirectory](SecureVideosDirectory-Plugin) | Helps prevent direct access to protected video files | It does not replace operating-system updates or correct file permissions |
+| [Audit](Audit-Plugin) | Adds application activity/audit information useful for review | Logs must be protected, monitored, and retained appropriately |
+| [WebAuthn Login](WebAuthnLogin-Plugin) | Adds modern security-key/passkey-style login support when configured | Keep a tested account-recovery process |
+| [User OTP Login](UserOTPLogin-Plugin) | Adds a supported one-time-password second factor for eligible accounts | Protect recovery codes/secrets and test administrator recovery before enforcement |
+| [Login Control](LoginControl-Plugin) | Adds control around login behavior | Review settings carefully to avoid locking out legitimate administrators |
+| [Maintenance Mode](MaintenanceMode-Plugin) | Limits normal public use during incident work or risky maintenance | It does not isolate a compromised server from the network |
 
-If you discover a security vulnerability in AVideo:
+## File ownership and permissions
 
-### For Critical Vulnerabilities (Private Disclosure)
+There is no safe ownership command that fits every installation. A package deployment, Git checkout, Docker bind mount and shared-hosting account can require different owners and groups. Before changing anything:
 
-**Do NOT open a public GitHub issue** for critical security vulnerabilities.
+1. Identify the account running PHP/web requests.
+2. Compare a working file and directory in the same installation.
+3. Grant write access only to the data/cache/upload paths that require it.
+4. Keep application source read-only to the web process when your deployment permits.
+5. Record the previous values so they can be restored.
 
-Instead, contact the team privately:
-- Email: **developer@youphptube.com** or **developer@avideo.com**
-- Include detailed steps to reproduce the issue
-- Allow time for a fix before public disclosure
+Recursive ownership changes can break Git updates, expose licensed files or make an intrusion easier.
 
-### For General Security Issues
+## If you suspect compromise
 
-- Open an issue on [GitHub Issues](https://github.com/WWBN/AVideo/issues)
-- Label it as a security concern
-- Provide as much detail as possible
+Do not immediately delete the first suspicious file and declare the server clean.
 
----
+1. Isolate the host from public traffic while preserving administrator access.
+2. Take a snapshot or forensic copy and record the time, processes, connections and changed files.
+3. Rotate credentials from a known-clean device: hosting, SSH, database, AVideo admins, SMTP, API keys and payment webhooks.
+4. Compare the installation with a clean checkout of the **same version**, including plugins and dependencies.
+5. Review web-server, authentication, AVideo, database and system logs to find the entry point and persistence.
+6. Rebuild from a trusted base when integrity cannot be established; restore only inspected data.
+7. Patch the original weakness before returning the service to production.
+8. Notify affected users or authorities when applicable to your jurisdiction and data.
 
-## Checking for Vulnerabilities
+The current repository legitimately contains both `videos/configuration.php` and `videos/standalone.configuration.php`. File names alone do not prove compromise. Conversely, malware may use an innocent-looking name. Compare hashes/content and investigate how a change occurred.
 
-Run these commands periodically to audit your AVideo installation.
-
-### 1. Check for Suspicious PHP Files in Videos Directory
-
-```bash
-# List all PHP files in videos directory
-find /var/www/html/AVideo/videos/ -name "*.php" -type f
-
-# Only configuration.php should appear
-# Delete any other PHP files immediately!
-```
-
-### 2. Check for Cryptocurrency Miners
-
-```bash
-# Search for known miner files
-find /var/www/html/AVideo/ -name "xmrig*" -o -name "minerd*" -o -name "cpuminer*"
-
-# Check for suspicious processes
-ps aux | grep -E "xmrig|minerd|cpuminer"
-
-# Check high CPU usage processes
-top -bn1 | head -20
-```
-
-### 3. Check File Integrity
-
-```bash
-# Check for recently modified PHP files (last 7 days)
-find /var/www/html/AVideo/ -name "*.php" -mtime -7 -type f
-
-# Compare with git to find modified files
-cd /var/www/html/AVideo/
-git status
-git diff
-```
-
-### 4. Check for Unauthorized Users
+Useful read-only checks include:
 
 ```bash
-# In MySQL, check for unknown admin users
-mysql -u youphptube -p -e "SELECT id, user, email, isAdmin FROM avideo.users WHERE isAdmin = 1;"
+bash <<'AVIDEO_SECURITY_REVIEW'
+set -u
+cd /var/www/html/AVideo || exit 1
+echo "--- Git changes ---"
+git status --short
+git diff --stat
+echo "--- PHP files changed in the last 7 days ---"
+find . -type f -name '*.php' -mtime -7 -print
+echo "--- PHP files inside videos ---"
+find videos -type f -name '*.php' -print 2>/dev/null || true
+echo "--- Highest CPU processes ---"
+ps aux --sort=-%cpu | head -20
+echo "--- Listening network services ---"
+ss -lntup 2>/dev/null || netstat -lntup 2>/dev/null || true
+AVIDEO_SECURITY_REVIEW
 ```
 
-### 5. Review Apache/Nginx Logs
+Change the first path when AVideo is installed elsewhere. This block only collects information; it does not remove anything. Local/custom files will appear in comparisons and are not automatically malicious. The configuration files expected by your exact installation must be compared with a known-good copy. Avoid running cleanup commands copied from an old incident report against a current server.
 
-```bash
-# Check for suspicious requests
-grep -E "\.php\?" /var/log/apache2/access.log | tail -100
+### What to review when users report suspicious behavior
 
-# Check for failed login attempts
-grep -i "failed\|error\|denied" /var/log/apache2/error.log | tail -50
-```
+| Report | Check first |
+| --- | --- |
+| Unknown administrator | User list, audit/login history, database records, and who had permission to create admins |
+| Server suddenly uses high CPU | Process command/path/owner, network connections, scheduled tasks, and recently changed files |
+| Unexpected redirect or advertisement | Custom JavaScript, theme/plugin files, browser extensions, proxy/CDN rules, and modified PHP files |
+| New PHP file under media/upload storage | Preserve it for analysis, compare with a clean release, and investigate the upload path; do not execute it |
+| Repeated failed logins | Source patterns, affected accounts, exposed endpoints, password reuse, and rate-limit/login controls |
+| Files change again after replacement | Scheduled tasks, startup services, stolen credentials, writable source directories, and another compromised account/host |
 
-### 6. Automated Security Scan
+## Reporting a vulnerability
 
-Consider running periodic security scans:
-- [OWASP ZAP](https://www.zaproxy.org/) - Free web application security scanner
-- [Nikto](https://cirt.net/Nikto2) - Web server scanner
+Do not post an unpatched vulnerability, exploit, private log, access token or customer data in a public issue. Use the repository's current private security-reporting channel when available, or contact the project maintainers privately. Include the affected version, prerequisites, reproducible steps and impact, with secrets removed.
 
----
+For ordinary configuration help, use [professional support](mailto:developer@streamphp.com), but sanitize logs first.
 
-## Security Releases History
+## About historical incidents
 
-Security releases are listed below by date. **Update immediately** if you're running an affected version.
+Very old AVideo/YouPHPTube installations were targeted by uploaded cryptocurrency miners and malicious PHP files. The former security page recorded a critical miner-injection incident dated **October 26, 2017**. That date is retained as historical context, not as a complete release/security timeline.
 
----
+Exact filenames and cleanup commands from those incidents are not a reliable modern detection method. Any internet-facing legacy installation should be treated as high risk, isolated, backed up for evidence and migrated to a supported release.
 
-### Release 1: 2017-Oct-26 (Cryptocurrency Miner Injection)
+## Common questions
 
-**Severity:** Critical  
-**Affected:** Early AVideo/YouPHPTube installations  
-**Issue:** Attackers injected xmrig (Monero CPU miner) into servers
+### Is every modified file malware?
 
-Someone from IP 188.69.197.2 on Thu Oct 26 04:34:17 was hacking AVideo Platform servers for some days. They were injecting xmrig (Monero CPU miner) in the servers, causing services to be slow.
+No. Updates, custom work, generated files, permissions, and local configuration can create legitimate differences. Determine who changed the file, when, how it differs from the same trusted version, and whether the web server should be able to write there.
 
-#### How to Know if You Were Infected
+### Is deleting a miner or suspicious PHP file enough?
 
-Run this command:
+No. The attacker may have other persistence and may still hold credentials. Preserve evidence, find the entry point, rotate credentials from a clean device, patch the weakness, and rebuild from trusted sources when integrity is uncertain.
 
-```bash
-updatedb && locate xmrig
-```
+### Which PHP files are allowed in the videos directory?
 
-If you find these files, you were infected:
-```
-/var/www/html/YouPHPTube/videos/xmrig
-/var/www/html/YouPHPTube/videos/xmrig.log
-```
+Do not decide from a filename list copied from another release. This repository can legitimately include configuration PHP files. Compare your installation with a clean checkout of the same version and investigate every unexpected difference.
 
-#### How to Remove
+### Should I use `chmod 777` when uploads fail?
 
-1. Delete the malicious files:
-   ```bash
-   rm /var/www/html/YouPHPTube/videos/xmrig*
-   rm /var/www/html/YouPHPTube/videos/config.json
-   rm /var/www/html/YouPHPTube/videos/upl.php
-   ```
+No. It grants more write access than necessary and can turn another weakness into a server compromise. Identify the web-service user and grant only the specific data path and access required.
 
-2. Search for other PHP files in videos directory:
-   ```bash
-   cd /var/www/html/YouPHPTube/videos/ && ls -lah *.php
-   ```
-   
-   Only **configuration.php** is allowed here. Delete any other PHP file.
+### Can a CDN or firewall plugin make the server completely secure?
 
-3. Update your AVideo Platform:
-   - See: [How to Update your AVideo Platform](https://github.com/WWBN/AVideo/wiki/How-to-Update-your-AVideo-Platform)
-
-4. Restart your server
-
-**You're clean now!**
-
-Video instructions: https://tutorials.avideo.com/video/security-releases-release-1-2017-oct-261
-
----
-
-## Stay Informed
-
-- 🔔 **Watch** the [AVideo GitHub repository](https://github.com/WWBN/AVideo) for notifications
-- 📢 Follow [@avideoplatform](https://twitter.com/avideoplatform) on Twitter
-- 💬 Join the [Discord community](https://discord.gg/avideo)
-
----
-
-*This document is updated when new security issues are discovered. Last reviewed: 2026*
+No single layer can do that. A CDN/WAF can reduce unwanted traffic, while AVideo and server updates, least privilege, protected secrets, monitoring, and recoverable backups remain necessary.

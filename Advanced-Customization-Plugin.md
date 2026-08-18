@@ -1,37 +1,32 @@
-# What is this 
+# Advanced Customization plugin
 
-The intent of this plugin is to allow the site administrator to fine-tune both the streamer and the encoder.
+Advanced Customization hides selected upload/encoding choices and can disable AVideo's native sign-up or sign-in. These settings affect the whole site.
 
-# Options
+## Configure it in the UI
 
-## $obj->doNotShowUploadMP4Button = false;
+1. Sign in as an administrator.
+2. Open **Admin → Plugins → CustomizeAdvanced/Advanced Customization → parameters**.
+3. Record the current value before changing an option.
+4. Change one option, save, and test with a normal account.
+5. Keep an administrator recovery session open when changing sign-in settings.
 
-If you set it to true users will not be able to see the "Upload a MP4 video" button
+| Setting | When enabled (`true`) |
+| --- | --- |
+| `doNotShowUploadMP4Button` | Hides direct MP4 upload |
+| `doNotShowEncoderButton` | Hides Encoder upload |
+| `doNotShowEmbedButton` | Hides embed/import-by-link |
+| `doNotShowEncoderResolutionLow` | Hides the Encoder low-resolution choice |
+| `doNotShowEncoderResolutionSD` | Hides the Encoder SD choice |
+| `doNotShowEncoderResolutionHD` | Hides the Encoder HD choice |
+| `disableNativeSignUp` | Disables native AVideo registration |
+| `disableNativeSignIn` | Disables native AVideo password login |
 
-## $obj->doNotShowEncoderButton = false;
+Do not enable `disableNativeSignIn` until an outside login method has been tested and at least one account using it is an AVideo administrator.
 
-If you set it to true users will not be able to see the "Encode video and audio" button
+## Common questions
 
-## $obj->doNotShowEmbedButton = false;
+**Why is an upload button missing?** Recheck the three `doNotShow...Button` values and the user's upload permissions.
 
-If you set it to true users will not be able to see the "Embed a video link" button
+**How do I recover after disabling native login?** Use an already tested external administrator login. Database recovery should be the last resort and requires a backup/server administrator.
 
-## $obj->doNotShowEncoderResolutionLow = false;
-
-If you set it to true users will not be able to see the option on encoder to convert videos to **Low Resolution**
-
-## $obj->doNotShowEncoderResolutionSD = false;
-
-If you set it to true users will not be able to see the option on encoder to convert videos to **SD Resolution**
-
-## $obj->doNotShowEncoderResolutionHD = false;
-
-If you set it to true users will not be able to see the option on encoder to convert videos to **HD Resolution**
-
-##  $obj->disableNativeSignUp = false;        
-
-If you set it to true you will disable native sign up system, you will need an OAuth2 authentication method, like Facebook, Google, etc
-
-## $obj->disableNativeSignIn = false;
-
-If you set it to true users will disable native sign in system. be careful **you must make one of your OAuth users as an Admin**, otherwise you will not be able to login as Admin anymore, unless you direct change the database parameters 
+**Where do I change logos or CSS?** Use [Customize](Customize-Plugin); Advanced Customization is for behavior switches.

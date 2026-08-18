@@ -1,86 +1,80 @@
-It can be nice to force https by redirect all http-content to it.
+# Redirecting public HTTP traffic to HTTPS
 
-This job is basicly done by the webserver itself and therefore it is a job for the administrator, not youphptube.
+A production AVideo site should use HTTPS with a valid certificate. Configure the redirect at the public web server or reverse proxy that receives the request. Before redirecting, make sure the HTTPS site works and `webSiteRootURL` in `videos/configuration.php` starts with the exact public `https://` URL.
 
-We don't like to force this, because of decrease possibilitys.
+| Public entry point | Where to configure the redirect |
+| --- | --- |
+| Apache receives visitors directly | Apache port 80 virtual host |
+| Nginx receives visitors directly | Nginx port 80 server block |
+| A CDN or reverse proxy receives visitors first | The public CDN/proxy, with trusted protocol headers sent to AVideo |
 
-**By the way: If you use https, the website-address in your videos/configuration.php needs to begin with https:// too.**
+## Apache virtual host
 
-### CPanel and similiar
+The cleanest setup is a port 80 virtual host that only redirects to the canonical HTTPS host:
 
-You can try the downer apache-.htaccess-solution first.
+```apache
+<VirtualHost *:80>
+    ServerName video.example.com
+    Redirect permanent / https://video.example.com/
+</VirtualHost>
+```
 
-If this does not work, search in your hosting-menu for a option to enable this. There are various, we can not support all - in case of questions, ask your hoster.
+Keep the actual AVideo configuration in the separate `*:443` virtual host. The one-block test below validates and reloads it.
 
-### Apache
+On shared hosting, use the provider's “Force HTTPS” control when available. An `.htaccess` redirect is a fallback and must account for a trusted reverse proxy; otherwise it can loop.
 
-Apache has two possibilitys: edit the **.htaccess**-file or change the config from apache itself.
+## Nginx public web server
 
-#### .htaccess
-Add those lines to the **begin** of your **.htaccess**-file, which is in your **youphptube-folder**:
+```nginx
+server {
+    listen 80;
+    server_name video.example.com;
+    return 301 https://video.example.com$request_uri;
+}
+```
 
-    RewriteEngine On
-    RewriteCond %{HTTPS} !on
-    RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI}
+The one-block test below validates Nginx before reloading.
 
-That's it. **If you do not find the .htaccess-file**, search for a option like "show hidden files".
+## Reverse proxy or CDN
 
-##### Redirect www.streamphp.com to streamphp.com
+Terminate HTTPS and redirect at the outermost public proxy when possible. Configure it to send the original protocol/host information to AVideo, and configure AVideo/web server to trust those headers only from the known proxy. A redirect loop usually means the origin believes a proxied HTTPS request is HTTP.
 
-There can be failures in view, when you setup streamphp.com but use www.streamphp.com. You will have to redirect.
+Internal NGINX RTMP hooks may require an unredirected local HTTP endpoint even when all **public viewer traffic** is HTTPS. See [NGINX RTMP hooks and HTTPS redirects](Nginx-RTMP-Hooks-and-HTTPS-Redirect-Issue) instead of disabling public HTTPS.
 
-If you do so, do not forget to change the url in videos/configuration.php, in this case to "https://streamphp.com".
+## Validate, reload, and test with one block
 
-Add this to the begin of your .htaccess-file:
+After saving the Apache or Nginx configuration, copy this block once. Choose the server you use and enter the real public domain without `http://` or `https://`.
 
-    RewriteEngine On
-    RewriteCond %{HTTP_HOST} ^www\.youphptube\.com$ [NC]
-    RewriteRule ^(.*)$ https://streamphp.com/$1 [L,R=301]
+```bash
+set -e
 
-The source is in german, i did not quickfind another doing the same: https://seo-summary.de/301-redirect/
-Untested.
+read -r -p "Public video domain (example: video.example.com): " VIDEO_DOMAIN
+read -r -p "Web server [apache/nginx]: " WEB_SERVER
 
-Tested by author.
+if ! printf '%s' "$VIDEO_DOMAIN" | grep -Eq '^[A-Za-z0-9.-]+$'; then
+  echo "Stop: enter only a valid domain name." >&2
+  exit 1
+fi
 
-#### Apaches config file
+case "$WEB_SERVER" in
+  apache)
+    sudo apachectl configtest
+    sudo systemctl reload apache2
+    ;;
+  nginx)
+    sudo nginx -t
+    sudo systemctl reload nginx
+    ;;
+  *)
+    echo "Stop: enter apache or nginx." >&2
+    exit 1
+    ;;
+esac
 
-Under debian and ubuntu, you can find the config-files under /etc/apache2/conf-enabled/ .
+curl -I "http://${VIDEO_DOMAIN}/some/path?test=1"
+curl -I "https://${VIDEO_DOMAIN}/"
+```
 
-There, edit the config for your needs (for example: replace the url). The example starts with http (*:80-section) and ends with the targeted https-connection (*:443).
+Confirm the first response redirects once to the same path on the canonical HTTPS host and the second does not loop. Then test sign-in, media, Encoder callbacks, embeds and live playback.
 
-    <VirtualHost *:80>
-        ServerName www.example.com
-        Redirect / https://www.example.com/
-    </VirtualHost>
-
-    <VirtualHost *:443>
-        ServerName www.example.com
-        # ... SSL configuration goes here
-    </VirtualHost>
-
-This solution is more proper and eventualy secure but need more expirience and edit than the .htaccess-solution.
-
-Untested by author.
-
-Original-source for both solutions: https://stackoverflow.com/questions/4083221/how-to-redirect-all-http-requests-to-https
-
-### Nginx
-
-This is a redirect-example for nginx. If you use nginx, some more expirience is good anyway. The config-files are like always in /etc, what's the exact name for nginx can depend.
-
-    server {
-       listen         80;
-       server_name    my.domain.com;
-       return         301 https://$server_name$request_uri;
-    }
-
-    server {
-       listen         443 ssl;
-       server_name    my.domain.com;
-       # add Strict-Transport-Security to prevent man in the middle attacks
-       add_header Strict-Transport-Security "max-age=31536000" always; 
-
-       [....]
-    }
-
-This solution is untested, source: https://serverfault.com/questions/67316/in-nginx-how-can-i-rewrite-all-http-requests-to-https-while-maintaining-sub-dom
+Add HSTS only after every required subdomain and service works on HTTPS. A long HSTS policy can make a mistaken configuration difficult to recover from.

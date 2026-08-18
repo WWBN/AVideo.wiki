@@ -1,57 +1,48 @@
-### youtube-dl Is Outdated
+# Installing yt-dlp for URL imports
 
-The `youtube-dl` tool, while once popular for downloading videos from YouTube and other platforms, has seen a slowdown in updates and may not work reliably with newer changes to these platforms. As an alternative, the community has developed a more up-to-date and feature-rich tool called `yt-dlp`, which is seen as an improved fork of `youtube-dl`.
+AVideo may use `yt-dlp` when importing media from a supported URL. It is not required for ordinary file uploads. Only download media that you are authorized to copy and follow the source site's terms and applicable law.
 
-If you've been using `youtube-dl` and have been facing issues, it's recommended to switch to `yt-dlp` for a better experience.
+`youtube-dl` is the older tool. Do not install both under confusing aliases; confirm which executable AVideo is configured to call.
 
-### How to Install yt-dlp on Ubuntu:
+## Recommended Linux method
 
-1. **Update System Repositories**:
-   Before installing any new software, it's a good practice to update the system's repositories to ensure you're accessing the latest versions of packages.
-   ```bash
-   sudo apt update
-   ```
+The [official yt-dlp installation guide](https://github.com/yt-dlp/yt-dlp/wiki/Installation) offers release binaries and package-manager methods. For a system-wide official release binary on a typical Linux server:
 
-2. **Install yt-dlp**:
-   `yt-dlp` can be installed using `pip`, Python's package installer. If you don't have `pip` installed, you can install it using the package manager:
-   ```bash
-   sudo apt install python3-pip
-   ```
-   Once `pip` is installed, you can install `yt-dlp`:
-   ```bash
-   sudo pip3 install -U yt-dlp
-   ```
+```bash
+set -e
+sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
+sudo chmod 0755 /usr/local/bin/yt-dlp
+/usr/local/bin/yt-dlp --version
+ffmpeg -version
+sudo -u www-data /usr/local/bin/yt-dlp --version
+```
 
-3. **Updating yt-dlp**:
-   Since `yt-dlp` is installed via `pip`, you can easily update it using the following command:
-   ```bash
-   sudo pip3 install -U yt-dlp
-   ```
+This downloads code that will run on the server. In a controlled production environment, verify the release and its published checksums/attestations before installation.
 
-### Setting up Daily Auto-Update for yt-dlp:
+The final three lines confirm yt-dlp, FFmpeg, and access by the normal Apache/PHP account. FFmpeg is needed for merging or converting many formats.
 
-1. **Open Crontab**:
-   To edit the `crontab` for the current user, use the following command:
-   ```bash
-   crontab -e
-   ```
+## Test as the web-service account
 
-2. **Add Daily Update Command**:
-   At the end of the file, add the following line to ensure `yt-dlp` updates every day at a specific time (e.g., 2:30 AM):
-   ```
-   30 2 * * * /usr/local/bin/pip3 install -U yt-dlp
-   ```
+A successful test as your SSH user does not prove PHP can execute the command. The installation block therefore also tests as `www-data`. Replace that name in the block when PHP uses another service account. If AVideo uses a different configured path, test that exact path. Do not grant shell access or broad filesystem permissions merely to make the test pass.
 
-3. **Save and Exit**:
-   - If you're using the `nano` editor (the default for many systems): Press `CTRL + X` to close, then press `Y` to confirm the changes, and finally press `Enter` to save.
-   - If you're using the `vim` editor: Press `Esc`, then type `:wq` and press `Enter`.
+## Updating
 
-4. **Verify the Cron Job**:
-   To make sure your new cron job has been added, you can list the crontab entries with:
-   ```bash
-   crontab -l
-   ```
+For the official release binary, the project supports:
 
-You should see your new command in the list. This will ensure that `yt-dlp` is updated daily at the specified time.
+`sudo /usr/local/bin/yt-dlp -U`
 
-**Note**: The exact path to `pip3` might differ based on how it was installed and your system setup. The provided path (`/usr/local/bin/pip3`) is a common one. If `pip3` is located elsewhere, you might need to adjust the path in the cron job accordingly. You can find the path using `which pip3`.
+If installed through an operating-system package or isolated Python tool, update it with the same method used to install it. Avoid `sudo pip install` into the system Python: it can conflict with OS-managed packages.
+
+Do not schedule an unattended daily update on a production server without monitoring and rollback. Extractors change frequently, but a new release can also change dependencies or behavior. Update deliberately, verify the version and test one authorized URL.
+
+## Common problems
+
+**Command not found:** verify AVideo's configured executable path and the PHP service account's `PATH`.
+
+**Works in SSH but not AVideo:** run the version test as the web-service account and inspect AVideo/Encoder logs for disabled process functions or permission errors.
+
+**Signature/extractor error:** update yt-dlp from its official source and test again. See [URL import extraction errors](youtube-dl-failed-to-extract-signature).
+
+**Login, cookie or age restriction:** do not paste personal cookies into tickets or make them world-readable. Use only a supported, authorized integration and protect credentials.
+
+**Provider blocks the server:** a URL working in your browser does not guarantee server-side downloads are permitted. Do not use proxy or bypass instructions to evade a provider's controls.

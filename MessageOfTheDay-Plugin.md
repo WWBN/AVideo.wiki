@@ -1,8 +1,8 @@
-## Introduction
+# MessageOfTheDay plugin
 
-The **MessageOfTheDay** (MOTD) plugin for AVideo lets site administrators display popup messages to users when they visit the site. Use it to share important announcements, updates, promotions, or any information you want your audience to see.
+MessageOfTheDay displays administrator-created popup announcements during a configured period.
 
-Messages appear as popups and can be configured to show **once per user** or **once per day** — giving you flexibility for one-time announcements or recurring daily reminders.
+Messages can be configured to show **once per user** or **once per day**.
 
 ## Types of Messages
 
@@ -99,3 +99,11 @@ Your message will appear in the table on the right side with its current **Statu
 - **Timezone handling**: Dates are always based on the timezone of the administrator who creates the message. What you see in the date picker is exactly when the message will start or end.
 - **No end date = infinite**: If you leave the end date empty, the message will remain active until you either set an end date or delete it.
 - **Cookie-based tracking**: The display frequency is controlled by cookies stored in the user's browser. If users clear their cookies, they will see the message again.
+
+## Common questions
+
+**Why is the message not appearing?** Check status, start/end dates, administrator timezone, audience rules, frequency cookie, and cache.
+
+**Why did a user see it again?** Once-per-user/day behavior uses browser cookies; another browser/device or cleared cookies creates a new state.
+
+**Can I paste arbitrary HTML?** Use only trusted content and test mobile/accessibility. Untrusted HTML can create security and layout problems.

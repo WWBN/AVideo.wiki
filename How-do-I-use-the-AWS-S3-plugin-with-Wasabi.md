@@ -1,4 +1,6 @@
-Although this plugin is **designed specifically for AWS S3**, it can also work with other S3-compatible services such as **Wasabi**, **Backblaze**, or similar.
+# Use the AWS S3 plugin with an S3-compatible provider
+
+The AWS S3 plugin may work with providers that implement the required S3 operations, but compatibility is not guaranteed by the word “S3-compatible.” Test upload, playback, seeking, privacy, and deletion.
 
 ⚠️ **Important**: Compatibility with non-AWS providers is not guaranteed. Some features may not work as expected depending on how closely the provider follows the S3 API specification.
 
@@ -21,5 +23,8 @@ These values are necessary because Wasabi requires an explicit `endpoint`, unlik
 
 ✅ Other fields like `bucket_name`, `key`, and `secret` should be filled as usual.
 
-For more details on Wasabi setup, refer to this guide:  
-👉 [How do I use the AWS S3 plugin with Wasabi](https://github.com/WWBN/AVideo/wiki/How-do-I-use-the-AWS-S3-plugin-with-Wasabi)
+## Common questions
+
+**Why does an S3-compatible provider reject the request?** Check endpoint, region, signature version, bucket policy, credentials, and server clock.
+
+**Does S3 compatibility guarantee every AVideo format works?** No. Test MP4, HLS file layout, privacy, seeking, deletion, and delivery cost with the installed plugin/provider.

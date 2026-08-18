@@ -1,6 +1,6 @@
-### Introduction
+# VideoPlaylistScheduler plugin
 
-The **VideoPlaylistScheduler** plugin enables video broadcasting platforms to schedule and manage playlists as live shows. With a calendar-based interface, user group permissions, and time zone adaptation, it delivers a seamless and user-friendly experience for both administrators and regular users.
+The **VideoPlaylistScheduler** plugin schedules playlists as live-style shows through a calendar. It supports user-group permissions and displays times in the viewer's time zone.
 
 ![chrome-capture-2024-11-5 (1)](https://github.com/user-attachments/assets/488cc015-928b-4269-b3d3-ae86d4dfd832)
 
@@ -16,7 +16,7 @@ The **VideoPlaylistScheduler** plugin enables video broadcasting platforms to sc
 - Each "show" is linked to a playlist, with **individual videos treated as episodes**.
 - The **sequence of episodes is determined by the playlist order**. Episodes are played in the exact order they appear in the playlist.
 - Episodes must fit within **standard calendar time slots** (30 minutes, 1 hour, 1.5 hours, 2 hours, etc.) for efficient scheduling.
-- Playlists with episodes of **consistent length** are recommended to ensure seamless looping and prevent overlap when repeating schedules.
+- Playlists with episodes of **consistent length** are recommended to keep repeated schedules aligned and prevent overlap.
 - **Playback Modes**:
   - **Play One Episode Per Timeslot**: Only a single episode from the playlist will be broadcast during the selected timeslot.
   - **Play Sequentially to Fill Timeslot**: Episodes from the playlist will play in sequence and loop until the timeslot ends.
@@ -166,9 +166,16 @@ The **VideoPlaylistScheduler** plugin enables video broadcasting platforms to sc
 
 ---
 
-### Conclusion
+### Playback mode summary
 
-The **VideoPlaylistScheduler** plugin now supports advanced playback modes, allowing for more flexible scheduling:
 - Use the **Play One Episode Per Timeslot** mode for precise control.
 - Choose the **Play Sequentially to Fill Timeslot** mode to loop episodes and fill the scheduled time automatically.
+
+## Common questions
+
+**Why is the wrong episode playing?** Check playlist order, playback mode, slot start/duration, timezone, and prior-slot state.
+
+**Why is there a gap or overlap?** Compare actual episode durations with calendar slots and use consistent durations when looping.
+
+**Why can a user not schedule a playlist?** Check user-group permission and confirm the user owns the playlist.
 

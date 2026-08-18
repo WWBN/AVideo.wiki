@@ -1,32 +1,34 @@
-# Twitter AutoPost Setup Guide
+# AutoPostOnSocialMedia plugin
 
-The AutoPostOnSocialMedia plugin can help you automatically post your content on multiple social media platforms. This guide will focus on setting up the Twitter AutoPost function. 
+AutoPostOnSocialMedia posts selected AVideo video links to X/Twitter. Despite the general plugin name, the current source describes Twitter/X support.
 
-Our final goal is to post a tweet on your Twitter account using the REST API. This process requires you to register your application with Twitter and get the API keys, which act like your identity for your Twitter account.
+Provider API access, plans, permissions, and endpoint rules can change independently of AVideo.
 
-To create an application, follow these steps:
+## Configure it in the UI
 
-1. Navigate to the [Twitter Developer Apps portal](https://developer.twitter.com/en/apps).
+1. Create an application in the [X/Twitter developer portal](https://developer.twitter.com/en/portal/dashboard).
+2. Give it only the permission needed to create posts.
+3. In AVideo, open **Admin → Plugins → AutoPostOnSocialMedia → parameters**.
+4. Enter the API key, API key secret, access token, and access-token secret issued for that application.
+5. Select the API version available to the provider account and compatible with the installed plugin.
+6. Save and select **Autopost now** on the plugin row to test.
 
-2. Click the "Create New App" button.
+![AutoPostOnSocialMedia parameters](https://github.com/WWBN/AVideo/assets/18009293/6327bae9-15cc-4fca-920f-9823173d109e)
 
-3. Fill up the Name, Description, and Website fields.
+To post one video manually, open **Video Manager**, find the video, and select **Post On Twitter**.
 
-4. Accept the agreement and click the button "Create your Twitter application".
+| Setting | Purpose |
+| --- | --- |
+| `TwitterEnable` | Enables the X/Twitter integration |
+| API/access-token fields | Authenticate the application/account; keep them private |
+| `apiVersion` | Selects the provider API version used by the installed plugin |
+| `postARandomVideoFromLastDays` | Limits the age range used for supported random reposting |
+| `debugMode` | Adds diagnostic logging; disable after testing if it exposes excessive details |
 
-5. On the next page, click on the tab "Keys and Access Tokens". Under this tab, you will find your "Consumer Key" and "Consumer Secret". Copy these details and store them in a safe place.
+## Common questions
 
-6. Under the same tab, you will see the section "Your Access Token". Click on the "Create Access Token" button. 
+**Why does the test return 401/403?** Check application permission, token/account pairing, API plan/version, and whether write access is approved.
 
-7. At this step, copy your "Access Token" and "Access Token Secret". Keep these details safe.
+**Why was the same video posted twice?** Review manual actions, scheduled jobs, and random-post configuration before retrying.
 
-Now that you have your application created, there are a few more steps to follow:
-
-8. In the "Settings" tab of your application page, change the Application type to "Read, Write, and Access direct messages".
-
-9. In the "Keys and tokens" tab, press the "Regenerate" button. This will update your "Consumer Key" and "Consumer Secret". Update these new credentials in your application accordingly.
-
-![image](https://github.com/WWBN/AVideo/assets/18009293/6327bae9-15cc-4fca-920f-9823173d109e)
-
-Please note that Twitter's API version 1.0 is deprecated. You should ensure that you are using at least version 1.1. Select the API version in your plugin parameters.
-
+**Should I share the API response and keys with support?** Share the sanitized error and HTTP status, never tokens or secrets. Rotate any exposed credential.

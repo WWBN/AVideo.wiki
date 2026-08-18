@@ -1,4 +1,6 @@
-The CertifyComplete plugin for AVideo is designed to generate and manage course completion certificates for users who finish selected playlists. This plugin is especially useful for educational platforms, training programs, and certification courses hosted on AVideo.
+# CertifyComplete plugin
+
+CertifyComplete generates a completion certificate after a user satisfies the configured requirements for a selected playlist.
 
 ## Use Cases
 
@@ -60,9 +62,9 @@ The CertifyComplete plugin for AVideo is designed to generate and manage course 
 4. **Custom CSS**
     - **Parameter:** `css`
     - **Description:** Custom CSS for fine-tuning the certificate's appearance. The default units are in centimeters.
-    - **Default Value:** 
+    - **Default Value:**
         ```css
-        .certificate-container{padding: 4cm 3cm 3cm 3cm} 
+        .certificate-container{padding: 4cm 3cm 3cm 3cm}
         .certificate-footer{padding: 0 3cm 3cm 3cm;}
         ```
 
@@ -85,7 +87,7 @@ To customize the certificate, navigate to the plugin manager page. In the Certif
 
 ## Accessing Certificates
 
-Regular users can access their certificates through the "My Account" page. 
+Regular users can access their certificates through the "My Account" page.
 
 1. **Navigate to Available Certificates Tab**
     - In the "My Account" page, there is a tab labeled "Available Certificates."
@@ -104,4 +106,10 @@ Regular users can access their certificates through the "My Account" page.
     - This prevents changes to the certificate, ensuring integrity.
     - Administrators can manually edit saved certificates via an edit button available for each saved certificate.
 
-By following these guidelines, users and administrators can effectively manage and utilize the CertifyComplete plugin for generating and handling course completion certificates on AVideo.
+## Common questions
+
+**Why is the certificate unavailable?** Check playlist selection, completion percentage, user identity, required videos, and certificate status.
+
+**Can a playlist change after certificates are issued?** Treat an issued certificate as a record. Define how later playlist changes affect new versus saved certificates.
+
+**Is a generated certificate an accredited credential?** Only if the issuing organization and program have the required authority; the plugin itself does not provide accreditation.

@@ -1,59 +1,44 @@
-This Plugin helps you to clone YouPHPTube sites
+# Clone Site plugin
 
-This plugin requires from you that you have 2 instances of AVideo running. also you will need SSH access to both servers
+Clone Site overwrites a destination AVideo site with supported database/media data from a source AVideo site. Use it only for a controlled clone, standby, or migration workflow.
 
-Check our video tutorial: https://tutorials.streamphp.com/video/backup-or-clone-your-site
+> The destination database is replaced. Destination-only users, videos, comments, settings, and activity can be lost. Back up both sites first.
 
-# The Feature
+## Requirements
 
-In this feature, we have two ends. clients (The Clone) and server (The Master).
+- Two compatible AVideo installations
+- Administrator access to both sites
+- Network access between them
+- SSH credentials when `useRsync` is enabled
+- `rsync` and `sshpass` on the destination/client server for the rsync workflow
+- Enough disk/database capacity and a maintenance window
 
-Important to inform you that every time it is cloned the **Client** database will be overwritten with the **Server** database, so if you have uploaded, commented, or view any video on the client, it will be lost.
+Rsync supports the video directory layout required by HLS. The non-rsync comparison/download workflow does not support HLS according to the plugin documentation.
 
-# The Process with rsync (Support HLS) 
+## Configure it in the UI
 
-Rsync is a very powerful tool to take backups or sync files and directories between two different locations (or servers).
+1. Enable **CloneSite** on both the source (master) and destination (client).
+2. On the destination, open **Admin → Plugins → CloneSite → parameters**.
+3. Enter the source site URL and, for rsync, the SSH host, user, port, and password.
+4. Enable `MaintenanceMode` when visitors must be kept out during replacement.
+5. Save and submit the clone request.
+6. On the source, open **Clones Manager** and activate/approve the intended destination.
+7. Run one manual clone during a maintenance window.
+8. Test login, videos, HLS, images, plugins, and configuration on the destination.
 
-To use rsync you must have it and the sshpass tool, so use the command `sudo apt-get install rsync sshpass`
+| Mode | Media method | HLS support | Main concern |
+| --- | --- | --- | --- |
+| `useRsync` enabled | rsync over SSH | Yes | SSH credential and path security |
+| `useRsync` disabled | File list and per-file downloads | No | Slower/incomplete for HLS libraries |
 
-1. The Client asks the Server permission to clone him
-1. The Server Accept the permission
-1. The Server makes a Dump of his database
-1. The Client download the database file from the Server and overwrite his own database with the downloaded one
-1. The Client will use rsync to sync all the files inside the videos directory, except .php and .log files.
-1. The Client notifies the Server of the Job and the server delete the generated dump file
+The plugin description displays a cron command containing `myKey` for scheduled clones. Treat that key as a secret and use the exact command/path shown by your installation.
 
+## Common questions
 
-# The Process without rsync (Does not support HLS) 
+**Which site will be overwritten?** The client/destination. Verify both URLs and make a destination backup before starting.
 
-Basically, the process is like that ... 
+**Why are recent destination changes gone?** A clone is not a two-way merge; the source database replaces the destination database.
 
-1. The Client asks the Server permission to clone him
-1. The Server Accept the permission
-1. The Server makes a Dump of his database and creates a list of its videos and images (With the file size and Modification time)
-1. The Client download the database file from the Server and overwrite his own database with the downloaded one
-1. The Client compares the videos and files list with his own video and files and downloads the new and the modified files.
-1. The Client notifies the Server of the Job and the server delete the generated dump file
+**Why are HLS files missing?** Use and verify the rsync workflow, paths, SSH permissions, and destination disk space.
 
-# Configuration
-
-* **You will need two YouPHPTube installations (Client and Server), with the latest commit on both.**
-* **You must enable the CloneSite Plugin on the Client and on the Server**
-
-## Client
-
-The Client is a YouPHPTube Site Clone
-
-Follow those steps on your Client
-
-1. Fill the **cloneSiteURL** parameter with the server site
-1. Click on the Green Button **"Clone Now"**
-1. You may be notified with _"The URL ... was just added in our server, ask the Server Manager to approve this URL on plugins->Clone Site->Clones Manager (The Blue Button) and Activate your client"_. So that means your need to approve your client on the Server, otherwise, the cloning process will start
-
-## Server
-
-The Server is also a YouPHPTube Site where the clients will be cloned from
-
-To approve clients to clone your site click on the blue button **"Clones Manager"** and the green button **"Activate"** on the left side of the client you want to approve.
-
-
+**Is this my only backup?** No. Keep independent versioned backups and test restoration without relying on the source being online.

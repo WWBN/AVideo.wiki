@@ -1,25 +1,26 @@
-## Updated Wiki for the LiveUsers Plugin
+# LiveUsers plugin
 
-**The LiveUsers Plugin** enhances the AVideo platform by providing real-time insights into viewer interactions. Designed to integrate seamlessly with both Video-On-Demand (VOD) and live video streams, the plugin enables real-time viewer count displays and offers configurations for visibility control, making it indispensable for user engagement and content strategy management.
+LiveUsers records/displays supported viewer-presence information for live streams and video-on-demand. Use it for operational audience counts, not as a guaranteed count of unique people.
 
-### Key Features and Configurations of the LiveUsers Plugin
+## Configure and use it in the UI
 
-#### 1. **Real-Time Viewer Count:**
-   - The plugin updates viewer counts in real-time, offering insights into audience size for both live streams and VOD content.
+1. Sign in as an administrator.
+2. Open **Admin → Plugins → LiveUsers**.
+3. Enable the plugin and review its visibility parameters.
+4. Open a live stream or video in a normal browser session.
+5. Open a second session and confirm that the displayed count changes as expected.
 
-#### 2. **Configurable Viewer Visibility:**
-   - **Hide Total Views and Live Viewers (`doNotDisplayCounter`):** When enabled, this option hides both total and live viewer counts, providing a cleaner interface.
-   - **Hide Total Views Only (`doNotDisplayTotal`):** This setting allows the admin to hide the total view count across the platform.
-   - **Hide Live Viewers Only (`doNotDisplayLiveCounter`):** Activating this setting will hide only the live viewer counts during streams.
+| Test | Why it matters |
+| --- | --- |
+| Signed-in and signed-out viewers | Visibility or counting can differ by session |
+| Multiple tabs from one browser | A connection count is not always a unique-person count |
+| Live and on-demand video | The plugin supports different playback contexts |
+| Socket/reconnect behavior | Temporary disconnects can change real-time numbers |
 
-#### 3. **Targeted Visibility Options:**
-   - **Show Live users only for admin (`showLiveUsersOnlyForAdmin`):** Restricts the visibility of live user counts to administrators only, ensuring privacy and discretion in viewer metrics.
-   - **Show Live users on Livestreams (`showLiveUsersOnLivestream`):** Displays live viewer counts specifically on livestreams, enhancing the dynamic interaction during live events.
-   - **Show Live users on VOD videos (`showLiveUsersOnVODVideo`):** Enables live viewer counts on Video-On-Demand content, providing ongoing engagement metrics.
-   - **Show Live users on LiveLinks (`showLiveUsersOnLiveLinks`):** This option shows how many users are watching through LiveLinks, expanding insights across various content delivery methods.
+## Common questions
 
-#### 4. **Enhanced Data Management:**
-   - **Save Total Views When Saving a Recorded Live (`saveTotalViewsWhenSaveARecordedLive`):** Ensures that total views are preserved when live sessions are recorded and saved, important for historical viewership analysis.
+**Why does the number differ from analytics?** Real-time connections, video views, and unique viewers are different measurements.
 
-#### 5. **Operational Settings:**
-   - **Timeout (`timeout`):** This parameter controls the update frequency of viewer counts, allowing adjustments for performance optimization.
+**Why does the count drop temporarily?** A browser may sleep, disconnect, reconnect, close the page, or lose network access.
+
+**Can I use it for billing?** Do not bill solely from a live presence number. Use the reporting/payment records required by the business workflow.

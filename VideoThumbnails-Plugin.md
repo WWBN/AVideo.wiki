@@ -1,17 +1,28 @@
-The VideoThumbnails Plugin is an exceptional addition to AVideo that greatly enhances your viewers' experience by offering dynamic thumbnails while navigating the video timeline.
+# Video Thumbnails plugin
 
-This plugin leverages the power of the AVideo encoder to extract 100 distinct images from your video. These images are then compiled into a single sprite image. As a user hovers over the video progress bar, the plugin displays the relevant thumbnail from this compiled image, providing a preview of the video content at that specific point in time.
+Video Thumbnails shows a small preview of the selected moment when a viewer hovers over or drags the player timeline. The plugin builds a sprite from frames of the video.
 
-![chrome-capture-2023-6-29](https://github.com/WWBN/AVideo/assets/18009293/fa706cd8-f62b-4072-99fa-42ccf91afb33)
+![Timeline thumbnail preview](https://github.com/WWBN/AVideo/assets/18009293/fa706cd8-f62b-4072-99fa-42ccf91afb33)
 
-## Key Benefits of VideoThumbnails Plugin
+## Configure and use it in the UI
 
-1. **Improved Navigation:** Thumbnails provide visual cues that allow viewers to navigate through the video with ease. This is particularly beneficial for longer videos where users might want to skip to specific sections of the content.
+1. Sign in as an administrator.
+2. Open **Admin → Plugins** and enable **VideoThumbnails**.
+3. Open its parameters and save the preview size and number of clips.
+4. Play a processed video and move the pointer over its timeline.
 
-2. **Enhanced User Experience:** Providing a snapshot of the video at different timestamps allows viewers to find their preferred sections quickly, significantly improving the overall user experience.
+| Setting | Effect |
+| --- | --- |
+| `width` | Width of the preview image in pixels |
+| `totalClips` | Number of timeline samples placed in the sprite |
+| `cacheFiles` | Reuses generated files instead of rebuilding them on every request |
 
-3. **Viewer Engagement:** Thumbnails make your video timeline interactive and engaging, keeping your viewers on the video for longer and thus potentially increasing viewer retention.
+The plugin row also has **Delete Thumbnails**, which clears generated thumbnail sprites so they can be recreated. It does not delete the source video.
 
-4. **Professional Aesthetics:** Thumbnails add a professional touch to your video player interface, akin to popular video platforms like YouTube.
+## Common questions
 
-By employing the VideoThumbnails Plugin, you're not just providing a video for your viewers, but you're enhancing the way they interact with your content, making the video-watching process much more engaging, interactive, and user-friendly.
+**Why is no preview shown?** Confirm FFmpeg access, file permissions, source-video availability, and that the player has a usable timeline.
+
+**Why is the first load slower?** A sprite may need to be generated. Keep caching enabled for normal production use.
+
+**Will increasing `totalClips` improve accuracy?** It gives more preview points but also increases processing and file size. Test a moderate value first.

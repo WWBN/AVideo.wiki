@@ -1,27 +1,69 @@
-# AVideo Platform
+# AVideo Platform Documentation
 
-AVideo Platform is an open-source solution for creating your own video-sharing and streaming site.
+AVideo is a self-hosted platform for publishing videos, live streams, channels, playlists, and paid or restricted content.
 
----
+This documentation is organized by what you want to accomplish. You do not need to understand programming to use the administration guides. Pages that require command-line or server access are marked as advanced.
 
-## 🤖 Need Help? Ask Our AI Agent!
+## Start here
 
-**Have questions about AVideo?** Our AI-powered assistant can help you with installation, configuration, troubleshooting, and understanding how AVideo works.
+| I want to... | Read this |
+| --- | --- |
+| Use a site that is already installed | [User Manual](User-manual) |
+| Configure a new installation | [Quick Start Guide](Quick-Start-Guide) |
+| Manage users, videos, plugins, and settings | [Admin Manual](Admin-Manual) |
+| Find the guide for a plugin | [Plugin Documentation Index](Plugin-Documentation-Index) |
+| Understand AVideo terminology | [Glossary](Glossary-of-Terms) |
+| Find a quick answer | [Frequently Asked Questions](Frequently-Asked-Questions) |
+| Diagnose a problem | [How to Find Errors](How-to-find-errors-on-AVideo-Platform) |
 
-### 👉 [**avideoagent.ypt.me**](https://avideoagent.ypt.me/)
+## Most common tasks
 
-The AI Agent is trained on all AVideo documentation and can provide instant answers to your questions 24/7.
+- [Upload a video](About-Video-Upload)
+- [Start a live stream](How-to-make-a-live-stream)
+- [Change the site design](Site-Design-and-Templates)
+- [Set up email](Setting-up-AVideo-Platform-to-send-emails)
+- [Control video privacy](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup)
+- [Embed a video on another site](Video-Embed-URL-for-AVideo)
+- [Back up the site](How-to-make-a-backup)
+- [Update AVideo](How-to-Update-your-AVideo-Platform)
+- [Fix a video that does not play](What-to-do-if-your-video-does-not-play)
+- [Fix a live stream that does not play](What-to-do-if-your-live-does-not-play)
 
-## Main Projects
+## Before changing server settings
 
-| Project | Description |
-|---------|-------------|
-| [AVideo Platform](https://github.com/WWBN/AVideo) | Main platform for video management |
-| [AVideo Encoder](https://github.com/WWBN/AVideo-Encoder) | Video encoding system |
-| [AVideo Storage](https://github.com/WWBN/AVideo-Storage) | Storage management |
+Commands involving Linux, Apache, NGINX, PHP, MySQL, storage, or file permissions can make a site unavailable if used on the wrong server or directory. Before following an advanced guide:
 
-## Get Help
+1. Make a current database and file backup.
+2. Confirm the operating-system version and whether the site uses Apache or NGINX.
+3. Confirm the exact AVideo installation directory.
+4. Do not paste commands from an older operating-system guide into a current server.
+5. If you are unsure, ask the person or company that manages your server.
 
-1. **AI Agent (Recommended):** [avideoagent.ypt.me](https://avideoagent.ypt.me/)
-2. **GitHub Issues:** [Report bugs or request features](https://github.com/WWBN/AVideo/issues)
+For a new server, use the current [Ubuntu 24.x installation guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform). Older installation pages are retained only for existing legacy servers.
 
+## AVideo components
+
+| Component | Plain-language purpose |
+| --- | --- |
+| [AVideo Platform](Quick-Start-Guide) | The main website where people manage and watch content |
+| [AVideo Encoder](Private-Encoder) | Converts uploaded files into formats suitable for browsers and devices |
+| [AVideo storage options](Storage-Options) | Local, cloud, CDN, and self-managed choices for video files |
+
+## Grow your video service
+
+| Business goal | AVideo product |
+| --- | --- |
+| Serve viewers in many locations with faster, more reliable delivery | [CDN](CDN-Plugin) |
+| Move a growing video library to managed remote storage | [CDN Storage](CDN-Storage) |
+| Sell subscriptions, rentals, or individual access | [Monetization options](How-To-Make-Money-on-AVideo-Platform) |
+| Add advertising, mobile access, live events, and more | [Plugin Marketplace](https://www.streamphp.com/plugins/) |
+
+The main website is sometimes called the **Streamer**. It does not mean that every video is live; it is the site that receives content from the Encoder and serves it to viewers.
+
+## Getting help
+
+When asking for help, include the page URL, what you expected, what happened, the exact error message, and the steps already tried. Remove passwords, API keys, stream keys, cookies, and database credentials before sharing screenshots or logs.
+
+- [AVideo documentation assistant](https://avideoagent.ypt.me/)
+- [Email professional support](mailto:developer@streamphp.com)
+- [Professional installation and services](https://www.streamphp.com/services)

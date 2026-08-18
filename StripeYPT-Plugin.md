@@ -1,35 +1,29 @@
-The StripeYPT plugin is a critical AVideo module used for various purposes, including accepting payments. This guide provides detailed steps on how to set it up, including how to input the required parameters.
+# StripeYPT plugin
 
-## Prerequisites: 
-You need to have a Stripe account. If you don't have one, you can create it at [Stripe's website](https://stripe.com/).
+StripeYPT connects supported AVideo payment workflows to a Stripe account. Use separate Stripe test credentials until the complete purchase and webhook flow succeeds.
 
-## Steps:
+## Configure it in the UI
 
-### 1. **Retrieving your Stripe API keys:**
-   - Log into your [Stripe Dashboard](https://dashboard.stripe.com/apikeys).
-   - Here, you will find your publishable (format `pk_***`) and restricted keys (format `rk_***`).
+1. In the Stripe dashboard, create/retrieve the test-mode publishable and restricted keys required by the plugin.
+2. In AVideo, open **Admin → Plugins → StripeYPT → parameters**.
+3. Replace every example/default credential with your own test credentials.
+4. Save and start a test purchase so the plugin can create or expose the webhook endpoint used by the installed version.
+5. In Stripe, open the corresponding webhook and copy its `whsec_...` signing secret.
+6. Save that value in `SigningSecret`.
+7. Complete a test purchase and refund/cancellation scenario before using live keys.
 
-### 2. **Saving your Stripe keys in AVideo:**
-   - Go to your AVideo platform and navigate to the StripeYPT plugin settings.
-   - Enter your Stripe publishable key and restricted key in the respective fields.
+| Setting | Purpose |
+| --- | --- |
+| `Publishablekey` | Client-side Stripe identifier (`pk_...`) |
+| `Restrictedkey` | Server-side restricted credential (`rk_...`); keep private |
+| `SigningSecret` | Verifies incoming Stripe webhook events (`whsec_...`) |
+| `subscriptionButtonLabel` | Text shown for recurring-access checkout |
+| `paymentButtonLabel` | Text shown for one-time checkout |
 
-### 3. **Initiating the first purchase:**
-   - Make the first purchase attempt through your AVideo platform. This will trigger the creation of the webhook on Stripe's end. This attempt will not succeed but is a necessary step for the webhook creation.
+## Common questions
 
-### 4. **Retrieving the Signing Secret:**
-   - Once the webhook is auto-created, Stripe will generate the signing secret (format `whsec_****`).
-   - Go to your [Stripe Dashboard's Webhooks settings](https://dashboard.stripe.com/account/webhooks) to retrieve the signing secret.
-   - Click on the "Click to reveal" button next to the relevant webhook endpoint to reveal the secret.
+**Why does checkout open but access is not granted?** Check the Stripe payment state, webhook delivery, signing secret, AVideo log, amount/currency, and the related PPV/subscription plan.
 
-### 5. **Saving the Signing Secret in AVideo:**
-   - Return to the StripeYPT plugin settings in your AVideo platform.
-   - Enter the Signing Secret in the respective field.
+**Can I mix test and live credentials?** No. Keys, webhook, events, and purchases must all belong to the same Stripe mode.
 
-### 6. **Customizing Button Labels:**
-   - The StripeYPT plugin allows you to customize the labels on your subscription and one-time payment buttons.
-   - Provide your custom labels in the `subscriptionButtonLabel` and `paymentButtonLabel` fields.
-
-### 7. **Save the settings:**
-   - After entering all the required information, ensure to save your settings.
-
-By following these steps, you can fully set up the AVideo StripeYPT plugin. Now your AVideo platform can process payments via Stripe and display your customized labels on subscription and payment buttons.
+**May I post the restricted key in a ticket?** No. Rotate any exposed key immediately and share only sanitized errors/event IDs.

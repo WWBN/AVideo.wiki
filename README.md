@@ -1,20 +1,16 @@
-# PDF Documents Directory
+# About This Documentation
 
-Place your PDF files here for ingestion into the RAG AI Agent.
+This repository contains the public AVideo user and administrator documentation.
 
-## Usage
+If you are looking for help using AVideo, begin with the [documentation home page](Home), the [Quick Start Guide](Quick-Start-Guide), or the [Frequently Asked Questions](Frequently-Asked-Questions).
 
-1. Copy your PDF files to this directory
-2. Run ingestion: `make ingest` or `python -m app.ingestion.ingest --pdf-dir ./data/pdfs`
-3. Start chatting with your documents!
+For a feature shown in the Plugin Manager, use the [Plugin Documentation Index](Plugin-Documentation-Index) to find its setup guide and prerequisites.
 
-## Supported Formats
+## Who each guide is for
 
-- PDF files (`.pdf`)
+- **Viewers and content creators:** [User Manual](User-manual)
+- **Site owners and administrators:** [Admin Manual](Admin-Manual)
+- **Server administrators:** installation, storage, backup, performance, and live-server pages
+- **Developers:** API and plugin-development pages explicitly marked as advanced
 
-## Notes
-
-- Subdirectories are scanned recursively
-- Only files with `.pdf` extension are processed
-- Large files may take longer to process
-- The ingestion system tracks file hashes to avoid re-processing unchanged files
+Commands and code examples are not required for normal day-to-day use of an already installed AVideo site.

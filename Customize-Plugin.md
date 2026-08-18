@@ -1,11 +1,39 @@
-The Customize Plugin for AVideo is a powerful tool that lets you personalize key elements of your platform. It enables you to tailor the 'About' menu, the footer, and the description metatag. This plugin is a crucial first step for those looking to white-label their AVideo platform.
+# Customize Plugin
 
-## Key Features of the Customize Plugin
+The Customize plugin helps your service look like your own brand without editing source files. Use it to present a clear business identity in the About area, footer, and description seen by browsers and sharing services.
 
-1. **Customize the 'About' Menu:** Alter the 'About' menu content to align it with your brand's messaging and to provide relevant information to your users. Whether it's your company's history, mission, or any other important details, the Customize Plugin allows you to share what matters to you with your users.
+## Before changing anything
 
-2. **Personalize the Footer:** The footer of a website is a key location for important links, information, or messages. With the Customize Plugin, you can tailor this space to fit your needs, removing the default 'Powered by AVideo' and replacing it with your own branding or other desired content.
+- Copy the current value into a safe note so it can be restored.
+- Change one field and verify it on the public site.
+- Clear AVideo and browser cache if the old value remains.
+- Treat HTML entered into these fields as code; malformed markup can affect the page layout.
 
-3. **Modify the Description Metatag:** The description metatag is vital for SEO and user understanding of your page content. The Customize Plugin lets you customize this to better reflect the content of your site, which can lead to better search engine rankings and user understanding.
+## What it changes
 
-By leveraging the power of the Customize Plugin, you can make AVideo truly yours. Removing the default AVideo branding and adding your own touch can help you stand out from the crowd, enhancing your brand's visibility and appeal.
+| Setting | Business value |
+| --- | --- |
+| About content | Explain who you serve and why visitors should choose your platform |
+| Footer | Keep useful links, contact details, and company information on every page |
+| Description metadata | Give browsers and sharing services a short explanation of your site |
+
+It does not control every color, page layout, player option, or homepage section. For those tasks, use [Site Design and Templates](Site-Design-and-Templates) and [Design FAQ](Design-Frequently-Asked-Questions).
+
+## Common questions
+
+### Why did my change not appear?
+
+Save again, clear AVideo cache, reload without browser cache, and check whether a theme or another customization plugin overrides the same area.
+
+### Can I remove all AVideo branding here?
+
+Only the fields exposed by this plugin are changed. Player branding, emails, metadata, mobile applications, and plugin-specific pages may have separate settings or licensing requirements.
+
+## Related design plugins
+
+| Plugin or guide | Use it for |
+| --- | --- |
+| [Advanced Customization](Advanced-Customization-Plugin) | More detailed visual and behavior controls |
+| [Customize User](CustomizeUser-Plugin) | Registration, profile, and user-account options |
+| [Site Design and Templates](Site-Design-and-Templates) | Themes, layouts, logos, and other design choices |
+| [Plugin Marketplace](https://www.streamphp.com/plugins/) | Additional products for branding and business features |

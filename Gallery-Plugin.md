@@ -1,4 +1,6 @@
-The **Gallery Plugin** for AVideo offers a YouTube-like layout, organizing your homepage with various dynamic sections such as trending, suggested videos, playlists, and more. Below is an explanation of how you can customize the sections and improve the user experience.
+# Gallery plugin
+
+Gallery organizes the home page into configurable sections such as featured, trending, suggested, shorts, playlists, categories, and subscriptions.
 
 ---
 
@@ -10,7 +12,7 @@ This section displays a large video preview on the homepage. You can choose to s
     - **Show Live and VOD**: Displays both live streams and VODs.
     - **Show Live Only**: Displays only live streams.
     - **Show VOD Only**: Displays only VODs.
-  
+
     Additional settings:
     - **Logged-in users only**: Display the big video section only to logged-in users.
     - **Homepage only**: Show the big video section exclusively on the homepage.
@@ -38,7 +40,7 @@ This section highlights videos based on user preferences and previous views.
 
 ---
 
-### **4. Shorts** 
+### **4. Shorts**
 The **Shorts** section showcases short-form content (similar to YouTube Shorts). **Note:** This section requires the **Shorts Plugin** to be installed.
 
 - **Customization:**
@@ -140,4 +142,10 @@ To configure the **Gallery Plugin** and other plugins, follow these steps:
 3. **Find and Configure the Gallery Plugin:**
    - Locate the **Gallery Plugin** in the list of installed plugins and click the **Parameters** button. This will open the configuration page where you can adjust settings like section order, titles, and features such as Shorts and Big Video.
 
-By following these steps, you can easily customize the layout and appearance of your platform’s homepage.
+## Common questions
+
+**Why did a section not appear?** Check the Gallery parameter, content availability/status, viewer permission, cache, and section order.
+
+**Why does the administrator see more videos than visitors?** Test while signed out; administrators can see content excluded by normal privacy rules.
+
+**Can two layout plugins control the same homepage?** Avoid overlapping owners. Enable one primary homepage layout and test routes/mobile navigation.

@@ -9,11 +9,11 @@ apt-get install php-ldap
 
 For the LDAP Plugin to function properly, you must at least configure:
 
-## **Server**: 
+## **Server**:
 
 The URL of your LDAP server.
-  
-## **RDN (Relative Distinguished Name)**: 
+
+## **RDN (Relative Distinguished Name)**:
 
 The tag `{$user}` in the RDN will be replaced by the username input during the login. A valid RDN example could be: `uid={$user},ou=Users,dc=youphptube,dc=com,dc=br`, or simply `{$user}` or `{$user}@example.com`. For multiple RDN values, separate with a pipe `|`. Example: `{$user}|{$user}@example.com`.
 
@@ -61,3 +61,11 @@ Make sure to add the required lines as shown:
 ![image](https://user-images.githubusercontent.com/18009293/80364115-b77c4e80-885b-11ea-8f31-e44714a756de.png)
 
 For more detailed information on configuring LDAP with PHP, refer to the PHP documentation [here](https://www.php.net/manual/en/function.ldap-start-tls.php).
+
+## Common questions
+
+**Why can nobody sign in?** Keep native administrator recovery, then check PHP LDAP support, server URL/port, TLS trust, bind account, base DN, filter, and logs.
+
+**Why can one directory user not sign in?** Check the user's DN/search result, disabled/locked state, password, group rules, and unique account mapping.
+
+**Should I use plain LDAP over the internet?** No. Use a protected network and validated TLS according to the directory administrator's requirements.

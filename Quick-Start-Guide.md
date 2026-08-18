@@ -1,316 +1,204 @@
 # AVideo Quick Start Guide
 
-**Get your video platform up and running in just 10 minutes!**
+Use this guide after AVideo has been installed and you can open the site in a browser. It covers the first configuration and first upload. It does not cover Linux installation; for a new server, use the [Ubuntu 24.x installation guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform).
 
-This guide walks you through the essential first steps after installing AVideo. By the end, you'll have a fully configured site with your first video uploaded.
+Menu names can vary slightly by theme, screen size, and enabled plugins.
 
----
+## What you need
 
-## Before You Begin
+- The URL of your AVideo site
+- The administrator username and password created during installation
+- A short test video you are allowed to publish
+- Access to the email account you want the site to use, if you plan to send password resets or notifications
 
-Make sure you have:
-- ✅ AVideo installed on your server
-- ✅ Access to your site's URL
-- ✅ Your admin credentials (set during installation)
+If you do not know the administrator credentials, do not assume the username is `admin`. Use [Password Recovery](Reset-a-Password) or contact the person who installed the site.
 
----
+## Your first successful setup
 
-## Step 1: Login as Admin (1 minute)
+| Goal | What success looks like |
+| --- | --- |
+| Brand the site | Your name and logo appear on the public home page |
+| Publish a video | A short test video finishes processing and plays |
+| Help users return | A real password-recovery email reaches an inbox |
+| Protect the service | HTTPS, permissions, and an off-server backup are ready |
+| Prepare for growth | You have reviewed [CDN and storage choices](Storage-Options) |
 
-### 1.1 Open Your Site
+## A 10-minute first pass
 
-Navigate to your AVideo URL in a web browser:
-```
-https://your-domain.com/
-```
+After AVideo is installed, a basic first setup can often be completed in about ten minutes. Email-provider approval, DNS, large uploads, and server troubleshooting can take longer.
 
-[Screenshot: AVideo homepage]
+| First task | Planning time |
+| --- | ---: |
+| Sign in as administrator | 1 minute |
+| Add the site name and identity | 2 minutes |
+| Enter the email settings | 2 minutes |
+| Enable the first essential plugins | 2 minutes |
+| Start a short test upload | 3 minutes |
 
-### 1.2 Click Login
+## 1. Sign in and confirm administrator access
 
-Look for the **"Login"** button in the top right corner and click it.
+1. Open your AVideo site.
+2. Select **Sign In** or **Login**.
+3. Enter the credentials created during installation.
+4. Open the user menu and look for **Admin**, **Administration**, or a gear icon.
 
-[Screenshot: Login button location]
+If the administration option is missing, the account is not an administrator. Signing in successfully does not automatically grant administration access.
 
-### 1.3 Enter Your Credentials
+## 2. Set the site identity
 
-- **Username:** `admin` (default)
-- **Password:** The password you set during installation
+In the administration area, open the site configuration page and review:
 
-Click **"Login"** to access your account.
+- Website title
+- Site URL
+- Logo and favicon
+- Language and time zone
+- Contact or support information
 
-[Screenshot: Login form]
+Save a small change and reload the public home page to confirm it took effect. If it does not appear, clear the AVideo cache before changing the setting again.
 
-> ⚠️ **Forgot your password?** See [Reset a Password](https://github.com/WWBN/AVideo/wiki/Reset-a-Password)
+For design changes, start with [Site Design and Templates](Site-Design-and-Templates). Avoid adding custom CSS or JavaScript until the normal settings have been tested.
 
-### 1.4 Access the Admin Panel
+## 3. Decide how videos will be uploaded
 
-After logging in, click on your **username** in the top right, then select **"Admin Panel"** or look for the gear icon.
+AVideo offers more than one upload path:
 
-[Screenshot: Accessing Admin Panel]
+- **Encode video and audio:** recommended for files from phones, cameras, and editing software. The Encoder converts the file for browser compatibility.
+- **Direct upload:** appropriate only when the file is already in a compatible format and you understand which thumbnails and resolutions must exist.
+- **Import from a URL or supported service:** depends on the Encoder and tools such as `yt-dlp`.
 
----
+If you are unsure, use **Encode video and audio**. See [About Video Upload](About-Video-Upload) before enabling uploads for other users.
 
-## Step 2: Configure Your Site (2 minutes)
+## 4. Upload a short test video
 
-### 2.1 Open Site Settings
+1. Open the camera/upload menu.
+2. Choose **Encode video and audio**.
+3. Select a short test file.
+4. Enter a clear title and choose a category.
+5. Keep the video private or unlisted if it is only a test.
+6. Start the upload and leave the page open until the upload finishes.
+7. Wait for the Encoder queue to complete.
 
-In the Admin Panel, find and click **"Site Settings"** or **"Configurations"**.
+Encoding time cannot be predicted from video duration alone. Resolution, codec, server CPU, queue size, and selected output formats all affect it. A long wait does not necessarily mean the process failed.
 
-[Screenshot: Site Settings menu location]
+### If the upload does not complete
 
-### 2.2 Set Your Site Name
+Check these in order:
 
-Find the **"Site Name"** or **"Website Title"** field and enter your platform's name.
+1. Does the browser show an upload error, or is the job waiting in the Encoder queue?
+2. Can the Encoder open the AVideo site URL?
+3. Does the server allow files as large as the selected video?
+4. Is there enough free disk space on both the AVideo and Encoder servers?
+5. Does a very small test video work?
 
-```
-Example: My Video Platform
-```
+Continue with [About Video Upload](About-Video-Upload) or [the Encoder connection troubleshooting guide](Encoder-Error-We-could-not-found-your-streamer-site!).
 
-[Screenshot: Site name field]
+## 5. Test playback before inviting users
 
-### 2.3 Upload Your Logo
+Open the completed video in:
 
-1. Scroll to the **"Logo"** section
-2. Click **"Choose File"** or **"Upload"**
-3. Select your logo image (recommended: PNG with transparent background)
-4. Click **"Save"**
+- A private/incognito browser window
+- A phone, if available
+- A second network, if the site is public
 
-[Screenshot: Logo upload area]
+Confirm that the poster image appears, playback starts, seeking works, and audio is present. Testing while signed in as administrator can hide permission problems that ordinary viewers will experience.
 
-> 💡 **Tip:** Use a logo that's at least 200px wide for best results.
+If playback fails, use [What to Do if a Video Does Not Play](What-to-do-if-your-video-does-not-play).
 
-### 2.4 Set Your Timezone
+## 6. Configure email
 
-1. Find the **"Timezone"** dropdown
-2. Select your local timezone
-3. This ensures video publish times are correct
+Email is needed for password recovery and many notifications. Follow [Set Up Email Sending](Setting-up-AVideo-Platform-to-send-emails) and send a test message.
 
-[Screenshot: Timezone dropdown]
+Do not use a normal mailbox password when the provider requires an app password. A successful “save” only stores the settings; it does not prove the mail server accepted a message.
 
-### 2.5 Save Your Changes
+## 7. Review access and security
 
-Scroll to the bottom and click **"Save"** to apply all changes.
+Before opening the site to users:
 
-[Screenshot: Save button]
+- Confirm the site uses HTTPS.
+- Change any temporary installation passwords.
+- Decide who may upload, live stream, or administer the site.
+- Test a private video with an ordinary user account.
+- Create a backup and confirm where it is stored.
+- Enable only the plugins you actually need.
 
----
+Useful pages: [Users and Permissions](Users-Permissions), [Video Privacy](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup), [Backups](How-to-make-a-backup), and [Security](AVideo-Platform-Security-Releases).
 
-## Step 3: Set Up Email (2 minutes)
+## 8. Add optional features one at a time
 
-Email is important for user registration, password resets, and notifications.
+Plugins are not all required. Enable one feature, configure it, and test it before enabling another. This makes troubleshooting much easier.
 
-### 3.1 Navigate to Email Settings
+### Open the Plugin Manager
 
-In Site Settings, look for **"Email"** or **"SMTP Configuration"** section.
+1. Sign in as administrator.
+2. Open **Admin → Plugins** or the plugin entry shown by your layout.
+3. Search for the exact technical plugin name.
+4. Read its requirements before selecting **Enable**.
+5. Open **Edit parameters/Settings**, save the required values, and test with a normal user.
 
-[Screenshot: Email settings section]
+For ZIP download, upload, folder structure, permissions, and update behavior, see [Install a New Plugin](How-To-Install-a-new-Plugin).
 
-### 3.2 Configure SMTP
+### Common foundation plugins
 
-Enter your email server details:
+| Plugin | Why a new administrator may use it | First test |
+| --- | --- | --- |
+| Gallery | Controls common home/category video listings in installations that use it | Confirm public, unlisted, and restricted videos appear only where intended |
+| [Customize](Customize-Plugin) | Changes About/footer/site description content | Change one sentence and check the signed-out site |
+| [CustomizeAdvanced](CustomizeAdvanced-Plugin) | Provides many site-wide switches | Record the old value and change only one option at a time |
+| Cache | Improves repeated page/data work in supported setups | Confirm pages update after using the plugin's supported clear-cache action |
+| [Layout](Layout-Plugin) | Adjusts menus and presentation in supported themes | Check desktop, phone, signed-in, and signed-out views |
 
-| Field | Description | Example |
-|-------|-------------|---------|
-| **SMTP Host** | Your email server | `smtp.gmail.com` |
-| **SMTP Port** | Usually 587 or 465 | `587` |
-| **SMTP Username** | Your email address | `your@email.com` |
-| **SMTP Password** | Your email password or app password | `********` |
-| **From Email** | Sender email address | `noreply@yourdomain.com` |
-| **From Name** | Sender name | `My Video Platform` |
+“Essential” depends on your service. Do not enable Gallery, Cache, or another plugin only because an old tutorial listed it; confirm the active theme/version uses it.
 
-[Screenshot: SMTP configuration form]
+### Add business features after the foundation works
 
-### 3.3 Test Your Email
+| Business goal | Recommended starting products |
+| --- | --- |
+| Faster delivery beyond one origin server | [AVideo CDN](CDN-Plugin) |
+| A library that should not depend on one disk | [CDN Storage](CDN-Storage) for managed remote storage |
+| Paid members or individual purchases | [Subscription](Subscription-Plugin), [PayPerView](PayPerView-Plugin), and supported wallet/payment plugins |
+| Advertising | [Advertising overview](AVideo-Platform-Advertising), [AD Server](AD_Server-Plugin), and [AD Overlay](AD_Overlay-Plugin) |
+| Live and reusable event content | [Live](Live-Plugin), [Rebroadcaster](Rebroadcaster-Plugin), and [Record Live Stream](Record-Live-Stream) |
+| Branded mobile access | [Mobile Manager](MobileManager-Plugin) and [Mobile app](MobileYPT-Plugin) |
+| E-mail, push, and in-site engagement | [Notifications](Notifications-Plugin), [User Notifications](UserNotifications-Plugin), and [Notification Integrations](Notification-Integration-Plugins) |
 
-Click **"Send Test Email"** (if available) to verify your settings work.
+Common next steps:
 
-[Screenshot: Test email button]
+- [Customize the home page](Homepage-Layout-Options)
+- [Enable live streaming](How-to-make-a-live-stream)
+- [Embed videos on another website](Video-Embed-URL-for-AVideo)
+- [Configure monetization](How-To-Make-Money-on-AVideo-Platform)
+- [Choose storage](Storage-Options)
 
-### 3.4 Save Email Settings
+| If your next goal is... | Start with... | Advantage |
+| --- | --- | --- |
+| Add your brand and layout | [Customize](Customize-Plugin), [CustomizeAdvanced](CustomizeAdvanced-Plugin), and [Layout](Layout-Plugin) | Gives viewers a consistent, professional experience |
+| Reach more viewers | [CDN](CDN-Plugin) | Edge delivery without making one web server deliver every repeated media request |
+| Keep a growing video library | [CDN Storage](CDN-Storage) | Managed remote capacity without repeatedly moving to larger local disks |
+| Broadcast events | [Live](Live-Plugin), [Rebroadcaster](Rebroadcaster-Plugin), and [Record Live Stream](Record-Live-Stream) | Turns live events into both real-time and reusable content |
+| Bring viewers back | [Notifications](Notifications-Plugin) and [User Notifications](UserNotifications-Plugin) | Alerts users about content and activity supported by your setup |
+| Earn revenue | [Monetization options](How-To-Make-Money-on-AVideo-Platform) | Adds advertising, subscriptions, pay-per-view, promotion, and payment choices |
 
-Click **"Save"** to store your email configuration.
+## Before you consider setup complete
 
-> 📧 **Need detailed instructions?** See [Setting Up AVideo to Send Emails](https://github.com/WWBN/AVideo/wiki/Setting-up-AVideo-Platform-to-send-emails)
+- An administrator and an ordinary user can sign in.
+- Password-recovery email reaches the inbox.
+- A test upload finishes encoding.
+- The test video plays for a signed-out viewer according to its privacy setting.
+- HTTPS works without browser warnings.
+- A current backup exists outside the live AVideo directory.
 
----
+## Common first-day questions
 
-## Step 4: Enable Essential Plugins (2 minutes)
+**Why do I not see the Admin menu?** The signed-in account is not a full administrator or does not have the required delegated permission.
 
-Plugins add powerful features to your site. Here are the must-haves:
+**Why do I not see the Upload button?** Check the account's upload permission, e-mail-verification requirement, user group, and upload-related plugin settings.
 
-### 4.1 Access the Plugins Page
+**Why is the home page empty after my upload?** The video may still be encoding, inactive, scheduled for later, restricted, or excluded by the current home-page/category layout. Test the direct video page first.
 
-In the Admin Panel, click **"Plugins"**.
+**Can I use AVideo without the Encoder?** You can use embeds and prepared direct-upload formats where enabled, but the Encoder is the recommended path for consistent browser compatibility, thumbnails, and multiple qualities.
 
-[Screenshot: Plugins menu]
+**Should I install every plugin now?** No. Begin with the business features you need, verify each one, and then add the next. This keeps settings and troubleshooting understandable.
 
-### 4.2 Enable Gallery Plugin
+**How do I know the site is ready for real users?** Complete the checklist above with an ordinary account and a signed-out browser, not only as the administrator.
 
-The Gallery plugin gives you a beautiful homepage layout.
-
-1. Find **"Gallery"** in the plugin list
-2. Click the toggle or **"Enable"** button
-3. The plugin is now active
-
-[Screenshot: Gallery plugin toggle]
-
-### 4.3 Enable CustomizeAdvanced Plugin
-
-This plugin unlocks advanced customization options.
-
-1. Find **"CustomizeAdvanced"** in the list
-2. Click to **enable** it
-3. Click the **settings icon** to configure (optional for now)
-
-[Screenshot: CustomizeAdvanced plugin]
-
-### 4.4 Enable Cache Plugin
-
-The Cache plugin makes your site load faster.
-
-1. Find **"Cache"** in the plugin list
-2. Click to **enable** it
-3. Your site will now cache pages for better performance
-
-[Screenshot: Cache plugin]
-
-### 4.5 Other Recommended Plugins
-
-Consider enabling these later:
-
-| Plugin | Purpose |
-|--------|---------|
-| **VideoHLS** | Better video delivery and security |
-| **Live** | Enable live streaming |
-| **Subscription** | Paid memberships with recurring payments |
-| **Comments** | Let users comment on videos |
-
-> 🔌 **Learn more:** [How To Install a New Plugin](https://github.com/WWBN/AVideo/wiki/How-To-Install-a-new-Plugin)
-
----
-
-## Step 5: Upload Your First Video (3 minutes)
-
-Time to add your first video!
-
-### 5.1 Click the Camera Icon
-
-Look for the **camera icon** (📷) in the top navigation bar and click it.
-
-[Screenshot: Camera icon in navbar]
-
-### 5.2 Select "Encode Video and Audio"
-
-From the dropdown menu, choose **"Encode video and audio"**.
-
-[Screenshot: Upload menu options]
-
-> 💡 **Why "Encode"?** This ensures your video plays perfectly on all devices. See [About Video Upload](https://github.com/WWBN/AVideo/wiki/About-Video-Upload) for other options.
-
-### 5.3 Choose Your Video File
-
-1. Click **"Select File"** or **"Choose File"**
-2. Navigate to a video on your computer
-3. Select it and click **"Open"**
-
-[Screenshot: File selection]
-
-**Supported formats:** MP4, MKV, AVI, MOV, WebM, and more.
-
-### 5.4 Fill in Video Details
-
-While your video uploads, add information:
-
-- **Title:** Give your video a clear, descriptive name
-- **Description:** Tell viewers what the video is about
-- **Category:** Select the most relevant category
-- **Tags:** Add keywords separated by commas
-
-[Screenshot: Video details form]
-
-### 5.5 Click Upload/Save
-
-Click the **"Upload"** or **"Save"** button to start processing.
-
-[Screenshot: Upload button]
-
-### 5.6 Wait for Encoding
-
-Your video will be processed by the encoder. This typically takes:
-
-| Video Length | Approximate Time |
-|--------------|------------------|
-| 1-5 minutes | 2-5 minutes |
-| 5-15 minutes | 5-15 minutes |
-| 15-30 minutes | 15-30 minutes |
-| 30+ minutes | 30+ minutes |
-
-You'll see a progress indicator or receive a notification when complete.
-
-[Screenshot: Encoding progress]
-
-### 5.7 View Your Video
-
-Once encoding is complete:
-1. Go to **"My Videos"** in your menu
-2. Click on your video to watch it
-3. Congratulations—your first video is live! 🎉
-
-[Screenshot: Video playing]
-
----
-
-## ✅ Quick Start Complete!
-
-You've successfully:
-- ✅ Logged in as admin
-- ✅ Configured your site name and logo
-- ✅ Set up email notifications
-- ✅ Enabled essential plugins
-- ✅ Uploaded your first video
-
----
-
-## Next Steps
-
-Now that your platform is running, explore these features:
-
-### 🎬 Set Up Live Streaming
-Enable live broadcasting on your platform.  
-→ [How to Make a Live Stream](https://github.com/WWBN/AVideo/wiki/How-to-make-a-live-stream)
-
-### 🎨 Customize Your Site Design
-Change colors, layouts, and themes to match your brand.  
-→ [Site Design and Templates](https://github.com/WWBN/AVideo/wiki/Site-Design-and-Templates) | [Design FAQ](https://github.com/WWBN/AVideo/wiki/Design-Frequently-Asked-Questions)
-
-### 💰 Add Monetization
-Set up ads, subscriptions, or pay-per-view.  
-→ [How To Make Money on AVideo](https://github.com/WWBN/AVideo/wiki/How-To-Make-Money-on-AVideo-Platform)
-
-### 👥 Manage Users
-Configure user permissions and groups.  
-→ [Users Permissions](https://github.com/WWBN/AVideo/wiki/Users-Permissions) | [User Groups](https://github.com/WWBN/AVideo/wiki/Create-non-public-videos-and-deal-with-user-groups)
-
-### 🔒 Secure Your Platform
-Review security best practices.  
-→ [AVideo Platform Security](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-Security-Releases)
-
-### 📱 Set Up Mobile App
-Connect the AVideo mobile app to your platform.  
-→ [About AVideo Platform Mobile App](https://github.com/WWBN/AVideo/wiki/About-AVideo-Platform-Mobile-app)
-
----
-
-## Need Help?
-
-- 📖 [Full Documentation Wiki](https://github.com/WWBN/AVideo/wiki)
-- ❓ [Frequently Asked Questions](https://github.com/WWBN/AVideo/wiki/Frequently-Asked-Questions)
-- 📚 [Glossary of Terms](https://github.com/WWBN/AVideo/wiki/Glossary-of-Terms)
-- 🐛 [Report Issues](https://github.com/WWBN/AVideo/issues)
-- 💬 [Discord Community](https://discord.gg/avideo)
-- 🛠️ [Professional Support](https://www.streamphp.com/services)
-
----
-
-*Welcome to the AVideo community! Happy streaming! 🎬*
+For quick answers, continue with the [Frequently Asked Questions](Frequently-Asked-Questions).

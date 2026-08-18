@@ -1,100 +1,62 @@
-This plugin is based on the [Jitsi platform](https://jitsi.org/).
+# Meet plugin
 
-### 1. Overview
+Meet connects AVideo to a Jitsi meeting server. Users can create or schedule browser-based meetings and, when the selected server and AVideo Live configuration support it, send a meeting to a livestream.
 
-The Meet Plugin allows you to create, schedule, and join meetings directly from your AVideo platform. Once enabled, a **Meet** button will appear on the top menu, providing access to the Meet page, where you can manage meetings, start live streams, and more.
+Capacity, recording, livestreaming, branding, and limits come from the selected meeting server—not from enabling the plugin alone.
 
----
+## Create or schedule a meeting in the UI
 
-### 2. How to Use the Meet Plugin
-
-#### 2.1 Create a Meet
-
-Once the plugin is enabled, you can create a meeting by:
-- Clicking the **Meet** button on the top menu, which will redirect you to the **Meet Page**.
-- On the **Meet Page**, you can either:
-  - Create a new meet instantly by clicking the **New Meet** tab.
-  - Schedule a future meet by using the **Schedule** tab.
+1. Enable **Meet** in **Admin → Plugins** and configure the meeting-server details.
+2. Open **Meet** from the site's top menu.
+3. Select **New Meet** to start now or **Schedule** to create a future meeting.
+4. Enter the requested title, time, access, and other settings.
+5. Save and copy the meeting link from the meeting panel or browser address bar.
 
 ![Meet interface](https://user-images.githubusercontent.com/18009293/92325091-3eb5ac00-f01e-11ea-9048-b1606076bbcc.png)
 
-If you are the meet owner and have the necessary live streaming permissions, you will see the **Start Livestream** button. This allows you to broadcast the meet live using your livestream configurations ([Premium Servers Only](https://github.com/WWBN/AVideo/wiki/Meet-Plugin#premium-servers)).
+![Copying/sharing a meeting link](https://github.com/user-attachments/assets/6f0ca2cd-8b8b-4b58-81e1-5775a177aa53)
 
-#### 2.2 How to Share a Meeting Link
+A signed-in participant normally joins with the AVideo profile name/photo. A guest may be asked for a display name, depending on the server and meeting rules.
 
-Sharing a meeting link is straightforward:
-- **Option 1:** Copy the meeting link directly from the meeting panel.
-- **Option 2:** Copy the URL from your browser’s address bar.
+## Meet page controls
 
-![chrome-capture-2024-9-1](https://github.com/user-attachments/assets/6f0ca2cd-8b8b-4b58-81e1-5775a177aa53)
+| Control | Purpose |
+| --- | --- |
+| **Server Status** | Checks whether the selected meeting service is available |
+| **Upcoming Meetings** | Lists scheduled meetings visible to the account |
+| **New Meet** | Creates a meeting immediately |
+| **Schedule** | Creates a meeting for a future time |
+| **Start Livestream** | Appears only when the owner, server, and Live configuration meet the requirements |
 
-If a user is not logged in, they will be prompted to enter their name before joining the meeting. If they are logged in, their site profile name and photo will be automatically used in the meeting.
+## Choose a meeting server
 
----
+| Option | Good for | You must verify |
+| --- | --- | --- |
+| Public/shared server | Testing and small non-critical meetings | Current participant, duration, queue, recording, and acceptable-use limits |
+| Managed server | Organizations that want the meeting service operated for them | Quote, capacity, regions, recording/livestreaming, support, and data terms |
+| Self-hosted Jitsi | Teams able to operate real-time infrastructure | Server sizing, updates, TURN/networking, monitoring, recording, and backups |
 
-### 3. The Meet Page Overview
+The following older image is retained for interface/history reference. Do not use numbers shown in an old screenshot as a current service guarantee.
 
-#### 3.1 The Meet Button
+![Historical Meet limits](https://user-images.githubusercontent.com/18009293/92112959-f51e5480-edc4-11ea-97b5-7c962b575a7f.png)
 
-Clicking the **Meet** button will take you to the Meet Page, where you can manage your meetings.
+Self-hosting information is available from the [Jitsi Docker project](https://github.com/jitsi/docker-jitsi-meet). Managed deployment assistance is available through [professional support](mailto:developer@streamphp.com).
 
-#### 3.2 Server Status
+## Common questions
 
-On the Meet Page, you can check the status of your server to see if it is ready to host meetings. If needed, you can switch to another server directly from this button.
+**Why is the Meet menu missing?** Confirm the plugin is enabled, the account has permission, and the active menu/theme has refreshed.
 
-#### 3.3 Meetings List
+**Why does Server Status fail?** Check the meeting-server URL, HTTPS certificate, DNS, network access, credentials, and the server itself.
 
-This section displays:
-- **Upcoming Meetings**: Meetings that you have scheduled or can attend.
-- **New Meet Tab**: Create a new meet instantly.
-- **Schedule Tab**: Schedule a meet for the future.
+**Why is Start Livestream missing?** The account needs the required live permission, and both the meeting server and AVideo Live workflow must support the action.
 
----
+**Why can users join but not hear or see each other?** Check browser permissions, HTTPS, firewall/NAT/TURN configuration, device selection, and the Jitsi server logs.
 
-### 4. Types of Servers
+## Related features
 
-The plugin allows you to host meetings on either custom servers or our managed infrastructure.
-
-| Feature                           | Free Public Meet Server              | Premium Meet Server              | Custom Jitsi                         |
-|-----------------------------------|--------------------------------------|----------------------------------|--------------------------------------|
-| **Maximum Participants**          | 5 participants per meet              | Unlimited (hardware-dependent)   | Unlimited (hardware-dependent)       |
-| **Simultaneous Livestreams**      | 1 livestream (shared)                | Unlimited (hardware-dependent)   | Not supported                        |
-| **Livestream Time Limit**         | 10 minutes per livestream            | Unlimited                        | Not supported                        |
-| **Wait Time for Inactive Servers**| Up to 2 minutes                      | No wait time                     | No wait time                         |
-| **Custom Logo**                   | Supported                            | Supported                        | Not supported                        |
-| **Recording Meetings**            | Not supported                        | Supported                        | Not supported                        |
-| **Server Performance**            | Shared with other users              | Dedicated performance            | Depends on your setup                |
-| **Monthly Cost**                  | Free                                 | Starts at $100/month             | Custom setup only (no monthly fee)   |
-
-### Notes:
-
-- **Free Public Servers** are great to get started, but have strong limitations: only **5 participants** per meeting and a **10-minute livestream** cap. You may also face delays due to inactivity.
-- **Premium Servers** remove all limits: unlimited participants, no livestream time limits, and reliable performance.
-- **Custom Jitsi Installations** are possible via [Jitsi Docker](https://github.com/jitsi/docker-jitsi-meet), but **livestream and recording features are not supported** unless you develop complex custom solutions.
-
-If you're serious about hosting meetings and livestreaming, a **Premium Server** is the best choice:
-
-- No participant or duration limits
-- Full access to livestreaming and recording
-- Better performance and no waiting times
-- Brandable and stable infrastructure
-
-![Meet Limits](https://user-images.githubusercontent.com/18009293/92112959-f51e5480-edc4-11ea-97b5-7c962b575a7f.png)
-
----
-
-### 5. Premium Server Packages
-
-We offer two Premium Server plans:
-
-- **$100/month**: Use your own server with our optimized Jitsi configuration.
-- **$120/month**: Use our fully managed server (recommended).
-
-**Both include:**
-
-- Unlimited meetings and livestreams
-- No time or user limits
-- High performance and uptime
-- All features enabled (recording, livestream, branding, etc.)
-
-➡️ Contact us to upgrade and unlock the full power of the Meet Plugin.
+| Plugin | Purpose |
+| --- | --- |
+| [Live](Live-Plugin) | Publishes a supported meeting as a live broadcast |
+| [WebRTC](WebRTC-plugin) | Handles related browser real-time media workflows |
+| [Chat2](Chat2-Plugin) | Adds AVideo chat/interaction |
+| [Record Live Stream](Record-Live-Stream) | Saves a supported live broadcast for later viewing |

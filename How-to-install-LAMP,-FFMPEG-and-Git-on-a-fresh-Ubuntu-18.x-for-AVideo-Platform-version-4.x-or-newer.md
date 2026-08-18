@@ -1,96 +1,38 @@
-> ⚠️ **DEPRECATED**: Ubuntu 16.x and 18.x are no longer supported by Canonical. Please use [Ubuntu 22.x](https://github.com/WWBN/AVideo/wiki/How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-22.x-for-AVideo-Platform-version-11.x-or-newer) or [Ubuntu 24.x](https://github.com/WWBN/AVideo/wiki/How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) installation guides for new installations.
+# Ubuntu 18.x Installation — Archived
 
----
+This guide has been retired. Do not use its old PHP, MySQL authentication, `youtube-dl`, repository, or permission commands for a new server.
 
-**This Tutorial will teach you how to install AVideo Platform Streamer Site what means it is the front end of AVideo Platform . You can watch it running at https://demo.avideo.com/ or https://tutorials.avideo.com/**
+Use [Install AVideo on Ubuntu 24.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform). Migrate an existing legacy site only after a tested [database, configuration, media, and custom-plugin backup](How-to-make-a-backup).
 
-### If for any reason you need help to set up the AVideo Platform app or the server, fell free to ask us for help:
-### https://www.streamphp.com/services
+## What this historical guide used to cover
 
-Just copy and paste this:
+The retired instructions installed the LAMP stack, FFmpeg, AVideo/Encoder files, downloader tools, permissions, database access, and optional live components for a much older application generation. Those package names and authentication defaults are not a current compatibility contract.
 
-if you want to install both (encoder and streamer) use this compiled code:
+| Historical part | Plain-language purpose | What to do now |
+| --- | --- | --- |
+| LAMP packages | Run the website and database | Use the current supported PHP/package set in the [Ubuntu 24.04 guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) |
+| FFmpeg and ExifTool | Read and convert media | Install the versions required by the current Streamer/Encoder |
+| Streamer and Encoder clones | Install the public site and video processor | Bring up the Streamer first, then follow [Private Encoder](Private-Encoder) |
+| MySQL root-password commands | Change database-administrator authentication | Give AVideo its own randomly generated database account instead of using root |
+| Apache rewrite and `.htaccess` | Make AVideo routes work | Configure it inside the verified AVideo virtual host and test Apache before reload |
+| `youtube-dl` | Import supported external URLs | Replace it with the current yt-dlp workflow |
 
-`sudo apt-get install apache2 php libapache2-mod-php php-mysql php-curl php-gd php-intl mysql-server mysql-client ffmpeg git libimage-exiftool-perl && cd /var/www/html && sudo git clone https://github.com/WWBN/AVideo.git && cd /var/www/html && sudo git clone https://github.com/WWBN/AVideo-Encoder.git && sudo apt-get install python && sudo curl -L https://yt-dl.org/downloads/latest/youtube-dl -o /usr/local/bin/youtube-dl && sudo chmod a+rx /usr/local/bin/youtube-dl && sudo a2enmod rewrite`
+## Existing Ubuntu 18.x installations
 
-or if you want just the encoder use this:
+| Preserve before migration | Why it matters |
+| --- | --- |
+| Database dump | Users, video records, settings, plugin data, payments, and relationships |
+| `videos/configuration.php` | Identifies database/site paths and installation settings; keep it secret |
+| Media and thumbnails | The catalog cannot be reconstructed from database rows alone |
+| Custom/paid plugins and themes | They may not exist in a clean public checkout |
+| Encoder/live configuration | Output profiles, hooks, paths, ports, and recording behavior |
 
-`sudo apt-get install apache2 php libapache2-mod-php php-mysql php-curl php-gd php-intl mysql-server mysql-client git ffmpeg git libimage-exiftool-perl && cd /var/www/html && sudo git clone https://github.com/DanielnetoDotCom/YouPHPTube.git`
+Build a fresh supported server, restore into a private test copy, follow each required database migration, and test critical features before moving traffic. Do not expose the legacy host longer than necessary.
 
-Also, you need those commands for concrete Ubuntu 18 (it's not in the upper command because it's not tested):
+**Should I paste the old PHP repository commands into Ubuntu 24?** No. Repository/package instructions are release-specific.
 
-    sudo apt install php-mbstring php-gettext
-    sudo phpenmod mbstring
-    sudo systemctl restart apache2
+**Why did MySQL behavior differ from Ubuntu 16?** Ubuntu/MySQL packages changed how the local database administrator authenticates. Do not copy an old `mysqladmin` or `ALTER USER` command without identifying the current database product and authentication method.
 
-After that, you need to set your mysql-root-password. This step has moved from Ubuntu 16 (password set while install) to Ubuntu 18 (password can be set anytime).
+**Can I keep Apache and only move AVideo?** Often, but compare PHP modules, virtual host, rewrite/XSendFile, HTTPS, service account, and file paths with the current requirements. Test the restored copy privately first.
 
-The most simple seems to be this:
-
-    sudo mysql_secure_installation
-
-or
-
-    sudo mysqladmin -u root OLDPASSWORD NEWPASSWORD
-
-or, if none of them work
-
-    sudo mysql
-    ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'NEWPASSWORD';
-
-Replace NEWPASSWORD with your password.
-    
-
-Source and more info is [here](https://linuxconfig.org/how-to-reset-root-mysql-password-on-ubuntu-18-04-bionic-beaver-linux), maybe also [Issue 796](https://github.com/WWBN/AVideo/issues/796) can help you.
-
-Do not forget the "Rewrite-modules"-steps downer! If you have 404-errors, check them!
-
-##### Single command list
-If you have problems on installation, try it command by command, maybe this helps you or give us more info, what's failing.
-
-    sudo apt-get install apache2 php libapache2-mod-php php-mysql php-curl php-gd php-intl mysql-server mysql-client ffmpeg git libimage-exiftool-perl php-mbstring php-gettext python
-    cd /var/www/html
-    sudo git clone https://github.com/WWBN/AVideo.git
-    sudo git clone https://github.com/WWBN/AVideo-Encoder.git # only for encoder
-    sudo curl -L https://yt-dl.org/downloads/latest/youtube-dl -o /usr/local/bin/youtube-dl # only for encoder
-    sudo chmod a+rx /usr/local/bin/youtube-dl # only for encoder
-    sudo a2enmod rewrite
-    sudo phpenmod mbstring
-    sudo systemctl restart apache2
-    sudo mysql_secure_installation # set mysql-root-password
-
-##### Rewrite-modules
-
-This is a important step.
-
-We need to allow Apache to read .htaccess files located under the directory. You can do this by editing the Apache configuration file:
-
-Find the section `<directory /var/www/html>` and change **AllowOverride None** to **AllowOverride All**
-
-    sudo nano /etc/apache2/apache2.conf
-
-After editing the above file your code should be like this:
-
-    <Directory /var/www/>
-              Options Indexes FollowSymLinks
-              AllowOverride All
-              Require all granted
-      </Directory>
-
-In order to use mod_rewrite you can type the following command in the terminal:
-
-    sudo a2enmod rewrite
-
-Restart apache2 after
-
-    sudo /etc/init.d/apache2 restart
-
-or
-
-    sudo service apache2 restart
-
-**The Encoder**
-We recommend that you use an AVideo Encoder privately, it is also available for free and open source and you can download it [here](https://github.com/WWBN/AVideo-Encoder) and also we made some [installation instructions](https://github.com/WWBN/AVideo-Encoder/wiki/How-to-install-LAMP,--FFMPEG-and-Git-on-a-fresh-Ubuntu-18.x---For-YouPHPTube-Encoder). But if you are limited in hardware or software resources feel free to use our public encoder https://encoder.avideo.com/
-
-We hope you have fun!
-If you need help, have any question or Issue please open an Issue on [https://github.com/WWBN/AVideo/issues](https://github.com/WWBN/AVideo/issues)
+**Should I use the old `youtube-dl` command?** No. Use the maintained [yt-dlp instructions](Install-yt‐dlp).

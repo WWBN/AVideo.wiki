@@ -1,4 +1,4 @@
-## 🧾 Pay-Per-View (PPV) Plugin – AVideo
+# PayPerView plugin
 
 The **Pay-Per-View** plugin allows you to sell exclusive video content for a limited amount of time.
 
@@ -109,3 +109,11 @@ You can configure automatic revenue sharing between the admin and content creato
 - Check the Wallet balances of the admin and the content creator.
 - Confirm that the revenue split was processed.
 - Review transaction logs in the Wallet plugin.
+
+## Common questions
+
+**Why is the buy button missing?** Check plugin/plan status, price, video assignment, payment method, wallet, dates, and whether the user already has access.
+
+**Why was payment recorded but playback denied?** Reconcile the gateway event, wallet transaction, PPV purchase/access record, account, expiration, and video privacy.
+
+**Does PPV override a private/user-group restriction?** Do not assume so. Test the complete combination with a normal purchaser account.

@@ -1,16 +1,18 @@
-Channels participate in Roku Search by creating and submitting a search feed. The search feed is a single JSON file that includes the content metadata for a channel's video catalog. Content metadata includes the unique ID, title, description, duration, rating, language, artwork, and so on
+# Roku JSON feed
+
+Channels participate in Roku Search by creating and submitting a search feed. The search feed is a single JSON file that includes the content metadata for a channel's video catalog. Content metadata includes the unique ID, title, description, duration, rating, language, artwork, and so on.
 
 This feed is made following the specification on [this link](https://developer.roku.com/pt-br/docs/specs/direct-publisher-feed-specs/json-dp-spec.md)
 
 For more information check this [Direct Publisher quick start guide](https://developer.roku.com/pt-br/docs/direct-publisher/getting-started.md)
 
-# Whole site feed 
+# Whole site feed
 
-You can find the whole site JSON here https://demo.avideo.com/roku.json
+The complete site feed uses your own domain, for example `https://video.example.com/roku.json`.
 
 If you have too many videos on your platform you can limit the total used videos with the `rowCount` parameter on the URL.
 
-for example, to display the latest 10 videos only use this https://demo.avideo.com/roku.json?rowCount=10
+For example, to display only the latest 10 videos, use `https://video.example.com/roku.json?rowCount=10`.
 
 # Category feed
 
@@ -24,7 +26,7 @@ You can also find a button on the categories page
 
 # Playlist feed
 
-To have a better control about the order of your videos you can use [programs](https://github.com/WWBN/AVideo/wiki/Program-(Playlist)-to-series)
+To control video order, use [programs](<Program-(Playlist)-to-series>).
 to sort them.
 
 Once you have a playlist made. go to My Channel ->  Program Tab and you will see a Feed menu, where you can select the Roku feed for that playlist

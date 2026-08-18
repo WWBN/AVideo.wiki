@@ -1,262 +1,342 @@
-# About Video Upload
+# Uploading videos and other content
 
-This guide explains the different ways to upload videos to your AVideo platform.
+This page helps you choose the safest upload method and solve the most common upload problems. The options you see may be different because an administrator can hide methods or restrict who may upload.
 
----
+## Which method should I use?
 
-## Quick Guide: Which Upload Method Should I Use?
-
-| I want to... | Use this method |
-|--------------|-----------------|
-| Upload a video file from my computer | **Encode video** (recommended) |
-| Upload without waiting for encoding | **Direct MP4 upload** |
-| Share a video from YouTube/Vimeo | **Embed video link** |
-| Use external software | **Third-party upload** |
-
-> 💡 **Not sure?** Use **Encode video**—it works best for most users and ensures your video plays correctly on all devices.
-
----
-
-## How to Upload a Video (Recommended Method)
-
-Follow these simple steps to upload your first video using the encoder:
-
-### Step 1: Click the Camera Icon
-
-Look for the **camera icon** in the top right corner of the navigation bar and click it.
-
-[Screenshot: Camera icon location in navbar]
-
-### Step 2: Select "Encode Video and Audio"
-
-From the dropdown menu, choose **"Encode video and audio"**.
-
-[Screenshot: Upload menu with Encode option highlighted]
-
-### Step 3: Choose Your File
-
-Click **"Select File"** or **"Choose File"** and pick the video from your computer.
-
-[Screenshot: File selection dialog]
-
-### Step 4: Fill in Title and Description
-
-- **Title**: Give your video a clear, descriptive name
-- **Description**: Tell viewers what your video is about
-- **Category**: Choose the best category for your content
-- **Tags**: Add keywords to help people find your video
-
-[Screenshot: Video details form]
-
-### Step 5: Click Upload
-
-Click the **"Upload"** or **"Submit"** button to start the process.
-
-[Screenshot: Upload button]
-
-### Step 6: Wait for Encoding to Complete
-
-Your video will be processed automatically. This may take a few minutes depending on the file size. You'll see a progress indicator, and you'll be notified when it's ready.
-
-[Screenshot: Encoding progress]
-
-> ⏱️ **How long does encoding take?** A 10-minute video typically takes 5-15 minutes to encode, depending on your server's processing power.
-
----
-
-## Upload Methods Overview
-
-AVideo offers 4 ways to add videos:
-
-1. **Encode video and audio** ✅ (recommended)
-2. **Upload an MP4 or WebM video directly**
-3. **Embed a video link** (YouTube, Vimeo, etc.)
-4. **From Third-party applications** ([Instructions](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications))
-
-> *Options 1-3 can be enabled/disabled in the CustomizeAdvanced plugin
-
-To find these options, click on the **Camera Icon** in the top right of the navbar.
-
----
-
-## Detailed Comparison: Pros and Cons
-
-AVideo offers multiple methods for users to include video content on their platform. Each method has its own advantages and disadvantages. Understanding these can help users make the most informed decision based on their needs and resources.
-
-### 1. Encode Video and Audio (recommended)
-
-#### Pros:
-- **Full Control:** You have complete control over video access and availability.
-- **Customization:** Allows for potential customization of video quality, format, and other encoding parameters.
-- **Optimized Playback:** Encoded files ensure correct codec usage for optimal web playback and device compatibility.
-
-#### Cons:
-- **Hosting Costs:** Since you're self-hosting, there are costs associated with storage and bandwidth.
-- **Resource Intensive:** Encoding is time-consuming and can heavily consume CPU resources.
-
-### 2. Upload an MP4 or WebM Video
-
-#### Pros:
-- **Immediate Availability:** No need to wait for encoding; videos are available as soon as they're uploaded.
-- **Full Control:** You have control over video access and availability.
-- **Resource Savings:** No CPU-intensive encoding process is needed.
-
-#### Cons:
-- **Hosting Costs:** Hosting MP4 or WebM files means you'll be paying for the storage and bandwidth.
-- **Potential Compatibility Issues:** Direct uploads do not guarantee the use of the correct codec. This can result in playback issues on some devices or browsers.
-
-### 3. Embed a Video Link
-
-#### Pros:
-- **Cost-Efficient:** In most cases, you won't need to pay for storage or bandwidth since the video is hosted externally.
-- **Quick Integration:** Embedding is quick and doesn't require encoding, saving time and CPU resources.
-
-#### Cons:
-- **Dependent on External Sources:** You don't have control over video access and availability. If the external source removes or alters the video, your embedded link will be affected.
-- **Potential Limitations:** Some platforms might have restrictions on embedded content, like playback limits or ads.
-
-#### Additional Considerations:
-- **Embedding TV Channel Video Links:** Beyond embedding standard video links, it's also possible to embed a TV channel video link. This usually refers to a 24/7 live link streaming a TV channel, providing continuous content. It's essential to ensure that such a link is stable and from a reliable source since it impacts the continuous viewing experience.
-- **Electronic Program Guide (EPG) XML Link:** Accompanying the video link, you can also embed an EPG XML link, following the XMLTV Format (https://wiki.xmltv.org/index.php/XMLTVFormat). This provides viewers with a schedule or program guide, enhancing the viewing experience by letting them know what content is currently playing and what's coming up next. 
-- **Source of TV Link and EPG:** It's important to note that AVideo does not create the TV link or the EPG. These must be provided by a third-party company. When selecting a provider, consider reliability, quality of service, and compatibility with your embedding requirements.
-
-Remember, the choice between encoding, direct uploads, or embedding largely depends on specific needs and available resources. Making an informed decision will ensure the best viewer experience.
-
-## Other formats
-
-We also support you to submit, PDFs, Images (GIF, PNG, JPG, Webp), and MP3 files.
-
-Also instead of submitting files, you can use the Article option so you can directly edit the text in the videos manager area, and this content will be displayed as a video.
-
-# Who can Upload
-
-1. Only Admin
-2. Admin and Any authenticated User
-3. Only Admin and selected users
-
-By default, only Admin can upload videos. However, in the site configuration menu, there is an option to allow any authenticated user to upload videos. If this option is enabled, regular users who have permission to upload videos will have their own channel and can manage their own videos. Admins, on the other hand, can manage all the videos on the site.
-
-![chrome-capture (1)](https://user-images.githubusercontent.com/18009293/140549084-75252598-70e2-4678-b2ed-97724f940576.gif)
-
-Alternatively, you can disable this option and select only the user(s) you want to allow to upload videos. To do this, go to the Admin Menu -> Users and mark the option to let them upload videos. 
-
-## Give upload permission manually 
-
-![chrome-capture](https://user-images.githubusercontent.com/18009293/140518536-c6d8a928-40e0-48f6-83f5-fb8ad6903834.gif)
-
-# Information
-
-## Always give preference to using the encoder.
-
-With the encoder you will have different resolutions of the video, the initial image (poster) and animated GIF will be extracted automatically. in addition to the encoder, we will ensure that your MP4 file uses the correct codec.
-
-## Direct Upload
-
-The direct upload of an MP4 file does not guarantee that you are using a codec compatible with the current browsers and you will only have the resolution sent from the file, is very common to see directly uploaded files fail on some devices like mobile or in some browsers.
-
-### Enable Direct File Upload
-
-If you are sure you want to directly upload your own MP4 files you can enable it by unchecking the doNotShowUploadMP4Button on the customizeAdvanced plugin
-
-![image](https://user-images.githubusercontent.com/18009293/147837736-38a61321-741a-48ec-b85e-faa8f15e2883.png)
-
-# Resolutions
-
-## Automatic Resolutions (Default and Recommended)
-
-With the automatic HLS encoding activated, AVideo will automatically convert your video to the following resolutions:
-
-| Resolution | Best for | Information | 
+| What you want to do | Recommended method | Important detail |
 | --- | --- | --- |
-| 2160p (4K) &#x1F3AC; | High-end devices, large screens | Ultra-high definition, most detailed and clear video |
-| 1440p (2K) &#x1F3AC; | Gaming and VR videos, professional settings | High definition, very detailed and sharp video |
-| 1080p (FHD) &#x1F3AC; | General videos, streaming services | Full high definition, clear and detailed video |
-| 720p (HD) &#x1F3AC; | Online videos, embedded videos | High definition, good for smaller screens |
-| 540p &#x1F4FA; | Online videos, mobile devices | Standard definition, reasonable quality for smaller screens |
-| 480p &#x1F4FA; | Online videos, low bandwidth connections | Standard definition, lower quality video |
-| 360p &#x1F4FA; | Older devices, low bandwidth connections | Low definition, can appear pixelated on larger screens |
-| 240p &#x1F4FA; | Very old devices, extremely low bandwidth connections | Very low definition, very pixelated video |
+| Upload a video from your computer | **Encode video and audio** | Best compatibility and can create multiple qualities and thumbnails. |
+| Publish an already web-compatible file quickly | **Direct MP4/WebM upload** | Faster, but AVideo does not correct incompatible audio or video codecs. |
+| Show a video hosted by another service | **Embed a link** | Saves local storage, but availability, ads and privacy depend on that service. |
+| Send content from another application | **Third-party upload** | Intended for integrations; the application must be configured correctly. |
 
-### Why Use Automatic Resolutions  
+If you are unsure, use the Encoder.
 
-Enabling **automatic resolutions** is strongly recommended as it optimizes video accessibility and resource efficiency. This feature ensures videos are available in multiple resolutions (e.g., 720p, 480p, 360p, 240p), allowing seamless playback across a wide range of devices and network conditions.  
+## Detailed comparison: pros and cons
 
-For example, if a 720p video is uploaded, automatic encoding will generate lower-resolution versions such as 480p, 360p, and 240p. Crucially, this process avoids unnecessary upscaling to higher resolutions, which would not enhance the video quality and would waste storage and bandwidth resources.  
+The four choices do different jobs. “Fastest” is not always “best,” because a video that uploads quickly but does not play on a phone creates more work later.
 
----
+### 1. Encode video and audio — recommended
 
-### Why Use Automatic Resolutions  
+**Pros**
 
-Enabling **automatic resolutions** is critical for ensuring that your videos are accessible across various devices and network conditions while optimizing resource usage. When videos are uploaded in **standard formats**, AVideo automatically generates additional resolutions (if enabled), ensuring compatibility and providing viewers with multiple quality options.  
+- **Better browser compatibility:** the Encoder converts supported source files into the codecs and formats selected by the administrator.
+- **More viewer choices:** it can create several resolutions so people with fast and slow connections can both watch.
+- **Automatic images:** it can create the poster image, thumbnails, and animated preview used by supported layouts/plugins.
+- **Full ownership and control:** the video stays in the storage and access system chosen by the site owner.
+- **Consistent workflow:** files from phones, cameras, screen recorders, and editing programs are handled in the same place.
 
-### Important Notes on Uploading Video Resolutions  
+**Cons**
 
-1. **Using Standard Formats**  
-   - If you upload a video in a **standard resolution** (e.g., 720p), AVideo will encode it into **720p**, **480p**, **360p**, and **240p** (if enabled). This ensures all common formats are covered.  
-   - Standard formats maximize the use of automatic resolution encoding and provide optimal playback compatibility.  
+- **Takes time:** the file must upload and then be processed.
+- **Uses CPU/GPU:** encoding can make a small server busy, especially with 4K or several simultaneous jobs.
+- **Uses temporary and final storage:** the source, working files, thumbnails, MP4/HLS versions, and optional retained original can exist at the same time.
+- **Uses delivery bandwidth:** when videos are served from your own server, the site owner pays for the viewer traffic. [AVideo CDN](CDN-Plugin) can reduce repeated origin traffic.
 
-2. **Uploading Non-Standard Formats**  
-   - If you upload a video in a **non-standard resolution** (e.g., 718p), AVideo will skip the closest higher resolution (e.g., 720p) and only generate lower resolutions such as **480p**, **360p**, and **240p** (if enabled).  
-   - This limitation can lead to missed opportunities for higher-quality playback at the intended resolution and may confuse users expecting standard options.  
+### 2. Direct MP4 or WebM upload
 
----
+**Pros**
 
-### Disabling Automatic Resolutions  
+- **Available sooner:** there is no normal re-encoding wait when the file is already prepared correctly.
+- **Saves processing power:** the server does not need to convert the complete video.
+- **Full ownership and control:** the site still controls its copy and access rules.
 
-While it is possible to disable automatic resolutions, doing so is **not recommended**. Disabling this feature can lead to:  
-- **Upscaling Inefficiencies**: If higher resolutions are manually enabled, non-standard videos may be upscaled to resolutions like 720p or 1080p, resulting in:  
-  - **No Quality Improvement**: The video quality remains limited to the original file.  
-  - **Resource Wastage**: Upscaling consumes additional CPU, storage, and bandwidth unnecessarily.  
+**Cons**
 
-#### How to Disable Automatic Resolutions  
-1. **Uncheck** `showOnlyEncoderAutomaticResolutions` in the **CustomizeAdvanced plugin**.  
-2. To disable specific resolutions selectively:  
-   - **`doNotShowEncoderResolutionLow`**: Disables **360p**.  
-   - **`doNotShowEncoderResolutionSD`**: Disables **540p**.  
-   - **`doNotShowEncoderResolutionHD`**: Disables **720p**.  
+- **Compatibility is your responsibility:** `.mp4` describes a container, not the codecs inside it.
+- **Only the uploaded quality is guaranteed:** the site cannot invent the missing lower resolutions without processing.
+- **Images may require another feature:** thumbnails and animated previews can depend on [MP4ThumbsAndGif](MP4ThumbsAndGif-Plugin).
+- **Storage and traffic still cost money:** direct upload avoids encoding, not hosting or delivery cost.
 
----
+### 3. Embed a video link
 
-### Recommendations  
+**Pros**
 
-1. **Always Upload Standard Formats**  
-   - To take full advantage of AVideo's automatic encoding, ensure videos are uploaded in standard resolutions (e.g., 720p, 1080p).  
-   - Avoid non-standard resolutions (e.g., 718p) to prevent skipped or incomplete resolution options.  
+- **Little or no AVideo media storage:** the external provider keeps the video file.
+- **Little or no AVideo video bandwidth:** the provider normally sends the media to the viewer.
+- **Quick publication:** no upload or encoding is needed when the provider permits embedding.
 
-2. **Keep Automatic Resolutions Enabled**  
-   - Automatic encoding ensures compatibility across devices, optimizes resources, and provides viewers with multiple playback quality options.  
+**Cons**
 
-3. **Avoid Upscaling**  
-   - Do not rely on upscaling, as it increases processing and storage demands without improving video quality.  
+- **The outside provider controls availability:** deletion, account suspension, country rules, consent screens, or policy changes can break the embed.
+- **Advertising and branding may be outside your control.**
+- **Privacy rules differ:** an AVideo access page cannot always change what the external provider allows.
+- **Provider changes can require maintenance:** an old embed format may stop working.
 
-By adhering to these guidelines, you can maintain a high level of efficiency and provide a seamless user experience on your platform.
+For a continuous TV/channel link, the streaming provider must supply a stable live URL. An optional program schedule must also come from that provider in a compatible format such as XMLTV; AVideo does not create the television signal or EPG schedule.
 
-## Video Format
+### 4. Third-party application upload
+
+**Pros**
+
+- Lets a mobile app, automation, or another trusted system send content to AVideo.
+- Can reuse the Encoder workflow so uploaded sources still receive compatible outputs.
+
+**Cons**
+
+- Requires correct API/integration configuration and secure credentials.
+- Upload limits, permissions, metadata, retries, and error handling must be implemented by the other application.
+- Secrets placed inside public browser code or a distributed mobile application can be extracted.
+
+See [Third-Party Uploads](Upload-videos-from-third-party-applications) and the [API guide](AVideo-Platform-API).
+
+## Before uploading
+
+Check these items first:
+
+- You are signed in with an account allowed to upload.
+- The file plays correctly on your computer.
+- The title and category are ready.
+- The server has enough free storage for the original file, temporary files and converted versions.
+- The Encoder is installed and connected when you choose an encoding option.
+
+The upload menu is normally under the camera icon. Names and positions can vary with the theme and enabled plugins.
+
+## Recommended method: use the Encoder
+
+1. Sign in and open the camera/upload menu.
+2. Choose **Encode video and audio**.
+3. Select the file and complete the information requested by the site.
+4. Start the upload and keep the page open until the file transfer finishes.
+5. Wait for the encoding queue to finish. You may leave the page after the upload itself is complete.
+6. Open the video and confirm that image, sound and available qualities are correct.
+
+| Field | What a beginner should enter |
+| --- | --- |
+| Title | A short, clear name that tells viewers what the video contains |
+| Description | A helpful explanation, links you are allowed to share, and optional chapter times |
+| Category | The closest subject area so viewers can find the video |
+| Tags/keywords | A few accurate search words; do not add unrelated popular words |
+| Thumbnail | A clear image representing the content, when custom thumbnails are enabled |
+| Privacy/access | Public, unlisted, inactive, user group, password, or paid access according to the real audience |
+
+Encoding time cannot be predicted from video duration alone. It depends on the input codec, resolution, selected outputs, current queue and the CPU/GPU available to the Encoder. A long wait is not automatically an error; check whether the job is still progressing before retrying it.
+
+As a simple planning example, a **10-minute video may take about 5–15 minutes** on a suitable server. A fast private Encoder can finish sooner; 4K content, HLS, several output qualities, or a busy queue can take much longer.
+
+| Upload choice | Processing and cost advantage |
+| --- | --- |
+| Private Encoder | Gives you dedicated processing capacity that can grow with demand |
+| Direct compatible MP4 | Avoids encoding time when the file is already prepared correctly |
+| External embed | Uses the outside provider's storage and delivery, subject to its rules |
+| Encoder + CDN Storage | Creates compatible formats and moves supported media to managed remote storage |
+
+The Encoder can normalize codecs, create thumbnails and generate only the output qualities allowed by its configuration. It normally avoids creating a quality higher than the source because upscaling consumes resources without restoring detail.
+
+## Resolutions
+
+Resolution is the number of picture lines, such as 720p or 1080p. A higher number can look sharper, but it also needs more encoding time, storage, and viewer bandwidth. It cannot restore detail missing from the original recording.
+
+### Automatic resolutions — default and recommended
+
+The Encoder reads the source and creates the enabled qualities at or below the useful source size. This gives viewers smaller choices without wasting resources on fake higher-quality copies.
+
+| Resolution | Common name | Best suited to | Plain-language note |
+| ---: | --- | --- | --- |
+| 2160p | 4K/UHD | Large 4K screens and high-detail originals | Highest listed quality; needs substantial processing, storage, and bandwidth |
+| 1440p | 2K/QHD | High-resolution screens, gaming, or professional material | Sharper than 1080p, but much heavier than ordinary HD |
+| 1080p | Full HD | General high-quality video and television screens | Common premium quality when the source is truly 1080p or higher |
+| 720p | HD | Web video, laptops, tablets, and embeds | Good balance between clarity and data use |
+| 540p | SD/intermediate | Mobile viewing and moderate connections | Useful middle step on some profiles |
+| 480p | SD | Smaller screens and lower bandwidth | Uses less data, with less detail |
+| 360p | Low | Slow connections and older devices | Can look soft or pixelated on a large screen |
+| 240p | Very low | Extremely limited connections | Lowest detail, but may remain watchable when larger qualities buffer |
+
+The exact list depends on the qualities enabled by the administrator and Encoder profile. A site does not have to create all eight versions.
+
+### What happens with a standard source
+
+If a standard **720p** source is uploaded and the lower profiles are enabled, automatic selection can create **720p, 480p, 360p, and 240p**. It normally avoids 1080p, 1440p, and 2160p because increasing the pixel count does not improve the original detail.
+
+### What happens with a non-standard source
+
+The original guide used a **718p** source as an example. Because it is slightly below the standard 720p height, automatic selection may skip 720p and create the next enabled lower qualities, such as 480p, 360p, and 240p. Exporting from the video editor at a standard size such as 720p or 1080p avoids this surprise.
+
+| Source example | Likely automatic result when those profiles are enabled |
+| --- | --- |
+| 2160p source | 2160p plus enabled lower qualities |
+| 1080p source | 1080p plus enabled lower qualities; no useful 1440p/2160p upscaling |
+| 720p source | 720p plus enabled lower qualities |
+| 718p non-standard source | May skip 720p and start at the next lower enabled standard quality |
+
+### Why multiple resolutions help
+
+- A phone on a slow connection can select a smaller quality instead of stopping to buffer.
+- A television or desktop on a fast connection can use the larger quality.
+- HLS can change between available qualities while the video is playing.
+- The site owner can balance quality against encoding, storage, and delivery cost.
+
+### Choosing automatic, fixed, or one quality
+
+| Choice | Advantage | Cost/tradeoff |
+| --- | --- | --- |
+| Automatic resolutions | Recommended; adapts to each source and avoids useless upscaling | Exact output list can vary by source |
+| Several fixed qualities | Predictable list for viewers | Can upscale a small/non-standard source and consume unnecessary resources |
+| One fixed quality | Fastest and uses the least final storage | Viewers on slow connections have no lower-quality option |
+| HLS adaptive qualities | Player can change quality as the connection changes | More segments/files and more encoding/storage work |
+
+### Change or disable automatic resolution selection
+
+Disabling automatic selection is possible, but it is not recommended for a normal mixed library.
+
+1. Open **Plugins → CustomizeAdvanced → Edit parameters**.
+2. To show manual/non-automatic Encoder choices, clear `showOnlyEncoderAutomaticResolutions`.
+3. To hide a specific group from the upload choices, review these original settings:
+
+| Setting | Resolution hidden by the original guide |
+| --- | --- |
+| `doNotShowEncoderResolutionLow` | 360p/low option |
+| `doNotShowEncoderResolutionSD` | 540p/SD option |
+| `doNotShowEncoderResolutionHD` | 720p/HD option |
+
+Setting names and profile behavior can change between releases. Record the old value, test one short standard and one non-standard video, and confirm every desired quality before applying the change to users.
+
+### Resolution recommendations
+
+1. Export source videos at a standard size such as 720p, 1080p, 1440p, or 2160p.
+2. Keep automatic selection enabled unless your business has a measured reason not to.
+3. Do not upscale a low-quality source merely to display a larger number.
+4. Create only the qualities your audience needs; every extra quality costs processing, storage, and delivery.
+5. Consider [CDN](CDN-Plugin) when origin bandwidth becomes a limit and [CDN Storage](CDN-Storage) when the library should not depend on one local disk.
+
+## Direct MP4 or WebM upload
+
+Use direct upload only when you know that the file is suitable for web playback. The `.mp4` extension alone does not guarantee compatibility: the video and audio codecs inside the file also matter.
+
+Common symptoms of an incompatible direct upload are:
+
+- audio without image, or image without audio;
+- playback working on one browser but not another;
+- a video that never starts on phones;
+- seeking that behaves incorrectly.
+
+Encoding the original file again through the AVideo Encoder is usually the simplest fix. An administrator can show or hide the direct-upload option in **CustomizeAdvanced**; the current setting is named `doNotShowUploadMP4Button`.
+
+## Embedded videos
+
+An embedded video remains hosted by its original provider. AVideo does not copy it or control whether the provider removes it, adds advertising, blocks a country, requires consent, or forbids embedding. Test the finished page while signed out before sharing it.
+
+Only embed content you are authorized to publish. For a continuous TV or live URL, the stream and any XMLTV/EPG schedule must come from your provider; AVideo does not create those sources.
+
+## MP4 or HLS?
+
+MP4 and HLS are delivery formats, not source-file quality levels. Both can work well, but their files, player behavior, and storage needs differ.
+
+| Question | MP4 | HLS |
+| --- | --- | --- |
+| How the video is stored | Usually one file for each quality | A playlist plus many small segment files for each quality |
+| Browser compatibility | Very broad when the internal codecs are compatible | Broad modern streaming support through the configured player |
+| Adaptive quality | Requires the appropriate multiple-quality/player configuration | Designed to switch among available qualities during playback |
+| Seeking | Uses byte-range requests against the MP4 file | Requests the segment that contains the selected time |
+| Storage operations | Fewer, larger objects | Potentially thousands of small objects |
+| Protection | Access rules can protect the URL, but an authorized viewer still receives media | Can work with protected playlist/segment delivery, but HLS alone is not DRM |
+| Best simple use | Prepared downloads, broad compatibility, and storage providers that handle ordinary files well | Adaptive streaming and viewers whose connection quality changes |
 
 ### MP4
 
-MP4 is the most compatible format. To switch resolutions on this format, you will need the VideoResolutionSwitcher plugin which can be purchased on the [Marketplace](https://streamphp.com/marketplace/). 
+MP4 is the simplest and most widely compatible choice when it contains browser-friendly codecs. If several MP4 qualities are created, the appropriate resolution-switching/player feature must present them to the viewer. See [Video Resolution Switcher](VideoResolutionSwitcher-Plugin).
 
-In some cases, the MP4 format will be necessary.
+MP4 works with the broadest range of storage choices, including local disk, FTP, S3-compatible storage, B2, and supported storage plugins. Each provider still needs correct permissions, HTTPS, range requests, CORS, and deletion behavior.
 
-#### Storage
+### HLS — recommended for adaptive streaming
 
-MP4 format can be used with all types of [storage](https://github.com/WWBN/AVideo/wiki/Storage-Options) including Local, FTP, S3, B2, and YPTStorage.
+HLS divides the video into playlists and segments. When several qualities exist, the player can move to a smaller quality during a slow connection and return to a larger quality when conditions improve. This reduces buffering and is a strong viewing advantage.
 
-### HLS (Recommended)
+HLS is **not DRM**. It can make direct-file use less simple and can be combined with authorization, but an authorized viewer or screen-recording tool can still capture delivered content. Use the correct access-control or DRM product when contractual protection is required.
 
-HLS is the most secure and modern format that prevents video download (DRM). It also offers adaptive bitrate features that help you avoid video buffering while watching. To enable this format, you will need the [VideoHLS Plugin](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin).
+Because HLS can create thousands of small files, use a storage integration that explicitly supports its playlists, segments, permissions, and cleanup. Local storage, supported AVideo storage services, and [CDN Storage](CDN-Storage) are designed choices; test other object/FTP integrations before moving a production HLS library.
 
-However, please note that screen capture cannot be prevented.
+[VideoHLS](VideoHLS-Plugin) adds the HLS workflow, while [CDN](CDN-Plugin) can reduce repeated traffic on the main server.
 
-#### Storage
+## Other content types
 
-Because the HLS format can generate thousands of small files, the [storage](https://github.com/WWBN/AVideo/wiki/Storage-Options) type is limited to Local, [YPTStorage](https://github.com/WWBN/AVideo-Storage), and [CDN storage (Recommended)](https://github.com/WWBN/AVideo/wiki/CDN-Storage). We recommend using a storage option that supports the HLS format, as other storage types may not be able to handle the large number of files generated.
+Depending on enabled features, the content area can also accept items that are not conventional videos:
 
-# Limitations
+| Content | Common source | What viewers receive |
+| --- | --- | --- |
+| Audio | MP3 or another supported audio source | An audio player and normal title/category page |
+| Image | GIF, PNG, JPG/JPEG, or WebP | An image presented through the site's content catalog |
+| Document | PDF when the applicable feature is enabled | A document/download or document-style content page |
+| Article | Text entered directly in the manager | A written page that can appear in the same catalog as videos |
 
-## RAM Memory
+These options depend on installed plugins, permissions, and current configuration. See [Articles](Articles-Plugin), [Image Gallery](ImageGallery-Plugin), and [Video Documents](VideoDocuments-Plugin).
 
-The script has a calculation that limits your maximum file size to only 50% of your RAM memory because the script needs to copy files between locations and handle them on virtual memory. 
+## Who can upload?
 
-For example, if you want to upload a 4GB file, you will need at least 8GB of RAM on the server, otherwise, you will receive a **Memory Leaks - Allowed memory size of # bytes exhausted** error.
+Administrators can choose one of three common policies:
+
+| Policy | Who sees the upload feature | Good for |
+| --- | --- | --- |
+| Administrators only | Only site administrators | A company-controlled catalog |
+| Administrators and authenticated users | Signed-in users who pass the site's other rules | A public creator/community platform |
+| Administrators and selected users | Only approved creator accounts | Schools, businesses, ministries, partners, or moderated publishers |
+
+A signed-in user may still be blocked by an inactive account, missing e-mail verification, user-group rule, storage quota, or plugin setting. Upload permission does not give administrator access.
+
+![Allow signed-in users to upload](https://user-images.githubusercontent.com/18009293/140549084-75252598-70e2-4678-b2ed-97724f940576.gif)
+
+For a single user, open **Admin → Users**, edit the account and inspect its upload permission. Menu wording can differ by layout. Do not grant administrator access merely to allow uploads.
+
+![Give upload permission to one user](https://user-images.githubusercontent.com/18009293/140518536-c6d8a928-40e0-48f6-83f5-fb8ad6903834.gif)
+
+If you want to offer fast direct MP4 uploads, an administrator can clear `doNotShowUploadMP4Button` in **CustomizeAdvanced**. The Encoder remains the best default because it prepares files for more browsers and devices.
+
+![Show the direct MP4 upload button](https://user-images.githubusercontent.com/18009293/147837736-38a61321-741a-48ec-b85e-faa8f15e2883.png)
+
+## Why was my upload rejected?
+
+Large-file limits are not calculated from RAM by one universal rule. The effective limit can come from several layers:
+
+- browser or reverse-proxy limits;
+- PHP settings such as `upload_max_filesize` and `post_max_size`;
+- web-server timeouts;
+- free space and permissions in temporary and video folders;
+- Encoder limits and available storage;
+- CDN, firewall or hosting-provider restrictions.
+
+### The older “50% of RAM” limit
+
+The original guide documented an upload path that calculated a maximum file size of approximately **50% of server RAM** because the script copied data between locations in memory. Under that older rule, a **4 GB** upload could require at least **8 GB RAM** and otherwise report an error similar to **“Allowed memory size of … bytes exhausted.”**
+
+Do not treat that as a universal modern formula. Chunked uploads, PHP versions, proxies, containers, the Encoder, and different upload methods can use memory differently. It remains useful when diagnosing an older installation or that exact memory-exhaustion message.
+
+| If you see... | Check first |
+| --- | --- |
+| Upload rejected immediately | Account permission, extension/type rule, proxy/PHP maximum size |
+| Progress stops before 100% | Browser connection, proxy timeout/limit, PHP request limits, temporary disk |
+| “Allowed memory size exhausted” | PHP memory limit, upload method, old 50%-of-RAM calculation, and application log |
+| Upload reaches 100% but no Encoder job appears | Streamer-to-Encoder URL, credentials, queue, and logs |
+| Encoder job fails | Source codec, FFmpeg error, CPU/RAM, temporary/free disk, and output profile |
+| Video finishes but has no quality/image | Encoder profile, generated files, transfer back to AVideo, and related plugins |
+
+If the progress stops before reaching 100%, check the transfer limits. If it reaches 100% but never becomes playable, check the Encoder queue and logs. Repeatedly uploading the same large file can create duplicate jobs and consume more space.
+
+When requesting help, include the upload method, approximate file size, time of failure, job status and the relevant Streamer and Encoder log lines. Never publish passwords, API keys or the contents of `videos/configuration.php`.
+
+## Common upload questions
+
+**Does a direct upload always finish faster?** It skips normal encoding, so publishing can be faster, but only when the file is already browser-compatible and the needed thumbnail/quality behavior is available.
+
+**Does the `.mp4` extension mean every browser can play it?** No. MP4 is a container. The video/audio codecs, file structure, web-server response, and browser support also matter.
+
+**Why did one source create files larger than the original?** Multiple resolutions, MP4/HLS outputs, thumbnails, temporary files, and optional original-file retention all add space. See the measured example in [Hardware Requirements](AVideo-Platform-Hardware-Requirements).
+
+**Why does the Encoder not create 1080p from my 720p source?** The normal automatic behavior avoids upscaling because it increases processing and storage without recreating detail that the source does not contain.
+
+**Is HLS a way to stop downloading?** No. HLS improves adaptive delivery but is not DRM. Use the appropriate access-control or DRM product for protected content.
+
+**How much RAM permits a particular upload size?** There is no universal file-size-to-RAM rule. Browser/proxy/PHP limits, temporary disk, free storage, timeouts, Encoder profiles, and concurrent jobs all contribute.
+
+**Can users upload from another app?** Yes, through the supported integration/API workflow. Start with [Upload from Third-Party Applications](Upload-videos-from-third-party-applications) and [AVideo Platform API](AVideo-Platform-API).
+
+## Related pages
+
+| Page or plugin | Why it helps |
+| --- | --- |
+| [Upload videos from third-party applications](Upload-videos-from-third-party-applications) | Connects mobile apps and other systems to the upload workflow. |
+| [VideoHLS plugin](VideoHLS-Plugin) | Creates adaptive-quality HLS video for smoother playback. |
+| [MP4ThumbsAndGif plugin](MP4ThumbsAndGif-Plugin) | Adds thumbnails and animated previews to direct MP4 uploads. |
+| [DiskUploadQuota plugin](DiskUploadQuota-plugin) | Lets administrators give each user a storage allowance. |
+| [CDN Storage](CDN-Storage) | Moves supported media to managed remote storage. |
+| [How to find errors](How-to-find-errors-on-AVideo-Platform) | Shows where to find useful error details. |

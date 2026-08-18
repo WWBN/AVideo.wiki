@@ -1,48 +1,42 @@
-# YPT Media
+# YPT Media mobile app
 
-## Description
+YPT Media is a mobile client for compatible AVideo sites. It supports video/audio playback, playlists, notifications, supported pay-per-view content, and mobile live workflows.
 
-YPT Media is a powerful and user-friendly mobile app that lets you enjoy your favorite media on the go. It allows you to easily watch high-quality videos and listen to audio content, all conveniently organized and accessible from your mobile device. Not only this, but you can also lock your screen while listening to the audio, allowing you to enjoy your favorite tunes even while on the move. By receiving push notifications about newly added videos, you'll always stay up-to-date with the latest media content.
+## Requirements
 
-Experience the ultimate media viewing and listening experience on your mobile device by downloading the YPT Media app now for [Android](https://play.google.com/store/apps/details?id=ypt.media) and [iOS](https://apps.apple.com/us/app/ypt-media/id6446800479).
+- The AVideo site must use HTTPS.
+- The `MobileYPT` and `API` plugins must be enabled and configured.
+- The user must have permission for the requested content/action.
 
-## Features
+## Connect the app in the UI
 
-- **Watch Videos:** Stream a wide array of video content at any time, from anywhere.
-- **Listen to Audios with Screen Locked:** Enjoy your favorite audio without having to keep your screen on. Connect your device to your car player and listen to the audio while driving, making your journey more enjoyable.
-- **Manage Playlists:** Keep your favorite content organized by creating and managing your own playlists.
-- **Support PPV:** The app supports AVideo [Pay-Per-View](https://github.com/WWBN/AVideo/wiki/PayPerView-Plugin).
-- **Live Streaming:** Create your own live streams straight from your phone.
+1. Open the AVideo site in a browser and sign in.
+2. Open the main menu (☰).
+3. Select **Connect Mobile App**.
+4. Copy the temporary code in the format `XXXX-XXXX`.
+5. Open YPT Media and use that code for the first connection.
+6. Confirm that the expected site/account appears, then test a normal video.
 
-## Ad Policy
+If the code is generated while signed out, the app can connect to the site without linking a user account. Treat a signed-in connection code as private and do not post it in a support ticket.
 
-YPT Media app is free to use and contains ads. However, there are two excellent ways to enjoy an **ad-free experience**:
+## Standard app compared with a white-label app
 
-1. **Host Your Server with Us:** By hosting your server with us, you can enjoy a smoother, ad-free media experience. This option also ensures more reliable streaming and better data security.
+| Option | Branding | Advertising | Distribution/setup |
+| --- | --- | --- | --- |
+| Standard YPT Media | YPT Media branding | May contain app advertising | Install the published Android/iOS app |
+| White-label app | Customer name, icons, and supported branding | Defined by the purchased package | Requires a separate build/store/service agreement |
 
-2. **Purchase the Whitelabeled Version:** For a completely customized experience, you can purchase the **whitelabeled version** of the YPT Media app. This version is entirely ad-free and can be tailored to your brand's look and feel. The whitelabeled app is available for purchase in the [Mobile Apps](https://streamphp.com/marketplace/) tab on our marketplace.
+Current white-label availability is listed in the [Mobile Apps Marketplace](https://streamphp.com/marketplace/).
 
-## Whitelabeled Version
-- **Ad-Free Experience:** Enjoy uninterrupted media content without any ads.
-- **Custom Branding:** Tailor the app's appearance to match your brand and icons.
+## Common questions
 
-If you're serious about providing a seamless and professional media experience to your users, the whitelabeled version is the best choice.
+**Why is Connect Mobile App missing?** Confirm `MobileYPT` and `API` are enabled, the account is signed in, and the active menu/theme exposes the action.
 
-## Download Links
+**Why is the code rejected?** Generate a new code, enter it exactly, confirm the correct site/HTTPS certificate, and check whether the code expired.
 
-- **[Android](https://play.google.com/store/apps/details?id=ypt.media)**
-- **[iOS](https://apps.apple.com/us/app/ypt-media/id6446800479)**
+**Why does a video work on the website but not in the app?** Check media format, privacy/payment rights, HTTPS, API access, app version, and the failed request in AVideo logs.
 
-# Connecting YPT Mobile App
+## Download
 
-Follow these steps to connect the YPT mobile app to your account:
-
-1. Make sure the `MobileYPT` and `API` plugins are enabled on your site.
-2. Open your site and log in to your account.
-3. Click on the sandwich menu icon (☰) in the top left corner of the screen.
-4. Click on "Connect Mobile App". This will open a dialog box with a code in the format `XXXX-XXXX`.
-5. Open your YPT mobile app. The first login should be done with the code obtained from step 4. This will link your mobile app with your current user account. If you're not logged in on your site when retrieving the code, the app will be connected without any user.
-
-The next time you use the app, you will be logged in automatically. If you log out, the next time you log in you'll see your site in the dropdown list in your app, and you can use the same or different user credentials to log in.
-
-The app will also keep a history of logins. You can click directly on a list item to log in again.
+- [Android](https://play.google.com/store/apps/details?id=ypt.media)
+- [iOS](https://apps.apple.com/us/app/ypt-media/id6446800479)

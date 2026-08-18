@@ -1,4 +1,6 @@
-You can use this plugin to sell your PPV plans on the Wix Stores.
+# Wix plugin
+
+The Wix plugin connects eligible AVideo pay-per-view plans based on user groups with paid Wix Stores orders.
 
 Wix Stores is Wix's own e-commerce platform. If you are building your site using Wix and have a Wix Business plan, then you can add the Wix Stores app to the Wix Editor to access many useful e-commerce features. Wix Stores enables you to: Sell merchandise, including digital products, subscriptions, and product bundles.
 
@@ -14,4 +16,10 @@ To integrate the Wix Stores with AVideo you will need to have the [PayPerView Pl
 1. Save it
 1. Copy and paste the public key on the Webhooks screen into the Avideo->plugin->Wix parameters
 1. Click on Test Your App on the Wix dev page then select Dashboard
-1. Install in in your site
+1. Install the application on the intended Wix site.
+
+## Common questions
+
+**Why does a paid Wix order not grant access?** Check the Order Paid event, callback URL, public key, AVideo logs, user matching, and the user-group-based PPV plan.
+
+**Can I use per-video PPV plans?** This integration requires plans based on user groups, as described above.

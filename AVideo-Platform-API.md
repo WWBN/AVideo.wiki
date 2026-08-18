@@ -1,3 +1,9 @@
+# AVideo API
+
+The API is for connecting another application to AVideo. If you only want to upload, manage or embed videos manually, use the normal AVideo interface and [embed URL guide](Video-Embed-URL-for-AVideo); you do not need API credentials.
+
+API secrets can provide powerful server access. Use them only in a trusted server-side application, never in browser JavaScript, a mobile app package, an iframe URL or a public support ticket.
+
 ## Quick Start
 
 1. Enable the **API** plugin.
@@ -33,7 +39,7 @@ You must be logged in as an administrator to open this page.
 
 Demo:
 
-<https://demo.avideo.com/plugin/API/>
+`https://video.example.com/plugin/API/`
 
 ---
 
@@ -53,13 +59,13 @@ AVideo supports a simplified format and a legacy format.
 Example:
 
 ```http
-GET https://demo.avideo.com/api/video?rowCount=10
+GET https://video.example.com/api/video?rowCount=10
 ```
 
 Equivalent legacy request:
 
 ```http
-GET https://demo.avideo.com/plugin/API/get.json.php?APIName=video&rowCount=10
+GET https://video.example.com/plugin/API/get.json.php?APIName=video&rowCount=10
 ```
 
 ### Create, update, or delete data
@@ -94,7 +100,7 @@ AVideo supports three different authentication cases.
 Send `user` and `pass` to endpoints that accept user authentication:
 
 ```http
-GET https://demo.avideo.com/api/signIn?user=USERNAME&pass=PASSWORD
+GET https://video.example.com/api/signIn?user=USERNAME&pass=PASSWORD
 ```
 
 Use HTTPS. A password must never be sent over plain HTTP.
@@ -165,17 +171,17 @@ Use it only on a trusted server.
 ### GET request
 
 ```http
-GET https://demo.avideo.com/api/signIn?user=admin&pass=123
+GET https://video.example.com/api/signIn?user=admin&pass=123
 ```
 
 ### POST request
 
 ```bash
-curl -X POST "https://demo.avideo.com/api/signIn" \
+curl -X POST "https://video.example.com/api/signIn" \
   -H "Content-Type: application/json" \
   -d '{
-    "user": "admin",
-    "pass": "123"
+    "user": "YOUR_USERNAME",
+    "pass": "YOUR_PASSWORD"
   }'
 ```
 
@@ -237,9 +243,9 @@ function avideoSignIn(
 }
 
 $user = avideoSignIn(
-    'https://demo.avideo.com',
-    'admin',
-    '123'
+    'https://video.example.com',
+    'YOUR_USERNAME',
+    'YOUR_PASSWORD'
 );
 
 echo 'Signed in as: ' . $user['user'];
@@ -252,7 +258,7 @@ This example verifies the credentials. If later requests need the remote AVideo 
 ## 5. List Videos
 
 ```http
-GET https://demo.avideo.com/api/video?rowCount=10
+GET https://video.example.com/api/video?rowCount=10
 ```
 
 Useful parameters include:
@@ -580,7 +586,7 @@ https://YOUR-DOMAIN/liveNow
 
 Example:
 
-<https://demo.avideo.com/liveNow?muted=1&isClosed=1>
+`https://video.example.com/liveNow?muted=1&isClosed=1`
 
 AVideo searches in this order:
 
@@ -798,7 +804,7 @@ AVideo's own player registers views through internal endpoints such as:
 
 External applications that need detailed watch-time or advertising statistics should follow the statistics guide:
 
-<https://github.com/WWBN/AVideo/wiki/Developer-Guide:-Collecting-Video-and-Ad-Play-Statistics>
+[Collecting video and ad playback statistics](<Developer-Guide-Collecting-Video-and-Ad-Play-Statistics>)
 
 ---
 
@@ -859,8 +865,7 @@ Administrative access may be required.
 
 ## 20. Additional Resources
 
-- [[AVideo API Wiki](https://github.com/WWBN/AVideo/wiki/API)](https://github.com/WWBN/AVideo/wiki/API)
-- [[Upload videos from third-party applications](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications)](https://github.com/WWBN/AVideo/wiki/Upload-videos-from-third-party-applications)
-- [[Collecting video and ad playback statistics](https://github.com/WWBN/AVideo/wiki/Developer-Guide:-Collecting-Video-and-Ad-Play-Statistics)](https://github.com/WWBN/AVideo/wiki/Developer-Guide:-Collecting-Video-and-Ad-Play-Statistics)
-- [[AVideo React sample](https://github.com/WWBN/AVideo-React-Sample)](https://github.com/WWBN/AVideo-React-Sample)
-- [[AVideo source code](https://github.com/WWBN/AVideo)](https://github.com/WWBN/AVideo)
+- [Upload videos from third-party applications](Upload-videos-from-third-party-applications)
+- [Collecting video and ad playback statistics](<Developer-Guide-Collecting-Video-and-Ad-Play-Statistics>)
+- [API plugin overview](API-Plugin)
+- [Upload videos from third-party applications](Upload-videos-from-third-party-applications)

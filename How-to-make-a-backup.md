@@ -1,33 +1,80 @@
-To ensure the safety and security of your AVideo platform, it is crucial to perform regular backups of your database and videos directory. Below is a detailed guide on how to effectively back up your platform:
+# Back Up and Restore AVideo
 
-## File and Folder Locations
+A backup is useful only if it contains everything needed for recovery, is stored away from the live server, and has been tested. Make a backup before updates, plugin resets, storage changes, database work, or server migration.
 
-1. **Videos Directory**: Typically located at `/var/www/html/AVideo/videos`.
-2. **Database Details**: Found in the `configuration.php` file, which is located at `/var/www/html/AVideo/`.
+## What must be backed up
 
-## Backup Instructions
+| Item | Why it matters |
+| --- | --- |
+| Database | Users, videos, settings, permissions, playlists, and plugin records |
+| `videos/configuration.php` | Database connection, site URL, paths, and installation-specific configuration |
+| Media files | The actual videos, audio, images, subtitles, and generated output |
+| Custom or paid plugins/themes | They may not be recoverable from the public repository |
+| Custom CSS/JavaScript and server configuration | Required to reproduce the site's behavior and routing |
+| Encoder configuration, if separate | Required to reconnect and reproduce output profiles |
 
-1. **What to Backup**:
-   - Make sure to back up both the **videos directory** and the **database**. You can always re-download the platform software from GitHub, and any paid plugins from the [marketplace site](https://streamphp.com/marketplace/).
-   
-2. **External Backup Recommendations**:
-   - After completing the backup, copy the files to a separate, secure location such as a local computer, external hard drive, or cloud storage.
-   - If using external storage like **S3**, **B2**, **FTP**, or **AVideo-Storage**, ensure that those files are also backed up.
-   - For **YPTStorage** users, back up its specific videos directory. See more details in the [storage options documentation](https://github.com/WWBN/AVideo/wiki/Storage-Options).
+The normal configuration file is inside the AVideo `videos` directory, for example:
 
-3. **Restoring Your Platform**:
-   - To restore your AVideo platform, overwrite the videos directory with your backup files (adjust the `configuration.php` file if necessary) and restore your MySQL database.
+```text
+/var/www/html/AVideo/videos/configuration.php
+```
 
-   > **Note**: The `videos/cache` directory does not need to be backed up and can be safely deleted before the backup process to save space.
+Your installation path may differ. Check `systemRootPath` in that file instead of assuming `/var/www/html/AVideo`.
 
-## Backup Tools
+## Media stored elsewhere
 
-We offer several tools to assist with backing up your AVideo platform:
+If you use S3, B2, FTP storage, CDN storage, AVideo Storage, or another mount, confirm whether the backup includes the remote objects. Exporting only the AVideo database does not copy remote media.
 
-### 1. Backup Plugin
-The **Backup Plugin** automates the process by zipping the videos directory and extracting your database, saving everything in a subdirectory within your plugin. You can then sync this subdirectory to another server to ensure your data remains recoverable in case of an incident. For detailed instructions, refer to the [Backup Plugin documentation](https://github.com/WWBN/AVideo/wiki/Backup-Plugin).
+[CDN Storage](CDN-Storage) provides managed remote capacity, and [CDN](CDN-Plugin) can reduce repeated delivery traffic from the origin. Neither replaces a backup: keep a separate recovery copy.
 
-### 2. Clone Site Plugin
-If you are not using **VideoHLS**, you can use the **Clone Site Plugin** to create a full backup of your AVideo platform. For more information, see the [Clone Site Plugin documentation](https://github.com/WWBN/AVideo/wiki/Clone-Site-Plugin).
+The `videos/cache` directory can normally be rebuilt and does not need to be included. Do not exclude the whole `videos` directory: it contains `configuration.php` and may contain the media itself.
 
-By following these steps and utilizing the backup tools provided, you can effectively secure your AVideo platform and ensure quick recovery if needed.
+## Safe backup process
+
+1. Record the AVideo version, plugin versions, installation path, and storage providers.
+2. Avoid uploads, encoding completion, and configuration changes during the database/file snapshot.
+3. Export the database with a database-aware tool such as `mysqldump`.
+4. Copy the required files while preserving names, paths, and permissions.
+5. Copy the completed backup to separate storage.
+6. Encrypt the backup if it contains credentials or personal data.
+7. Record the backup date and retention policy.
+8. Test restoration in a separate environment.
+
+Do not paste a database password directly into a command that will be saved in shell history. If you do not manage the server, ask the hosting provider to create a consistent database and file snapshot.
+
+## Backup Plugin
+
+The [Backup Plugin](Backup-Plugin) can automate parts of the process. A file produced inside the same live server is still vulnerable to the same disk failure, compromise, or accidental deletion. Copy completed backups off the server and monitor whether scheduled backups actually finish.
+
+### Backup and cloning tools compared
+
+| Tool/page | Best use | Important check |
+| --- | --- | --- |
+| [Backup Plugin](Backup-Plugin) | Automate a database dump and supported site/video archive | Copy the completed result away from the live server |
+| [Clone Site Plugin](Clone-Site-Plugin) | Duplicate a compatible site when the installed formats/plugins support that workflow | The older guide excluded VideoHLS; verify current compatibility before relying on it |
+| [Storage Options](Storage-Options) | Understand where media actually lives | Remote storage, replication, and backup are different protections |
+
+## Restore checklist
+
+Restoring is more than copying the `videos` directory:
+
+1. Prepare compatible web-server, PHP, database, and FFmpeg versions.
+2. Restore application/custom files and media to the expected paths.
+3. Restore the database.
+4. Restore or carefully adapt `videos/configuration.php` for the new URL, paths, and credentials.
+5. Restore required server configuration and scheduled tasks.
+6. Check file ownership and writable directories without using broad `chmod 777` permissions.
+7. Clear generated cache.
+8. Test administrator and normal-user login, playback, upload/encoding, email, scheduled tasks, private content, and critical plugins.
+
+If restoring to a different domain or directory, also follow [Change the Installation URL](Change-the-URL-of-your-installation).
+
+## Common backup mistakes
+
+- Saving the backup only on the live server
+- Exporting the database but not media or configuration
+- Copying media but not the database
+- Assuming remote storage is automatically versioned or backed up
+- Never testing restoration
+- Keeping secrets in an unencrypted public folder
+- Running out of disk space while creating a local archive

@@ -1,50 +1,52 @@
-# What is it
+# Legacy VirtualBox Image — Do Not Use for a New Installation
 
-This Virtual Machine was created in 17-Jul-2018 with Ubuntu Server 18 and YouPHPTube ver 5.8
+The previously published image was created in 2018 with Ubuntu 18, YouPHPTube/AVideo 5.8, simple default passwords, and an old server configuration. It is not a secure or supported starting point for an internet-facing site.
 
-It has the Streamer, Encoder and Livestream (NGINX) Ready
+Do not expose that image to a network, reuse its credentials, or attempt to update it directly into a current production installation.
 
-Download it here https://streamphp.com/YouPHPTube_VirtualBox_Ubuntu18.zip
+For a new server, use the [Ubuntu 24.x installation guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform). For local evaluation, use [Docker](Running-AVideo-with-Docker) or build a new isolated virtual machine from a supported operating-system image.
 
-# Instructions
+If you still possess data in the legacy VM, keep it offline and migrate content through a controlled export/backup process. Assume all documented default passwords are compromised.
 
-## Start The VM
+## What the historical image contained
 
-Unzip the file and add it on your Oracle VirtualBox: From the VirtualBox Manager window, Machine->Add...
+| Component | Historical version/purpose |
+| --- | --- |
+| Operating system | Ubuntu Server 18, from July 17, 2018 |
+| AVideo name/version | YouPHPTube 5.8 |
+| Streamer | The main website and video catalog |
+| Encoder | Video-conversion service installed in the same VM |
+| Live server | NGINX-based live-stream service installed in the same VM |
 
-When you load the VM, you will have an IP assigned to your VM. You will probably need to configure your network interface before start it.
+The old instructions asked VirtualBox to add the extracted machine, obtain a local IP address, run an IP/URL update script, and open the Streamer and Encoder from that address. Those steps are retained here as historical context only; current AVideo, PHP, database, HTTPS, and live requirements are different.
 
-## Configure your YouPHPTube
+## Why the old download and passwords are not published here
 
-To change the current configuration IP to the new one you will need to go to the terminal and go to the directory …
+The previous archive had predictable Ubuntu, AVideo administrator, and MySQL credentials. Anyone who has seen the old documentation can know them. Publishing an easy download plus those credentials encourages unsafe internet-facing installations.
 
-`cd /var/www/html/YouPHPTube/install` then type `sudo php updateStreamerURL.php`
+Changing only the three passwords does not make the VM current. The operating system, application, PHP packages, database, web/live configuration, and dependencies are also old.
 
-you will be requested to enter with your new streamer address ie: http://192.168.1.20
+## If you need the old content
 
-press enter and that is it
+1. Keep the VM disconnected from the public internet.
+2. Make a copy/snapshot before starting it.
+3. Use an isolated host-only network when local access is required.
+4. Inventory the database, `videos/configuration.php`, uploaded media, custom themes/plugins, Encoder profiles, and live configuration.
+5. Create a database dump and file backup from the legacy system.
+6. Build a fresh supported server with the [Ubuntu 24.04 guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) or [Docker](Running-AVideo-with-Docker).
+7. Test restoration/migration in a non-public environment before changing production DNS.
+8. Rotate all credentials that existed inside the old VM, even if it was believed to be private.
 
+## Common questions
 
-## Access the YouPHPTube
+### Can I update the old VM directly to the newest AVideo?
 
-You will be able to access your YouPHPTube on the same address that you changed above http://192.168.1.20, and your encoder you will find on http://192.168.1.20/Encoder
+Do not assume a direct jump across many years of operating-system, PHP, database, AVideo, Encoder, and plugin changes will work. A fresh server plus a staged, tested data migration is safer.
 
-## Passwords
+### Can I use it only on my computer for a demonstration?
 
-### Ubuntu
+Only in an isolated environment, understanding that the bundled software and credentials are obsolete. A fresh Docker/VM installation is a better demonstration because it resembles a supported deployment.
 
-user: youphptube
+### Why not keep the old IP-update command?
 
-pass: 123
-
-### YouPHPTube
-
-user: admin
-
-pass: 123
-
-### MySQL
-
-user: youphptube
-
-pass: youphptube
+It referenced retired YouPHPTube paths and HTTP-only local addresses. A current deployment should have an intentional public URL, HTTPS, and configuration matching its real proxy/domain design.

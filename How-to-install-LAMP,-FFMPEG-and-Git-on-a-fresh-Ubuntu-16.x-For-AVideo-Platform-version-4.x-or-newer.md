@@ -1,71 +1,36 @@
-> ⚠️ **DEPRECATED**: Ubuntu 16.x and 18.x are no longer supported by Canonical. Please use [Ubuntu 22.x](https://github.com/WWBN/AVideo/wiki/How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-22.x-for-AVideo-Platform-version-11.x-or-newer) or [Ubuntu 24.x](https://github.com/WWBN/AVideo/wiki/How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) installation guides for new installations.
+# Ubuntu 16.x / AVideo 4.x Installation — Archived
 
----
+This guide has been retired. Its operating system, PHP packages, downloader, repositories, permissions, and AVideo names no longer represent a safe new installation.
 
-**This Tutorial will teach you how to install AVideo Platform Streamer Site what means it is the front end of AVideo Platform. You can watch it running at https://demo.avideo.com/ or https://tutorials.avideo.com/**
+Use [Install AVideo on Ubuntu 24.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform). For an existing server, create and test a complete backup before planning a fresh-server migration.
 
-### If for any reason you need help to set up the AVideo Platform app or the server, feel free to ask us for help:
-### https://www.streamphp.com/services
+## Why the original commands are not repeated
 
-Just copy and paste this:
+They depended on an obsolete Ubuntu/PHP generation, retired downloader repositories, old AVideo names, broad filesystem permissions, and database/web-server defaults that are unsafe or incompatible today.
 
-if you want to install both (encoder and streamer) use this compiled code:
+| Historical component | What it did | Current direction |
+| --- | --- | --- |
+| Apache + PHP 7.0 + MySQL | Ran the old web application | Build a supported PHP/database stack on a fresh current host |
+| FFmpeg + ExifTool | Processed and inspected uploaded media | Install versions compatible with the current Encoder |
+| AVideo and Encoder source folders | Created the public site and processing service | Treat them as separate applications with separate configuration and tests |
+| Apache rewrite/`AllowOverride` | Enabled friendly application URLs | Configure the exact current virtual host and validate before reload |
+| Global `youtube-dl` binary | Imported external URLs | Use the maintained yt-dlp workflow only for authorized content |
 
-`sudo apt-get install apache2 php7.0 libapache2-mod-php7.0 php7.0-mysql php7.0-curl php7.0-gd php7.0-intl mysql-server mysql-client ffmpeg git libimage-exiftool-perl && cd /var/www/html && sudo git clone https://github.com/DanielnetoDotCom/YouPHPTube.git && cd /var/www/html && sudo git clone https://github.com/DanielnetoDotCom/YouPHPTube-Encoder.git && sudo apt-get install python && sudo curl -L https://yt-dl.org/downloads/latest/youtube-dl -o /usr/local/bin/youtube-dl && sudo chmod a+rx /usr/local/bin/youtube-dl && sudo a2enmod rewrite`
+The original one-line command was short to paste, but it did not explain which component had failed. The current installer still uses one paste for the supported Streamer while checking for existing data and stopping on errors.
 
-or if you want installs the streamer use this:
+## Recovering an existing legacy installation
 
-`sudo apt-get install apache2 php7.0 libapache2-mod-php7.0 php7.0-mysql php7.0-curl php7.0-gd php7.0-intl mysql-server mysql-client git && cd /var/www/html && sudo git clone https://github.com/WWBN/AVideo.git`
+1. Keep the server away from unnecessary public traffic.
+2. Snapshot it and make a logical database dump plus a separate file/media backup.
+3. Inventory custom plugins, themes, Encoder profiles, live configuration, scheduled tasks, and external integrations.
+4. Rotate credentials from a clean device if the server may have been exposed.
+5. Build a fresh supported host and perform a staged restore/migration.
+6. Test as both administrator and normal viewer before changing DNS.
 
-or following the instructions
-
-**LAMP** is short for **L**inux, **A**pache, **M**ySQL, **P**HP. This tutorial shows how you can install an Apache web server on an Ubuntu 16.x server with PHP 7 (mod_php) and MySQL. A LAMP setup is a perfect basis for your AVideo Platform.
-
-**FFmpeg** is a free software project that produces libraries and programs for handling multimedia data. FFmpeg includes libavcodec, an audio/video codec library used by several other projects, libavformat (Lavf), an audio/video container mux and demux library, and the ffmpeg command line program for transcoding multimedia files.
-
-**Git** is a version control system (VCS) for tracking changes in computer files and coordinating work on those files among multiple people.
-
-To install LAMP and Git just open a terminal and type the following line:
-
-`sudo apt-get install apache2 php7.0 libapache2-mod-php7.0 php7.0-mysql php7.0-curl php7.0-gd php7.0-intl mysql-server mysql-client git`
-
-after all installations are complete type this command line:
-
-`cd /var/www/html && sudo git clone https://github.com/WWBN/AVideo.git`
-
-##### Rewrite-modules
-
-This is a important step.
-
-We need to allow Apache to read .htaccess files located under the directory. You can do this by editing the Apache configuration file:
-
-Find the section `<directory /var/www/html>` and change **AllowOverride None** to **AllowOverride All**
-
-    sudo nano /etc/apache2/apache2.conf
-
-After editing the above file your code should be like this:
-
-    <Directory /var/www/>
-              Options Indexes FollowSymLinks
-              AllowOverride All
-              Require all granted
-      </Directory>
-
-In order to use mod_rewrite you can type the following command in the terminal:
-
-    sudo a2enmod rewrite
-
-Restart apache2 after
-
-    sudo /etc/init.d/apache2 restart
-
-or
-
-    sudo service apache2 restart
-
-**The Encoder**
-
-We recommend that you use a AVideo Encoder privately, it is also available for free and open source and you can download it [here](https://github.com/WWBN/AVideo-Encoder) and also we made some [installation instructions](https://github.com/WWBN/AVideo-Encoder/wiki/How-to-install-LAMP,--FFMPEG-and-Git-on-a-fresh-Ubuntu-16.x---For-AVideo-Encoder). But if you are limited in hardware or software resources feel free to use our public encoder https://encoder.avideo.com/
-
-We hope you have fun!
-If you need help, have any question or Issue please open an Issue on [https://github.com/WWBN/AVideo/issues](https://github.com/WWBN/AVideo/issues)
+| Question | Answer |
+| --- | --- |
+| Can I upgrade Ubuntu and AVideo in one step? | Do not assume so. Separate the operating-system migration from application/database compatibility testing. |
+| Can I reuse the old database? | Data can often be migrated, but it may need ordered application migrations; never change the version number manually. |
+| Can I reuse old passwords? | No. Treat documented/default and possibly exposed credentials as compromised. |
+| What does LAMP mean? | Linux, Apache, MySQL/MariaDB, and PHP; FFmpeg is the separate media-processing tool. |
+| Why is the old exact package list gone? | Ubuntu 16/PHP 7.0 packages are obsolete and do not describe a secure current server. |

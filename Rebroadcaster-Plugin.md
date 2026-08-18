@@ -1,3 +1,5 @@
+# Rebroadcaster plugin
+
 The Rebroadcast Schedule Tool is an advanced feature designed to simulate a live streaming experience for AVideo users. Instead of going live in real-time, users can schedule pre-recorded video files to be broadcast as if they were "live," allowing for a curated live viewing experience without the need to be present. This tool offers the added benefit of restreaming, enabling users to repeat the simulated live broadcast at additional scheduled times.
 
 ## Usage
@@ -20,10 +22,10 @@ The Rebroadcast Schedule Tool is an advanced feature designed to simulate a live
 
 #### 5. Once you've configured the date and status, save your settings.
 
-#### 6. **Immediate Execution:**  
+#### 6. **Immediate Execution:**
    - If the selected date and time are in the past or the current time, the broadcast will begin immediately upon saving.
 
-#### 7. **How It Works:**  
+#### 7. **How It Works:**
    - The Scheduler Plugin automatically checks for scheduled broadcasts every minute.
    - When the scheduled time arrives, it plays the selected VOD (Video on Demand) video as a live broadcast.
 
@@ -88,12 +90,20 @@ If an **Active** schedule has a start time in the past, the time is displayed wi
 
 ### Rebroadcast a Playlist
 
-Check the [Playlist wiki](https://github.com/WWBN/AVideo/wiki/Program-(Playlist)-to-series#playing-a-live-playlist) for information on scheduling and rebroadcasting playlists.
+Check [Programs and playlists](<Program-(Playlist)-to-series#playing-a-live-playlist>) for scheduling and rebroadcasting information.
 
 ### Dependencies
 
 To ensure the plugin functions correctly, the following plugins must be installed:
 
-1. **Scheduler Plugin**: Provides core scheduling functionality. [Scheduler Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin)
-1. **Playlist Plugin**: Manages playlists, essential for show scheduling.
-1. **Live Plugin**: Manages live streaming, ensuring smooth broadcasts.
+1. **Scheduler Plugin**: Provides core scheduling functionality. See the [Scheduler plugin guide](Scheduler-Plugin).
+1. **[PlayLists Plugin](PlayLists-Plugin)**: Manages playlists, which are essential for show scheduling.
+1. **[Live Plugin](Live-Plugin)**: Manages the live broadcast delivered to viewers.
+
+## Common questions
+
+**Why is the channel silent or black?** Check playlist order/media, Scheduler, Live destination/key, FFmpeg process, source access, and logs.
+
+**Why did the next program not start?** Confirm calendar/timezone, Scheduler cron, playlist duration/order, and whether the previous process stopped.
+
+**Can it replace a licensed broadcast automation system?** Validate timing, failover, monitoring, rights, and redundancy against your actual service requirements.
