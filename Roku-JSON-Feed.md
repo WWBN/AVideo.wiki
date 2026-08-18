@@ -6,6 +6,8 @@ This feed is made following the specification on [this link](https://developer.r
 
 For more information check this [Direct Publisher quick start guide](https://developer.roku.com/pt-br/docs/direct-publisher/getting-started.md)
 
+> AVideo also generates RSS/Podcast, MRSS and Vizio JSON feeds using the same channel/category/playlist filters described below. See [Feeds (RSS, MRSS, Podcast, Roku, Vizio)](<Feeds-(RSS,-MRSS,-Podcast,-Roku,-Vizio)>) for the full list of formats and parameters.
+
 # Whole site feed
 
 The complete site feed uses your own domain, for example `https://video.example.com/roku.json`.

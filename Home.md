@@ -24,6 +24,7 @@ This documentation is organized by what you want to accomplish. You do not need 
 - [Set up email](Setting-up-AVideo-Platform-to-send-emails)
 - [Control video privacy](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup)
 - [Embed a video on another site](Video-Embed-URL-for-AVideo)
+- [Get an RSS/Podcast, MRSS, Roku or Vizio feed of your videos](<Feeds-(RSS,-MRSS,-Podcast,-Roku,-Vizio)>)
 - [Back up the site](How-to-make-a-backup)
 - [Update AVideo](How-to-Update-your-AVideo-Platform)
 - [Fix a video that does not play](What-to-do-if-your-video-does-not-play)
