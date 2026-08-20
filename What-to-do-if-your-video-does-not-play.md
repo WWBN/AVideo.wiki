@@ -53,21 +53,20 @@ If `src` is empty, points to an old domain/path, returns an HTML error page, or 
 
 **External storage/CDN:** test origin and CDN separately if the plugin provides that option. Check credentials, bucket/object permissions, HLS support, cache and transfer status.
 
-## Validate the media with one paste
+## Validate the media
 
-Run this on a server with FFmpeg/`ffprobe`. Enter either a local media path or a public media/playlist URL. Do not paste a private signed URL into a public support ticket.
+For a public media or playlist URL, inspect the HTTP response and redirects:
 
 ```bash
-bash <<'AVIDEO_MEDIA_CHECK'
-set -u
-read -r -p "Local media path or public media URL: " MEDIA_INPUT
-if [[ "$MEDIA_INPUT" == http://* || "$MEDIA_INPUT" == https://* ]]; then
-  echo "--- Web response and redirects ---"
-  curl -IL --max-time 30 "$MEDIA_INPUT" || true
-fi
-echo "--- Media information ---"
-ffprobe -v error -show_entries format=format_name,duration,size,bit_rate -show_entries stream=index,codec_type,codec_name,width,height,sample_rate,channels -of default=noprint_wrappers=1 "$MEDIA_INPUT" || true
-AVIDEO_MEDIA_CHECK
+curl -IL --max-time 30 "MEDIA_URL"
+```
+
+On a server with FFmpeg, inspect a local file or public URL with `ffprobe`:
+
+```bash
+ffprobe -v error -show_entries format=format_name,duration,size,bit_rate \
+  -show_entries stream=index,codec_type,codec_name,width,height,sample_rate,channels \
+  -of default=noprint_wrappers=1 "MEDIA_PATH_OR_URL"
 ```
 
 | Result | What it tells you |

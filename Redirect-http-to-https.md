@@ -19,7 +19,7 @@ The cleanest setup is a port 80 virtual host that only redirects to the canonica
 </VirtualHost>
 ```
 
-Keep the actual AVideo configuration in the separate `*:443` virtual host. The one-block test below validates and reloads it.
+Keep the actual AVideo configuration in the separate `*:443` virtual host. Use the validation commands below before reloading it.
 
 On shared hosting, use the provider's “Force HTTPS” control when available. An `.htaccess` redirect is a fallback and must account for a trusted reverse proxy; otherwise it can loop.
 
@@ -33,7 +33,7 @@ server {
 }
 ```
 
-The one-block test below validates Nginx before reloading.
+Use the validation commands below before reloading Nginx.
 
 ## Reverse proxy or CDN
 
@@ -41,38 +41,25 @@ Terminate HTTPS and redirect at the outermost public proxy when possible. Config
 
 Internal NGINX RTMP hooks may require an unredirected local HTTP endpoint even when all **public viewer traffic** is HTTPS. See [NGINX RTMP hooks and HTTPS redirects](Nginx-RTMP-Hooks-and-HTTPS-Redirect-Issue) instead of disabling public HTTPS.
 
-## Validate, reload, and test with one block
+## Validate, reload, and test
 
-After saving the Apache or Nginx configuration, copy this block once. Choose the server you use and enter the real public domain without `http://` or `https://`.
+For Apache:
 
 ```bash
-set -e
+sudo apachectl configtest && sudo systemctl reload apache2
+```
 
-read -r -p "Public video domain (example: video.example.com): " VIDEO_DOMAIN
-read -r -p "Web server [apache/nginx]: " WEB_SERVER
+For Nginx:
 
-if ! printf '%s' "$VIDEO_DOMAIN" | grep -Eq '^[A-Za-z0-9.-]+$'; then
-  echo "Stop: enter only a valid domain name." >&2
-  exit 1
-fi
+```bash
+sudo nginx -t && sudo systemctl reload nginx
+```
 
-case "$WEB_SERVER" in
-  apache)
-    sudo apachectl configtest
-    sudo systemctl reload apache2
-    ;;
-  nginx)
-    sudo nginx -t
-    sudo systemctl reload nginx
-    ;;
-  *)
-    echo "Stop: enter apache or nginx." >&2
-    exit 1
-    ;;
-esac
+Then test the real public domain:
 
-curl -I "http://${VIDEO_DOMAIN}/some/path?test=1"
-curl -I "https://${VIDEO_DOMAIN}/"
+```bash
+curl -I "http://video.example.com/some/path?test=1"
+curl -I "https://video.example.com/"
 ```
 
 Confirm the first response redirects once to the same path on the canonical HTTPS host and the second does not loop. Then test sign-in, media, Encoder callbacks, embeds and live playback.

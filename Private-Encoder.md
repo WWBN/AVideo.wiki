@@ -2,13 +2,6 @@
 
 A private Encoder converts uploaded files for your AVideo site (the **Streamer**). The Encoder and Streamer are separate applications even when they run on the same host or domain. An **Encoder Network** is another component and is not required for one private Encoder.
 
-| Business benefit | What it gives you |
-| --- | --- |
-| Private processing | Your upload jobs use the Encoder capacity you control |
-| Predictable growth | Add CPU, GPU, or more Encoders as demand increases |
-| Format control | Offer the resolutions and formats selected for your service |
-| Product combination | Pair it with [VideoHLS](VideoHLS-Plugin) for adaptive video and compare storage options separately |
-
 ## Before connecting them
 
 - Install the current AVideo Encoder from the [official download page](https://streamphp.com/) and follow the instructions included with that release, not the retired Ubuntu 16/18 guides.
@@ -47,15 +40,6 @@ During the test, confirm:
 - thumbnail, audio, playback and available qualities work.
 
 Inspect both `videos/avideo.log` files at the same timestamp. See [Encoder cannot find the Streamer](Encoder-Error-We-could-not-found-your-streamer-site!) for connection failures.
-
-## Related products
-
-| Product or plugin | Added value |
-| --- | --- |
-| [VideoHLS](VideoHLS-Plugin) | Creates adaptive qualities for changing viewer connections |
-| [CDN](CDN-Plugin) | Delivers completed video faster to viewers in many locations |
-| [CDN Storage](CDN-Storage) | Adds managed remote capacity for the finished video library |
-| [Disk Upload Quota](DiskUploadQuota-plugin) | Turns creator storage allowances into free or paid plans |
 
 ## Common questions
 

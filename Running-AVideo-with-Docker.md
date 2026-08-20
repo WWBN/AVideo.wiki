@@ -141,12 +141,13 @@ Use the service name shown by `docker compose ps` when inspecting a specific com
 
 1. Read the release notes.
 2. Back up and test the backup.
-3. Record local changes and current image/container status.
-4. Update the repository with the appropriate Git workflow.
+3. Record the current image/container status.
+4. Run `git pull` in the AVideo repository. If tracked local modifications block it, follow [Update AVideo](How-to-Update-your-AVideo-Platform) to discard them and restore the official remote files.
 5. Rebuild and start with `docker compose up -d --build`.
-6. Watch the logs and test sign-in, playback, upload, Encoder and live features.
+6. Run any offered AVideo database updates, update plugins, and install their new tables.
+7. Watch the logs and test sign-in, playback, upload, Encoder and live features.
 
-Local edits can conflict with upstream updates. Keep custom work in a maintained branch and never discard changes with a destructive Git command merely to make an update continue.
+Keep deployment-specific values in `.env` and the documented data directories instead of modifying tracked application files. This allows normal updates to remain a simple `git pull`.
 
 ## Common problems
 

@@ -169,15 +169,6 @@ Common next steps:
 - [Configure monetization](How-To-Make-Money-on-AVideo-Platform)
 - [Choose storage](Storage-Options)
 
-| If your next goal is... | Start with... | Advantage |
-| --- | --- | --- |
-| Add your brand and layout | [Customize](Customize-Plugin), [CustomizeAdvanced](CustomizeAdvanced-Plugin), and [Layout](Layout-Plugin) | Gives viewers a consistent, professional experience |
-| Reach more viewers | [CDN](CDN-Plugin) | Edge delivery without making one web server deliver every repeated media request |
-| Keep a growing video library | [CDN Storage](CDN-Storage) | Managed remote capacity without repeatedly moving to larger local disks |
-| Broadcast events | [Live](Live-Plugin), [Rebroadcaster](Rebroadcaster-Plugin), and [Record Live Stream](Record-Live-Stream) | Turns live events into both real-time and reusable content |
-| Bring viewers back | [Notifications](Notifications-Plugin) and [User Notifications](UserNotifications-Plugin) | Alerts users about content and activity supported by your setup |
-| Earn revenue | [Monetization options](How-To-Make-Money-on-AVideo-Platform) | Adds advertising, subscriptions, pay-per-view, promotion, and payment choices |
-
 ## Before you consider setup complete
 
 - An administrator and an ordinary user can sign in.

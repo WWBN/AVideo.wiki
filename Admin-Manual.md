@@ -278,9 +278,9 @@ The original guide used `200 x 50` pixels as a simple starting point for a horiz
 
 ## Updates
 
-Never update without a current database and file backup. Check for local source changes before Git operations, update the database through the supported administration workflow, then test core and business-critical features.
+Back up the database and files, then run `git pull` in the Streamer and Encoder checkouts. If tracked local modifications block the pull, use the documented `git fetch --all` and `git reset --hard origin/master` procedure to discard them and restore the official files. Afterward, install any database and plugin updates and test critical features.
 
-Do not use `git reset --hard` as a generic fix for update conflicts. See [Update AVideo Safely](How-to-Update-your-AVideo-Platform).
+See [Update AVideo Safely](How-to-Update-your-AVideo-Platform) for the commands and complete sequence.
 
 ## Backups
 

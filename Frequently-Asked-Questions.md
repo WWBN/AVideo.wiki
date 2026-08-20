@@ -234,7 +234,7 @@ Only after removing passwords, database credentials, API keys, stream keys, cook
 
 ### How do I update AVideo safely?
 
-Back up the database and files, record the current version and local customizations, read the update notes, update the application using the supported method, then test login, playback, upload, scheduled tasks, and critical plugins. A `git pull` alone may not complete every required update.
+Back up the database and files, then run `git pull` in both the Streamer and Encoder checkouts. If local tracked files block the pull, discard them with the reset procedure in the update guide. After the files are current, run any offered database migrations, update plugins and install their new tables before testing the site.
 
 See [Update AVideo](How-to-Update-your-AVideo-Platform) and [Backups](How-to-make-a-backup).
 

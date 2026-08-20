@@ -28,12 +28,3 @@ Save again, clear AVideo cache, reload without browser cache, and check whether 
 ### Can I remove all AVideo branding here?
 
 Only the fields exposed by this plugin are changed. Player branding, emails, metadata, mobile applications, and plugin-specific pages may have separate settings or licensing requirements.
-
-## Related design plugins
-
-| Plugin or guide | Use it for |
-| --- | --- |
-| [Advanced Customization](Advanced-Customization-Plugin) | More detailed visual and behavior controls |
-| [Customize User](CustomizeUser-Plugin) | Registration, profile, and user-account options |
-| [Site Design and Templates](Site-Design-and-Templates) | Themes, layouts, logos, and other design choices |
-| [Plugin Marketplace](https://www.streamphp.com/plugins/) | Additional products for branding and business features |

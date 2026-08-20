@@ -24,22 +24,20 @@ https://example.com/AVideo/
 
 Avoid redirects between HTTP and HTTPS or between different domain names. The Encoder server must be able to resolve and reach this address; success from your own computer is not enough.
 
-### 2. Run one diagnostic block from the Encoder server
+### 2. Test from the Encoder server
 
-Paste this on the server or container that hosts the Encoder. It asks for the Streamer URL, checks the connection and PHP setting, then shows recent Streamer and Encoder log lines when those files exist.
+Run these checks on the server or container that hosts the Encoder. Replace the example URL with the exact Streamer base URL:
 
 ```bash
-bash <<'AVIDEO_ENCODER_CHECK'
-read -r -p "Streamer base URL (example: https://video.example.com/): " STREAMER_URL
-echo "--- HTTPS and redirects ---"
-curl -IL --max-time 20 "$STREAMER_URL" || true
-echo "--- PHP URL access ---"
-php -i | grep -i '^allow_url_fopen' || true
-echo "--- Streamer log ---"
-tail -n 120 /var/www/html/AVideo/videos/avideo.log 2>/dev/null || echo "Streamer log not found at the usual path."
-echo "--- Encoder log ---"
-tail -n 120 /var/www/html/AVideo-Encoder/videos/avideo.log 2>/dev/null || echo "Encoder log not found at the usual path."
-AVIDEO_ENCODER_CHECK
+curl -IL --max-time 20 "https://video.example.com/"
+php -i | grep -i '^allow_url_fopen'
+tail -n 120 /var/www/html/AVideo-Encoder/videos/avideo.log
+```
+
+If the Streamer is on the same server, also check its log:
+
+```bash
+tail -n 120 /var/www/html/AVideo/videos/avideo.log
 ```
 
 A response proves that DNS and the basic HTTPS connection work. A timeout suggests routing or firewall trouble; a name-resolution error points to DNS; a certificate error points to HTTPS configuration. A `403` or `503` may come from a firewall, proxy, maintenance mode or security service.
@@ -75,7 +73,7 @@ To find the command-line PHP configuration, run `php --ini`. For web PHP, use th
 
 ## Check the logs
 
-Reproduce the error once, then run the diagnostic block. Your Encoder directory may instead be named `Encoder`; if so, change that one path in the block. Also inspect the web-server and proxy logs when the request never reaches AVideo. The first connection, HTTP, certificate or authentication error is generally more useful than later messages.
+Reproduce the error once, then run the checks above. Your Encoder directory may instead be named `Encoder`; if so, change that path. Also inspect the web-server and proxy logs when the request never reaches AVideo. The first connection, HTTP, certificate or authentication error is generally more useful than later messages.
 
 ## Common questions
 
@@ -89,7 +87,7 @@ Reproduce the error once, then run the diagnostic block. Your Encoder directory 
 
 **Why does the Streamer open on my laptop but fail from the Encoder?** Your laptop and server can use different DNS, firewalls, proxies, IPv4/IPv6 routes, or private networks. The connection must succeed from the Encoder's own server or container.
 
-**Is a ping test enough?** No. Many servers block ping, and ping does not test HTTPS, the certificate, redirects, or the application response. Use the HTTPS check in the diagnostic block.
+**Is a ping test enough?** No. Many servers block ping, and ping does not test HTTPS, the certificate, redirects, or the application response. Use the `curl -IL` check above.
 
 **Should I open inbound ports on the Encoder?** Not for this error unless another documented feature needs them. This test is normally an outbound HTTPS request from the Encoder to the Streamer.
 

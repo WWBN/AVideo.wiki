@@ -31,7 +31,7 @@ Updating only the AVideo folder is not enough. A production service also depends
 | FFmpeg/import tools | They process complex files received from users or providers | Keep supported versions and limit which accounts can submit work |
 | Operating system/container images | Supplies libraries, certificates, and network services | Apply security updates and retire end-of-life images/releases |
 
-Use [Update AVideo Safely](How-to-Update-your-AVideo-Platform); never discard unknown local changes simply to make `git pull` succeed.
+Use [Update AVideo Safely](How-to-Update-your-AVideo-Platform). Normally, update both Git checkouts with `git pull`. If tracked local modifications block the update, back up first and use the documented reset procedure to discard them and restore the official remote files.
 
 ### 2. Use HTTPS everywhere users send secrets
 

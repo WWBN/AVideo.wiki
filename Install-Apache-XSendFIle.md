@@ -25,48 +25,31 @@ In the applicable HTTPS virtual host, enable XSendFile and allow only the real d
 
 If `videos/` is a link to `/mnt/avideo-data/videos`, authorize the real target path. Do not set `XSendFilePath` to the whole application or filesystem, and do not enable directory listing.
 
-## Install and apply with one copy-and-paste block
+## Install and configure
 
-The following block asks for the active Apache site file and media path, installs the module, makes a dated backup, opens the site file in an editor, checks your configuration, and reloads Apache only when the check succeeds.
+Install and enable the module:
 
 ```bash
-set -e
-
-read -r -p "Active Apache HTTPS site file (example: /etc/apache2/sites-available/video.example.com.conf): " APACHE_SITE_FILE
-read -r -p "Full AVideo media path (example: /var/www/html/AVideo/videos): " AVIDEO_MEDIA_INPUT
-
-APACHE_SITE_FILE="$(readlink -f -- "$APACHE_SITE_FILE")"
-AVIDEO_MEDIA_PATH="$(readlink -f -- "$AVIDEO_MEDIA_INPUT")"
-
-case "$APACHE_SITE_FILE" in
-  /etc/apache2/sites-available/*.conf) ;;
-  *) echo "Stop: choose an existing .conf file inside /etc/apache2/sites-available." >&2; exit 1 ;;
-esac
-
-if [ ! -f "$APACHE_SITE_FILE" ] || [ ! -d "$AVIDEO_MEDIA_PATH" ]; then
-  echo "Stop: the site file or media directory does not exist." >&2
-  exit 1
-fi
-
-case "$AVIDEO_MEDIA_PATH" in
-  /|/var|/var/www|/var/www/html) echo "Stop: the media path is too broad." >&2; exit 1 ;;
-esac
-
 sudo apt update
-sudo apt install -y libapache2-mod-xsendfile nano
+sudo apt install -y libapache2-mod-xsendfile
 sudo a2enmod xsendfile
-sudo cp -a -- "$APACHE_SITE_FILE" "${APACHE_SITE_FILE}.before-xsendfile-$(date +%Y%m%d-%H%M%S)"
+```
 
-printf '\nAdd the <Directory> block shown above, using this real path in both places:\n  %s\n\n' "$AVIDEO_MEDIA_PATH"
-read -r -p "Press Enter to open the Apache site file. Save and close it when finished."
-sudo nano "$APACHE_SITE_FILE"
+Back up the active HTTPS virtual-host file and open it. Replace the example filename with the one used by your site:
 
-sudo apachectl configtest
-sudo systemctl reload apache2
+```bash
+sudo cp /etc/apache2/sites-available/video.example.com.conf /etc/apache2/sites-available/video.example.com.conf.before-xsendfile
+sudo nano /etc/apache2/sites-available/video.example.com.conf
+```
+
+Add the `<Directory>` block shown above, using the real media path in both places. Then validate and reload Apache:
+
+```bash
+sudo apachectl configtest && sudo systemctl reload apache2
 sudo apachectl -M | grep -i xsendfile
 ```
 
-If validation fails, Apache is not reloaded. Correct the file and line reported by `apachectl`, or restore the dated backup created beside the site file.
+If validation fails, Apache is not reloaded. Correct the reported file and line, or restore the backup made before editing.
 
 ## Enable and test protection
 

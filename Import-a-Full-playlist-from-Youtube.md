@@ -11,34 +11,18 @@ This workflow downloads playlist files on the Encoder server and then adds those
 
 ## Download to a dedicated directory
 
-Paste this once. It asks for the authorized playlist URL, creates a dedicated directory, and downloads safe filenames while remembering completed items.
+Create a directory on the Encoder server, enter it, and run `yt-dlp`. Replace `PLAYLIST_URL` with the authorized playlist URL:
 
 ```bash
-set -e
-read -r -p "Authorized playlist URL: " PLAYLIST_URL
-sudo install -d -m 0750 /var/lib/avideo-import/playlist-001
-cd /var/lib/avideo-import/playlist-001
+mkdir -p /playList
+cd /playList
 yt-dlp --yes-playlist --continue --ignore-errors --no-overwrites \
   --restrict-filenames --download-archive downloaded.txt \
   -o '%(playlist_index)05d-%(title)s-%(id)s.%(ext)s' \
-  "$PLAYLIST_URL"
+  "PLAYLIST_URL"
 ```
 
-Review the output for skipped, private, or failed items and play a sample file locally before encoding.
-
-### What the download options mean
-
-| Option in the one-paste command | Plain-language meaning |
-| --- | --- |
-| `--yes-playlist` | Downloads the playlist, not only one item from it |
-| `--continue` | Continues a partially downloaded file when possible |
-| `--ignore-errors` | Skips an unavailable item and continues with the remaining authorized items |
-| `--no-overwrites` | Does not replace a completed file with the same name |
-| `--restrict-filenames` | Uses simpler server-friendly filenames |
-| `--download-archive downloaded.txt` | Records completed item IDs so a later run does not download them again |
-| `-o ...` | Names files with playlist order, title, item ID, and extension |
-
-The old command used `-f best`; current yt-dlp already selects an appropriate best available result by default. Add an explicit format rule only when you understand the source formats and Encoder requirements.
+The command resumes partial transfers, skips unavailable items, avoids overwriting completed files, and records downloaded item IDs in `downloaded.txt`. Review the output and play a sample file before encoding. The Encoder/PHP service account must be able to read `/playList`.
 
 ## Add files to the Encoder
 
