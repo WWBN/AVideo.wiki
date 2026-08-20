@@ -24,30 +24,29 @@ Use **Login** or **Sign In**. If the password is forgotten, use the recovery lin
 
 ## Profile and channel
 
-Open the user/profile menu and choose **My Account**, **Profile**, or a similar option. Depending on the site, you may be able to change:
+Open the profile icon on the top menu and select **My Account**. The page has up to two tabs (the second one can be hidden by the site):
 
-- Display name and biography
-- Profile image and channel banner
-- Email address and password
-- Notification preferences
-- Social links
-- Channel identification
+- **Basic Info**: Name, User/Email, New Password/Confirm New Password, Phone, Birth Date, Channel Name, Donation Link, Analytics Code, About (rich-text box), Profile Photo, and Channel Art.
+- **Personal Info**: First Name, Last Name, Address, Zip Code, Country/Region/City, and a Document Image upload (used for identity/company verification).
 
-Your login username, display name, and channel identification may be different. Changing one does not necessarily change the channel URL. See [User Identification](User-Identification).
+Your login username, display Name, and **Channel Name** are three different fields — the Channel Name is the identifier used in your public channel URL. Changing your display name does not change the channel URL. See [User Identification](User-Identification).
 
-Before uploading a large image, check the size shown by the site. A banner and a square profile photo use different shapes; cropping is normal.
+### Update your profile photo and channel art
 
-### Make your channel easy to recognize
+1. Open **My Account** > **Basic Info**.
+2. Under **Profile Photo**, drag/select an image, use the crop box to select the square area, then select **Save Profile Photo**.
+3. Under **Select new Channel Art**, upload a wide image; the crop tool shows TV/Desktop/Tablet guide lines so you can keep the important part of the image visible on every device. A source image close to `2560 x 1440` pixels avoids extra cropping. Select **Save Channel Art** when done.
+4. Open **My Channel** to see what visitors see. If an old image remains, reload without browser cache or try a private window.
 
-| What to change | Where to look | Simple recommendation |
-| --- | --- | --- |
-| Profile picture | **My Account** > **Profile Photo** | Use a clear square photo or logo |
-| Channel banner | **My Account** > **Channel Art** | Use a wide image; `2560 x 1440` pixels is a useful starting size when the site does not show another requirement |
-| Display name | **My Account** or **Profile** | Use the name viewers should see on videos and comments |
-| About/Bio | **My Account** > **About** | Say what you publish and who the channel is for |
-| Social links | **My Account** or the social-links area | Add only accounts you control |
+### Other fields on Basic Info
 
-After saving, open **My Channel** to see what visitors see. If an old picture remains, reload the page without browser cache or try a private window.
+| Field | Where it shows |
+| --- | --- |
+| Channel Name | Your channel URL and video credits |
+| About | Your channel page, under **My Channel** |
+| Donation Link | Shown on your channel when the site enables it |
+| Analytics Code | Lets you track your own videos with Google Analytics |
+| Embed Player | A ready-to-copy `<iframe>` code for your live channel (only shown if you can upload or stream) |
 
 ## Upload a video
 
@@ -55,41 +54,41 @@ You need upload permission. If the camera/upload menu is missing, ask the admini
 
 ### Recommended method
 
-For files from a phone, camera, screen recorder, or video editor, choose **Encode video and audio**:
+Select the upload/camera icon on the top menu (or **My Videos** > the add-video button) to open the video form. It is a modal window with these tabs:
 
-1. Open the upload/camera menu.
-2. Choose the encoding option.
-3. Select the source file.
-4. Keep the browser page open until the file upload finishes.
-5. Enter a title, category, description, and any requested tags.
-6. Choose the intended visibility/access settings.
-7. Submit the job and wait for processing.
+1. **Direct upload**/**Encode video and audio** (the first tab, label depends on the option chosen) — browse or drag the source file here.
+2. **Images** — optional **Poster**, **Portrait Poster**, and the mouse-over preview (**WebP**/**GIF**).
+3. **Meta Data** — **Title**, **Category**, and **Description** (required).
+4. **SEO** — **Clean Title**, used to build the video's URL.
+5. **Privacy** — **Video Status**, an optional **Password Protected** field, **User Groups** checkboxes, and (if your account allows it) **Allow Download**/**Allow Share** switches.
+6. **Advanced** — extra fields added by enabled plugins.
 
-The browser upload and server encoding are separate stages. Closing the page during the browser upload can interrupt it. After the upload reaches the Encoder, processing can continue without keeping that page open.
+Fill in the tabs and select **Save**. The browser upload and server encoding are separate stages: closing the page during the browser upload can interrupt it, but once the file reaches the Encoder queue, processing continues without keeping that page open.
 
 ### Fill in the video information
 
-| Field | What to enter | Beginner tip |
+| Field | Tab | What to enter |
 | --- | --- | --- |
-| Title | A short name that tells viewers exactly what the video contains | Keep it clear; **under 100 characters** is a useful target when the site does not show another limit |
-| Description | A plain explanation, useful links, chapters, or timestamps | Put the most important information first |
-| Tags/keywords | Words people may use to search for the topic | Use specific words and avoid repeating unrelated popular terms |
-| Category | The closest subject offered by the site | A correct category helps people browse to the video |
-| Thumbnail | A clear image representing the video | Use a readable image that still works when shown small |
-| Visibility/access | Public, unlisted, inactive/private, group, password, or paid rules available on the site | Test the result while signed out; **unlisted is not private** |
-
-Review these values before selecting **Upload**, **Save**, or **Publish**. A good title and thumbnail help more people understand and choose the video, while the correct access setting prevents accidental publication.
+| Title | Meta Data | A short, clear name for the video |
+| Category | Meta Data | The closest subject offered by the site (hidden if the site fixed your category) |
+| Description | Meta Data | A plain explanation, useful links, chapters, or timestamps |
+| Clean Title | SEO | The text used inside the video's URL |
+| Poster / Portrait Poster | Images | The thumbnail shown in listings; portrait poster is used by mobile/vertical layouts |
+| Video Status | Privacy | See [Understand video access](#understand-video-access) below |
+| Password Protected | Privacy | Requires the viewer to type this password before playing (see [Protect Video with a Password](Protect-Video-with-a-Password)) |
+| User Groups | Privacy | Check one or more groups to restrict the video to their members; leaving every group unchecked makes it public |
+| Allow Download / Allow Share | Privacy | Only shown if your account/plan is allowed to toggle them per video |
 
 ### Choosing an upload option
 
-| Option | Use it when... |
-| --- | --- |
-| Encode video and audio | You want the safest browser compatibility and generated resolutions/thumbnails |
-| Direct upload | The file is already compatible and the administrator specifically recommends it |
-| Import URL | The Encoder supports the source and you have permission to copy it |
-| Embed link | The media should remain hosted by an external provider |
+| Option | What happens | Use it when... |
+| --- | --- | --- |
+| Encode video and audio | The file is sent to the configured Encoder, which converts it and can generate multiple resolutions/qualities and thumbnails | You want the safest browser compatibility, or the source is a phone/camera/screen recording |
+| Direct upload | The file is stored and served as-is, with no conversion | The file is already a web-compatible MP4/WebM/MP3/OGG/PDF/image and the administrator has not disabled this option |
+| Import (local storage) | Imports files already sitting on the server's disk, without going through the browser upload | You (or the administrator) already copied files to the server outside the browser |
+| Embed link | AVideo stores only the external video URL/iframe and plays it through that provider's embed player | The media should remain hosted by YouTube/Vimeo/another external provider |
 
-Direct upload does not mean “faster encoding”; it may skip encoding entirely. An MP4 filename alone does not guarantee that its internal video and audio codecs work in browsers.
+Direct upload does not mean “faster encoding”; it skips encoding entirely. An MP4 filename alone does not guarantee that its internal video and audio codecs work in every browser. Any of these options can be hidden by the administrator.
 
 See [About Video Upload](About-Video-Upload).
 
@@ -117,16 +116,15 @@ Deleting a video may remove files permanently. If you only want to hide it tempo
 
 ### Playlists and programs
 
-A playlist groups videos. A program can provide ordering or scheduling features when the relevant plugin is enabled. Use **Add to playlist**, **Playlists**, or **Organize Program** according to the site's menus.
+Playlists (also called Programs) are provided by the [PlayLists plugin](PlayLists-Plugin), enabled on most sites:
 
-To create a playlist:
+1. Open a video and select the **Add to Playlist** button/popover.
+2. Type a name in the search box to find an existing playlist, or use the **Create new playlist** option inside the same popover to create one without leaving the page.
+3. Check the playlist(s) that should contain the video.
+4. Open **My Channel** > **Playlists** (or **Programs**) to manage a playlist afterwards: rename it, reorder videos by dragging them, remove videos, or delete the playlist.
+5. Each playlist has its own privacy icon/button to switch between **Private**, **Public**, and **Unlisted** — select it to change who can open the playlist link.
 
-1. Open **Playlists**, **My Channel**, or **Organize Program**.
-2. Select **Create New Playlist** or the **+** button.
-3. Enter a name and, when available, a description.
-4. Save the playlist.
-
-To add a video, open the video and select **Add to Playlist**, then choose the playlist. You may also open an existing playlist and select **Add Videos**. In **Organize Program**, use the available move or drag controls to set the order.
+See [Programs and Series](<Program-(Playlist)-to-series>) for advanced scheduling of a playlist as a channel/series.
 
 ### My Videos
 
@@ -136,15 +134,25 @@ See [Programs and Series](<Program-(Playlist)-to-series>) for advanced organizat
 
 ## Understand video access
 
-Do not assume that “not listed on the home page” means private.
+The **Video Status** field on the **Privacy** tab is the setting that controls who can find and play a video. Do not assume that “not listed on the home page” means private — check the actual status. The statuses you can normally choose yourself are:
 
-- **Active/public:** normally visible according to site and category rules.
-- **Unlisted:** normally accessible to someone who has the link.
-- **Inactive:** not intended for public playback.
-- **User-group restricted:** available only to members of selected groups.
-- **Password protected:** requires the configured video password when that feature is enabled.
+| Status | Meaning |
+| --- | --- |
+| Active | The video is published and visible to users, following the site's category/group rules |
+| Inactive | The video is hidden and not available to users |
+| Unlisted | Not listed publicly, but can be played by anyone who has the direct link |
+| Unlisted but Searchable | Not shown while browsing, but can be found through the site's search |
+| Scheduled Release Date | Stays hidden, then automatically switches to **Active** on the date/time you set |
+| Draft | Saved but not published yet, useful while you are still filling in the video form |
 
-Exact options depend on the site. See [Video Statuses](Video-Statuses) and [Video Privacy](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup).
+A few statuses are set automatically by the system rather than chosen by you: **Active and Encoding**, **Encoding**, **Encoding Error**, **Downloading**, **Transferring**, and **Recording** (all part of the upload/encoding pipeline), plus **Broken Missing files** if the site can no longer find the video's file. **FansOnly** is set automatically when the [FansSubscriptions plugin](FansSubscriptions-Plugin) is enabled and the video is restricted to paying subscribers. **Unpublished** is generally reserved for administrators.
+
+On top of the status, two independent controls narrow access further:
+
+- **User Groups** (Privacy tab): restricts playback to members of the checked group(s); leaving every group unchecked keeps the video open to anyone the status already allows.
+- **Password Protected** (Privacy tab): requires visitors to type the configured password before the player loads — see [Protect Video with a Password](Protect-Video-with-a-Password).
+
+See [Video Statuses](Video-Statuses) and [Video Privacy](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup) for more background.
 
 ## Watch videos
 

@@ -24,7 +24,40 @@ Before major changes:
 
 If the administration entry is missing, verify the account's admin status with another administrator. A successful login alone does not grant admin access.
 
-The administration design changes between versions, but the left side normally groups settings, content, design, monetization, and other tools.
+The administration left menu is grouped like this (menu item → what you find there):
+
+- **Dashboard** — users, videos, recent activity, and server information.
+- **Settings**
+  - **Remove Branding** — hide/replace AVideo's own branding (core + [CustomizeAdvanced](CustomizeAdvanced-Plugin) options).
+  - **General Settings** — four panels: **Users** (sign-up/sign-in switches such as *Users must verify their emails before login*, *Automatic allow new users to use your Livestream Platform*), **Upload** (*Do not show Direct upload/Import/Encoder/Embed button* switches, the [Encoder Network](https://github.com/WWBN/AVideo-Encoder-Network) URL), **Encoder**, and **Sign In/Up**.
+  - **Site Settings** — site identity: title, description, language, time zone, and similar global values.
+  - **Social Login Settings** — one panel per provider: Facebook ([LoginFacebook](LoginFacebook-Plugin)), Google ([LoginGoogle](LoginGoogle-Plugin)), LinkedIn ([LoginLinkedin](LoginLinkedin-Plugin)), Twitter ([LoginTwitter](LoginTwitter-Plugin)), Yahoo ([LoginYahoo](LoginYahoo-Plugin)), and LDAP ([LoginLDAP](LoginLDAP-Plugin)); see also [Social Login Plugins](Social-Login-Plugins).
+  - **S3, B2, FTP settings** — one panel per storage backend: S3 Storage ([AWS_S3](AWS_S3-Plugin)), B2 Storage ([Blackblaze_B2](Blackblaze_B2-Plugin)), and [FTP_Storage](FTP_Storage-Plugin).
+  - **Payments Settings** — **Wallet** ([YPTWallet](YPTWallet-Usage)) and **PayPal** ([PayPalYPT](PayPalYPT-Plugin)) panels; other gateways such as [Stripe](StripeYPT-Plugin), [AuthorizeNet](AuthorizeNet-Plugin), [BTCPayments](BTCPayments-Plugin), and [RazorPayYPT](RazorPayYPT-Plugin) are enabled/configured from **Miscellaneous** > **Plugins** instead.
+- **Contents**
+  - **Videos** — the video manager (search, edit, change status, delete).
+  - **Live Stuff** — live-stream configuration; see [Live-stream administration](#live-stream-administration) below.
+  - **Users** — the user list (create, edit, disable, make administrator).
+  - **Users Groups** — create/edit user groups used for content restriction and delegated permissions ([Permissions Plugin](Permissions-Plugin)).
+  - **Categories** — create/edit/reorder the categories offered on the **Meta Data** tab of the video form.
+  - **Backup** — see [Backups](#backups) below.
+- **Design**
+  - **First Page Style** — layout of the signed-out home page.
+  - **Player Skin** — the Video.js skin/controls used by the player.
+  - **Themes** — the overall Bootstrap theme.
+  - **Colors** — color palette values.
+- **Monetize**
+  - **Site Advertisement with VAST Video ads** — configure pre-roll/mid-roll ad tags (see the [AD_Server](AD_Server-Plugin) family of plugins).
+  - **Pay User per Video View** — [MonetizeUsers](MonetizeUsers-Plugin)-style payout per view.
+  - **Create Subscription Plans** — site-wide paid plans (see [Subscription Plugin](Subscription-Plugin)).
+- **Update Version** — opens the in-browser updater (`/update/`).
+- **Miscellaneous**
+  - **Plugins** — install/enable/configure/reset every plugin; see [Manage plugins](#manage-plugins) below.
+  - **Email All Users** — send a message to your whole user base; see [How to Send an Email to All Users](How-to-Send-an-Email-to-All-Users).
+- **Health Check** — a checklist of common server/configuration problems.
+- **FFmpeg Monitor** — running FFmpeg/encoding processes on this server.
+
+Dashboard totals are useful for orientation, but they are not a replacement for monitoring. A growing site should also monitor disk space, failed encoding jobs, email delivery, backups, and live-stream health.
 
 ![Example of the AVideo administration settings](https://user-images.githubusercontent.com/12404245/112874803-9aaa5580-9080-11eb-8d50-c60a13340dad.jpg)
 
@@ -32,50 +65,38 @@ The administration design changes between versions, but the left side normally g
 
 ![Make a user an administrator](https://platform.avideo.com/website/assets/151/images/admin_2.JPG)
 
-### What you normally find in the admin area
-
-| Area | What it is for |
-| --- | --- |
-| Dashboard | A quick view of users, videos, recent activity, and server information made available by the current version/plugins |
-| Users | Create accounts, change status, and assign permissions |
-| Videos | Search, approve, edit, restrict, deactivate, or delete videos |
-| Plugins | Add and configure optional business and technical features |
-| Configuration/Site Settings | Change the site identity and general behavior |
-| Encoder | Check the connection used to process uploaded videos |
-| Update Version | Apply supported database/code updates after a backup |
-
-Dashboard totals are useful for orientation, but they are not a replacement for monitoring. A growing site should also monitor disk space, failed encoding jobs, email delivery, backups, and live-stream health.
-
 ## First configuration
 
 Review these items before inviting users:
 
-| Area | Simple check |
-| --- | --- |
-| Address and identity | The HTTPS address, website title, logo, language, and time zone are correct |
-| Email | A real test message reaches an inbox |
-| Users | Registration, upload, live-stream, and administrator permissions match your plan |
-| Videos | Default status, categories, playback, and Encoder connection work |
-| Growth | Storage has free-space monitoring; consider [CDN Storage](CDN-Storage) when you prefer managed capacity |
-| Reliability | Backups are stored away from the live server and a restore plan exists |
-| Automation | Scheduled tasks required by enabled plugins run successfully |
+| Area | Where | Simple check |
+| --- | --- | --- |
+| Address and identity | **Settings** > **Site Settings** | The HTTPS address, website title, language, and time zone are correct |
+| Branding | **Settings** > **Remove Branding** | Logo/branding match your product |
+| Email and sign-up rules | **Settings** > **General Settings** (Users/Sign In-Up panels) | A real test message reaches an inbox; email verification and login rules match your plan |
+| Users | **Contents** > **Users**, **Users Groups** | Registration, upload, live-stream, and administrator permissions match your plan |
+| Videos | **Contents** > **Videos**, **Categories** | Default status, categories, playback, and Encoder connection work |
+| Growth | **Settings** > **S3, B2, FTP settings** | Storage has free-space monitoring; consider [CDN Storage](CDN-Storage) when you prefer managed capacity |
+| Reliability | **Contents** > **Backup** | Backups are stored away from the live server and a restore plan exists |
+| Automation | [Scheduler Plugin](Scheduler-Plugin) | Scheduled tasks required by enabled plugins run successfully |
 
 Follow the [Quick Start Guide](Quick-Start-Guide) for the initial walkthrough.
 
 ## Manage users
 
-Open the user-management page to search, create, edit, enable/disable, or remove users according to your permissions.
+Open **Contents** > **Users** to search, create, edit, enable/disable, or remove users according to your permissions. **Contents** > **Users Groups** manages the groups used for content restriction and for delegated admin permissions.
 
 ### Common user actions
 
 | Task | Simple path |
 | --- | --- |
-| Add an account | **Admin** > **Users** > **Add New User**; enter username, email, password, and the minimum required permissions; then save |
+| Add an account | **Admin** > **Contents** > **Users** > **Add New User**; enter username, email, password, and the minimum required permissions; then save |
 | Edit an account | Find the user, select the pencil/**Edit** control, make the change, and save |
 | Temporarily block access | Edit the user and set the account to inactive when available |
 | Reset a forgotten password | Use the normal password-reset process; do not ask the user for the old password |
 | Make an administrator | Edit the user, enable **Is Admin** only for a fully trusted operator, and save |
-| Give limited admin tasks | Add the user to a group managed by the Permissions plugin |
+| Create/edit a user group | **Admin** > **Contents** > **Users Groups**; add members and set the group's video-restriction/permission rules |
+| Give limited admin tasks | Add the user to a group managed by the [Permissions Plugin](Permissions-Plugin) |
 
 An account can be active without having upload or live-stream permission. Check the individual account, its user groups, and permission plugins when a menu is missing for only one user.
 
@@ -114,25 +135,32 @@ Before deletion, determine what happens to the user's videos, channel, comments,
 
 ## Manage videos
 
-The video manager is the main place to search and edit content, inspect status, correct metadata, change access, and identify missing files.
+Open **Contents** > **Videos** (the video manager) to search and edit content, inspect status, correct metadata, change access, and identify missing files. Selecting a video's pencil/**Edit** icon opens the same tabbed form used by creators: **Direct upload**/**Encode video and audio**, **Images**, **Meta Data**, **SEO**, **Privacy**, and **Advanced**. From the video list toolbar you can also bulk-change **Status**, **Category**, or **User Group** for the checked videos.
 
-### What common statuses mean
+### What each status means
 
-| Status or condition | Meaning | What the administrator should check |
+| Status | Meaning | Chosen by |
 | --- | --- | --- |
-| Active/Public | Intended for normal viewing | Category, release time, and optional access rules still apply |
-| Inactive | Hidden from normal public playback | Confirm whether the owner or moderator changed it intentionally |
-| Unlisted | Normally available through its direct link | Do not describe it to users as private |
-| Encoding/Processing | The Encoder has not finished | Queue, Encoder log, free space, and output profile |
-| Pending | Waiting for approval when moderation is enabled | Preview it, then use the available approve/reject action |
-| Broken/Missing files | One or more expected media files are absent | Storage, transfer, migration, and Encoder history |
+| Active | Published and visible to users, following category/group rules | User, on the **Privacy** tab |
+| Inactive | Hidden and not available to users | User, on the **Privacy** tab |
+| Unlisted | Not listed publicly, but playable via direct link | User, on the **Privacy** tab |
+| Unlisted but Searchable | Not listed while browsing, but found via search | User, on the **Privacy** tab |
+| Scheduled Release Date | Hidden until the configured date/time, then automatically becomes Active | User, on the **Privacy** tab |
+| Draft | Saved but not published | User, on the **Privacy** tab |
+| Active and Encoding / Encoding | Published (or not yet) while the Encoder is still processing it | Automatic |
+| Encoding Error | Encoding failed; the video is not available | Automatic |
+| Downloading / Transferring | The file is being fetched from an external source or moved between servers/storage | Automatic |
+| Recording | Currently being recorded from a live stream | Automatic |
+| FansOnly | Restricted to subscribers of the [FansSubscriptions plugin](FansSubscriptions-Plugin) | Automatic, when that plugin is enabled |
+| Broken Missing files | One or more expected media files are absent; see [Broken/Missing Files](Understanding-the-Broken-Missing-Files-Status) | Automatic |
+| Unpublished | Not published and not visible to users | Administrator |
 
 ### Approve or correct a video
 
-1. Open **Admin** > **Videos** and find the video.
+1. Open **Admin** > **Contents** > **Videos** and find the video.
 2. Preview it when review is required.
-3. Select **Edit** to correct title, description, category, tags, thumbnail, release time, or access.
-4. Select **Approve**, **Active**, or the equivalent control only after the content and files are ready.
+3. Select **Edit** (pencil icon) to open the tabbed form; correct **Meta Data** (title/category/description), **Images** (posters), **SEO** (clean title), or **Privacy** (status, password, user groups, download/share).
+4. Set **Video Status** to **Active** (or use the toolbar's **Status** button for several videos at once) only after the content and files are ready.
 5. Save, then test its direct URL as a normal viewer.
 
 ### A video is not visible
@@ -142,9 +170,9 @@ Review, in this order:
 1. Encoding/job status
 2. Video status and broken/missing-files indicator
 3. Release date/time and server time zone
-4. User-group or login restrictions
+4. User-group or login restrictions (**Privacy** tab)
 5. Category restrictions
-6. Video password or paid-access plugins
+6. Video password (**Privacy** tab) or paid-access plugins such as [FansSubscriptions](FansSubscriptions-Plugin) or [PayPerView](PayPerView-Plugin)
 7. Whether the viewer is testing a direct link or only the home page
 
 See [Video Statuses](Video-Statuses) and [Video Privacy](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup).
@@ -159,7 +187,7 @@ Do not change the status just to hide the warning. Confirm which expected file i
 
 ## Manage plugins
 
-Plugins add features and may add database tables, scheduled jobs, external services, permissions, or paid licenses.
+Open **Miscellaneous** > **Plugins** to manage every plugin. Plugins add features and may add database tables, scheduled jobs, external services, permissions, or paid licenses.
 
 ### Safe plugin workflow
 
@@ -232,7 +260,7 @@ See [About Video Upload](About-Video-Upload) and [Encoder Connection Error](Enco
 
 ## Live-stream administration
 
-Enabling the Live plugin does not install or configure an RTMP server. Verify the live server separately, protect stream keys, monitor `/HLS` or equivalent temporary storage, and test with a normal viewer over HTTPS.
+Open **Contents** > **Live Stuff** to configure live-stream options and manage current/scheduled live events. Enabling the [Live plugin](Live-Plugin) does not install or configure an RTMP server. Verify the live server separately, protect stream keys, monitor `/HLS` or equivalent temporary storage, and test with a normal viewer over HTTPS. See also [Rebroadcaster](Rebroadcaster-Plugin) to relay a live event to another destination and [Record Live Stream](Record-Live-Stream) to keep the recording as an on-demand video afterward.
 
 For incidents, distinguish:
 
@@ -268,10 +296,14 @@ Avoid manually deleting broad directories. Use the application's clear-cache con
 
 | Change | Where to start | Check after saving |
 | --- | --- | --- |
-| Website name/title | **Configuration** or **Site Settings** | Browser title, header, emails, and mobile view |
-| Logo and favicon | **Customize** or the site's design settings | Light/dark backgrounds and small screens |
-| Colors and custom CSS | [Customize](Customize-Plugin) or [CustomizeAdvanced](CustomizeAdvanced-Plugin) | Login page, player page, menus, and accessibility/contrast |
-| Home-page arrangement | [Layout](Layout-Plugin), Gallery, or the active theme | Signed-out home page and mobile layout |
+| Website name/title, language, time zone | **Settings** > **Site Settings** | Browser title, header, emails, and mobile view |
+| Branding/logo removal | **Settings** > **Remove Branding** ([CustomizeAdvanced](CustomizeAdvanced-Plugin)) | Light/dark backgrounds and small screens |
+| Home-page layout | **Design** > **First Page Style** | Signed-out home page and mobile layout |
+| Player appearance | **Design** > **Player Skin** | Player controls on desktop and mobile |
+| Overall theme | **Design** > **Themes** | Login page, player page, menus |
+| Color palette | **Design** > **Colors** | Contrast/accessibility across pages |
+| Custom CSS/JavaScript | [Customize](Customize-Plugin) or [CustomizeAdvanced](CustomizeAdvanced-Plugin) plugin settings | Login page, player page, menus, and accessibility/contrast |
+| Home-page section arrangement | [Layout](Layout-Plugin) plugin, Gallery, or the active theme | Signed-out home page and mobile layout |
 | Netflix-style presentation | [Netflix Clone Page](Configure-a-Netflix-Clone-Page) | Categories, images, and navigation on television/mobile screens |
 
 The original guide used `200 x 50` pixels as a simple starting point for a horizontal logo. The active theme may show a different preferred size, so use the dimensions displayed in your own settings when available.
@@ -317,16 +349,17 @@ Paths in Docker, hosting panels, or custom installations can differ. Read the ac
 
 | Task | Where to start |
 | --- | --- |
-| Add or edit a user | **Admin** > **Users** |
-| Approve or edit a video | **Admin** > **Videos** |
-| Install or enable a plugin | **Admin** > **Plugins** |
-| Change logo/colors/layout | Site settings plus Customize/Layout plugins |
-| Clear application cache | The supported cache control in Admin/Cache plugin |
-| Send a test email | Email/SMTP configuration page |
-| Check an upload | AVideo video manager plus Encoder queue/log |
-| Check a live event | Live server input, generated HLS files, then viewer playback |
+| Add or edit a user | **Admin** > **Contents** > **Users** |
+| Create/edit a user group | **Admin** > **Contents** > **Users Groups** |
+| Approve or edit a video | **Admin** > **Contents** > **Videos** |
+| Install or enable a plugin | **Admin** > **Miscellaneous** > **Plugins** |
+| Change logo/colors/layout | **Admin** > **Design** plus [Customize](Customize-Plugin)/[Layout](Layout-Plugin) plugins |
+| Clear application cache | The supported cache control in Admin or the [Cache Plugin](Cache-Plugin) |
+| Send a test email | **Admin** > **Settings** > **General Settings** (Users/Sign In-Up panels) |
+| Check an upload | **Admin** > **Contents** > **Videos** plus Encoder queue/log |
+| Check a live event | **Admin** > **Contents** > **Live Stuff**, generated HLS files, then viewer playback |
 | Update the platform | [Update AVideo Safely](How-to-Update-your-AVideo-Platform) |
-| Create a recoverable backup | [Back Up and Restore](How-to-make-a-backup) |
+| Create a recoverable backup | **Admin** > **Contents** > **Backup**, see [Back Up and Restore](How-to-make-a-backup) |
 
 ## Common administration questions
 
