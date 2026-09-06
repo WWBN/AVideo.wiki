@@ -151,3 +151,5 @@ If you want to customize the HTML code (the iframe), you can do it in the Custom
 - Video access and embedding permissions are still enforced
 
 Use `/videoEmbed/VIDEO_ID` instead of putting the regular watch-page URL inside an iframe. The embed route removes the normal site layout and initializes the player in embed mode.
+
+For a working React implementation, see the [AVideo React Sample player component](https://github.com/WWBN/AVideo-React-Sample/blob/main/src/components/Video/VideoPlayer.jsx). The complete project combines the embedded player with an API-driven custom catalog; see [Build Your Own Frontend](Build-Your-Own-Frontend) for an overview and setup notes.

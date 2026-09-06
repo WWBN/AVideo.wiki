@@ -13,6 +13,10 @@ API secrets can provide powerful server access. Use them only in a trusted serve
 5. Use an API secret only for trusted server-to-server applications.
 6. Read the JSON response and check for errors before using its data.
 
+### Working React example
+
+If you are building a separate web interface, see the [AVideo React Sample](https://github.com/WWBN/AVideo-React-Sample). It is a working reference frontend that uses the API for video browsing and search, account access, reactions, favorites, comments, and playlists, while using the AVideo embed player for playback. Follow [Build Your Own Frontend](Build-Your-Own-Frontend) for setup notes and production security considerations.
+
 ---
 
 ## 1. Enable the Required Plugins
@@ -865,7 +869,8 @@ Administrative access may be required.
 
 ## 20. Additional Resources
 
+- [Build your own frontend](Build-Your-Own-Frontend)
+- [AVideo React Sample](https://github.com/WWBN/AVideo-React-Sample)
 - [Upload videos from third-party applications](Upload-videos-from-third-party-applications)
 - [Collecting video and ad playback statistics](<Developer-Guide-Collecting-Video-and-Ad-Play-Statistics>)
 - [API plugin overview](API-Plugin)
-- [Upload videos from third-party applications](Upload-videos-from-third-party-applications)

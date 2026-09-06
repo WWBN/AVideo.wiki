@@ -15,6 +15,7 @@ This documentation is organized by what you want to accomplish. You do not need 
 | Understand AVideo terminology | [Glossary](Glossary-of-Terms) |
 | Find a quick answer | [Frequently Asked Questions](Frequently-Asked-Questions) |
 | Diagnose a problem | [How to Find Errors](How-to-find-errors-on-AVideo-Platform) |
+| Build a custom React frontend | [React frontend reference project](Build-Your-Own-Frontend) |
 
 ## Most common tasks
 

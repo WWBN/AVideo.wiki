@@ -214,18 +214,11 @@ You can add:
 
 ## 11. Can I build a fully custom frontend with React?
 
-**Quick Answer:** Yes! Use the AVideo API with the official React sample project.
+**Quick Answer:** Yes. Use the AVideo API with the AVideo React reference project.
 
-The **AVideo React Sample** is a ready-to-fork project built with **React + Tailwind CSS + Vite** that consumes the AVideo API. It's a great starting point if you want to build a completely custom frontend instead of using the built-in layout/templates.
+The [AVideo React Sample on GitHub](https://github.com/WWBN/AVideo-React-Sample) is a working implementation built with React, Vite, and Tailwind CSS. It demonstrates video browsing, search and playback; login and registration; likes, favorites and comments; playlists; dark mode; and responsive UI. [Open the live demo](https://react.tutorials.avideo.com/) to see the viewer experience.
 
-Key features:
-- Video listing & playback
-- API-based login/logout
-- Dark-mode support & responsive UI
-
-🧩 [AVideo React Frontend Sample on GitHub](https://github.com/WWBN/AVideo-React-Sample)  
-📖 [AVideo Platform API](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-API)  
-📖 [Build Your Own Frontend](https://github.com/WWBN/AVideo/wiki/Build-Your-Own-Frontend)
+Use it as a reference to fork and adapt when you want a separate frontend rather than an AVideo plugin layout. Read [Build Your Own Frontend](Build-Your-Own-Frontend) for setup and deployment considerations, and consult the [AVideo Platform API](AVideo-Platform-API) for endpoint and authentication details.
 
 ---
 

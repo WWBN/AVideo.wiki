@@ -1,28 +1,62 @@
 # Build Your Own Frontend
 
-[← Back to Main Index](https://github.com/WWBN/AVideo/wiki/Site-Design-and-Templates)
+[← Back to Design and Customization](Site-Design-and-Templates)
 
-You can build your own layout and front page using the official API.
+AVideo can provide the video platform, accounts, and content APIs while a separate frontend controls the viewer experience. This approach is useful when built-in layouts and CSS customization are not enough for the interface you want to create.
 
-## Start with the API
+## Start with the React reference project
 
-📘 [AVideo API Documentation](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-API)
+The [AVideo React Sample](https://github.com/WWBN/AVideo-React-Sample) is a working reference implementation for developers building a custom AVideo frontend. You can also [open the live demo](https://react.tutorials.avideo.com/) before cloning it.
 
-## React Sample
+It demonstrates:
 
-🧩 [AVideo React Frontend Sample](https://github.com/WWBN/AVideo-React-Sample)
+- browsing, searching, filtering, and playing videos;
+- an embedded AVideo player presented inside a custom overlay;
+- sign-in and CAPTCHA-based account registration;
+- likes, dislikes, favorites, comments, and watch progress;
+- creating and playing playlists;
+- responsive layouts, dark mode, loading states, and accessible controls.
 
-A production-ready starter built with **React + Tailwind CSS + Vite** that consumes the AVideo API. Features video listing, playback, login/logout, dark mode, and responsive design — ideal as a portfolio project or base for a custom platform frontend.
+The project currently uses React 19, Vite, and Tailwind CSS. Treat it as a reference to fork and adapt, not as a drop-in replacement for reviewing your own production requirements, authentication model, access rules, and branding.
 
-## Create Your Own Plugin Layout
+## How it connects to AVideo
 
-If you're experienced with:
-- PHP
-- HTML / CSS
-- Bootstrap 3
+The sample calls the AVideo REST API for catalog and account features, then loads playback through AVideo's embeddable player. The most useful files to study are:
 
-You can duplicate the **Gallery plugin**, rename it, and use it as a base for your own layout.
+- [`src/config/api.jsx`](https://github.com/WWBN/AVideo-React-Sample/blob/main/src/config/api.jsx) for API requests;
+- [`src/config/config.jsx`](https://github.com/WWBN/AVideo-React-Sample/blob/main/src/config/config.jsx) for the AVideo base URL;
+- [`src/components/Video/VideoPlayer.jsx`](https://github.com/WWBN/AVideo-React-Sample/blob/main/src/components/Video/VideoPlayer.jsx) for player integration.
 
-Explore more:  
-👉 [Custom Code](https://github.com/WWBN/AVideo/wiki/Add-Custom-CSS-or-JavaScript)  
-👉 [Homepage Layouts](https://github.com/WWBN/AVideo/wiki/Homepage-Layout-Options)
+Before adapting it, read the [AVideo API guide](AVideo-Platform-API) and the [video embed URL guide](Video-Embed-URL-for-AVideo).
+
+## Run the sample
+
+You need a current Node.js/npm environment and an accessible AVideo installation with the **API** plugin enabled.
+
+```bash
+git clone https://github.com/WWBN/AVideo-React-Sample.git
+cd AVideo-React-Sample
+npm install
+```
+
+Create `.env` in the project root and point it to your AVideo installation:
+
+```dotenv
+VITE_BASE_URL=https://video.example.com/
+```
+
+Then start the development server:
+
+```bash
+npm run dev
+```
+
+The Vite development server proxies API requests to AVideo to avoid cross-origin restrictions during local development. A production deployment uses `VITE_BASE_URL` directly, so configure the frontend origin, HTTPS, and cross-origin access for your environment before deploying.
+
+> Never put an AVideo API secret in `.env` variables exposed by Vite or in any other browser-delivered code. API secrets belong only in trusted server-side applications. Review how your application stores and sends user authentication data before using it in production.
+
+## Alternative: create a plugin layout
+
+If the frontend must remain inside AVideo, experienced PHP, HTML/CSS, and Bootstrap developers can create a plugin layout based on the **Gallery** plugin. This keeps the UI within the AVideo application instead of deploying a separate React application.
+
+See [Homepage Layout Options](Homepage-Layout-Options) and [Custom CSS or JavaScript](Add-Custom-CSS-or-JavaScript) for less extensive changes.

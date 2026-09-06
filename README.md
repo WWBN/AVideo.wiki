@@ -11,6 +11,6 @@ For a feature shown in the Plugin Manager, use the [Plugin Documentation Index](
 - **Viewers and content creators:** [User Manual](User-manual)
 - **Site owners and administrators:** [Admin Manual](Admin-Manual)
 - **Server administrators:** installation, storage, backup, performance, and live-server pages
-- **Developers:** API and plugin-development pages explicitly marked as advanced
+- **Developers:** [API documentation](AVideo-Platform-API), [the React frontend reference project](Build-Your-Own-Frontend), and plugin-development pages explicitly marked as advanced
 
 Commands and code examples are not required for normal day-to-day use of an already installed AVideo site.

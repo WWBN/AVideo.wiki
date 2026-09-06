@@ -13,6 +13,8 @@ Start with built-in settings and plugins before editing CSS, JavaScript, PHP, or
 | Add carefully scoped CSS or JavaScript | [Custom CSS or JavaScript](Add-Custom-CSS-or-JavaScript) |
 | Build a separate front end using the API | [Build Your Own Frontend](Build-Your-Own-Frontend) |
 
+Developers choosing a separate frontend can start with the [AVideo React Sample on GitHub](https://github.com/WWBN/AVideo-React-Sample) and compare it with the [live demo](https://react.tutorials.avideo.com/). It demonstrates a responsive catalog, search, playback, authentication, favorites, comments, and playlists backed by an AVideo installation.
+
 ## Safe workflow
 
 1. Take screenshots and copy current settings.
