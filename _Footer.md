@@ -5,4 +5,6 @@
 [![Documentation](https://img.shields.io/badge/Documentation-Read_the_Wiki-f59e0b?style=for-the-badge)](Home)
 [![Expert Help](https://img.shields.io/badge/Expert_Help-Talk_to_Us-2563eb?style=for-the-badge)](https://www.streamphp.com/services)
 
+<p><sub>AVideo was created and is led by <a href="https://danielneto.com/">Daniel Neto</a>, founder and lead developer.</sub></p>
+
 </div>
