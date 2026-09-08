@@ -12,7 +12,7 @@ The **Gallery** plugin creates a YouTube-like homepage with configurable section
 
 🔗 [Open the live Gallery sample](https://tutorials.avideo.com/)
 
-<img width="1660" height="1551" alt="image" src="https://github.com/user-attachments/assets/dc08da9b-6106-41b8-9ce3-ea3d37b97494" />
+<img alt="image" src="https://github.com/user-attachments/assets/dc08da9b-6106-41b8-9ce3-ea3d37b97494" />
 
 ### 2. Netflix (Flix) Style
 
@@ -20,7 +20,7 @@ The **YouPHPFlix2** plugin creates a cinematic homepage with a featured title, l
 
 🔗 [Open the live Flix sample](https://flix.avideo.com/)
 
-<img width="1660" height="2810" alt="image" src="https://github.com/user-attachments/assets/3ad5b4be-4739-4d9e-9f94-b22ca0aced46" />
+<img alt="image" src="https://github.com/user-attachments/assets/3ad5b4be-4739-4d9e-9f94-b22ca0aced46" />
 
 
 ### 3. Channel-Focused Style
@@ -29,7 +29,7 @@ The **FirstPageChannelList** plugin makes channels the main entry point and grou
 
 🔗 [Open a representative channel-list view](https://tutorials.avideo.com/view/channels.php)
 
-<img width="1659" height="4078" alt="image" src="https://github.com/user-attachments/assets/5bf652e8-b0f4-4de0-8915-2c608ed2a76e" />
+<img alt="image" src="https://github.com/user-attachments/assets/5bf652e8-b0f4-4de0-8915-2c608ed2a76e" />
 
 > The public link above shows the same channel-list view used by the plugin, but that demonstration site currently uses Gallery on its homepage.
 
@@ -39,7 +39,7 @@ The default player-oriented page puts a video player first, followed by the vide
 
 🔗 [Open a representative player view](https://tutorials.avideo.com/video/184/installing-avideo-for-ubuntu-24-tutorial)
 
-<img width="1660" height="1521" alt="image" src="https://github.com/user-attachments/assets/534f35b8-7389-4ceb-a5af-add93de055d8" />
+<img alt="image" src="https://github.com/user-attachments/assets/534f35b8-7389-4ceb-a5af-add93de055d8" />
 
 > The public link above demonstrates the player-oriented view; it is not configured as the homepage of the demonstration site.
 
@@ -51,7 +51,7 @@ The [AVideo React Sample](https://github.com/WWBN/AVideo-React-Sample) is a mode
 
 📖 [Read the setup and deployment guide](Build-Your-Own-Frontend)
 
-<img width="1660" height="3074" alt="image" src="https://github.com/user-attachments/assets/f193e4a1-6387-46a8-9a5c-7030684e83b3" />
+<img alt="image" src="https://github.com/user-attachments/assets/f193e4a1-6387-46a8-9a5c-7030684e83b3" />
 
 > React is deployed separately from the PHP application. You configure it with the URL of your AVideo instance and customize or host it as its own frontend. It does not appear as a selectable layout in the AVideo Plugin Manager.
 
