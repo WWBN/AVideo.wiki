@@ -12,7 +12,7 @@ The **Gallery** plugin creates a YouTube-like homepage with configurable section
 
 🔗 [Open the live Gallery sample](https://tutorials.avideo.com/)
 
-![AVideo Gallery homepage layout](images/homepage-layout-gallery.png)
+> 📸 **Screenshot placeholder — Gallery homepage:** add a full-page screenshot of the live Gallery sample here.
 
 ### 2. Netflix (Flix) Style
 
@@ -20,7 +20,7 @@ The **YouPHPFlix2** plugin creates a cinematic homepage with a featured title, l
 
 🔗 [Open the live Flix sample](https://flix.avideo.com/)
 
-![AVideo Netflix-style homepage layout](images/homepage-layout-flix.png)
+> 📸 **Screenshot placeholder — Netflix (Flix) homepage:** add a full-page screenshot of the live Flix sample here.
 
 ### 3. Channel-Focused Style
 
@@ -28,7 +28,7 @@ The **FirstPageChannelList** plugin makes channels the main entry point and grou
 
 🔗 [Open a representative channel-list view](https://tutorials.avideo.com/view/channels.php)
 
-![AVideo channel-focused layout](images/homepage-layout-channels.png)
+> 📸 **Screenshot placeholder — Channel-Focused homepage:** add a full-page screenshot of a site using `FirstPageChannelList` here.
 
 > The public link above shows the same channel-list view used by the plugin, but that demonstration site currently uses Gallery on its homepage.
 
@@ -38,7 +38,7 @@ The default player-oriented page puts a video player first, followed by the vide
 
 🔗 [Open a representative player view](https://tutorials.avideo.com/video/184/installing-avideo-for-ubuntu-24-tutorial)
 
-![AVideo player-first layout](images/homepage-layout-player.png)
+> 📸 **Screenshot placeholder — Player First Page:** add a full-page screenshot of a site using the player-oriented homepage here.
 
 > The public link above demonstrates the player-oriented view; it is not configured as the homepage of the demonstration site.
 
@@ -50,7 +50,7 @@ The [AVideo React Sample](https://github.com/WWBN/AVideo-React-Sample) is a mode
 
 📖 [Read the setup and deployment guide](Build-Your-Own-Frontend)
 
-![AVideo React frontend](images/homepage-layout-react.png)
+> 📸 **Screenshot placeholder — React frontend:** add a full-page screenshot of the live React demo here.
 
 > React is deployed separately from the PHP application. You configure it with the URL of your AVideo instance and customize or host it as its own frontend. It does not appear as a selectable layout in the AVideo Plugin Manager.
 
@@ -86,5 +86,3 @@ Depending on the AVideo version, related design settings may also appear under *
 - [Configure a Netflix Clone Page](Configure-a-Netflix-Clone-Page)
 - [Dark and Light Themes](Dark-&-Light-Themes)
 - [Add Custom CSS or JavaScript](Add-Custom-CSS-or-JavaScript)
-
-_Screenshots captured from the public AVideo demonstration sites on September 8, 2026. Their content may change over time._
