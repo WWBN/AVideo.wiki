@@ -1,36 +1,90 @@
 # Homepage Layout Options
 
-[← Back to Main Index](https://github.com/WWBN/AVideo/wiki/Site-Design-and-Templates)
+[← Back to Site Design and Templates](Site-Design-and-Templates)
 
-AVideo supports multiple homepage layout styles to suit different content strategies.
+AVideo supports built-in homepage layouts and a separate React frontend. The built-in layouts run inside the main AVideo installation and are selected through plugins. The React option is a standalone application that uses the AVideo API; it is not another first-page plugin.
 
 ## Available Layouts
 
 ### 1. Gallery Style
-A clean grid that showcases the latest videos and categories.  
-🔗 [Live sample](https://tutorials.avideo.com/)
+
+The **Gallery** plugin creates a YouTube-like homepage with configurable sections such as trending, recently added, most watched, categories, playlists, channels, and live videos.
+
+🔗 [Open the live Gallery sample](https://tutorials.avideo.com/)
+
+![AVideo Gallery homepage layout](images/homepage-layout-gallery.png)
 
 ### 2. Netflix (Flix) Style
-Category-based horizontal sliders.  
-🔗 [Live sample](https://flix.avideo.com/)
+
+The **YouPHPFlix2** plugin creates a cinematic homepage with a featured title, large artwork, and horizontal content rows.
+
+🔗 [Open the live Flix sample](https://flix.avideo.com/)
+
+![AVideo Netflix-style homepage layout](images/homepage-layout-flix.png)
 
 ### 3. Channel-Focused Style
-Groups videos by channel and gives priority to channels.
+
+The **FirstPageChannelList** plugin makes channels the main entry point and groups each channel with its videos. Use it when viewers should discover creators before individual videos.
+
+🔗 [Open a representative channel-list view](https://tutorials.avideo.com/view/channels.php)
+
+![AVideo channel-focused layout](images/homepage-layout-channels.png)
+
+> The public link above shows the same channel-list view used by the plugin, but that demonstration site currently uses Gallery on its homepage.
 
 ### 4. Player First Page
-The homepage features a full video player focused on a specific video.
 
-## How to Change Layouts
+The default player-oriented page puts a video player first, followed by the video information and the next-video list. AVideo uses this fallback when no enabled first-page plugin claims the homepage.
 
-You can switch layouts by:
+🔗 [Open a representative player view](https://tutorials.avideo.com/video/184/installing-avideo-for-ubuntu-24-tutorial)
 
-- Going to the **Plugin Manager**
-- Or navigating to:  
-  `Admin Panel → Customize Advanced → Design First Page`
+![AVideo player-first layout](images/homepage-layout-player.png)
 
-📸 Example:  
-![settings](https://github.com/user-attachments/assets/31806aca-96f4-43a7-ad70-b708f77ba89d)
+> The public link above demonstrates the player-oriented view; it is not configured as the homepage of the demonstration site.
 
-Explore more:  
-👉 [Dark & Light Themes](https://github.com/WWBN/AVideo/wiki/Dark-&-Light-Themes)  
-👉 [Custom CSS or JS](https://github.com/WWBN/AVideo/wiki/Add-Custom-CSS-or-JavaScript)
+### 5. React Frontend
+
+The [AVideo React Sample](https://github.com/WWBN/AVideo-React-Sample) is a modern, responsive reference frontend built with React, Vite, and Tailwind CSS. It uses the AVideo API for browsing, search, authentication, reactions, favorites, comments, and playlists, while using the AVideo embed player for playback.
+
+🔗 [Open the live React demo](https://react.tutorials.avideo.com/)
+
+📖 [Read the setup and deployment guide](Build-Your-Own-Frontend)
+
+![AVideo React frontend](images/homepage-layout-react.png)
+
+> React is deployed separately from the PHP application. You configure it with the URL of your AVideo instance and customize or host it as its own frontend. It does not appear as a selectable layout in the AVideo Plugin Manager.
+
+## Which Option Should I Use?
+
+| Option | Best for | How it is enabled |
+| --- | --- | --- |
+| Gallery | General video portals and configurable content sections | Enable and configure **Gallery** |
+| Netflix (Flix) | Subscription catalogs and cinematic browsing | Enable and configure **YouPHPFlix2** |
+| Channel-focused | Creator- or organization-led portals | Enable **FirstPageChannelList** |
+| Player first page | Sending viewers directly into a featured viewing experience | Disable plugins that replace the first page and use the default player-oriented page |
+| React frontend | A fully custom interface, independent deployment, or modern frontend development | Deploy **AVideo React Sample** separately and connect it to the AVideo API |
+
+## How to Change a Built-in Layout
+
+1. Open the AVideo **Plugin Manager**.
+2. Enable the first-page plugin you want to use: **Gallery**, **YouPHPFlix2**, or **FirstPageChannelList**.
+3. Disable other plugins that claim the first page. Only one should control the homepage.
+4. Open the selected plugin's parameters and configure its sections and appearance.
+5. Clear the first-page cache, then test the homepage while signed out and on a mobile screen.
+
+Depending on the AVideo version, related design settings may also appear under **Admin Panel → Customize Advanced → Design → First Page Style**.
+
+📸 Example of the design settings:
+
+![AVideo first-page design settings](https://github.com/user-attachments/assets/31806aca-96f4-43a7-ad70-b708f77ba89d)
+
+## Related Documentation
+
+- [Build Your Own Frontend](Build-Your-Own-Frontend)
+- [AVideo Platform API](AVideo-Platform-API)
+- [Gallery Plugin](Gallery-Plugin)
+- [Configure a Netflix Clone Page](Configure-a-Netflix-Clone-Page)
+- [Dark and Light Themes](Dark-&-Light-Themes)
+- [Add Custom CSS or JavaScript](Add-Custom-CSS-or-JavaScript)
+
+_Screenshots captured from the public AVideo demonstration sites on September 8, 2026. Their content may change over time._
