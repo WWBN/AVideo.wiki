@@ -4,6 +4,27 @@ The normal and recommended way to update an AVideo installation is with Git. If 
 
 Updating the files is only the first part of an AVideo update. Afterward, always check for database migrations and plugin updates as described below.
 
+## How do I know when an update is available?
+
+**The latest AVideo updates are on the [master branch](https://github.com/WWBN/AVideo/tree/master).** We do not regularly publish separate GitHub releases, so do not wait for a release announcement before updating.
+
+Sign in as an administrator and open **AVideo menu -> Update version**. AVideo checks two things:
+
+1. **Does your site's database need an update?** After you download newer application files, AVideo checks whether they include database updates your site has not applied yet. If so, it shows the pending updates and an **Update Now** button. It can also show an **Update required** notice while you browse the site as an administrator.
+2. **Is a newer version number available?** When there are no pending database updates, AVideo compares your site's version number with the version reported by AVideo's online update service. If a newer version is reported, the page tells you to update your files and links to this guide. This check may take up to 24 hours to reflect a new version.
+
+**The message "Your system is up to date" does not guarantee that you have every latest improvement from master.** The page checks version numbers and pending database updates, not every change published on GitHub. Fixes and improvements can be added to master without changing the version number. The online check also depends on your server being able to reach the update service.
+
+You can see recent changes in the [AVideo update history](https://github.com/WWBN/AVideo/commits/master/). To bring an installation that follows master up to date, use `git pull` as described below, even if the site's version number has not changed.
+
+## Should I run `git pull` every week?
+
+**Checking once a week is a reasonable routine.** This is a suggested maintenance interval, not a fixed AVideo release schedule. Review the available changes and choose a suitable maintenance window to apply them.
+
+Running `git pull` during weekly maintenance is a reasonable way to stay current with master. It downloads and applies the available file updates. If there is nothing new to apply, it normally reports `Already up to date.`
+
+When updates are available, follow the steps in this guide: back up first, pull the Streamer and Encoder updates, apply any pending database and plugin updates, and test the site. Avoid an unattended weekly `git pull` as your entire update process, since the remaining steps may require administrator action.
+
 ## Before updating
 
 Back up the database, `videos/configuration.php`, custom or paid plugins, and any other local customizations. Keep a copy of the backup outside the live server. This is especially important because the conflict-resolution procedure below intentionally discards modifications to tracked source files.
@@ -85,10 +106,14 @@ Do not assume that `git pull` applies database migrations. Do not edit the store
 
 ## Update plugins and install new tables
 
+**Free plugins included with AVideo are updated together with the Streamer when you run `git pull`.** You do not need to download those plugins separately.
+
+**Premium plugins must be updated manually.** Download the latest version of each premium plugin you use from the [AVideo Marketplace](https://streamphp.com/marketplace/) and follow its installation/update instructions. Running `git pull` does not update premium plugin files.
+
 After every Streamer update, open the Plugins Manager and:
 
-1. Check for updates to all installed plugins, including paid plugins.
-2. Install the latest compatible plugin files using the supported plugin update method.
+1. Check whether newer versions of your premium plugins are available.
+2. Manually install the latest compatible premium plugin files when needed.
 3. Look for **Install tables**, **Plugin tables**, **Update**, or other database-migration controls and run the updates that are offered.
 4. Check plugins that are installed but disabled as well; they may still require updated files or tables before they are enabled again.
 5. Clear the AVideo cache and test every business-critical plugin.
