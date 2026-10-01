@@ -26,6 +26,16 @@ If this step is not done, **no emails will be sent**, even if notifications are 
 
 ---
 
+# Encoder Problem Alerts
+
+The Encoder asks your AVideo site to e-mail a video's owner when processing fails, takes too long, or waits too long to start. Accounts marked as **Admin** in the Encoder receive alerts about low disk space, a stalled queue, or many failures.
+
+These alerts use the site's normal e-mail settings. Their limits and enable/disable settings are configured in the **Encoder**, separately from the notification plugins listed above.
+
+See [Encoder alerts: who receives them and what to do](Encoder-Problem-Alerts) for the default limits, instructions for video owners, and administrator setup.
+
+---
+
 # Email Verification
 
 Configured in:
