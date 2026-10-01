@@ -1,6 +1,6 @@
 # AVideo Quick Start Guide
 
-Use this guide after AVideo has been installed and you can open the site in a browser. It covers the first configuration and first upload. It does not cover Linux installation; for a new server, use the [Ubuntu 24.x installation guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform).
+Use this guide after AVideo has been installed and you can open the site in a browser. It covers the first configuration and first upload. It does not cover Linux installation; for a new server, use the [Ubuntu 24.x installation guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform), then the [Installation Setup Page](Installation-Setup-Page).
 
 Menu names can vary slightly by theme, screen size, and enabled plugins.
 

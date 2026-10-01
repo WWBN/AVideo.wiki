@@ -39,6 +39,8 @@ The plugin may be sold or distributed separately, may require a license, may dep
 
 ### Why does an enabled plugin still not work?
 
+First look under the plugin name in the Plugins list. A red **Requires** line means another plugin must be enabled. See [Plugins that need other plugins](How-To-Install-a-new-Plugin#plugins-that-need-other-plugins).
+
 An enabled plugin may still need credentials, permissions, database tables, a scheduled task, another plugin, or an external service. Recheck its settings and dependencies, then review [How to find errors](How-to-find-errors-on-AVideo-Platform). Do not reset it until you have recorded its settings and made a backup.
 
 ### Can I disable a plugin safely?
@@ -54,6 +56,7 @@ Usually, disabling is safer than resetting or removing it. First check whether u
 | `AD_Server_Location` | [Ad placement companion](AD_Server_Location-Plugin) |
 | `AdBlockerDetector` | [Ad blocker detection](AdBlockerDetector-Plugin) |
 | `ADs` | [Advertisements plugin](ADs-plugin) |
+| `AdsForJesus` | [Free Christian video ads](AdsForJesus-Plugin) |
 | `GoogleAds_IMA` | [Google Ads IMA](GoogleAds_IMA---Videos-Ads-on-your-page) |
 | `AuthorizeNet` | [Authorize.Net](AuthorizeNet-Plugin) |
 | `BTCPayments` | [Bitcoin payments](BTCPayments-Plugin) |
@@ -183,7 +186,7 @@ Usually, disabling is safer than resetting or removing it. First check whether u
 | `Scheduler` | [Scheduled jobs](Scheduler-Plugin) |
 | `PredefinedCategory` | [Predefined categories](PredefinedCategory-Plugin) |
 | `VideosStatistics` | [Video statistics](VideosStatistics-Plugin) |
-| `AI` | [AI](AI-Plugin) |
+| `AI` | [AI](AI-Plugin) and [AI Video Chat](AI-Video-Chat) |
 | `MessageOfTheDay` | [Message of the day](MessageOfTheDay-Plugin) |
 
 ## Deprecated plugins

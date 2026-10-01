@@ -4,9 +4,9 @@ AVideo can notify external chat services after a new video is published. These p
 
 | Plugin | Connection |
 | --- | --- |
-| `DiscordNotify` | Discord incoming webhook; can also set bot name/avatar/footer image. |
-| `SlackNotify` | Slack incoming webhook. |
-| `SlackBot` | Slack bot token and channel subscriptions; requires the current bot scopes shown by Slack/plugin. |
+| [`DiscordNotify`](DiscordNotify-Plugin) | Discord incoming webhook; can also set bot name/avatar/footer image. |
+| [`SlackNotify`](SlackNotify-Plugin) | Slack incoming webhook. |
+| [`SlackBot`](SlackBot-Plugin) | Slack bot token and channel subscriptions; requires the current bot scopes shown by Slack/plugin. |
 
 ## Setup
 

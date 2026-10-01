@@ -133,7 +133,7 @@ Read any error shown in the terminal. The block stops instead of continuing afte
 
 ## Finish in the browser
 
-Open the installer URL printed at the end. Use the database values displayed in the terminal. The browser installer creates the first AVideo administrator account; save that password in a password manager.
+Open the installer URL printed at the end. Use the database values displayed in the terminal. The browser installer creates the first AVideo administrator account; save that password in a password manager. Each screen of the installer is explained in [Installation Setup Page](Installation-Setup-Page).
 
 The automated block creates a dedicated MySQL database user with a random password and saves it in `/root/avideo-install-credentials.txt` with root-only permissions. You do **not** need to replace it with the MySQL root account. `mysql_secure_installation` is an optional database-server hardening review, not the credential AVideo should use.
 

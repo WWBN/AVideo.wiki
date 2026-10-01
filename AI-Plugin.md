@@ -12,6 +12,7 @@ The AI plugin can request titles, descriptions, keywords, summaries, transcripti
 | Dubbing | HLS video, VideoHLS plugin, and Encoder 6.0 or later |
 | Short suggestions | A completed transcription |
 | Save a suggestion as a bookmark | Bookmark plugin |
+| [Video Chat](AI-Video-Chat) for viewers | Marketplace wallet credits; video without a password |
 
 ## Configure it in the UI
 
@@ -40,6 +41,30 @@ To allow non-administrators to use it, edit the appropriate user group and enabl
 6. Use the Shorts area to review suggested cuts before saving one.
 
 ![AI tools for a video](https://github.com/WWBN/AVideo/assets/18009293/c28a499c-d789-4349-93c4-1089b2d0b558)
+
+## Monetization and pricing
+
+You can charge your users for each AI request. The money goes from the user's site wallet to the site owner.
+
+1. Enable the [YPTWallet plugin](YPTWallet-Usage).
+2. Open **Admin → Plugins → AI → parameters**.
+3. Set a price for each service:
+
+| Setting | Charged |
+| --- | --- |
+| **Price for Basic Service** | Per request (title, description, keywords...) |
+| **Price for Transcription Service** | Per request |
+| **Price for Translation Service** | Per request |
+| **Price for Shorts Service** | Per request |
+| **Price per second for Dubbing Service** | Per second of video |
+
+- **0** means free for your users.
+- If a user does not have enough balance, the request is not made.
+- Your own AI costs are paid separately, from your Marketplace wallet.
+
+## Video Chat
+
+Viewers can ask questions about a video and get answers from the AI. See [AI Video Chat](AI-Video-Chat).
 
 ## Common questions
 

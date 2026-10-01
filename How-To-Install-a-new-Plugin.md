@@ -56,6 +56,21 @@ plugin/
 
 Preserve the ownership and permissions used by the rest of your AVideo source. Plugin source normally needs to be readable by the web server, not writable by every user. Exact owner/group values depend on how the site is deployed, so copy them from an existing working plugin rather than blindly applying recursive `chown` or `chmod` commands.
 
+## Plugins that need other plugins
+
+Some plugins only work when another plugin is also enabled. The **Plugins** list shows this under each plugin name:
+
+| What you see | Meaning | What to do |
+| --- | --- | --- |
+| **No dependencies** | Works alone | Nothing |
+| ✓ **Requires**: *name* | Needs another plugin, and it is already enabled | Nothing |
+| ⚠ **Requires**: *name* (in red) | Needs another plugin that is **not** enabled | Enable the plugin named there |
+| **Optional**: *name* | Works without it. That extra feature only works if the other plugin is enabled. | Enable it only if you want that feature |
+
+The same warning appears at the top of the plugin's settings window: **This plugin requires other plugins that are not enabled**, followed by the list.
+
+Before disabling a plugin, check whether another plugin lists it under **Requires**.
+
 ## Updating an existing plugin
 
 1. Back up its saved parameters and files.
