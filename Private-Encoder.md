@@ -41,6 +41,10 @@ During the test, confirm:
 
 Inspect both `videos/avideo.log` files at the same timestamp. See [Encoder cannot find the Streamer](Encoder-Error-We-could-not-found-your-streamer-site!) for connection failures.
 
+## Problem alerts
+
+The Encoder e-mails a video's owner when their video fails, takes too long, or waits too long, and warns the administrators about problems that affect every video, such as low disk space. See [Encoder alerts: who is notified when a video has a problem](Encoder-Problem-Alerts).
+
 ## Common questions
 
 **Can both applications share one server?** Yes for smaller workloads, but encoding can consume CPU, memory and disk I/O needed by viewers. Apply resource limits and monitor it.

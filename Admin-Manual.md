@@ -242,6 +242,8 @@ When an upload fails, decide whether it failed in browser upload, Encoder queue,
 
 See [About Video Upload](About-Video-Upload) and [Encoder Connection Error](Encoder-Error-We-could-not-found-your-streamer-site!).
 
+Video owners are e-mailed automatically when their video fails or gets stuck, and administrators are warned about problems that affect every video. See [Encoder alerts](Encoder-Problem-Alerts) for who receives each alert and how to open the Encoder's **Monitor** tab.
+
 ### Test the complete upload path
 
 1. Sign in as a normal user with upload permission.
