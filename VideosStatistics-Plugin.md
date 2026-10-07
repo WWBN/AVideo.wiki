@@ -14,11 +14,11 @@ The plugin is free and included with AVideo. AVideo saves the statistics records
 
 ## Automatic clean-up
 
-Click **Edit parameters** on the plugin row and choose **Auto clean statistics table**: delete records older than 1 week, 1 month, or 2, 4, 6, 8 or 10 months. The default is 2 months.
+Click **Edit parameters** on the plugin row and choose **Auto clean statistics table**: **Do not delete**, or delete records older than 1 week, 1 month, or 2, 4, 6, 8 or 10 months. The default is 2 months.
 
 - The clean-up runs once a day through the [Scheduler plugin](Scheduler-Plugin), so the Scheduler cron job must be installed.
 - The **Clean Old Records** button on the plugin row runs it immediately.
-- In the current version, the choice **Do not delete** removes all records when the clean-up runs. Choose a period instead.
+- **Do not delete** keeps every record. AVideo versions older than October 2026 deleted **all** records with this choice: [update AVideo](How-to-Update-your-AVideo-Platform) before you choose it.
 
 These records are also used by other features. Keep them long enough for what you use:
 
