@@ -1,5 +1,7 @@
 # Ubuntu 18.x Installation — Archived
 
+> **Outdated page.** This page is kept only for reference and is not maintained. For a new installation, use [Install AVideo on Ubuntu 24.04 or 26.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform).
+
 This guide has been retired. Do not use its old PHP, MySQL authentication, `youtube-dl`, repository, or permission commands for a new server.
 
 Use [Install AVideo on Ubuntu 24.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform). Migrate an existing legacy site only after a tested [database, configuration, media, and custom-plugin backup](How-to-make-a-backup).

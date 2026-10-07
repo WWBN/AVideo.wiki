@@ -1,29 +1,39 @@
 # VimeoAPI plugin
 
-VimeoAPI can upload eligible self-hosted MP4 videos from AVideo to Vimeo. It does not upload embedded videos or HLS-only content, and the destination copy follows Vimeo's account, quota and privacy rules.
+VimeoAPI copies your AVideo videos to your Vimeo account. The plugin is free and included in AVideo.
+
+- Only **self-hosted MP4** videos can be sent. The highest-resolution MP4 file on your server is uploaded. Embedded videos and HLS-only videos cannot be sent.
+- The title and description are copied. Privacy on Vimeo: a video with a password gets the same password; a video restricted to user groups becomes private ("nobody"); every other video, including unlisted ones, becomes public on Vimeo.
+- Each video is uploaded only once. AVideo remembers the Vimeo link.
 
 ## Setup
 
-1. Create an application in Vimeo's current official developer dashboard.
-2. Generate credentials/token with only the scopes required for authenticated private upload.
-3. Enable `VimeoAPI` and enter `client_id`, `client_secret` and `access_token`.
-4. Leave `automaticallyUploadToVimeo` off for the first manual test.
-5. Upload a small self-hosted MP4, verify Vimeo processing/privacy/title, then decide whether automation is appropriate.
+1. Create an app at [developer.vimeo.com/apps](https://developer.vimeo.com/apps/).
+2. Generate an **authenticated** access token for your account with the **Private** and **Upload** scopes (as the plugin description says).
+3. In AVideo, go to **Admin Panel → Plugins**, enable **VimeoAPI**, click **Install tables** if shown, then **Edit parameters**.
+4. Fill in `client_id`, `client_secret` and `access_token`, and **Save**.
+5. Leave `automaticallyUploadToVimeo` off for now.
+6. Open **My videos**, find a short MP4 video and click **Upload** (tooltip "Upload to Vimeo"). Wait for the message with the Vimeo link.
+7. If it works, you can turn on `automaticallyUploadToVimeo` to send every new video when it finishes uploading or encoding.
 
-Keep all credentials server-side. Revoking a Vimeo token stops future uploads but does not remove videos already copied.
+To send all existing videos, click **Upload All Videos** on the VimeoAPI row in **Admin Panel → Plugins** (administrators only). Large libraries take a long time and use your Vimeo upload quota.
+
+Keep the client secret and token private. Revoking the token in Vimeo stops new uploads but does not delete videos already copied.
 
 ## Common questions
 
-**Why is the upload option missing?** The source must be a supported local/self-hosted MP4; HLS-only and embed items are not eligible in the current plugin.
+**Why does the upload fail with "Video MP4 File was not found"?** The video has no MP4 file on this server (for example, it is HLS-only, embedded, or stored elsewhere).
 
-**Why does it finish in AVideo but not play on Vimeo?** Vimeo performs its own asynchronous processing and policy checks.
+**The Upload button gives a server error.** The current upload scripts load a file from the [MP4ThumbsAndGif plugin](MP4ThumbsAndGif-Plugin) (a paid add-on). If that plugin is not installed, the upload stops with a PHP error. Check the AVideo log.
 
-**Does deleting in AVideo delete Vimeo?** Do not assume synchronization. Test and document each deletion/privacy direction.
+**Why does it finish in AVideo but not play on Vimeo yet?** Vimeo processes the video after the upload. Wait and check in your Vimeo account.
+
+**Does deleting in AVideo delete the Vimeo copy?** No. Delete it in Vimeo.
 
 ## Related integration plugins
 
 | Plugin | Added value |
 | --- | --- |
 | [API](API-Plugin) | Connects AVideo to trusted applications. |
-| [SocialMediaPublisher](SocialMediaPublisher-Plugin) | Evaluates broader supported publishing workflows. |
+| [SocialMediaPublisher](SocialMediaPublisher-Plugin) | Uploads copies to YouTube, Facebook, Instagram or LinkedIn (under development). |
 | [BitLy](BitLy-Plugin) | Creates short links for shared video pages. |

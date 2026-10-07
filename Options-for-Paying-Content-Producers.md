@@ -1,55 +1,61 @@
 Monetizing Your Video Site: Two Options for Paying Content Producers
 
-If you own a video site, you may be interested in monetizing your site and paying content producers for their work. There are two main options for doing this, each with its own pros and cons.
+If creators publish on your site, there are two ways to get money to them.
 
-##  Option 1: Direct Monetization
+## Option 1: Direct Monetization
 
-With direct monetization, you allow content producers to upload videos to your site, and users pay them directly for their work. This approach has the following benefits:
+Viewers pay the creator directly, into the creator's own payment account. In AVideo this exists only for [PayPerView](PayPerView-Plugin) with Stripe:
 
-- Producers can receive payment directly from users, potentially increasing their earnings.
-- Users pay content producers directly, which is a straightforward and simple process.
- 
-However, there are also potential issues to consider:
+1. In the PayPerView parameters, turn on `usersCanCreatePPVPlans` and `allowStripe`.
+2. Each creator opens **Edit PayPerView** (left menu), tab **Payment Configurations**, and enters their own Stripe keys.
+3. Viewers who buy that creator's PPV videos pay into the creator's Stripe account.
 
-- Producers will need to be able to get API keys from payment gateways such as Stripe, PayPal, or Razorpay, which can require some technical knowledge and registration on those platforms.
-- If producers get paid directly, you won't be able to take a cut of their earnings, but you could potentially charge them a subscription fee.
+Pros:
+
+- The creator receives the money directly.
+- You do not handle the creator's money, fees or withdrawals.
+
+Cons:
+
+- Each creator needs a Stripe account and must create and paste API keys, which needs some technical knowledge.
+- You do not receive a share of these sales. You could charge creators in another way (for example a subscription).
 
 ## Option 2: Internal Wallet System
 
-With the internal wallet system, users prepay you, and then you pay content producers for their work. This approach can be more complex, but it offers some advantages:
+Viewers pay **you** (into your PayPal, Stripe or other gateway account) to add funds to their [wallet](YPTWallet-Usage). When they buy content, the money moves between wallets inside AVideo, and creators later ask you to withdraw their balance.
 
-- Producers won't need to set up API keys from payment gateways, simplifying the process for them.
-- You can set up a cut of the payments, so you earn a percentage of each transaction.
-- Producers can request a withdrawal of their earnings, and you can pay them using a method like PayPal.
+Pros:
 
-However, there are some potential drawbacks to this approach as well:
+- Creators do not need any payment account or API key.
+- You can keep a share: the admin split of [PayPerView](PayPerView-Plugin) plans, the admin cut of [FansSubscriptions](FansSubscriptions-Plugin), and the site cut on each withdrawal.
+- Creators request withdrawals from their wallet (see [Withdrawl funds](YPTWallet-Usage#withdrawl-funds)).
 
-- You will need to deal with taxes and payment gateway fees.
-- If you use a payment gateway other than PayPal, you will need to manually pay content producers and update their wallet balance.
+Cons:
+
+- You receive the money, so you deal with gateway fees, refunds and taxes.
+- You must pay creators yourself. Only PayPal can pay them automatically (PayPal Payouts). With any other method, you send the money outside AVideo and then mark the request as paid in **Pending Requests**.
 
 # Summary
 
-In summary, there are two main options for paying content producers on your video site: direct monetization and an internal wallet system. Each approach has its own pros and cons, so it's important to carefully consider your needs and priorities when deciding which one to use.
+Direct monetization is simpler for you but needs Stripe and technical skills from every creator, and you earn nothing from it. The internal wallet works with every gateway and lets you keep a share, but you handle the money and the payouts.
 
 ## Pros of Direct Monetization and Internal Wallet System
 
 |                                       | Direct Monetization | Internal Wallet System |
 |---------------------------------------|---------------------|------------------------|
-| Receive direct payment from users      | :white_check_mark:   |                        |
-| Straightforward payment process        | :white_check_mark:   |                        |
-| No need for API keys                   |                     | :white_check_mark:      |
-| Site owner can earn a percentage of each transaction |                     | :white_check_mark:      |
-| Producers can request a withdrawal of earnings |                     | :white_check_mark:      |
+| Creator receives the payment directly  | :white_check_mark:   |                        |
+| You do not handle creators' money      | :white_check_mark:   |                        |
+| Creators need no API keys              |                     | :white_check_mark:      |
+| Site owner can keep a percentage       |                     | :white_check_mark:      |
+| Creators can request a withdrawal      |                     | :white_check_mark:      |
+| Works with every gateway               |                     | :white_check_mark:      |
 
 ## Cons of Direct Monetization and Internal Wallet System
 
 |                                       | Direct Monetization | Internal Wallet System |
 |---------------------------------------|---------------------|------------------------|
-| Technical knowledge required           | :heavy_check_mark:                 |                        |
-| Unable to take a cut of earnings       | :heavy_check_mark:               |                        |
-| Need to deal with taxes and payment gateway fees |                     | :heavy_check_mark:      |
-| Manual payments required with non-PayPal gateway |                     | :heavy_check_mark:      |
-
-
-
-
+| Technical knowledge required from creators | :heavy_check_mark: |                        |
+| Only for PayPerView with Stripe        | :heavy_check_mark:   |                        |
+| No share for the site owner            | :heavy_check_mark:   |                        |
+| You deal with taxes and gateway fees   |                     | :heavy_check_mark:      |
+| Manual payouts (except PayPal Payouts) |                     | :heavy_check_mark:      |

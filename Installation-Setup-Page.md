@@ -25,7 +25,7 @@ After fixing something on the server, **reload the page**.
 
 ### Ubuntu help
 
-If something important is missing (for example a PHP extension or FFmpeg), the page shows **Ubuntu setup help and troubleshooting commands**. It lists the commands for Ubuntu 22.04, 24.04 and 26.04.
+If a required item is missing (for example a PHP extension), the page shows **Ubuntu setup help and troubleshooting commands**. It lists the commands for Ubuntu 22.04, 24.04 and 26.04.
 
 If you are not comfortable running server commands, ask the person or company that manages your server.
 
@@ -35,10 +35,10 @@ If you are not comfortable running server commands, ask the person or company th
 | --- | --- |
 | **Database host** | Usually `localhost` |
 | **Port** | Usually `3306` |
-| **Username** / **Database password** | Your MySQL or MariaDB login |
-| **Database name** | A **new** name, for example `avideo` |
+| **Username** / **Database password** | Your MySQL or MariaDB login. The page suggests `root`; replace it with your own database user. If you used the [Ubuntu install guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform), the user is `avideo` and the password is in `/root/avideo-install-credentials.txt`. |
+| **Database name** | A **new** or empty database, for example `avideo` |
 
-**Database setup**: leave **Create database and tables** unless your hosting company already created an empty database for you. In that case, choose **Create tables in an existing empty database**.
+**Database setup**: leave **Create database and tables**. It also works when the database already exists and is empty (for example, one created by your hosting company).
 
 Click **Test connection**. It only tests; it does not change anything.
 
@@ -48,7 +48,7 @@ Click **Test connection**. It only tests; it does not change anything.
 
 | Field | What to type |
 | --- | --- |
-| **Site URL** | The address people will use to open your site. It is filled in for you; check it. |
+| **Site URL** | The address people will use to open your site. It is filled in for you; check it. It should start with `https://`: set up HTTPS before installing, so you do not have to change the address later. |
 | **Site title** | Your site name |
 | **Site language** | The main language |
 | **Contact email** | Your email. It is used for the administrator account. |
@@ -81,8 +81,8 @@ The checklist does not test everything. Before opening your site to the public:
 | Problem | What to do |
 | --- | --- |
 | **Install AVideo** button is grey | An item in **Required for installation** needs attention. Fix it and reload the page. |
-| **Configuration write access** needs attention | The web server cannot write to the `videos` folder. Ask your server manager to fix the folder permission. |
-| **Composer dependencies** or **Frontend assets** needs attention | Files are missing. Someone with server access must run `composer install` and `npm install` in the AVideo folder. |
+| **Configuration write access** needs attention | The web server cannot write to the `videos` folder. On Ubuntu with Apache, someone with server access can run `sudo mkdir -p /var/www/html/AVideo/videos` and `sudo chown -R www-data:www-data /var/www/html/AVideo/videos` (adjust the path to your installation). |
+| **Composer dependencies** or **Frontend assets** needs attention | Files are missing. The `vendor` and `node_modules` folders come with the AVideo download, so the download is probably incomplete: download AVideo again with `git clone https://github.com/WWBN/AVideo.git`. |
 | **Test connection** fails | Check the database host, user and password. Confirm MySQL or MariaDB is running. |
 | The installation stopped with an error | Read the message: it says what to fix. Fix it and try again. Your data is not deleted. |
 | I lost the admin password | See [Reset a Password](Reset-a-Password). Do not reinstall. |

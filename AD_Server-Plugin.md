@@ -1,103 +1,137 @@
 # AD Server plugin
 
-AD Server creates advertising campaigns using videos in your AVideo library and supports VAST/VMAP delivery workflows.
+AD Server turns videos from your own library into video ads. You group ad videos in campaigns. The player then shows them before, during or after your videos, and before lives. The plugin is free.
 
-**Make sure you know all types of ads possible on the AVideo Platform, click [here](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-Advertising).**
+**See all types of ads possible on AVideo in the [advertising overview](AVideo-Platform-Advertising).**
 
 ## VMAP (Video Multiple Ad Playlist)
 
-VMAP stands for Video Multiple Ad Playlist, a format used to define how and when ads should be played during a video. It’s an XML-based format used to schedule ad breaks within a video, enabling complex advertising setups like regional targeting or audience-specific ads.
+A VMAP link tells a player **when** to show ads (for example at the start and at 50%). AD Server creates it for you.
 
 ## VAST (Video Ad Serving Template)
 
-VAST stands for Video Ad Serving Template, a standard for structuring ad tags that serve ads to video players. VAST includes metadata about an advertisement, such as the length, video format, and click-through URL. It ensures that ads are displayed correctly across different video players and devices.
+A VAST link tells a player **which** ad to play (the video file, its length, its click link and the tracking links). Each campaign has its own VAST link.
 
 ## Why These Standards Are Important
 
-VMAP defines when ad breaks occur; VAST describes the ad media/tracking returned for a break. Supporting the standards does not guarantee that every outside ad tag is compatible, so test the exact provider tag.
+Because VAST and VMAP are standards, you can copy the AD Server links into other players and apps that support them. Always test with the exact player you will use.
 
 ## Requirements
 
-1. **You must use HTTPS.**
-2. **Campaigns can only contain videos that you host. Embedded videos are not supported.**
+1. Ad videos must be videos uploaded to your site. Embedded videos (links to YouTube and similar) cannot be used as ads. MP4 works best.
+2. Only admins can create and manage campaigns.
 
 ## Limitations
 
-Campaigns can now play ads on both **VOD (Video on Demand)** and **live videos**. Previously, ads were limited to VOD videos only, but the latest version also supports preroll ads on livestreams, broadening the scope of ad delivery.
+- Ads are added to uploaded videos only (not to embedded videos, audio or other media types).
+- On lives (and LiveLinks), only a pre-roll ad is shown, when **Pre Roll Live Stream** is on.
+- If the **GoogleAds_IMA** plugin is also enabled, AD Server stops placing its own ads. GoogleAds_IMA then adds your active campaigns to its own list of ad tags.
 
 ## Global Campaigns and Campaigns per User
 
-All campaigns are site-wide. Currently, we do not support user-specific campaigns, so only admins can create and manage campaigns.
+All campaigns are site-wide. There are no per-user campaigns.
 
-![chrome-capture-2022-10-21](https://user-images.githubusercontent.com/18009293/203062569-635aa1fa-7162-41fa-b83a-8bf6f2cc544c.gif)
+![Advertising Manager](https://user-images.githubusercontent.com/18009293/203062569-635aa1fa-7162-41fa-b83a-8bf6f2cc544c.gif)
 
 ## Paid Users
 
-By default, ads will not be shown to users who have paid subscriptions (PPV or subscription models).
+AD Server follows the same rules as the other ad plugins: paying users (PayPerView buyers, Subscription members) and videos or channels marked **Do NOT Show Video Ads** do not get ads. See [Who does not see ads](AVideo-Platform-Advertising#who-does-not-see-ads).
 
 ## How to Use the Plugin
 
-To access the plugin configuration screen, click on the red **Advertising Manager** button at the top of the videos manager, or click on the Plugin button next to the **AD_Server** plugin in the plugin manager.
+Open the **Advertising Manager** in one of these ways:
 
-To have your ad videos play, you need to do two things:
+- **Admin Panel → Monetize → Site Advertisement with VAST Video ads**
+- The red **Advertising Manager** button at the top of **My videos**
+- **Admin Panel → Plugins**, find **AD_Server** and click **Advertising Manager**
+
+To have your ads play, you need to do two things:
+
 1. **Create a campaign.**
-2. **Add videos to your campaign** (MUST BE MP4 videos).
+2. **Add videos to your campaign.**
 
 ### Create a Campaign
 
-Fill out all the fields on the left side and click the Save button. You can now set a **Reward per Impression** for each campaign. This field allows automatic payment to the channel's wallet whenever an ad is played on their channel.
+On the left, fill in the form and click **Save**:
 
-- **Max Prints**: Once the ad reaches the number of views specified in this field, it will no longer compete in the display ads queue.
-- **Reward per Impression**: Set a monetary reward that will be paid to the channel owner each time an ad is displayed on their channel.
+- **Name**
+- **Starts on** / **End on**: the campaign plays only between these dates.
+- **Max Prints**: the maximum number of plays. When it is reached, the campaign stops.
+- **Status**: **Active** or **Inactive**.
+- **Reward**: an amount added to a wallet each time the ad is counted as played. It is paid to the owner of the ad video and needs the [YPTWallet](YPTWallet-Usage) plugin. Leave it at 0 for no reward.
+
+If the **AD_Server_Location** plugin is enabled, you can also choose countries, regions or cities here. See [AD_Server_Location](AD_Server_Location-Plugin).
+
+The **VMAP Link** field above the list shows your site's VMAP address (`https://your-site.com/plugin/AD_Server/VMAP.php`) for use in other players.
 
 ### Campaign List
 
-On the right side, you can see a list of campaigns with buttons to:
-- **Add Videos**: Select and add videos to the campaign.
-- **View Report**: Generate a detailed report showing where and when the ad was played.
-- **See Campaign Progress**: View a simple chart of the campaign’s performance.
-- **Edit Campaign**: Modify campaign settings.
-- **Delete Campaign**: Remove the campaign.
+Each campaign row (right side) has these buttons:
+
+| Button | What it does |
+| --- | --- |
+| **Add Video** | Add ad videos to the campaign |
+| CSV icon | Download the campaign report as a CSV file |
+| Chart icon | Show a performance chart (start, quartiles, complete, clicks) |
+| Link icon | Open the VAST link of this campaign |
+| Edit icon | Edit the campaign |
+| Trash icon | Delete the campaign |
+
+The **Prints Left** column shows how many plays remain.
 
 ### Add Videos
 
-In the first field, type the name of a video. A list will appear below—choose a video, fill in the other fields, and click the green **Add Video** button. The videos chosen here will randomly appear in your campaign.
+1. Click **Add Video** on the campaign.
+2. In **Video**, type part of a video title and choose it from the list.
+3. Optional: change the **Ad Title** and type a **Video Redirect URI** (the page that opens when a viewer clicks the ad).
+4. Click **Save Video**.
+
+To use a new file as an ad, click **Upload Video**. The video is sent to your encoder and added to the campaign when it is ready.
+
+When a campaign has several videos, one is chosen at random for each ad.
 
 ### Campaign interface example
 
-The following animation shows an earlier version of the campaign configuration interface. Labels may differ in the current version.
+The following animation shows an earlier version of the campaign screen. Labels may differ in the current version.
 
-![chrome-capture (4)](https://user-images.githubusercontent.com/18009293/99834850-94d8bc80-2b42-11eb-89b8-4780aaac5bf8.gif)
+![Campaign screen](https://user-images.githubusercontent.com/18009293/99834850-94d8bc80-2b42-11eb-89b8-4780aaac5bf8.gif)
 
 ## Plugin Parameters
 
+Go to **Admin Panel → Plugins**, find **AD_Server** and click **Edit parameters**.
+
 ### Video Positions
 
-- **start**: Display an ad at the beginning of the video or livestream.
-- **mid25Percent**: Display an ad when the video reaches 25% of its total length.
-- **mid50Percent**: Display an ad when the video reaches 50% of its total length.
-- **mid75Percent**: Display an ad when the video reaches 75% of its total length.
-- **end**: Display an ad at the end of the video.
+| Option | Label | Default |
+| --- | --- | --- |
+| `prerollLive` | Pre Roll Live Stream | on |
+| `start` | Show Pre-Roll ads | on |
+| `mid25Percent` | Show Mid-Roll ads at 25% | on |
+| `mid50Percent` | Show Mid-Roll ads at 50% | on |
+| `mid75Percent` | Show Mid-Roll ads at 75% | on |
+| `end` | Show Post-Roll ads | on |
 
 ### Frequency
 
-- **showAdsOnEachVideoView**: Defines how often ads appear. For example, if set to 2, ads will show every 2 videos; if set to 1, ads will show on every video.
-- **showAdsOnRandomPositions**: Choose random positions for ad display based on the selected positions. For example, if you want two random positions but do not want ads at the start, uncheck the `start` position.
+- **Show Ads on** (`showAdsOnEachVideoView`): **Every video** (default) or every 2nd to 9th video a viewer watches.
+- **Show Ads On Positions** (`showAdsOnRandomPositions`): how many of the checked positions are used for each video. The default is **2** random positions. Choose **All positions** to use every checked position. To keep an ad out of a position (for example the start), uncheck that position above.
 
 ### Other Settings
 
-- **skipoffset**: Percentage of the video watched before the skip button appears.
-- **showMarkers**: Show yellow markers on the video timeline where ads will appear.
+- **Skip Offset** (`skipoffset`): how much of the ad (in %) must play before the **Skip** button appears. Default 10%.
+- **Show Markers** (`showMarkers`): shows yellow marks on the progress bar where ads will play.
+- **Auto Add New Videos In Campaign** (`autoAddNewVideosInCampaignId`): every new video uploaded to the site is added to the chosen campaign.
+- `onlyRewardLoggedUsers`: rewards are counted only when the viewer is logged in. On by default.
 
 ## Ad Performance Reports
 
-Once you have set up your campaigns and started delivering ads, you can monitor ad performance using the **Video Ad Events Report**. This report provides insights into how ads are performing, including data on event types and campaigns. You can find the tutorial for the report here:
-[Video Ad Events Report Tutorial](https://github.com/WWBN/AVideo/wiki/Video-Ad-Events-Report).
+Click **Advertising Reports** on the AD_Server row in **Admin Panel → Plugins** to see ad events by video, user, event type and campaign. See the [Video Ad Events Report](Video-Ad-Events-Report).
 
 ## Common questions
 
-**Why is a campaign not playing?** Check status, dates, inventory, placement, viewer targeting, frequency limits, video access, and whether an ad blocker stopped the request.
-
-**Why does an external VAST tag fail?** Inspect the browser network/console for HTTPS, CORS, wrapper, timeout, media-format, and tracking errors.
-
-**Are report events equal to unique people?** No. Impressions/events and unique viewers are different measurements.
+| Problem | What to check |
+| --- | --- |
+| No ad plays | Is the campaign **Active**, between its start and end dates, with prints left, and with at least one video? Is the content an uploaded video (not embedded)? Is the GoogleAds_IMA plugin enabled (then it shows the ads)? Is the viewer a paying user, or using an ad blocker? With the default settings only 2 random positions get ads. |
+| Ads play on some videos only | Check **Show Ads on** (frequency) and the **Do NOT Show Video Ads** switches on the video and its channel. |
+| My VAST link does not work in another player | Open the link in a browser: it must show XML. Check the browser console of the other player for blocked requests. |
+| The report numbers differ from views | Ad events (start, complete, click...) are counted separately from video views. |

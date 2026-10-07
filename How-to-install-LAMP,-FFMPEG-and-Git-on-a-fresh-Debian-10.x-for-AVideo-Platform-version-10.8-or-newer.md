@@ -1,5 +1,7 @@
 # Debian 10 Installation — Archived
 
+> **Outdated page.** This page is kept only for reference and is not maintained. For a new installation, use [Install AVideo on Ubuntu 24.04 or 26.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform).
+
 This historical guide is no longer recommended for a new AVideo server. It referenced obsolete downloader and package workflows.
 
 The maintained installation path is [Ubuntu 24.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform). Experienced Debian administrators may adapt the requirements, but generic Ubuntu commands and paths should not be pasted into Debian without review.

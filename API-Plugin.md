@@ -1,9 +1,26 @@
 # API plugin documentation
 
-The API plugin has a complete guide covering authentication, endpoint formats, secrets and generated OpenAPI documentation:
+The API plugin lets other applications (mobile apps, your own website, scripts) read and change data on your AVideo site. It is free and included in AVideo, and it must be enabled for the mobile apps.
 
-- [AVideo API](AVideo-Platform-API)
+Full developer guide:
+
+- [AVideo API](AVideo-Platform-API) — endpoints, authentication, examples
 - [Third-party video uploads](Upload-videos-from-third-party-applications)
+
+## Settings
+
+Go to **Admin Panel → Plugins**, find **API**, and click **Edit parameters**.
+
+| Option | What it does |
+| --- | --- |
+| `APISecret` | The server-wide secret for trusted integrations. A random value is created automatically. Change it if it leaks. |
+| `documentationAllowedIPs` (**Documentation allowed IPs**) | IP addresses that may open the API documentation without signing in. Empty = administrators only. It does not give access to the API itself. |
+| `standAloneFFMPEG` | Address of an external FFmpeg server, if you use one (see [External FFmpeg server](External-FFMPEG-Server-Setup)). |
+
+Buttons on the plugin row:
+
+- **Info** opens the interactive API documentation (`https://your-domain.com/plugin/API/`).
+- **FFmpeg Process** and **Test Remote FFmpeg** are for the external FFmpeg server.
 
 API secrets must remain in trusted server-side applications; never put them in iframe URLs, public JavaScript, mobile packages or tickets.
 
@@ -11,6 +28,6 @@ API secrets must remain in trusted server-side applications; never put them in i
 
 | Plugin | Added value |
 | --- | --- |
-| [Mobile Manager](MobileManager-Plugin) | Supports compatible mobile and third-party clients |
-| [Notifications](Notifications-Plugin) | Sends webhooks when supported content events occur |
+| [Mobile Manager](MobileManager-Plugin) | Settings for the AVideo mobile app |
+| [Notifications](Notifications-Plugin) | Sends a webhook when a new video is published |
 | [Video HLS](VideoHLS-Plugin) | Adds adaptive video workflows for connected applications |

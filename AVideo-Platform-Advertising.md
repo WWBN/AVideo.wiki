@@ -1,25 +1,53 @@
-We have 4 types of Advertising
+AVideo has four kinds of ads. Each kind is a plugin that you turn on in **Admin Panel → Plugins**.
+
+| Kind of ad | Where it shows | Plugin |
+| --- | --- | --- |
+| Banners: AdSense (or similar) code, or your own images | Fixed places on the pages, such as the top of the page or beside the video | [ADs](ADs-plugin) (free) |
+| Overlay: ad code or your own HTML | Over the video while it plays | [AD_Overlay](AD_Overlay-Plugin) (free) |
+| Video ads from an ad network (VAST/VMAP tags) | Before, during or after videos, and before lives | [GoogleAds_IMA](GoogleAds_IMA---Videos-Ads-on-your-page) (paid add-on from the [AVideo plugin marketplace](https://streamphp.com/marketplace/)) |
+| Your own videos used as ads | Before, during or after videos, and before lives | [AD_Server](AD_Server-Plugin) (free) |
+
+Helper plugins:
+
+| Plugin | What it does |
+| --- | --- |
+| [AD_Server_Location](AD_Server_Location-Plugin) | Shows an AD_Server campaign only to viewers in the countries, regions or cities you choose. |
+| [AdBlockerDetector](AdBlockerDetector-Plugin) | Hides the site from viewers who use an ad blocker until they turn it off. |
+| [AdsForJesus](AdsForJesus-Plugin) | Plays free Christian video ads. You do not earn money from them. |
 
 # The AdSense or Similar
 
-That is the most common ads system, where you have an advertising company that provides you a script for you to place on the code.
-You can place the advertisement code on the Site configuration -> Script Code Tabs
-these ads will appear on the top and on the right side of your page. you can also fine-tune where those ads appear on the customizeAdvanced plugin
+An ad network such as Google AdSense gives you a piece of code for each ad unit. Paste that code in the [ADs plugin](ADs-plugin), one code per position.
+
+If the network gives you a script that must go inside the page `<head>`, paste it in **Admin Panel → Settings → Site Settings**, tab **Script Code**, field **Head Code**, and save.
 
 # ADs plugin
 
-With this plugin you will place ads code directly into the HTML (not into the head)
+Shows banners in fixed positions on your pages. Each position can use ad code or your own images. See [ADs plugin](ADs-plugin).
 
 # AD_Overlay Plugin
 
-this will use the same code as AdSense or Similar, you also can use static images. this will appear over your video while it is playing.
-you can see more details about it [here](https://github.com/WWBN/AVideo/wiki/AD_Overlay-Plugin)
+Shows ad code over the video while it plays. You can let creators use their own code. See [AD_Overlay plugin](AD_Overlay-Plugin).
 
 # Google IMA plugin
 
-That is a video ad, that can pre-roll, mid-roll or post-roll your videos, you can find more details [here](https://github.com/WWBN/AVideo/wiki/GoogleAds_IMA---Videos-Ads-on-your-page)
+Plays video ads from any VAST/VMAP ad server (not only Google) before, during or after your videos. See [GoogleAds_IMA](GoogleAds_IMA---Videos-Ads-on-your-page).
 
 # Ad Server Plugin
 
-With this plugin you can make your own videos work like Google AdSense for videos, your videos will be the advertisements, you can also share your VMAP/VAST link to display your video ads in other platforms
-check more details [here](https://github.com/WWBN/AVideo/wiki/AD_Server-Plugin)
+Turns videos from your own library into video ads, with campaigns, limits and reports. You can also share its VMAP/VAST link to show your ads in other players. See [AD_Server plugin](AD_Server-Plugin).
+
+GoogleAds_IMA and AD_Server can be enabled together: AD_Server then stops placing its own ads, and GoogleAds_IMA adds the active AD_Server campaigns to its list of ad tags.
+
+## Who does not see ads
+
+- Search engine bots.
+- Viewers who paid:
+  - a [PayPerView](PayPerView-Plugin) buyer, on the video they bought (PayPerView option `doNotShowAdsForPaidUsers`);
+  - a [Subscription](Subscription-Plugin) member, on the videos of their plan's user groups;
+  - any user with an active subscription plan, when `doNotShowAdsForPaidUsers` is on in the ADs or GoogleAds_IMA plugin.
+- Videos and channels where an admin turned on **Do NOT Show Video Ads on this video** or **Do NOT Show Video Ads on this channel** in the video edit form (needs the CustomizeAdvanced plugin).
+
+## See the ad results
+
+AD_Server and GoogleAds_IMA ad events (started, completed, skipped, clicked...) are shown in the [Video Ad Events Report](Video-Ad-Events-Report).

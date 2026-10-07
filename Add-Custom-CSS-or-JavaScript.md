@@ -1,27 +1,9 @@
 # Add Custom CSS or JavaScript
 
-[← Back to Main Index](https://github.com/WWBN/AVideo/wiki/Site-Design-and-Templates)
+This guide moved to [Site Design and Templates → Add a custom CSS or JavaScript](Site-Design-and-Templates#add-a-custom-css-or-javascript).
 
-You can inject custom JavaScript or CSS to further customize your AVideo site.
+In short: open the left menu → **Admin Panel → Settings → Site Settings** → tab **Script Code**, paste your code in **Head Code** (CSS inside `<style>` tags, JavaScript inside `<script>` tags) and click **Save**.
 
-## Method 1: Through Admin Panel
+Do not edit AVideo's own files: an update replaces them.
 
-Navigate to:  
-`Admin Panel → Customize Advanced → Script Code → Head Code`
-
-📸  
-![Head Code](https://user-images.githubusercontent.com/18009293/112020724-59a9c280-8b0f-11eb-8cdd-b4fddb9c337f.png)
-
-## Method 2: Through Plugins
-
-Some plugins allow code injection as well:
-
-📸  
-![Plugin Custom Code](https://user-images.githubusercontent.com/18009293/112020594-3c74f400-8b0f-11eb-913c-eea77ddc80e1.png)
-
-⚠️ **Do not modify core AVideo files directly.**
-
-Explore more:  
-👉 [Themes](https://github.com/WWBN/AVideo/wiki/Dark-&-Light-Themes)  
-👉 [Frontend Customization](https://github.com/WWBN/AVideo/wiki/Build-Your-Own-Frontend)  
-👉 [React Frontend Sample](https://github.com/WWBN/AVideo-React-Sample) — build a fully custom React + Tailwind + Vite frontend using the AVideo API
+See also: [Dark and Light Themes](Dark-&-Light-Themes) · [Build Your Own Frontend](Build-Your-Own-Frontend)

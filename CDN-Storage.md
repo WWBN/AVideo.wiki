@@ -1,76 +1,68 @@
 # AVideo CDN Storage
 
-CDN Storage moves supported video files from the AVideo server to managed remote storage and delivers them through the CDN. AVideo and its database remain on your server.
+CDN Storage moves your video files from your server's disk to AVideo's managed storage and plays them through the [AVideo CDN](CDN-Plugin). AVideo, the database and the images stay on your server.
 
-## When it is useful
+It is part of the free **CDN** plugin, but the storage and the CDN are paid services from StreamPHP that use prepaid credit (see [Add credit for CDN services](Add-Credits-for-CDN-Services)). Storage, replication and viewer traffic are billed separately; see the [current CDN price page](https://streamphp.com/marketplace/CDN/prices).
 
-| Need | How CDN Storage helps |
-| --- | --- |
-| The local video disk is filling | New or selected videos can be stored remotely |
-| The library must grow without repeated disk migrations | Capacity follows paid usage instead of one local disk size |
-| Viewers are in several regions | Stored media is delivered through the CDN |
-| Extra regional copies are required | Optional replication can be selected when creating the storage zone |
+## What it stores
 
-Storage, replication, and viewer delivery are separate usage items. Prices can change; check the [current CDN price page](https://streamphp.com/marketplace/CDN/prices) before estimating cost.
+- MP4, WebM, MP3, HLS (`.m3u8` and `.ts`), PDF and ZIP files of each video.
+- After a video is uploaded and every file is checked, the local copies are replaced by tiny placeholder files that AVideo needs (unless `storage_keep_original_files` is checked). Do not delete these placeholders.
+- When you delete a video in AVideo, its files are deleted from the storage too.
 
-## Configure it in the UI
+## Set it up
 
-1. In the [AVideo Marketplace](https://streamphp.com/marketplace/), open the CDN service for the correct site.
-2. Create the storage zone and select its main region.
-3. Select replication regions only after reviewing cost and recovery needs. A selected region may not be removable later.
-4. In AVideo, open **Admin → Plugins → CDN → parameters**.
-5. Enable `enable_storage` and enter the private storage values supplied by the service.
-6. Decide whether new videos move automatically and whether uploaders can choose storage.
-7. Save, then upload one short test video through the Encoder.
-8. Confirm remote status, playback, seeking, HLS qualities, subtitles, privacy, and deletion before moving production content.
+1. Set up the [CDN plugin](CDN-Plugin) first.
+2. In the CDN panel (**Plugins** → **CDN** row → **CDN** button), create the storage zone and choose its main region. Choose replication regions only after checking the cost: a region may not be removable later.
+3. Open **Plugins** → **CDN** → **Edit parameters**, tick **Show Advanced Options**, check `enable_storage`, and enter `storage_hostname`, `storage_username` and `storage_password` shown in the CDN panel.
+4. Save, then click **Test Storage** on the **CDN** row. It must say "The default configuration works" and show a link to a test file.
+5. Upload a short test video and wait until it is encoded. In **My videos**, its storage label changes from **Local** to **Moving** and then **Storage**.
+6. Play it while signed out, in every quality, and seek. Only then move other videos.
 
 ![Choose storage and replication in the CDN dashboard](https://user-images.githubusercontent.com/18009293/168800418-47781b06-f10e-4694-a255-233c098eed0f.gif)
 
 ![Enable storage in the AVideo CDN plugin](https://user-images.githubusercontent.com/18009293/168801186-7aa758c7-46f2-4702-8682-6631103fa8e8.png)
 
-| Parameter | Purpose |
+## Settings
+
+| Setting | What it does |
 | --- | --- |
-| `enable_storage` | Enables remote-storage handling |
-| `storage_autoupload_new_videos` | Moves supported new videos automatically |
-| `storage_users_can_choose_storage` | Shows the storage choice to permitted uploaders |
-| `storage_keep_original_files` | Retains supported original files according to the plugin workflow |
-| `storage_hostname`, `storage_username`, `storage_password` | Private storage connection values |
-| `storage_pullzone` | Optional custom delivery URL; multiple URLs use semicolons |
+| `enable_storage` | Turns CDN Storage on. |
+| `storage_autoupload_new_videos` | New videos move to the storage automatically after encoding. On by default. |
+| `storage_users_can_choose_storage` | Users who can upload see the **CDN Storage** button on their own videos. Administrators always see it. On by default. |
+| `storage_keep_original_files` | Keeps the local files after upload. Your disk does not get any free space. Off by default. |
+| `storage_hostname`, `storage_username`, `storage_password` (advanced) | Storage login from the CDN panel. Keep them private. |
+| **Storage Pullzone URL** (`storage_pullzone`, advanced) | Optional custom address for playing stored files. Several addresses can be separated with `;`. Empty uses `https://<storage_username>.cdn.ypt.me/`. |
 
-Keep every storage credential private.
+## Move existing videos
 
-## Move an existing video in the UI
+- One video: in **My videos**, click **CDN Storage** on the video. The window shows the files and a button **Upload N files to storage** (or **Download N files to disk** to bring them back). While a video is moving, the window shows its progress log.
+- Several videos: select them in **My videos** and use **Storage → Upload selected** (or **Download selected**).
 
-1. Open **Video Manager**.
-2. Find the video and select **CDN Storage**.
-3. Start the synchronization/move shown in the dialog.
-4. Wait until the status no longer says **Moving**.
-5. Test the video while signed out before removing any recovery copy.
+## Daily automatic move (Advanced (server access needed))
 
-## MP4 compared with HLS transfers
+The CDN plugin description recommends a daily job that uploads every video still on your disk and frees the space. Open a terminal on the server (SSH) and paste:
 
-| Format | Transfer characteristic |
+```bash
+( sudo crontab -u www-data -l 2>/dev/null | grep -v 'plugin/CDN/tools/moveMissingFiles.php'; echo "2 1 * * * php /var/www/html/AVideo/plugin/CDN/tools/moveMissingFiles.php" ) | sudo crontab -u www-data -
+sudo crontab -u www-data -l
+```
+
+This adds the job to the web server user's schedule (every day at 01:02) without touching your other jobs; the second command lists the schedule so you can check it. Use it only when CDN Storage is enabled.
+
+The job moves active, fans-only and scheduled videos. To also move unlisted videos, add ` 1` at the end of the command; ` 2` moves videos of every status, including inactive.
+
+## Replication is not a backup
+
+Replication keeps copies of the stored video files in other regions. It does not protect the database, `videos/configuration.php`, images or plugin settings, and a deleted video is deleted everywhere. Keep a separate, tested backup; see [Backup and CDN Storage replication](Best-Practices-for-Backup-and-CDN-Storage-Replication).
+
+## Common problems
+
+| Problem | What to check |
 | --- | --- |
-| MP4 | Usually one large file per quality |
-| HLS | A playlist plus many small segment files; transfer can take longer |
+| **Test Storage** fails | `storage_hostname`, `storage_username` and `storage_password`. Uploads use FTP (port 21), so the server must be allowed to connect out on that port. |
+| A video stays **Local** | `storage_autoupload_new_videos` is off, the move is still running, or no file is eligible. Open **CDN Storage** on the video to see its files and log. |
+| Plays for administrators but not for visitors | Test while signed out and check the failed request in the browser's developer tools (F12 → **Network**). Check the account balance. |
+| The disk did not get free space | `storage_keep_original_files` is checked, or some files were not uploaded yet (placeholders are created only after every file is confirmed). |
 
-Do not estimate a migration from one old speed test. Server load, file count, disk performance, and distance to the storage region all affect transfer time.
-
-## Replication is not a complete backup
-
-| Protection | Covers |
-| --- | --- |
-| CDN replication | Supported remote media availability in selected regions |
-| AVideo backup | Database, configuration, plugin settings, themes, and recovery history |
-
-Keep a separate tested backup. See [Backup and CDN Storage replication](Best-Practices-for-Backup-and-CDN-Storage-Replication).
-
-## Common questions
-
-**Why is the video still local?** Automatic upload may be disabled, the transfer may still be running, or the file/format may not be eligible.
-
-**Why does playback work for administrators but not visitors?** Test CDN hostname access, HTTPS, privacy rules, and the browser's failed request while signed out.
-
-**Can I use FTP to inspect the storage?** The service exposes the configured storage host, username, and password for supported access. Use a trusted computer and do not change files manually unless you understand the AVideo database state.
-
-**Can someone plan or perform the migration?** Managed storage setup and migration assistance are available through [professional support](mailto:developer@streamphp.com).
+Do not change files in the storage manually: AVideo would not know about the change. Setup and migration help is available through [professional support](mailto:developer@streamphp.com).

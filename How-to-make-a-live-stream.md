@@ -1,92 +1,75 @@
 # How to start a live stream
 
-AVideo supports live broadcasting from a web browser, a mobile device, or encoder software such as OBS. The best method depends on how much control the broadcaster needs.
+You can broadcast live on AVideo from streaming software such as OBS, from the browser webcam, or from a phone.
 
-## Compare the methods
+| Method | Best for | Needs |
+| --- | --- | --- |
+| OBS or other streaming software | Scenes, overlays, best quality and control | Live plugin and a [live server](Set-up-my-own-Stream-Server) |
+| Browser webcam | A quick broadcast without installing anything | Also the [WebRTC plugin](WebRTC-plugin) |
+| Phone | Broadcasting on the go | The [YPT Media app](YPT-Media-Mobile-app) |
 
-| Method | Best for | What the broadcaster does | Main limitation |
-| --- | --- | --- | --- |
-| Browser with WebRTC | A quick webcam or screen broadcast | Signs in and selects **Go Live** | Requires the WebRTC and Live services to be healthy |
-| YPT Media Live | Broadcasting from a phone or tablet | Signs in, selects the camera, and starts | Requires a compatible mobile device |
-| OBS or another encoder | Multiple sources, scenes, overlays, and detailed control | Copies the server URL and stream key into the encoder | Requires software setup |
+## Before the first broadcast (admin)
 
-## Before the first broadcast
+1. Set up the [Live plugin](Live-Plugin) and its live server. Use HTTPS on the site.
+2. Give the broadcaster permission: **Admin Panel → Contents → Users**, edit the user, enable **Can Stream Videos**.
 
-An administrator should:
+   ![Can Stream Videos option](https://user-images.githubusercontent.com/18009293/191079740-e5bc9289-64da-4f7b-8d17-3130e385ef82.png)
 
-1. Open **Admin → Plugins** and enable/configure **Live**.
-2. Enable **WebRTC** only if users will broadcast directly from a browser.
-3. Open **Admin → Users**, edit the broadcaster, and grant live-stream permission.
-4. Confirm the site uses HTTPS and that the live server status is healthy.
-5. Run a private test before announcing an event.
+3. Optional: to let every new account broadcast, enable **newUsersCanStream** in the **CustomizeUser** plugin (**Admin Panel → Plugins**, **CustomizeUser** row, **Edit parameters**).
 
-![image](https://user-images.githubusercontent.com/18009293/191079740-e5bc9289-64da-4f7b-8d17-3130e385ef82.png)
+   ![newUsersCanStream option](https://user-images.githubusercontent.com/18009293/191080083-29f9ca5e-8993-405a-9876-300d7fa476e0.png)
 
-To give new accounts live permission by default, review the relevant option in **CustomizeUser**. Grant it only when new users should be allowed to broadcast.
+4. Do a private test before announcing an event.
 
-![image](https://user-images.githubusercontent.com/18009293/191080083-29f9ca5e-8993-405a-9876-300d7fa476e0.png)
+## Broadcast with OBS
 
-## Broadcast from a browser
+1. Sign in and click the **LIVE** button in the top menu. This opens your live page.
+2. Fill in **Title**, **Description** and the other fields in **Stream Settings**, then click **Save Stream Settings**. Turn on **Make Stream Publicly Listed** if the live should appear in the site lists.
+3. In **RTMP Settings**, copy the **Server URL** and the **Stream name/key**. (If the WebRTC plugin is enabled, open the **Stream Software** tab first.)
+4. In OBS open **Settings → Stream**, choose **Service: Custom**, paste the Server URL into **Server** and the Stream name/key into **Stream Key**.
+5. Click **Start Streaming** in OBS. After a few seconds the live appears on your channel.
 
-1. Sign in with an account that has live permission.
-2. Open **Go Live**.
-3. Choose the webcam/browser option.
-4. Allow access to the camera and microphone.
-5. Check the preview, then start the broadcast.
+![RTMP settings on the live page](https://github.com/user-attachments/assets/5b03ea50-c904-429b-b4fc-a16c7c390607)
 
-The browser workflow requires the [WebRTC plugin](WebRTC-plugin). It avoids copying stream credentials, but the WebRTC-to-live service still uses server resources.
+Treat the stream key like a password. If it leaks, click **Reset Key** on the live page and paste the new key into OBS.
 
-![chrome-capture-2025-0-13 (3)](https://github.com/user-attachments/assets/0a49aaf5-8ebf-4f7b-8105-52b0dbeae9d6)
+### Good starting settings for OBS
 
-## Broadcast from YPT Media Live
-
-The older mobile streaming apps are deprecated. Use [YPT Media Live](YPT-Media-Mobile-app) on a compatible mobile device:
-
-1. Open the app and sign in to the AVideo site.
-2. Select the camera/live option.
-3. Check camera, microphone, orientation, and network connection.
-4. Start the live stream.
-
-A [white-label version](https://streamphp.com/marketplace/?tab=mobile) is available when the application must use your own name and branding.
-
-## Broadcast with OBS or another encoder
-
-1. In AVideo, open **Go Live** and choose the software/encoder option.
-2. Find **Devices Stream Info**.
-3. Copy the current **Server URL** and **Stream name/key**.
-4. Paste them into the streaming settings of OBS or the selected encoder.
-5. Start the encoder and confirm that AVideo receives the stream before sharing the watch page.
-
-![image](https://github.com/user-attachments/assets/5b03ea50-c904-429b-b4fc-a16c7c390607)
-
-Treat the stream key as a password. Do not put it in screenshots or support tickets. If account or live settings change, copy the current values from AVideo again.
-
-## Safe starting settings for OBS
-
-Start with a moderate profile and increase quality only after a complete test:
-
-| Setting | Starting value |
+| Setting | Value |
 | --- | --- |
-| Video | H.264 |
+| Video encoder | H.264 (x264 or hardware) |
 | Audio | AAC, 128 Kbps |
 | Resolution | 1280 × 720 |
 | Frame rate | 30 FPS |
-| Video bitrate | About 2,500 Kbps |
+| Video bitrate | about 2,500 Kbps |
 | Keyframe interval | 2 seconds |
-| Aspect ratio | 16:9 |
 
-Available upload speed, live-server capacity, transcoding, and viewer connections can require a lower bitrate. A higher number is not automatically better.
+Your upload speed must be clearly higher than the video bitrate. Raise quality only after a full test.
 
-## Common questions
+## Broadcast from the browser webcam
 
-**Why is Go Live missing?** Confirm that Live is enabled and that the signed-in user has live permission. Browser broadcasting also requires WebRTC.
+This needs the [WebRTC plugin](WebRTC-plugin).
 
-**Why does the camera or microphone not open?** Use HTTPS, allow browser permission, close other applications using the device, and test a supported browser.
+1. Sign in and click **Go Live** in the top menu, or open your live page (**LIVE** button) and choose the **Webcam** tab.
+2. Allow the browser to use the camera and microphone.
+3. Check the preview and start the broadcast.
 
-**Why does AVideo not receive the OBS stream?** Copy the current server URL and stream key again, then check the live-server status, firewall, protocol, and the first related log error.
+![Webcam broadcast](https://github.com/user-attachments/assets/0a49aaf5-8ebf-4f7b-8105-52b0dbeae9d6)
 
-**Why does the stream buffer?** Lower the video bitrate or resolution and test the broadcaster's upload speed as well as live-server capacity.
+The camera only works on HTTPS sites.
 
-**Why is there video but no sound?** Confirm that the encoder is sending an AAC audio track and that the correct microphone/source is not muted.
+## Broadcast from a phone
 
-**Should I publish the event before testing?** No. Test the complete broadcaster-to-viewer path, preferably with an unlisted/private event and a second device.
+Use the [YPT Media app](YPT-Media-Mobile-app): sign in to your site in the app, choose the live option and start. A [white-label version](https://streamphp.com/marketplace/?tab=mobile) with your own name and logo is available.
+
+## Common problems
+
+| Problem | What to check |
+| --- | --- |
+| The **LIVE** button is missing | The user needs **Can Stream Videos**. The Live option **Hide Top Live Settings Button** must be off. |
+| **Go Live** is missing | The WebRTC plugin must be enabled, with its option **Enable Quick Go Live** on. |
+| OBS cannot connect | Copy the Server URL and key again from the live page; check that the live server runs and port 1935 is open. See [Common NGINX RTMP errors](Common-NGINX-RTMP-Live-Server-Installation-Error-and-How-to-Resolve-It). |
+| OBS is connected but nothing plays | See [A live stream does not play](What-to-do-if-your-live-does-not-play). |
+| The camera or microphone does not open | Use HTTPS, allow the browser permission, close other apps using the camera. |
+| The video stops and buffers | Lower the OBS bitrate or resolution; test the broadcaster's upload speed. |
+| Video but no sound | The OBS audio source is muted or not selected; the audio must be AAC. |

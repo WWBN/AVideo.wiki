@@ -2,6 +2,8 @@
 
 A production AVideo site should use HTTPS with a valid certificate. Configure the redirect at the public web server or reverse proxy that receives the request. Before redirecting, make sure the HTTPS site works and `webSiteRootURL` in `videos/configuration.php` starts with the exact public `https://` URL.
 
+If you installed AVideo with the [Ubuntu guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) or with [Docker](Running-AVideo-with-Docker) and the Let's Encrypt certificate was created, the redirect is already in place: Certbot added it. You do not need this page. On a server installed with the Ubuntu guide, if the site still opens with `http://`, run `sudo certbot --apache --redirect -d your-domain.com` (replace `your-domain.com` with your domain).
+
 | Public entry point | Where to configure the redirect |
 | --- | --- |
 | Apache receives visitors directly | Apache port 80 virtual host |

@@ -1,6 +1,9 @@
 # Installing or updating an AVideo plugin
 
-Plugins add optional features such as subscriptions, pay-per-view, advertising, live events, mobile access, and remote storage. Availability and licensing vary; use the [Plugin Marketplace](https://streamphp.com/marketplace/) for current products.
+Plugins add optional features such as subscriptions, pay-per-view, advertising, live events, mobile access, and remote storage.
+
+- **Free plugins** are already included in AVideo. You only enable and configure them.
+- **Paid plugins** are add-ons from the [AVideo plugin marketplace](https://streamphp.com/marketplace/). You download a ZIP file and install it as described below.
 
 | Business goal | Plugins to explore |
 | --- | --- |
@@ -9,52 +12,73 @@ Plugins add optional features such as subscriptions, pay-per-view, advertising, 
 | Sell advertising | [Advertising options](AVideo-Platform-Advertising) |
 | Add live and interactive services | [Live](Live-Plugin), [Meet](Meet-Plugin), and [WebRTC](WebRTC-plugin) |
 
-Install plugins obtained from the official project or another source you trust: plugin code runs on your server and may access the database and files.
+Install plugins only from the official marketplace or another source you trust: plugin code runs on your server and can access the database and files.
+
+## Where plugins are managed
+
+Open **Admin Panel** > **Miscellaneous** > **Plugins** (or Main Menu > **Admin Menu** > **Plugins**). The **Installed Plugins** tab lists every plugin on your server; the **Plugins Store** tab shows what is available in the marketplace.
 
 ## Before installing
 
-1. Confirm that the plugin supports your current AVideo version and required PHP extensions.
-2. Read its documentation, price/license terms and dependencies.
-3. Back up the database and application files.
-4. Test on a staging site when the plugin affects login, payments, storage or video access.
-5. Keep the downloaded ZIP private when it contains licensed code.
-
-Commercial plugins are available from the [AVideo marketplace](https://streamphp.com/marketplace/). A purchase appearing in your account does not automatically install it on your server.
+1. Read the plugin's page in the [Plugin Documentation Index](Plugin-Documentation-Index) and check what it requires.
+2. Back up the database and the AVideo files.
+3. Test on a staging site first when the plugin affects login, payments, storage, or video access.
+4. Keep a paid plugin's ZIP private; do not share it.
 
 ## Download a purchased plugin
 
-After a successful purchase, open the plugin in your Marketplace account and use its **Download** button to save the ZIP file. Some commercial plugin files may be protected or encrypted to protect the source code; install the complete ZIP as supplied instead of trying to edit, rename, or combine its files.
+After the purchase, download the plugin ZIP from your account on the [marketplace](https://streamphp.com/marketplace/). Install the ZIP as supplied: do not rename it, unpack and re-pack it, or mix files from different versions. Keep a copy of the ZIP and of the purchase record in a private backup.
 
-Keep the original download and purchase record in a private backup. If a download button is missing, first confirm that you are signed in to the same Marketplace account used for the purchase.
+## Method 1: upload the ZIP in AVideo
 
-## Method 1: upload through AVideo
+1. Open **Plugins** and select **Upload a Plugin**.
+2. Select the plugin ZIP and wait until the upload finishes. AVideo extracts it into the `plugin/` folder.
+3. Find the new plugin in the list. If a red **Install tables** button appears under its name, select it.
+4. Turn on the switch next to the plugin name.
+5. Select **Edit parameters**, configure it, and select **Save changes**.
+6. Test the feature while signed out or in a private window.
 
-1. Sign in as an administrator and open **Plugins**.
-2. Use the plugin upload/install control and select the original ZIP.
-3. Wait for extraction to finish; do not refresh during the upload.
-4. Find the new plugin, activate it and open **Edit parameters**.
-5. Configure it, save, and test the feature while signed out or in a private window.
+What AVideo checks in the ZIP:
 
-The server needs ZIP support and temporary write access for this method. On Debian/Ubuntu, an operator may install the `unzip` package if it is missing:
+- It must contain one folder named like the plugin, with the main file inside: `PluginName/PluginName.php`.
+- Hidden files, scripts such as `.sh` or `.py`, and paths outside that folder are refused.
+- If a plugin with the same folder name already exists, **its folder is deleted and replaced** by the new one. Back up first.
+
+**Advanced (server access needed).** The upload works only when the web server user (`www-data`) can write to the `plugin` folder. If it cannot, the upload window shows **You need to make the plugin dir writable before upload** with the command to fix it. The [Ubuntu 24.x installation guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) already sets this up. To fix it yourself, open a terminal on the server (SSH) and run (replace the path if AVideo is in another folder):
 
 ```bash
-sudo apt update && sudo apt install -y unzip
+sudo chown -R www-data:www-data /var/www/html/AVideo/plugin
 ```
 
-Do not make the whole application permanently writable merely to upload a plugin.
+Never use `chmod 777`. The administrator can turn off plugin upload completely with `$global['disableAdvancedConfigurations']` in `videos/configuration.php`; then use Method 2.
 
-## Method 2: install the folder on the server
+## Method 2: copy the folder on the server (advanced, server access needed)
 
-Extract the ZIP in a temporary location, inspect its contents, and place the resulting plugin folder under AVideo's `plugin/` directory. A common installation path is `/var/www/html/AVideo/plugin/`, but use the real AVideo directory on your server. The main file normally has the same name as its folder, for example:
+Use this method when the upload is disabled or fails. Open a terminal on the server (SSH). Replace `PluginName.zip` with your file name and `/var/www/html/AVideo` with your AVideo folder if it is different.
+
+```bash
+cd /tmp
+unzip PluginName.zip -d plugin-new
+ls plugin-new
+```
+
+`ls` must show one folder named like the plugin (for example `VideoHLS`), containing a file with the same name plus `.php` (for example `VideoHLS/VideoHLS.php`). Then copy it and give it to the web server user:
+
+```bash
+sudo cp -r /tmp/plugin-new/PluginName /var/www/html/AVideo/plugin/
+sudo chown -R www-data:www-data /var/www/html/AVideo/plugin/PluginName
+```
+
+The result must look like this:
 
 ```text
 plugin/
-└── VideoResolutionSwitcher/
-    ├── VideoResolutionSwitcher.php
+└── VideoHLS/
+    ├── VideoHLS.php
     └── ...
 ```
 
-Preserve the ownership and permissions used by the rest of your AVideo source. Plugin source normally needs to be readable by the web server, not writable by every user. Exact owner/group values depend on how the site is deployed, so copy them from an existing working plugin rather than blindly applying recursive `chown` or `chmod` commands.
+Then continue with step 3 of Method 1 (**Install tables**, switch, **Edit parameters**). If `unzip` is missing, install it with `sudo apt install -y unzip`.
 
 ## Plugins that need other plugins
 
@@ -71,26 +95,24 @@ The same warning appears at the top of the plugin's settings window: **This plug
 
 Before disabling a plugin, check whether another plugin lists it under **Requires**.
 
-## Updating an existing plugin
+## Updating a plugin
 
-1. Back up its saved parameters and files.
-2. Disable it if its documentation requires this.
-3. Replace the complete plugin folder with the new complete release; do not mix selected old and new files.
-4. Preserve no local edits unless you deliberately maintain them and have reviewed the update diff.
-5. Reload the Plugin Manager, run any requested update, reactivate and test.
+- **Free plugins** are updated together with AVideo when you update it (`git pull`). See [Update AVideo](How-to-Update-your-AVideo-Platform).
+- **Paid plugins:** download the new ZIP and install it again with Method 1 or Method 2. Upload replaces the whole plugin folder; do not keep old and new files mixed.
 
-Do not delete a working plugin folder until the backup and replacement archive have been verified. Removing a folder does not necessarily remove its database data, and reinstalling files does not necessarily reset its saved parameters.
+After the new files are in place, the plugin list shows **Installed (@old version) Current Version (@new version), please update** under the plugin. Select the **Update** button below that text to run its database update, or select **Update All Plugins** at the top of the list to update every plugin that needs it. These buttons do not download files; they only apply the database changes of files you already installed.
+
+Saved settings stay after an update. Removing a plugin folder does not remove its database tables or saved settings.
 
 ## Common problems
 
-**The plugin does not appear:** verify the folder nesting and main filename. A frequent mistake is `plugin/Name/Name/Name.php` instead of `plugin/Name/Name.php`.
+| Problem | What to do |
+| --- | --- |
+| The upload finishes but the plugin does not appear in the list | The ZIP was refused or has the wrong layout. It must be `Name/Name.php`, not `Name/Name/Name.php`; download the original ZIP again. The exact reason is in the upload's answer, see [Check the AJAX Response](Check-Ajax-answer) |
+| **You need to make the plugin dir writable** | Fix the folder owner as shown in Method 1, then reload the page |
+| **Make sure you have the unzip app on your server** | Run `sudo apt install -y unzip` on the server |
+| No on/off switch next to the plugin | Select **Install tables** first. Some plugins are always on and have no switch (CustomizeUser, CustomizeAdvanced, Layout, PlayerSkins, Permissions, Scheduler, UserNotifications) |
+| The site breaks after enabling a plugin | Turn the plugin off again, then read the AVideo log (Main Menu > **Admin Menu** > **Log file**); see [How to Find Errors](How-to-find-errors-on-AVideo-Platform) |
+| Old settings remain after reinstalling the files | Settings are stored in the database, not in the files. See [Resetting a plugin](How-to-Reset-an-AVideo-Plugin) |
 
-**Upload says permission denied:** check the exact upload/temp/plugin path reported by the log and compare its owner and permissions with a working installation. Avoid `chmod 777`.
-
-**The page becomes blank after activation:** disable the plugin, inspect `videos/avideo.log`, and confirm version and PHP dependencies.
-
-**Old settings remain after reinstalling files:** plugin configuration is stored separately. See [Resetting a plugin](How-to-Reset-an-AVideo-Plugin), and back up before resetting it.
-
-**A paid plugin asks for activation:** confirm the marketplace account, license/domain rules and server access required by that plugin. Never send license keys in a public ticket.
-
-When asking for help, include the plugin name/version, AVideo version, installation method and the first relevant log error. Do not attach licensed ZIP files or secrets.
+When asking for help, include the plugin name and version, the AVideo version, the installation method, and the first relevant log error. Do not attach paid plugin ZIP files or secrets.

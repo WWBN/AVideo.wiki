@@ -1,5 +1,7 @@
 # Ubuntu 22.x Installation — Superseded Guide
 
+> **Outdated page.** This page is kept only for reference and is not maintained. For a new installation, use [Install AVideo on Ubuntu 24.04 or 26.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform).
+
 The former page used a single large command that mixed the main site, Encoder, live-server compilation, unrelated utilities, obsolete `youtube-dl`, and broad writable permissions. Do not use that command for a new installation.
 
 Use the maintained [Ubuntu 24.04 installation guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform). If you already operate AVideo on Ubuntu 22.x, use [Update AVideo Safely](How-to-Update-your-AVideo-Platform); do not rerun an installation guide over the live site.
@@ -39,7 +41,7 @@ The retired commands used generic domains and a custom NGINX layout. Copying the
 
 ## Common questions
 
-**Is Ubuntu 22.x itself the only problem?** No. This page was superseded mainly because its single command mixed several independently managed services and obsolete/insecure practices. Check the support status of both the operating system and your installed application stack.
+**Can AVideo still run on Ubuntu 22.04?** Yes: its PHP 8.1 meets the AVideo minimum (PHP 8.1 or later), and the setup page shows Ubuntu 22.04 commands. This page was retired because its single command mixed several services and unsafe practices. For a new server, use 24.04 or 26.04 with the current guide.
 
 **Can I copy only the old command's package list?** Do not assume it matches a current release. Start with the current requirements and add only the components your deployment uses.
 

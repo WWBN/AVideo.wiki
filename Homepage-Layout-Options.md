@@ -2,7 +2,7 @@
 
 [← Back to Site Design and Templates](Site-Design-and-Templates)
 
-AVideo supports built-in homepage layouts and a separate React frontend. The built-in layouts run inside the main AVideo installation and are selected through plugins. The React option is a standalone application that uses the AVideo API; it is not another first-page plugin.
+AVideo supports built-in homepage layouts and a separate React frontend. The built-in layouts run inside the main AVideo installation and are chosen in **Admin Panel → Design → First Page Style**. The React option is a standalone application that uses the AVideo API; it is not another first-page plugin.
 
 ## Available Layouts
 
@@ -53,37 +53,39 @@ The [AVideo React Sample](https://github.com/WWBN/AVideo-React-Sample) is a mode
 
 <img alt="image" src="https://github.com/user-attachments/assets/f193e4a1-6387-46a8-9a5c-7030684e83b3" />
 
-> React is deployed separately from the PHP application. You configure it with the URL of your AVideo instance and customize or host it as its own frontend. It does not appear as a selectable layout in the AVideo Plugin Manager.
+> React is deployed separately from the PHP application. You configure it with the URL of your AVideo instance and customize or host it as its own frontend. It does not appear in **First Page Style**.
 
 ## Which Option Should I Use?
 
-| Option | Best for | How it is enabled |
-| --- | --- | --- |
-| Gallery | General video portals and configurable content sections | Enable and configure **Gallery** |
-| Netflix (Flix) | Subscription catalogs and cinematic browsing | Enable and configure **YouPHPFlix2** |
-| Channel-focused | Creator- or organization-led portals | Enable **FirstPageChannelList** |
-| Player first page | Sending viewers directly into a featured viewing experience | Disable plugins that replace the first page and use the default player-oriented page |
-| React frontend | A fully custom interface, independent deployment, or modern frontend development | Deploy **AVideo React Sample** separately and connect it to the AVideo API |
+| Option | Best for | Switch in **First Page Style** | Plugin |
+| --- | --- | --- | --- |
+| Gallery | General video portals with configurable sections | **Gallery** | Gallery (free) |
+| Netflix (Flix) | Movie and series catalogs | **Netflix** | YouPHPFlix2 (free) |
+| Channel-focused | Sites where viewers pick a creator first | **Channel** | FirstPageChannelList (free) |
+| Player first page | Sending viewers straight to a video | **Default** | none |
+| React frontend | A fully custom interface, deployed separately | — | Deploy **AVideo React Sample** and connect it to the AVideo API |
 
 ## How to Change a Built-in Layout
 
-1. Open the AVideo **Plugin Manager**.
-2. Enable the first-page plugin you want to use: **Gallery**, **YouPHPFlix2**, or **FirstPageChannelList**.
-3. Disable other plugins that claim the first page. Only one should control the homepage.
-4. Open the selected plugin's parameters and configure its sections and appearance.
-5. Clear the first-page cache, then test the homepage while signed out and on a mobile screen.
-
-Depending on the AVideo version, related design settings may also appear under **Admin Panel → Customize Advanced → Design → First Page Style**.
-
-📸 Example of the design settings:
+1. Open the left menu → **Admin Panel → Design → First Page Style**.
+2. Turn on **Default**, **Netflix**, **Channel** or **Gallery**.
+   AVideo turns on the matching plugin and turns off the other layout plugins for you.
+3. To fine-tune the layout, open the left menu → **Plugins**, find the plugin (**Gallery** or **YouPHPFlix2**) and click **Edit parameters**.
+4. Clear the cache (left menu → **Clear Cache Directory**), then check the home page signed out and on a phone.
 
 ![AVideo first-page design settings](https://github.com/user-attachments/assets/31806aca-96f4-43a7-ad70-b708f77ba89d)
 
+Good to know:
+
+- **First Page Style** also changes the theme: **Netflix** makes the dark Netflix theme the default; **Default**, **Channel** and **Gallery** make the light Default theme the default. You can change the theme afterwards in **Admin Panel → Design → Themes** ([Dark and Light Themes](Dark-&-Light-Themes)).
+- If you turn plugins on by hand in **Plugins**, keep only one layout plugin on. When YouPHPFlix2 is on, it wins over Gallery and FirstPageChannelList.
+
 ## Related Documentation
 
-- [Build Your Own Frontend](Build-Your-Own-Frontend)
-- [AVideo Platform API](AVideo-Platform-API)
 - [Gallery Plugin](Gallery-Plugin)
 - [Configure a Netflix Clone Page](Configure-a-Netflix-Clone-Page)
+- [FirstPageChannelList Plugin](FirstPageChannelList-Plugin)
 - [Dark and Light Themes](Dark-&-Light-Themes)
-- [Add Custom CSS or JavaScript](Add-Custom-CSS-or-JavaScript)
+- [Add a custom CSS or JavaScript](Site-Design-and-Templates#add-a-custom-css-or-javascript)
+- [Build Your Own Frontend](Build-Your-Own-Frontend)
+- [AVideo Platform API](AVideo-Platform-API)

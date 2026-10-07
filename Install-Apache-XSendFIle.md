@@ -1,6 +1,8 @@
 # Installing Apache XSendFile for protected local media
 
-Apache XSendFile lets PHP authorize a request and then ask Apache to send the file efficiently. It is useful with **SecureVideosDirectory** and local files; it is not mandatory for every AVideo deployment and does not configure Nginx, CDN or object storage.
+Apache XSendFile lets PHP authorize a request and then ask Apache to send the file efficiently. It is useful with **SecureVideosDirectory** (a paid add-on from the [AVideo plugin marketplace](https://streamphp.com/marketplace/)) and local files; it is not mandatory for every AVideo deployment and does not configure Nginx, CDN or object storage.
+
+If you installed AVideo with the [Ubuntu guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) or with [Docker](Running-AVideo-with-Docker), XSendFile is already installed and enabled for the whole AVideo folder. You only need this page if you moved the `videos` folder to another disk, or for another kind of installation.
 
 ## Before changing Apache
 
@@ -11,23 +13,23 @@ Apache XSendFile lets PHP authorize a request and then ask Apache to send the fi
 
 ## Configure the trusted media path
 
-In the applicable HTTPS virtual host, enable XSendFile and allow only the real directory containing media. The block you will add looks like this, with your real path in both places:
+In the applicable virtual host (HTTP and HTTPS), enable XSendFile for the whole AVideo folder. This is the same setting used by the Ubuntu guide and the Docker image. Do not limit it to `videos`: AVideo also sends test files from the `view` and `plugin` folders, and the test then returns an empty page. The block looks like this, with your real AVideo path in all places:
 
 ```apache
-<Directory /var/www/html/AVideo/videos>
-    Options -Indexes
+<Directory /var/www/html/AVideo>
+    Options -Indexes +FollowSymLinks
     AllowOverride All
     Require all granted
-    XSendFile on
-    XSendFilePath /var/www/html/AVideo/videos
+    XSendFile On
+    XSendFilePath /var/www/html/AVideo
 </Directory>
 ```
 
-If `videos/` is a link to `/mnt/avideo-data/videos`, authorize the real target path. Do not set `XSendFilePath` to the whole application or filesystem, and do not enable directory listing.
+If `videos/` is a link to another disk, for example `/mnt/avideo-data/videos`, add a second line with the real target path: `XSendFilePath /mnt/avideo-data/videos`. Never set `XSendFilePath` to `/` or to the whole filesystem, and do not enable directory listing.
 
 ## Install and configure
 
-Install and enable the module:
+**Advanced (server access needed).** Install and enable the module:
 
 ```bash
 sudo apt update
@@ -35,46 +37,49 @@ sudo apt install -y libapache2-mod-xsendfile
 sudo a2enmod xsendfile
 ```
 
-Back up the active HTTPS virtual-host file and open it. Replace the example filename with the one used by your site:
+Check whether your Apache site already has the XSendFile lines:
 
 ```bash
-sudo cp /etc/apache2/sites-available/video.example.com.conf /etc/apache2/sites-available/video.example.com.conf.before-xsendfile
-sudo nano /etc/apache2/sites-available/video.example.com.conf
+sudo grep -Ri xsendfile /etc/apache2/sites-enabled/
 ```
 
-Add the `<Directory>` block shown above, using the real media path in both places. Then validate and reload Apache:
+If you see `XSendFile On` and `XSendFilePath` with your AVideo folder, go to the test. Otherwise back up your site file and open it (on a server installed with the Ubuntu guide the files are `/etc/apache2/sites-available/avideo.conf` and `avideo-le-ssl.conf`; replace the name with yours):
 
 ```bash
-sudo apachectl configtest && sudo systemctl reload apache2
-sudo apachectl -M | grep -i xsendfile
+sudo cp /etc/apache2/sites-available/avideo.conf ~/avideo.conf.before-xsendfile
+sudo nano /etc/apache2/sites-available/avideo.conf
 ```
 
-If validation fails, Apache is not reloaded. Correct the reported file and line, or restore the backup made before editing.
+Add the `<Directory>` block shown above inside each `<VirtualHost>` of your site (HTTP and HTTPS), then validate and reload Apache:
 
-## Enable and test protection
+```bash
+sudo apache2ctl configtest && sudo systemctl reload apache2
+sudo apache2ctl -M | grep -i xsendfile
+```
 
-Configure [SecureVideosDirectory](SecureVideosDirectory-Plugin), then test:
+The last command must print `xsendfile_module (shared)`. If `configtest` fails, Apache is not reloaded: correct the reported file and line, or restore the backup.
 
-1. a public video through the normal AVideo player;
-2. a protected video as an authorized user;
-3. the same video while signed out;
-4. seeking/range requests and downloads according to your policy;
-5. a file on the moved disk, if applicable.
+**Important:** as soon as the module is loaded, AVideo's `.htaccess` sends video files (`.mp4`, `.webm`, `.m3u8`, `.mp3`, `.ogg` under `videos/`) through PHP and XSendFile. If the module is enabled but the `XSendFile On` / `XSendFilePath` lines are missing, those videos return empty answers and stop playing.
 
-A direct test URL returning a blank page is not a reliable module test. Use browser Network details and Apache/AVideo logs to check status, headers and authorization behavior.
+## Test it
+
+1. Open `https://your-domain.com/videos/test.mp4` (replace `your-domain.com` with your site address). You must see a small test page, not an empty page.
+2. Open **Admin Panel → Health Check**. It must say **XSendFIle is enabled**.
+3. Play a normal video while signed out, and seek forward in it.
+
+If you use [SecureVideosDirectory](SecureVideosDirectory-Plugin), its row in **Plugins** also has a test button, and the test URL `https://your-domain.com/view/xsendfile.php?file=X-Sendfile.mp4` must show `"test": "VideosDirectory"`. Then test a protected video as an authorized user and again while signed out.
 
 ![Successful XSendFile video response](https://user-images.githubusercontent.com/18009293/151664214-4af4077d-fcfd-4e7b-84fb-0408b06a841a.png)
 
-If you use SecureVideosDirectory, test protected playback from the plugin controls as well.
-
 ![Testing XSendFile with SecureVideosDirectory](https://user-images.githubusercontent.com/18009293/151663867-34917f19-2b5b-4571-937e-12e03d8ab3d9.gif)
+
+To move the `videos` folder to another disk and protect the files, see also [Moving and protecting local video files](Moving-videos-directory-and-securing-files-from-direct-access-to-the-video-source-file).
 
 ## Common problems
 
-**403:** check the real path, Apache directory access, service-account read permission and plugin authorization.
-
-**Header is ignored:** confirm the module is loaded with `apachectl -M | grep xsendfile` and that the directive is in the active virtual host.
-
-**Works until the disk moves:** update the trusted real path and verify the disk mounts before Apache starts.
-
-**Using Nginx:** these directives do nothing; configure the supported internal-redirect method for that server instead.
+| Problem | What to do |
+| --- | --- |
+| The test page or the videos are empty | `XSendFile On` / `XSendFilePath` are missing or point only to `videos/`. Use the whole AVideo folder as shown above, then reload Apache. |
+| 403 error | Check the path in `XSendFilePath`, that `www-data` can read the files, and the plugin's permission rules. |
+| It stopped working after moving the `videos` folder | Add the real path of the new disk as another `XSendFilePath` line and check that the disk is mounted before Apache starts. |
+| You use NGINX as the web server | These Apache directives do nothing there. The Ubuntu guide and the Docker image use Apache. |

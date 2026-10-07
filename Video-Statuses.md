@@ -1,33 +1,36 @@
 # AVideo Video Statuses
 
-Below are the possible video statuses in AVideo and their descriptions:
+Every video has a status, stored as one letter. You see it as an icon in **My videos**, and you can filter the list by status with the **All Statuses** menu.
 
-- **a - Active**: The video is active and visible to all.
-  
-- **k - Active And Encoding**: The video is active and currently being encoded.
-  
-- **i - Inactive**: The video is inactive and not visible to the public. The uploader can change this status.
-  
-- **h - Scheduled Release Date**: The video is scheduled to be released on a specific date.
+| Letter | Status | What it means |
+| --- | --- | --- |
+| **a** | Active | Published and visible to users. |
+| **k** | Active and Encoding | Published, but still being processed/encoded (for example, more resolutions are still being created). |
+| **i** | Inactive | Hidden and not available to users. |
+| **h** | Scheduled Release Date | Will be published automatically at a future date/time. |
+| **e** | Encoding | Being encoded; not available yet. |
+| **x** | Encoding Error | The encoding failed; the video is not available. |
+| **d** | Downloading | Being downloaded from an external source (for example, an import from a URL). |
+| **t** | Transferring | Being transferred between servers or storage locations. |
+| **u** | Unlisted | Not listed anywhere on the site, but anyone with the direct link can watch it. |
+| **s** | Unlisted but Searchable | Not listed, but can be found with the site search. |
+| **r** | Recording | A live stream is being recorded into this video (used by the [SendRecordedToEncoder plugin](SendRecordedToEncoder-Plugin)). |
+| **f** | FansOnly | Only fans/subscribers can watch it (used by the [FansSubscriptions plugin](FansSubscriptions-Plugin)). |
+| **b** | Broken Missing files | The site cannot find the video files. See [Broken/Missing Files status](Understanding-the-Broken-Missing-Files-Status). |
+| **p** | Unpublished | Waiting for approval; not visible to users. |
+| **c** | Draft | Not published yet. |
 
-- **e - Encoding**: The video is currently in the process of encoding.
+## Who can change a status
 
-- **x - Encoding Error**: An error occurred during the video's encoding process.
+- The video owner can switch a video between **Draft**, **Active**, **Inactive**, **Unlisted** and **Unlisted but Searchable**. In **My videos**, click the status icon on the video row (each click moves to the next status), or tick several videos and use the **Status** button at the top of the list.
+- Only administrators and users with the **Videos Moderator** or **Videos Admin** permission ([Permissions plugin](Permissions-Plugin)) can set **Unpublished** or publish an unpublished video.
+- All other statuses (Encoding, Transferring, Broken Missing files, and so on) are set automatically by the system.
 
-- **d - Downloading**: The video is currently being downloaded.
+## Statuses set automatically
 
-- **t - Tranfering**: The video is in the process of being transferred.
+- **Status of new videos:** **Admin Panel → Plugins → CustomizeAdvanced → Edit parameters → Default video status**.
+- **Video moderation:** if **Video moderation** (`enableVideoModeration`) is enabled in the same plugin, every new video becomes **Unpublished** until an administrator or moderator activates it.
+- New embedded links, articles, PDF, ZIP and gallery items start as **Draft**, unless you choose another status when saving them.
+- If a release date in the future is set, the video gets **Scheduled Release Date**.
 
-- **u - Unlisted**: The video is unlisted and therefore not publicly visible, but it can be accessed through a direct link.
-
-- **s - Unlisted But Searchable**: The video is unlisted but is still searchable.
-
-- **r - Recording**: The video is currently being recorded.
-
-- **f - Fans Only**: The video is visible only to specific fans or followers.
-
-- **b - Broken/Missing Files**: There are broken or missing files associated with this video.
-
-- **p - Unpublished**: The video is not published. Only an admin can change this status.
-
-Use the letters associated with each status to apply them as needed.
+See also: [Video privacy options](<Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup>).

@@ -1,66 +1,85 @@
-## Overview
+# External FFmpeg server
 
-The **External FFMPEG Server** feature allows you to offload video processing tasks (e.g., rebroadcasting and restreaming) to a separate server. This reduces the CPU load on your main server, ensuring better performance and scalability for your AVideo platform.
+An external FFmpeg server runs some long FFmpeg jobs for your AVideo site on another machine, so your main server keeps its CPU for the website and the viewers. It does **not** replace the [Encoder](Private-Encoder), which converts uploaded videos.
 
-The external server handles the configured processing work, leaving more CPU available on the main server for the website and video delivery.
+Jobs that use it:
 
-### Important Note
-Currently, **only one external FFMPEG server** is supported. You can configure a single external server to handle all FFMPEG tasks.
+- [Rebroadcaster](Rebroadcaster-Plugin) broadcasts (paid plugin);
+- [VideoPlaylistScheduler](VideoPlaylistScheduler-plugin) playlist streams (paid plugin);
+- Live restreams, when you also fill the **Live** plugin option `restreamStandAloneFFMPEG`.
 
----
+Only **one** external FFmpeg server can be set.
 
-## Key Benefits
+## How it works
 
-1. **Improved Performance**
-   Offloading FFMPEG tasks prevents your main server from being overwhelmed, ensuring smooth operations for other critical services.
+1. Your site sends each FFmpeg job to `https://ffmpeg.your-domain.com/plugin/API/standAlone/ffmpeg.json.php`, encrypted and signed with the **API** plugin's secret.
+2. The external server asks your site to check the secret and decrypt the job, then runs FFmpeg.
 
-2. **Scalability**
-   Handle increased traffic by offloading video processing to a dedicated server.
+So both servers must reach each other over HTTPS, and both clocks must be correct: a job request is valid for only 30 seconds. The external server needs no database.
 
-3. **Cost Efficiency**
-   Use a dedicated, cost-effective server for FFMPEG instead of upgrading your main server to handle additional load.
+## Set up the external server
 
----
+**Advanced (server access needed).** You need a new Ubuntu 24.04 or 26.04 server and a name such as `ffmpeg.your-domain.com` pointing to it (ports 80 and 443 open). In the blocks below, replace `ffmpeg.your-domain.com` with that name and `your-domain.com` with your AVideo site.
 
-## Configuration Guide
+1. Install Apache, PHP, FFmpeg and the AVideo code. Open a terminal on the external server (SSH) and paste:
 
-Follow these steps to configure the external FFMPEG server:
+   ```bash
+   sudo apt update
+   sudo apt install -y apache2 git ffmpeg php libapache2-mod-php php-cli php-mysql php-curl \
+     php-gd php-intl php-mbstring php-xml php-zip certbot python3-certbot-apache
+   sudo git clone https://github.com/WWBN/AVideo.git /var/www/html/AVideo
+   sudo mkdir -p /var/www/html/AVideo/videos
+   sudo chown -R www-data:www-data /var/www/html/AVideo/videos
+   ```
 
-### 1. **Set Up the External Server**
-   - Install AVideo on a separate server. Follow the standard installation process outlined in the [AVideo documentation](https://github.com/WWBN/AVideo?tab=readme-ov-file#installation-guide-for-avideo-on-ubuntu).
-   - After installation, navigate to the `videos` directory on the new server.
+   Do **not** run the AVideo installer (`/install/`) on this server.
 
-### 2. **Create the Standalone Configuration File**
-   - Inside the `videos` directory, create a new file named `standalone.configuration.php`.
-   - Add the following content to the file, replacing `https://mysite.com/` with the URL of your main AVideo site:
-     ```php
-     <?php
-     $global['webSiteRootURL'] = 'https://mysite.com/';
-     ```
+2. Tell the server which AVideo site it works for. Replace `https://your-domain.com/` with your site address (keep the final `/`):
 
-### 3. **Generate the Configuration File**
-   - Open your browser and visit the following URL, replacing `mysite.com` with the URL of your main site:
-     ```
-     https://mysite.com/plugin/API/standAlone/ffmpeg.json.php
-     ```
-   - The first time you access this URL, it will automatically generate the `configuration.php` file on the external server.
+   ```bash
+   printf '%s\n' '<?php' "\$global['webSiteRootURL'] = 'https://your-domain.com/';" | sudo -u www-data tee /var/www/html/AVideo/videos/standalone.configuration.php
+   ```
 
-### 4. **Configure the Main Site**
-   - Log in to your main AVideo site and navigate to the **API Plugin** settings.
-   - Locate the `standAloneFFMPEG` parameter.
-   - Add the URL of the external server’s FFMPEG endpoint, for example:
-     ```
-     https://myexternalserver.com/plugin/API/standAlone/ffmpeg.json.php
-     ```
+3. Create the website and its HTTPS certificate:
 
-### 5. **Test the Configuration**
-   - Initiate a rebroadcast or restream from your main site.
-   - Monitor the external server to ensure it is handling the FFMPEG processing tasks correctly.
+   ```bash
+   sudo a2enmod rewrite headers expires
+   sudo tee /etc/apache2/sites-available/avideo-ffmpeg.conf >/dev/null <<'APACHE'
+   <VirtualHost *:80>
+       ServerName ffmpeg.your-domain.com
+       DocumentRoot /var/www/html/AVideo
+       <Directory /var/www/html/AVideo>
+           Options -Indexes +FollowSymLinks
+           AllowOverride All
+           Require all granted
+       </Directory>
+   </VirtualHost>
+   APACHE
+   sudo a2ensite avideo-ffmpeg.conf
+   sudo apache2ctl configtest
+   sudo systemctl restart apache2
+   sudo certbot --apache -d ffmpeg.your-domain.com
+   ```
 
----
+   Use HTTPS: every request carries your API secret.
 
-## How It Works
+4. Open `https://ffmpeg.your-domain.com/plugin/API/standAlone/ffmpeg.json.php` once in your browser. This creates `/var/www/html/AVideo/videos/configuration.php` on the external server. It shows an error such as `streamerURL not defined` (first time) or `Invalid API Key` (later); that is normal, because the page only accepts jobs from your site.
 
-1. **Main Server:** Handles all website operations, ensuring a smooth user experience.
-2. **External Server:** Processes video streams and encoding tasks delegated by the main server.
-3. **API Communication:** Securely connects the main and external servers, ensuring tasks are performed as expected.
+## Connect your site
+
+1. On your main site, open **Admin Panel → Plugins**, make sure the **API** plugin is enabled, and click **Edit parameters** on its row.
+2. In `standAloneFFMPEG`, enter `https://ffmpeg.your-domain.com/plugin/API/standAlone/ffmpeg.json.php` and save.
+3. For live restreams, also enter the same address in the **Live** plugin option `restreamStandAloneFFMPEG`.
+4. Test the connection: signed in as administrator, open `https://your-domain.com/plugin/API/check.ffmpeg.json.php`. It must show `Remote FFmpeg responded successfully in ... seconds.`
+
+To stop using the external server, empty `standAloneFFMPEG` (and `restreamStandAloneFFMPEG`). The jobs then run on the main server again.
+
+## Problems
+
+| What you see | What to do |
+| --- | --- |
+| The test page shows `false` | `standAloneFFMPEG` is empty, or the **API** plugin is disabled. |
+| The test page shows `null` or nothing | Your site cannot reach the external server. Open its address in a browser and check HTTPS. |
+| `Invalid API Key` in the test | The external server cannot reach your site, or `standalone.configuration.php` has the wrong site address. If you change that address, delete `videos/configuration.php` on the external server and repeat step 4. |
+| `Invalid or missing code` in the test | Check that the clocks of both servers are correct (`timedatectl`). |
+| Jobs start but nothing happens | Check `/var/www/html/AVideo/videos/avideo.log` and `videos/ffmpegLogs/` on the external server. The external server only accepts commands that start with `ffmpeg`, `/usr/bin/ffmpeg` or `/bin/ffmpeg`. |

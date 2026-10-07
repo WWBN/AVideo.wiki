@@ -1,40 +1,51 @@
 # MonetizeUsers plugin
 
-MonetizeUsers transfers a configured reward from the site owner's AVideo wallet to a video owner when an eligible view is processed. It uses AVideo statistics and records rewarded events to avoid paying the same event again.
+MonetizeUsers pays your creators for the views of their videos. For each qualifying view, a fixed amount moves from the site owner's wallet to the wallet of the video owner. Creators can then [withdraw](YPTWallet-Usage#withdrawl-funds) it. The plugin is free.
+
+You can also open these settings in **Admin Panel → Monetize → Pay User per Video View**.
 
 ## Requirements
 
-| Component | Purpose |
+| Needed | Why |
 | --- | --- |
-| [YPTWallet](YPTWallet-Usage) | Holds/transfers the site and creator balances |
-| [VideosStatistics](VideosStatistics-Plugin) | Supplies eligible playback records |
-| [Scheduler](Scheduler-Plugin) | Processes supported pending reward work |
-| Site-owner wallet balance | Funds creator rewards |
+| [YPTWallet](YPTWallet-Usage) | Holds the site owner's money and the creators' earnings |
+| [VideosStatistics](VideosStatistics-Plugin) | Records how long each viewer watched |
+| [Scheduler](Scheduler-Plugin) with its cron job | Pays the rewards every minute |
+| Balance in the site owner's wallet | Rewards are paid from it |
 
-## Configure it in the UI
+The Scheduler cron job must run every minute. To check or install it, see the [Scheduler plugin](Scheduler-Plugin) page.
 
-1. Configure and test YPTWallet, VideosStatistics, and Scheduler first.
-2. Open **Admin → Plugins → MonetizeUsers → parameters**.
-3. Set `rewardPerView` in the site's wallet currency.
-4. Set the minimum watched percentage required for a reward.
-5. Keep rewards limited to logged-in viewers when anonymous traffic should not qualify.
-6. Save and test with three accounts: site owner, video owner, and viewer.
+The "site owner" is the user ID set in the YPTWallet option `manualWithdrawFundsTransferToUserId` (default `1`). Add balance to that user in the wallet menu, **Manage Wallets**.
 
-| Setting | Effect |
+## Configure it
+
+1. Enable **YPTWallet**, **VideosStatistics** and **Scheduler**, and check that the Scheduler cron job runs.
+2. Go to **Admin Panel → Plugins**, enable **MonetizeUsers**, click **Install tables**, then **Edit parameters**.
+3. Set **Reward Value** (`rewardPerView`): the amount paid per view, in the wallet currency (default `0.1`).
+4. Set **Minimum watch video percentage** (`rewardMinimumViewPercentage`) to more than 0%, for example 30%. **With 0% (the default), no reward is ever paid.**
+5. Keep **Reward only logged users** (`rewardOnlyLoggedUsersView`) on to count only logged-in viewers. This avoids paying for bots.
+6. Click **Save changes**.
+7. Test with three accounts: the site owner (with balance), a creator and a viewer. Watch a creator's video with the viewer account past the minimum percentage, wait two minutes, then check the creator's wallet **History**.
+
+| Option | What it does |
 | --- | --- |
-| `rewardPerView` | Amount transferred for one eligible event |
-| `rewardMinimumViewPercentage` | Minimum portion watched before eligibility |
-| `rewardOnlyLoggedUsersView` | Excludes anonymous viewers when enabled |
-| `revenueCalculatorFooterText` | Adds explanatory text to the creator-facing calculator/report |
+| `rewardPerView` | Amount paid for each qualifying view |
+| `rewardMinimumViewPercentage` | Part of the video the viewer must watch (0% = rewards are off) |
+| `rewardOnlyLoggedUsersView` | Count only views from logged-in users |
+| `revenueCalculatorFooterText` | Extra text shown at the bottom of the Revenue Calculator |
 
-The view must not belong to the video's owner and must satisfy the configured rules. Reward records are stored separately from the raw video statistics.
+A view qualifies when the viewer watched at least the minimum percentage and is not the video owner. Each view is paid only once.
+
+## Where to see the rewards
+
+- Each creator sees the rewards in their wallet **History** page, with a report by date.
+- The **Revenue Calculator** link in the plugin description shows estimated earnings for a number of daily views.
 
 ## Common questions
 
-**Why was a creator not rewarded?** Check site wallet balance, viewer login, owner/viewer identity, watched percentage, Scheduler, statistics, and prior reward log.
-
-**Why is the displayed view count different from rewarded views?** A public view count and a monetization-eligible statistics event use different rules.
-
-**Can I delete old statistics?** Define retention only after confirming rewarded events are preserved in the reward log and reports/backups meet your accounting needs.
-
-**Should this be the only payout record?** No. Reconcile AVideo wallet history with actual withdrawal/payment records and the site's published creator terms.
+| Problem | What to check |
+| --- | --- |
+| Nobody is rewarded | Is **Minimum watch video percentage** above 0%? Is VideosStatistics enabled? Is the Scheduler cron job running? |
+| Some views are not rewarded | The viewer was not logged in, watched less than the minimum, or is the video owner. |
+| Rewards stopped | The site owner's wallet has no balance left. Views processed while the balance was empty are not paid later. |
+| The public view count is higher than the rewarded views | The view counter and the rewards use different rules. See [how video views are counted](How-Video-Count-Works). |

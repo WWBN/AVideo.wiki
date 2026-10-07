@@ -1,62 +1,54 @@
 # What is it
 
-With this plugin, you can create plans for your users to be dynamically included in groups for a specific time.
+The Subscription plugin sells plans that put a user into one or more **user groups** for a period of time (for example 30 days). Videos that belong to those user groups can then be watched only by members of the groups.
 
-For example: On your site, you can create a group of users called "Private" and add the videos that you want to be private in this group. So, only users who are associated with this group can view the videos.
+Example: create a user group called "Premium", put your premium videos in that group, and create a plan "Premium monthly" linked to the group. When a user pays, they join "Premium" until the plan expires. You never add or remove users by hand.
 
-So you do not have to manually add and remove users to these groups we created this plugin.
+When the period ends, the plan renews if the user's wallet has enough balance (recurring gateway payments add that balance automatically).
 
-With the Subscription plugin, you can create plans, add a value to it and inform how long users who join it will continue.
-
-One detail is that when the time expires the user may pay again for the subscription to renew.
+Subscription is a paid add-on, available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/). If you are not sure how to install plugins, read [How to install a new plugin](How-To-Install-a-new-Plugin).
 
 # How to configure it
 
-The steps for building your subscription are as follows:
-
-1. In the left menu click on plugins
-2. Enable the following plugins
- - Subscription (Commercial)
- - YPTWallet (Free)
- - PayPalYPT (Free)
-3. Enable your PayPal API
- - Go to Paypal developer Website here https://developer.paypal.com/developer/applications (you must have Paypal account, of course)
- - Click on Create App on the right side of the page
- - Choose the name of your app and click Create App
- - Now you can see and manage everything including client ID and secret.
-4. Make sure that the "enablePlugin_YPTWalletPayPal" parameter is enabled inside your YPTWallet
-5. Make sure you have user groups created
-
-Configure PayPal IPN
-
-1. Enable your IPN https://yoursite.com/plugin/PayPalYPT/ipn.php
-
-https://developer.paypal.com/api/nvp-soap/ipn/IPNSetup/
-
-> You can buy our commercial plugins here https://www.streamphp.com/plugins/
->
-> If you are not sure how to install plugins, please read this https://github.com/WWBN/AVideo/wiki/How-To-Install-a-new-Plugin
+1. Set up the [YPTWallet plugin](YPTWallet-Usage) and at least one payment gateway, with its webhook:
+   - [PayPalYPT](PayPalYPT-Plugin), [StripeYPT](StripeYPT-Plugin), [AuthorizeNet](AuthorizeNet-Plugin) or [RazorPayYPT](RazorPayYPT-Plugin);
+   - and turn on the matching `enablePlugin_YPTWallet...` option in YPTWallet (for example `enablePlugin_YPTWalletPayPal`).
+2. Create your user groups in **Admin Panel → Contents → Users Groups**, and put the paid videos in those groups. See [Create non-public videos and deal with user groups](Create-non-public-videos-and-deal-with-user-groups).
+3. Go to **Admin Panel → Plugins**, enable **Subscription** and click **Install tables**.
+4. Install the Scheduler cron job (see [below](#how-to-add-a-crontab-on-ubuntu)). It renews the plans.
+5. Create your plans (next section).
 
 # Create your first plan.
 
-Click the "Edit" button in the "Subscription" and you will find 2 tabs, the first tab lists all your subscriptions, in the second tab is where you will create your plans.
+Go to **Admin Panel → Monetize → Create Subscription Plans**, or click **Edit** on the Subscription row in **Admin Panel → Plugins**. There are two tabs: **Subscriptions** lists who subscribed, **Plans** is where you create plans.
 
-Fill in the information and select the groups that you want this plan to include the user.
+Fill in:
 
-After creating the groups they will be available for use.
+- **Name** and **Description**
+- **Plan Price**
+- **How many trial days** (0 for no trial)
+- **How many days** the plan lasts before it renews
+- **Status**
+- **Mark as Most Popular** (optional badge on the plans page)
+- The **user groups** the subscriber will join
+
+Save. The **Reports** button on the Subscription row shows your subscription numbers.
 
 # Subscribing
 
-You have a few options to reach the subscription page
+Users reach the plans page (`/plugin/Subscription/showPlans.php`) in these ways:
 
-1. One subscription button will be displayed on the top bar (You can customize the button label on the plugin parameter)
-2. If a user does not have access to a video (he is not on the video group), the user will be directed to the subscription page.
+1. A subscribe button in the top bar (`displayTopBarSubscribeButton`) and in the left menu (`displayLeftMenuSubscribeButton`). The button text is `textSubscribe`.
+2. A user who opens a video they are not allowed to watch is sent to the plans page.
 
-On the subscription page, the user will see a list of available plans.
+On the plans page the user chooses a plan and pays:
 
-The amount used to pay the plans will be off the balance of the user's wallet if the available balance is not enough to pay the subscription you will be redirected to the PayPal page to complete the difference.
+- With `recurrentPaymentsOnly` on (default), only recurring payment buttons are shown (for example **Subscribe With PayPal**). The gateway charges the user every period and AVideo renews the plan.
+- With `recurrentPaymentsOnly` off, the user can also add funds once; the plan is then paid from the wallet balance.
 
-The deduced value will be transferred to the user with the ID specified in the plugin parameters
+The plan price goes from the user's wallet to the site owner's wallet (the user ID in the YPTWallet option `manualWithdrawFundsTransferToUserId`).
+
+Other options: `expiresAtTheEndOfTheDay` (access lasts until the end of the last day, on by default), `allowFreePlayWithAds`, `thanksForSubscribe`, and `notifyUsersOnTrial` (e-mail sent when a trial starts).
 
 # Screenshots with a single plan
 
@@ -77,58 +69,33 @@ The deduced value will be transferred to the user with the ID specified in the p
 
 # How to Add a Crontab on Ubuntu
 
-Cron is a time-based job scheduler in Unix-like operating systems, including Ubuntu. It allows you to run scripts or commands at scheduled times. Here’s a brief guide on how to add a cron job on an Ubuntu system.
+**Advanced (server access needed).**
 
-## 1. Open Terminal
+Plans are renewed by the [Scheduler plugin](Scheduler-Plugin), which must run every minute. Every minute it charges the wallet of each user whose plan just expired and extends the plan.
 
-First, open your SSH terminal.
-
-## 2. Access Crontab
-
-To access the crontab for the current user, enter the following command:
+1. Make sure the **Scheduler** plugin is enabled in **Admin Panel → Plugins**.
+2. Open a terminal on the server (SSH) and paste this command. It adds the Scheduler job to the crontab of the web server user (`www-data`) without touching your other cron jobs. If AVideo is not in `/var/www/html/AVideo`, replace that path with yours.
 
 ```bash
-crontab -e
+( sudo crontab -u www-data -l 2>/dev/null | grep -v 'plugin/Scheduler/run.php'; echo "* * * * * php /var/www/html/AVideo/plugin/Scheduler/run.php" ) | sudo crontab -u www-data -
 ```
 
-If this is the first time you're using `crontab`, it might ask you to select an editor. Choose your preferred editor (for beginners, `nano` is recommended) by typing the corresponding number and pressing Enter.
-
-#### 3. Add Your Cron Job
-
-Once the editor opens, you can add your cron job to the bottom of the file. In your case, you want to run a PHP script every minute. Here’s the line you’ll add:
+3. Check it with:
 
 ```bash
-* * * * * php /var/www/html/AVideo/plugin/Subscription/crontab.php 65d4abca20bbd
+sudo crontab -u www-data -l
 ```
 
-This cron job breakdown is as follows:
-- `* * * * *`: The schedule when the cron job runs. Each asterisk represents a unit of time. From left to right, these units are minute, hour, day of the month, month, and day of the week. By using `*` in all positions, you're specifying to run the command every minute of every day.
-- `php`: The command to run. In this case, you're specifying to use PHP to run a script.
-- `/var/www/html/AVideo/plugin/Subscription/crontab.php`: The path to the PHP script you want to run.
-- `65d4abca20bbd`: this is the authKey (security reasons)
+You should see the line ending with `plugin/Scheduler/run.php`.
 
-![image](https://github.com/WWBN/AVideo/assets/18009293/e394a2dd-7909-487d-8055-65214e973509)
-
-## 4. Save and Exit
-
-Save the file and exit the editor. If you’re using `nano`, you can do this by pressing `Ctrl + O`, then `Enter`, and `Ctrl + X` to exit.
-
-## 5. Verify the Cron Job
-
-To ensure your cron job is added correctly, you can list all cron jobs for the current user with:
-
-```bash
-crontab -l
-```
-
-This command displays all cron jobs scheduled under your user. You should see the line you just added.
+Older versions of this page asked you to add a separate line for `plugin/Subscription/crontab.php` with an authKey. That line is no longer needed when the Scheduler job is installed.
 
 ## Common questions
 
-**Why did paid access not activate?** Check gateway transaction, subscription/plan status, user group assignment, account, start/end date, and callback/log errors.
+**Why did paid access not activate?** Check the gateway webhook (see the gateway's page), the user's wallet **History**, the subscription in the **Subscriptions** tab, and that the plan is linked to the video's user group.
 
-**Why did expired access remain active?** Confirm Scheduler/cron runs, plan expiration logic, user-group cleanup, and the current time zone.
+**Why was the plan not renewed?** Check that the Scheduler cron job runs and that the user's wallet had enough balance when the plan expired.
 
-**Can I change a plan used by existing subscribers?** Review gateway and AVideo behavior for existing agreements before changing price, duration, or group access.
+**Why did expired access remain active?** With `expiresAtTheEndOfTheDay` on, access lasts until the end of the last day. Also check the server time zone.
 
-
+**Can I change a plan used by existing subscribers?** Changing the price does not change payments the gateway already scheduled. Test on a new plan first.

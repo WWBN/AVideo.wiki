@@ -1,129 +1,112 @@
 # Updating AVideo: Streamer and Encoder
 
-The normal and recommended way to update an AVideo installation is with Git. If the Streamer and Encoder were installed as Git checkouts and have no conflicting local changes, updating the application files should be as simple as running `git pull` in each installation directory.
-
-Updating the files is only the first part of an AVideo update. Afterward, always check for database migrations and plugin updates as described below.
+AVideo is updated with Git. The main site (the **Streamer**) and the **Encoder** are separate Git folders: update each one with `git pull`, then apply the database and plugin updates that AVideo shows you.
 
 ## How do I know when an update is available?
 
-**The latest AVideo updates are on the [master branch](https://github.com/WWBN/AVideo/tree/master).** We do not regularly publish separate GitHub releases, so do not wait for a release announcement before updating.
+Sign in as administrator, open the main menu (☰) and, under **Admin Menu**, click **Update version**. The page shows:
 
-Sign in as an administrator and open **AVideo menu -> Update version**. AVideo checks two things:
+| Part of the page | What it tells you |
+| --- | --- |
+| **Code update status** | Compares the code on your server with the latest code on GitHub (branch `master`). **Your code is outdated** means there are newer changes to download with `git pull`. GitHub is checked at most once per hour. |
+| **Latest release** | The latest published release, and whether your code is older or newer than it. |
+| **AVideo version (database)** | Your database version. If database updates are waiting, it lists them with an **Update Now** button. |
 
-1. **Does your site's database need an update?** After you download newer application files, AVideo checks whether they include database updates your site has not applied yet. If so, it shows the pending updates and an **Update Now** button. It can also show an **Update required** notice while you browse the site as an administrator.
-2. **Is a newer version number available?** When there are no pending database updates, AVideo compares your site's version number with the version reported by AVideo's online update service. If a newer version is reported, the page tells you to update your files and links to this guide. This check may take up to 24 hours to reflect a new version.
+When database updates are waiting, administrators also see an **Update required** message while browsing the site.
 
-**The message "Your system is up to date" does not guarantee that you have every latest improvement from master.** The page checks version numbers and pending database updates, not every change published on GitHub. Fixes and improvements can be added to master without changing the version number. The online check also depends on your server being able to reach the update service.
-
-You can see recent changes in the [AVideo update history](https://github.com/WWBN/AVideo/commits/master/). To bring an installation that follows master up to date, use `git pull` as described below, even if the site's version number has not changed.
+The newest changes are always on the [master branch](https://github.com/WWBN/AVideo/commits/master/).
 
 ## Should I run `git pull` every week?
 
-**Checking once a week is a reasonable routine.** This is a suggested maintenance interval, not a fixed AVideo release schedule. Review the available changes and choose a suitable maintenance window to apply them.
-
-Running `git pull` during weekly maintenance is a reasonable way to stay current with master. It downloads and applies the available file updates. If there is nothing new to apply, it normally reports `Already up to date.`
-
-When updates are available, follow the steps in this guide: back up first, pull the Streamer and Encoder updates, apply any pending database and plugin updates, and test the site. Avoid an unattended weekly `git pull` as your entire update process, since the remaining steps may require administrator action.
+Checking once a week is a good routine. Do not automate `git pull` alone: after it, the database and plugin steps below may need you.
 
 ## Before updating
 
-Back up the database, `videos/configuration.php`, custom or paid plugins, and any other local customizations. Keep a copy of the backup outside the live server. This is especially important because the conflict-resolution procedure below intentionally discards modifications to tracked source files.
+Make a backup of the database, `videos/configuration.php` and any paid or custom plugins, and copy it off the server. See [Back up and restore AVideo](How-to-make-a-backup).
 
 ## Update the Streamer and Encoder
 
-The update process is the same for both applications: enter the Git checkout and run `git pull`. They are separate checkouts, so run it once in the Streamer directory and once in the Encoder directory:
+**Advanced (server access needed).** Open a terminal on the server (SSH) and paste:
 
 ```bash
 cd /var/www/html/AVideo
-git pull
+sudo -u "$(stat -c %U .)" git pull
+```
 
+This downloads the new files. `sudo -u "$(stat -c %U .)"` runs Git as the owner of the folder, so you do not get "Permission denied" or "detected dubious ownership" errors. If there is nothing new, Git answers `Already up to date.`
+
+If your own Encoder is installed (often in `/var/www/html/AVideo/Encoder`), update it too:
+
+```bash
 cd /var/www/html/AVideo/Encoder
-git pull
+sudo -u "$(stat -c %U .)" git pull
 ```
 
-The paths may be different on your server. You can confirm the Streamer directory from `systemRootPath` in `videos/configuration.php`. Some installations use `/var/www/html/AVideo-Encoder` for the Encoder or host it on another server; run the same `git pull` in its actual directory.
+Replace the paths if your installation is somewhere else. The Streamer path is the value of `systemRootPath` in `videos/configuration.php`. Updating the Streamer does not update the Encoder.
 
-Updating the Streamer does not automatically update a separately installed Encoder. Keep both components current and test a short encoding job after the update.
-
-## Troubleshooting
-
-### Resolving Update Conflicts
-
-If `git pull` reports that local changes would be overwritten, reset the affected checkout to the current remote version:
-
-```bash
-sudo git fetch --all
-sudo git reset --hard origin/master
-```
-
-Run these commands from the Streamer or Encoder directory where the error occurred. `git fetch --all` retrieves the current remote commits, and `git reset --hard origin/master` makes every tracked file match the remote `master` branch, permanently discarding all local modifications to those files. After the reset, `git status` should be clean and a new `git pull` should report that the checkout is up to date.
-
-This reset does not remove untracked files. They normally do not prevent a pull, but you can identify them with `git status` and remove obsolete files deliberately if necessary.
-
-### Resolving Specific Git Conflict: WebRTC2RTMP Permission Issue
-
-The WebRTC executable may block an update when it is running or when its contents or permissions were modified locally. The relevant part of the error looks like this:
-
-```text
-error: Your local changes to the following files would be overwritten by merge:
-        plugin/WebRTC/WebRTC2RTMP
-Please commit your changes or stash them before you merge.
-Aborting
-```
-
-Stop the process, reset the Streamer checkout, restore the executable permission, and start it again:
-
-```bash
-cd /var/www/html/AVideo/plugin/WebRTC
-pkill WebRTC2RTMP
-sudo git fetch --all
-sudo git reset --hard origin/master
-chmod +x WebRTC2RTMP
-./WebRTC2RTMP
-```
-
-The Git commands work from this subdirectory but reset the entire Streamer checkout, not only `WebRTC2RTMP`. The commands intentionally discard every tracked local modification. `chmod +x` restores the executable permission, and the last command starts `WebRTC2RTMP` again so that its operation can be verified.
-
-
-## Why downloading the GitHub ZIP and copying files is not a good update method
-
-A GitHub ZIP is a source snapshot, not an update mechanism. Copying its contents over a running installation can cause several problems:
-
-- The ZIP does not contain the `.git` history and metadata required to track the installed version and future changes.
-- Copying files over an existing Git checkout does not update Git's index. A later `git pull` may see the copied files as local modifications and refuse to continue.
-- Files deleted or renamed upstream can remain on the server, leaving obsolete code mixed with the new version.
-- An interrupted or incomplete transfer can mix files from different releases.
-- Copying can overwrite local configuration, customizations, paid plugins, ownership, or executable permissions.
-- Git can show exactly what changed and apply repository deletions and renames; a manual file copy cannot do that reliably.
-
-For those reasons, do not download `master.zip` and overwrite the live Streamer or Encoder as a routine update. Use `git pull` in the existing checkout. A ZIP should be reserved for exceptional recovery or installation cases where Git cannot be used, with a complete backup and a deliberate clean deployment rather than copying it over the live directory.
+Using Docker? See [Running AVideo with Docker](Running-AVideo-with-Docker#updating).
 
 ## Update the database
 
-After pulling the Streamer files, sign in as an administrator and open **AVideo menu -> Update version**. Install every new database update offered by AVideo, in the order shown. The code and database schema must remain compatible.
+1. Open **Update version** again.
+2. If updates are listed, click **Update Now**. Repeat until none is left: each click applies the next version, in order.
+3. If you have your own Encoder, sign in to it as administrator, open its **Update** tab and apply any update listed there.
 
-Do not assume that `git pull` applies database migrations. Do not edit the stored database version or manually run old SQL files merely to make an error disappear; doing so can skip a required migration or apply one twice.
+`git pull` never updates the database by itself. Do not change the version number in the database by hand to hide an error: that skips a required update.
 
 ## Update plugins and install new tables
 
-**Free plugins included with AVideo are updated together with the Streamer when you run `git pull`.** You do not need to download those plugins separately.
+Free plugins are part of AVideo and were already updated by `git pull`.
 
-**Premium plugins must be updated manually.** Download the latest version of each premium plugin you use from the [AVideo Marketplace](https://streamphp.com/marketplace/) and follow its installation/update instructions. Running `git pull` does not update premium plugin files.
+Paid plugins are **not** updated by `git pull`. Download their latest version from the [AVideo marketplace](https://streamphp.com/marketplace/) and install it over the old one (see [Install a plugin](How-To-Install-a-new-Plugin)).
 
-After every Streamer update, open the Plugins Manager and:
+Then open **Plugins** and:
 
-1. Check whether newer versions of your premium plugins are available.
-2. Manually install the latest compatible premium plugin files when needed.
-3. Look for **Install tables**, **Plugin tables**, **Update**, or other database-migration controls and run the updates that are offered.
-4. Check plugins that are installed but disabled as well; they may still require updated files or tables before they are enabled again.
-5. Clear the AVideo cache and test every business-critical plugin.
+1. Click **Update** on every plugin that says "please update", or click **Update All Plugins**.
+2. Click **Install tables** wherever it appears.
+3. Check disabled plugins too.
 
-Do not reset a plugin merely because an update is available. Resetting can remove its configuration or data. See [Install a Plugin](How-To-Install-a-new-Plugin) and [Reset a Plugin](How-to-Reset-an-AVideo-Plugin) for the supported procedures.
+Do not reset a plugin just because it has an update: a reset can delete its settings. See [Reset a plugin](How-to-Reset-an-AVideo-Plugin).
 
 ## Verify the update
 
-Before ending the maintenance window, test administrator and normal-user login, playback, one short upload and encoding job, live streaming if used, scheduled tasks, and any payment, storage, notification, or other critical plugins. Check the application and Encoder logs during the tests.
+Sign in as administrator and as a normal user, play a video, upload a short video, make a short live test if you use live, and test payments or other important plugins. Look for errors in `videos/avideo.log` (see [How to find errors](How-to-find-errors-on-AVideo-Platform)).
 
-The update is complete only when the Streamer files, Encoder files, database schema, and installed plugins are all current and compatible.
+## If the update fails
 
-See [Back Up and Restore AVideo](How-to-make-a-backup) and [How to Find Errors](How-to-find-errors-on-AVideo-Platform).
+| What you see | What to do |
+| --- | --- |
+| `git pull` says "Permission denied" or "detected dubious ownership" | Run it as the owner of the folder, as shown above. |
+| `git pull` says "Your local changes to the following files would be overwritten" | Someone edited AVideo's own files on the server. See [Resolving Update Conflicts](#resolving-update-conflicts). |
+| **Update Now** shows a database error | Write down the error and the version. Do not edit the database version. If the site stopped working, restore your backup and ask for help with the exact message. |
+| A blank page or an error after updating | Read `videos/avideo.log` and the Apache error log. Then clear the cache: **Site Configurations**, tab **Advanced Configuration**, button **Clear Cache Directory**. |
+| A paid plugin stopped working | Update it from the marketplace, then click its **Update** / **Install tables** buttons. |
+
+If you cannot open **Update version** in the browser, you can apply the database updates from the server:
+
+```bash
+cd /var/www/html/AVideo/install
+sudo -u www-data php updatedb.php
+```
+
+It applies every waiting database update, in order, and ends with `Done!`.
+
+### Resolving Update Conflicts
+
+If `git pull` stops because local changes would be overwritten, make AVideo's files match the official version again. **This deletes every change made to AVideo's own files.** Your videos, `videos/configuration.php` and paid plugins are not touched, because Git does not track them. Make a backup first, then run, in the folder where the error happened (Streamer or Encoder):
+
+```bash
+sudo -u "$(stat -c %U .)" git fetch --all
+sudo -u "$(stat -c %U .)" git reset --hard origin/master
+sudo -u "$(stat -c %U .)" git pull
+```
+
+The last command should answer `Already up to date.`
+
+### Resolving Specific Git Conflict: WebRTC2RTMP Permission Issue
+
+On installations older than January 2025, the file `plugin/WebRTC/WebRTC2RTMP` can block the update with "Your local changes to the following files would be overwritten". Run the commands in [Resolving Update Conflicts](#resolving-update-conflicts) from `/var/www/html/AVideo`. Current versions no longer keep this file in Git: AVideo copies it from `plugin/WebRTC/assets/` the next time the WebRTC server starts.
+
+## Why downloading the GitHub ZIP and copying files is not a good update method
+
+The ZIP has no Git information, leaves deleted files behind, can overwrite your settings and paid plugins, and makes later `git pull` updates fail. Always use `git pull` in the existing folder.

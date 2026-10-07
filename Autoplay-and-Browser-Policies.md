@@ -1,32 +1,22 @@
-In recent years, web browsers have implemented stricter policies regarding automatic video playback. Previously, autoplay was allowed in desktop browsers but not in mobile browsers (primarily to prevent unwanted data consumption over mobile networks). However, the rules have evolved, making the situation more complex.
+# Autoplay and Browser Policies
 
-Unfortunately, none of the HTML5 players on the market have full control over autoplay; the browser ultimately decides whether the video should play automatically or not. Typically, after a video is played manually, the next video in the sequence can start automatically without further user interaction.
+The browser, not AVideo, decides whether a video may start by itself. Most browsers block autoplay **with sound** until the visitor has interacted with the site (clicked or tapped). Some block autoplay completely. No video player can override this.
 
 ### Our Solution
 
-Our current solution is as follows: When loading the page with a player, we will attempt to play the video with sound. If the browser prevents this, we will try to play the video again but with the sound muted. This approach aims to provide the best user experience within the constraints imposed by browser policies.
+When a page with a player opens and autoplay is on, AVideo first tries to play the video with sound. If the browser blocks that, AVideo tries again with the sound muted.
 
 ### Autoplay Behaviors
 
-1. **When the browser does not allow autoplay with sound**: The video is forced to play with the volume muted. For example, if you open a new tab and navigate to a video page, the browser might mute the video by default to prevent an unexpected sound.
-
-2. **When the browser allows autoplay**: The video plays automatically with sound. This typically occurs when the user has interacted with the site previously or has allowed autoplay in their browser settings.
-
-3. **When the browser prohibits autoplay altogether**: The video will not play until there is user interaction. For instance, a browser might require you to click a play button before any video will start playing, regardless of the sound settings.
+1. **The browser allows autoplay with sound**: the video starts with sound. This usually happens after the visitor has already clicked on your site, or allowed autoplay for it in the browser settings.
+2. **The browser allows only muted autoplay**: the video starts muted. The visitor taps the volume button to hear it.
+3. **The browser blocks autoplay**: the video waits until the visitor presses play.
 
 ### Important Note on Browser Control
 
-Please note that we cannot control browser policies regarding autoplay. Browsers have their own mechanisms to decide when and how videos can autoplay. Here are some examples to illustrate this:
-
-- **Example 1**: If you visit a site for the first time, the browser might not allow the video to autoplay with sound to prevent unexpected disturbances. In this case, we attempt to play the video muted.
-- **Example 2**: If you have interacted with the site before (e.g., clicking somewhere on the page), the browser might allow the video to autoplay with sound.
-- **Example 3**: Some browsers might block autoplay entirely until you manually start the video by clicking the play button.
-
-We always attempt to play videos with sound first. However, if you do not want videos to play muted, you cannot rely on the autoplay feature, as most browsers require user interaction to allow videos to play with sound.
+You cannot force autoplay with sound. If you need sound from the start, the visitor has to press play.
 
 ### Browser-Specific Autoplay Policies
-
-Each browser has its own set of rules regarding autoplay. Here are the links to learn more about how to change autoplay behavior in different browsers:
 
 - **Chrome**: [Autoplay Policy Changes](https://developers.google.com/web/updates/2017/09/autoplay-policy-changes)
 - **Safari**: [Safari Autoplay Settings](https://support.apple.com/guide/safari/ibrw29c6ecf8/mac)
@@ -34,12 +24,30 @@ Each browser has its own set of rules regarding autoplay. Here are the links to 
 
 ### Enable or Disable Autoplay by Default
 
-In the site configuration menu, you can set the default behavior for autoplay, choosing whether you want your videos to autoplay or not.
+1. Open the left menu → **Admin Panel → Settings → Site Settings** (or the left menu item **Site Configurations**).
+2. On the **Regular Configuration** tab, in **Basic**, turn **Autoplay Video on Load Page** on or off.
+3. Click **Save**.
 
 ![image](https://user-images.githubusercontent.com/18009293/94139269-bcabec80-fe3f-11ea-8bbb-e2ce9f31e593.png)
 
+Other settings that change autoplay:
+
+- **Always autoplay**: **Plugins** → **PlayerSkins** → **Edit parameters** → `forceAlwaysAutoplay`. Every video tries to start by itself and the viewer's autoplay switch is hidden.
+- **Live streams** always try to start by themselves.
+- **Embedded players**: add `autoplay=1&mute=1` to the embed address. See [Video Embed URL](Video-Embed-URL-for-AVideo).
+
 ### User Overrides for Autoplay
 
-By default, the browser will use the autoplay setting chosen by the site administrator. However, individual users can choose whether they want videos to autoplay. To do this, they can toggle the autoplay button available on all videos. This preference will be saved in the browser and used as the default from then on.
+Viewers can turn autoplay on or off with the **Autoplay** switch in the player's control bar. Their choice is kept in their browser and replaces your default for them.
 
 ![image](https://user-images.githubusercontent.com/18009293/94139558-3643da80-fe40-11ea-93a3-7843dabdab73.png)
+
+The switch is not shown on live streams, when `forceAlwaysAutoplay` is on, or when `showShareAutoplay` is off in **PlayerSkins**.
+
+### Common problems
+
+| Problem | What to do |
+| --- | --- |
+| Autoplay is on but the video does not start | The browser blocked it. Click once on the site and open another video: it usually starts then. |
+| The video starts muted | The browser allows only muted autoplay. This is normal. |
+| Autoplay works for me but not for a visitor | You may have turned the player's **Autoplay** switch on yourself, or your browser allows autoplay for your site. Test in a private window. |

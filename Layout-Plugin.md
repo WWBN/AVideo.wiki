@@ -1,13 +1,32 @@
-# Layout plugin documentation
+# Layout plugin
 
-The Layout plugin controls navigation and page presentation. See [Homepage layout options](Homepage-Layout-Options) and [Site design and templates](Site-Design-and-Templates).
+Layout is a free plugin that is always enabled. It controls a few site-wide display helpers: the dark/light switch for visitors, category buttons, the accessibility toolbar and the page-loading animation.
 
-Only let one layout/homepage plugin own a route at a time. Test desktop/mobile, signed-out users, search, channel pages and accessibility after changes.
+It does not choose the home page layout. For that, see [Homepage Layout Options](Homepage-Layout-Options).
 
-## Related design plugins
+## Where to change it
 
-| Plugin | Added value |
+Open the left menu → **Plugins**, find **Layout**, click **Edit parameters**, change an option and click **Save changes**.
+
+## Options
+
+| Option | When turned on |
 | --- | --- |
-| [Customize](Customize-Plugin) | Changes site-wide identity and footer text |
-| [YouPHPFlix2](YouPHPFlix2-Plugin) | Adds a movie-and-series style catalog layout |
-| [Top Menu](TopMenu-Plugin) | Builds clear navigation for important pages |
+| `canToogleDarkAndLightMode` | Shows a **Dark Mode** / **Light Mode** switch in the left menu. See [Dark and Light Themes](Dark-&-Light-Themes). |
+| `categoriesTopButtons` | Shows a row of category buttons under the top bar. Not used when YouPHPFlix2 (Netflix layout) is on. |
+| `categoriesTopButtonsShowOnlyOnFirstPage` | Shows those buttons only on the home page. On by default. |
+| `categoriesTopButtonsShowVideosCount` | Adds the number of videos to each category button. |
+| `categoriesTopButtonsFluid` | Lets the button row use the full page width. On by default. |
+| `categoriesTopLeftMenu` | Shows the categories section in the left menu. On by default. |
+| `showSearchOptionsBelowNavbar` | Shows tag search buttons under the top bar on the home page. Needs the [VideoTags](VideoTags-Plugin) plugin. |
+| `enableAccessibility` | Adds an **Accessibility Tools** button with **Increase Text**, **Decrease Text**, **Grayscale**, **High Contrast**, **Readable Font** and more. |
+| `pageLoader` | The animation shown while a page loads. **Random** picks a different one each time. |
+
+## Common problems
+
+| Problem | What to do |
+| --- | --- |
+| A change does not appear | Clear the cache (left menu → **Clear Cache Directory**) and reload with **Ctrl+F5**. |
+| The category buttons do not appear | They are hidden when the YouPHPFlix2 plugin is on, and only show on the home page unless you untick `categoriesTopButtonsShowOnlyOnFirstPage`. |
+
+See also: [Site Design and Templates](Site-Design-and-Templates) · [Advanced Customization](Advanced-Customization-Plugin) (hide menu items) · [Using the TopMenu plugin](How-to-use-TopMenu-Plug-in) (add menus)

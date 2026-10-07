@@ -1,29 +1,43 @@
 # VideoDocuments plugin
 
-VideoDocuments attaches downloadable/supporting files to a video, such as PDF, presentation or text material. It does not convert the document into a video.
+The VideoDocuments plugin attaches files to a video, such as a PDF handout, slides or a spreadsheet. The files are listed on the video page under a **Documents** title, and viewers download them with one click.
 
-## Setup
+VideoDocuments is a paid add-on, available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-1. Open **Admin → Plugins → VideoDocuments**, enable it, and open its parameters.
-2. Set the section `title` and review `allowedExtensions`.
-3. Remove file types your site does not need; an extension allowlist is not malware scanning.
-4. Attach a disposable document to a test video.
-5. Test authorized and unauthorized users, download headers and deletion.
+## Enable it
 
-Current defaults include office documents, PDF, text and some media extensions. File names/extensions can be forged, so use server-side content validation, size limits and malware scanning appropriate to your risk.
+1. Go to **Admin Panel → Plugins** and find **VideoDocuments**. If the row shows **Install tables**, click it first.
+2. Turn on the switch.
+3. Optional: click **Edit parameters**.
 
-## Common questions
+| Option | Default | What it does |
+| --- | --- | --- |
+| `title` | Documents | Title shown above the file list on the video page |
+| `allowedExtensions` | doc, docx, xls, xlsx, ppt, pptx, pdf, txt, mp4, webm | File types offered in the upload window |
 
-**Does video privacy protect the document?** Test it. The attachment delivery path must enforce the same intended permission; hiding a link alone is not protection.
+Remove the file types your site does not need.
 
-**Where are documents backed up?** Include their storage path/database relationship in your normal AVideo backup and restore test.
+## Attach a file to a video
 
-**Can documents run code?** Do not allow executable/script types, and serve uploads with safe content headers outside executable directories.
+You can attach files to any video you are allowed to edit.
 
-## Related content and protection plugins
+1. Open **My videos**.
+2. On the video row, click **Upload a Document**.
+3. Choose the file and click **Save changes**.
+4. Open the video page and check that the file is listed.
 
-| Plugin | Added value |
+To remove a file, open the same window and click the red trash button next to it.
+
+## Good to know
+
+- Files are stored inside the database, not in the `videos` folder. Large files make the database (and its backups) bigger. Prefer small files.
+- Files are always downloaded, never opened inside your site.
+- Treat attached files as public to anyone who can open the video page. Do not attach private or confidential files.
+
+## Problems
+
+| Problem | What to do |
 | --- | --- |
-| [Articles](Articles-Plugin) | Publishes text content in the shared catalog. |
-| [ImageGallery](ImageGallery-Plugin) | Presents supported image content. |
-| [SecureVideosDirectory](SecureVideosDirectory-Plugin) | Adds protected delivery for supported local media. |
+| **Upload a Document** is missing | Check that the plugin is enabled and that your account can edit the video. |
+| The file type cannot be selected | Add its extension to `allowedExtensions`. |
+| Upload of a big file fails | The file is larger than your PHP upload limit (`upload_max_filesize`, `post_max_size`) or your database packet limit. Use a smaller file. |

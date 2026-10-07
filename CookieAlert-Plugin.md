@@ -1,25 +1,24 @@
 # CookieAlert plugin
 
-CookieAlert displays a cookie/privacy notice. Enabling a banner alone does not make a site legally compliant or prevent optional trackers from loading before consent.
+CookieAlert is a free plugin that shows a cookie notice at the bottom of the page with one button (**I agree** by default). When the visitor clicks it, the notice disappears and stays hidden in that browser for 60 days.
 
-1. Inventory cookies, analytics, advertising, embedded players and third-party services actually used.
-2. Obtain appropriate privacy/legal advice for the regions you serve.
-3. Configure the notice in plain language with links to the current privacy/cookie policy.
-4. Test accept/reject/change-choice behavior while signed out and after clearing site data.
-5. Confirm optional scripts respect the intended choice, not merely that the banner disappears.
+It is only a notice. It does not block cookies or scripts, and it has no "reject" button. Showing it does not by itself make your site comply with privacy laws; ask a privacy professional what your site needs.
 
-Do not claim “we use no cookies” without testing the complete site and embedded third parties. Keep a way for visitors to revisit their preference.
+## Set it up
 
-## Related sign-up and design plugins
+1. Open the left menu → **Plugins**, find **CookieAlert** and turn it on.
+2. Click **Edit parameters** and change:
+   - `text`: the message. You can use HTML, for example a link to your privacy policy page.
+   - `btnText`: the button label.
+3. Click **Save changes** and open your site in a private window to see the notice.
 
-| Plugin | Added value |
+The notice is not shown in embedded players, in the AVideo mobile app, or inside iframes.
+
+## Common problems
+
+| Problem | What to do |
 | --- | --- |
-| [SignUpAgreement](SignUpAgreement-Plugin) | Shows the site's agreement during registration. |
-| [Customize](Customize-Plugin) | Adds branding, footer, and description controls. |
-| [LoginControl](LoginControl-Plugin) | Adds extra controls to the sign-in process. |
+| I do not see the notice | You already clicked the button in this browser. Open the site in a private window. |
+| The notice shows again | The visitor cleared cookies, used another browser, or 60 days passed. |
 
-## Common questions
-
-**Why does the notice reappear?** The browser may have cleared or blocked the preference cookie, or the notice version/domain changed.
-
-**Does clicking Reject stop every optional tracker?** Only if the site is configured to delay/disable those scripts. Test network requests, not just the banner.
+See also: [SignUpAgreement](SignUpAgreement-Plugin) · [Customize](Customize-Plugin)

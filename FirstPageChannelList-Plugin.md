@@ -1,26 +1,23 @@
 # FirstPageChannelList plugin
 
-This plugin makes the home page show a channel list instead of the usual video gallery. It is a layout/navigation choice and does not change channel permissions or video privacy.
+FirstPageChannelList is a free plugin that makes your home page a list of channels. Each channel is shown with its videos, 10 channels per page, with a **Search Channels** box at the top. It has no options.
 
-## Setup
+It only changes the home page. It does not change who can see which videos.
 
-1. Confirm several channels have a name, image and public content.
-2. Enable `FirstPageChannelList`.
-3. Open the home page while signed out and on mobile.
-4. Test pagination/search and a channel with no public videos.
+## Turn it on
 
-Only enable one plugin/layout rule that claims the first page. `Gallery`, `YouPHPFlix2`, custom themes and cache can otherwise compete for the same route.
+1. Open the left menu → **Admin Panel → Design → First Page Style**.
+2. Turn on **Channel**.
+   This turns on FirstPageChannelList and turns off the other home page layouts.
+3. Clear the cache (left menu → **Clear Cache Directory**) and open your home page in a private window.
 
-## Common questions
+If you turn the plugin on by hand in **Plugins**, note that it does nothing while YouPHPFlix2 (Netflix layout) is on.
 
-**Why is the old homepage still visible?** Clear the AVideo/CDN/browser cache and check another homepage/layout plugin is not taking precedence.
+## Common problems
 
-**Why is a channel missing?** Check its owner status, public videos and any layout filters. Administrator visibility can differ from visitor visibility.
-
-## Related layout plugins
-
-| Plugin | Best use |
+| Problem | What to do |
 | --- | --- |
-| [Layout](Layout-Plugin) | Control the site's general page presentation. |
-| [Gallery](Gallery-Plugin) | Create a familiar video-gallery home page. |
-| [YouPHPFlix2](YouPHPFlix2-Plugin) | Create a streaming-catalog or series-style layout. |
+| The old home page is still shown | Make sure **Channel** is on in **First Page Style** (or that YouPHPFlix2 is off), then clear the cache and reload with **Ctrl+F5**. |
+| A channel is missing | Only active users with at least one video are listed. Check the user's status in **Admin Panel → Contents → Users** and that the channel has videos. |
+
+See also: [Homepage Layout Options](Homepage-Layout-Options) · [Gallery Plugin](Gallery-Plugin) · [Configure a Netflix-style home page](Configure-a-Netflix-Clone-Page)

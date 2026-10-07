@@ -1,13 +1,13 @@
 # AWS_S3 plugin
 
-AWS_S3 moves supported media away from the web server and into object storage. This can add room for a growing library and reduce pressure on the server's local disk.
+AWS_S3 stores your video files (MP4, WebM and MP3) in Amazon S3 or another S3-compatible storage (for example Wasabi) instead of your server's disk. HLS videos, images and thumbnails stay on your server.
 
-In the AVideo interface, open **Admin → Plugins → AWS_S3**, enable it, then select **Edit parameters**. Use the setup guide below before entering credentials.
+AWS_S3 is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
+
+Configure it in **Admin Panel → Settings → S3, B2, FTP settings**, or in **Plugins** (left menu) → **AWS_S3** → **Edit parameters**.
 
 | Read this | Purpose |
 | --- | --- |
-| [Using AWS S3 with AVideo](Use-AWS-S3-on-AVideo-Platform) | Set up the service and plugin |
-| [Storage options](Storage-Options) | Compare S3, local disk, CDN, and CDN Storage |
-| [CDN Storage](CDN-Storage) | Compare with managed storage integrated with AVideo CDN |
-
-S3-compatible companies can use different addresses, signing rules, browser permissions, and video-format support. Test one unimportant video before moving a production library, and never publish access or secret keys.
+| [Using AWS S3 with AVideo](Use-AWS-S3-on-AVideo-Platform) | Full setup guide (bucket, keys, settings, tests, moving existing videos) |
+| [AWS S3 plugin with Wasabi](How-do-I-use-the-AWS-S3-plugin-with-Wasabi) | Settings for Wasabi and other S3-compatible providers |
+| [Storage options](Storage-Options) | Compare S3 with local disk, Backblaze B2, FTP and CDN Storage |

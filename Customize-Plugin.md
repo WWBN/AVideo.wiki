@@ -1,30 +1,42 @@
 # Customize Plugin
 
-The Customize plugin helps your service look like your own brand without editing source files. Use it to present a clear business identity in the About area, footer, and description seen by browsers and sharing services.
+Customize lets you replace the "Powered by AVideo" footer, write your own About page, set the site description used by search engines, change the site colors and replace the default placeholder images.
 
-## Before changing anything
+Customize is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-- Copy the current value into a safe note so it can be restored.
-- Change one field and verify it on the public site.
-- Clear AVideo and browser cache if the old value remains.
-- Treat HTML entered into these fields as code; malformed markup can affect the page layout.
+## Install it
 
-## What it changes
+1. Install the plugin: [How To Install a new Plugin](How-To-Install-a-new-Plugin).
+2. Open the left menu → **Plugins**, find **Customize** and turn it on.
+3. If a red **Install tables** button appears on the plugin row, click it.
 
-| Setting | Business value |
+## Where to change things
+
+| What | Where |
 | --- | --- |
-| About content | Explain who you serve and why visitors should choose your platform |
-| Footer | Keep useful links, contact details, and company information on every page |
-| Description metadata | Give browsers and sharing services a short explanation of your site |
+| About page, footer, description | **Admin Panel → Settings → Remove Branding** → panel **Customize Footer, About and Meta Description** → **Save** |
+| Site colors | **Admin Panel → Design → Colors** |
+| Everything in one place | **Plugins** → **Customize Site** button on the Customize row (tabs **Metadata**, **Images**, **Colors**) |
 
-It does not control every color, page layout, player option, or homepage section. For those tasks, use [Site Design and Templates](Site-Design-and-Templates) and [Design FAQ](Design-Frequently-Asked-Questions).
+## What each setting does
 
-## Common questions
+| Setting | Result |
+| --- | --- |
+| **Text for About Page** | The text of your site's About page. |
+| **Text for Footer** | Replaces the default footer "Powered by AVideo ® Platform" on every page. Leave it empty to show the default footer again. |
+| **MetaTag Description** | The short description of your site that search engines and link previews can show. |
+| **Colors** | Change the main colors of the site. Click **Save**; **Reset** returns to the original colors. |
+| **Images** | Replace the default pictures shown when a video, audio, article, PDF, user or ZIP file has no image of its own. |
 
-### Why did my change not appear?
+The site title and logo are not part of this plugin. Change them in **Admin Panel → Settings → Site Settings** (section **Logo and Title**). The same panel **Title and Logo** is also on **Remove Branding**.
 
-Save again, clear AVideo cache, reload without browser cache, and check whether a theme or another customization plugin overrides the same area.
+## Common problems
 
-### Can I remove all AVideo branding here?
+| Problem | What to do |
+| --- | --- |
+| My change does not appear | Clear the cache (left menu → **Clear Cache Directory**) and reload with **Ctrl+F5**. |
+| My colors do not appear | Custom colors are used only while the light **Default** theme is shown. Check **Admin Panel → Design → Themes**, and test in a private window (a visitor may have picked another theme or dark mode). |
+| **Remove Branding** shows "Buy the Customize plugin now" | The plugin is not installed. |
+| The page layout broke after saving the footer or About text | The HTML in that text is broken. Edit the text again and remove the broken part. |
 
-Only the fields exposed by this plugin are changed. Player branding, emails, metadata, mobile applications, and plugin-specific pages may have separate settings or licensing requirements.
+See also: [Site Design and Templates](Site-Design-and-Templates) · [Dark and Light Themes](Dark-&-Light-Themes)

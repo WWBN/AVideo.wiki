@@ -1,69 +1,76 @@
-Here's an improved version of your text, preserving the images:
+# Restream
 
----
+Restream sends a live broadcast from your AVideo site to other platforms (YouTube, Facebook, Twitch, LinkedIn, another AVideo site or any RTMP/RTMPS address) at the same time. It is part of the free [Live plugin](Live-Plugin).
 
-**Restreaming with AVideo**
+## Before you start
 
-Restreaming is an advanced feature that enables users to simultaneously broadcast their video content across multiple platforms and social networks, such as Facebook, YouTube, Twitch, Mixer, LinkedIn, and even another AVideo platform.
+- Ordinary live streaming already works: [Live plugin](Live-Plugin).
+- FFmpeg is installed on the server that runs the restreamer (by default, the AVideo server). The Ubuntu `ffmpeg` package supports RTMPS, which Facebook and YouTube use. You do not need to compile FFmpeg.
+- **Advanced (server access needed):** the restreamer writes its logs to `/var/www/tmp`. On the AVideo server, create it once:
 
-**Getting Started with Restream:**
+  ```bash
+  sudo mkdir -p /var/www/tmp
+  sudo chown www-data:www-data /var/www/tmp
+  ```
 
-Before diving into the technicalities, ensure you have:
+## Who can restream
 
-1. Installed and set up the [Live Plugin](https://github.com/WWBN/AVideo/wiki/Live-Plugin).
-2. Made a copy and configured the [restreamer.json.php](https://github.com/WWBN/AVideo/blob/master/plugin/Live/standAloneFiles/restreamer.json.php) file.
-3. Properly set up your plugin parameters or configured the [Live Server](https://github.com/WWBN/AVideo/wiki/Live-Plugin#livestream-server-balance) Parameters.
+In **Admin Panel → Plugins**, **Live** row, **Edit parameters**:
 
-For users with streaming permission, they'll have access to a dedicated page to input restream information fetched from social media platforms.
+| Setting | What it does |
+| --- | --- |
+| **Disable Restream** | Turns restreaming off for everyone. |
+| **Who can Restream** | **All Users** (who can stream) or **Selected user groups**. With selected groups, give the permission **Can Restream** to a user group (requires the [Permissions plugin](Permissions-Plugin)). |
+| **Restream Output Resolution** | 480p, 720p (default) or 1080p, re-encoded with settings for each platform. **Passthrough** sends the original stream without re-encoding (saves CPU, but the source must already meet every platform's rules). |
 
-![image](https://user-images.githubusercontent.com/18009293/92393101-b60a3f00-f0f5-11ea-85c0-0df0aee3e725.png)
+Admins always see the **Restream** tab.
 
-**Restreaming to RTMPS:**
+## Add a destination
 
-Platforms like [Facebook](https://developers.facebook.com/blog/post/2019/04/16/live-video-uploads-rtmps/) often use the RTMPS protocol for streaming. To support this, FFMPEG must be compiled with OpenSSL, as it doesn't support RTMPS by default.
+1. Click the **LIVE** button in the top menu to open your live page.
+2. Open the **Restream** tab.
+3. Either click **Facebook**, **YouTube** or **Twitch** (a window from the restream.ypt.me service opens, you connect your account there and the form is filled for you), or fill in the form by hand:
+   - **Name**: any name, for example "My YouTube".
+   - **Stream Url**: the server address given by the platform (for example `rtmps://...`).
+   - **Stream Key**: the key given by the platform.
+   - **Status**: **Active**.
+4. Click **Save**. The destination appears in the table below.
+5. Click **Test** to check the restreamer.
 
-### Compiling FFMPEG with OpenSSL:
+![Restream panel](https://user-images.githubusercontent.com/18009293/92393101-b60a3f00-f0f5-11ea-85c0-0df0aee3e725.png)
 
-1. **Dependencies Installation:**
+Treat stream keys as passwords.
 
-    Begin by installing all necessary dependencies:
+## How it works
 
-    ```bash
-    apt-get -y install build-essential autoconf automake cmake libtool git checkinstall nasm yasm libass-dev libfreetype6-dev libsdl2-dev libtool libva-dev libvdpau-dev libvorbis-dev libxcb1-dev libxcb-shm0-dev libxcb-xfixes0-dev pkg-config texinfo wget zlib1g-dev libchromaprint-dev frei0r-plugins-dev ladspa-sdk libcaca-dev libcdio-paranoia-dev libcodec2-dev libfontconfig1-dev libfreetype6-dev libfribidi-dev libgme-dev libgsm1-dev libjack-dev libmodplug-dev libmp3lame-dev libopencore-amrnb-dev libopencore-amrwb-dev libopenjp2-7-dev libopenmpt-dev libopus-dev libpulse-dev librsvg2-dev librubberband-dev librtmp-dev libshine-dev libsmbclient-dev libsnappy-dev libsoxr-dev libspeex-dev libssh-dev libtesseract-dev libtheora-dev libtwolame-dev libv4l-dev libvo-amrwbenc-dev libvpx-dev libwavpack-dev libwebp-dev libx264-dev libx265-dev libxvidcore-dev libxml2-dev libzmq3-dev libzvbi-dev liblilv-dev libmysofa-dev libopenal-dev opencl-dev gnutls-dev libfdk-aac-dev libwebp-dev
-    ```
+- Restreaming starts automatically when you start your live. Every **Active** destination receives the stream.
+- If a destination disconnects while you are still live, the **Restream Watchdog** restarts it (option **Enable Restream Watchdog**, on by default; it tries 3 times in 15 minutes by default).
+- The **Active Lives** button on the Restream tab shows the running restreams.
+- Admins see all restreams and their logs in **Admin Panel → Plugins**, **Live** row, **Edit Live Servers**, tabs **Live Restreams** and **Live Restreams Logs**.
 
-2. **Clone FFMPEG:**
+## Run the restreamer on another server (advanced)
 
-    Navigate to your directory of choice and execute:
+By default, AVideo calls `plugin/Live/standAloneFiles/restreamer.json.php` on its own server (option **Restreamer URL**, under **Show Advanced Options**). To move the FFmpeg work to another server:
 
-    ```bash
-    git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg && cd ffmpeg
-    ```
+1. On the other server, install a web server with PHP, FFmpeg and a copy of AVideo (`git clone https://github.com/WWBN/AVideo.git`). The restreamer uses files from the AVideo code, so copying only `restreamer.json.php` does not work.
+2. If that copy has no `videos/configuration.php`, create `videos/standalone.configuration.php` with your main site address, and let `www-data` write to that `videos` folder (the restreamer creates its own `configuration.php` from this file the first time):
 
-3. **Compilation:**
+   ```php
+   <?php
+   $global['webSiteRootURL'] = 'https://your-site.com/';
+   ```
 
-    Use the following commands to configure and install:
+3. Create `/var/www/tmp` there, owned by `www-data`.
+4. In the Live plugin, set **Restreamer URL** to that server's address of `plugin/Live/standAloneFiles/restreamer.json.php`.
+5. Click **Test** on the Restream tab.
 
-    ```bash
-    ./configure --enable-libwebp  --disable-shared --enable-static --enable-pthreads --enable-gpl --enable-nonfree --enable-libass --enable-libfdk-aac --enable-libfreetype --enable-libmp3lame --enable-libopus --enable-libvorbis --enable-libvpx --enable-libx264 --enable-filters --enable-openssl --enable-runtime-cpudetect --extra-version=patrickz
-    make
-    make install
-    ```
+The restreamer uses `/usr/local/bin/ffmpeg` if it exists, otherwise `/usr/bin/ffmpeg`.
 
-**Setting up restreamer.json.php:**
+## Problems
 
-Copy this file to any server equipped with FFMPEG. Ideally, place it on the same server running the live stream where FFMPEG has been compiled.
-
-**Key Configurations:**
-
-- **$streamerURL**: Define your streaming site URL. It verifies the provided token, ensuring the legitimacy of the request.
-  
-- **$logFileLocation**: Logs will be generated to diagnose any potential issues. You can specify the location of this log file.
-
-- **$separateRestreams**: This option determines whether to use separate or combined FFMPEG processes for each restream.
-
-- **$ffmpegBinary**: By default, Ubuntu uses the FFMPEG binary located at `/usr/bin/ffmpeg`. If you've compiled a newer version without overwriting the original, it's typically found at `/usr/local/bin/ffmpeg`. Adjust this setting to choose the desired FFMPEG version for restreaming.
-
----
-
-This revised content streamlines the process while preserving all vital information and the images you've provided. Adjustments are made for clarity, coherence, and reader engagement.
+| Problem | What to check |
+| --- | --- |
+| Restream does not start | **Disable Restream** is off, the destination is **Active**, the user may restream, `/var/www/tmp` exists and is writable. |
+| One platform rejects the stream | Check the stream key and URL on that platform. Try **Restream Output Resolution** 720p instead of **Passthrough**. |
+| Restream keeps stopping | Check the server CPU and upload bandwidth: each destination is a separate upload. Read the log in **Live Restreams Logs**. |
+| Logs | `/var/www/tmp/ffmpeg_restreamer_*.log` on the restreamer server, and the AVideo log (`videos/avideo.log`). |

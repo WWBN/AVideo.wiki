@@ -1,115 +1,95 @@
 # CertifyComplete plugin
 
-CertifyComplete generates a completion certificate after a user satisfies the configured requirements for a selected playlist.
+The CertifyComplete plugin gives PDF certificates to students who watch enough of a course. A course is a program (playlist) of videos. Students follow their progress, request the certificate, and download it after an administrator approves it. Each certificate has a QR code and a link that anyone can use to check that it is genuine.
 
-## Use Cases
+CertifyComplete is a paid add-on, available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-1. **Online Educational Platforms**: Issue certificates to students who complete courses or series of educational videos.
-2. **Corporate Training Programs**: Provide employees with certificates for completing mandatory training modules.
-3. **Skill Development Courses**: Offer certificates for users who finish skill enhancement playlists, such as coding tutorials or language lessons.
-4. **Continuing Education**: Allow professionals to earn certificates for completing advanced learning modules that count towards their continuing education credits.
-5. **Event Participation**: Generate certificates for attendees of webinars or virtual conferences who view all required sessions.
+**Important:** the plugin is made for Brazil. Students must enter their full name and their **CPF** (Brazilian taxpayer number, 11 digits) before they can get certificates, and paid certificates use **Pix** with prices in Brazilian reais (BRL).
 
-## Plugin Configuration
+## Before you start
 
-### Parameters
+- Create the course as a program with its videos: see [Programs, playlists and series](<Program-(Playlist)-to-series>).
+- Enable the [Scheduler plugin](Scheduler-Plugin) and install its every-minute cron job. Student progress is updated by the Scheduler; without it, progress never changes.
 
-1. **Minimum Watching Percentage to Consider Complete**
-    - **Parameter:** `minimumWatchingPercentageToConsiderComplete`
-    - **Description:** This defines the percentage of the playlist that a user needs to watch to be considered as having completed it.
-    - **Options:**
-        - 10%
-        - 20%
-        - 30%
-        - 40%
-        - 50%
-        - 60%
-        - 70%
-        - 80%
-        - 90%
-        - 100%
-    - **Default Value:** 50%
+## Enable it
 
-2. **Certificate Title**
-    - **Parameter:** `textTitle`
-    - **Description:** The title of the certificate.
-    - **Default Value:** "Certificate"
+1. Go to **Admin Panel → Plugins** and find **CertifyComplete**. If the row shows **Install tables**, click it first.
+2. Turn on the switch.
 
-3. **Certificate Template**
-    - **Parameter:** `textCertificate`
-    - **Description:** This is the HTML template used to generate the certificate. You can customize the content using the placeholders:
-        - `{site_name}`
-        - `{name}`
-        - `{playlist_name}`
-        - `{percentage}`
-        - `{course_duration}`
-        - `{course_period}`
-        - `{date_of_certificate}`
-    - **Default Template:**
-        ```html
-        <p>
-            <strong>{site_name}</strong>,
-            under CNPJ 10.637.923/0001-46, certifies that
-        </p>
-        <p>
-            <strong>{name}</strong>, has completed the course <strong>{playlist_name}</strong>,
-            with an achievement of {percentage}% and a duration of {course_duration},
-            during the period of {course_period}.
-        </p>
-        <p>New York, <span id='localDate'>{date_of_certificate}</span></p>
-        ```
+The plugin row has these buttons:
 
-4. **Custom CSS**
-    - **Parameter:** `css`
-    - **Description:** Custom CSS for fine-tuning the certificate's appearance. The default units are in centimeters.
-    - **Default Value:**
-        ```css
-        .certificate-container{padding: 4cm 3cm 3cm 3cm}
-        .certificate-footer{padding: 0 3cm 3cm 3cm;}
-        ```
+| Button | What it is for |
+| --- | --- |
+| **Manage Courses** | Choose which programs give a certificate |
+| **Manage Issuance** | Approve (issue) or revoke certificates |
+| **Payment Settings** | Free or paid certificates, Pix details |
+| **Manage Identities** | See or unlock the name and CPF students entered |
+| **Customize Certificate** | Upload the background image and the signature |
 
-## Customizing the Certificate
+## 1. Create a course
 
-To customize the certificate, navigate to the plugin manager page. In the CertifyComplete section, click the "Customize Certificate" button. Here you can:
+1. Click **Manage Courses**, then **Add Certificate Course**.
+2. Choose the **Course/Playlist**.
+3. Optional: **Alternate Course Name** (the name printed on the certificate instead of the program name) and **Extra Information**.
+4. Set **Minimum Required Progress (%)**: how much of the course the student must watch.
+5. Save. **Total Hours** is calculated from the duration of the course videos.
 
-- Submit a custom signature (recommended to have a transparent background for proper alignment).
-- Submit a custom background for the certificate.
+Administrators can also turn on the **Certify** switch shown on a program page.
 
-## Enabling Certificates for Playlists
+Progress is the part of the course duration the student has watched (video and audio items only), based on the farthest point reached in each video.
 
-1. **Navigate to Playlist Editor**
-    - Go to the left top sandwich menu and select "Organize Programs."
-    - Click the edit button on the desired playlist.
+## 2. Free or paid certificates
 
-2. **Enable Certificate**
-    - At the top of the playlist editor, you will see a "Certify" switch button.
-    - Only administrators can switch this on or off.
+Click **Payment Settings**:
 
-## Accessing Certificates
+- **Fixed Certificate Value (BRL)**: `0` for free certificates, or the price of every certificate.
+- For paid certificates: **Upload QR Code** (your Pix QR code image), the **Payment Code** (Pix copy-and-paste code) and **Payment Instructions** (for example, where to send the receipt).
+- Click **Save Payment Settings**.
 
-Regular users can access their certificates through the "My Account" page.
+The plugin does not confirm payments automatically. You check the payment yourself before issuing.
 
-1. **Navigate to Available Certificates Tab**
-    - In the "My Account" page, there is a tab labeled "Available Certificates."
-    - This tab lists all playlists that offer certifications and shows the user's progress for each playlist.
+## 3. Issue certificates
 
-2. **Issuing Certificates**
-    - Each playlist will have an "Open" button on the right.
-    - Clicking this button will display the certificate.
-    - To print the certificate, click the "Print" button.
+Click **Manage Issuance**. The list shows each student, course, progress, request date and status.
 
-3. **QR Code**
-    - The certificate includes a QR code that links to the certificate. This can be used for validation purposes.
+- **Issue Certificate** (for eligible students): the student can download the certificate right away.
+- **View PDF**: see an issued certificate.
+- **Revoke**: cancel a certificate. The student must request it again.
 
-4. **Saving Certificates**
-    - Once a user reaches 100% progress, opening the certificate will save it.
-    - This prevents changes to the certificate, ensuring integrity.
-    - Administrators can manually edit saved certificates via an edit button available for each saved certificate.
+## 4. Change the certificate design
 
-## Common questions
+- **Customize Certificate**: upload the **Background** and the **Signature** images (use a signature with a transparent background).
+- **Edit parameters** on the plugin row:
 
-**Why is the certificate unavailable?** Check playlist selection, completion percentage, user identity, required videos, and certificate status.
+| Option | Default | What it does |
+| --- | --- | --- |
+| `textTitle` | Certificate of Completion | Title of the certificate |
+| `textCertificate` | text with placeholders | The certificate text (HTML) |
+| `css` | margins in cm | Extra style for the certificate |
+| `SigningAuthorityName` | example text | Line printed under the signature |
+| `showCertificatesOnLeftMenu` | off | Adds **My Certificates** to the left menu |
 
-**Can a playlist change after certificates are issued?** Treat an issued certificate as a record. Define how later playlist changes affect new versus saved certificates.
+Placeholders you can use in `textCertificate`: `{site_name}`, `{name}`, `{cpf}`, `{course_name}`, `{course_duration}` (hours), `{date_of_certificate}`, `{extra_info}`, `{progress_percent}`.
 
-**Is a generated certificate an accredited credential?** Only if the issuing organization and program have the required authority; the plugin itself does not provide accreditation.
+## What students do
+
+1. Open **My Certificates**: a tab in **My Account**, or the left menu item if you turned it on.
+2. The first time, fill in **Full Name** and **CPF** and click **Confirm Identity**. After that, only an administrator can unlock these details for changes (**Manage Identities → Unlock**).
+3. Click **Watch Course** to watch the videos. **Progress** shows how much they watched and **Required** the minimum. It is updated every few minutes.
+4. When the status is **Eligible**, click **Request Certificate**. For paid certificates, a page shows the value, the Pix QR code and the payment code.
+5. When the status is **Issued**, click **Download Certificate** (PDF), and **Copy Validation URL** to share the validation link.
+
+## Check a certificate
+
+The QR code on the certificate and the validation link (`https://your-domain.com/cert/` followed by a code) open a page that shows the student, the course and the date, and whether the certificate is valid.
+
+## Problems
+
+| Problem | What to do |
+| --- | --- |
+| Progress never changes | Install the Scheduler cron job: see [Scheduler plugin](Scheduler-Plugin). Then wait a few minutes. |
+| A course is missing for students | Add it in **Manage Courses** and check that it is enabled. |
+| The student entered a wrong name or CPF | **Manage Identities → Unlock**; the student confirms again. |
+| Progress went down | Progress is calculated from viewing statistics. Old statistics can be deleted by the [VideosStatistics](VideosStatistics-Plugin) clean-up, or by the student deleting their watch history. Choose a long clean-up period. |
+
+A certificate from this plugin is a record from your organization. It is an accredited diploma only if your organization has that authority.

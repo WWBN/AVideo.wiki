@@ -1,181 +1,73 @@
 # VideoPlaylistScheduler plugin
 
-The **VideoPlaylistScheduler** plugin schedules playlists as live-style shows through a calendar. It supports user-group permissions and displays times in the viewer's time zone.
+VideoPlaylistScheduler turns playlists into a TV-style schedule. On a weekly calendar you book time slots for a playlist (a "show"); at each slot, AVideo plays the next video (episode) of that playlist as a live stream.
 
-![chrome-capture-2024-11-5 (1)](https://github.com/user-attachments/assets/488cc015-928b-4269-b3d3-ae86d4dfd832)
+![Calendar](https://github.com/user-attachments/assets/488cc015-928b-4269-b3d3-ae86d4dfd832)
 
----
+It is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-### Feature Overview
+## Requirements
 
-#### Calendar Interface
-- Displays scheduled shows with a clear and intuitive layout.
-- Automatically adjusts to the viewer’s time zone.
+All of these must be enabled in **Admin Panel → Plugins**:
 
-#### Playlist Management
-- Each "show" is linked to a playlist, with **individual videos treated as episodes**.
-- The **sequence of episodes is determined by the playlist order**. Episodes are played in the exact order they appear in the playlist.
-- Episodes must fit within **standard calendar time slots** (30 minutes, 1 hour, 1.5 hours, 2 hours, etc.) for efficient scheduling.
-- Playlists with episodes of **consistent length** are recommended to keep repeated schedules aligned and prevent overlap.
-- **Playback Modes**:
-  - **Play One Episode Per Timeslot**: Only a single episode from the playlist will be broadcast during the selected timeslot.
-  - **Play Sequentially to Fill Timeslot**: Episodes from the playlist will play in sequence and loop until the timeslot ends.
+- [Live](Live-Plugin), with a working live server.
+- [PlayLists](PlayLists-Plugin): the shows are playlists.
+- [Rebroadcaster](Rebroadcaster-Plugin) (paid): it sends each episode to the live server.
+- [Scheduler](Scheduler-Plugin), with its cron job running every minute. Slots start at the full hour and the half hour.
 
-![image](https://github.com/user-attachments/assets/2b7a2d9e-9466-4a07-8df2-d89d688179b6)
+## Open the calendar
 
-#### Administrative Control
-- Administrators can schedule any playlist and manage all time slots.
-- Scheduling is done in 30-minute increments, and slots can be extended across multiple durations.
+- Admins: **Admin Panel → Plugins**, **VideoPlaylistScheduler** row, button **Calendar**. Admins can schedule any playlist.
+- Other users: open **Organize Program** in the left menu (the name follows the PlayLists plugin setting) and click **Schedule to play live**. They can schedule only their own playlists, and only if allowed (see below).
 
-#### Regular User Permissions
-- Users in specific user groups can also schedule their playlists.
-- Regular users can only schedule the playlists they created.
+The calendar shows times in each viewer's time zone.
 
-#### Customization Options
-- HTML-enabled notes can be added to time slots for additional context.
-- Notes can include text styles, colors, or other customizations.
+## Create a show
 
-#### Sequential Playback and VOD
-- Episodes in a playlist are broadcasted **one at a time in the order defined by the playlist**.
-- Episodes are available as Video on Demand (VOD) after the live stream ends.
+1. In the calendar, select one or more time slots (30-minute steps).
+2. In the **Playlist Show** tab on the right, choose the playlist (**Select a playlist**), and set **Title**, **Description** and **Color**.
+3. Choose the **Playback Mode**:
+   - **Play One Episode Per Timeslot**: each slot plays the next single episode.
+   - **Play Sequentially to Fill Timeslot**: episodes play one after another until the slot ends.
+4. Choose **On finish** (what happens after the last episode): **Loop** (start again from the first), **Stop**, or **Repeat Last**.
+5. Click **Save**.
 
----
+![Playback mode](https://github.com/user-attachments/assets/2b7a2d9e-9466-4a07-8df2-d89d688179b6)
 
-### Important Notes About Playlist Scheduling
+Episodes play in the playlist order. A show continues from the next episode in its next slot, even on another day. Playlists whose episodes have similar lengths (for example all 30 minutes) fit the slots best.
 
-#### How Episodes Work
-- **Playlists are not continuous streams unless configured**: Each video (episode) in the playlist must be scheduled **individually**, unless the sequential playback mode is enabled.
-  - For example, to play 10 episodes using the default mode, you must schedule 10 separate time slots, specifying when each episode will play.
-  - With the **Play Sequentially to Fill Timeslot** mode, the playlist will play episodes in sequence and loop automatically until the timeslot ends.
-- Episodes are played **in the exact order they are arranged in the playlist**.
-- Playlists with **consistent episode lengths** (e.g., all 30 minutes or all 1 hour) work best:
-  - This ensures that episodes align perfectly with the calendar's time slots.
-  - When playlists loop, consistent durations prevent overlaps or gaps in scheduling.
-- If a playlist spans multiple sessions (e.g., across different days), the next unscheduled episode will start in the following time slot.
+The **Note** tab adds a text note (HTML allowed) to selected slots.
 
-#### Calendar Time Slots
-- Scheduling is based on fixed calendar increments:
-  - Available durations include **30 minutes**, **1 hour**, **1.5 hours**, **2 hours**, etc.
-  - Episodes should match one of these durations for smooth scheduling.
-  - If using sequential playback, the episodes will loop to fill the entire selected time slot.
+## Let other users schedule playlists
 
-#### Behavior of Live Streams
-- **Single Show Rule**:
-  - If a live stream from the **same show** starts while another instance is already running, the current live stream will be dropped, and the new one will begin.
-- **Parallel Live Streams**:
-  - To run multiple live streams simultaneously, they must belong to **different shows**.
+This needs the [Permissions plugin](Permissions-Plugin).
 
----
+1. Open **Admin Panel → Contents → Users Groups** and create or edit a group.
+2. Under **Group Permissions**, tick **Can use calendar** (VideoPlaylistScheduler) and save.
+3. Add the users to that group.
 
-### Allowing Regular Users to Schedule Playlists
+![Can use calendar permission](https://github.com/user-attachments/assets/d8b1b555-233e-4498-b915-8b09cc10ba9d)
 
-#### Create a User Group
-- Go to the user group settings and create a new group.
+![Schedule to play live button](https://github.com/user-attachments/assets/4b3abd69-4bd9-4738-b348-6304f92ce4c3)
 
-#### Enable Calendar Permissions
-- When creating or editing a user group, check the box labeled **"Can use Calendar."**
+## Plugin options
 
-![chrome-capture-2024-11-5 (2)](https://github.com/user-attachments/assets/d8b1b555-233e-4498-b915-8b09cc10ba9d)
+**Admin Panel → Plugins**, **VideoPlaylistScheduler** row, **Edit parameters**:
 
-#### Assign Users to the Group
-- Add users to the group. Any user in this group can schedule playlists they created.
+| Option | Default | What it does |
+| --- | --- | --- |
+| **After the video play in a show change its status** | Active | Status given to each video after it plays in a show: **Do Not Change**, **Active**, **Unlisted**, **Unlisted but Searchable**, **FansOnly** or **Inactive**. |
+| `playCalendarLive` | on | Turns the scheduled playback on or off. |
+| **Rebroadcast to Users_Id** | 0 | If set to a user ID, every scheduled episode is also broadcast on that user's channel. |
 
-#### Access the Calendar
-- Regular users can access the calendar on the **Organize Programs** page. If they have the necessary permissions, they will see a button labeled **"Schedule to play live."**
-
-![chrome-capture-2024-11-5](https://github.com/user-attachments/assets/4b3abd69-4bd9-4738-b348-6304f92ce4c3)
-
----
-
-### Plugin Setup and Usage
-
-#### Accessing the Plugin
-1. **Open Plugins Manager**:
-   - Navigate to the plugins manager page.
-2. **Open the Calendar**:
-   - Click the **Calendar** button in the VideoPlaylistScheduler plugin to access the scheduling interface.
-
-![image](https://github.com/user-attachments/assets/4e5ef2c1-2129-4b98-8b08-ea48b2b0031a)
-
----
-
-### Managing Video Status Post-Playback
-
-#### Steps to Configure Video Status
-1. **Open Plugin Parameters**:
-   - In the plugins manager, locate **VideoPlaylistScheduler** and click **Edit Parameters.**
-
-2. **Set Status Options**:
-   - In the dropdown labeled **"After the video play in a show change its status,"** select one of the following:
-     - **Do Not Change**: The video’s status remains the same after playback.
-     - **Active**: The video stays visible and accessible.
-     - **Unlisted**: The video is hidden from public listings but accessible via direct link.
-     - **Unlisted but Searchable**: Hidden from listings but still searchable.
-     - **FansOnly**: Access limited to fans only.
-     - **Inactive**: The video becomes unavailable after playback.
-
-3. **Additional Options**:
-   - **Play Calendar Live**: Enable or disable live calendar playback.
-   - **Rebroadcast to Specific User ID**: Enter a User ID to rebroadcast calendar events to a specific profile.
-
----
-
-### Creating a Show
-
-#### Select Time Slots
-- In the calendar, choose one or more time slots for your show.
-
-#### Configure Show Details
-- In the **Playlist Show** tab (right panel), search for your playlist, add a title, and select a color to categorize your show.
-- Select the **Playback Mode**:
-  - **Play One Episode Per Timeslot**: A single episode will be played during the scheduled time slot.
-  - **Play Sequentially to Fill Timeslot**: Episodes will play in sequence and loop until the time slot ends.
-
-![image](https://github.com/user-attachments/assets/d8b1b555-233e-4498-b915-8b09cc10ba9d)
-
-#### Save
-- Click **Save** to confirm the show and time slots.
-
----
-
-### Advanced Scheduling Techniques
-
-#### Cross-Day Scheduling
-- Schedule shows to span multiple days. For example, a playlist scheduled for Monday at 3 PM and Wednesday at 5 PM will resume with the next unscheduled video in the sequence during each session.
-
-#### Recurring Playlist Scheduling
-- Playlists set for different days and times will always play videos in the order defined by the playlist.
-
----
-
-### Dependencies
-
-#### Rebroadcaster Plugin
-- Manages stream rebroadcasts.
-- [Rebroadcaster Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Rebroadcaster-Plugin)
-
-#### Scheduler Plugin
-- Provides core scheduling features.
-- [Scheduler Plugin Wiki](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin)
-
-#### Playlist Plugin
-- Manages playlists, essential for scheduling.
-
-#### Live Plugin
-- Manages live streaming and ensures smooth broadcasts.
-
----
-
-### Playback mode summary
-
-- Use the **Play One Episode Per Timeslot** mode for precise control.
-- Choose the **Play Sequentially to Fill Timeslot** mode to loop episodes and fill the scheduled time automatically.
+![Plugin options](https://github.com/user-attachments/assets/4e5ef2c1-2129-4b98-8b08-ea48b2b0031a)
 
 ## Common questions
 
-**Why is the wrong episode playing?** Check playlist order, playback mode, slot start/duration, timezone, and prior-slot state.
+**Nothing plays at the scheduled time.** Check that the Scheduler cron runs, that `playCalendarLive` is on, and that Rebroadcaster works for a single video ([Rebroadcaster](Rebroadcaster-Plugin)).
 
-**Why is there a gap or overlap?** Compare actual episode durations with calendar slots and use consistent durations when looping.
+**The wrong episode is playing.** Check the playlist order, the **Playback Mode** and **On finish**.
 
-**Why can a user not schedule a playlist?** Check user-group permission and confirm the user owns the playlist.
+**There is a gap or an overlap.** Compare the real video lengths with the slot lengths.
 
+**A user cannot schedule a playlist.** The user's group needs **Can use calendar**, and the playlist must belong to that user.

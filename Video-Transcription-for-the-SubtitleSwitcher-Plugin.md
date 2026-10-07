@@ -1,90 +1,71 @@
-# SubtitleSwitcher Plugin for AVideo
+# Video transcription and subtitles
 
-**SubtitleSwitcher** lets users upload or manually create `.srt` and `.vtt` subtitle tracks. It can also use the offline **Vosk** speech-recognition service for automatic transcription.
+You can create subtitles automatically from what is spoken in a video. The subtitles are shown in the player by the [SubtitleSwitcher plugin](SubtitleSwitcher-Plugin). For uploading or typing subtitles by hand, and for the plugin options, see [SubtitleSwitcher](SubtitleSwitcher-Plugin).
 
-> ⚠️ **Note:** The Vosk transcription functionality is **deprecated**.
-> ✅ For improved transcription quality, it is recommended to use the **AI Plugin**:
-> [AI Plugin – Automatic Transcription](https://github.com/WWBN/AVideo/wiki/AI-Plugin#automatic-transcription)
+> ⚠️ **Note:** The old Vosk transcription described below is **deprecated**.
+> ✅ Use the **AI plugin** instead: [AI Plugin – Automatic Transcription](AI-Plugin#automatic-transcription)
 
-This tutorial will guide you through the installation and configuration of the SubtitleSwitcher plugin and the Vosk transcriber.
+## Recommended: the AI plugin
 
----
+The [AI plugin](AI-Plugin#automatic-transcription) sends the video's audio to the StreamPHP AI service and saves the transcription as a subtitle track on your site. It can also translate the subtitles into other languages. The service uses paid credit; see the AI plugin page for setup and prices.
 
-## SubtitleSwitcher Plugin Options
+1. Enable **SubtitleSwitcher** and the **AI** plugin in **Admin Panel → Plugins**.
+2. Request a transcription for the video as described on the [AI plugin page](AI-Plugin#automatic-transcription).
+3. Open the video, turn the subtitles on in the player, and review them.
 
-Upon installation of the SubtitleSwitcher plugin, several options are available for customization:
+Always review automatic subtitles before relying on them: check names, punctuation, timing and sensitive words.
 
-- **subtitleDivStyle**: Defines the appearance of the subtitle section.
-- **disableSubtitleSettings**: If enabled, the user won't be able to modify subtitle settings.
-- **disableUTF8Encode**: Turns off UTF8 encoding for subtitles.
-- **addClosedCaptionIcons**: Adds icons to the closed captions.
-- **defaultSubtitleIsOff**: Defines if subtitles are turned off by default.
-- **defaultSubtitleLanguage**: Sets the default subtitle language.
-- **defaultSubtitleLanguageUseUserLocation**: If enabled, the default subtitle language is based on the user's location.
-- **automaticTranscript**: If enabled, use Vosk transcriber for automatic transcriptions. (Deprecated)
-- **automaticTranscriptModelPath**: Sets the file path for the Vosk language model.
+## The Transcriber (Vosk, deprecated)
 
-Once the plugin is enabled, two new options will appear in the video manager:
+**Vosk** is an offline speech-recognition tool that runs on your own server. When the `vosk-transcriber` command is installed on the site server, SubtitleSwitcher uses it to create a subtitle for each video that has none, in the background, when the video is added or opened. It:
 
-- **Create Subtitle**: Opens an editor to manually create subtitles by setting the start/end times and the subtitle text.
-- **Upload Subtitle**: Allows for uploading `.srt` or `.vtt` files.
+- uses the server's CPU and skips a run while the CPU is above 50%;
+- transcribes one video at a time;
+- makes an MP3 of the video first if there is none;
+- is less accurate than the AI plugin.
 
-![chrome-capture-2023-7-1](https://github.com/WWBN/AVideo/assets/18009293/06286294-df1f-437e-9249-efd4ed4d1eaa)
+It is controlled by the deprecated options `automaticTranscript` (on by default) and `automaticTranscriptModelPath` in **SubtitleSwitcher → Edit parameters**. Tick **Show Deprecated Options** to see them. To stop it, turn off `automaticTranscript`.
 
----
+### Install the transcriber
 
-## The Transcriber
+**Advanced (server access needed).** Open a terminal on the server (SSH) and run:
 
-**Vosk** is an offline speech recognition toolkit that supports multiple languages. The **Vosk-transcriber** is a Python package that utilizes the Vosk library to transcribe audio files. By installing Vosk-transcriber in Ubuntu, you can enable the SubtitleSwitcher plugin to automatically transcribe videos and audio.
-
-> ⚠️ **Important**: The Vosk integration is deprecated.
-> For a modern and more accurate alternative, please refer to the [AI Plugin – Automatic Transcription](https://github.com/WWBN/AVideo/wiki/AI-Plugin#automatic-transcription)
-
-### Update your system
-
-Before installing new packages, it's a good practice to update your system. Open a terminal and run:
-
-```
-sudo apt update && sudo apt upgrade
+```bash
+sudo apt update
+sudo apt install python3-pip
+sudo pip3 install --break-system-packages vosk
+which vosk-transcriber
 ```
 
-### Python installation from PyPi
-
-The easiest way to install the Vosk API is with pip. You do not have to compile anything.
-
-#### Requirements:
-- Python version: 3.5–3.9
-- pip version: 20.3 or newer
-
-#### Install Vosk:
-```
-pip3 install vosk
-```
+The last command should print `/usr/local/bin/vosk-transcriber`. Ubuntu 24.04 and 26.04 refuse a plain `pip3 install` ("externally-managed-environment"); `--break-system-packages` installs Vosk for the whole system, outside Ubuntu's package manager.
 
 More information: https://alphacephei.com/vosk/install
 
 ### Download a Vosk language model
 
-Download a pre-built model from:
+Without a model path, Vosk downloads a small English model the first time it runs (the server needs internet access). For another language, download a model and point the plugin to it.
+
+Models are listed on:
 
 - [Vosk Models Page](https://alphacephei.com/vosk/models)
 - [GitHub Models List](https://github.com/alphacep/vosk-api/blob/master/doc/models.md)
 
-Example:
-```
-wget https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+Example (English; replace the file name with the model you choose):
+
+```bash
+cd /var/www
+sudo wget https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+sudo unzip vosk-model-small-en-us-0.15.zip
 ```
 
-### Extract the model:
+Then set `automaticTranscriptModelPath` to the extracted folder, for example `/var/www/vosk-model-small-en-us-0.15`, and save.
 
-```
-unzip vosk-model-small-en-us-0.15.zip
-```
+To remove Vosk later: `sudo pip3 uninstall --break-system-packages vosk`.
 
 ## Common questions
 
-**Why is transcription empty or inaccurate?** Check audio presence/quality, language/model match, Vosk service status, permissions, and logs.
+**Why is the transcription empty or inaccurate?** The video has little or unclear speech, the model language does not match the video, or the server was too busy. With Vosk, check that `which vosk-transcriber` prints a path and look at the logs ([How to find errors](How-to-find-errors-on-AVideo-Platform)). For better results, use the AI plugin.
 
-**Should generated captions be published without review?** No. Review timing, names, punctuation, and sensitive terms.
+**Should generated captions be published without review?** No. Review timing, names, punctuation and sensitive terms.
 
-**Why does the player not list the subtitle?** Check file format/encoding, language label, video assignment, SubtitleSwitcher status, and file access.
+**Why does the player not list the subtitle?** See the problems table on the [SubtitleSwitcher page](SubtitleSwitcher-Plugin).

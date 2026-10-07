@@ -1,73 +1,82 @@
 # Changing the domain or URL of an AVideo installation
 
-Changing the public URL affects sign-in, Encoder callbacks, live hooks, embeds, storage/CDN links, payment webhooks, mobile apps and search engines. Plan a maintenance window and keep the old URL available long enough to verify redirects.
+The site address is saved in `videos/configuration.php`. Changing it also affects the Encoder, the live server, HTTPS, payment and login callbacks, embeds and apps that use the old address. Plan a maintenance window.
 
 ## Before the change
 
-1. Back up the database, `videos/`, `.env` if used, and all application/Encoder configuration.
-2. Lower DNS TTL in advance when you control it.
-3. Create DNS records for the new domain and obtain a valid HTTPS certificate.
-4. Inventory integrations that contain the old URL: Encoder, Live/NGINX hooks, Socket/WebRTC, CDN/storage, OAuth, payments, SMTP links, mobile apps and external embeds.
-5. Decide whether the installation is also moving to a different directory/server. A path move is separate from a domain change.
+1. Make a [backup](How-to-make-a-backup) of the database and `videos/configuration.php` (and of the Encoder, if you have your own).
+2. Point the new domain's DNS A record to the server.
+3. Make a list of everything that uses the old address: your own Encoder, the live server, CDN/storage, social login, payment webhooks, mobile apps, embeds on other sites.
 
 ## Change the main AVideo URL
 
-Update `webSiteRootURL` in:
+**Advanced (server access needed).** Edit the configuration file (replace the path if your site is elsewhere):
 
-```text
-[AVideo directory]/videos/configuration.php
+```bash
+sudo cp /var/www/html/AVideo/videos/configuration.php ~/configuration.php.backup
+sudo nano /var/www/html/AVideo/videos/configuration.php
 ```
 
-Use the complete public base URL, including HTTPS, any subfolder and the final slash, for example:
+Change the `webSiteRootURL` line to the new address, with `https://` and the final `/`:
 
 ```php
-$global['webSiteRootURL'] = 'https://video.example.com/';
+$global['webSiteRootURL'] = 'https://new-domain.com/';
 ```
 
-Do not post the rest of this file publicly; it contains database credentials.
+Replace `new-domain.com` with your new domain (include the folder if AVideo is in one, for example `'https://new-domain.com/AVideo/'`). Save with `Ctrl+O`, `Enter`, `Ctrl+X`. Do not post this file anywhere: it contains the database password.
 
 ![Example of the main AVideo URL in configuration.php](https://user-images.githubusercontent.com/18009293/94989297-f8cf0380-0549-11eb-86e4-053e1331001f.png)
 
-If the filesystem location also changed, verify `systemRootPath` in the same file. Use the real absolute directory and preserve its trailing directory separator as expected by the generated configuration.
+If you also moved the files to another folder, change `systemRootPath` in the same file (with the final `/`).
+
+Do not use `install/updateStreamerURL.php`: it does not work in the current version.
+
+Then clear the cache: sign in, open **Site Configurations**, tab **Advanced Configuration**, and click **Clear Cache Directory**.
+
+## Update the web server and HTTPS
+
+The web server must answer for the new domain and have a certificate for it. On a server installed with the [Ubuntu guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform), the Apache site files are `/etc/apache2/sites-available/avideo.conf` and `/etc/apache2/sites-available/avideo-le-ssl.conf`. Change the `ServerName` line in both to the new domain, then check the configuration and request a certificate:
+
+```bash
+sudo apache2ctl configtest
+sudo systemctl reload apache2
+sudo certbot --apache -d new-domain.com
+```
+
+If `configtest` shows an error, fix it (or restore your copy of the file) before reloading.
 
 ## Update surrounding services
 
-- Change the Encoder's Streamer/site URL and test a small upload.
-
-  ![Change the Encoder URL in AVideo](https://user-images.githubusercontent.com/18009293/94989365-a80bda80-054a-11eb-918a-858b9fa1ee63.png)
-
-- Change AVideo's configured Encoder URL if the Encoder address changed.
-- Update NGINX RTMP callback hooks and Live plugin player/stats/control addresses.
-- Review CustomizeAdvanced and other plugins for hard-coded domains.
-
-  ![Review hard-coded URLs in CustomizeAdvanced](https://user-images.githubusercontent.com/18009293/94989406-f7520b00-054a-11eb-9ff4-bc00fb4eadd8.png)
-
-- Update Apache/Nginx virtual host, reverse proxy, CORS, Content-Security-Policy and trusted-proxy configuration.
-- Update CDN origins, object-storage public URLs and cache rules.
-- Update OAuth redirect URIs, payment webhooks and other third-party callbacks in both AVideo and the provider dashboard.
-- Update cron jobs, systemd services, mobile apps and external iframe/embed code.
+- **Your own Encoder:** sign in to the Encoder as administrator, open the **Configurations** tab and add the new site address to **Allowed Streamers Sites** (if the list is not empty). If the Encoder's own address changed too (for example an Encoder in `https://old-domain.com/Encoder/`), change `webSiteRootURL` in the Encoder's `videos/configuration.php` the same way.
 
   ![Change the Streamer URL in the Encoder configuration](https://user-images.githubusercontent.com/18009293/94989341-64b16c00-054a-11eb-99a7-f75b4d45c59d.png)
 
-Search the application configuration and database-backed plugin parameters for the old hostname, but do not run a blind database-wide text replacement: serialized/JSON data, historical descriptions and signed URLs can be damaged.
+- **Encoder address in AVideo:** if the Encoder address changed, open **Site Configurations**, tab **Advanced Configuration**, change **Encoder URL** and click **Save**.
+
+  ![Change the Encoder URL in AVideo](https://user-images.githubusercontent.com/18009293/94989365-a80bda80-054a-11eb-918a-858b9fa1ee63.png)
+
+- **Live server:** replace the old domain wherever it appears in the live server's `nginx.conf` (for example the `on_publish`, `on_publish_done` and `on_record_done` lines) and in the [Live plugin](Live-Plugin) settings, then restart NGINX (see [How to restart NGINX](How-to-Restart-Nginx)).
+- **Plugins:** check plugin settings that contain full addresses, for example in **CustomizeAdvanced**, CDN and storage plugins.
+
+  ![Review hard-coded URLs in CustomizeAdvanced](https://user-images.githubusercontent.com/18009293/94989406-f7520b00-054a-11eb-9ff4-bc00fb4eadd8.png)
+
+- **Outside services:** update the redirect/callback addresses in your social login apps (Google, Facebook...), payment webhooks (PayPal, Stripe...), the mobile app, and embed codes on other sites.
+
+Do not run a find-and-replace on the whole database: it can damage saved settings.
 
 ## Redirect the old address
 
-After the new site works, configure a permanent redirect from the old public URL to the matching new URL when appropriate. Keep internal RTMP hooks and webhooks in mind: some clients do not follow redirects correctly, so update their configured endpoints instead of relying on the redirect.
+When the new address works, make the old domain redirect permanently to the new one (on the server or at your DNS/CDN provider), so old links keep working. Callbacks from the live server and payment providers may not follow redirects: change their addresses instead of relying on the redirect.
 
-Avoid redirect loops between the CDN/proxy and origin. Ensure the application receives the correct original HTTPS protocol.
+## Check that everything works
 
-## Verification checklist
+- Sign in and out; request a password-reset e-mail and check its link.
+- Play videos while signed out.
+- Upload and encode a short video.
+- Make a short live test, if you use live.
+- Test private, unlisted and paid content.
+- Test an embed on another site.
+- Test social login and payments.
+- Look for the old address in `videos/avideo.log` and in the browser console.
 
-- Sign in and sign out with a normal user.
-- Request a password-reset e-mail and inspect its link.
-- Play MP4 and HLS while signed out.
-- Upload and encode a small test file.
-- Publish and watch a short live test if Live is used.
-- Test protected/unlisted/group/paid content.
-- Test external storage/CDN, thumbnails, subtitles and downloads.
-- Test iframe embeds on an allowed external domain.
-- Verify OAuth, payment and notification callbacks.
-- Inspect browser console/network and AVideo/Encoder/web-server logs for the old hostname.
-
-Only retire the old host/certificate after traffic and logs show that required clients have moved.
+Turn off the old domain only after everything works with the new one.

@@ -1,5 +1,9 @@
 # LoginLDAP plugin
 
-See [Configure LDAP/Active Directory](Configure-LDAP-Plugin) and [Social and external login plugins](Social-Login-Plugins).
+LoginLDAP lets users sign in to AVideo with their LDAP or Active Directory user name and password. It adds a second sign-in form to the sign-in page. It is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-Keep a local administrator recovery account. Test TLS, bind/search rules, disabled users and group mapping without logging directory passwords.
+Setup, settings, LDAPS and common problems: **[Configure the LDAP plugin](Configure-LDAP-Plugin)**.
+
+Before you turn off the normal sign-in form, make sure an administrator can still sign in (see step 4 of that page).
+
+Other sign-in options: [Social and external login plugins](Social-Login-Plugins).

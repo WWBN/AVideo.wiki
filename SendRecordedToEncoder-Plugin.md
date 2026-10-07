@@ -1,12 +1,14 @@
-# SendRecordedToEncoder plugin documentation
+# SendRecordedToEncoder plugin
 
-SendRecordedToEncoder turns a completed live broadcast into reusable on-demand content. It sends the recording through the Encoder so viewers can watch it again in the formats you offer.
+SendRecordedToEncoder saves live broadcasts as normal videos. When a recorded live ends, it sends the recording to the Encoder, which converts it like any upload. It also adds the **Save Live Now**, **Save The moment** and **Download The moment** buttons for the DVR.
 
-| Related plugin | Added value |
+It is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/). It requires the [Live plugin](Live-Plugin) and a working Encoder.
+
+Setup, options and troubleshooting: [Record Live Stream](Record-Live-Stream).
+
+| Related page | Why |
 | --- | --- |
-| [Live](Live-Plugin) | Broadcast live events |
-| [Record Live Stream](Record-Live-Stream) | Save a live event for later viewing |
-| [VideoHLS](VideoHLS-Plugin) | Offer adaptive playback after encoding |
-| [CDN Storage](CDN-Storage) | Add managed remote capacity for a growing archive |
-
-The workflow requires coordinated live-server recording, secure file retrieval, and a working Encoder connection. Test one short private broadcast before an important event.
+| [Live plugin](Live-Plugin) | Live streaming and the [Control](Live-Plugin#control) module used to start recordings |
+| [Record Live Stream](Record-Live-Stream) | Full setup guide for this plugin |
+| [VideoHLS](VideoHLS-Plugin) | Decides the default format of converted recordings |
+| [Chat2](Chat2-Plugin) | Chat messages can be copied to the recorded video's comments |

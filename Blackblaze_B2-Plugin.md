@@ -1,11 +1,7 @@
 # Blackblaze_B2 plugin
 
-Blackblaze_B2 connects supported media workflows to Backblaze B2 object storage, giving a growing library more room than a small web-server disk.
+Blackblaze_B2 stores your video files (MP4, WebM, MP3 and HLS) in Backblaze B2 cloud storage instead of your server's disk. It is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/). The plugin name keeps the historical spelling "Blackblaze".
 
-| Read this | Purpose |
-| --- | --- |
-| [Backblaze B2 guide](BackBlaze-B2-plugin) | Configure the provider and plugin |
-| [Storage options](Storage-Options) | Compare local, object, CDN, and managed storage |
-| [CDN Storage](CDN-Storage) | Compare with managed storage integrated with AVideo CDN |
+The full setup guide is here: **[Configuring Backblaze B2 cloud storage in AVideo](BackBlaze-B2-plugin)**.
 
-The source directory keeps the historical name `Blackblaze_B2`. Test one unimportant video before moving a production library.
+To compare it with other storage choices, see [Storage options](Storage-Options).

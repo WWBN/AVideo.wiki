@@ -1,28 +1,32 @@
 # BitLy plugin
 
-The BitLy plugin shortens supported AVideo URLs through the Bitly API. A shortened URL redirects through Bitly, so availability, analytics, limits and privacy also depend on that service.
+The BitLy plugin creates a short [Bitly](https://bitly.com/) link for each video. The plugin is free and included in AVideo.
+
+- The short link appears in the video's **Share** menu, in a field called **Bit.Ly**, with a copy button.
+- The [AutoPostOnSocialMedia](AutoPostOnSocialMedia-Plugin) plugin uses it when posting on X.
+- The link is created the first time the video page is shown, then saved with the video and reused.
 
 ## Setup
 
-1. Create a Bitly account and an access token in the current official Bitly dashboard.
-2. Enable `BitLy` and enter the token in `AccessToken`.
-3. Shorten a disposable public AVideo link and test the result while signed out.
-4. Confirm private tokens, administrator URLs and password-reset links are never shortened.
+1. In your Bitly account, create an **access token** (the plugin description links to the Bitly API settings page).
+2. In AVideo, go to **Admin Panel → Plugins**, enable **BitLy**, and click **Edit parameters**.
+3. Paste the token into `AccessToken` and **Save**.
+4. Open a public video, click **Share**, and test the **Bit.Ly** link while signed out.
 
-The access token is a credential. Keep it server-side and rotate it if exposed.
+The access token is a password for your Bitly account. If it leaks, delete it in Bitly and create a new one.
 
 ## Common questions
 
-**Why does the short link show a login/denial page?** Bitly changes only the URL length; AVideo access rules still apply.
+**Why is there no Bit.Ly field?** The token is missing or wrong, or Bitly refused the request (for example, your plan's link limit was reached).
 
-**Can I delete or change a short link?** That depends on the current Bitly account/plan and is not controlled by AVideo.
+**Does the short link bypass video privacy?** No. It only redirects to the normal video page, where AVideo's access rules still apply.
 
-**Does Bitly hide the destination permanently?** No. Visitors and security tools can resolve the redirect.
+**Can I change or delete a short link?** Do that in your Bitly account. AVideo keeps using the link it saved for that video.
 
 ## Related promotion plugins
 
 | Plugin | Added value |
 | --- | --- |
-| [SocialMediaPublisher](SocialMediaPublisher-Plugin) | Helps prepare supported publishing workflows for social networks. |
+| [AutoPostOnSocialMedia](AutoPostOnSocialMedia-Plugin) | Posts video links on X (Twitter). |
 | [TopMenu](TopMenu-Plugin) | Places important campaigns and pages in the main navigation. |
 | [PromoteVideos](PromoteVideos-Plugin) | Gives selected content more visibility on the AVideo site. |

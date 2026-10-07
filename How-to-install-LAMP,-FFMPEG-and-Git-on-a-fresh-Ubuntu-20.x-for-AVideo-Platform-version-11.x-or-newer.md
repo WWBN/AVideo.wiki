@@ -1,5 +1,7 @@
 # Ubuntu 20.x Installation — Archived
 
+> **Outdated page.** This page is kept only for reference and is not maintained. For a new installation, use [Install AVideo on Ubuntu 24.04 or 26.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform).
+
 This previous guide bundled Streamer, Encoder, live-server compilation, global database privileges, public example credentials, broad permissions, and obsolete `youtube-dl` installation into one command. It is no longer safe guidance for a new installation.
 
 Use [Install AVideo on Ubuntu 24.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform), which separates the main site, Encoder, and live server and uses a dedicated database account.

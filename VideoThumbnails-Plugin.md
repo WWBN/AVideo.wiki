@@ -1,28 +1,41 @@
-# Video Thumbnails plugin
+# VideoThumbnails plugin
 
-Video Thumbnails shows a small preview of the selected moment when a viewer hovers over or drags the player timeline. The plugin builds a sprite from frames of the video.
+The VideoThumbnails plugin shows a small preview picture when a viewer moves the mouse over the player progress bar or drags it, so they can see where they are going in the video.
 
 ![Timeline thumbnail preview](https://github.com/WWBN/AVideo/assets/18009293/fa706cd8-f62b-4072-99fa-42ccf91afb33)
 
-## Configure and use it in the UI
+VideoThumbnails is a paid add-on, available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-1. Sign in as an administrator.
-2. Open **Admin → Plugins** and enable **VideoThumbnails**.
-3. Open its parameters and save the preview size and number of clips.
-4. Play a processed video and move the pointer over its timeline.
+## How it works
 
-| Setting | Effect |
+For each video, AVideo asks your [Encoder](Private-Encoder) to build one image (a "sprite") with many small frames of the video. This happens when the Encoder finishes the video, or the first time someone opens a video that has no sprite yet. The sprite is saved next to the video files (`<video name>_thumbsSprit.jpg`) and reused afterwards.
+
+The Encoder must be able to download the video from your site. The Encoder address is the **Encoder URL** field in **Site Configurations**.
+
+## Enable it
+
+1. Go to **Admin Panel → Plugins**.
+2. Find **VideoThumbnails** and turn on its switch.
+3. Open a video, wait a moment, reload, and move the mouse over the progress bar.
+
+## Options
+
+Open **Admin Panel → Plugins**, find **VideoThumbnails** and click **Edit parameters**.
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| `width` | 150 | Width of the preview picture, in pixels |
+| `totalClips` | 100 | Number of frames in the sprite. More frames = more precise preview, but a bigger image to download. |
+| `cacheFiles` | on | Reuses the sprite. Keep it on: when off, the sprite is requested from the Encoder again on every page view. |
+
+Changing `width` or `totalClips` does not rebuild existing sprites.
+
+The **Delete Thumbnails** button on the plugin row deletes sprite files saved directly in the `videos` folder (the storage layout of older AVideo versions). It never deletes videos.
+
+## Problems
+
+| Problem | What to do |
 | --- | --- |
-| `width` | Width of the preview image in pixels |
-| `totalClips` | Number of timeline samples placed in the sprite |
-| `cacheFiles` | Reuses generated files instead of rebuilding them on every request |
-
-The plugin row also has **Delete Thumbnails**, which clears generated thumbnail sprites so they can be recreated. It does not delete the source video.
-
-## Common questions
-
-**Why is no preview shown?** Confirm FFmpeg access, file permissions, source-video availability, and that the player has a usable timeline.
-
-**Why is the first load slower?** A sprite may need to be generated. Keep caching enabled for normal production use.
-
-**Will increasing `totalClips` improve accuracy?** It gives more preview points but also increases processing and file size. Test a moderate value first.
+| No preview on the progress bar | Wait a moment after the first view and reload. Check that the Encoder is online and can reach your site. |
+| Preview missing for embedded (YouTube, Vimeo) videos | Previews are made only for videos hosted on your site. |
+| Previews are missing on many videos | Look for `createStprits` lines in the AVideo log: see [How to find errors](How-to-find-errors-on-AVideo-Platform). |

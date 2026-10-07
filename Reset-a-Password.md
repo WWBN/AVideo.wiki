@@ -1,59 +1,71 @@
 # Resetting an AVideo password
 
-Use the normal e-mail recovery first. Command-line recovery is for the site owner or server administrator when e-mail recovery is unavailable.
+Users can reset their own password by e-mail. If e-mail does not work, or the administrator account is lost, the server administrator can use the command-line tools below.
 
 ## Reset by e-mail
 
-1. Open the AVideo sign-in page.
-2. Select the forgotten-password option.
-3. Enter the username or e-mail requested by the page.
-4. Check the inbox and spam folder, then open the most recent recovery message.
-5. Choose a new, unique password.
+1. Open the sign-in page.
+2. Type your **user name** in the **User** field (or your e-mail, if the site signs in by e-mail).
+3. Click **I forgot my password**, fill in the captcha and confirm.
+4. Open the newest message in your inbox (check the spam folder) and click **Reset password**.
+5. Choose a new password.
 
-If no message arrives, wait a few minutes and request it only once more. Repeated requests can invalidate an older link. The administrator should then check the site's outgoing-email configuration and mail logs. See [Setting up AVideo to send e-mails](Setting-up-AVideo-Platform-to-send-emails).
+Each request creates a new link and the older links stop working; a link is valid for 24 hours. If no message arrives, ask the site administrator. For administrators: the site must be able to send e-mail ([Setting up AVideo to send e-mails](Setting-up-AVideo-Platform-to-send-emails)). No e-mail is sent, although the page says "E-mail sent", when the account is inactive or has no e-mail address.
 
-## Reset from the server
+## Too many failed login attempts
 
-You need shell access to the AVideo installation. The recovery script can only run from the command line.
+After too many wrong passwords, AVideo stops checking passwords for a while and shows **"Too many failed login attempts. Try again later."**, even if the next password is right:
+
+- 10 failed attempts for the same account from the same IP address, or
+- 100 failed attempts from the same IP address for any accounts,
+
+within 15 minutes. Wait up to 15 minutes and try again with the right password. Resetting the password does not remove the block sooner.
+
+Many users behind one IP address (a school or office network) share the 100-attempt limit. Advanced: an administrator can raise the limits in `videos/configuration.php`, for example `$global['failedLoginMaxPerAccount'] = 20;` and `$global['failedLoginMaxPerIP'] = 300;` (back up the file first).
+
+## Reset from the server, Advanced (server access needed)
+
+Open a terminal on the server (SSH). These scripts only run from the command line. If AVideo is not in `/var/www/html/AVideo`, change the path.
+
+### Change a user's password
 
 ```bash
 cd /var/www/html/AVideo/install
-php recoverPassword.php
+sudo -u www-data php recoverPassword.php
 ```
 
-Enter the exact username, type a strong new password, confirm it and answer whether the user's e-mail should also be marked as verified. Only answer `yes` when the address really belongs to that user.
+The script asks for:
 
-The installation path may be different on your server. Do not put the password directly in the command: command arguments can be stored in shell history or visible to other processes. The interactive prompts are safer.
+1. the **user name** (exact);
+2. the new password, then the same password again (it is visible while you type, so make sure nobody is watching);
+3. whether to also mark the user's e-mail as verified: type `yes` only if you know the address belongs to that user.
 
-After the reset:
+It answers "Your new password was saved". It also makes the account active if it was inactive. "User (...) Not found" means the user name is wrong.
 
-- sign in and confirm the account works;
-- do not send the password through a public ticket or chat;
-- investigate unexpected password changes as a possible security incident;
-- configure outgoing e-mail so the normal recovery process works next time.
+The script also accepts the user name and password as arguments, but do not use that: the password would stay in the shell history.
+
+### Make an existing user an administrator
+
+```bash
+cd /var/www/html/AVideo/install
+sudo -u www-data php makeAdmin.php
+```
+
+Type the user name. The script answers "Your user ... is admin now" and also makes the account active.
+
+### Create a new administrator
+
+```bash
+cd /var/www/html/AVideo/install
+sudo -u www-data php createAdminUser.php
+```
+
+Type a new user name and a password. The account gets the placeholder e-mail `username@username.com`: sign in and change it in **My Account**. If the user name already exists, the script answers "User already exists" and changes nothing.
 
 ## Common questions
 
-**Why did the recovery message not arrive?** Check the spam folder, confirm the account address, wait a few minutes, and request one new message. The administrator should test [outgoing e-mail](Setting-up-AVideo-Platform-to-send-emails) and inspect the matching mail/application error.
+**Can an administrator see a user's old password?** No. AVideo stores only a scrambled (hashed) form. Reset it instead.
 
-**Why does the newest link say it is invalid?** Recovery links can expire or be replaced by a later request. Use only the newest message and confirm that the website URL, HTTPS, and server time are correct.
+**Someone changed an administrator account without permission?** Treat it as a possible break-in: see [Security and incident response](AVideo-Platform-Security-Releases).
 
-**Can an administrator see the old password?** No. A secure password is not stored in readable form. Reset it through the supported workflow instead of asking the user to reveal it.
-
-**Should I mark the e-mail as verified in the command-line script?** Only when you independently know that address belongs to the user. Password recovery and e-mail identity verification are separate decisions.
-
-**What if an administrator account changed unexpectedly?** Treat it as a possible security incident: preserve logs, disable or isolate affected access, rotate credentials from a clean device, and follow the [security checklist](AVideo-Platform-Security-Releases).
-
-## This is different from resetting plugins
-
-`recoverPassword.php` changes one user's password. `resetPlugins.php` changes plugin configuration and can deactivate plugins; it does not recover a user account. See [Resetting an AVideo plugin](How-to-Reset-an-AVideo-Plugin) before using it.
-
-The server-side plugin reset menu historically offered these choices:
-
-| Choice | Effect | Risk |
-| --- | --- | --- |
-| Reset all plugin parameters | Returns saved plugin parameters to defaults | Removes configuration for payments, storage, login, ads, and other features |
-| Reset only CustomizeUser parameters | Limits the reset to CustomizeUser | Still removes that plugin's custom settings |
-| Reset all plugins and deactivate them | Resets parameters and disables plugins | Can immediately remove business and access features from the site |
-
-Do not choose an option while troubleshooting a password. Back up the database and record plugin settings first.
+**Is `resetPlugins.php` a password tool?** No. It erases plugin settings and can turn off every plugin. Do not use it to recover an account; see [How to reset an AVideo plugin](How-to-Reset-an-AVideo-Plugin).

@@ -1,186 +1,142 @@
 # Live plugin
 
-Before using the **Live Plugin**, get a single-quality test stream working and confirm that your server is configured correctly. Then add recording, adaptive quality, payment or restreaming one feature at a time.
+The **Live** plugin lets your users broadcast live video with OBS, a mobile app or a webcam, and lets viewers watch it on your site. It is free and included in AVideo.
 
----
+The plugin does not stream video by itself. It needs a **live server** (NGINX with the RTMP module) that receives the stream and creates the HLS files the player loads. Get one simple live stream working first, then add recording, adaptive quality, payments or restreaming one at a time.
 
-## 1. NGINX RTMP Server Setup
+## Before you start
 
-The Live Plugin requires an **NGINX RTMP Server** for handling live streams. Follow the [stream-server tutorial](Set-up-my-own-Stream-Server) to set it up. While other RTMP servers are supported, **NGINX RTMP** offers the best integration. For third-party RTMP servers, use the **LiveLinks Plugin** for compatibility.
+1. Install the live server: [Set up your own live server](Set-up-my-own-Stream-Server). With Docker it is already included.
+2. Use HTTPS on your site. Then the player URL must also be HTTPS (port `8443` by default).
+3. Give live permission to the users who will broadcast: **Admin Panel → Contents → Users**, edit the user, enable **Can Stream Videos**.
+4. Read [How to start a live stream](How-to-make-a-live-stream).
 
----
+Other RTMP/HLS servers (Wowza and others) are not controlled by this plugin. To show a stream from an outside HLS server, use the [LiveLinks plugin](LiveLinks-Plugin).
 
-## 2. Live Streaming Features (Optional)
+## Where to change the settings
 
-| Feature                              | Description                                                                                                                                       |
-|-------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| **💰 Pay-Per-View (PPV)**           | Charge users for accessing live streams, enabling monetization of live events. [Set up PPV](PayPerView-Live-Plugin). |
-| **🔄 Restreaming**                  | Broadcast your stream simultaneously to other platforms like YouTube or Facebook. [Restream guide](Restream).       |
-| **📼 Recording Live Streams**       | Save and store live broadcasts automatically for future viewing. [Learn more](Record-Live-Stream).                  |
-| **⚙️ Adaptive Bitrates**            | Dynamically adjust stream quality based on the viewer's bandwidth for optimal viewing experience. [Setup guide](Adaptive-Bitrates-on-Livestream). |
-| **🗓️ Livestream Playlists**         | Schedule video playlists to stream live, allowing for automated broadcasting. [Details](VideoPlaylistScheduler-plugin). |
-| **♻️ Rebroadcast Videos**           | Rebroadcast stored videos as live content, creating the effect of a live event for pre-recorded material. [Rebroadcaster guide](Rebroadcaster-Plugin). |
+Open **Admin Panel → Plugins**, find **Live** and click **Edit parameters**. Many settings below are hidden until you tick **Show Advanced Options** at the top of that window. The same options are also listed, by field name, on **Admin Panel → Contents → Live Stuff**.
 
----
+If the live server is on the same machine as AVideo, the default values are usually right.
 
-## 3. Core Configuration Parameters
+| Setting (field name) | Default | What it does |
+| --- | --- | --- |
+| **RTMP Server URL** (`server`) | `rtmp://your-domain/live` | Address OBS sends the stream to. |
+| **Player URL** (`playerServer`) | `https://your-domain:8443/live` (`http://...:8080/live` on HTTP sites) | Address the player uses to load the HLS files. Must be HTTPS if your site is HTTPS. |
+| **Stats Page URL** (`stats`) | `https://your-domain:8443/stat` | NGINX statistics page; AVideo reads it to know who is live. |
+| **RTMP Callback Secret** (`callbackSecret`) | empty | Needed only when NGINX runs on another server. See [Set up your own live server](Set-up-my-own-Stream-Server). |
+| **HLS Path URL** (`hls_path`) | `/HLS/live` | Folder AVideo cleans when a live is stopped. |
+| **Disable DVR** (`disableDVR`) | off | Turns off rewinding a live. The DVR length is `hls_playlist_length` in `nginx.conf` (60 minutes in the AVideo file). |
+| **Save Live is the Default** (`saveLiveIsTheDefault`) | on | Default value of the **Auto record this live** switch on the live page. Recording must be set up: [Record Live Stream](Record-Live-Stream). |
+| **Allow Multiple Lives Per User** (`allowMultipleLivesPerUser`) | on | Lets a user run several lives at the same time. |
+| **Button Title** (`button_title`) | `LIVE` | Text of the top menu button that opens the live page. |
+| **Live Protection** (`protectLive`) | off | See [Protect your live stream](#protect-your-live-stream). |
+| **Adaptive mode** (`useAadaptiveMode`) | off | See [More simultaneous connected users (adaptive mode)](#more-simultaneous-connected-users-adaptive-mode). |
+| **Use Live Servers** (`useLiveServers`) | off | See [Livestream server balance](#livestream-server-balance). |
+| **Disable Restream** (`disableRestream`) | off | See [Restream](#restream). |
+| **Automatically end offline live sessions every hour** (`autoFishLiveEveryHour`) | off | Marks a live as finished if its playlist can no longer be loaded. |
 
-If NGINX RTMP is on the **same server** as AVideo, the default settings usually suffice. For custom setups or external servers, adjust these parameters:
+The plugin row in **Admin Panel → Plugins** also has these buttons: **Edit Live Servers**, **Mark all as finished**, **Delete History** and **Test Stats** (checks the Stats Page URL).
 
-- **🖥️ RTMP Server URL** (`server`): `rtmp://your-domain/live`
-- **🌐 HTML5 Player URL** (`playerServer`): `https://your-domain:8443/live`
-- **📊 Stats Page URL** (`stats`): `https://your-domain:8443/stat`
-- **🔁 Restreamer URL** (`restreamerURL`): `your-domain/plugin/Live/standAloneFiles/restreamer.json.php`
-- **🔧 Control URL** (`controlURL`): `your-domain/plugin/Live/standAloneFiles/control.json.php`
-- **🛠️ Control Server** (`controlServer`): `http://localhost:8080/`
-- **🌐 Use External Live Servers** (`useLiveServers`): `false`
-- **📂 HLS Path** (`hls_path`): `/HLS/live`
+## Optional features
 
----
+| Feature | Plugin | Guide |
+| --- | --- | --- |
+| Sell tickets to a live | PayPerViewLive (paid) | [PayPerView Live](PayPerView-Live-Plugin) |
+| Send the live to YouTube, Facebook, Twitch... | Live (included) | [Restream](Restream) |
+| Save the live as a video | SendRecordedToEncoder (paid) | [Record Live Stream](Record-Live-Stream) |
+| Several qualities for slow connections | Live (included) | [Adaptive Bitrates](Adaptive-Bitrates-on-Livestream) |
+| Broadcast a video as if it were live | Rebroadcaster (paid) | [Rebroadcaster](Rebroadcaster-Plugin) |
+| Play playlists live on a calendar | VideoPlaylistScheduler (paid) | [VideoPlaylistScheduler](VideoPlaylistScheduler-plugin) |
+| Go live from the browser webcam | WebRTC (included) | [WebRTC plugin](WebRTC-plugin) |
+| Show how many people are watching | LiveUsers (paid) | [LiveUsers](LiveUsers-Plugin) |
 
-## 4. Optional Configuration Parameters
+Paid plugins are available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-- **⏪ Disable DVR** (`disableDVR`): `false`
-- **🖼️ Disable GIF Thumbnails** (`disableGifThumbs`): `false`
-- **📷 Disable Live Thumbnails** (`disableLiveThumbs`): `false`
-- **📜 Hide Live Streams on Video List** (`doNotShowLiveOnVideosList`): `false`
-- **🔒 Protect Live** (`protectLive`): `false`
-- **🔢 Limit Live Streams Shown** (`limitLiveOnVideosList`): `12`
+## Restream
 
----
+Restream sends your live to other platforms (YouTube, Facebook, Twitch or any RTMP address) at the same time. Each user adds the destinations on the live page, tab **Restream**. The restream starts automatically when the broadcast starts.
 
-## 5. NGINX Configuration
+Admins control it with **Disable Restream**, **Who can Restream** (all users or selected user groups) and **Restream Output Resolution** (default 720p, or **Passthrough** to send the original without re-encoding). Full guide: [Restream](Restream).
 
-These configurations are required for protecting your live streams and managing live stream controls. Ensure they are included in your `nginx.conf` file.
+## Livestream server balance
 
-### 5.1 Protecting Your Live Stream
+Use this when you have more than one live server.
 
-For supported protected HLS delivery, including **Live PPV**, use the **VideoHLS plugin**. It controls access to the HLS key for authorized requests, but it is not DRM and cannot prevent screen recording.
+1. In **Edit parameters**, tick **Show Advanced Options** and enable **Use Live Servers**.
+2. In the plugin list, click **Edit Live Servers**.
+3. Add one entry per live server: **Name**, **Rtmp Server**, **Player Server**, **Stats Url**, **Get Remote File URL** (for recordings on a separate server), **Restreamer URL**, **Control URL**, **Status**, and the options **DisableDVR**, **DisableGifThumbs**, **UseAadaptiveMode**, **ProtectLive**.
+4. Each live server must be installed like the first one, with its callbacks pointing to AVideo and the **RTMP Callback Secret** in the callback URLs.
 
-#### NGINX Configuration for HLS Key Protection
+When this is enabled, the broadcaster's live page shows one tab per active server, and the broadcaster chooses which server to stream to (each server has its own RTMP address). AVideo does not move a running stream between servers. The plugin list shows a **Test Server** button for each server.
 
-Ensure your NGINX installation includes the **http_auth_request_module**. Use this build command:
+## Control
 
-```bash
-sudo ./auto/configure --with-http_ssl_module --with-http_stub_status_module --with-http_auth_request_module --add-module=../nginx-rtmp-module --with-cc-opt="-Wimplicit-fallthrough=0"
-```
-
-#### Setting Up Key Protection in `nginx.conf`
-
-1. **RTMP Configuration** (Inside `rtmp` Block):
+AVideo uses the NGINX RTMP **control** module for the live buttons **Start Record**, **Stop Record** and **Disconnect Livestream**, and to start automatic recordings. The AVideo `nginx.conf` already has it:
 
 ```nginx
-rtmp {
-    server {
-        ...
-        application live {
-            ...
-            # HLS encryption settings
-            hls_keys on;
-            hls_fragments_per_key 20;
-        }
-    }
+location /control {
+    allow 127.0.0.1;
+    deny all;
+    rtmp_control all;
 }
 ```
 
-2. **HTTP Configuration for Access Control** (Inside `http` Block):
+Two settings use it (both under **Show Advanced Options**):
 
-```nginx
-http {
-    server {
-        ...
-        location /live {
-            ...
-            location ~ \.key$ {
-                auth_request /auth_key_check;
-                add_header 'Content-Type' 'application/octet-stream';
-                add_header 'Cache-Control' 'no-cache';
-                add_header 'Access-Control-Allow-Origin' '*' always;
-                add_header 'Access-Control-Expose-Headers' 'Content-Length';
-            }
-        }
+- **Control URL** (`controlURL`), default `https://your-site/plugin/Live/standAloneFiles/control.json.php`: the AVideo script that receives the command and checks the token.
+- **Control Server** (`controlServer`), default `http://localhost:8080/`: where that script sends the command.
 
-        location = /auth_key_check {
-            internal;
-            proxy_pass http://localhost/AVideo/plugin/Live/authorizeKeyAccess.php;
-            proxy_pass_request_body off;
-            proxy_set_header Content-Length "";
-            proxy_set_header X-Original-URI $request_uri;
-            proxy_set_header X-Forwarded-For $remote_addr;
-            proxy_set_header User-Agent $http_user_agent;
-        }
-    }
-}
-```
+If NGINX runs on another server, set **Control Server** to `http://LIVE-SERVER-IP:8080/` and add the AVideo server IP to `location /control` (`allow 203.0.113.10;` above `deny all;`). Never remove `deny all;`: anyone who can open `/control` can stop your streams.
 
-- **`/live`**: Serves `.m3u8` and `.key` files, securing key files with authorization checks.
-- **`/auth_key_check`**: Validates key file access to ensure only authenticated users retrieve keys.
+Admins can hide the control buttons from regular users with the options **Show Record Start Button Only to Admin**, **Show Record Stop Button Only to Admin**, **Show Drop Publisher Button Only to Admin**, **Show Drop Publisher and Reset Key Button Only to Admin** and **Show Save DVR Button Only to Admin**.
 
-For detailed instructions on setting up PPV and further protecting live streams, see the [PayPerView Live Plugin guide](PayPerView-Live-Plugin).
+## More simultaneous connected users (adaptive mode)
 
-### 5.2 Control Module
+With one quality, a viewer with a slow connection must download the full bitrate or the video stops. In adaptive mode, the live server creates several qualities (for example 480p, 720p and 1080p) and each player picks the one its connection can handle. This helps more viewers watch smoothly, and lowers the traffic of viewers on small screens or slow networks.
 
-The **Control Module** manages live stream controls such as starting and stopping recordings. This configuration is mandatory for proper management of live streams.
+The cost is CPU: the live server re-encodes every stream into each quality at the same time. Test with your real number of simultaneous broadcasters before using it in production.
 
-Ensure the following setup is included in your `nginx.conf`:
+To enable it, change `nginx.conf` and turn on **Adaptive mode**: [Adaptive Bitrates on Livestream](Adaptive-Bitrates-on-Livestream).
 
-```nginx
-http {
-    server {
-        location /control {
-            allow 127.0.0.1;
-            deny all;
-            rtmp_control all;
-        }
-    }
-}
-```
+## Protect your live stream
 
-For further configuration details, use the [stream-server setup guide](Set-up-my-own-Stream-Server) and the example included with your installed Live plugin version.
+- **Live Protection** (`protectLive`): the player gets the playlist through AVideo (`plugin/Live/m3u8.php`) instead of directly from the live server. Apps that need the direct `.m3u8` address stop working while this is on. Embeds from your site keep working.
+- **HLS encryption**: the AVideo `nginx.conf` has `hls_keys on;`, so live segments are encrypted with a key served by the live server.
+- **Key check (optional)**: inside `location ~ \.key$` the AVideo `nginx.conf` has the line `# auth_request /auth_key_check;`, commented out by default. When it is enabled, NGINX asks AVideo (`plugin/Live/authorizeKeyAccess.php`) before giving the key, using the rules of the [VideoHLS plugin](VideoHLS-Plugin#download-protection). NGINX must be compiled with `--with-http_auth_request_module` (the build in [Set up your own live server](Set-up-my-own-Stream-Server) includes it). Test playback on computers and phones after enabling it.
 
----
+None of this is DRM. Nothing can stop someone from recording the screen.
 
-## 6. Usage
+## Usage
 
-### Publishing a Live Stream
-- Publish using mobile devices or RTMP software (e.g., OBS).
-- Direct webcam publishing via the website interface is **not supported**. [More details](How-to-make-a-live-stream).
+- Broadcast with OBS, a mobile app or the browser webcam: [How to start a live stream](How-to-make-a-live-stream).
+- Save lives as videos: [Record Live Stream](Record-Live-Stream).
+- Troubleshooting: [A live stream does not play](What-to-do-if-your-live-does-not-play).
 
-### Recording and Saving Streams
-- Save live streams automatically for future viewing. [Learn more](Record-Live-Stream).
+## Bandwidth Estimates
 
-Here's the revised section for **Bandwidth Estimates** with a clear explanation:
-
----
-
-### Bandwidth Estimates
-
-This table helps you calculate how much bandwidth your server needs to handle a certain number of viewers at different video resolutions. It shows the amount of data (bandwidth) each viewer will use, helping you determine if your server can support your expected audience size.
-
-Use the **actual encoded bitrate**, not the resolution label, for planning. A useful first estimate is:
+Your server's upload bandwidth limits how many people can watch at once:
 
 ```text
-required outbound Mbps = viewers × delivered Mbps per viewer
+required upload (Mbps) = viewers × bitrate per viewer (Mbps)
 ```
 
-For adaptive streaming, estimate the distribution of viewers among qualities or use the highest delivered bitrate for a conservative test. Do not plan to consume 100% of a network port: protocol overhead, traffic spikes, origin requests and other services need capacity too.
+Use the bitrate you really send (OBS bitrate), not the resolution name. Do not plan to use 100% of the port.
 
-The table below is a simple planning estimate before protocol overhead and other server traffic:
+| Video quality | Bitrate per viewer | Viewers on 100 Mbps | Viewers on 1 Gbps |
+| --- | ---: | ---: | ---: |
+| 1080p | 5 Mbps | about 20 | about 200 |
+| 720p | 2.5 Mbps | about 40 | about 400 |
+| 480p | 1 Mbps | about 100 | about 1,000 |
+| 360p | 0.5 Mbps | about 200 | about 2,000 |
+| 240p | 0.3 Mbps | about 330 | about 3,300 |
 
-| Video quality | Approximate bandwidth per viewer | Viewers on 100 Mbps | Viewers on 1 Gbps | With AVideo CDN |
-| --- | ---: | ---: | ---: | --- |
-| 1080p | 5 Mbps | About 20 | About 200 | Depends on the CDN plan and tested route |
-| 720p | 2.5 Mbps | About 40 | About 400 | Depends on the CDN plan and tested route |
-| 480p | 1 Mbps | About 100 | About 1,000 | Depends on the CDN plan and tested route |
-| 360p | 0.5 Mbps | About 200 | About 2,000 | Depends on the CDN plan and tested route |
-| 240p | 0.3 Mbps | About 330 | About 3,300 | Depends on the CDN plan and tested route |
-
-Real connections need a safety margin, and encoding several qualities also increases CPU, disk, and network work. AVideo CDN can move repeated viewer traffic away from the origin. Run a realistic end-to-end load test before an important event.
+For bigger audiences, a [CDN](CDN-Plugin) serves the viewers instead of your server. Test with a real load before an important event.
 
 ## Common questions
 
-**Why does OBS connect but no viewer video appears?** Check the live-server application/key, callback authorization, HLS segment creation, HTTPS playback URL, and browser network error.
+**OBS connects but the video never appears.** Check the stream key, the `on_publish` callback, that new files appear in `/HLS/live`, and the Player URL. See [A live stream does not play](What-to-do-if-your-live-does-not-play).
 
-**Why does one quality work and another fail?** Inspect the transcoder process and the missing quality's playlist/segments, CPU capacity, and source codec.
+**One quality works and another does not (adaptive mode).** Check the live server CPU and the FFmpeg line in `nginx.conf`.
 
-**How many viewers can one server support?** Measure bitrate × concurrent viewers against safe outbound bandwidth, then include transcoding and protocol overhead. Use a load test.
+**The LIVE button is missing.** The user needs **Can Stream Videos**, and the option **Hide Top Live Settings Button** must be off.

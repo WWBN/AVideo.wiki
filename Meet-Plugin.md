@@ -1,62 +1,61 @@
 # Meet plugin
 
-Meet connects AVideo to a Jitsi meeting server. Users can create or schedule browser-based meetings and, when the selected server and AVideo Live configuration support it, send a meeting to a livestream.
+The **Meet** plugin adds video meetings to your site, using a Jitsi meeting server. Users can start a meeting now or schedule one, invite others with a link, and broadcast a meeting as a live stream. The plugin is free and included in AVideo.
 
-Capacity, recording, livestreaming, branding, and limits come from the selected meeting server—not from enabling the plugin alone.
+## Choose the meeting server
 
-## Create or schedule a meeting in the UI
+In **Admin Panel → Plugins**, **Meet** row, **Edit parameters**, option `server`:
 
-1. Enable **Meet** in **Admin → Plugins** and configure the meeting-server details.
-2. Open **Meet** from the site's top menu.
-3. Select **New Meet** to start now or **Schedule** to create a future meeting.
-4. Enter the requested title, time, access, and other settings.
-5. Save and copy the meeting link from the meeting panel or browser address bar.
+| Choice | What it means |
+| --- | --- |
+| **Default public server** | The free shared server `meet.ypt.me`. Good for tests and small meetings. It is shared with other AVideo sites, so do not use it for private or confidential meetings. |
+| **Custom Jitsi** | Your own Jitsi server. Needed for private meetings and full control. See [Custom Jitsi](Custom-Jitsi). |
+
+The **Check Servers** button on the Meet row shows whether the server answers. Help with your own server is available as a [professional service](mailto:developer@streamphp.com).
+
+## Who can create meetings
+
+- Admins.
+- A user with **Can create meet** enabled (**Admin Panel → Contents → Users**, edit the user).
+- Members of a user group with the permission **Can create meetings** (needs the [Permissions plugin](Permissions-Plugin)).
+
+Other signed-in users can join meetings they are invited to.
+
+## Create or schedule a meeting
+
+1. Open the upload menu and click **Meet** (or open `https://your-site.com/plugin/Meet/`). To also show a **Meet** button in the top menu bar, turn off **Hide Top Button** in the plugin parameters.
+2. The page has the tabs **Meetings**, **Schedule** and **New Meet**.
+   - **New Meet** starts a meeting right away.
+   - **Schedule** opens a form: **Meet Topic**, **Meet Password** (optional), who can join (**Public**, **Logged Users Only** or **Specific User Groups**), **When** (**Now** or **Schedule** with a start time). Click **Save**.
+3. The **Meetings** tab lists **Today**, **Upcoming** and **Past** meetings, with buttons to **Join**, **Copy Link** and **Copy Invitation**.
 
 ![Meet interface](https://user-images.githubusercontent.com/18009293/92325091-3eb5ac00-f01e-11ea-9048-b1606076bbcc.png)
 
-![Copying/sharing a meeting link](https://github.com/user-attachments/assets/6f0ca2cd-8b8b-4b58-81e1-5775a177aa53)
+![Copying a meeting link](https://github.com/user-attachments/assets/6f0ca2cd-8b8b-4b58-81e1-5775a177aa53)
 
-A signed-in participant normally joins with the AVideo profile name/photo. A guest may be asked for a display name, depending on the server and meeting rules.
+Signed-in participants join with their AVideo name and photo. The meeting owner is the moderator; other participants may wait in the lobby until admitted.
 
-## Meet page controls
+The invitation text comes from the `invitation` parameter (placeholders `{UserName}`, `{topic}`, `{meetLink}`, `{password}`).
 
-| Control | Purpose |
-| --- | --- |
-| **Server Status** | Checks whether the selected meeting service is available |
-| **Upcoming Meetings** | Lists scheduled meetings visible to the account |
-| **New Meet** | Creates a meeting immediately |
-| **Schedule** | Creates a meeting for a future time |
-| **Start Livestream** | Appears only when the owner, server, and Live configuration meet the requirements |
+## Broadcast a meeting live
 
-## Choose a meeting server
-
-| Option | Good for | You must verify |
-| --- | --- | --- |
-| Public/shared server | Testing and small non-critical meetings | Current participant, duration, queue, recording, and acceptable-use limits |
-| Managed server | Organizations that want the meeting service operated for them | Quote, capacity, regions, recording/livestreaming, support, and data terms |
-| Self-hosted Jitsi | Teams able to operate real-time infrastructure | Server sizing, updates, TURN/networking, monitoring, recording, and backups |
-
-The following older image is retained for interface/history reference. Do not use numbers shown in an old screenshot as a current service guarantee.
-
-![Historical Meet limits](https://user-images.githubusercontent.com/18009293/92112959-f51e5480-edc4-11ea-97b5-7c962b575a7f.png)
-
-Self-hosting information is available from the [Jitsi Docker project](https://github.com/jitsi/docker-jitsi-meet). Managed deployment assistance is available through [professional support](mailto:developer@streamphp.com).
+A user who can create meetings and has **Can Stream Videos** sees **Start a Live Stream Meeting** on the live page (**LIVE** button). The meeting is sent to your live server like any live. This needs the [Live plugin](Live-Plugin), and the Live option **Disable Meet camera** must be off.
 
 ## Common questions
 
-**Why is the Meet menu missing?** Confirm the plugin is enabled, the account has permission, and the active menu/theme has refreshed.
+**The Meet menu item is missing.** The plugin must be enabled and the user signed in.
 
-**Why does Server Status fail?** Check the meeting-server URL, HTTPS certificate, DNS, network access, credentials, and the server itself.
+**New Meet and Schedule are missing.** The user cannot create meetings (see "Who can create meetings").
 
-**Why is Start Livestream missing?** The account needs the required live permission, and both the meeting server and AVideo Live workflow must support the action.
+**Check Servers fails.** Check the server choice, and for Custom Jitsi the domain, HTTPS certificate and JWT values ([Custom Jitsi](Custom-Jitsi)).
 
-**Why can users join but not hear or see each other?** Check browser permissions, HTTPS, firewall/NAT/TURN configuration, device selection, and the Jitsi server logs.
+**Users join but cannot see or hear each other.** Use HTTPS, allow camera and microphone in the browser, and check the Jitsi server's network (firewall, UDP ports, TURN).
 
 ## Related features
 
 | Plugin | Purpose |
 | --- | --- |
-| [Live](Live-Plugin) | Publishes a supported meeting as a live broadcast |
-| [WebRTC](WebRTC-plugin) | Handles related browser real-time media workflows |
-| [Chat2](Chat2-Plugin) | Adds AVideo chat/interaction |
-| [Record Live Stream](Record-Live-Stream) | Saves a supported live broadcast for later viewing |
+| [Live](Live-Plugin) | Broadcast a meeting as a live stream |
+| [Socket (YPTSocket)](Socket-Plugin) | Direct user-to-user calls (option **Enable Meeting Calls**) |
+| [Chat2](Chat2-Plugin) | Chat on the site |
+| [Record Live Stream](Record-Live-Stream) | Save a broadcast as a video |

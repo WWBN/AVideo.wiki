@@ -1,46 +1,67 @@
-_First of all, make sure to deny access to the /install directory after you have installed successfully installed AVideo Platform. You can create .htaccess to deny all requests ( since you can't do much from a browser, but it's a vulnerability ). You can di it by simply creating the .htaccess_ ( `nano .htaccess` ) _and pasting this ._
+# Command-line tools in the `install` folder
 
-`order deny, allow`
+**Advanced (server access needed).** The `install` folder of AVideo contains the setup page and many small maintenance scripts that you run in a terminal on the server (SSH). They fix or repair things in bulk: recover a password, apply database updates, clean files, and so on.
 
-`deny from all`
+## Keep the `install` folder
 
-`allow from 127.0.0.1`
+Do not delete the `install` folder and do not add your own `.htaccess` to it:
 
+- the setup page locks itself after installation (it only shows "Installation complete");
+- the scripts refuse to run from a browser (they answer "Command Line only");
+- AVideo's own files in this folder are replaced by `git pull`; your changes there would block updates.
 
-_In case you're not going to be using the command lines, then yes you should follow the instruction and delete this directory ._ `rm -r install/`
+## How to run a script
 
-### _1- What are the files inside the install/ directory are used for ?_
+Open a terminal on the server and go to the `install` folder (replace the path if your site is elsewhere):
 
-_They're used to execute command lines for bulk installs, updates, deletes, corrections, restore, and removals. It's a way to connect and communicate your site configuration with the database ._
+```bash
+cd /var/www/html/AVideo/install
+sudo -u www-data php recoverPassword.php
+```
 
-### 2- How to use it? What files are in there?
+Replace `recoverPassword.php` with the script you need. Always run the scripts **from inside the `install` folder**: many of them find the site with a relative path. `sudo -u www-data` runs the script as the web server user (`www-data` on Ubuntu), so the files it creates can still be used by the site. Make a [backup](How-to-make-a-backup) before running anything that changes or deletes data.
 
-_To use it, you need to type:_ `php file_name.php` ; _**example:**_ `php deleteThumbsFiles.php`
+## Useful scripts
 
-_As the project goes forward, new files are created. This are the files there are today:_ 
+| Script | What it does |
+| --- | --- |
+| `recoverPassword.php` | Sets a new password for any user. It asks for the user name, the new password twice, and whether to mark the e-mail as verified. It also activates the user. |
+| `makeAdmin.php` | Makes an existing user an administrator. It asks for the user name. |
+| `createAdminUser.php` | Creates a new administrator. It asks for a user name and a password. |
+| `updatedb.php` | Applies all waiting AVideo database updates, the same as **Update version → Update Now**. |
+| `clearCache.php` | Deletes AVideo's cache. It is rebuilt automatically. |
+| `resetPlugins.php` | Use it if a plugin setting locked you out. Option `1` resets the settings of all plugins, `2` only the settings of **CustomizeUser**, `3` removes all plugins from the database (all plugins become disabled). It also clears the cache. |
+| `installPluginsTables.php` | Creates missing plugin tables. Option `2` creates tables only. Option `4` updates plugins. Options `1` and `3` also **enable** a list of plugins; avoid them on a working site. |
+| `updateDiskUsage.php` | Recalculates the size of every video (used by disk-usage reports). |
+| `deleteOrphanFiles.php` | Lists files in the `videos` folder that no video uses, shows the total size and asks `y/n` before deleting them. |
+| `deleteThumbsFiles.php` | Deletes the generated thumbnail images of all videos so they are created again. |
+| `getAllWebp.php` | Creates the missing animated preview (`.webp`) of each video, using your Encoder. It can take a long time on big sites. |
+| `liveLinks.php` | Prints the live server address and stream key of up to 20 users who can stream. The output contains secret stream keys: do not share it. |
+| `removeRepeatedPlaylists.php` | Removes duplicated empty **Favorite** and **Watch later** playlists. |
+| `removeViewsStatisticsErrors.php` | Removes duplicated view records (keeps one per video per visitor session). |
+| `deleteStorageFiles.php` | Only for the **YPTStorage** plugin: deletes local copies of files already sent to the storage. |
+| `importChannel.php` | Copies the public videos of a channel from another AVideo site. It asks for the channel URL (it must contain `/channel/`). See [Import a channel](Import-Channel-command-line). |
+| `getMp3FromVideo.php` | Creates the MP3 audio copy of one video. It asks for the video ID, and asks `y/n` before replacing an existing MP3. |
+| `getMp3FromAll.php` | Creates the missing MP3 audio copy of every video. It can take a long time on big sites. |
+| `verifyAllMP3Lengths.php` | Checks the MP3 copy of every video and creates it again when it is missing or its length does not match the video. |
 
-![image](https://user-images.githubusercontent.com/52116577/94704775-f2256e00-0348-11eb-8c18-c1c6a6cccc2d.png)
+### Scripts that need `sudo` (root)
 
+| Script | What it does |
+| --- | --- |
+| `fix_dirs_permissions.php` | Gives the `videos` folder (and `Encoder/videos`, if present) back to `www-data` and sets normal permissions (folders 755, files 644). Run it with `sudo php fix_dirs_permissions.php`. |
 
-### 3- Explanation : 
+### Database dump and restore scripts
 
-_The file names themselves are self-explained. But let's walk through them._
+`mysqlDump.php` saves a copy of the database as `videos/mysqldump-<date>.sql`, and `mysqlRestore.php` lists those files and restores the one you choose (or the newest with `php mysqlRestore.php -1`). **Restoring replaces the current database.**
 
-* **checkConfiguration.php**: _Used at the installation process ( don't use it, unless you know what you're doing, mostly trying to re-create the config file under /videos directory ._
-* **deleteThumbsFiles.php**: _Used to delete all thumb files ( NOT THE ORIGINAL ONCES ), only the resized once and the Thumbnails to display when the user is hovering over the progress bar or dragging it to seek, by the plugin [VideoThumbnails]_
-* **installPluginsTables.php**: _Used at the installation process ( don't use it, unless you know what you're doing, mostly trying to re-create the database_ )
-* **removeRepeatedPlaylists.php**: _Does a check on the created playlist on the database, in case of repeated one, will be removed to make your site lighter ._
-* **database.sql**: _The database installed at the installation process ( don't execute it unless you know what you're doing )_
-* **getAllWebp.php**: _Will check if all your videos do have a gif-webp. In case you have 10k videos hosted, this process may take a while. I recommend using crontab for weekly checks. In case a video for some reason doesn't have a gif-webp, will be automatically generated. _
-* **liveLinks.php**: _Executing this command will list all the live links of all your users ( not only the ones online but also offline ) ._
-* **removeViewsStatisticsErrors.php**: _Will remove some errors on the views stats based on sessions_ids_
-* **deleteOrphanFiles.php**: _Will ensure to not have files ( videos/images ) that are not linked to any video hosted on the database. In case you deleted a video, and for some permissions issues files could be there taking space. This command will check in case that happens ._
-* **index.php**: _This is the installer file itself, the one we use to make the first installation. you must run this file from the browser, and it will only work if the videos/configuration.php is NOT present_
-* **makeAdmin.php**: _In case you wanna nominate a user as admin, you can do it from the site ( logged as admin ), or with this command line. You will be prompted to type the username of the one nominated to be admin. Use it only in case for some reason you need a second user admin or you got some issue with your main user admin._
-* **updateDiskUsage.php**: _Does bulk disk usage update. I recommend using crontab for a daily/weekly disk usage update if you wanna skip having to do it manually or from the admin section. Crontab will serve as automizer ._
-* **deleteStorageFiles.php**: _This file is useful only for the ones who have the YPTStorage plugin. In case something happens during the transfer to the storage and some of your files or directories are not deleted, this will help you to find and delete the files that are already on the storage and there is no more need locally_
-* **install.php**: _Used at the installation process to create the config file ._
-* **recoverPassword.php**: _Used to recover the password of any user ._
-* **updateStreamerURL.php**: _In case you have changed your domain name, you can execute this command line instead of having to change it manually from the config file under /videos directory ._
-* **resetPlugins.php**: _Useful to reset access to your site in case you miss configured your plugins and locked yourself out . Example : turning off login portal . Known Related issues:_ https://github.com/WWBN/AVideo-Encoder/issues/360 , https://github.com/WWBN/AVideo/issues/3755
+The `videos` folder is reachable from the internet. Move any dump file out of it as soon as it is created, for example to your home folder. For normal backups, see [Back up and restore AVideo](How-to-make-a-backup).
 
+### Do not use
+
+| Script | Why |
+| --- | --- |
+| `updateStreamerURL.php` | It does not work in the current version: it stops with an error before changing the address. Change the address by hand instead: see [Change the URL of your installation](Change-the-URL-of-your-installation). |
+| `index.php`, `install.php`, `cli.php`, `checkConfiguration.php`, `database.sql` | Used only by the installation itself. |
+
+Other scripts in the folder are for special repairs. Read a script before running it, and ask for help if you are not sure what it does.

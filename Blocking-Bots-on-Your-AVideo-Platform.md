@@ -1,109 +1,71 @@
-# AVideo – Bot Blocking Configuration
+# Blocking bots on your AVideo site
 
-AVideo includes a native mechanism to identify and block unwanted automated access based on the `User-Agent` header sent by HTTP clients. This feature helps mitigate abusive crawling, bandwidth waste, content scraping, and bot-based attacks, while allowing reputable crawlers (e.g., Googlebot) to function normally.
+AVideo can refuse requests from unwanted bots (scrapers, scanners, aggressive crawlers) before it opens the database or a session, so they cost almost nothing. It decides by the `User-Agent` header, the name each browser or program sends. You turn it on with two lists in `videos/configuration.php`.
 
----
+This needs server access (**Advanced (server access needed)**). Bots can fake their `User-Agent`, so this stops only bots that identify themselves honestly.
 
-## 🔐 Purpose
+## How it works
 
-- Protect your server resources from abusive or unknown bots.
-- Reduce unnecessary traffic and CPU usage.
-- Maintain compatibility with trusted bots like search engine crawlers.
+1. If the `User-Agent` contains a word from `$global['stopBotsList']` (upper or lower case does not matter), the request is stopped.
+2. Unless it also contains a word from `$global['stopBotsWhiteList']`: then it is allowed (with at most 5 seconds of processing time).
+3. Requests with no `User-Agent` are not checked.
 
----
+A stopped request gets a short text page, for example:
 
-## ⚙️ How It Works
-
-1. AVideo inspects every incoming HTTP request’s `User-Agent` header during early initialization (in `include_config.php`).
-2. If the header **matches any pattern listed in** `$global['stopBotsList']`, the request is blocked immediately.
-3. If the header **also matches a value in** `$global['stopBotsWhiteList']`, the request is **allowed**.
-4. If the `User-Agent` is empty or unrecognized, the system ignores bot checks.
-
-The check is enforced **before sessions are started or the database is connected**, ensuring low resource impact.
-
----
-
-## 📂 Configuration
-
-Edit the file:  
-```
-/var/www/html/AVideo/videos/configuration.php
-```
-
-### 1. Define Bot Block List
-
-Add the following array to define patterns of unwanted bots:
-
-```php
-$global['stopBotsList'] = array(
-    'headless', 'bot', 'spider', 'rouwler', 'Nuclei', 'MegaIndex',
-    'NetSystemsResearch', 'CensysInspect', 'slurp', 'crawler',
-    'curl', 'fetch', 'loader'
-);
-```
-
-These entries will be matched **case-insensitively** against the incoming `User-Agent` string.
-
----
-
-### 2. Define Bot Whitelist (Optional)
-
-To allow specific bots, even if they match the blocked terms, define:
-
-```php
-$global['stopBotsWhiteList'] = array(
-    'google', 'facebook', 'bing', 'yahoo', 'yandex', 'twitter'
-);
-```
-
-These bots are allowed regardless of partial matches in the block list.
-
----
-
-## 🧾 Example Configuration Snippet
-
-Here’s how your configuration might look with both lists added:
-
-```php
-<?php
-$global['webSiteRootURL'] = 'https://example.com/';
-$global['systemRootPath'] = '/var/www/html/AVideo/';
-
-$global['stopBotsList'] = array('headless', 'bot', 'spider', 'rouwler', 'Nuclei', 'MegaIndex', 'NetSystemsResearch', 'CensysInspect', 'slurp', 'crawler', 'curl', 'fetch', 'loader');
-$global['stopBotsWhiteList'] = array('google', 'facebook', 'bing', 'yahoo', 'yandex', 'twitter');
-
-require_once $global['systemRootPath'].'objects/include_config.php';
-```
-
-> 🛑 **Do not modify** other global variables like `$global['salt']`, database credentials, or system paths unless instructed.
-
----
-
-## 🔍 Behavior Examples
-
-### Example 1 – Unwanted Bot Blocked
-
-- **User-Agent:** `Mozilla/5.0 (compatible; MegaIndexBot/1.0)`
-- **Matches:** `MegaIndex` (in `stopBotsList`) ✅
-- **Not in:** `stopBotsWhiteList` ❌  
-➡️ **Blocked with response:**  
 ```text
-Bot Found [MegaIndex] Mozilla/5.0 (compatible; MegaIndexBot/1.0)
+Bot Found [bot] 2026-01-31 10:00:00 Mozilla/5.0 (compatible; MegaIndexBot/1.0)
 ```
 
----
+The word in brackets is the first word of the list that matched.
 
-### Example 2 – Allowed Search Bot
+The check runs only for requests handled by AVideo (pages, API, video files sent through AVideo). Images and other files that Apache sends directly are not checked.
 
-- **User-Agent:** `Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)`
-- **Matches:** `bot` (in `stopBotsList`) ✅
-- **Also matches:** `google` (in `stopBotsWhiteList`) ✅  
-➡️ **Allowed.** Request continues as normal.
+## Turn it on
 
----
+1. Open a terminal on the server (SSH) and make a backup of the configuration file (it contains your database password, so keep the copy private):
 
-## 📌 Important Notes
+   ```bash
+   sudo cp /var/www/html/AVideo/videos/configuration.php /root/configuration.php.backup
+   sudo nano /var/www/html/AVideo/videos/configuration.php
+   ```
 
-- Matching is based on `stripos()` (case-insensitive substring match).
-- If the request method is `HEAD` and `$global['stopHeadRequests']` is set, the request will be blocked regardless of bot rules.
-- You may log rejected bot attempts by customizing the `error_log()` line inside `include_config.php`.
+2. Find the line that contains `objects/include_config.php` (usually near the end) and paste these lines **just above it**:
+
+   ```php
+   $global['stopBotsList'] = array('headless', 'bot', 'spider', 'rouwler', 'Nuclei', 'MegaIndex', 'NetSystemsResearch', 'CensysInspect', 'slurp', 'crawler', 'curl', 'fetch', 'loader');
+   $global['stopBotsWhiteList'] = array('google', 'facebook', 'bing', 'yahoo', 'yandex', 'twitter');
+   ```
+
+   Lines placed after `include_config.php` have no effect. Do not change anything else in the file.
+
+3. Save (**Ctrl+O**, **Enter**, **Ctrl+X**) and check the file for mistakes:
+
+   ```bash
+   sudo php -l /var/www/html/AVideo/videos/configuration.php
+   ```
+
+   It must print `No syntax errors detected`. If not, fix the line or restore the backup: `sudo cp /root/configuration.php.backup /var/www/html/AVideo/videos/configuration.php`.
+
+4. Test (replace `your-domain.com` with your site address):
+
+   ```bash
+   curl -A "MegaIndexBot/1.0" https://your-domain.com/
+   curl -s -A "Mozilla/5.0 (compatible; Googlebot/2.1)" https://your-domain.com/ | grep -c "Bot Found"
+   ```
+
+   The first command must print `Bot Found [bot] ...`. The second pretends to be Googlebot, which is whitelisted; it must print `0` (the page was not blocked).
+
+## Choose your lists
+
+The example lists are a starting point. Adjust them for your site:
+
+- `bot` also matches link-preview bots such as `Discordbot`, `TelegramBot`, `LinkedInBot` and `Slackbot`. If you want link previews in those apps, add `discord`, `telegram`, `linkedin` or `slack` to the whitelist.
+- `curl`, `fetch` and `loader` also block command-line tools, uptime monitors and some apps that use them. Remove those words if a service you use stops working.
+- To find which bots visit your site, look at the user agents in your web server's access log.
+
+## Related options
+
+- `$global['stopHeadRequests'] = 1;` (also above the `include_config.php` line) answers every `HEAD` request with an empty page, for all clients.
+- AVideo also refuses, on its own, requests whose address contains many `;` characters, a trick used by some scrapers to bypass caches.
+
+To turn bot blocking off, remove the two lines (or restore the backup).

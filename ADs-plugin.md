@@ -1,55 +1,92 @@
-# Create an AD
+# ADs plugin
 
-To create an ad on the AVideo Platform, there are a few options available, including using the editor or using a custom Javascript. Additionally, video owners can be given the ability to create their own ads.
+The ADs plugin shows banner ads in fixed places (positions) on your site. Each position can show ad code from a network such as Google AdSense, or your own images with a link. The plugin is free.
+
+For the other kinds of ads, see the [advertising overview](AVideo-Platform-Advertising).
+
+## Positions
+
+| Position | Image size used by the editor |
+| --- | --- |
+| `leaderBoardTop`, `leaderBoardTop2`, `leaderBoardMiddle`, `channelLeaderBoardTop` | 728 x 90 |
+| `leaderBoardBigVideo`, `sideRectangle` | 300 x 250 |
+| The same names ending in `Mobile` (for example `leaderBoardTopMobile`) | 300 x 250 |
+
+Phones use the `...Mobile` positions. Computers use the others.
+
+To see where each position appears on your site, go to **Admin Panel → Plugins**, find **ADs** and click **Show Ads Positions**. Your home page opens with each position marked (only you, as admin, see the marks).
+
+Each position has these options in **Edit parameters**:
+
+| Option | What it does |
+| --- | --- |
+| `<position>` (for example `leaderBoardTop`) | The ad code for this position |
+| `<position>Width` / `<position>Height` | Size used to crop uploaded images |
+| `<position>ShowOnVideoPlayerPage` | Uncheck to hide this position on video pages (advanced option) |
+| `<position>AllowUserToModify` | Lets creators with permission put their own images here (advanced option) |
+| `<position>Label` | Name shown in the editor and in **Show Ads Positions** (advanced option) |
+
+Advanced options appear when you check **Show Advanced Options** in the parameters window.
+
+Other options: `doNotShowAdsForPaidUsers` (on by default: users with an active subscription see no ads) and `bannerIntervalInSeconds` (default 5: time between images when a position has several).
+
+# Create an AD
 
 ## Using the Editor
 
-One of the easiest ways to create an ad is to use the built-in editor on the AVideo Platform. The editor creates a carousel image display with static images. To access the editor, follow these steps:
+Use the editor to show your own images (for example a sponsor banner).
 
-1. Click on the Advertising Manager button at the top of the videos manager or on the Plugin button on the right side of the AD_Server plugin on the plugin manager.
-1. In the plugin configuration screen, scroll down to the "Create an Ad" section.
-1. Click on the "Edit" button.
-1. Upload the images you want to use and customize the ad as needed.
-1. Save your changes.
+1. Go to **Admin Panel → Plugins**, find **ADs** and click **Edit**.
+2. On the left, choose a position.
+3. Upload an image. It is cropped to the position's size.
+4. Click **Save Image**.
+5. In the list below, type the **URL** the image should open and a **Title**. Drag the images to change their order.
+6. Click **Save Order and Metadata**.
 
-![chrome-capture-2022-10-21 (4)](https://user-images.githubusercontent.com/18009293/203066885-ff691a5b-910a-46f4-9a44-f964c7ad7d04.gif)
+When a position has more than one image, they rotate as a slideshow.
 
-## Removing Default Ads
-
-If you want to remove the default ads on your videos, simply delete the code in the textarea in the "Create an Ad" section.
-
-![chrome-capture-2022-10-21 (2)](https://user-images.githubusercontent.com/18009293/203066329-5218a258-ef63-4792-bb18-3e3603e80568.gif)
+![ADs editor](https://user-images.githubusercontent.com/18009293/203066885-ff691a5b-910a-46f4-9a44-f964c7ad7d04.gif)
 
 ## Javascript Ads
 
-For more advanced users, it's possible to create and upload Javascript to create more complex ads. To use Javascript, follow these steps:
+Use this for AdSense or any network that gives you ad code.
 
-1. Click on the Advertising Manager button at the top of the videos manager or on the Plugin button on the right side of the AD_Server plugin on the plugin manager.
-1. Copy and paste the Javascript into the textarea.
-1. Save your changes.
+1. Go to **Admin Panel → Plugins**, find **ADs** and click **Edit parameters**.
+2. Paste the code in the field with the position name, for example `leaderBoardTop`. Use the `...Mobile` field for phones.
+3. Click **Save changes**.
+4. Open your site in a private window to check. A new ad unit can take some time before the network starts showing ads.
+
+Use either images or code for one position, not both.
+
+## Removing Default Ads
+
+To stop showing ads in a position, empty its code field in **Edit parameters** and delete its images in the editor.
+
+![Empty the ad code](https://user-images.githubusercontent.com/18009293/203066329-5218a258-ef63-4792-bb18-3e3603e80568.gif)
 
 # Video owner ADs
 
-You can allow users to have Ads on their own content. If you allow them to change, every time someone plays something that belongs to that user, we will display his ads instead of global ads.
+You can let creators show their own images instead of your ads. When a visitor watches a video (or opens a channel) of that creator, the creator's images are shown.
 
 ## What AD position they can use
 
-You can select all the **AllowUserToModify options on each position you want to let users change
+In **Edit parameters**, check **Show Advanced Options** and turn on `<position>AllowUserToModify` only for the positions creators may change.
 
-![chrome-capture-2022-10-21 (1)](https://user-images.githubusercontent.com/18009293/203064622-b182378f-1f6f-43cb-b2a2-f13a2d5729ab.gif)
+![AllowUserToModify options](https://user-images.githubusercontent.com/18009293/203064622-b182378f-1f6f-43cb-b2a2-f13a2d5729ab.gif)
 
 ## Give permission to have custom ads
 
-Finally, to allow video owners to create their own ads, you need to give them permission to do so.
+1. Go to **Admin Panel → Contents → Users** and edit the creator.
+2. Check **Can have custom ads** and save.
 
-![chrome-capture-2022-10-21 (5)](https://user-images.githubusercontent.com/18009293/203068562-f270ce5d-1c27-4288-a164-908238c35d1e.gif)
+The creator now sees a **Custom ADs** button in the left menu. It opens the same editor, with only the allowed positions.
+
+![Give a user permission for custom ads](https://user-images.githubusercontent.com/18009293/203068562-f270ce5d-1c27-4288-a164-908238c35d1e.gif)
 
 ## Common questions
 
-**Why is Advertising Manager missing?** Confirm the related advertising plugin is enabled and the account has the creator-ad permission.
-
-**Why is custom JavaScript not shown?** Check browser errors, content-security policy, HTTPS, ad blockers, and whether the code was saved in the correct ad/position.
-
-**Should every creator receive custom-code permission?** No. Limit it to trusted accounts because injected code can affect visitors and the site.
-
-
+| Problem | What to check |
+| --- | --- |
+| A position is empty | Is the ADs plugin enabled? Is there code or an image for that position (and for its `...Mobile` version on phones)? Is `<position>ShowOnVideoPlayerPage` off on a video page? Is the viewer logged in with an active subscription? |
+| Ad code saved but nothing shows | Check for an ad blocker and errors in the browser console. Ask the ad network whether the ad unit is approved. |
+| The creator does not see **Custom ADs** | Check **Can have custom ads** on that user and that at least one position has `AllowUserToModify` on. |

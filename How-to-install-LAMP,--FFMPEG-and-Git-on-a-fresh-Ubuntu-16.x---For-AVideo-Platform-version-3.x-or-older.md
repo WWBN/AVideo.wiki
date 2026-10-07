@@ -1,5 +1,7 @@
 # Ubuntu 16.x / AVideo 3.x Installation — Archived
 
+> **Outdated page.** This page is kept only for reference and is not maintained. For a new installation, use [Install AVideo on Ubuntu 24.04 or 26.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform).
+
 This guide has been retired. Ubuntu 16.x and the referenced AVideo/YouPHPTube version are obsolete and should not be exposed to the internet.
 
 Do not copy package, PHP, database, `youtube-dl`, permission, or web-server commands from the old guide into a current server.

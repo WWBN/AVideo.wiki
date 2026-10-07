@@ -8,8 +8,12 @@
 - [Glossary](Glossary-of-Terms)
 
 **Install and update**
-- [Install on Ubuntu 24](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform)
+- [Install on Ubuntu 24.04 or 26.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform)
 - [Installation Setup Page](Installation-Setup-Page)
+- [Scheduler cron job (required)](Scheduler-Plugin)
+- [Set up email](Setting-up-AVideo-Platform-to-send-emails)
+- [Use HTTPS](Why-use-HTTPS)
+- [Own Encoder](Private-Encoder)
 - [Docker](Running-AVideo-with-Docker)
 - [Update AVideo](How-to-Update-your-AVideo-Platform)
 - [Backup](How-to-make-a-backup)
@@ -23,9 +27,15 @@
 - [Privacy options](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup)
 - [Only for logged-in users](Making-Content-Available-Only-for-Logged-Users-in-AVideo)
 - [Resolutions by user group](Resolutions-by-User-Group)
-- [Affiliates and companies](User-Affiliates-and-Companies)
+- [Storage options](Storage-Options)
 - [Move and protect video files](Moving-videos-directory-and-securing-files-from-direct-access-to-the-video-source-file)
 - [Video does not play](What-to-do-if-your-video-does-not-play)
+
+**Users**
+- [Social login](Social-Login-Plugins)
+- [Permissions](Users-Permissions)
+- [Affiliates and companies](User-Affiliates-and-Companies)
+- [Reset a password](Reset-a-Password)
 
 **Live**
 - [Make a live stream](How-to-make-a-live-stream)
@@ -38,14 +48,19 @@
 **Plugins**
 - [All plugins](Plugin-Documentation-Index)
 - [Install a plugin](How-To-Install-a-new-Plugin)
+- [Reset a plugin](How-to-Reset-an-AVideo-Plugin)
 - [AI](AI-Plugin) · [AI Video Chat](AI-Video-Chat)
 - [Own Jitsi server for Meet](Custom-Jitsi)
 - [Make money](How-To-Make-Money-on-AVideo-Platform)
 
+**Problems**
+- [Find errors](How-to-find-errors-on-AVideo-Platform)
+- [Encoder alerts](Encoder-Problem-Alerts)
+- [Browser console](Using-Your-Browser-Console-to-Diagnose-JavaScript-Errors)
+- [Check an AJAX response](Check-Ajax-answer)
+
 **Other**
 - [Translate your site](How-to-translate-AVideo-Platform-to-your-idiom-using-google-translate)
-- [Encoder alerts](Encoder-Problem-Alerts)
-- [Find errors](How-to-find-errors-on-AVideo-Platform)
 - [Write a plugin (developers)](How-to-code-a-AVideo-Platform-plugin)
 
 **Old and retired guides**

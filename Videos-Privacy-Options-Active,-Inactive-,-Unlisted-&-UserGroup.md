@@ -1,74 +1,81 @@
 # Choosing who can see a video
 
-AVideo has visibility statuses and optional access-control plugins. “Hidden from lists” and “protected from viewing” are different things, so test the final result with a signed-out browser and with a normal user account.
+Three things decide who can see a video: its **Video Status**, its **user groups**, and optional plugins (password, payment, geo-blocking). "Hidden from lists" and "protected from viewing" are different things, so always test with a signed-out browser and with a normal user account, not only as administrator.
 
-## Main statuses
+## Video Status
 
-| Status | Listed publicly? | Who can open it? |
+Set it when you edit the video (**My videos**, or **Admin Panel → Contents → Videos**), field **Video Status**:
+
+| Status | Shown in lists and search? | Who can open it |
 | --- | --- | --- |
-| **Active** | Normally yes | Anyone, unless a group/plugin adds a restriction. |
-| **Active and encoding** | May be listed | The item is published but some files/qualities are still being processed. |
-| **Inactive** | No | Normal viewers cannot watch it. Owners/admins may still manage it. |
-| **Unlisted** | Normally no | Anyone who has the direct link, unless another restriction applies. |
-| **Unlisted but searchable** | Search only | Users can find it through search and open it, unless restricted. |
+| **Active** | Yes | Everyone, unless a group or plugin restricts it |
+| **Unlisted** | No | Anyone who has the link |
+| **Unlisted but Searchable** | Only in search results | Anyone who has the link or finds it by search |
+| **Inactive** | No | Administrators only |
+| **Draft** | No | Not published yet |
+| **Unpublished** (administrators and Videos Moderators only) | No | Waiting for moderation; only administrators and [Videos Moderators](Permissions-Plugin) can publish it |
 
-An unlisted link is not a secret after it has been forwarded, logged or posted. Use a password, user group or other access plugin when the content must be protected.
+Other statuses are set automatically, for example **Active and Encoding**, **Scheduled Release Date** (the video has a future publish date) or **Encoding Error**. See [Video statuses](Video-Statuses).
+
+If **Video moderation** (`enableVideoModeration`) is on in the [CustomizeAdvanced](CustomizeAdvanced-Plugin) plugin, every new video starts as **Unpublished**.
+
+An unlisted link is not a secret once it has been forwarded or posted. Add a password, a user group or a payment rule when the content must be protected.
 
 ![Add a password to an unlisted video](https://user-images.githubusercontent.com/18009293/99549342-4daec800-2998-11eb-8023-0e95f2e33262.png)
 
 ## Restrict by user group
 
-Assign one or more permitted user groups to the video. A normal viewer must sign in and belong to an allowed group. Administrators may bypass ordinary checks, so do not test only with an admin account.
+In the video form, turn off **Public Media** and choose the groups under **Groups that can see this video**. Viewers must sign in and belong to one of those groups. Groups linked to the video's category also apply. Administrators can always watch.
 
-See [Create non-public videos and use groups](Create-non-public-videos-and-deal-with-user-groups) and [User permissions](Users-Permissions).
+See [Private videos with user groups](Create-non-public-videos-and-deal-with-user-groups) and [Making content available only for signed-in users](Making-Content-Available-Only-for-Logged-Users-in-AVideo).
 
-## Password and paid access
+## Password, payment and country
 
-- For a per-video password, see [Protect a video with a password](Protect-Video-with-a-Password).
-- For recorded-video payment, see [PayPerView](PayPerView-Plugin).
-- For live-event payment, see [PayPerView Live](PayPerView-Live-Plugin).
+- Per-video password: [Protect a video with a password](Protect-Video-with-a-Password).
+- Payment: [PayPerView](PayPerView-Plugin), [PayPerView Live](PayPerView-Live-Plugin), [Subscription](Subscription-Plugin).
+- Countries: [Video Location Block](Video_Location_Block-Plugin).
 
-Payment, password and group restrictions can interact. Test a new user, an authorized user, an unauthorized user and an expired purchase before publishing.
+A viewer must pass every rule that applies. Test a signed-out visitor, a new user, a user with access and, for payments, an expired purchase.
 
 ## Hiding items from galleries
 
-Gallery and layout settings control which statuses appear on home/category pages and in sitemaps. Hiding a card does not prevent direct playback. Configure access rules first, then configure listings.
+Hiding a video from the home page does not stop people who have its link. Set the access rules first, then the listings. For example, the Gallery plugin option `hidePrivateVideos` hides group-restricted videos that the viewer cannot watch from lists such as the home page and channel pages.
 
 ![Hide restricted videos with the Gallery plugin](https://user-images.githubusercontent.com/52116577/102792046-964f0c00-43b0-11eb-8511-ff902d32314c.png)
 
-![Hide restricted videos with CustomizeAdvanced](https://user-images.githubusercontent.com/52116577/102792247-eb8b1d80-43b0-11eb-865c-8c3435773316.png)
+![Listing option example](https://user-images.githubusercontent.com/52116577/102792247-eb8b1d80-43b0-11eb-865c-8c3435773316.png)
 
 ## Troubleshooting access
 
-An operator with command-line access can run AVideo's diagnostic:
+**Advanced (server access needed).** AVideo has a command that explains why a user can or cannot watch a video. It only reads; it changes nothing. Open a terminal on the server (SSH) and run:
 
 ```bash
 cd /var/www/html/AVideo/install
-php canWatchVideo.php
+sudo -u www-data php canWatchVideo.php
 ```
 
-Enter the numeric user and video IDs. The script checks both ordinary playback and playback-with-ads and explains the decision. Run it as a diagnostic only; it does not change permissions.
-
-A successful diagnostic looks similar to this (the exact reason depends on your plugins):
+Type the user ID and the video ID when asked. The answer looks like this:
 
 ```text
 Can User ID 2 watch Video ID 920?
 Yes
-Reason: User is allowed to watch the video
+Reason: User is in the required user group id 3
+
+ADs: Can User ID 2 watch Video ID 920?
+Yes
+Reason: canWatchVideoWithAds: User is allowed to watch the video
 ```
 
-If the answer is **No**, use the reported reason as the starting point. Do not change several privacy plugins at once.
+The first answer covers status, owner and user groups; the second ("ADs") also counts plugins that allow watching with ads. The password of a video is not checked by this command.
 
-Common causes of an unexpected denial are inactive video/owner, missing login, wrong group, expired payment/subscription, password protection or another plugin. If everyone can watch unexpectedly, verify that you did not merely hide the video from a gallery.
+Common reasons for **No**: "Video is inactive", "Video owner is inactive", "User is not logged in", "User is not in any required user groups", or a reason given by a payment plugin.
 
 ## Common questions
 
-**Is Unlisted private?** No. Anyone who receives the direct link can normally open it. Add a password, user-group rule, payment rule, or another access product when the link alone is not enough.
+**Is Unlisted private?** No. Anyone with the link can open it.
 
-**Why can I watch as administrator when the customer cannot?** Administrators and owners may bypass ordinary rules. Test with a normal account that has the same groups, purchase, and subscription state as the customer.
+**Why can I watch as administrator when the customer cannot?** Administrators can watch everything. Test with a normal account that has the same groups and purchases as the customer.
 
-**Can a video require both login and payment?** Yes, depending on the enabled access plugins. Test every intended state, including a new user, valid purchase, expired access, and logged-out visitor.
+**A user was added to a group but still cannot watch.** Access can take up to 10 minutes to change, or the user can sign out and in again.
 
-**Can I hide a video from the home page but still share its link?** Yes. Listing/layout controls can hide the card while an Active/Unlisted direct page remains available. Remember that hiding is not protection.
-
-**Which plugins can add access or sales options?** Start with [Protect Video with a Password](Protect-Video-with-a-Password), [PayPerView](PayPerView-Plugin), [PayPerView Live](PayPerView-Live-Plugin), [SecureVideosDirectory](SecureVideosDirectory-Plugin), and the [Permissions Plugin](Permissions-Plugin).
+**Can I hide a video from the home page but still share its link?** Yes: use **Unlisted**.

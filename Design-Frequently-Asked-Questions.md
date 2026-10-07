@@ -1,10 +1,8 @@
 # Design Frequently Asked Questions
 
-[← Back to Main Index](https://github.com/WWBN/AVideo/wiki/Site-Design-and-Templates)
+[← Back to Site Design and Templates](Site-Design-and-Templates)
 
-This page answers the most common questions about customizing the look and feel of your AVideo platform.
-
----
+Short answers to the most common questions about the look of your AVideo site.
 
 ## Table of Contents
 
@@ -18,207 +16,131 @@ This page answers the most common questions about customizing the look and feel 
 8. [How do I customize the video player?](#8-how-do-i-customize-the-video-player)
 9. [How do I change the footer text?](#9-how-do-i-change-the-footer-text)
 10. [Where can I find free themes?](#10-where-can-i-find-free-themes)
+11. [Can I build a fully custom frontend with React?](#11-can-i-build-a-fully-custom-frontend-with-react)
 
 ---
 
 ## 1. How do I change my site logo?
 
-**Quick Answer:** Go to **Plugins → CustomizeAdvanced → Logo settings**
+1. Open the left menu → **Admin Panel → Settings → Site Settings**.
+2. On the **Regular Configuration** tab, in **Logo and Title**, click **Choose a logo** and pick your image. You can also change the **Favicon** there.
+3. Click **Save**.
 
-### Steps:
-1. Login as admin
-2. Go to **Plugins** → **CustomizeAdvanced**
-3. Click **Edit/Settings**
-4. Find the **Logo** section
-5. Upload your logo image
-6. Click **Save**
-
-> **Tip:** Recommended size is 200x50 pixels. Use PNG with transparent background for best results.
-
-📖 [Add Custom CSS or JavaScript](https://github.com/WWBN/AVideo/wiki/Add-Custom-CSS-or-JavaScript)
+Use a PNG with a transparent background. The upload box shows the recommended size.
 
 ---
 
 ## 2. How do I change the site colors/theme?
 
-**Quick Answer:** Use the **CustomizeAdvanced** plugin or **Dark & Light Themes**
-
-### Steps:
-1. Go to **Plugins** → **CustomizeAdvanced**
-2. Find the color settings (Primary Color, Secondary Color, etc.)
-3. Enter your color codes (e.g., `#FF5500`)
-4. Click **Save**
-
-For dark/light mode toggle:
-
-📖 [Dark & Light Themes](https://github.com/WWBN/AVideo/wiki/Dark-&-Light-Themes)
+- **Pick a ready-made theme:** **Admin Panel → Design → Themes**. See [Dark & Light Themes](Dark-&-Light-Themes).
+- **Change individual colors:** **Admin Panel → Design → Colors**. This needs the paid [Customize](Customize-Plugin) plugin.
+- **Anything else:** add your own CSS (next question).
 
 ---
 
 ## 3. How do I add custom CSS?
 
-**Quick Answer:** Use the **CustomizeAdvanced** plugin's CSS field
+1. Open the left menu → **Admin Panel → Settings → Site Settings** → tab **Script Code**.
+2. In **Head Code**, paste your CSS inside `<style>` tags.
+3. Click **Save**.
 
-### Steps:
-1. Go to **Plugins** → **CustomizeAdvanced**
-2. Find the **Custom CSS** text area
-3. Paste your CSS code
-4. Click **Save**
-
-### Example:
-```css
-/* Change header background color */
-.navbar {
-    background-color: #1a1a2e !important;
-}
+```html
+<style>
+  /* Change the top bar color */
+  .navbar { background-color: #1a1a2e !important; }
+</style>
 ```
 
-📖 [Add Custom CSS or JavaScript](https://github.com/WWBN/AVideo/wiki/Add-Custom-CSS-or-JavaScript)
+Details: [Add a custom CSS or JavaScript](Site-Design-and-Templates#add-a-custom-css-or-javascript).
 
 ---
 
 ## 4. How do I change the homepage layout?
 
-**Quick Answer:** Use the **Gallery** plugin
+Open **Admin Panel → Design → First Page Style** and turn on **Default** (video player), **Netflix**, **Channel** or **Gallery**. To fine-tune the Gallery sections, open **Plugins** → **Gallery** → **Edit parameters**.
 
-### Steps:
-1. Go to **Plugins** → **Gallery**
-2. Click **Edit/Settings**
-3. Choose your preferred layout style:
-   - Grid
-   - List
-   - Carousel
-4. Configure number of videos to display
-5. Click **Save**
-
-📖 [Homepage Layout Options](https://github.com/WWBN/AVideo/wiki/Homepage-Layout-Options)
+See [Homepage Layout Options](Homepage-Layout-Options) and [Gallery Plugin](Gallery-Plugin).
 
 ---
 
 ## 5. How do I hide certain menu items?
 
-**Quick Answer:** Use the **TopMenu** plugin or **CustomizeAdvanced**
+Use the **CustomizeAdvanced** plugin: **Plugins** → **CustomizeAdvanced** → **Edit parameters** (tick **Show Advanced Options** to see all options).
 
-### Steps:
-1. Go to **Plugins** → Enable **TopMenu** plugin
-2. Configure which items to show/hide
-3. Save your settings
+| To hide | Option |
+| --- | --- |
+| Home and Trending in the left menu | `doNotShowLeftHomeButton`, `doNotShowLeftTrendingButton` |
+| Categories in the left menu | `doNotDisplayCategoryLeftMenu` |
+| Help, About, Contact in the left menu | `disableHelpLeftMenu`, `disableAboutLeftMenu`, `disableContactLeftMenu` |
+| The upload menu in the top bar | `doNotShowUploadButton` |
 
-You can hide:
-- Categories
-- Trending
-- Live streams
-- Upload button (for non-logged users)
-- And more...
-
-📖 [How to use TopMenu Plugin](https://github.com/WWBN/AVideo/wiki/How-to-use-TopMenu-Plug-in)
+More options: [Advanced Customization Plugin](Advanced-Customization-Plugin). To **add** your own menus and links, use the [TopMenu plugin](How-to-use-TopMenu-Plug-in).
 
 ---
 
 ## 6. How do I add my own JavaScript?
 
-**Quick Answer:** Use the **CustomizeAdvanced** plugin's JavaScript field
+Same place as custom CSS: **Admin Panel → Settings → Site Settings** → tab **Script Code** → **Head Code**. Put the code inside `<script>` tags and click **Save**.
 
-### Steps:
-1. Go to **Plugins** → **CustomizeAdvanced**
-2. Find the **Custom JavaScript** text area
-3. Paste your JavaScript code
-4. Click **Save**
-
-### Example:
-```javascript
-// Add custom tracking or analytics
-console.log('Custom JS loaded');
+```html
+<script>
+  console.log('Custom JS loaded');
+</script>
 ```
 
-> ⚠️ **Warning:** Be careful with JavaScript - incorrect code can break your site.
-
-📖 [Add Custom CSS or JavaScript](https://github.com/WWBN/AVideo/wiki/Add-Custom-CSS-or-JavaScript)
+> ⚠️ **Warning:** a mistake in your JavaScript can break buttons on every page. If that happens, remove the code and save again.
 
 ---
 
 ## 7. How do I create a Netflix-style layout?
 
-**Quick Answer:** Enable and configure the **Gallery** plugin for Netflix/YouPHPFlix style
+Open **Admin Panel → Design → First Page Style** and turn on **Netflix**. This turns on the free YouPHPFlix2 plugin and the dark Netflix theme.
 
-### Steps:
-1. Go to **Plugins** → **Gallery**
-2. Enable the **Netflix/YouPHPFlix style** option
-3. Configure categories and rows
-4. Save settings
-
-This gives you:
-- Horizontal scrolling rows
-- Category-based organization
-- Hover effects on thumbnails
-
-📖 [Configure a Netflix Clone Page](https://github.com/WWBN/AVideo/wiki/Configure-a-Netflix-Clone-Page)
+See [Configure a Netflix Clone Page](Configure-a-Netflix-Clone-Page).
 
 ---
 
 ## 8. How do I customize the video player?
 
-**Quick Answer:** Use the **Player** or **PlayerSkins** plugin
+| To change | Where |
+| --- | --- |
+| Player look (skin) | **Admin Panel → Design → Player Skin** |
+| Player buttons, speeds, share and right-click menu | **Plugins** → **PlayerSkins** → **Edit parameters** |
+| Autoplay | **Admin Panel → Settings → Site Settings** → **Autoplay Video on Load Page** |
+| A logo over the video | [VideoLogoOverlay](VideoLogoOverlay-Plugin) plugin |
+| Extra buttons (seek, next, theater, keyboard shortcuts) | [Player utility plugins](Player-Utility-Plugins) |
 
-### Steps:
-1. Go to **Plugins** → **Player** or **PlayerSkins**
-2. Configure player options:
-   - Autoplay settings
-   - Control bar appearance
-   - Player colors
-   - Watermark/logo overlay
-3. Save settings
-
-📖 [Player and PlayerSkins Plugin](https://github.com/WWBN/AVideo/wiki/Player-and-PlayerSkins-Plugin)  
-📖 [Autoplay and Browser Policies](https://github.com/WWBN/AVideo/wiki/Autoplay-and-Browser-Policies)
+See [Player and PlayerSkins Plugin](Player-and-PlayerSkins-Plugin) and [Autoplay and Browser Policies](Autoplay-and-Browser-Policies).
 
 ---
 
 ## 9. How do I change the footer text?
 
-**Quick Answer:** Use the **CustomizeAdvanced** plugin
+The default footer says "Powered by AVideo ® Platform". To replace it you need the paid [Customize](Customize-Plugin) plugin:
 
-### Steps:
-1. Go to **Plugins** → **CustomizeAdvanced**
-2. Find the **Footer** section
-3. Edit the footer text/HTML
-4. Click **Save**
+1. Open **Admin Panel → Settings → Remove Branding**.
+2. Write your text in **Text for Footer** (you can add links and formatting).
+3. Click **Save**.
 
-You can add:
-- Copyright text
-- Links to your pages
-- Social media icons
-- Custom HTML
+Without Customize, you can add extra HTML **after** the footer with the CustomizeAdvanced option `footerHTMLCode`, but the default footer stays.
 
 ---
 
 ## 10. Where can I find free themes?
 
-**Quick Answer:** AVideo uses Bootstrap, so most Bootstrap themes work
+AVideo already includes free themes, based on the free [Bootswatch](https://bootswatch.com/) themes for Bootstrap 3: open **Admin Panel → Design → Themes**. For further changes, add your own CSS ([question 3](#3-how-do-i-add-custom-css)).
 
-### Options:
-
-1. **Built-in themes** - Check the CustomizeAdvanced plugin for included options
-
-2. **Bootstrap themes** - Free themes that can be adapted:
-   - [Bootswatch](https://bootswatch.com/) - Free Bootstrap themes
-   - [StartBootstrap](https://startbootstrap.com/) - Free templates
-
-3. **Marketplace** - Commercial themes and plugins:
-   - [StreamPHP Marketplace](https://streamphp.com/marketplace/)
-
-📖 [Site Design and Templates](https://github.com/WWBN/AVideo/wiki/Site-Design-and-Templates)  
-📖 [Build Your Own Frontend](https://github.com/WWBN/AVideo/wiki/Build-Your-Own-Frontend)
+Paid plugins and services: [StreamPHP Marketplace](https://streamphp.com/marketplace/).
 
 ---
 
 ## 11. Can I build a fully custom frontend with React?
 
-**Quick Answer:** Yes. Use the AVideo API with the AVideo React reference project.
+Yes. Use the AVideo API with the AVideo React reference project.
 
 The [AVideo React Sample on GitHub](https://github.com/WWBN/AVideo-React-Sample) is a working implementation built with React, Vite, and Tailwind CSS. It demonstrates video browsing, search and playback; login and registration; likes, favorites and comments; playlists; dark mode; and responsive UI. [Open the live demo](https://react.tutorials.avideo.com/) to see the viewer experience.
 
-Use it as a reference to fork and adapt when you want a separate frontend rather than an AVideo plugin layout. Read [Build Your Own Frontend](Build-Your-Own-Frontend) for setup and deployment considerations, and consult the [AVideo Platform API](AVideo-Platform-API) for endpoint and authentication details.
+Read [Build Your Own Frontend](Build-Your-Own-Frontend) for setup and deployment, and the [AVideo Platform API](AVideo-Platform-API) for endpoints and authentication.
 
 ---
 
@@ -230,7 +152,7 @@ No, we currently do **not** offer design customization services.
 
 ### Can I hire you to teach me to code?
 
-No, we do **not** provide coding instruction.  
+No, we do **not** provide coding instruction.
 However, you can use our [GitHub Issues](https://github.com/WWBN/AVideo/issues) to ask technical questions.
 
 ### Can I ask for technical help?
@@ -241,8 +163,9 @@ Yes, please use GitHub or the community forums.
 
 ## Related Documentation
 
-- 📖 [Homepage Layout Options](https://github.com/WWBN/AVideo/wiki/Homepage-Layout-Options)
-- 📖 [Build Your Own Frontend](https://github.com/WWBN/AVideo/wiki/Build-Your-Own-Frontend)
-- 📖 [Site Design and Templates](https://github.com/WWBN/AVideo/wiki/Site-Design-and-Templates)
-- 📖 [Advanced Customization Plugin](https://github.com/WWBN/AVideo/wiki/Advanced-Customization-Plugin)
-- 📖 [Add Custom CSS or JavaScript](https://github.com/WWBN/AVideo/wiki/Add-Custom-CSS-or-JavaScript)
+- [Site Design and Templates](Site-Design-and-Templates)
+- [Homepage Layout Options](Homepage-Layout-Options)
+- [Dark & Light Themes](Dark-&-Light-Themes)
+- [Advanced Customization Plugin](Advanced-Customization-Plugin)
+- [Customize Plugin](Customize-Plugin)
+- [Build Your Own Frontend](Build-Your-Own-Frontend)

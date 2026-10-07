@@ -1,71 +1,58 @@
-When a new user is registered on your website, we can automatically give some permissions to them.
+# User permissions: upload, live stream and comments
 
-To control the permission, and if they will be automatically or not, basically, everything you need is on the Site **Configuration Menu** or in the **customizeUser plugin** or the **Users Menu**
+This page explains who can upload videos, make live streams and comment, and where to change it. Settings are in three places:
 
-### Configuration Menu
+- **Site settings**: **Admin Panel → Settings → Site Settings** (also the left menu **Site Configurations**).
+- **CustomizeUser plugin**: **Admin Panel → Plugins** → **CustomizeUser** → **Edit parameters**.
+- **Each user**: left menu **Users** (or **Admin Panel → Contents → Users**) → edit the user.
 
-![image](https://user-images.githubusercontent.com/18009293/88409707-b5b71e00-cdab-11ea-8031-1feeca53db06.png)
+![Site settings](https://user-images.githubusercontent.com/18009293/88409707-b5b71e00-cdab-11ea-8031-1feeca53db06.png)
 
-### customizeUser plugin
+![CustomizeUser options](https://user-images.githubusercontent.com/18009293/88409809-d7180a00-cdab-11ea-8454-dc84548d4d8f.png)
 
-![image](https://user-images.githubusercontent.com/18009293/88409809-d7180a00-cdab-11ea-8454-dc84548d4d8f.png)
+![Editing a user](https://user-images.githubusercontent.com/18009293/88410253-8228c380-cdac-11ea-824b-057621834301.png)
 
-The manual configuration you can do when you edit a user on the Users Menu
+## Upload videos
 
-### Users Menu
-
-![image](https://user-images.githubusercontent.com/18009293/88410253-8228c380-cdac-11ea-824b-057621834301.png)
-
-## Upload rights
-
-We have 3 ways to give permissions. Automatically, Manually and from Payments.
-
-If you use the payment method we can consider it automatic permission also, because the software will automatically enable and disable the permission.
-
-### Automatically
-
-You can allow for new users when they signup they will have rights to upload videos, for this check, the option **Authenticated users can upload videos** on the site **Configuration Menu**
-
-### Manually
-
-You can give upload permissions manually if you disable the option **Authenticated users can upload videos**
-then, to control it, you will need to check or uncheck the **Can Upload Videos** option on the **Users Menu**
-
-### Paid
-
-You can request a paid subscription to allow users to upload, defined by the filesize.
-
-For this use the DiskUploadQuota Plugin
+| You want | Do this |
+| --- | --- |
+| Every signed-in user can upload | Site settings → **Authenticated users can upload videos** = **Yes**. The **Can Upload Videos** box of each user is then ignored. |
+| Only chosen users can upload | Set **Authenticated users can upload videos** = **No**, then tick **Can Upload Videos** when you edit each chosen user. |
+| A whole user group can upload | Give the group the **Upload Videos** permission ([Permissions plugin](Permissions-Plugin)). If a [Subscription](Subscription-Plugin) plan adds paying users to that group, upload rights follow the subscription. |
+| Limit disk space per user and sell more | [DiskUploadQuota](DiskUploadQuota-plugin) (paid add-on) |
 
 ## Live stream
 
-### Automatically
-You can allow for new users when they signup they will have rights to upload videos, for this check, the option **newUsersCanStream** on the **customizeUser plugin**
+| You want | Do this |
+| --- | --- |
+| New users can stream | CustomizeUser → turn on `newUsersCanStream`. It only affects accounts created after you turn it on. |
+| Only chosen users can stream | Leave `newUsersCanStream` off, then tick **Can Stream Videos** when you edit each chosen user. |
+| A whole user group can stream | Give the group the **Live Stream** permission ([Permissions plugin](Permissions-Plugin)). |
 
-### Manually
+![Can Stream Videos in the user form](https://user-images.githubusercontent.com/18009293/88410636-067b4680-cdad-11ea-9798-3693ae7286f8.png)
 
-You can give live stream permissions manually if you disable the option **newUsersCanStream** on the **customizeUser plugin**
-then, to control it, you will need to check or uncheck the **Can Stream Videos** option on the **Users Menu**
+## Comments
 
-![image](https://user-images.githubusercontent.com/18009293/88410636-067b4680-cdad-11ea-9798-3693ae7286f8.png)
+Site settings → **Authenticated users can comment videos** = **Yes** lets every signed-in user comment. There is no per-user comment permission. To let staff edit or delete any comment, give their group the **Comments Admin** permission.
 
-## Comment
+## Require a verified e-mail
 
-### Automatically
+CustomizeUser options:
 
-You can allow for new users when they signup to have rights to comment videos, for this check, the option **Authenticated users can comment videos** on the site **Configuration Menu**
+| Option | Default | Effect |
+| --- | --- | --- |
+| `onlyVerifiedEmailCanUpload` | off | Users must verify their e-mail before uploading |
+| `unverifiedEmailsCanNOTComment` | off | Users must verify their e-mail before commenting |
+| `unverifiedEmailsCanNOTLiveStream` | **on** | Users must verify their e-mail before streaming (administrators too) |
+| `unverifiedEmailsCanNOTLogin` | off | Users cannot sign in until they verify their e-mail (administrators are not blocked) |
+| `sendVerificationMailAutomatic` | off | Sends the verification e-mail right after sign-up |
 
-### Manually
+An administrator can mark an e-mail as verified by ticking **E-mail Verified** when editing the user. Sending verification e-mails needs working e-mail: [Setting up AVideo to send e-mails](Setting-up-AVideo-Platform-to-send-emails).
 
-there is no way to manually give this permission. the comment permission is sitewide. but you still have configurations options on the security on the next topic.
+## Problems
 
-
-## Security
-
-### Email verification
-
-For security reasons and to avoid trolls is a good idea to require the email verification before upload or comment. the email verification can be a prerequisite for multiple features rights. the main options we have for user permission configurations are:
-
-1. onlyVerifiedEmailCanUpload
-1. unverifiedEmailsCanNOTLogin
-1. unverifiedEmailsCanNOTComment
+| Problem | What to check |
+| --- | --- |
+| A user with **Can Stream Videos** cannot go live | The user's e-mail is not verified and `unverifiedEmailsCanNOTLiveStream` is on. Tick **E-mail Verified** on the user, or turn the option off. |
+| Unticking **Can Upload Videos** does not stop a user from uploading | **Authenticated users can upload videos** is **Yes**, or one of the user's groups has the **Upload Videos** permission. |
+| A change does not apply at once | The user may need to sign out and in again. |

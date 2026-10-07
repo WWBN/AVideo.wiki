@@ -1,109 +1,50 @@
 # Rebroadcaster plugin
 
-The Rebroadcast Schedule Tool is an advanced feature designed to simulate a live streaming experience for AVideo users. Instead of going live in real-time, users can schedule pre-recorded video files to be broadcast as if they were "live," allowing for a curated live viewing experience without the need to be present. This tool offers the added benefit of restreaming, enabling users to repeat the simulated live broadcast at additional scheduled times.
+The Rebroadcaster plugin plays a recorded video as a live stream at a time you choose. Viewers see it on your channel as a live broadcast, and restreaming to other platforms works as for any live. You can schedule the same video again at other times.
 
-## Usage
+It is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-### Scheduling a Video Broadcast
+## Requirements
 
-#### 1. Navigate to the **Videos Manager** within your AVideo platform.
+- [Live plugin](Live-Plugin) with a working live server. The AVideo server sends the video to it with FFmpeg.
+- [Scheduler plugin](Scheduler-Plugin) with its cron job running every minute. It starts the scheduled broadcasts.
+- The video must be stored on your site. External or embedded videos (YouTube links, embeds) cannot be scheduled.
+- The user needs live permission (**Can Stream Videos**), or must be an admin.
 
-#### 2. In the Videos Manager, locate and select the video you want to schedule for broadcast.
+## Schedule a video
 
-#### 3. Click on the button labeled **"Schedule Broadcast"** to initiate the scheduling process.
+1. Open **My videos** (or, as an admin, **Admin Panel → Contents → Videos**).
+2. On the video's row, click **Schedule Broadcast** (broadcast-tower icon).
+3. In the **Schedule Broadcast** panel, set:
+   - **Start Time**: date and time of the broadcast.
+   - **Status**: **Active** (will run) or **Inactive** (kept but not run).
+4. Click **Save**.
 
-#### 4. A new window will open, providing options for scheduling the broadcast:
+![Schedule Broadcast](https://github.com/user-attachments/assets/715f9eca-b584-4a91-815f-6046a8d2feca)
 
-   - **Date:** Select the specific date and time when you want the broadcast to occur.
-   - **Status:** Choose one of the following status options:
-     - **Active:** The broadcast will be executed at the specified schedule.
-     - **Inactive:** The broadcast will be ignored and not executed.
-     - **Executed:** Indicates that the broadcast has already been completed.
+The Scheduler checks every minute. A broadcast with a start time in the past or now starts within about one minute. When it starts, its status changes to **Executed** automatically (you cannot choose **Executed** yourself).
 
-#### 5. Once you've configured the date and status, save your settings.
+## See all scheduled broadcasts
 
-#### 6. **Immediate Execution:**
-   - If the selected date and time are in the past or the current time, the broadcast will begin immediately upon saving.
+- Admins: **Admin Panel → Plugins**, **Rebroadcaster** row, button **Edit**. The page shows **Admin View — All Users** and lists every user's schedules.
+- Broadcasters: the same page at `https://your-site.com/plugin/Rebroadcaster/View/editor.php` shows your own schedules.
 
-#### 7. **How It Works:**
-   - The Scheduler Plugin automatically checks for scheduled broadcasts every minute.
-   - When the scheduled time arrives, it plays the selected VOD (Video on Demand) video as a live broadcast.
+The **Scheduled Broadcasts** table shows **Start Time**, **Video**, **Status** (and **User** for admins), with edit and delete buttons. Use the **Filters** (**Status**, **From Date**, **To Date**) to find a broadcast; choose **All Statuses** or **Executed** to see broadcasts that already started.
 
-![Scheduler Plugin Example](https://github.com/user-attachments/assets/715f9eca-b584-4a91-815f-6046a8d2feca)
+An **Active** schedule whose time has passed is marked **Scheduled time has passed** in red. This usually means the Scheduler cron is not running.
 
-### Viewing and Verifying Scheduled Broadcasts
+## Output quality
 
-The rebroadcast schedule is available on the **Rebroadcaster** plugin editor page:
+**Admin Panel → Plugins**, **Rebroadcaster** row, **Edit parameters**, option `ffmpegParameters`: the FFmpeg settings used to send the video. The default sends 1280×720 at about 2800 Kbps with AAC audio. Change it only if you know FFmpeg.
 
-`/plugin/Rebroadcaster/View/editor.php`
+## Rebroadcast a playlist
 
-#### Accessing the Schedule from a Video
+To play a whole playlist live, see [Programs and playlists](<Program-(Playlist)-to-series#play-a-program-live>) and the [VideoPlaylistScheduler plugin](VideoPlaylistScheduler-plugin). Both use this plugin.
 
-1. Open **My Videos** or navigate to **Admin → Videos → Manage Videos**.
-2. Locate the video you scheduled.
-3. Click **Schedule Broadcast** in the video's actions menu. The button uses the broadcast-tower icon.
-4. The Rebroadcaster editor will open, filtered to show schedules for that video.
+## Problems
 
-#### Accessing All Scheduled Broadcasts
-
-Administrators can view schedules for all videos and users:
-
-1. Navigate to **Admin → Plugins**.
-2. Find the **Rebroadcaster** plugin.
-3. Click **Edit**.
-
-You can also open the editor directly:
-
-`https://your-avideo-site.example/plugin/Rebroadcaster/View/editor.php`
-
-Administrators will see the **Admin View — All Users** label, indicating that the table includes schedules created by every user. Non-administrators only see their own schedules.
-
-#### Understanding the Schedule Page
-
-The editor contains:
-
-- A **Schedule Broadcast** panel for creating or editing a scheduled broadcast.
-- A filter bar where schedules can be filtered by:
-  - **Status**
-  - **From Date**
-  - **To Date**
-- A **Scheduled Broadcasts** table containing:
-  - Start time
-  - Video title
-  - Current status
-  - Owner, when viewed by an administrator
-  - Edit and delete actions
-
-The available statuses are:
-
-- **Active:** The broadcast is waiting to be executed.
-- **Inactive:** The scheduled entry is disabled and will not be executed.
-- **Executed:** The scheduled broadcast has already been processed.
-
-To verify a broadcast scheduled for earlier today, clear the date filters or set **From Date** and **To Date** to today. Also check both **Active** and **Executed** statuses.
-
-After a broadcast starts, its status changes automatically from **Active** to **Executed**. Therefore, a schedule that is no longer visible under the **Active** filter may be found by selecting **Executed** or **All Statuses**.
-
-If an **Active** schedule has a start time in the past, the time is displayed with a red warning. This normally indicates that the Scheduler has not processed the entry yet. Confirm that the **Scheduler** plugin and its cron job are installed, enabled, and running correctly.
-
-> **Note:** When a broadcast is saved with a start time in the past or at the current time, it is picked up during the next Scheduler cycle—normally within one minute. It does not necessarily begin at the exact moment the entry is saved.
-
-### Rebroadcast a Playlist
-
-Check [Programs and playlists](<Program-(Playlist)-to-series#playing-a-live-playlist>) for scheduling and rebroadcasting information.
-
-### Dependencies
-
-To ensure the plugin functions correctly, the following plugins must be installed:
-
-1. **Scheduler Plugin**: Provides core scheduling functionality. See the [Scheduler plugin guide](Scheduler-Plugin).
-1. **[PlayLists Plugin](PlayLists-Plugin)**: Manages playlists, which are essential for show scheduling.
-1. **[Live Plugin](Live-Plugin)**: Manages the live broadcast delivered to viewers.
-
-## Common questions
-
-**Why is the channel silent or black?** Check playlist order/media, Scheduler, Live destination/key, FFmpeg process, source access, and logs.
-
-**Why did the next program not start?** Confirm calendar/timezone, Scheduler cron, playlist duration/order, and whether the previous process stopped.
-
-**Can it replace a licensed broadcast automation system?** Validate timing, failover, monitoring, rights, and redundancy against your actual service requirements.
+| Problem | What to check |
+| --- | --- |
+| The broadcast did not start | The Scheduler plugin is enabled and its cron runs (see [Scheduler plugin](Scheduler-Plugin)); the schedule is **Active**; the time is right for your time zone. |
+| It started but nothing plays | The live server works for a normal OBS live; the video plays normally on the site. |
+| Logs | `videos/Rebroadcaster.log` and the files in `videos/rebroadcastVideoLogs/` (kept for 24 hours). |

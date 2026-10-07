@@ -1,177 +1,141 @@
 # AVideo Platform Error Management
 
-To effectively manage the AVideo Platform, it is essential to receive feedback about the server's performance and any errors that may be occurring.
+When something fails, the exact error message is usually in a log. This page shows where to look first, then the server logs for advanced users.
 
-AVideo Platform and Encoder store activity and error logs in `/your/path/to/AVideo/videos/avideo.log` and `/your/path/to/AVideo/Encoder/videos/avideo.log`, respectively.
+## Start here (no server access needed)
 
-To monitor AVideo Platform service responses and activities, use the following command:
+1. **Read the AVideo log in the browser.** Sign in as administrator, open the **Main Menu** (☰ at the top left) and, in **Admin Menu**, select **Log file**. Errors are highlighted in red. Repeat the failing action, then reload the log and look at the newest lines.
+2. **Run the Health Check.** Open **Admin Panel** > **Health Check**. It lists missing PHP extensions, Apache modules, programs (ffmpeg, exiftool, yt-dlp...), upload limits, and HTTPS problems, with a hint to fix each one.
+3. **Check the browser.** For buttons or pages that fail without a message, see [Browser Console Diagnostics](Using-Your-Browser-Console-to-Diagnose-JavaScript-Errors) and [Check the AJAX Response](Check-Ajax-answer).
+
+The **Log file** item can also be given to non-administrators with the [Permissions Plugin](Permissions-Plugin). It is not available when `$global['disableAdvancedConfigurations']` is set in `videos/configuration.php`.
+
+## Log files on the server (advanced, server access needed)
+
+| Log | Default location | What it contains |
+| --- | --- | --- |
+| AVideo (Streamer) | `/var/www/html/AVideo/videos/avideo.log` | AVideo messages and PHP errors of the site |
+| Older AVideo logs | `/var/www/html/AVideo/videos/avideo.YYYY-MM-DD.log` | One file per day, kept for 30 days |
+| Encoder | `/var/www/html/AVideo/Encoder/videos/avideo.log` | Encoder messages (the Encoder is a separate application and may be on another server or in another folder) |
+| Apache (Ubuntu) | `/var/log/apache2/error.log` | Errors that happen before AVideo starts, for example a broken `.htaccess`, a missing PHP module, or a PHP syntax error |
+| Live server (NGINX) | `/usr/local/nginx/logs/error.log` | Live server errors, when NGINX was installed in `/usr/local/nginx` |
+
+The daily log rotation is done by the Scheduler, so it needs the Scheduler cron job (see [Email and scheduled tasks](Admin-Manual#email-and-scheduled-tasks)). To keep more or fewer days, set `$global['logRotationDays']` in `videos/configuration.php`.
+
+To watch the AVideo log while you repeat the failing action, open a terminal on the server (SSH) and paste (replace the path if AVideo is in another folder):
+
 ```bash
-tail -n 200 -f /var/www/html/AVideo/videos/avideo.log
+sudo tail -n 200 -f /var/www/html/AVideo/videos/avideo.log
 ```
 
-In addition to the AVideo logs, it may also be necessary to check the logs of the operating system, such as Apache error, Apache log, mail log, etc.
+New lines appear as they are written. Press `Ctrl+C` to stop. To watch the AVideo and Encoder logs together:
 
-## If the error is during the installation
+```bash
+sudo tail -n 200 -f /var/www/html/AVideo/videos/avideo.log /var/www/html/AVideo/Encoder/videos/avideo.log
+```
 
-Checking the Apache log can be an important step in troubleshooting installation issues with AVideo. It provides valuable information about errors and warnings that can help you diagnose and resolve the problem. By following these simple steps, you can quickly check the Apache log and get your AVideo installation back up and running in no time.
+For errors while installing, or when the site shows a blank page or "Internal Server Error", read the Apache log:
 
-1. Log in to your server using SSH or a terminal window.
-2. Navigate to the Apache logs directory. This directory may vary depending on your server setup, but it is usually located at `/var/log/apache2` or `/var/log/httpd`.
-3. Look for the error log file. This is typically named `error.log` or `error_log`.
-4. Open the error log file in a text editor or viewer. You may need root or administrator permissions to do so.
-5. Look for any errors or warnings related to AVideo. These errors will usually include information about what went wrong and where the issue occurred.
-6. Once you have identified the issue, you can take steps to resolve it.
+```bash
+sudo tail -n 100 /var/log/apache2/error.log
+```
+
+**Docker installations** do not write these files: the logs go to the container output. From the folder with `docker-compose.yml`, run `docker compose logs -f avideo` (or the name of your service).
+
+Before sharing log lines, remove passwords, database credentials, API keys, stream keys, cookies, e-mail addresses, and other personal data.
+
+### Show PHP errors on the page (temporary)
+
+If a page is blank and the logs show nothing useful, you can make PHP print errors on the page. Back up `videos/configuration.php`, then add this line to it:
+
+```php
+$global['debug'] = 1;
+```
+
+Reload the failing page and copy the error. **Remove the line right after**, because visitors would also see these errors. Never set `$global['printLogs']`: it prints log content, including request data, to visitors (Health Check warns when it is on). See [Configuration.php variables](<Configuration.php-variable-(-some-are-hidden-)>).
 
 ---
 
 ## Video Resolution Considerations
 
-When uploading a video, it is essential to ensure that the resolution adheres to standard configurations. For example, if you upload a non-standard resolution, such as **478p**, it will not be considered a valid **480p** resolution. If you did not select lower resolutions such as **240p** or **360p**, your video will not be detected and may be flagged as broken or missing files. For more details, refer to: [Understanding the Broken Missing Files Status](https://github.com/WWBN/AVideo/wiki/Understanding-the-Broken-Missing-Files-Status).
+The Encoder never makes a video larger than its source. It creates only the selected resolutions whose height is not larger than the source video. A video that is 478 pixels high does not get a 480p version, even if it looks almost the same.
 
-### Why Does This Happen?
-
-This issue occurs because the platform does not upscale videos. If you select **480p** or higher resolutions, ensure your video meets the minimum resolution requirements:
-- **480p** requires the video to be at least **480 pixels** in height. A video with **479 pixels** will not work.
-- For resolutions above **480p**, ensure your video meets the minimum height for the selected resolution.
-
-By adhering to these guidelines, you can avoid errors related to video resolution and ensure your videos are processed correctly.
+If none of the selected resolutions fits (for example, a 300-pixel-high video when only 480p and higher are selected), current Encoder versions still create one playable version. If your videos end up with the status **Broken Missing files** after encoding a small source, update the Encoder and also select low resolutions such as 240p and 360p. See [Understanding the Broken Missing Files Status](Understanding-the-Broken-Missing-Files-Status).
 
 ---
 
 ## Encoding Video Errors
 
-If you're encountering problems during the video encoding process, it is imperative to inspect both the encoder and streamer logs, as these logs provide critical information about the operations taking place behind the scenes.
+If you are encountering problems while encoding, check both the Encoder and the AVideo (Streamer) logs. Encoding has two main stages:
 
-The video encoding process comprises two primary steps:
+1. **File submission**: the Streamer and the Encoder communicate when you send a file to the Encoder.
+2. **File transfer**: after encoding, the Encoder sends the files back to the Streamer.
 
-1. **File Submission**: This step involves the initial communication between the streamer and encoder when you submit a file for encoding.
-2. **File Transfer**: After encoding, the file gets transferred from the encoder to the desired destination.
+### 1. Check logs during file submission
 
-To diagnose issues arising during these steps, follow these guidelines:
-
-### 1. Check Logs during File Submission
-
-By inspecting the logs during file submission, you can identify any communication problems between the streamer and encoder.
-
-- **Streamer Log and Encoder Log**:
-  ```bash
-  tail -n 200 -f /your/path/to/AVideo/videos/avideo.log /your/path/to/AVideo/Encoder/videos/avideo.log
-  ```
-  Keep these logs open and active. Now, try submitting a file for encoding. Monitor both logs for any error messages or anomalies that pop up during the file submission process.
+Keep both logs open (see the `tail` command above), then submit a file for encoding. Look for errors at that moment. You can also open the Encoder's **Queue Log** tab to see the job status.
 
 ### 2. Preventing File Loss during Transfer Errors
 
-To better manage transfer errors, disable the encoder auto-remove file option. By keeping this option unchecked, the encoded file will not be removed after encoding. This allows you to attempt to send the file to the streamer multiple times without re-encoding it.
+When the Encoder option **Auto remove** is checked, the Encoder deletes the job and its files when the process is done. Uncheck it while you investigate transfer errors, so you can send the files again without encoding again.
 
 #### Steps:
 
-##### 1. Go to your encoder settings and uncheck the **Auto Remove File** option.
+##### 1. In the Encoder, open the **Configurations** tab and uncheck **Auto remove** (in **Access & Queue Defaults**).
 ![image](https://github.com/user-attachments/assets/3068a619-b967-495c-9176-978227c4cbbd)
 
-##### 2. Try encoding a new video.
-##### 3. If the transfer fails, reattempt to send the file without re-encoding.
+##### 2. Encode a new video.
+##### 3. If the transfer fails, open the Encoder's **Queue Log** tab and use the buttons on that job:
+- **Recheck** (failed or finished jobs): checks the converted files and sends them again without re-encoding.
+- **Renew site access**: use it when the Encoder's sign-in to your site expired; it asks for that account's password, then continues the transfer.
+- **Send Notify** (finished jobs): sends the files to the Streamer again.
 ![image](https://github.com/user-attachments/assets/be2182fa-bef7-4228-b910-9762ccf7eed1)
 
+##### 4. Watch the Encoder and Streamer logs while the files are sent again, and look for errors at that moment.
 
-##### 4. Monitor the encoder and streamer logs for any errors during the file transfer process.
-   ```bash
-   tail -n 200 -f /your/path/to/AVideo/videos/avideo.log /your/path/to/AVideo/Encoder/videos/avideo.log
-   ```
-   
-5. Check logs at the time of reattempted transfers to identify any issues.
+### 3. Check logs after encoding is complete
 
-### 3. Check Logs after Encoding is Complete
-
-Once the encoding is finished, the encoded video file gets transferred to its intended location. To ensure that this step is completed without issues:
-
-- **Streamer Log and Encoder Log**:
-  ```bash
-  tail -n 200 -f /your/path/to/AVideo/videos/avideo.log /your/path/to/AVideo/Encoder/videos/avideo.log
-  ```
-
-Again, monitor both logs for any error messages or issues that might appear during the file transfer process after encoding.
+After encoding, the files are transferred to the Streamer (and from there to the storage you use). Keep both logs open during this step and look for errors.
 
 ## If your video does not play
 
-If you're having issues playing a video, refer to the following guide:
-https://github.com/WWBN/AVideo/wiki/What-to-do-if-your-video-does-not-play
+See [What to do if your video does not play](What-to-do-if-your-video-does-not-play).
 
 ## Live stream errors
 
-For live streams, refer to the following guide:
-https://github.com/WWBN/AVideo/wiki/What-to-do-if-your-live-does-not-play
+See [What to do if your live does not play](What-to-do-if-your-live-does-not-play).
 
 ## Nginx RTMP Hooks and HTTPS Redirect Issue
 
-If your live stream is not working correctly even when Nginx is running, you may be facing a very common issue related to RTMP hooks.
-
-**Read full details here:**
-[https://github.com/WWBN/AVideo/wiki/Nginx-RTMP-Hooks-and-HTTPS-Redirect-Issue](https://github.com/WWBN/AVideo/wiki/Nginx-RTMP-Hooks-and-HTTPS-Redirect-Issue)
+If your live stream does not work correctly even though NGINX is running, the RTMP hooks may be failing. Read the full details in [Nginx RTMP Hooks and HTTPS Redirect Issue](Nginx-RTMP-Hooks-and-HTTPS-Redirect-Issue).
 
 ### Summary
 
-* The `on_publish`, `on_play`, `on_done` and similar hooks:
-
-  * **ONLY work with HTTP**
-  * **DO NOT support HTTPS**
-* If your server redirects HTTP → HTTPS:
-
-  * Hooks will **fail**
-  * AVideo will not receive stream events
-  * Live streaming will not behave correctly
-
-### Important
-
-* The hook URLs:
-
-  * **Must be HTTP**
-  * **Must NOT redirect**
+- The live server calls AVideo when a stream starts, stops, or is played (`on_publish`, `on_publish_done`, `on_play`, `on_record_done` in `nginx.conf`).
+- These calls work only with **HTTP**, not HTTPS, and must **not be redirected**.
+- If your site redirects HTTP to HTTPS for these URLs, AVideo never receives the stream events and live streaming does not work correctly.
 
 ### Recommended setup
 
-* If Nginx RTMP and AVideo are on the same server:
-
-  * Use:
-
-    ```
-    http://127.0.0.1
-    ```
-* This avoids:
-
-  * redirects
-  * SSL issues
-  * DNS problems
+If NGINX and AVideo are on the same server, point the hooks to `http://127.0.0.1/...` (or `http://localhost/...`) so there are no redirects, certificates, or DNS problems.
 
 ### How to identify the issue
 
-* Access your stats page (`/stats`)
-* If the stream appears but behaves incorrectly:
-
-  * Most likely the hooks are failing due to redirect
-
-You must ensure that the RTMP hooks are accessible via **plain HTTP with no redirection**, otherwise the live streaming integration will not work.
-
+Open the live server's stats page. If the stream appears there but AVideo does not show it as live, the hooks are most likely failing because of a redirect.
 
 ### Check if Nginx is Running
 
-To check if your Nginx RTMP server is running, you can follow these steps:
+1. Find the stats page address in **Admin Panel** > **Miscellaneous** > **Plugins** > **Live** > **Edit parameters**, option **Stats Page URL** (usually `https://your-domain.com:8443/stat` or `http://your-domain.com:8080/stat`).
+2. Open it in your browser. If the page shows the RTMP statistics, NGINX is running.
 
-1. Access the Nginx URL and port in your web browser. For example: `https://mysite.com:8443`.
-2. If you see the Nginx page, it means your server is running.
-3. To check your stats page, access the following URL: `https://mysite.com:8443/stats`.
-4. If the stats page opens successfully, it confirms that your Nginx RTMP server is running correctly.
+If it does not open:
 
-If any of these pages do not open, you can try the following troubleshooting steps:
-
-1. Restart your Nginx server. You can refer to the following guide for instructions on how to restart Nginx: [[How to Restart Nginx](https://github.com/WWBN/AVideo/wiki/How-to-Restart-Nginx)](https://github.com/WWBN/AVideo/wiki/How-to-Restart-Nginx).
-2. Review your Nginx installation to ensure that it is properly configured. You can refer to the following guide for guidance on setting up your own stream server using Nginx: [[Set up my own Stream Server](https://github.com/WWBN/AVideo/wiki/Set-up-my-own-Stream-Server)](https://github.com/WWBN/AVideo/wiki/Set-up-my-own-Stream-Server).
+1. Restart NGINX: see [How to Restart Nginx](How-to-Restart-Nginx).
+2. Review the live server installation: see [Set up my own Stream Server](Set-up-my-own-Stream-Server).
 
 ## JavaScript Errors
 
-If you're experiencing issues with your interactive functionality, this may be due to JavaScript errors or conflicts. Refer to the following guides for diagnosing and resolving JavaScript issues:
+If buttons or interactive parts of a page do not work, the cause may be a JavaScript error or a failed request:
 
-- To diagnose JavaScript issues in different browsers:
-https://github.com/WWBN/AVideo/wiki/Using-Your-Browser-Console-to-Diagnose-JavaScript-Errors
-
-- To find errors on JavaScript or Ajax requests:
-https://github.com/WWBN/AVideo/wiki/Check-Ajax-answer
+- [Using Your Browser Console to Diagnose JavaScript Errors](Using-Your-Browser-Console-to-Diagnose-JavaScript-Errors)
+- [Check the AJAX Response](Check-Ajax-answer)

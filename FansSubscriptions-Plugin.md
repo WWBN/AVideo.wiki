@@ -1,35 +1,52 @@
 # FansSubscriptions plugin
 
-FansSubscriptions lets a creator place selected videos behind a creator-specific fan subscription.
+FansSubscriptions lets each creator sell a subscription to their own fans. Videos (and lives) the creator marks as **Fans Only** can be watched only by the creator's paying fans.
+
+FansSubscriptions is a paid add-on, available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/). It needs the [YPTWallet plugin](YPTWallet-Usage) and at least one payment gateway.
 
 ## Actors
 
-this plugin involves 3 actors
+This plugin involves 3 actors:
 
-The site administrator (admin)
-The Content Producer (Creator)
-The customer who will pay to watch the content (user)
+- The site administrator (admin)
+- The content producer (creator)
+- The customer who pays to watch the content (fan)
 
 ## Rules
 
-1. Only the (admin) can create plans and define their values, as well as the percentages (admin/creator)
-1. The amounts paid by the (user) will go to the account (payment gateway) of the (admin), that is, the admin will receive the actual payment, and the commission referring to the content producer will go to the website's wallet, that is, only in a way virtual, so that in the future it can request its withdrawal.
-1. Wallet withdrawal will follow the normal rules defined [here](https://github.com/WWBN/AVideo/wiki/YPTWallet-Usage#withdrawl-funds)
+1. The creator creates their own plans (price and number of days). The admin can also create and edit plans for any creator.
+1. The admin chooses the site's share in the plugin option `adminCutPercentage` (default **No Cut**).
+1. The fan pays with their wallet balance. The real money from the gateway goes to the admin's payment account. Inside AVideo, the price goes to the creator's wallet, then the admin's share moves to the site owner's wallet.
+1. The creator gets the money by requesting a withdrawal, following the normal [wallet withdrawal rules](YPTWallet-Usage#withdrawl-funds).
 
 ## Plugin configuration
 
-![chrome-capture-2022-6-18](https://user-images.githubusercontent.com/18009293/179523840-f467a9db-f741-4a32-af72-8232384e3aff.gif)
+1. Set up [YPTWallet](YPTWallet-Usage) and a payment gateway.
+2. Go to **Admin Panel → Plugins**, enable **FansSubscriptions** and click **Install tables**.
+3. Click **Edit parameters** and set:
+   - `adminCutPercentage`: the site's share of each fan payment.
+   - `displayLeftMenuSubscribeButton`: shows a subscribe button in the left menu.
+   - `allowFreePlayWithAds`: lets non-fans watch Fans Only videos with ads, unless the video is marked as only for paid users.
+   - `thanksForSubscribe`: the thank-you message.
+4. The **Edit** button on the plugin row opens the admin view, with the tabs **Plans**, **Subscriptions** and **Logs**.
 
+![FansSubscriptions configuration](https://user-images.githubusercontent.com/18009293/179523840-f467a9db-f741-4a32-af72-8232384e3aff.gif)
 
 ## Creator view to enable fans only
 
-![chrome-capture-2022-6-18 (1)](https://user-images.githubusercontent.com/18009293/179524213-707e0d56-60fd-4cf5-a4bf-74d95cb63a88.gif)
+1. The creator opens **My Account**, tab **Fans Plans**, sub-tab **Plans**, and creates a plan: **Name**, **Price**, **Status**, **How Many Days**, **Description**.
+2. In **My videos**, each video has a **Fans Only** / **For public** button. **Fans Only** makes the video available only to the creator's fans.
+3. For lives, the creator turns on **Live only for fans** in the live panel.
+4. The **My Subscribers** sub-tab lists the creator's fans.
+
+![Creator enabling Fans Only](https://user-images.githubusercontent.com/18009293/179524213-707e0d56-60fd-4cf5-a4bf-74d95cb63a88.gif)
+
+A visitor who opens a Fans Only video without a subscription is sent to the creator's plans page to subscribe.
 
 ## Common questions
 
-**Why is a Fans-only video still unavailable after payment?** Check plan status, creator association, payment, wallet/user-group record, expiration, and video privacy.
+**Why is a Fans Only video still unavailable after payment?** Check the fan's wallet **History** for the payment, the subscription in the **Subscriptions** tab, its expiration, and that the plan belongs to the creator of that video.
 
-**Who receives the actual gateway payment?** The configured administrator gateway receives it; creator earnings are represented in the AVideo wallet until withdrawal.
+**Who receives the actual gateway payment?** The admin's gateway account. The creator's share is kept in the creator's AVideo wallet until withdrawal.
 
-**Can every creator make plans?** Plan creation and creator eligibility depend on administrator configuration and permissions.
-
+**Can every creator make plans?** Every user who can upload videos sees the **Plans** sub-tab in **My Account → Fans Plans**.

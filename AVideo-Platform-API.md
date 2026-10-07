@@ -33,17 +33,13 @@ Enable:
 - **Live** for live streaming.
 - **LiveLinks** if the site uses external live-stream sources.
 
-The API documentation is available at:
+The interactive API documentation is available at (also the **Info** button on the API plugin row):
 
 ```text
 https://YOUR-DOMAIN/plugin/API/
 ```
 
-You must be logged in as an administrator to open this page.
-
-Demo:
-
-`https://video.example.com/plugin/API/`
+Only administrators can open it. To let a developer open it without an admin account, add their exact IP address to the API plugin option **Documentation allowed IPs** (`documentationAllowedIPs`). See [OpenAPI Documentation](#19-openapi-documentation).
 
 ---
 
@@ -72,6 +68,8 @@ Equivalent legacy request:
 GET https://video.example.com/plugin/API/get.json.php?APIName=video&rowCount=10
 ```
 
+The simplified `/api/...` URLs work only when AVideo is installed at the root of the domain (for example `https://video.example.com/`). If AVideo is in a subfolder (for example `https://example.com/AVideo/`), use the legacy format.
+
 ### Create, update, or delete data
 
 For simplified endpoints, use the HTTP method required by the endpoint:
@@ -89,7 +87,9 @@ POST /plugin/API/set.json.php?APIName=signUp
 POST /plugin/API/set.json.php?APIName=video_save
 ```
 
-Do not replace every legacy URL with `/api/...` without also using the correct HTTP method.
+Do not replace every legacy URL with `/api/...` without also using the correct HTTP method. With the simplified format, `GET` is sent to `get.json.php` and `POST`/`DELETE` to `set.json.php`.
+
+Send credentials (the API secret, or `user` and `pass`) with **every write request**. A write request without them is accepted only as a `POST` coming from a page of the same AVideo site; from another site or application it is refused (HTTP 405 for non-POST, 403 for other sites). A session cookie alone is not enough.
 
 ---
 
@@ -121,9 +121,11 @@ Important:
 
 - This value is not a simple MD5 hash.
 - Do not calculate it with `md5(password)`.
-- The exact encoding can depend on the server configuration.
-- A successful sign-in response contains a `pass` value that AVideo clients can reuse with `encodedPass=true`.
+- A successful sign-in response contains a `pass` value (it starts with `_user_hash_`) that AVideo clients can reuse with `encodedPass=true`.
+- That token expires: after 1 day for a normal sign-in, or after up to 1 year when the sign-in used `rememberme=true`. Changing the user's password also cancels it. When it stops working, sign in again with the real password.
 - Treat the returned `pass` value like a private login token.
+
+Failed password checks are limited (by account and by IP address). After too many failures, sign-in is blocked for a while and the API answers HTTP 429 or the message "Too many failed login attempts".
 
 The following endpoint exists:
 
@@ -136,6 +138,8 @@ However, it is restricted to logged-in administrators and should not be used as 
 ### 3.3 API secret
 
 The API secret is a server-wide secret for trusted integrations. It is not a user login token.
+
+Find it in **Admin Panel → Plugins**, API plugin, **Edit parameters**, option `APISecret`. You can replace it there with a new long random value at any time (for example if it leaked); old integrations then stop working until you update them.
 
 Send it as a bearer token:
 
@@ -208,13 +212,15 @@ A successful response contains information such as:
 
 Check `isLogged`. The sign-in response does not use `status: "1"`.
 
-A failed response contains an `error` message:
+A wrong user or password returns `"isLogged": false` (without an error text). Some other failures also return an `error` message, for example:
 
 ```json
 {
-  "error": "Invalid password"
+  "error": "Please verify your email address"
 }
 ```
+
+Other possible messages: `User and Password can not be blank`, `Invalid Captcha`, `2FA login is required`, `Too many failed login attempts. Try again later.`
 
 ### Simple PHP example
 
@@ -347,8 +353,6 @@ The exact fields depend on the live-server configuration and enabled plugins.
 
 ```json
 {
-  "error": false,
-  "msg": "ONLINE",
   "applications": [
     {
       "type": "live",
@@ -492,6 +496,7 @@ An item may not contain `m3u8` when:
 - It is no longer online.
 - It comes from the `LiveLinks` plugin.
 - The current user does not have permission to watch it.
+- It is password-protected and the request is not from the owner, an admin, or a session that already entered the password (`key` is also removed).
 - The live server has not finished creating the HLS playlist.
 - The server could not confirm the live stream.
 
@@ -808,7 +813,7 @@ AVideo's own player registers views through internal endpoints such as:
 
 External applications that need detailed watch-time or advertising statistics should follow the statistics guide:
 
-[Collecting video and ad playback statistics](<Developer-Guide-Collecting-Video-and-Ad-Play-Statistics>)
+[Collecting video and ad playback statistics](<Developer-Guide-Collecting-Video-and-Ad-Play-Statistics>)
 
 ---
 
@@ -863,7 +868,14 @@ The specification itself is generated at:
 https://YOUR-DOMAIN/plugin/API/swagger.json.php
 ```
 
-Administrative access may be required.
+It lists the endpoints of the core API and of every enabled plugin that adds API endpoints.
+
+Both pages are open only to:
+
+- signed-in administrators; or
+- visitors whose exact IP address is listed in the API plugin option **Documentation allowed IPs** (`documentationAllowedIPs`). Separate several addresses with commas or spaces.
+
+Anyone else gets an "API documentation access denied" page that shows their IP address. Allowing an IP only shows the documentation; it does not allow API calls. Everyone behind that IP (for example an office network) gets access. If your site is behind a proxy or CDN, the real visitor IP is used only when trusted proxies are configured.
 
 ---
 
@@ -872,5 +884,5 @@ Administrative access may be required.
 - [Build your own frontend](Build-Your-Own-Frontend)
 - [AVideo React Sample](https://github.com/WWBN/AVideo-React-Sample)
 - [Upload videos from third-party applications](Upload-videos-from-third-party-applications)
-- [Collecting video and ad playback statistics](<Developer-Guide-Collecting-Video-and-Ad-Play-Statistics>)
+- [Collecting video and ad playback statistics](<Developer-Guide-Collecting-Video-and-Ad-Play-Statistics>)
 - [API plugin overview](API-Plugin)

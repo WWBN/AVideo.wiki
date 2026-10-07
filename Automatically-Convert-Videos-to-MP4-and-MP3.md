@@ -1,125 +1,133 @@
-This guide explains how to enable and use features like converting videos to MP4 and MP3. These options make it easy to download, watch offline, or listen to audio content.
+# Automatically convert videos to MP4 and MP3
+
+AVideo can keep an extra **MP4** copy of HLS videos (easy to download and to watch offline) and an **MP3** copy of videos (to listen with the screen off, like a podcast). Each copy uses extra disk space.
+
+The automatic MP4 conversion of older videos needs the [Scheduler plugin](Scheduler-Plugin) and its cron job.
 
 ---
 
-### 🎥 **HLS to MP4 Conversion**
+### HLS to MP4 Conversion
 
-#### 📌 **Why Convert to MP4?**
-- HLS videos are optimized for streaming but difficult to download or watch offline.
-- Converting them to MP4 makes downloading and offline viewing simple.
+#### Why Convert to MP4?
 
-#### ✅ **How to Enable**
-1. Open the **VideoHLS Plugin** settings.
-2. Look for the option **`autoConvertToMp4`**.
-3. Check the box to activate this feature.
+- HLS videos are made for streaming and are split into many small files, so they are hard to download.
+- An MP4 copy is one file that is easy to download and to watch offline.
 
-📖 [Learn more about the VideoHLS Plugin](https://github.com/WWBN/AVideo/wiki/VideoHLS-Plugin).
+#### How to Enable
 
-#### ⚙️ **How to Convert Manually**
-If you prefer to convert videos yourself:
-1. Open your terminal and go to this folder:
-   ```bash
-   cd /var/www/html/AVideo/plugin/VideoHLS/tools
-   ```
-2. Run this command:
-   ```bash
-   php convertToMP4.php
-   ```
-   - This will only convert if the MP4 file doesn’t already exist.
-3. To force a conversion, even if the MP4 file exists:
-   ```bash
-   php convertToMP4.php 1
-   ```
+This option belongs to the [VideoHLS plugin](VideoHLS-Plugin), a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
----
+1. Open **Admin Panel → Plugins**, find **VideoHLS** and click **Edit parameters**.
+2. Turn on `autoConvertToMp4` and save.
 
-### 🎵 **Video to MP3 Conversion**
+When it is on:
 
-#### 📌 **Why Convert to MP3?**
-- MP3 files allow users to listen to the audio from videos, perfect for podcasts.
-- Especially useful for mobile users who want to listen with the screen locked.
+- the Encoder also creates the MP4 copy while it encodes a new HLS video;
+- every minute, the Scheduler looks for HLS videos that still have no MP4 copy and converts them on your site's server. A failed conversion is tried again later.
 
-#### ✅ **How to Enable**
-1. Go to the **CustomizeAdvanced Plugin** settings.
-2. Locate the **`autoConvertVideosToMP3`** option.
-3. Check the box to enable it.
+The MP4 copy is saved as `index.mp4` in the video's folder.
 
-📖 [Learn more about enabling MP3 downloads](https://github.com/WWBN/AVideo/wiki/How-to-Enable-MP3-Download-on-AVideo).
+#### How to Convert Manually
 
-#### ⚙️ **How to Convert All Videos Manually**
-1. Open your terminal and navigate to:
-   ```bash
-   cd /var/www/html/AVideo/install
-   ```
-2. Run the command:
-   ```bash
-   php getMp3FromAll.php
-   ```
-   - Converts videos to MP3 only if the MP3 doesn’t already exist.
+**Advanced (server access needed).** To convert all existing HLS videos now, open a terminal on the server (SSH) and run:
 
-#### ⚙️ **How to Convert a Specific Video**
-To convert a specific video to MP3:
-1. Run this command:
-   ```bash
-   php getMp3FromVideo.php
-   ```
-2. Follow the prompts:
-   - Enter the video ID to specify the video.
-   - If the MP3 already exists, the script will ask if you want to delete it and retry.
-3. Example interaction:
-   ```bash
-   cd /var/www/html/AVideo/install
-   php getMp3FromVideo.php
-   Enter the video ID: 123
-   MP3 file already exists at: /path/to/mp3/file.mp3
-   Do you want to remove and try again? (y/n): y
-   Conversion successful!
-   Execution Steps:
-   - Step 1
-   - Step 2
-   MP3 Duration: 3:15
-   ```
+```bash
+cd /var/www/html/AVideo/plugin/VideoHLS/tools
+sudo -u www-data php convertToMP4.php
+```
 
-#### 🔍 **Check for MP3 Errors**
-If an MP3 file’s length doesn’t match the video’s:
-1. Run this command to identify and fix errors:
-   ```bash
-   php verifyAllMP3Lengths.php
-   ```
-   - **Note**: This process may take longer.
+- Only active, unlisted, fans-only and scheduled videos are converted. Videos that already have an MP4 are skipped.
+- To create the MP4 again even if it already exists, add `1`:
+
+```bash
+sudo -u www-data php convertToMP4.php 1
+```
+
+Running as `www-data` keeps the new files owned by the web server. This can take a long time on a large site.
 
 ---
 
-### 🌟 **Benefits of These Features**
+### Video to MP3 Conversion
 
-#### 🎥 **HLS to MP4 Conversion**:
-- **Easier Downloads**: Enables users to download HLS videos as MP4.
-- **Offline Viewing**: Watch videos anywhere, even without internet access.
+#### Why Convert to MP3?
 
-📖 [Learn more about offline viewing](https://github.com/WWBN/AVideo/wiki/VideoOffline-Plugin).
+- Viewers can listen to the audio only, for example podcasts, lectures or music.
+- Mobile users can listen with the screen locked.
 
-#### 🎵 **Video to MP3 Conversion**:
-- **Listen Anywhere**: Perfect for podcasts, audiobooks, or lectures.
-- **Screen Locked Listening**: Save battery on mobile devices.
-- **Car-Friendly**: Connect to your car’s audio system for hands-free listening.
+#### How to Enable
 
-📖 [Learn more about the mobile app](https://github.com/WWBN/AVideo/wiki/YPT-Media-Mobile-app).
+1. Open **Admin Panel → Plugins**, find **CustomizeAdvanced** and click **Edit parameters**.
+2. Turn on `autoConvertVideosToMP3` and save.
+
+The MP3 is created:
+
+- by the Encoder while it encodes a new video;
+- on your site's server when a new video finishes encoding or is uploaded with **Direct upload**;
+- the first time the page of an existing video without MP3 is opened (for a long video the MP3 may appear only on a later visit).
+
+To show an **MP3** download button, see [Enable MP3 Download](How-to-Enable-MP3-Download-on-AVideo).
+
+To publish a file as audio only (no video), choose **Audio** in the Encoder when you upload it.
+
+#### How to Convert All Videos Manually
+
+**Advanced (server access needed).** Existing videos get their MP3 only when their page is opened. To create the MP3 for all videos now:
+
+```bash
+cd /var/www/html/AVideo/install
+sudo -u www-data php getMp3FromAll.php
+```
+
+It creates the MP3 only for videos that do not have one yet and prints `success` or `fail` for each video.
+
+#### How to Convert a Specific Video
+
+```bash
+cd /var/www/html/AVideo/install
+sudo -u www-data php getMp3FromVideo.php
+```
+
+The script asks `Enter the video ID:`. If the MP3 already exists, it asks `Do you want to remove and try again? (y/n):`. At the end it prints `Conversion successful!` or `Conversion failed.`, the steps it ran, and the MP3 duration.
+
+#### Check for MP3 Errors
+
+This script checks every video and creates the MP3 again when it is missing or its length differs from the video by more than 10% (up to four tries per video). It can take a long time:
+
+```bash
+cd /var/www/html/AVideo/install
+sudo -u www-data php verifyAllMP3Lengths.php
+```
 
 ---
 
-### 🔄 **How It Works Automatically**
+### Benefits of These Features
 
-1. **HLS to MP4 Conversion**:
-   - The system checks for new HLS videos **every minute** and converts them.
-   - If the conversion fails, it retries **every minute**.
-
-2. **Video to MP3 Conversion**:
-   - The system checks for new videos **every hour** and converts them.
-   - If the conversion fails, it retries **every hour**.
+- **Easier downloads:** with an MP4 copy, HLS videos can be downloaded as one file. See [Enable Video Download](Enable-Video-Download).
+- **Offline viewing:** see [VideoOffline plugin](VideoOffline-Plugin).
+- **Listen anywhere:** MP3 works for podcasts, lectures and in the car. See also the [mobile app](YPT-Media-Mobile-app).
 
 ---
 
-### 📂 **Additional Resources**
-- 📥 [Enable Video Download](https://github.com/WWBN/AVideo/wiki/Enable-Video-Download).
-- 🎧 [Enable MP3 Download](https://github.com/WWBN/AVideo/wiki/How-to-Enable-MP3-Download-on-AVideo).
+### How It Works Automatically
 
+| Copy | Created during encoding | Created later on your site |
+| --- | --- | --- |
+| MP4 (`autoConvertToMp4`) | Yes, for new HLS videos | Every minute by the Scheduler, for HLS videos without an MP4 |
+| MP3 (`autoConvertVideosToMP3`) | Yes | When the video finishes encoding, and when a video page without MP3 is opened |
+
+### Problems
+
+| Problem | Fix |
+| --- | --- |
+| Old HLS videos never get an MP4 | Check that the [Scheduler](Scheduler-Plugin) cron job runs, or run `convertToMP4.php` |
+| Old videos have no MP3 | Open the video page once, or run `getMp3FromAll.php` |
+| The scripts print `Command Line only` | Run them in a terminal, not in the browser |
+| MP3 has the wrong length | Run `verifyAllMP3Lengths.php` |
+
+---
+
+### Additional Resources
+
+- [Enable Video Download](Enable-Video-Download)
+- [Enable MP3 Download](How-to-Enable-MP3-Download-on-AVideo)
+- [Command lines in the install directory](Command-lines-on-install-directory)

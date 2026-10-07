@@ -1,198 +1,219 @@
 # Plugin documentation index
 
-Plugins add optional features such as subscriptions, pay-per-view, advertising, live events, mobile access, and remote storage. This page matches the technical name shown in **Plugin Manager** with its public guide.
+Plugins add optional features to AVideo, such as subscriptions, pay-per-view, advertising, live streaming, mobile apps and remote storage. This page lists every plugin by the name shown in **Admin Panel → Plugins**, says whether it is free or paid, and links to its guide.
+
+- **Free** plugins are included in AVideo.
+- **Paid** plugins are add-ons available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/). They are not on your site until you buy and install them.
 
 | Your goal | Good place to start |
 | --- | --- |
 | Earn money from viewers | [Monetization guide](How-To-Make-Money-on-AVideo-Platform) |
-| Reach more viewers reliably | [CDN](CDN-Plugin) and [CDN Storage](CDN-Storage) |
-| Sell memberships or individual videos | [Subscription](Subscription-Plugin) and [Pay Per View](PayPerView-Plugin) |
-| Show and manage advertising | [Advertising overview](AVideo-Platform-Advertising) |
-| Add live and real-time features | [Live](Live-Plugin), [Meet](Meet-Plugin), and [Socket](Socket-Plugin) |
+| Sell memberships or single videos | [Subscription](Subscription-Plugin) and [Pay Per View](PayPerView-Plugin) |
+| Show advertising | [Advertising overview](AVideo-Platform-Advertising) |
+| Go live | [Live](Live-Plugin) |
+| Deliver video faster | [CDN](CDN-Plugin) and [CDN Storage](CDN-Storage) |
 
-Before installing or changing a plugin, read [Installing a plugin](How-To-Install-a-new-Plugin). Enable only the features you need, configure one at a time, and test with a normal viewer account. Current licensed products are listed in the [Plugin Marketplace](https://www.streamphp.com/plugins/).
+Before installing or changing a plugin, read [Installing a plugin](How-To-Install-a-new-Plugin).
 
-Some private, customer-specific, test, or licensed plugin directories intentionally have no public wiki page. Their documentation is supplied through the appropriate product or project channel and they are not listed here.
+## Plugin controls in Admin Panel → Plugins
 
-## Plugin controls in the UI
-
-| UI control | What it normally does |
+| Control | What it does |
 | --- | --- |
-| **Enable/Activate** | Loads the plugin feature |
-| **Edit parameters/gear** | Opens saved plugin settings |
-| A named button such as **Edit**, **Plans**, or **Status** | Opens that plugin's working screen |
-| Button in **Video Manager** | Applies the feature to one selected video |
-| User-group permission | Allows selected non-administrators to use a feature |
-| Viewer/player control | Appears only when content, permission, and plugin requirements are met |
+| Switch on the plugin row | Enables or disables the plugin |
+| **Install tables** | Creates the plugin's database tables. Shown when they are missing; click it before enabling. |
+| **Edit parameters** | Opens the plugin options |
+| Other buttons on the row (for example **Edit**, **Run now**) | Open that plugin's own pages |
+| Red **Requires** line under the name | Another plugin must be enabled first. See [Plugins that need other plugins](How-To-Install-a-new-Plugin#plugins-that-need-other-plugins). |
 
-Menu labels can vary by version and theme. If a guide says **Admin → Plugins**, start from the administrator area, find the plugin row, then use the action described in that guide.
+## Advertising and monetization
+
+| Plugin | Free or paid | What it does | Guide |
+| --- | --- | --- | --- |
+| `AD_Overlay` | Free | Simple overlays on the player during playback, like YouTube annotations | [AD_Overlay](AD_Overlay-Plugin) |
+| `AD_Server` | Free | Your own VAST video ad server | [AD_Server](AD_Server-Plugin) |
+| `AD_Server_Location` | Free | Shows each AD_Server campaign only in chosen countries, regions or cities (needs AD_Server) | [AD_Server_Location](AD_Server_Location-Plugin) |
+| `ADs` | Free | Banner ads on the site (AdSense or similar) | [ADs](ADs-plugin) |
+| `AdBlockerDetector` | Free | Asks visitors to turn off their ad blocker | [AdBlockerDetector](AdBlockerDetector-Plugin) |
+| `AdsForJesus` | Free | Free Christian video ads in your videos | [AdsForJesus](AdsForJesus-Plugin) |
+| `GoogleAds_IMA` | Paid | Video ads from Google Ad Manager or any VAST ad server | [GoogleAds_IMA](GoogleAds_IMA---Videos-Ads-on-your-page) |
+| `MonetizeUsers` | Free | Pays creators into their wallet for the views of their videos (needs YPTWallet) | [MonetizeUsers](MonetizeUsers-Plugin) |
+| `PromoteVideos` | Paid | Creators pay to show a video or channel in a promoted row on the home page (needs YPTWallet) | [PromoteVideos](Promoted-Videos-And-Channels-Plugin) |
+
+## Payments, wallet and selling content
+
+| Plugin | Free or paid | What it does | Guide |
+| --- | --- | --- | --- |
+| `YPTWallet` | Free | User wallet: add funds, pay, donate | [YPTWallet](YPTWallet-Usage) |
+| `PayPalYPT` | Free | PayPal payments | [PayPalYPT](PayPalYPT-Plugin) |
+| `StripeYPT` | Free | Stripe payments | [StripeYPT](StripeYPT-Plugin) |
+| `AuthorizeNet` | Free | Authorize.Net payments | [AuthorizeNet](AuthorizeNet-Plugin) |
+| `RazorPayYPT` | Free | Razorpay payments | [RazorPayYPT](RazorPayYPT-Plugin) |
+| `BTCPayments` | Free | Bitcoin payments (needs YPTWallet). Marked as under development. | [BTCPayments](BTCPayments-Plugin) |
+| `Subscription` | Paid | Subscription plans that give access to user groups for a period (needs YPTWallet) | [Subscription](Subscription-Plugin) |
+| `PayPerView` | Paid | Sells access to single videos with pay-per-view plans (needs YPTWallet) | [PayPerView](PayPerView-Plugin) |
+| `PayPerViewLive` | Paid | Pay-per-view for live streams (needs YPTWallet) | [PayPerViewLive](PayPerView-Live-Plugin) |
+| `FansSubscriptions` | Paid | Fans subscribe to a creator to watch that creator's selected videos | [FansSubscriptions](FansSubscriptions-Plugin) |
+| `Gift` | Paid | Buy a subscription or pay-per-view access as a gift (needs Subscription or PayPerView) | [Gift](Gift-Plugin) |
+| `DiskUploadQuota` | Paid | Upload space limit per user; more space can be sold with Stripe | [DiskUploadQuota](DiskUploadQuota-plugin) |
+| `Wix` | Paid | Receives Wix sales (webhook) to give pay-per-view access | [Wix](Wix-Plugin) |
+
+## Video, player and content
+
+| Plugin | Free or paid | What it does | Guide |
+| --- | --- | --- | --- |
+| `PlayerSkins` | Free | Player skins and player settings | [Player and PlayerSkins](Player-and-PlayerSkins-Plugin) |
+| `PlayLists` | Free | Playlists (programs), series, Watch Later and Favorite | [PlayLists](PlayLists-Plugin), [Programs and series](<Program-(Playlist)-to-series>) |
+| `VideoPlaylistScheduler` | Paid | Calendar to play programs as scheduled live streams (needs Live, PlayLists, Rebroadcaster) | [VideoPlaylistScheduler](VideoPlaylistScheduler-plugin) |
+| `VideoHLS` | Paid | Encrypted multi-bitrate HLS video and download protection | [VideoHLS](VideoHLS-Plugin) |
+| `VideoHLSOverlay` | Paid | Images and text over HLS videos | [VideoHLSOverlay](VideoHLSOverlay-Plugin) |
+| `VideoOffline` | Paid | Users save videos on their device to watch later | [VideoOffline](VideoOffline-Plugin) |
+| `VideoResolutionSwitcher` | Paid | Resolution menu for MP4 and WEBM videos | [VideoResolutionSwitcher](VideoResolutionSwitcher-Plugin) |
+| `SubtitleSwitcher` | Paid | Subtitles for videos, with automatic transcription | [SubtitleSwitcher](SubtitleSwitcher-Plugin) |
+| `VideoThumbnails` | Paid | Preview pictures when hovering the progress bar | [VideoThumbnails](VideoThumbnails-Plugin) |
+| `MP4ThumbsAndGif` | Paid | Poster image and animated GIF for directly uploaded MP4 files, made by the Encoder | [MP4ThumbsAndGif](MP4ThumbsAndGif-Plugin) |
+| `VideoTags` | Free | Tags grouped by type, tag pages and tag subscriptions | [VideoTags](VideoTags-Plugin) |
+| `Bookmark` | Free | Chapters on videos and audio | [Bookmark](Bookmark-Plugin) |
+| `InteractiveVideo` | Paid | Questions shown during the video; answers can open other videos | [InteractiveVideo](InteractiveVideo-Plugin) |
+| `VideoVoteSystem` | Paid | Video contests with public and jury votes | [VideoVoteSystem](VideoVoteSystem-Plugin) |
+| `Shorts` | Free | Shorts row on the home page with a full-screen player | [Shorts](Shorts-Plugin) |
+| `ImageGallery` | Free | Photo galleries (many images in one post) | [ImageGallery](ImageGallery-Plugin) |
+| `Articles` | Free | Rich-text articles listed with your videos | [Articles](Articles-Plugin) |
+| `VideoDocuments` | Paid | Downloadable files (PDF, slides...) attached to videos | [VideoDocuments](VideoDocuments-Plugin) |
+| `CertifyComplete` | Paid | PDF certificates for students who finish a course (made for Brazil: CPF and Pix) | [CertifyComplete](CertifyComplete-Plugin) |
+| `FloatVideo` | Free | Floating video player | [FloatVideo](FloatVideo-Plugin) |
+| `Hotkeys` | Free | Keyboard shortcuts in the player | [Hotkeys](Hotkeys-Plugin) |
+| `NextButton` | Free | Next button in the player control bar | [NextButton](NextButton-Plugin) |
+| `SeekButton` | Free | Seek buttons in the player control bar | [SeekButton](SeekButton-Plugin) |
+| `TheaterButton` | Free | Theater-mode button in the player control bar | [TheaterButton](TheaterButton-Plugin) |
+| `VideoLandscapeFullscreen` | Free | Automatic fullscreen in landscape on mobile devices | [VideoLandscapeFullscreen](VideoLandscapeFullscreen-Plugin) |
+| `VideoLogoOverlay` | Free | Your logo over the video | [VideoLogoOverlay](VideoLogoOverlay-Plugin) |
+| `VR360` | Free | 360-degree (panoramic) video player | [VR360](VR360-Plugin) |
+
+See also [Player utility plugins](Player-Utility-Plugins).
+
+## Layout, pages and discovery
+
+| Plugin | Free or paid | What it does | Guide |
+| --- | --- | --- | --- |
+| `Gallery` | Free | Home page as a gallery of rows | [Gallery](Gallery-Plugin) |
+| `YouPHPFlix2` | Free | Netflix-style home page | [YouPHPFlix2](YouPHPFlix2-Plugin) |
+| `FirstPageChannelList` | Free | Home page as a list of channels | [FirstPageChannelList](FirstPageChannelList-Plugin) |
+| `Layout` | Free | Layout and theme fine-tuning | [Layout](Layout-Plugin) |
+| `Customize` | Paid | About page, footer, site description, images and colors | [Customize](Customize-Plugin) |
+| `CustomizeAdvanced` | Free | Many advanced site-wide options | [CustomizeAdvanced](CustomizeAdvanced-Plugin) |
+| `TopMenu` | Free | Your own menus at the top of the site | [TopMenu](TopMenu-Plugin) |
+| `Livesearch` | Paid | Search suggestions while typing | [LiveSearch](LiveSearch-Plugin) |
+| `PredefinedCategory` | Free | Default category and user groups for new videos | [PredefinedCategory](PredefinedCategory-Plugin) |
+| `MessageOfTheDay` | Paid | Scheduled or daily messages to all or selected users | [MessageOfTheDay](MessageOfTheDay-Plugin) |
+| `CookieAlert` | Free | Cookie notice (EU cookie law) | [CookieAlert](CookieAlert-Plugin) |
+| `MaintenanceMode` | Free | Maintenance page for visitors | [MaintenanceMode](MaintenanceMode-Plugin) |
+
+## Live, meetings and real-time features
+
+| Plugin | Free or paid | What it does | Guide |
+| --- | --- | --- | --- |
+| `Live` | Free | Live streaming (RTMP in, HLS out) | [Live](Live-Plugin) |
+| `LiveLinks` | Free | Adds external live streams from any HLS link (needs Live) | [LiveLinks](LiveLinks-Plugin) |
+| `LiveUsers` | Paid | Shows who is online and watching (needs Live) | [LiveUsers](LiveUsers-Plugin) |
+| `Rebroadcaster` | Paid | Broadcasts recorded videos as a scheduled live stream | [Rebroadcaster](Rebroadcaster-Plugin) |
+| `SendRecordedToEncoder` | Paid | Sends recorded live streams to the Encoder to become videos | [SendRecordedToEncoder](SendRecordedToEncoder-Plugin) |
+| `WebRTC` | Free | Go live from the browser camera with one click | [WebRTC](WebRTC-plugin) |
+| `Meet` | Free | Video meetings and conferences | [Meet](Meet-Plugin) |
+| `YPTSocket` | Free | Real-time connection (WebSocket) used by chat, notifications and live features | [YPTSocket](YPTSocket-Plugin) |
+| `Chat2` | Paid | Chat for lives, channels and videos | [Chat2](Chat2-Plugin) |
+| `ZoomMeetingRecorder` | Paid | Imports Zoom cloud recordings as videos | [ZoomMeetingRecorder](ZoomMeetingRecorder-Plugin) |
+
+## Storage, delivery, backup and performance
+
+| Plugin | Free or paid | What it does | Guide |
+| --- | --- | --- | --- |
+| `AWS_S3` | Paid | Stores videos on Amazon S3 | [AWS_S3](AWS_S3-Plugin) |
+| `Blackblaze_B2` | Paid | Stores videos on Backblaze B2 | [Blackblaze_B2](Blackblaze_B2-Plugin) |
+| `FTP_Storage` | Paid | Stores videos on another server with FTP or FTPS | [FTP_Storage](FTP_Storage-Plugin) |
+| `YPTStorage` | Paid | Stores videos on a remote AVideo Storage server | [YPTStorage](YPTStorage-Plugin) |
+| `CDN` | Free (the CDN service is paid) | StreamPHP CDN delivery and CDN Storage | [CDN](CDN-Plugin), [CDN Storage](CDN-Storage) |
+| `SecureVideosDirectory` | Paid | Blocks direct access to video files; dynamic watermark | [SecureVideosDirectory](SecureVideosDirectory-Plugin) |
+| `Cache` | Free | Page cache to make the site faster | [Cache](Cache-Plugin) |
+| `Backup` | Paid | Daily site backups | [Backup](Backup-Plugin) |
+| `CloneSite` | Free | Copies (clones) a site to another server | [CloneSite](Clone-Site-Plugin) |
+
+## Accounts, login, privacy and security
+
+| Plugin | Free or paid | What it does | Guide |
+| --- | --- | --- | --- |
+| `CustomizeUser` | Free | User account options: sign-up, profile, e-mail verification, verification marks, donations | [CustomizeUser](CustomizeUser-Plugin) |
+| `Permissions` | Free | Gives user groups selected administrator powers | [Permissions](Permissions-Plugin) |
+| `User_Controll` | Paid | Bans users and IP addresses (also stops their live) | [User_Controll](User_Controll-plugin) |
+| `UserConnections` | Free | Friend requests and connections between users | [UserConnections](UserConnections-Plugin) |
+| `LoginControl` | Free | Two-step login by e-mail and single-device login | [LoginControl](LoginControl-Plugin) |
+| `UserOTPLogin` | Paid | Two-step login with authenticator app codes (TOTP) | [UserOTPLogin](UserOTPLogin-Plugin) |
+| `WebAuthnLogin` | Paid | Login with passkeys or security keys (WebAuthn) | [WebAuthnLogin](WebAuthnLogin-Plugin) |
+| `LoginApple` | Free | Sign in with Apple | [LoginApple](LoginApple-Plugin) |
+| `LoginFacebook` | Free | Sign in with Facebook | [LoginFacebook](LoginFacebook-Plugin) |
+| `LoginGoogle` | Free | Sign in with Google | [LoginGoogle](LoginGoogle-Plugin) |
+| `LoginLinkedin` | Free | Sign in with LinkedIn | [LoginLinkedin](LoginLinkedin-Plugin) |
+| `LoginTwitter` | Free | Sign in with Twitter (X) | [LoginTwitter](LoginTwitter-Plugin) |
+| `LoginWordPress` | Free | Sign in with a WordPress account | [LoginWordPress](LoginWordPress-Plugin) |
+| `LoginYahoo` | Free | Sign in with Yahoo | [LoginYahoo](LoginYahoo-Plugin) |
+| `LoginLDAP` | Paid | Sign in with LDAP / Active Directory | [LoginLDAP](LoginLDAP-Plugin), [Configure LDAP](Configure-LDAP-Plugin) |
+| `LoginLDAP_DYNA` | Paid | Syncs users and groups from a file | [LoginLDAP_DYNA](LoginLDAP_DYNA-Plugin) |
+| `SignUpAgreement` | Paid | Agreement on the sign-up form and pop-up agreements | [SignUpAgreement](SignUpAgreement-Plugin) |
+| `Audit` | Free | Logs every insert, update and delete in the database | [Audit](Audit-Plugin) |
+| `ReportVideo` | Free | **Report** button for videos and **Block User** button | [ReportVideo](ReportVideo-Plugin) |
+| `User_Location` | Free | Detects the visitor's country from the IP address | [User_Location](User_location-Plugin) |
+| `Video_Location_Block` | Paid | Chooses the countries where each video can be watched (needs User_Location) | [Video_Location_Block](Video_Location_Block-Plugin) |
+
+See also [Social login plugins](Social-Login-Plugins).
+
+## Notifications, integrations, mobile and developer features
+
+| Plugin | Free or paid | What it does | Guide |
+| --- | --- | --- | --- |
+| `API` | Free | API for apps and other software | [API](API-Plugin) |
+| `MobileManager` | Free | Settings for the AVideo mobile app (needs API) | [MobileManager](MobileManager-Plugin) |
+| `MobileYPT` | Free | Support for the YPT Media mobile app (needs API) | [MobileYPT](MobileYPT-Plugin) |
+| `Notifications` | Paid | E-mail, web push and app notifications for new videos, lives and comments | [Notifications](Notifications-Plugin) |
+| `UserNotifications` | Free | Notifications in the bell icon of the top bar | [UserNotifications](UserNotifications-Plugin) |
+| `DiscordNotify` | Free | New-video messages to a Discord webhook | [DiscordNotify](DiscordNotify-Plugin) |
+| `SlackNotify` | Free | New-video messages to a Slack webhook | [SlackNotify](SlackNotify-Plugin) |
+| `SlackBot` | Free | New-video messages to subscribed Slack users | [SlackBot](SlackBot-Plugin) |
+| `AutoPostOnSocialMedia` | Free | Posts new content on social media automatically (currently Twitter only) | [AutoPostOnSocialMedia](AutoPostOnSocialMedia-Plugin) |
+| `SocialMediaPublisher` | Free | Publishes videos to YouTube, Facebook, Instagram, Twitch and LinkedIn. Marked as under development. | [SocialMediaPublisher](SocialMediaPublisher-Plugin) |
+| `YouTubeAPI` | Free | Uploads your videos to YouTube | [YouTubeAPI](YouTubeAPI-Plugin) |
+| `VimeoAPI` | Free | Uploads your videos to Vimeo | [VimeoAPI](VimeoAPI-Plugin) |
+| `BulkEmbed` | Free | Searches YouTube and embeds many videos at once | [BulkEmbed](BulkEmbed-Plugin) |
+| `BitLy` | Free | Short links with Bitly | [BitLy](BitLy-Plugin) |
+| `PHPBB3` | Free | Automatic login into a phpBB forum | [PHPBB3](PHPBB3-Plugin) |
+| `JustWatch` | Free | Feed of your content for JustWatch | [JustWatch](JustWatch-Plugin) |
+| `WWBNIndex` | Free | Lists your site on SearchTube (beta) | [WWBNIndex](WWBNIndex-Plugin) |
+| `AI` | Free (the AI service is paid) | AI suggestions for titles, descriptions and tags, and automatic transcription | [AI](AI-Plugin), [AI Video Chat](AI-Video-Chat) |
+| `Scheduler` | Free | Runs background tasks; needs an every-minute cron job | [Scheduler](Scheduler-Plugin) |
+| `VideosStatistics` | Free | Watch history pages and clean-up of viewing statistics | [VideosStatistics](VideosStatistics-Plugin) |
+
+Feeds for TV apps and podcasts are not a plugin: see [Feeds (RSS, MRSS, Podcast, Roku, Vizio)](<Feeds-(RSS,-MRSS,-Podcast,-Roku,-Vizio)>) and [Roku JSON feed](Roku-JSON-Feed).
+
+## Deprecated plugins
+
+| Plugin | Status | Guide |
+| --- | --- | --- |
+| `BlockonomicsYPT` | Free, still in the code but marked deprecated. Do not use it for new sites. | [BlockonomicsYPT (deprecated)](<BlockonomicsYPT-Plugin-(Deprecated)>) |
+
+Some plugin folders you may find on a server are private, customer-specific or for testing. They are not listed here.
 
 ## Common questions
 
 ### Do I need to enable every plugin?
 
-No. Most installations need only a small selection. Enable a plugin when you need its feature, read its prerequisites first and test it before enabling another one.
+No. Enable a plugin only when you need its feature. Read its guide first and test it before enabling the next one.
 
-### Why is a plugin listed but unavailable on my site?
+### Why is a plugin from this list missing on my site?
 
-The plugin may be sold or distributed separately, may require a license, may depend on another plugin, or may not be included in your installed AVideo version. Check the guide and the Plugin Manager before planning around it.
+Paid plugins are not included in AVideo: buy and install them first. Also check that your AVideo is up to date.
 
 ### Why does an enabled plugin still not work?
 
-First look under the plugin name in the Plugins list. A red **Requires** line means another plugin must be enabled. See [Plugins that need other plugins](How-To-Install-a-new-Plugin#plugins-that-need-other-plugins).
-
-An enabled plugin may still need credentials, permissions, database tables, a scheduled task, another plugin, or an external service. Recheck its settings and dependencies, then review [How to find errors](How-to-find-errors-on-AVideo-Platform). Do not reset it until you have recorded its settings and made a backup.
+Look under the plugin name in **Admin Panel → Plugins**. A red **Requires** line means another plugin must be enabled. The plugin may also need its tables (**Install tables**), its options, a cron job (for example the [Scheduler](Scheduler-Plugin)) or an external account. Then see [How to find errors](How-to-find-errors-on-AVideo-Platform).
 
 ### Can I disable a plugin safely?
 
-Usually, disabling is safer than resetting or removing it. First check whether users, payments, storage, login, live streaming, or scheduled work currently depend on it. Disabling a storage, login, or payment plugin without a migration plan can make content or accounts inaccessible.
-
-## Advertising and monetization
-
-| Plugin directory | Guide |
-| --- | --- |
-| `AD_Overlay` | [AD Overlay](AD_Overlay-Plugin) |
-| `AD_Server` | [AD Server](AD_Server-Plugin) |
-| `AD_Server_Location` | [Ad placement companion](AD_Server_Location-Plugin) |
-| `AdBlockerDetector` | [Ad blocker detection](AdBlockerDetector-Plugin) |
-| `ADs` | [Advertisements plugin](ADs-plugin) |
-| `AdsForJesus` | [Free Christian video ads](AdsForJesus-Plugin) |
-| `GoogleAds_IMA` | [Google Ads IMA](GoogleAds_IMA---Videos-Ads-on-your-page) |
-| `AuthorizeNet` | [Authorize.Net](AuthorizeNet-Plugin) |
-| `BTCPayments` | [Bitcoin payments](BTCPayments-Plugin) |
-| `PayPalYPT` | [PayPal](PayPalYPT-Plugin) |
-| `RazorPayYPT` | [Razorpay](RazorPayYPT-Plugin) |
-| `StripeYPT` | [Stripe](StripeYPT-Plugin) |
-| `PayPerView` | [Pay per view](PayPerView-Plugin) |
-| `PayPerViewLive` | [Live pay per view](PayPerView-Live-Plugin) |
-| `Subscription` | [Subscriptions](Subscription-Plugin) |
-| `FansSubscriptions` | [Fan subscriptions](FansSubscriptions-Plugin) |
-| `Gift` | [Gifts](Gift-Plugin) |
-| `MonetizeUsers` | [Monetizing creators](MonetizeUsers-Plugin) |
-| `PromoteVideos` | [Promoted videos/channels](PromoteVideos-Plugin) |
-| `DiskUploadQuota` | [Upload quota](DiskUploadQuota-plugin) |
-| `YPTWallet` | [Wallet](YPTWallet-Usage) |
-
-## Video, player and presentation
-
-| Plugin directory | Guide |
-| --- | --- |
-| `PlayerSkins` | [Player and skins](Player-and-PlayerSkins-Plugin) |
-| `PlayLists` | [Playlists/programs/series](PlayLists-Plugin) |
-| `VideoHLS` | [HLS video](VideoHLS-Plugin) |
-| `VideoOffline` | [Offline video](VideoOffline-Plugin) |
-| `VideoResolutionSwitcher` | [Resolution switcher](VideoResolutionSwitcher-Plugin) |
-| `VideoPlaylistScheduler` | [Playlist scheduler](VideoPlaylistScheduler-plugin) |
-| `VideoTags` | [Video tags](VideoTags-Plugin) |
-| `VideoThumbnails` | [Video thumbnails](VideoThumbnails-Plugin) |
-| `VideoVoteSystem` | [Voting](VideoVoteSystem-Plugin) |
-| `SubtitleSwitcher` | [Subtitles/transcription](SubtitleSwitcher-Plugin) |
-| `InteractiveVideo` | [Interactive video](InteractiveVideo-Plugin) |
-| `Shorts` | [Shorts](Shorts-Plugin) |
-| `ImageGallery` | [Image gallery](ImageGallery-Plugin) |
-| `VideoDocuments` | [Documents attached to videos](VideoDocuments-Plugin) |
-| `MP4ThumbsAndGif` | [Direct-upload thumbnails](MP4ThumbsAndGif-Plugin) |
-| `FloatVideo`, `Hotkeys`, `NextButton`, `SeekButton`, `TheaterButton` | [Player utilities](Player-Utility-Plugins) |
-| `VideoLandscapeFullscreen`, `VideoLogoOverlay`, `VideoHLSOverlay`, `VR360` | [Player utilities and overlays](Player-Utility-Plugins) |
-
-## Layout, pages and discovery
-
-| Plugin directory | Guide |
-| --- | --- |
-| `Gallery` | [Gallery](Gallery-Plugin) |
-| `Layout` | [Layout](Layout-Plugin) |
-| `Customize` | [Branding and custom CSS/JavaScript](Customize-Plugin) |
-| `CustomizeAdvanced` | [Advanced site-wide options](CustomizeAdvanced-Plugin) |
-| `FirstPageChannelList` | [Channel-list homepage](FirstPageChannelList-Plugin) |
-| `YouPHPFlix2` | [Streaming-catalog layout](YouPHPFlix2-Plugin) |
-| `TopMenu` | [Top menu](TopMenu-Plugin) |
-| `Articles` | [Articles](Articles-Plugin) |
-| `Bookmark` | [Bookmarks](Bookmark-Plugin) |
-| `Livesearch` | [Live search](LiveSearch-Plugin) |
-| `WWBNIndex` | [SearchTube/WWBN indexing](WWBNIndex-Plugin) |
-| `JustWatch` | [JustWatch feed](JustWatch-Plugin) |
-| `Roku` feed | [Roku JSON feed](Roku-JSON-Feed) |
-
-## Live, meetings and real-time features
-
-| Plugin directory | Guide |
-| --- | --- |
-| `Live` | [Live plugin](Live-Plugin) |
-| `LiveLinks` | [External live links](LiveLinks-Plugin) |
-| `LiveUsers` | [Live users](LiveUsers-Plugin) |
-| `Rebroadcaster` | [Rebroadcaster](Rebroadcaster-Plugin) |
-| `SendRecordedToEncoder` | [Record live to Encoder](SendRecordedToEncoder-Plugin) |
-| `Meet` | [Meet/Jitsi](Meet-Plugin) |
-| `WebRTC` | [WebRTC](WebRTC-plugin) |
-| `YPTSocket` | [Real-time socket](YPTSocket-Plugin) |
-| `Chat2` | [Chat](Chat2-Plugin) |
-| `ZoomMeetingRecorder` | [Zoom cloud recording import](ZoomMeetingRecorder-Plugin) |
-
-## Storage, delivery, backup and performance
-
-| Plugin directory | Guide |
-| --- | --- |
-| `AWS_S3` | [AWS S3](AWS_S3-Plugin) |
-| `Blackblaze_B2` | [Backblaze B2](Blackblaze_B2-Plugin) |
-| `FTP_Storage` | [FTP storage](FTP_Storage-Plugin) |
-| `CDN` | [CDN](CDN-Plugin) |
-| `YPTStorage` | [AVideo storage](YPTStorage-Plugin) |
-| `SecureVideosDirectory` | [Protected local media](SecureVideosDirectory-Plugin) |
-| `Cache` | [Cache](Cache-Plugin) |
-| `Backup` | [Backup plugin](Backup-Plugin) |
-| `CloneSite` | [Clone site](Clone-Site-Plugin) |
-
-## Accounts, login, privacy and security
-
-| Plugin directory | Guide |
-| --- | --- |
-| `CustomizeUser` | [User customization](CustomizeUser-Plugin) |
-| `Permissions` | [Permissions](Permissions-Plugin) |
-| `User_Controll` | [User control](User_Controll-plugin) |
-| `UserConnections` | [User connections](UserConnections-Plugin) |
-| `UserOTPLogin` | [TOTP/OTP](UserOTPLogin-Plugin) |
-| `WebAuthnLogin` | [Passkeys/WebAuthn](WebAuthnLogin-Plugin) |
-| `LoginControl` | [Login controls](LoginControl-Plugin) |
-| `LoginApple`, `LoginFacebook`, `LoginGoogle`, `LoginLinkedin` | [Social login](Social-Login-Plugins) |
-| `LoginTwitter`, `LoginYahoo`, `LoginWordPress` | [Social/external login](Social-Login-Plugins) |
-| `LoginLDAP`, `LoginLDAP_DYNA` | [LDAP/external login](Social-Login-Plugins) |
-| `CookieAlert` | [Cookie/privacy notice](CookieAlert-Plugin) |
-| `SignUpAgreement` | [Registration agreements](SignUpAgreement-Plugin) |
-| `Audit` | [Audit log](Audit-Plugin) |
-| `MaintenanceMode` | [Maintenance mode](MaintenanceMode-Plugin) |
-| `ReportVideo` | [Report content](ReportVideo-Plugin) |
-| `User_Location` | [User location](User_location-Plugin) |
-| `Video_Location_Block` | [Geographic video restriction](Video_Location_Block-Plugin) |
-
-## Notifications, integrations, mobile and developer features
-
-| Plugin directory | Guide |
-| --- | --- |
-| `API` | [AVideo API](API-Plugin) |
-| `MobileManager` | [Mobile/third-party integration](MobileManager-Plugin) |
-| `MobileYPT` | [YPT mobile app](MobileYPT-Plugin) |
-| `Notifications` | [Notifications](Notifications-Plugin) |
-| `UserNotifications` | [User notifications](UserNotifications-Plugin) |
-| `DiscordNotify`, `SlackNotify`, `SlackBot` | [Chat-service notifications](Notification-Integration-Plugins) |
-| `AutoPostOnSocialMedia` | [Automatic social posts](AutoPostOnSocialMedia-Plugin) |
-| `SocialMediaPublisher` | [Publisher — under development](SocialMediaPublisher-Plugin) |
-| `YouTubeAPI` | [YouTube API](YouTubeAPI-Plugin) |
-| `VimeoAPI` | [Vimeo API](VimeoAPI-Plugin) |
-| `BitLy` | [Bitly](BitLy-Plugin) |
-| `BulkEmbed` | [Bulk YouTube embeds](BulkEmbed-Plugin) |
-| `PHPBB3` | [phpBB3 integration](PHPBB3-Plugin) |
-| `Wix` | [Wix](Wix-Plugin) |
-| `CertifyComplete` | [Completion certificates](CertifyComplete-Plugin) |
-| `Scheduler` | [Scheduled jobs](Scheduler-Plugin) |
-| `PredefinedCategory` | [Predefined categories](PredefinedCategory-Plugin) |
-| `VideosStatistics` | [Video statistics](VideosStatistics-Plugin) |
-| `AI` | [AI](AI-Plugin) and [AI Video Chat](AI-Video-Chat) |
-| `MessageOfTheDay` | [Message of the day](MessageOfTheDay-Plugin) |
-
-## Deprecated plugins
-
-| Plugin directory | Status/guide |
-| --- | --- |
-| `BlockonomicsYPT` | Present but tagged deprecated: [migration notice](<BlockonomicsYPT-Plugin-(Deprecated)>) |
-
-If a plugin is added, removed or renamed in the source tree, update this index and its guide in the same change. Do not leave a setup page pointing to code that no longer exists.
+Usually yes, and it is safer than resetting it. Before disabling a storage, login or payment plugin, check that no videos, accounts or payments depend on it, or they may stop working.

@@ -1,48 +1,73 @@
-### TopMenu Plugin Guide
+# TopMenu Plugin Guide
 
-With the **TopMenu** plugin, you can create buttons with clickable items on the **top bar** or in the **left drop-down menu**. Each menu item can be a link or a static page, and you can create as many menus as you need.
+TopMenu is a free plugin that adds your own menus to the site: in the top bar, in the left menu, as buttons on the video page, as a floating button, or in the mobile app. Each menu holds items, and each item opens a link, a page inside an iframe, or a page with your own text.
+
+## Turn it on
+
+1. Open the left menu → **Plugins**.
+2. Find **TopMenu** and turn it on.
+3. If a red **Install tables** button appears on the plugin row, click it.
 
 ## Creating a Menu
 
-The first step is to create a menu using the `Menu Form`.
+1. On the **TopMenu** row, click **Create Menus**.
+2. On the **Menu** tab, click **New Menu**.
+3. Fill in **Name**, **Order**, **Status** (Active/Inactive), **Type** (see below) and **Icon**.
+4. Click **Save Menu**. The menu appears in **Menus Available** on the right.
+5. Click a menu in **Menus Available** to load it. You can then use **Edit Menu Items** or **Delete Menu**.
 
-### Steps to Create a Menu:
-1. From the left-hand side menu, select **Plugins**.
-2. Scroll down to find the **TopMenu** plugin and activate it.
-3. Click on **Create Menu** on the far right.
-4. Fill in the details for your menu and click **Save Menu**.
-5. Click on the name of your menu to make necessary changes to the **Menu Items** tab as required.
+### Menu Types
 
-Once a menu is created, you can click on it in the list on the left side to access more options:
-- **Edit Menu Items**
-- **Delete Menu**
+| Type | Where it appears |
+| --- | --- |
+| **Left** | In the left menu. |
+| **Top** | In the top bar. |
+| **Action** | A button among the buttons under the video player, the same on every video. |
+| **Action Per Video** | A button under the video player that opens a different link for each video. |
+| **Action Per Video For Logged Users Only** | Same, only for signed-in users. |
+| **Action Per Video For Users That can Watch Video** | Same, only for users allowed to watch the video (for example, bonus material). |
+| **Action Per Video For Users That can NOT Watch Video** | Same, only for users not allowed to watch it (for example, a link to your store). |
+| **Mobile Tab Menu** / **Mobile Left Menu** | Tab menu or left menu of the AVideo mobile app. The link opens inside the app. |
+| **Mobile Tab Menu in a Browser** / **Mobile Left Menu in a Browser** | Same, but the link opens in the phone's web browser. |
+| **Float Menu** | A round button floating in the bottom-right corner of the page. |
+
+### Action Per Video types
+
+When you have a menu of any **Action Per Video** type, a **Menu items** button appears on each video in **My videos**. Click it to type the link for that video. Each video can have a different link.
 
 ## Creating Menu Items
 
-You can now click on **Edit Menu Items** to create items for your menu. For menu items, you have several types:
-
-### Menu Types
-- **Left**: Adds the menu to the main sandwich menu that opens from the left.
-- **Top**: Adds the menu to the top bar.
-- **Action**: Adds a button that appears below the video player.
-- **Action Per Video**: Adds a button that appears below the video player, specific to each video.
-- **Action Per Video For Logged Users Only**: Adds a button that appears below the video player, visible only to logged-in users.
-- **Action Per Video For Users That Can Watch Video**: Adds a button that appears below the video player, useful for letting users with permissions access special content.
-- **Action Per Video For Users That Cannot Watch Video**: Adds a button that appears below the video player, useful for sending users to a store or payment page to pay for the content.
-- **Mobile Tab Menu**: Adds the menu to the old mobile app's tab menu.
-- **Mobile Left Menu**: Adds the menu to the old mobile app's left menu.
-- **Mobile Tab Menu in a Browser**: Adds the menu to the mobile tab menu when viewed in a browser.
-- **Mobile Left Menu in a Browser**: Adds the menu to the mobile left menu when viewed in a browser.
-- **Float Menu**: Adds a circle button that will be floating in the bottom right of the page.
-
-### Special Note for Action Per Video* Types
-If you choose any **Action Per Video** type (including **For Logged Users Only**, **For Users That Can Watch Video**, and **For Users That Cannot Watch Video**), in the videos manager you will see a new button on the right, labeled **Menu Items**. When you click on this button, you will see a page where you can add a custom URL for this specific video. Each video can have a different URL.
-
-### Menu Item Types
-Each menu item can be one of the following types:
-- **URL**: Opens any URL when the menu item is clicked.
-- **URL Iframe**: Opens a URL within an iframe.
-- **Page**: Opens a static page where you can put any HTML content. YouPHPTube is based on Bootstrap, so you can use any Bootstrap 3 CSS class.
+1. Load the menu (click it in **Menus Available**) and click **Edit Menu Items**. The **Menu Items** tab opens.
+2. Click **New Menu Item**.
+3. Fill in **Title**, **Order**, **Status** and **Icon**. **SEO friendly url** is optional: with `about-us`, the item can be opened at `https://your-site.com/menu/about-us`.
+4. Choose the item **Type**:
+   - **URL**: opens the link you type.
+   - **URL Iframe**: opens the link inside your site, in a frame.
+   - **Page**: opens a page with the text you write. You can use HTML; the site uses Bootstrap 3 styles.
+5. Click **Save Menu Item**.
 
 ### Organizing Menu Items
-You can drag and drop items to sort them within the **Menu Items Order** section.
+
+Drag the items in **Menu Items Order** to change their order.
+
+## Plugin options
+
+Open **Plugins** → **TopMenu** → **Edit parameters**:
+
+| Option | What it does |
+| --- | --- |
+| `show_menu_items` | Shows the **Menu items** button in **My videos** (needed for the Action Per Video types). On by default. |
+| `compactMenuIfIsGreaterThen` | When the top bar has more menus than this number, they are grouped into one button. Default: 4. |
+| `showBackToTopButton` | Shows a "back to top" button. On by default. |
+
+## Common problems
+
+| Problem | What to do |
+| --- | --- |
+| My menu does not appear | Check that the menu and its items have **Status** Active, that the menu has at least one item, and clear the cache (left menu → **Clear Cache Directory**). |
+| Menus are not saved | If the TopMenu row shows a red **Install tables** button, click it. |
+| An iframe item shows a blank page | Many sites do not allow being shown inside a frame. Use the **URL** type instead. |
+
+Only paste HTML you trust into a **Page** item.
+
+See also: [Site Design and Templates](Site-Design-and-Templates) · [Advanced Customization](Advanced-Customization-Plugin) (hide built-in menu items)

@@ -1,13 +1,7 @@
-# PromoteVideos plugin documentation
+# PromoteVideos plugin
 
-PromoteVideos lets you sell premium visibility to creators or feature the content that matters most to your business. See [Promoted videos and channels](Promoted-Videos-And-Channels-Plugin).
+The PromoteVideos plugin lets creators pay from their wallet to show a video or their channel in a **Promoted Videos** or **Promoted Channels** row on the home page.
 
-In the AVideo interface, open **Admin → Plugins → PromoteVideos**, enable it, then review its parameters. The linked guide shows the creator and administrator workflow.
+PromoteVideos is a paid add-on, available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-| Related plugin | Added value |
-| --- | --- |
-| [Subscription](Subscription-Plugin) | Sell recurring member access |
-| [Pay Per View](PayPerView-Plugin) | Sell an individual video or event |
-| [AD Server](AD_Server-Plugin) | Sell managed advertising campaigns |
-
-Promotion changes placement and visibility; it does not change the video's privacy settings or guarantee a number of views.
+The full guide is here: **[PromoteVideos plugin (promoted videos and channels)](Promoted-Videos-And-Channels-Plugin)**.

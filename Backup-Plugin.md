@@ -1,46 +1,77 @@
 # Backup plugin
 
-The Backup plugin can create a database backup, a compressed backup of locally stored video files, or both. It can also send generated backup files to a configured FTP destination.
+The Backup plugin backs up your database, your `videos/` folder, or both, and can copy the backup files to an FTP server. It can also restore them. Backup is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-A backup is useful only if it is stored away from the live server and restoration has been tested.
+A backup is useful only if a copy is kept away from the AVideo server and you have tested a restore.
 
-## Backup types
+## What is backed up
 
-| Option | Includes | Main concern |
+| Option | Creates | Contains |
 | --- | --- | --- |
-| **Backup Database** | Users, video records, configuration stored in the database, and plugin data | Does not include media or `videos/configuration.php` |
-| **Backup Files** | Supported locally stored video/media files | Compression can require substantial temporary disk and CPU |
-| **Backup All** | Database plus supported files | Longest run and largest temporary/output space |
-| FTP sync | Copies the generated backup to a remote FTP destination | Credentials, encryption support, remote capacity, and retention |
+| **Backup Database** | `database-....sql` | The whole database: users, video list, settings, plugin data |
+| **Backup Files** | `videos-....tgz` | The `videos/` folder, except `cache/`, `configuration.php` and the log files |
+| **Backup All** | Both files | Both of the above |
 
-## Create a backup in the UI
+Not included: `videos/configuration.php` (copy it yourself), custom themes or plugins, the Encoder, and video files kept on remote storage (CDN Storage, S3, B2, FTP, YPTStorage), which exist on your server only as placeholder files.
 
-1. Sign in as an administrator.
-2. Open **Admin → Plugins → Backup**.
-3. Open the plugin's backup/configuration screen.
-4. Choose **Backup Database**, **Backup Files**, or **Backup All**.
-5. Confirm that the server has enough free space for both temporary and final files.
-6. Select **Create Backup Now** and wait for completion.
-7. Confirm the file exists and copy it off the live server.
+## Create a backup
 
-If FTP sync is used, enter the host, username, password, and target directory, then use **Test FTP Credentials**. A successful connection test does not replace a restore test.
+1. Open **Admin Panel → Contents → Backup** (or **Plugins** → **Backup** row → **Backup site**).
+2. In **Backup Options**, choose **Backup Database**, **Backup Files** or **Backup All**.
+3. Click **Create Backup Now** and wait. Large sites can take a long time.
+4. The file appears in **Local Backup Files**. Each file has buttons to restore, sync to FTP, or delete it.
+5. Copy the file to another computer or storage.
 
-## Schedule backups
+Files are saved in `/var/www/html/AVideo/plugin/Backup/backupDir/` by default (setting **Backup Directory**, visible with **Show Advanced Options**). Make sure the disk has room for the backup.
 
-The plugin interface shows a command containing the correct authentication value. A server administrator can schedule that exact command with cron, for example:
+## Copy backups to an FTP server
 
-```cron
-0 1 * * * php /actual/path/AVideo/plugin/Backup/execBackup.json.php YOUR_AUTH_KEY
+In **Plugins** → **Backup** → **Edit parameters**:
+
+| Setting | What it does |
+| --- | --- |
+| **Enable FTP Sync** | Sends each new backup to the FTP server. |
+| **FTP Server Address**, **FTP Username**, **FTP Password**, **FTP Directory** | The FTP account and folder. All four are required. |
+| **FTP Server Port**, **FTP Transfer Mode** (advanced) | Default `21` and `Passive`. |
+| **Delete Files Older Than (Days)** (advanced) | Backups older than this are deleted from the FTP server. Default `30`. |
+| **Delete Local Files After FTP Copy** | On by default: after a successful upload, the local copy is deleted. |
+
+Backups go into a dated folder (`YYYY-MM-DD`) inside **FTP Directory**. After saving, the backup page shows **Test FTP Credentials** and **FTP Backup Files**. The connection is plain FTP (not encrypted), so use an FTP server you trust.
+
+## Schedule a daily backup (Advanced (server access needed))
+
+The plugin description (in **Plugins**) shows the exact line for your site, including its secret key, for example:
+
+```text
+0 1 * * * php /var/www/html/AVideo/plugin/Backup/execBackup.json.php YOUR_KEY all
 ```
 
-Protect the authentication key and use the real AVideo path. Plan retention so old archives do not fill either server.
+The last word can be `all`, `database` or `videos`. Add the line to the web server user's schedule so the files belong to the same user as the site. Open a terminal on the server (SSH) and run:
 
-## Common questions
+```bash
+sudo crontab -u www-data -e
+```
 
-**Why did a file backup fail halfway?** Check free disk space, PHP/command time limits, permissions, archive tools, and the AVideo log.
+Paste the line from the plugin description at the end, then save (in nano: **Ctrl+O**, **Enter**, **Ctrl+X**). Keep the key private: anyone with it can start a backup from the server's command line.
 
-**Does it back up CDN/S3/B2 videos?** Do not assume remote media is copied into a local archive. Follow the remote provider's backup/export plan and test a full restoration.
+Plan disk space: old local backups are not deleted automatically unless FTP sync deletes them after upload.
 
-**Can I keep backups only on the AVideo server?** No. A server or disk failure could remove both production data and its backup.
+## Restore
 
-**What else must be protected?** At minimum, include the database, `videos/configuration.php`, media or remote-media recovery plan, custom themes/plugins, and relevant server/Encoder configuration. See [How to make a backup](How-to-make-a-backup).
+> Restoring replaces data. **Restore** on a `.sql` file overwrites the whole database; on a `.tgz` file it writes the backed-up files over the `videos/` folder. Make a fresh backup first.
+
+1. If the backup is not in **Local Backup Files**, use **Upload Backup** on the same page (or copy it into the backup folder).
+2. Click the restore button on the file and wait until it finishes.
+3. Check that you can sign in and that videos play.
+
+## Common problems
+
+| Problem | What to check |
+| --- | --- |
+| "Your backup directory must be writable" | Run `sudo chown www-data:www-data /var/www/html/AVideo/plugin/Backup/backupDir/`. Do not use `chmod 777`. |
+| "A backup queue is in progress" | Another backup or restore is still running. Wait for it to finish. |
+| **Backup Files** fails | Free disk space, and the `bzip2` program (`sudo apt install -y bzip2`). |
+| **Backup Database** fails | The `mysqldump` program must exist. It comes with the MySQL/MariaDB server; if the database is on another server, install `mysql-client` or `mariadb-client`. |
+| FTP sync does nothing | **Enable FTP Sync** and all four FTP fields must be filled; click **Test FTP Credentials**. |
+
+See also [How to make a backup](How-to-make-a-backup) and [Backup and CDN Storage replication](Best-Practices-for-Backup-and-CDN-Storage-Replication).

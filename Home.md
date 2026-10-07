@@ -24,6 +24,9 @@ This documentation is organized by what you want to accomplish. You do not need 
 - [Start a live stream](How-to-make-a-live-stream)
 - [Change the site design](Site-Design-and-Templates)
 - [Set up email](Setting-up-AVideo-Platform-to-send-emails)
+- [Install the Scheduler cron job (required)](Scheduler-Plugin)
+- [Use HTTPS](Why-use-HTTPS)
+- [Install or update a plugin](How-To-Install-a-new-Plugin)
 - [Control video privacy](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup)
 - [Embed a video on another site](Video-Embed-URL-for-AVideo)
 - [Get an RSS/Podcast, MRSS, Roku or Vizio feed of your videos](<Feeds-(RSS,-MRSS,-Podcast,-Roku,-Vizio)>)
@@ -42,7 +45,7 @@ Commands involving Linux, Apache, NGINX, PHP, MySQL, storage, or file permission
 4. Do not paste commands from an older operating-system guide into a current server.
 5. If you are unsure, ask the person or company that manages your server.
 
-For a new server, use the current [Ubuntu 24.x installation guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform). Older installation pages are retained only for existing legacy servers.
+For a new server, use the current [installation guide for Ubuntu 24.04 or 26.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform). Older installation pages are retained only for existing legacy servers.
 
 ## AVideo components
 
@@ -50,6 +53,7 @@ For a new server, use the current [Ubuntu 24.x installation guide](How-to-instal
 | --- | --- |
 | [AVideo Platform](Quick-Start-Guide) | The main website where people manage and watch content |
 | [AVideo Encoder](Private-Encoder) | Converts uploaded files into formats suitable for browsers and devices |
+| [Live server](Set-up-my-own-Stream-Server) | Receives live broadcasts (RTMP) and delivers them to viewers (HLS); needed only for live streaming |
 | [AVideo storage options](Storage-Options) | Local, cloud, CDN, and self-managed choices for video files |
 
 ## Grow your video service
@@ -59,7 +63,7 @@ For a new server, use the current [Ubuntu 24.x installation guide](How-to-instal
 | Serve viewers in many locations with faster, more reliable delivery | [CDN](CDN-Plugin) |
 | Move a growing video library to managed remote storage | [CDN Storage](CDN-Storage) |
 | Sell subscriptions, rentals, or individual access | [Monetization options](How-To-Make-Money-on-AVideo-Platform) |
-| Add advertising, mobile access, live events, and more | [Plugin Marketplace](https://www.streamphp.com/plugins/) |
+| Add advertising, mobile access, live events, and more | [AVideo plugin marketplace](https://streamphp.com/marketplace/) |
 
 The main website is sometimes called the **Streamer**. It does not mean that every video is live; it is the site that receives content from the Encoder and serves it to viewers.
 

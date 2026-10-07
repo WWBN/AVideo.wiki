@@ -1,22 +1,28 @@
-The most common browsers on the web are marking non-HTTPS sites as "Not secure", this is just one of many good reasons to secure a website.
+# Why use HTTPS
+
+Use HTTPS (a valid certificate) on every public AVideo site. Browsers mark plain `http://` sites as "Not secure", and several AVideo features do not work without HTTPS.
 
 ## Security
 
-One of the main benefits of HTTPS is that it adds security and trust. It protects users against man-in-the-middle (MitM) attacks that can be launched from compromised or insecure networks. Hackers can use such techniques to steal your customer’s sensitive information.
+HTTPS encrypts everything between the viewer and your site: passwords, payment pages and private videos cannot be read or changed by someone on the same network (for example public Wi-Fi).
 
 ## Confidence
 
-The green padlock which appears on a secured site can give customers peace of mind that your website can be trusted and their information is safe, this can lead to increased conversion and loyalty.
-
+Visitors see a padlock instead of a "Not secure" warning, so they trust the site with their sign-in and payment details.
 
 ## The SEO / search value
 
-If your domain has the letters HTTPS in front of the www, then your site will have a clear advantage over those that are stuck with the old HTTP. Google’s preference for HTTPS is likely to severely disadvantage HTTP sites.
+Search engines prefer HTTPS pages.
 
 ## Camera & microphone require https
 
-The camera and microphone require an HTTPS connection to work. Camera and microphone are powerful features, and the most common browsers will now only expose them in secure contexts, a security and privacy improvement.
+Browsers allow the camera and microphone only on HTTPS pages. Without HTTPS, going live from the browser (for example with the [WebRTC plugin](WebRTC-plugin)) and video calls do not work.
 
 ## Embed content
 
-Navigating or redirecting to an HTTP URL in an iframe embedded in an HTTPS page is not permitted by modern browsers, even if the frame started out with an HTTPS URL. You will always get warnings of blocked content in most browsers when trying to display non-secure content on an HTTPS page.
+A site that uses HTTPS cannot show `http://` content inside it: the browser blocks it. If your site is `http://`, your videos cannot be embedded in other HTTPS sites, and an HTTPS site cannot load your HTTP videos or live streams.
+
+## How to get HTTPS
+
+- New server: the [Ubuntu install guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) and [Docker](Running-AVideo-with-Docker) create a free Let's Encrypt certificate automatically.
+- Existing site: see [Redirect HTTP to HTTPS](Redirect-http-to-https). If the site address changes from `http://` to `https://`, also update it as described in [Change the URL of your installation](Change-the-URL-of-your-installation).

@@ -1,161 +1,157 @@
 # Moving and protecting local video files
 
-This older page combined two separate operations and included obsolete Ubuntu/YouPHPTube paths. Use the maintained guides instead:
+This page covers two separate jobs. Do them one at a time, and test after each one:
 
-- To move `videos/` to another mounted disk, follow [Moving the local videos directory](Can-I-store-my-videos-in-another-location).
-- To authorize local media delivery, follow [SecureVideosDirectory](SecureVideosDirectory-Plugin).
-- For Apache's protected file-send module, follow [Install Apache XSendFile](Install-Apache-XSendFIle).
-- For cloud, CDN, FTP, S3 or B2 choices, read [Storage options](Storage-Options).
+1. [Move the `videos/` folder to another disk](#part-1-move-the-videos-folder-to-another-disk) on the same server.
+2. [Protect the video files](#part-2-protect-the-video-files) so they play only through your site.
 
-Make a tested backup before either operation. Moving files and changing access control at the same time makes rollback and diagnosis harder; complete and test the storage move first, then enable protection.
+Both parts are **Advanced (server access needed)**: you need SSH access with `sudo`. The commands are for Ubuntu 24.04 / 26.04 with Apache, AVideo installed in `/var/www/html/AVideo` and the new disk mounted at `/mnt/avideo-data`. If your paths are different, replace them in every command.
 
-Do not change `webSiteRootURL` merely because the physical media disk changed. The public site URL and filesystem storage location are different settings.
+For remote storage (CDN Storage, S3, Backblaze B2, FTP), see [Storage options](Storage-Options) instead.
 
-## What this page covers
+## Part 1: Move the videos folder to another disk
 
-The original tutorial joined two jobs:
+Everything inside `videos/` moves: videos, images, `configuration.php`, logs and cache. The database does not move. Do **not** change `webSiteRootURL` in `configuration.php`: the site address stays the same.
 
-| Job | What changes | Why you may need it |
-| --- | --- | --- |
-| Move the local `videos/` directory | The disk/filesystem that stores media | The current disk is becoming full or another mounted disk is larger/faster |
-| Protect local files with XSendFile | How Apache sends an authorized file after AVideo approves the viewer | Direct media URLs should not bypass the site's access checks |
+### Before you start
 
-Complete and test the storage move first. Then configure protection. If both are changed together and playback fails, it is difficult for a beginner to know whether the cause is the mount, path, permissions, Apache, or plugin.
+- Make a backup and keep it on another machine ([How to make a backup](How-to-make-a-backup)).
+- The new disk must already be mounted permanently (it must come back by itself after a reboot). Ask your hosting provider if you are not sure. Check it with:
 
-## What you need
+  ```bash
+  findmnt /mnt/avideo-data
+  df -h /mnt/avideo-data
+  sudo du -sh /var/www/html/AVideo/videos
+  ```
 
-- Administrator/root access to the Linux server.
-- An AVideo administrator account.
-- A current database and media backup stored away from the disk being changed.
-- A destination disk that is already formatted and mounted permanently.
-- Enough free bytes **and inodes** for the current library and growth.
-- A maintenance window in which uploads, encoding, recording, and other writers can be stopped.
-- Apache if you plan to use the Apache XSendFile instructions. Nginx and Docker need different delivery configuration.
+  `findmnt` must print one line (if it prints nothing, the disk is not mounted). The free space shown by `df` must be larger than the size shown by `du`.
+- Plan a short downtime for the final copy (step 2). If the Encoder runs on the same server, wait until its queue is empty.
 
-Ubuntu 16 and the old YouPHPTube paths from the former tutorial are obsolete. The examples below use `/var/www/html/AVideo` and `/mnt/avideo-data`; replace them only with paths you have verified.
+### Step 1: First copy (the site stays online)
 
-## Step 1: identify the real paths
-
-Before copying anything, confirm:
-
-| Item | Example |
-| --- | --- |
-| AVideo installation | `/var/www/html/AVideo` |
-| Current media directory | `/var/www/html/AVideo/videos` |
-| New mounted disk | `/mnt/avideo-data` |
-| New media directory | `/mnt/avideo-data/videos` |
-| PHP/Apache service user | Commonly `www-data`, but verify your server |
-
-Do not use `/`, `/var`, `/var/www`, a home directory, or another broad path as the copy/move target.
-
-## Step 2: make the first safe copy with one paste
-
-This block asks for both locations, rejects several dangerous broad paths, creates the destination, and copies the media while preserving attributes. It does **not** delete or replace the original directory.
+Open a terminal on the server (SSH) and paste:
 
 ```bash
-bash <<'AVIDEO_MEDIA_COPY'
-set -euo pipefail
-read -r -p "Current AVideo directory [/var/www/html/AVideo]: " AVIDEO_DIR
-AVIDEO_DIR="${AVIDEO_DIR:-/var/www/html/AVideo}"
-read -r -p "Mounted destination root [/mnt/avideo-data]: " DEST_ROOT
-DEST_ROOT="${DEST_ROOT:-/mnt/avideo-data}"
-AVIDEO_DIR="$(readlink -f -- "$AVIDEO_DIR")"
-DEST_ROOT="$(readlink -f -- "$DEST_ROOT")"
-SOURCE_DIR="$AVIDEO_DIR/videos"
-DEST_DIR="$DEST_ROOT/videos"
-case "$SOURCE_DIR" in /|/var|/var/www|/var/www/html) echo "Stop: source path is too broad." >&2; exit 1;; esac
-case "$DEST_ROOT" in /|/var|/var/www|/var/www/html) echo "Stop: destination path is too broad." >&2; exit 1;; esac
-test -d "$SOURCE_DIR" || { echo "Stop: $SOURCE_DIR does not exist." >&2; exit 1; }
-mountpoint -q "$DEST_ROOT" || { echo "Stop: $DEST_ROOT is not a mounted filesystem." >&2; exit 1; }
-sudo install -d "$DEST_DIR"
-sudo rsync -aHAX --numeric-ids --info=progress2 "$SOURCE_DIR/" "$DEST_DIR/"
-echo "--- Source ---"
-sudo du -sh "$SOURCE_DIR"
-echo "--- Destination ---"
-sudo du -sh "$DEST_DIR"
-echo "Initial copy finished. Do not delete the source. Stop writers and perform the final synchronization before cutover."
-AVIDEO_MEDIA_COPY
+sudo rsync -a --info=progress2 /var/www/html/AVideo/videos/ /mnt/avideo-data/videos/
 ```
 
-If `rsync` is missing, install it through the operating system's normal package manager. Do not replace the copy with `mv` merely because it is shorter; a failed cross-disk move is harder to verify and roll back.
+This copies everything and keeps owners and permissions. A large library can take hours; keep the terminal open. The slashes at the end of both paths are important. If you see `rsync: command not found`, run `sudo apt install -y rsync` and try again.
 
-## Step 3: stop every media writer
+### Step 2: Stop the site and copy the last changes
 
-During final synchronization, prevent changes to the library:
+```bash
+sudo systemctl stop apache2 cron
+sudo rsync -a --info=progress2 /var/www/html/AVideo/videos/ /mnt/avideo-data/videos/
+```
 
-- Put the public site in maintenance mode or stop the relevant web/workers.
-- Stop new browser uploads and URL imports.
-- Wait for or deliberately stop Encoder jobs.
-- Stop live recording and scheduled media jobs.
-- Confirm no migration, deletion, or storage-transfer task is running.
+The site is offline now, so nothing new is written. The second copy only transfers what changed and is much faster.
 
-Run the same `rsync` copy again after writers are stopped. The second run copies only differences and gives the destination the final state.
+### Step 3: Switch to the new disk
 
-## Step 4: choose bind mount or symbolic link
+```bash
+sudo mv /var/www/html/AVideo/videos /var/www/html/AVideo/videos.old
+sudo ln -s /mnt/avideo-data/videos /var/www/html/AVideo/videos
+sudo systemctl start apache2 cron
+ls -ld /var/www/html/AVideo/videos
+```
 
-| Method | Beginner explanation | Advantage | Important risk |
-| --- | --- | --- | --- |
-| Bind mount | Linux presents the new directory at the old `videos/` path | AVideo continues using the same path | The mount must be ready before Apache/PHP/workers start |
-| Symbolic link | The old path becomes a pointer to the new directory | Easy to recognize and reverse | Apache/XSendFile/security rules must allow the resolved target |
+The old folder is renamed to `videos.old` (your rollback copy) and `videos` becomes a link to the new disk. The last command must show `videos -> /mnt/avideo-data/videos`. This is the same method shown by the SecureVideosDirectory plugin's **Configure Directory** page. Experienced administrators can use a bind mount instead of a link.
 
-A bind mount is normally the cleaner permanent-disk choice. A symbolic link is acceptable when the web server and security configuration explicitly support the resolved destination.
+### Step 4: Test
 
-Keep the original directory renamed as a rollback copy until the site has passed a reboot and full test. Do not delete it on the same day as the migration.
+- **Admin Panel → Health Check** says the `videos/` folder is writable.
+- Old videos play and seek; thumbnails and images load.
+- HLS videos play in every quality.
+- Upload a short test video and wait until it is encoded and plays.
+- Reboot the server once and test again.
 
-## Step 5: permissions
+Keep `videos.old` until everything has worked for a few days and you have a new backup. Only then delete it to free the space on the old disk.
 
-Copy the working owner, group, and access model from the original directory. The web service and Encoder need the access required for their jobs, but the entire AVideo source tree should not become writable.
+### Roll back
 
-Never use `chmod 777` as a general fix. If playback returns `403`, identify whether the denial comes from Linux permissions, Apache directory access, XSendFile, the SecureVideosDirectory plugin, or a normal AVideo privacy rule.
+If something is wrong, put the old folder back (videos uploaded after the switch stay on the new disk and will be missing):
 
-## Step 6: do not change `webSiteRootURL`
+```bash
+sudo systemctl stop apache2 cron
+sudo unlink /var/www/html/AVideo/videos
+sudo mv /var/www/html/AVideo/videos.old /var/www/html/AVideo/videos
+sudo systemctl start apache2 cron
+```
 
-`webSiteRootURL` is the public browser address, such as `https://video.example.com/`. Moving files from one disk to another does not change that address.
+`unlink` removes only the link, never the files on the new disk.
 
-The former page suggested replacing the dynamic URL section in `videos/configuration.php`. That is unrelated to a disk move and can break domains, HTTPS, subfolders, proxies, or future updates. Change the URL only when the public site address itself changes; use [Change the installation URL](Change-the-URL-of-your-installation) for that separate task.
+**Docker:** do not use these steps. Videos are stored in the folder mapped to `/var/www/html/AVideo/videos` in `docker-compose.yml` (`./.compose/videos` by default); change that mapping instead.
 
-## Step 7: protect local delivery
+## Part 2: Protect the video files
 
-After normal playback works from the new disk:
+By default anyone who has a video file address (for example `https://your-domain.com/videos/.../file.mp4`) can download it. To control this:
 
-1. Follow [Install Apache XSendFile](Install-Apache-XSendFIle) when the site actually uses Apache.
-2. Set `XSendFilePath` to the **real resolved media directory**, not a broad application or filesystem path.
-3. Enable [SecureVideosDirectory](SecureVideosDirectory-Plugin).
-4. Test an authorized user, an unauthorized user, a signed-out visitor, seeking, downloads, MP4, and HLS.
+- Apache's **XSendFile** module makes every request for a video file (`.mp4`, `.webm`, `.m3u8`, `.mp3`, `.ogg` inside `videos/`) go through AVideo first. AVideo's `.htaccess` does this automatically when the module is loaded.
+- The [SecureVideosDirectory plugin](SecureVideosDirectory-Plugin) (paid) then refuses requests that do not come from your site or do not carry a valid token.
 
-XSendFile allows PHP/AVideo to approve a request and then lets Apache send the large file efficiently. SecureVideosDirectory is access control, not DRM; an authorized viewer can still capture delivered content.
+Without the XSendFile module, Apache sends the files directly and no plugin can block them. These steps are for Apache only; they do not apply to Nginx.
 
-## Complete verification checklist
+### Step 1: Check the XSendFile module
 
-- Existing thumbnails and images load.
-- Existing MP4 videos play and seek.
-- HLS master playlists, qualities, and segments load.
-- A disposable upload reaches the Encoder and returns successfully.
-- Subtitles, downloads, embeds, and protected videos follow the intended rules.
-- Live recording works if it uses this directory.
-- The new disk is monitored for free bytes and inodes.
-- The backup job includes the new location.
-- After a reboot, the mount exists **before** AVideo services start.
-- The original rollback copy still exists until all tests and a new backup pass.
+```bash
+sudo apache2ctl -M | grep -i xsendfile
+```
 
-## Common questions
+If it prints `xsendfile_module (shared)`, the module is loaded; go to step 2. If it prints nothing, install it:
 
-### Why did all videos disappear after reboot?
+```bash
+sudo apt install -y libapache2-mod-xsendfile
+sudo a2enmod xsendfile
+```
 
-The disk probably did not mount, mounted at another path, or became available after AVideo started. Stop writers immediately so they do not create a second empty `videos/` tree on the system disk.
+### Step 2: Allow AVideo to send files
 
-### Why do images work but videos return 403?
+Check whether your Apache configuration already has the XSendFile lines (the [Ubuntu 24 install guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) adds them):
 
-Images may use a different delivery path. Check the resolved media-directory permissions, active Apache virtual host, `XSendFilePath`, SecureVideosDirectory settings, and AVideo access decision.
+```bash
+sudo grep -Ri xsendfile /etc/apache2/sites-enabled/ /etc/apache2/conf-enabled/
+```
 
-### Can I use a network drive?
+If you see `XSendFile On` and `XSendFilePath /var/www/html/AVideo`, skip to step 3. Otherwise make a backup of the Apache configuration, then paste this block. It creates one small configuration file, checks it and reloads Apache only if the check passes:
 
-Only when it reliably supports the required permissions, filenames, locking, performance, and mount timing. Test interrupted connections and reboot behavior before production use.
+```bash
+sudo cp -a /etc/apache2 ~/apache2-backup-$(date +%F)
+sudo tee /etc/apache2/conf-available/avideo-xsendfile.conf >/dev/null <<'EOF'
+<Directory /var/www/html/AVideo/>
+    XSendFile On
+    XSendFilePath /var/www/html/AVideo/
+</Directory>
+EOF
+sudo a2enconf avideo-xsendfile
+sudo apache2ctl configtest && sudo systemctl reload apache2
+```
 
-### Should I move the database with the videos?
+`XSendFilePath` must be the whole AVideo folder, not only `videos/`: AVideo also sends test and support files from other folders. This works after the Part 1 move too, because AVideo always uses the path `/var/www/html/AVideo/videos/...`.
 
-No. MariaDB/MySQL data files require a database-specific migration. This procedure is only for AVideo media/content files.
+### Step 3: Test XSendFile
 
-### Is a bigger local disk the easiest growth option?
+Open `https://your-domain.com/videos/test.mp4` in your browser (replace `your-domain.com` with your site address). You must see a small test page, not an empty page. **Admin Panel → Health Check** runs the same test and shows "XSendFIle is enabled".
 
-It can work when you manage hardware. [CDN Storage](CDN-Storage) is the managed alternative with integrated CDN delivery.
+If the SecureVideosDirectory plugin files are already on the server, you can also open `https://your-domain.com/view/xsendfile.php?file=X-Sendfile.mp4`. You must see:
+
+```text
+{
+    "test": "VideosDirectory"
+}
+```
+
+The same test is on the SecureVideosDirectory plugin row as **Test xsendfile**. A blank page in either test means XSendFile is not working: repeat steps 1 and 2.
+
+### Step 4: Enable the plugin
+
+Enable and test the [SecureVideosDirectory plugin](SecureVideosDirectory-Plugin). It is access control, not DRM: a viewer who can watch a video can still record the screen.
+
+## Common problems
+
+| Problem | What to check |
+| --- | --- |
+| All videos disappear after a reboot | The new disk did not mount. Run `findmnt /mnt/avideo-data`; fix the mount before starting Apache again. |
+| Images load but videos do not | Run the XSendFile test (Part 2, step 3) and open **Admin Panel → Health Check**. |
+| Health Check says `videos/` is not writable | The new folder must belong to the web server user: `sudo chown www-data:www-data /mnt/avideo-data/videos`. Do not use `chmod 777`. |
+| Disk space on the old disk did not go down | `videos.old` still exists. Delete it only after testing and a new backup. |
+| Protected videos stop playing | Disable SecureVideosDirectory, test again, and read the log (**Log file** in the left menu). |

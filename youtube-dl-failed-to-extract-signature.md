@@ -1,51 +1,59 @@
 # URL import fails with a signature or extractor error
 
-Messages such as “signature extraction failed” or “unable to extract video data” usually mean the external provider changed its site and the installed extractor no longer understands it. They can also mean the URL requires authorization, is unavailable in the server's region, or is not supported.
+When you paste a link in the Encoder's **Import Video** tab, the Encoder first asks `yt-dlp` for the video title. If that fails, the Encoder shows the error from yt-dlp, or the message **"We could not get the title of your video (...) go to ... to fix it"** with a button to this page.
 
-| Symptom | Most useful first check |
-| --- | --- |
-| Signature/extractor error | Installed yt-dlp version and current official yt-dlp issues |
-| URL unsupported | Whether yt-dlp supports that provider/content type |
-| Login, age, or private-content error | Whether an authorized supported integration is available; never share personal cookies |
-| Works in SSH but not in AVideo | Exact executable path and service account shown in the Encoder log |
-| Works on your computer but not the server | Provider region/IP rules, DNS, firewall, and whether the browser depended on a signed-in session |
-| Started failing without an AVideo update | The external provider may have changed its page/API |
+Most of the time the site changed and the installed yt-dlp is too old. It can also mean the video is private, blocked for the server, or from a site yt-dlp does not support. Only import media you are allowed to copy.
 
 ## Check in this order
 
-1. Confirm the URL works and that you are authorized to copy its content.
-2. If the official release binary is installed at `/usr/local/bin/yt-dlp`, check and update it with one paste:
+**Advanced (server access needed).** Run these on the Encoder server.
+
+1. Update yt-dlp:
 
    ```bash
-   /usr/local/bin/yt-dlp --version && sudo /usr/local/bin/yt-dlp -U && /usr/local/bin/yt-dlp --version
+   sudo /usr/local/bin/yt-dlp -U
    ```
 
-   If it came from `apt`, `pipx`, a container, or another package manager, update it with that same method instead. Do not overwrite a managed package with a different installer.
+   If it says `No such file or directory`, yt-dlp is not installed where the Encoder looks for it. Install it with [Install yt-dlp](Install-yt‐dlp).
 
-3. Test the exact executable as the account used by AVideo/Encoder (commonly `www-data`).
-4. Reproduce once and inspect the Encoder log for the real command/path and first error.
+2. Test the same link as the web server user. Replace `VIDEO_URL` with the link you tried to import:
 
-See [Installing yt-dlp](Install-yt‐dlp) and the [official yt-dlp issue tracker](https://github.com/yt-dlp/yt-dlp/issues).
+   ```bash
+   sudo -u www-data /usr/local/bin/yt-dlp --simulate --print title "VIDEO_URL"
+   ```
 
-Do not install legacy `youtube-dl` over the current executable, use `sudo pip` against system Python, or paste personal cookies into a public ticket. If the latest official yt-dlp release still fails, check its current issues and wait for a supported fix rather than trying to bypass the provider's access controls.
+   If it prints the title, try the import again. If not, read the error in the table below.
 
-When requesting help, include the provider (not a private URL), yt-dlp version, installation method and sanitized error. Remove cookies, tokens, usernames and private media details.
+3. If it still fails only in the Encoder, open the Encoder log (`/var/www/html/AVideo/Encoder/videos/avideo.log`) and search for `getTitleFromLink`: the line shows the exact command the Encoder ran and its error.
+
+| The error contains | Meaning and what to do |
+| --- | --- |
+| `Unable to extract`, `signature`, `nsig` | yt-dlp is out of date for that site. Update it (step 1). If the newest version still fails, wait for a fix from the yt-dlp project. |
+| A message about a JavaScript runtime (YouTube) | Install Deno: see [Install yt-dlp](Install-yt‐dlp#youtube-install-deno). |
+| `Sign in to confirm you're not a bot` | YouTube is blocking the server's IP address. Update yt-dlp and try later. |
+| `Sign in to confirm your age`, `Private video`, `members-only` | The video needs a signed-in account. See the cookies note in [Install yt-dlp](Install-yt‐dlp#common-problems). |
+| `curl_cffi`, `impersonate` | The site needs impersonation support. See [Install yt-dlp](Install-yt‐dlp#sites-that-need-impersonation-for-example-dailymotion). |
+| `Video unavailable`, `This video has been removed`, `copyright` | The video cannot be imported. |
+| `Unsupported URL` | yt-dlp does not support that site or link type. |
+| `HTTP Error 403` or `HTTP Error 429` | The site is refusing or limiting the server. Try again later. |
+
+**Import Video** does not import playlists: the Encoder removes the playlist part of the link, so at most the one video in the link is imported. To import a whole playlist, see [Import a YouTube playlist](Import-a-Full-playlist-from-Youtube).
 
 ## Common questions
 
-**Why does the URL work in my browser but fail on the server?** Your browser may have a signed-in session, cookies, a different region/IP, or JavaScript behavior that the server does not have.
+**Why does the link work in my browser but not on the server?** Your browser may be signed in, in another country, or on an IP address the site trusts. The server has none of that.
 
-**Will updating always fix a signature error?** No. An update often helps after a provider change, but the content may require authorization, block the server's region/IP, forbid extraction, or not be supported yet.
+**Will updating always fix it?** No. Updating fixes most "unable to extract" errors, but not private, removed or region-blocked videos.
 
-**Can I send my cookies to support?** No. Cookies can grant access to your account. Keep them private, revoke exposed sessions, and do not use them to bypass provider controls.
+**Can I send my cookies to support?** No. Cookies give access to your account. Keep them private.
 
-**Why does AVideo still use an old version after I updated?** The web/Encoder service may call a different executable. Read the Encoder log for the exact path and test that path as the same service account.
+**What should I send when asking for help?** The site name (not a private link), the output of `/usr/local/bin/yt-dlp --version`, and the error line. Remove cookies, tokens and passwords.
 
 ## Related import plugins and guides
 
 | Page/plugin | Use it for |
 | --- | --- |
-| [Install yt-dlp](Install-yt‐dlp) | Install, test, and update the extractor safely |
-| [Import a YouTube playlist](Import-a-Full-playlist-from-Youtube) | Queue multiple authorized items from a playlist |
-| [Bulk Embed](BulkEmbed-Plugin) | Add supported external embeds without copying/encoding each source file |
-| [YouTube API](YouTubeAPI-Plugin) | Configure YouTube API features that require official credentials |
+| [Install yt-dlp](Install-yt‐dlp) | Install, test, and update yt-dlp |
+| [Import a YouTube playlist](Import-a-Full-playlist-from-Youtube) | Import many videos from a playlist |
+| [Bulk Embed](BulkEmbed-Plugin) | Add external videos as embeds, without copying or encoding them |
+| [YouTube API](YouTubeAPI-Plugin) | YouTube features that use official API credentials |

@@ -1,29 +1,17 @@
 # WebAuthnLogin plugin
 
-WebAuthn allows supported browsers/devices to use a passkey or hardware authenticator. It can reduce password phishing, but administrators need a tested enrollment and recovery process before requiring it.
+WebAuthnLogin is meant to let users sign in with a passkey (fingerprint, face or device PIN) instead of a password. It is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-## Requirements and setup
+## Current status: experimental
 
-- Use the final public HTTPS domain; WebAuthn credentials are bound to site identity/domain.
-- Keep server clocks correct and avoid changing domains after enrollment.
-- Enable the plugin and enroll a disposable normal account first.
-- Test more than one browser/device and register a backup authenticator where supported.
-- Keep a protected administrator recovery method.
+In the current version the plugin is not finished:
 
-The current plugin has little/no ordinary parameter configuration; most behavior occurs during registration/authentication. That does not remove the need for account-recovery policy.
+- it has no settings;
+- its **Login with Passkey** button tries to register a new passkey instead of signing in, and the registration is not saved, so a passkey cannot be used to sign in later. On Linux servers the button may not appear at all.
 
-## Common questions
+Do not rely on it to protect accounts. For a second sign-in step that works today, use:
 
-**Will passkeys work on HTTP or an IP address?** Production use requires a secure, correctly identified origin; use the final HTTPS hostname.
-
-**What if a user loses the device?** Use a verified recovery flow or another previously registered authenticator. Never disable account security based only on an e-mail request.
-
-**Does it replace UserOTPLogin?** They are different authentication factors/technologies. Decide and test how they interact before enabling both broadly.
-
-## Related login plugins
-
-| Plugin | Added value |
+| Plugin | What it adds |
 | --- | --- |
-| [LoginControl](LoginControl-Plugin) | Adds extra sign-in and recovery controls. |
-| [UserOTPLogin](UserOTPLogin-Plugin) | Adds a one-time-password login option. |
-| [Social login collection](Social-Login-Plugins) | Compares Apple, Google, Facebook, LDAP, WordPress, and other providers. |
+| [UserOTPLogin](UserOTPLogin-Plugin) | 6-digit codes from an authenticator app |
+| [LoginControl](LoginControl-Plugin) | E-mail confirmation of new devices, or [PGP two-factor login](PGP-2FA-Login) |

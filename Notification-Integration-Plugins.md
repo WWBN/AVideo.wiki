@@ -1,39 +1,39 @@
 # Discord and Slack notification plugins
 
-AVideo can notify external chat services after a new video is published. These plugins send metadata to a webhook or bot; they do not upload the video file itself.
+These free plugins post a message to Discord or Slack when a new video is published on your site. They send the title, link, duration and (Discord) the thumbnail. They do not upload the video file.
 
-| Plugin | Connection |
+| Plugin | Where the message goes | What you need |
+| --- | --- | --- |
+| [DiscordNotify](DiscordNotify-Plugin) | One Discord channel | A Discord channel **webhook URL** |
+| [SlackNotify](SlackNotify-Plugin) | One Slack channel | A Slack **incoming webhook URL** |
+| [SlackBot](SlackBot-Plugin) | A direct message to each subscriber of the uploader who has a Slack account with the same e-mail | A Slack app **bot token** |
+
+## When a message is sent
+
+- When a direct upload finishes, when the Encoder finishes a video, or when a new embedded/linked video is added.
+- The plugins **do not check the video's privacy**. A message is also sent for unlisted, private or inactive videos, and the link is posted as is. Viewers still need permission to watch the video.
+
+## Set up
+
+1. Create the webhook or the Slack app in Discord or Slack (see the plugin page).
+2. Go to **Admin Panel → Plugins**, enable the plugin, and click **Edit parameters**.
+3. Paste the webhook URL or token, then **Save**.
+4. Upload a short test video and check the channel.
+
+Webhook URLs and bot tokens work like passwords: anyone who has one can post as your integration. Do not show them in screenshots or public posts. If one leaks, delete it in Discord or Slack, create a new one and paste it in AVideo.
+
+## Problems
+
+| Problem | What to check |
 | --- | --- |
-| [`DiscordNotify`](DiscordNotify-Plugin) | Discord incoming webhook; can also set bot name/avatar/footer image. |
-| [`SlackNotify`](SlackNotify-Plugin) | Slack incoming webhook. |
-| [`SlackBot`](SlackBot-Plugin) | Slack bot token and channel subscriptions; requires the current bot scopes shown by Slack/plugin. |
+| No message | The plugin is enabled, the URL/token is complete, and the video finished uploading or encoding. Look for errors in the AVideo log. |
+| The same video is announced twice | More than one of these plugins (or two webhooks) post to the same channel. |
+| The link shows "access denied" | The video is private, password-protected or paid. The message does not bypass access rules. |
 
-## Setup
+## Related plugins
 
-1. Create the webhook or bot in the official Discord/Slack administration interface.
-2. Limit it to the intended server/workspace and channel.
-3. Copy the HTTPS webhook URL or bot token into the matching AVideo plugin.
-4. Publish a disposable test video and confirm the message and link.
-5. Check what happens for unlisted, private, scheduled and failed uploads before production use.
-
-Webhook URLs and bot tokens are credentials. Anyone who obtains one may be able to post as the integration. Never put it in a screenshot, public issue, browser JavaScript or video description.
-
-## Common problems
-
-**No message appears:** confirm the video reached the event/status expected by the plugin, then inspect AVideo logs and provider delivery/audit logs.
-
-**The same video is announced twice:** check whether more than one notification plugin or retrying worker is enabled.
-
-**The link opens a denied video:** external chat users still need the normal AVideo permission, group, password or purchase. A notification does not bypass access control.
-
-**A token was exposed:** revoke/rotate it at Discord or Slack immediately and update AVideo.
-
-Provider APIs, scopes and rate limits change. Use their current official dashboard rather than copying old scope names from a screenshot.
-
-## Related notification plugins
-
-| Plugin | Added value |
+| Plugin | What it adds |
 | --- | --- |
-| [Notifications](Notifications-Plugin) | Manages supported e-mail, push, and site notifications. |
-| [UserNotifications](UserNotifications-Plugin) | Stores and displays notices inside AVideo. |
-| [Socket](Socket-Plugin) | Provides real-time delivery for supported features. |
+| [Notifications](Notifications-Plugin) | E-mail, bell, OneSignal push and a generic webhook. |
+| [UserNotifications](UserNotifications-Plugin) | The notification bell inside AVideo. |
+| [AutoPostOnSocialMedia](AutoPostOnSocialMedia-Plugin) | Posts video links on X (Twitter). |

@@ -1,27 +1,43 @@
-On AVideo, users may occasionally encounter a status referred to as "broken missing files." This article will provide an overview of this issue, its potential causes, and steps to diagnose and resolve it.
+# Broken/Missing Files status
+
+A video gets the status **Broken Missing files** (letter `b`, see [Video Statuses](Video-Statuses)) when AVideo cannot find any playable file for it: no MP4, WebM, MP3 or HLS (`.m3u8`) file. Viewers cannot watch a broken video.
 
 ## What Does "Broken Missing Files" Mean?
 
-When AVideo displays a "broken missing files" status, it essentially means that the platform cannot locate certain video files in the expected directory or folder. This error can be disruptive as it prevents the proper playback of the affected videos.
+AVideo checks the files automatically, for example when the list in **My videos** is loaded. Each **Active**, **Unlisted** or **Unlisted but Searchable** video or audio whose files cannot be found is changed to **Broken Missing files**. The status does not delete anything; it only hides the video until the files are back.
 
 ## Common Causes
 
-1. **File Transfer Between Encoder and Streamer:** The error predominantly arises during the file transfer phase between the encoder and streamer. If there's a disruption or issue during this process, the files might not reach their intended destination, resulting in this error.
-   
-2. **Missing PHP-ZIP Module (for HLS format):** If you're dealing with videos in the HLS format and encounter this error, it's often because the PHP-ZIP module is missing or not correctly configured.
+1. **The transfer from the Encoder failed.** This is the most common cause. The Encoder finished, but the files never arrived at your site, or arrived incomplete.
+2. **The PHP ZIP extension is missing.** HLS videos arrive from the Encoder as a ZIP file that your site must unzip. Without the PHP `zip` extension, the HLS files are never extracted.
+3. **The files were deleted or moved**, the disk is full, the web server cannot read the `videos` folder, or the external storage (CDN Storage, S3, B2, FTP) is not reachable.
 
 ## How to Diagnose the Issue
 
-To ascertain the root cause of the "broken missing files" status, you should:
+1. Open **Admin Panel → Health Check** and confirm the PHP extension **zip** is installed (it is listed as important to handle HLS files).
+2. Check the AVideo and Encoder logs around the time the encoding finished. See [How to find errors](How-to-find-errors-on-AVideo-Platform).
+3. If the video uses external storage, confirm the storage is online and its settings are correct.
 
-1. **Check the Logs:** Examine both the encoder and streamer logs around the time the file finishes encoding and begins transferring to the streamer. These logs will typically provide clues or explicit errors that can guide your troubleshooting process.
-   
-   - [How to Find the Logs](https://github.com/WWBN/AVideo/wiki/How-to-find-errors-on-AVideo-Platform): For a detailed guide on locating and interpreting the AVideo logs, refer to this comprehensive tutorial.
+**Advanced (server access needed).** If the zip extension is missing, open a terminal on the server (SSH) and run:
 
-2. **Clear the Cache:** As a preliminary troubleshooting step, try clearing the cache on your AVideo platform. Sometimes, stale or corrupted cache data can cause or exacerbate issues.
+```bash
+sudo apt install php-zip
+sudo systemctl restart apache2
+```
 
-3. **Re-verify the PHP-ZIP Module (for HLS):** If dealing with HLS videos, ensure that the PHP-ZIP module is correctly installed and configured.
+Then encode the video again: HLS videos that were sent while the extension was missing were not saved.
 
 ## Resolving the Issue
 
-If, after checking the logs and clearing the cache, the error persists, you need to delve deeper into the logs. They might reveal configuration issues, file permissions problems, or other potential disruptions in the encoding and transfer process.
+1. Fix the cause found above. If the files are really gone, upload the original file again.
+2. Clear the cache: **Site Configurations → Advanced Configuration → Clear Cache Directory**.
+3. In **My videos**, tick the video, click **Status** and choose **Active**. If the files are still missing, the video returns to **Broken Missing files** the next time the list is loaded.
+
+**Advanced (server access needed): re-check all broken videos at once.** This command checks every video (not audio) marked as broken. Videos whose files are found again are set back to **Active**; the others are listed as missing:
+
+```bash
+cd /var/www/html/AVideo/install
+sudo -u www-data php reviewBrokenVideos.php
+```
+
+Replace `/var/www/html/AVideo` if your site is installed in another folder.

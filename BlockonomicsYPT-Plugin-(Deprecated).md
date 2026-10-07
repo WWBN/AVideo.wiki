@@ -10,7 +10,11 @@ If an existing site still depends on it:
 4. Choose a currently supported payment plugin and test it in the provider's sandbox/test mode.
 5. Remove old API keys and callback URLs from the provider after migration is complete.
 
-API keys and callback secrets are credentials. Never publish the callback URL when it contains a secret.
+For an existing site, the HTTP callback URL to keep in the Blockonomics store settings is shown in the plugin description in **Admin Panel → Plugins**. It looks like `https://your-site.com/plugin/BlockonomicsYPT/callback.php?secret=...`, where the secret is the plugin option `Secret`. The plugin options are `APIKey`, `Secret` and `ExpireInSeconds` (default 600), and the wallet option is `enablePlugin_YPTWalletBlockonomics` (experimental).
+
+API keys and callback secrets are credentials. Never publish the callback URL, because it contains the secret.
+
+For new Bitcoin payments, use [BTCPayments](BTCPayments-Plugin) instead.
 
 ## Historical configuration screenshots
 

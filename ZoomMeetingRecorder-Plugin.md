@@ -1,46 +1,40 @@
 # ZoomMeetingRecorder plugin
 
-ZoomMeetingRecorder imports supported Zoom cloud recordings into AVideo.
+ZoomMeetingRecorder imports Zoom **cloud recordings** into AVideo automatically. When Zoom finishes processing a recording, it notifies your site (webhook); AVideo downloads each recording file and sends it to the Encoder like a normal upload.
 
-All Zoom users with a Pro or a higher plan have access to it. An account owner or account admin can for all account members as well as for members that belong to a certain group. Users can also enable Cloud Recordings.
+It is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-Only a host or a co-host of the meeting/webinar can start and complete a. A recording is considered to be completed after the meeting or webinar which was being recorded is ended by the host/co-host.
+## Requirements
 
-The Recording Completed event is triggered every time a recording of a meeting or webinar becomes available to view and/or download. To receive this notification, you must meet the prerequisites listed below.
+- A Zoom plan with **cloud recording** enabled for the users whose meetings you want to import (Zoom offers it from the Pro plan).
+- A Zoom app with **Event Subscriptions** and the event **All Recordings have completed**.
+- A working Encoder on your AVideo site.
+- The `wget` command on the AVideo server (the plugin uses it to download the files).
 
-## Prerequisites
-1. Pro or higher plan.
-1. Cloud recording must be enabled on the users’ accounts.
-1. Event Subscriptions must be enabled for your  with the following configurations:
-* * A valid Event notification endpoint URL.
-* * "All Recordings have completed" subscription must be enabled under the Recording event.
+## Configure
 
-## How to configure
+1. Open **Admin Panel → Plugins**, enable **ZoomMeetingRecorder**. Its description shows the steps and your endpoint address: `https://your-site.com/plugin/ZoomMeetingRecorder/save.php`.
+2. In the [Zoom App Marketplace](https://marketplace.zoom.us/develop/create), create an app that can send webhooks.
+3. Enable **Event Subscriptions** and use your endpoint address as the **Event notification endpoint URL**.
+4. Add the event **All Recordings have completed**.
+5. Copy the Zoom **Verification Token** into the plugin parameter `VerificationToken` (**Edit parameters** on the plugin row).
 
-<ol>
-<li>To start head to the <a href='https://marketplace.zoom.us/develop/create'>marketplace</a> and create a Webhook Only APP.</li>
-<li>Enable <b>Event Subscriptions</b></li>
-<li><b>Event notification endpoint URL:</b> [use the link in your plugin]</li>
-<li>In Event types select <b>All Recordings have completed</b></li>
-<li>Copy the verification token in your plugin parameters</li>
-</ol>
+How the plugin checks requests: it accepts only requests whose `Authorization` header equals `VerificationToken`, and it only processes the `recording.completed` event. It does not answer Zoom's endpoint URL validation request, so if Zoom requires that validation for your app type, the endpoint cannot be validated with this plugin version.
 
-For more details about webhooks, follow [this tutorial](https://marketplace.zoom.us/docs/guides/getting-started/app-types/create-webhook-only-app)
+## Who owns the imported videos
 
-## Video Owner
+1. The AVideo user whose e-mail matches the Zoom host's e-mail.
+2. If no e-mail matches: the user ID in the parameter `ownerUsersId` (default `0` = not set).
+3. If neither applies: the first user found (usually the admin).
 
-1. If you set up a user ID on the parameter ownerUsersId we will use this user as the video owner.
-1. If you set the parameter to 0 (zero) and the Zoom hoster's email matches any AVideo user's e-mail we will use this user as the owner.
-1. If It does not match with any of the options above we will get the first user we find (usually admin)
+## What gets imported
 
-## Encoding process
-
-We first need to wait for the Zoom Market place to process the meeting (we do not control it and you can check the progress here https://zoom.us/recording), once it is complete it will notify AVideo through the Event notification endpoint URL (Webhook) we set up on the plugin parameters. once we get the video we will send it to the encoder and convert and create the other resolutions we need to display it on the web.
+Zoom must first finish processing the recording (you can follow it at https://zoom.us/recording). Then every file of the recording becomes a separate video, titled with the meeting topic and the recording start time. Zoom often provides both a video file (MP4) and an audio-only file (M4A), so one meeting can create two items.
 
 ## Common questions
 
-**Why was a recording not imported?** Check Zoom cloud-recording completion, event subscription/webhook delivery, verification credentials, user mapping, Encoder connection, and logs.
+**A recording was not imported.** Check that the meeting used cloud recording, that the event subscription is active, that `VerificationToken` matches, and look for `ZoomMeetingRecorder` in the AVideo log (`videos/avideo.log`).
 
-**Why was it assigned to the wrong user?** Review the configured e-mail/name mapping and fallback user before enabling automatic imports.
+**It was assigned to the wrong user.** Make the Zoom host's e-mail match the AVideo user's e-mail, or set `ownerUsersId`.
 
-**Can an old local Zoom recording be imported automatically?** This plugin listens for supported Zoom cloud-recording events; use a normal upload/import workflow for unrelated local files.
+**Can old local Zoom recordings be imported?** No. Only cloud recordings sent by the webhook are imported; upload local files normally.

@@ -1,180 +1,100 @@
-# Recording a live stream and sending it to the Encoder
+# Record a live stream
 
-The **SendRecordedToEncoder** plugin can save a live broadcast and submit the recording to the Encoder. Recording requires additional disk space and correct coordination between AVideo, the live server and the Encoder.
+AVideo can save a live broadcast and turn it into a normal video. The live server records the stream to a file; when the live ends, the **SendRecordedToEncoder** plugin sends that file to the Encoder, which converts it like any upload.
 
-| Business benefit | What it means |
-| --- | --- |
-| Replay value | One live event becomes content viewers can watch again |
-| More ways to earn | Sell the live event, the recording, or a membership that includes both |
-| Automatic processing | Send the result to the Encoder for the formats you offer |
-| Remote archive option | Compare [CDN Storage](CDN-Storage) when local disk becomes a limit |
+SendRecordedToEncoder is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-## Before enabling recording
+## Before you start
 
-- Update and back up AVideo, Encoder and the live-server configuration.
-- Confirm ordinary live streaming works first.
-- Confirm the `SendRecordedToEncoder` plugin exists and is enabled.
-- Estimate storage for the maximum simultaneous recordings and duration.
-- Decide who may record and how long recordings may run.
-- Confirm the Encoder can reach AVideo and can retrieve the recorded file.
+- Ordinary live streaming works: [Live plugin](Live-Plugin).
+- The Encoder works (upload a short test video first).
+- The live server has enough free disk for the longest recording you expect.
+- Simplest setup: the live server (NGINX) runs on the same machine as AVideo. A separate live server needs extra steps (see the end of this page).
 
-When the Streamer and live server are separate, the recording path is local to the live server. You must provide a secure way for the plugin/Encoder to retrieve it; a path that exists only on another machine will not work.
+## 1. Turn on the recorder in NGINX
 
-Older installations referred to the retrieval helper as `getRecordedFile.php`. Do not expose that file or the recording directory without the authentication expected by your installed plugin version. The simplest supported arrangement is to keep the Streamer and NGINX live server on the same server, as stated for the current SendRecordedToEncoder product; use a separated design only when you have deliberately configured and tested secure retrieval.
+**Advanced (server access needed).** The AVideo `nginx.conf` already contains a recorder, commented out. Back up and open the file:
 
-## Recording directory
+```bash
+sudo cp /usr/local/nginx/conf/nginx.conf /usr/local/nginx/conf/nginx.conf.before-recording
+sudo nano /usr/local/nginx/conf/nginx.conf
+```
 
-Create a dedicated directory matching `record_path`. Grant write access to the account running NGINX RTMP and read access only to the service that retrieves recordings. Do not use `chmod 777`, and do not place recordings inside a publicly browsable directory unless access is explicitly protected.
-
-## NGINX RTMP example
-
-Exact placement depends on your existing RTMP configuration. Add a recorder inside the correct `application` block and keep the existing AVideo hooks:
+Inside `application live`, remove the `#` from the `#recorder video { ... #}` block so it reads:
 
 ```nginx
 recorder video {
     record all manual;
-    record_path /var/lib/avideo-recordings;
+    record_path /var/www/tmp;
     record_notify on;
-    record_max_size 2048M;
-    record_suffix -%Y-%m-%d-%H-%M-%S.flv;
+    record_max_size 20480M;
+    record_suffix -%d-%b-%y-%T.flv;
 }
 ```
 
-### DVR timing example
+- `manual` means NGINX records only when AVideo asks it to (through the [Control](Live-Plugin#control) module).
+- Keep `record_path /var/www/tmp`: AVideo's helper files use this folder by default.
+- Keep the `on_record_done` line in the same block: it tells AVideo that a recording is finished.
 
-These two NGINX RTMP values make about 60 minutes available for DVR and create five-second HLS segments:
-
-| Setting | Example value | Plain-language result |
-| --- | --- | --- |
-| `hls_playlist_length` | `60m` | Keeps approximately 60 minutes in the live DVR window |
-| `hls_fragment` | `5s` | Creates a new HLS segment about every five seconds |
-
-Shorter segments can reduce delay but create more files and server work. Confirm that the live server has enough temporary disk space for every simultaneous stream.
-
-The live application also needs the correct `on_publish`, `on_publish_done`, `on_play` and `on_record_done` URLs for your installation. Do not copy a complete `rtmp` block over a working server: merge only the required directives and preserve access-control, HLS and multi-site settings.
-
-## Create, edit, validate, and reload in one block
-
-For a normal Debian/Ubuntu package installation, copy the following block once. It asks for the NGINX service account and active configuration file, creates the recording directory, makes a dated backup, opens the configuration, validates it, and reloads only when validation succeeds. While the editor is open, add the `recorder video` block shown above inside the correct live `application` block.
+Make sure the folder exists and NGINX can write to it, then apply:
 
 ```bash
-set -e
-
-read -r -p "NGINX service account [www-data]: " NGINX_USER
-NGINX_USER="${NGINX_USER:-www-data}"
-read -r -p "Active NGINX configuration file [/etc/nginx/nginx.conf]: " NGINX_CONFIG
-NGINX_CONFIG="${NGINX_CONFIG:-/etc/nginx/nginx.conf}"
-NGINX_CONFIG="$(readlink -f -- "$NGINX_CONFIG")"
-
-if ! id "$NGINX_USER" >/dev/null 2>&1 || [ ! -f "$NGINX_CONFIG" ]; then
-  echo "Stop: the service account or configuration file does not exist." >&2
-  exit 1
-fi
-
-sudo install -d -o "$NGINX_USER" -g "$NGINX_USER" -m 0750 /var/lib/avideo-recordings
-sudo cp -a -- "$NGINX_CONFIG" "${NGINX_CONFIG}.before-recording-$(date +%Y%m%d-%H%M%S)"
-sudo nano "$NGINX_CONFIG"
-sudo nginx -t
-sudo systemctl reload nginx
+sudo mkdir -p /var/www/tmp
+sudo chown www-data:www-data /var/www/tmp
+sudo /usr/local/nginx/sbin/nginx -t && sudo systemctl reload nginx-rtmp
 ```
 
-Paths and service commands differ when NGINX was compiled manually or runs in Docker.
+## 2. Enable the plugin
+
+1. Open **Admin Panel → Plugins**, find **SendRecordedToEncoder** and enable it. If the row shows **Install tables**, click it.
+2. Click **Edit parameters** and choose **automaticRecord**:
+   - **Save All Lives**: every live is recorded.
+   - **All Users Can Record**: every broadcaster decides with the **Auto record this live** switch on the live page.
+   - **Only Selected Users**: only users with the **Can Record Live** option can record (set it in the user's edit form, **Admin Panel → Contents → Users**).
+3. In the Live plugin, **Save Live is the Default** sets the default of the **Auto record this live** switch.
+
+## 3. Test
+
+1. Start a short test live (at least one minute: files smaller than 1 MB are ignored).
+2. On the live server, a file named `STREAM-KEY-DD-Mon-YY-HH:MM:SS.flv` appears in `/var/www/tmp` and grows.
+3. Stop the live in OBS.
+4. In AVideo, a new video titled "*live title* on *date*" appears with status **Encoding**, then becomes playable when the Encoder finishes.
+
+Broadcasters can also use the **Start Record** and **Stop Record** buttons on the live page while live.
 
 ## Plugin options
 
-Open **Plugins → SendRecordedToEncoder → Edit parameters**. Important options include:
+| Option | Default | What it does |
+| --- | --- | --- |
+| **automaticRecord** | Save All Lives | Who records (see step 2). |
+| **Encoder Format** (`encoderFormat`) | Use Global Default | Format of the converted recording: HLS, MP4, WebM or MP3. The default follows the [VideoHLS plugin](VideoHLS-Plugin). |
+| **saveDVREnable** / **saveDVRLabel** | on / `Save Live Now` | Button that saves the part of the live still available in the DVR. |
+| **Enable save the moment** (`saveTheMomentEnable`) | on | Button that saves only the last few segments as a short clip. |
+| **Save The moment Segments Count** | 6 | Clip length = segments × `hls_fragment`. With the AVideo `nginx.conf` (`hls_fragment 6s`), 6 segments ≈ 36 seconds. |
+| **downloadTheMomentEnable** / **Download The moment Segments Count** | on / 6 | Same, but the viewer downloads the clip. |
+| **Maximum saves per minute** (`maxSavesPerMinute`) | 3 | Limit for the two features above. `0` = no limit. |
+| **convertChatIntoCommentsAfterLive** | off | Copies [Chat2](Chat2-Plugin) messages to the recorded video's comments. Adds a **Live Chat to Comments** button in the video manager. |
+| **doNotDeleteRecordedIfItIsOnSameServer** | off | Keeps the original `.flv` in `/var/www/tmp` instead of moving it. |
+| **maxRecorderTimeInMinutes** | 180 | Time limit for recordings started through `plugin/SendRecordedToEncoder/recordStart.json.php` (needs the [Scheduler plugin](Scheduler-Plugin)). |
+| **Start Recorder Callback** (`startRecorderCallback`) | the plugin's own `callback.json.php` | Address asked before a recording starts through `recordStart.json.php`. It must answer `{"error":false,"msg":"..."}` to allow, or `{"error":true,"msg":"..."}` to refuse. |
 
-- `automaticRecord`: save all lives, allow all users to request recording, or restrict recording to selected users.
-- `saveDVREnable`: allow saving the available DVR window.
-- `saveTheMomentEnable` and its segment count: save the most recent HLS segments.
-- `downloadTheMomentEnable` and its segment count: allow downloading the most recent segments.
-- `maxSavesPerMinute`: rate-limit save/download actions; `0` removes this plugin limit and should be used cautiously.
-- `convertChatIntoCommentsAfterLive`: copy Chat2 messages to comments after the recorded video exists; requires Chat2.
-- `startRecorderCallback`: optional service that approves or denies a recording and may return limits/credentials.
+Old `.flv` files are not deleted automatically when **doNotDeleteRecordedIfItIsOnSameServer** is on. Watch the free disk space of `/var/www/tmp`.
 
-| Option | Plain-language purpose |
+## Live server on another machine (advanced)
+
+When NGINX runs on another server, the recording file is on that server, and AVideo must download it:
+
+1. In the Live plugin, enable **Use Live Servers** and add the live server in **Edit Live Servers** ([Livestream server balance](Live-Plugin#livestream-server-balance)).
+2. On the live server, publish `plugin/Live/standAloneFiles/getRecordedFile.php` with PHP. Next to it, copy `.env.example` to `.env` and set `RECORD_PATH=/var/www/tmp/` and a long random `SECRET_KEY`. Without `SECRET_KEY` the script refuses every request.
+3. In **Edit Live Servers**, set **Get Remote File URL** to that script's address with the secret, for example `https://live.your-domain.com/getRecordedFile.php?secret=YOUR_SECRET`.
+4. Set **Control URL** / **Control Server** so AVideo can start recordings on that server ([Control](Live-Plugin#control)).
+
+## Problems
+
+| Problem | What to check |
 | --- | --- |
-| `automaticRecord` | Choose whether every live is saved, all users may request recording, or only selected users may record |
-| `saveDVREnable` | Allows saving the available DVR window |
-| `saveDVRLabel` | Changes the label shown for the DVR save action |
-| `saveDVROnDVRTitle` | Changes the title shown when DVR saving is available |
-| `saveTheMomentEnable` | Lets an authorized user save the latest HLS segments as a moment |
-| `saveTheMomentSegmentsCount` | Sets how many recent segments are included in the saved moment |
-| `downloadTheMomentEnable` | Lets an authorized user download the latest segment window |
-| `downloadTheMomentSegmentsCount` | Sets how many recent segments are included in that download |
-| `maxSavesPerMinute` | Limits moment saves/downloads per user per minute; `0` removes this plugin limit and should be used cautiously |
-| `convertChatIntoCommentsAfterLive` | Copies supported Chat2 messages to comments after the recording becomes a video |
-| `startRecorderCallback` | Lets an external service approve/deny recording and return supported limits or credentials |
-
-### Moment-duration examples
-
-Approximate moment length is `hls_fragment × segment count`.
-
-| HLS fragment | Segment count | Approximate saved moment |
-| ---: | ---: | ---: |
-| 4 seconds | 6 | 24 seconds |
-| 5 seconds | 4 | 20 seconds |
-| 5 seconds | 12 | 60 seconds |
-
-The result can start or end on HLS/keyframe boundaries, so it may not be exact to the millisecond.
-
-Treat callback usernames and passwords as secrets. Documentation and test responses must use placeholders such as `ENCODER_USER` and `STRONG_SECRET`, never real credentials.
-
-### Chat-to-comments behavior
-
-When `convertChatIntoCommentsAfterLive` is enabled and [Chat2](Chat2-Plugin) is active, AVideo waits for the live to end and the recorded video to exist. It then copies supported messages from that live session into the recorded video's comments.
-
-- Conversion happens after the recording is created, not while the event is live.
-- Original chat messages remain; comments are copies.
-- Converted comments are linked to their source message to avoid normal duplicate conversion.
-- The video manager may show **Live Chat to Comments** for a manual conversion on a recorded live video.
-
-### Recorder callback response
-
-The URL in `startRecorderCallback` decides whether a recording may start. It returns JSON. Use placeholders in documentation and logs:
-
-```json
-{"error": true, "msg": "Recording is not allowed for this request"}
-```
-
-An approved response may also return a recording limit in seconds and temporary retrieval credentials:
-
-```json
-{"error": false, "msg": "Approved", "recordLimit": 3600, "username": "ENCODER_USER", "password": "STRONG_SECRET"}
-```
-
-In this example, `3600` means a one-hour limit. Send callback responses only over trusted HTTPS, restrict who can call the endpoint, and never reuse an administrator password.
-
-## Start and verify a recording
-
-Use the normal recording control shown to an authorized owner/administrator. The manual request follows this pattern:
-
-```text
-https://YOUR_SITE/plugin/SendRecordedToEncoder/recordStart.json.php?key=YOUR_LIVE_KEY
-```
-
-Replace `YOUR_SITE` and `YOUR_LIVE_KEY` with values from your installation. The internal endpoint is `plugin/SendRecordedToEncoder/recordStart.json.php`. A signed-in administrator or the live-video owner can normally start the recording. A third-party integration may also need validation through `startRecorderCallback`.
-
-Treat the complete URL as private because it contains the live key. Do not publish it in documentation, chat, screenshots, browser recordings, or support tickets.
-
-After a short test broadcast:
-
-1. Confirm the live server creates the recording file.
-2. End the broadcast normally.
-3. Confirm the `on_record_done` hook reaches AVideo.
-4. Confirm a job appears in the Encoder and completes.
-5. Play the result and verify audio, video, title/privacy and cleanup behavior.
-
-## Common problems
-
-**No file is created:** check `record_path`, free space, service-account permissions and the NGINX error log.
-
-**The file exists but no Encoder job appears:** test the `on_record_done` callback from the live server and inspect AVideo's log.
-
-**The Encoder cannot retrieve the file:** check routing between servers, retrieval URL/authentication and file read permissions. Do not expose the entire recording directory publicly.
-
-**The recording stops early:** inspect `record_max_size`, callback limits, available storage and service restarts.
-
-**Save the Moment has the wrong duration:** approximate duration is `hls_fragment × segment count`; actual boundaries depend on HLS segments/keyframes.
-
-When requesting help, include deployment layout, relevant redacted NGINX block, plugin mode, file path/owner, and recent NGINX, AVideo and Encoder errors. Never share stream keys or callback credentials.
+| No `.flv` file is created | The `recorder video` block is active, `/var/www/tmp` is writable by `www-data`, the user may record and **Auto record this live** is on, and [Control](Live-Plugin#control) works (`/usr/local/nginx/logs/error.log`). |
+| The file exists but no video appears | The `on_record_done` callback did not reach AVideo, or the file is smaller than 1 MB. Search `videos/avideo.log` for `on_record_done`. |
+| The video stays in **Encoding** | Check the Encoder: it must be able to reach your site. |
+| Separate live server: video never arrives | **Get Remote File URL** is missing, wrong, or has no `?secret=`. |
+| Disk full | Delete old files in `/var/www/tmp` and check `record_max_size`. |

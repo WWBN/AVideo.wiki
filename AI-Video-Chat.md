@@ -17,7 +17,7 @@ Your site connects to Companion automatically the first time you use it. You do 
 
 ## Turn on the chat for a video
 
-1. Open **My Videos** (Video Manager).
+1. Open **My videos** (the video manager).
 2. Find the video and click **Video chat**. You can also click **AI-Powered** and open the **Chat** tab.
 3. Click **Process this video for Chat**.
 4. Wait. Processing can take a few minutes for long videos. You can close the window; processing continues.

@@ -1,11 +1,13 @@
+> **Outdated page.** This page describes the old WebRTC server based on OvenMediaEngine (the `webRTC_*` options of the Live plugin and the `standAloneFiles/WebRTCServer` folder). That server is no longer part of AVideo: the options are marked as deprecated in the Live plugin and the folder does not exist in current versions. To broadcast from the browser webcam today, use the [WebRTC plugin](WebRTC-plugin). The text below is kept only for old installations.
+
 This server is based on [OvenMediaEngine](https://github.com/AirenSoft/OvenMediaEngine), we use this server to be able to digest the WebRTC webcam and restream it to our Nginx RTMP server.
 
 # Requirements
 
-* To be able to use the WebRTC cam your Nginx live server MUST use the [adaptive mode](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream), be aware this may consume some [CPU from your server](https://github.com/WWBN/AVideo/wiki/Live-Plugin#more-simultaneous-connected-users-adaptive-mode)
+* To be able to use the WebRTC cam your Nginx live server MUST use the [adaptive mode](Adaptive-Bitrates-on-Livestream), be aware this may consume some [CPU from your server](Live-Plugin#more-simultaneous-connected-users-adaptive-mode)
 * [Docker Engine](https://docs.docker.com/engine/install/ubuntu/)
 * Letsencrypt SSL Certificate or the following files 
-* We recommend the [Adaptive Livestream](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream) to get a better quality of the final stream 
+* We recommend the [Adaptive Livestream](Adaptive-Bitrates-on-Livestream) to get a better quality of the final stream 
 
 ````
 'CertPath'=>'/etc/letsencrypt/live/'.$ServerHost.'/cert.pem'
@@ -21,7 +23,7 @@ For example, if your AVideo site is installed on 'myavideosite.com' you MUST hav
 'ChainCertPath'=>'/etc/letsencrypt/live/myavideosite.com/chain.pem'
 ````
 
-# Requiriments to a separated server
+# Requirements for a separate server
 
 If you are using a separate server for Livestream you will need to copy the standAloneFiles/WebRTCServer into your live server, and you will need to create the file standAloneFiles/WebRTCServer/configuration.php with the following content
 

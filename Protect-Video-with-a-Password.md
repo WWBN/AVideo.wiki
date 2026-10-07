@@ -1,29 +1,27 @@
-# Protect a Video with a Password
+# Protect a video with a password
 
-Password protection is provided through the **CustomizeUser** plugin.
+You can give a video a password. Viewers must type it before the video plays, on the video page and in embedded players. The feature is part of the CustomizeUser plugin, which is always on.
 
-## Enable the feature
+## Check that the feature is on
 
-1. Open **Admin → Plugins**.
-2. Enable **CustomizeUser**.
-3. Open its settings.
-4. Enable `userCanProtectVideosWithPassword`.
-5. Save the plugin settings.
+**Admin Panel → Plugins** → **CustomizeUser** → **Edit parameters**: `userCanProtectVideosWithPassword` must be on (it is on by default).
+
+Keep it on while any video has a password: if you turn it off, the video page stops asking for the password.
 
 ## Add a password to a video
 
-1. Open **My Videos** or the administrator video manager.
-2. Edit the video.
-3. Find the password-protection field.
-4. Set a strong, unique password and save.
-5. Test in a private browser window while signed out.
+1. Open **My videos** (or **Admin Panel → Contents → Videos**) and edit the video.
+2. Type the password in **Password Protected**.
+3. Save.
+4. Test in a private browser window while signed out. The page shows "*title* is Private" and "This Video Requires a Password"; after the right password and **Confirm**, the video plays. The password is remembered until the browser session ends.
 
-## Important limitations
+## Change the password
 
-- Send the password through a different channel from the video link when possible.
-- Do not reuse an account, email, database, or stream-key password.
-- Anyone who receives the password can share it.
-- Password protection is different from unlisted status, user-group access, and paid access.
-- If cached/CDN media URLs or direct-file access are part of your architecture, verify that the complete playback path still enforces the intended protection.
+When you edit a video that has a password, the **Password Protected** field looks empty (the password is stored scrambled and cannot be shown). Leave it empty to keep the current password, or type a new one to replace it. In current versions this form cannot remove a password completely.
 
-For membership access, use [User Groups](Create-non-public-videos-and-deal-with-user-groups). For general visibility, see [Video Privacy](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup).
+## Good to know
+
+- Anyone who has the password can share it. Send it separately from the link.
+- A password is different from **Unlisted**, user groups and paid access; you can combine them. See [Video privacy](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup).
+- For members-only access, use [user groups](Create-non-public-videos-and-deal-with-user-groups) instead.
+- The password protects the video page. To also stop people from opening the media files directly, see [SecureVideosDirectory](SecureVideosDirectory-Plugin).

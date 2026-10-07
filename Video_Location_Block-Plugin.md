@@ -1,26 +1,38 @@
 # Video Location Block plugin
 
-Video Location Block limits a video to selected countries. It depends on the **User_Location** plugin to determine the viewer's country.
+Video Location Block (geo-blocking) lets you choose in which countries each video can be watched. It is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-## Configure a video in the UI
+It needs the free [User_Location](User_location-Plugin) plugin, **with its IP database imported**, to know the viewer's country.
 
-1. Sign in as an administrator or video owner with permission to edit the video.
-2. Open **Video Manager** and edit the video.
-3. Open the **Geo-blocking** tab.
-4. Select the countries where the video may be watched, or select **Worldwide** to remove the restriction.
-5. Save the video.
-6. Test with a normal user from an allowed location and, when possible, from a blocked location.
+## Set it up
 
-| Selection | Viewer result |
+1. Install and test [User_Location](User_location-Plugin).
+2. Go to **Admin Panel → Plugins**, turn on **Video_Location_Block**. If the row shows a red **Install tables** button, click it.
+
+## Choose the countries of a video
+
+1. Open **My videos** (or **Admin Panel → Contents → Videos**) and edit the video.
+2. Open the tab **Geo-blocking**.
+3. Choose one:
+   - **Worldwide**: no restriction (default);
+   - tab **Whitelist**: tick the countries where the video can be watched. The switches at the top select groups of countries at once (**United States Only**, **North America**, **European Union**, **Africa**, ...);
+   - tab **BlackList**: tick the countries to block; every other country stays allowed.
+   **Show Selected only** and the search box help in the long country list.
+4. Save the video.
+
+| Viewer | Result |
 | --- | --- |
-| Worldwide/no country rule | The plugin does not add a country restriction |
-| One or more countries | Only viewers detected in one of those countries are allowed |
-| Administrator account | Administrators bypass this availability check |
+| In an allowed country | Watches normally |
+| In a blocked country | Sees "The video you have requested is not available in your territory"; the video is also hidden from lists and search |
+| Country not found (for example a private network address, or User_Location database not imported) | The video is **not** blocked |
+| Administrator | Never blocked |
 
-## Common questions
+The rule also applies when the video is embedded on another site.
 
-**Why does it have no effect?** Confirm that both Video Location Block and User_Location are enabled, then verify the country detected for the viewer.
+## Problems
 
-**Is country detection exact?** No. It is based on network location and can be wrong or affected by VPNs and proxies.
-
-**Does this replace privacy or payment rules?** No. Use video privacy, user groups, subscriptions, or pay-per-view separately. A viewer must pass every applicable rule.
+| Problem | What to check |
+| --- | --- |
+| The block has no effect | User_Location is on and its database is imported: test the viewer's IP with **TestIP** on the User_Location plugin row. Test with a normal account, not an administrator. |
+| Viewers in the right country are blocked | IP location is an estimate; VPNs and proxies change the detected country. Behind a CDN or proxy, see the User_Location problems table. |
+Geo-blocking works together with the other rules (privacy, user groups, payment): a viewer must pass all of them. See [Video privacy](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup).

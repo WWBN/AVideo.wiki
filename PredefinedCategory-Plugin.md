@@ -1,30 +1,41 @@
 # PredefinedCategory plugin
 
-PredefinedCategory assigns a default category, and optionally a default user group, to newly submitted videos. Defaults can apply site-wide or to a specific uploader.
+The PredefinedCategory plugin chooses the category of new videos automatically (uploaded, encoded or embedded), and can also place every new video in one or more user groups.
 
-## Configure it in the UI
+The plugin is free and included with AVideo.
 
-1. Sign in as an administrator.
-2. Open **Admin → Plugins → PredefinedCategory**.
-3. Select **Default Category**.
-4. In the site-default column, choose the category used when no user-specific default exists.
-5. In the user-default column, assign a different category to selected uploaders when needed.
-6. Configure a default user group only when new videos must inherit that access group.
-7. Save, upload a test video as a normal user, and inspect its category/privacy.
+## Enable it
 
-## Site default compared with user default
+1. Go to **Admin Panel → Plugins**.
+2. Find **PredefinedCategory** and turn on its switch.
+3. Click the **Default Category** button on the plugin row. All settings below are in that window and are saved as soon as you click them.
 
-| Rule | Applies to | Priority |
-| --- | --- | --- |
-| Site default | Uploaders without a specific assignment | Fallback |
-| User default | The selected uploader | Overrides the site default for that uploader |
+## Default category
 
-The uploader may still be able to change the category later, depending on normal video-edit permissions. A user-group default affects access; it is not just an organizational label.
+The window has two parts:
 
-## Common questions
+- **Site Default Category**: the category given to new videos.
+- **Default Category per User**: search for a user under **Users**, select the user, then pick a category for that user. Choose **Use Site Default Category** to remove the user's own default.
 
-**Why did the video use another category?** Check whether that uploader has a user-specific default or changed the category after upload.
+| Rule | Applies to |
+| --- | --- |
+| Category per user | New videos of that user (the user must be allowed to upload) |
+| Site default category | New videos of everyone else |
 
-**Does a category make a video private?** Not by itself. Privacy comes from video status and user-group access rules.
+The default is used only when the new video has no category chosen. If the uploader picks a category (for example in the Encoder), that choice is kept. The uploader can also change the category later when editing the video.
 
-**Can this sell access automatically?** It can assign a user group used by another workflow, but subscriptions/pay-per-view must be configured separately.
+## UserGroup predefinition
+
+Under **Site Default User Group**, tick one or more [user groups](Create-non-public-videos-and-deal-with-user-groups). From then on, every new video is added to those groups, which means only members of those groups can watch it. Leave all boxes unticked to keep new videos public.
+
+This rule applies to every new video on the site; it cannot be set per user. To make a video public again, edit it and remove the user groups.
+
+Use this, for example, to make all new content available only to logged-in members or subscribers. See [Making content available only for logged users](Making-Content-Available-Only-for-Logged-Users-in-AVideo).
+
+## Problems
+
+| Problem | What to do |
+| --- | --- |
+| A new video got another category | The uploader chose a category, or that user has a per-user default. |
+| New videos are not visible to visitors | A **Site Default User Group** is ticked. Untick it, and remove the groups from those videos. |
+| The per-user category is ignored | The user must be allowed to upload videos. |

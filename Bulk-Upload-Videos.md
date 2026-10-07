@@ -1,21 +1,66 @@
-This guide walks you through the process of uploading videos to your server using FTP or SFTP, followed by employing the encoder to locate the uploaded files and adding them to the Encoder queue.
+# Bulk upload videos
 
-## Step 1: Connect to Your Encoder's Hosting Server
+To add many videos at once, copy the files to the server first (with SFTP, for example) and then add them all to the Encoder queue with **Bulk Encode**. This avoids uploading large files one by one through the browser.
 
-I personally favor SFTP over FTP, primarily due to the enhanced security SFTP offers during file transfers. Furthermore, SFTP provides faster data transfer rates than HTTP.
+## Step 1: Copy the files to your Encoder's server
 
-Ensure you upload your videos to a directory accessible by your PHP script. For instance, I set up a directory named "/var/www/tmp/" and transfer all video files there.
+**Server access needed.**
 
-Once you've uploaded all the desired files:
+- The files must be on the server where the **Encoder** runs (not on your computer). If your site and Encoder run on the same server, that is the same machine.
+- Use a folder of your own, for example `/home/your-user/videos-to-encode/`. Use SFTP rather than plain FTP: it is encrypted.
+- The web server user (`www-data`) must be able to read the folder and the files. To check, open a terminal on the server (SSH) and run (replace the path with yours):
 
-## Step 2: Navigate to the Encoder Interface
+```bash
+sudo -u www-data ls /home/your-user/videos-to-encode/
+```
 
-- Click on the **Bulk Encode** tab located on the right-hand side.
-- Input the absolute directory path into the text field. In this example, it would be "/var/www/tmp/".
-- Click the **List Files** button.
+It must list your files. If it says `Permission denied`, the Encoder cannot read them either.
 
-You'll see a list of your uploaded files displayed. Simply select the ones you want to encode and hit the **Add to Queue** button.
+- The Encoder works on a **copy** of each file, so you need free disk space for the copies and the converted videos. Your original files are not deleted.
+
+## Step 2: Add the files to the queue
+
+1. On your site, click the camera icon → **Encode video and audio** to open the Encoder.
+2. Choose the output at the top (**HLS**, **MP4**, **WEBM** or **Audio**), as for a normal upload.
+3. Open the tab **Bulk Encode**.
+4. Type the full path of the folder, for example `/home/your-user/videos-to-encode/`, and click **List Files**.
+5. Turn on the switch of each file you want (the two buttons next to **List Files** select or clear all). Optionally choose a category and a release date: they apply to all the files.
+6. Click **Add on Queue**. Each added file shows a green **Added on queue** label.
+
+The jobs then appear in the **Sharing Queue** tab. The file name becomes the video title; change titles and descriptions later in **My videos**.
 
 ![chrome-capture-2023-7-13](https://github.com/WWBN/AVideo/assets/18009293/7b7d3577-58e0-49e8-b26c-cce0a1e8fd67)
 
+## Other ways to add many videos
 
+| What you have | Use |
+| --- | --- |
+| MP4 files that are already web-ready, inside your site's `videos/` folder | **Direct Import Local Videos** (see below) |
+| YouTube videos to embed (not copy) | [BulkEmbed plugin](BulkEmbed-Plugin) |
+| A YouTube playlist to copy | [Import a full playlist from YouTube](Import-a-Full-playlist-from-Youtube) |
+| A channel on another AVideo site | [Import Channel (command line)](Import-Channel-command-line) |
+| An app or script that sends files | [Upload from third-party applications](Upload-videos-from-third-party-applications) |
+
+### Direct Import Local Videos
+
+This imports MP4 files that are already on your **site's** server, without encoding (like a [direct upload](About-Video-Upload#direct-mp4-or-webm-upload)).
+
+1. Turn it on: **Admin Panel → Plugins**, **CustomizeAdvanced**, **Edit parameters**, tick **Show Advanced Options**, untick `doNotShowImportMP4Button`, save.
+2. Copy the MP4 files into a folder **inside** your site's `videos` folder, for example `/var/www/html/AVideo/videos/import/`. Other folders are refused. Make sure `www-data` can read (and, to delete them after import, write) the files.
+3. Click the camera icon → **Direct Import Local Videos**, type the folder path and click **List Files**.
+4. Select the files and click **Direct Import all**.
+
+Notes:
+
+- Only `.mp4` files are listed.
+- **Delete files after submit** is ticked by default: the files are removed from the folder after import. Untick it to keep them.
+- If a `.txt`, `.html` or `.htm` file has the same name as a video, its content becomes the description, and its first characters (100 by default) become the title.
+
+## Problems
+
+| Problem | Fix |
+| --- | --- |
+| No **Bulk Encode** tab | Encoder administrators always see it. For other users it can be turned off in the Encoder's configuration (`$global['disableBulkEncode']`). |
+| **List Files** shows nothing | Wrong path, the folder is on another server, or `www-data` cannot read it (see Step 1). Only video and audio types accepted by the Encoder are listed. |
+| No **Direct Import Local Videos** item | `doNotShowImportMP4Button` is still on, or your account cannot upload. |
+| **Direct Import Local Videos** lists nothing | The folder is not inside your site's `videos` folder, it has no `.mp4` files, or `www-data` cannot read it. |

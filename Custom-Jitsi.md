@@ -1,60 +1,49 @@
-## Custom Jitsi
+# Custom Jitsi
 
-To use your own Jitsi, you must edit your plugin parameters and, in the **server**, select the **Custom Jitsi** Option
+The [Meet plugin](Meet-Plugin) can use your own Jitsi Meet server instead of the shared public one. Use this for private meetings and for full control over capacity and recording.
 
-![image](https://user-images.githubusercontent.com/18009293/92111760-26962080-edc3-11ea-8eb0-6ffdbd75095f.png)
+## 1. Install Jitsi with JWT authentication
 
-## Recomendation
+The easiest way is the Jitsi Docker version: follow the [Jitsi Docker guide](https://jitsi.github.io/handbook/docs/devops-guide/devops-guide-docker) and its section [Authentication using JWT tokens](https://jitsi.github.io/handbook/docs/devops-guide/devops-guide-docker#authentication-using-jwt-tokens).
 
-The easiest way to set up your custom Jitsi Meet is to use the docker version. to do this you can follow this tutorial:
-https://jitsi.github.io/handbook/docs/devops-guide/devops-guide-docker
+In the Jitsi `.env` file, set:
 
-make sure you use the [Authentication using JWT tokens](https://jitsi.github.io/handbook/docs/devops-guide/devops-guide-docker#authentication-using-jwt-tokens)
-
-## Plugin Parameters
-
-On the Meet plugin parameter, you MUST fill in the value of the following parameters
-
-* secret: no need to change, this is used only on our own servers
-* invitation: this is used on the create meet page
-* CUSTOM_JITSI_DOMAIN: the URL for your Jitsi server
-* JWT_APP_ID: you can find it on your .env file, just copy and paste the value here. This is required for the JWT authentication
-* JWT_APP_SECRET: you can find it on your .env file, just copy and paste the value here. This is required for the JWT authentication
-
-For example, we have an example of Jitsi here https://jitsi.eu1.ypt.me/, so our **CUSTOM_JITSI_DOMAIN** is **jitsi.eu1.ypt.me**.
-
-## Docker .env parameters
-
-Make sure you verify those values on your .env file and make sure the values on the {JWT_APP_ID} and the {JWT_APP_SECRET} are the same as the values on the plugin's parameters. the other parameters must be the same as the one below
-
-````
-# Select authentication type: internal, jwt or ldap
+```
+ENABLE_AUTH=1
 AUTH_TYPE=jwt
-
-# JWT authentication
-#
-
-# Application identifier
-#YPT
-JWT_APP_ID={JWT_APP_ID}
-
-# Application secret known only to your token generator
-#YPT
-JWT_APP_SECRET={JWT_APP_SECRET}
-
-# (Optional) Set asap_accepted_issuers as a comma separated list
-#YPT
+JWT_APP_ID=your_app_id
+JWT_APP_SECRET=your_long_random_secret
 JWT_ACCEPTED_ISSUERS=*,avideo
-
-# (Optional) Set asap_accepted_audiences as a comma separated list
-#YPT
 JWT_ACCEPTED_AUDIENCES=*
-````
+```
 
-## User Webcam and Audio
+Replace `your_app_id` and `your_long_random_secret` with your own values. AVideo signs its tokens with that app ID as issuer and audience, and with `sub` = `meet.jitsi` (the internal domain used by Jitsi Docker by default), so keep that default.
 
-The camera and microphone will require an HTTPS connection to work. Access from insecure HTTP will not work. Camera and microphone are powerful features, and browsers will only expose them in secure contexts.
+Your Jitsi server needs HTTPS: browsers only open the camera and microphone on secure pages.
 
-**Remember, in order to use the camera, your domain MUST BE in HTTPS.**
+## 2. Connect AVideo
 
-![image](https://user-images.githubusercontent.com/18009293/92111973-7aa10500-edc3-11ea-9048-0b4d36eb2db6.png)
+Open **Admin Panel → Plugins**, **Meet** row, **Edit parameters**:
+
+![Server option](https://user-images.githubusercontent.com/18009293/92111760-26962080-edc3-11ea-8eb0-6ffdbd75095f.png)
+
+| Parameter | Value |
+| --- | --- |
+| `server` | **Custom Jitsi** |
+| `CUSTOM_JITSI_DOMAIN` | Your Jitsi domain only, without `https://`, for example `meet.your-domain.com` |
+| `JWT_APP_ID` | The same value as `JWT_APP_ID` in the Jitsi `.env` |
+| `JWT_APP_SECRET` | The same value as `JWT_APP_SECRET` in the Jitsi `.env` |
+| `invitation` | Text of the invitation users copy (placeholders `{UserName}`, `{topic}`, `{meetLink}`, `{password}`) |
+| `secret` | Leave it. It is used as the JWT secret only if `JWT_APP_SECRET` keeps its default value `my_jitsi_app_secret`. |
+
+Save, then click **Check Servers** on the Meet row and start a test meeting.
+
+## Problems
+
+| Problem | What to check |
+| --- | --- |
+| The meeting shows an authentication error or asks for a login | `JWT_APP_ID` and `JWT_APP_SECRET` are different in AVideo and Jitsi, or Jitsi is not set to `AUTH_TYPE=jwt`. Restart Jitsi after changing `.env`. |
+| The meeting page does not load | `CUSTOM_JITSI_DOMAIN` is wrong, has `https://` in it, or the Jitsi certificate is invalid. |
+| Camera or microphone do not open | Both AVideo and Jitsi must use HTTPS. |
+
+![Camera needs HTTPS](https://user-images.githubusercontent.com/18009293/92111973-7aa10500-edc3-11ea-9048-0b4d36eb2db6.png)

@@ -1,19 +1,29 @@
-A user ID is a word we will use to identify your user on the website.
+# User identification
 
-# What is it for?
+The user identification is the name AVideo shows for a user on the site.
 
-whenever your user posts something, such as a comment, a new video, a chat message, etc. we will use this word to refer to him.
+## What is it for?
 
-# What is the User Identification priority
+Whenever a user posts something (a comment, a video, a chat message, ...), AVideo shows this name to refer to them. Other visitors can see it.
 
-Currently, the identification will follow the following priority, moving to the next option if the previous priority is empty.
+## What is the User Identification priority
 
-1. Real user's name (the name field on the user´s profile, different from login username)
-1. User's email
-1. Username (the same one used to log in)
-1. Channel name
-1. Unknown User (if all above fail we will return this)
+AVideo uses the first of these that is not empty:
 
-# Hide some of the User Identification options
+1. **Name**: the name field of the user's profile (not the login username)
+2. **E-mail address**
+3. **Username** (the one used to sign in)
+4. **Channel name**
+5. "Unknown User", if all of the above are empty
 
-If you want any of these options to be ignored, you can select the options (doNotIdentifyByName, doNotIdentifyByEmail, doNotIdentifyByUserName) in the customizeAdvanced plugin
+So a user who has not filled in a name is shown with their **e-mail address**.
+
+## Hide some of the User Identification options
+
+To skip some of them, go to **Admin Panel → Plugins** → **CustomizeUser** → **Edit parameters** and turn on:
+
+- **Do NOT identify user by Name** (`doNotIdentifyByName`)
+- **Do NOT identify user by Email** (`doNotIdentifyByEmail`)
+- **Do NOT identify user by Username** (`doNotIdentifyByUserName`)
+
+To avoid showing e-mail addresses publicly, turn on **Do NOT identify user by Email**. Users created by social login get the provider's e-mail address as username, so consider also **Do NOT identify user by Username**.

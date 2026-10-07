@@ -1,252 +1,148 @@
-I will try to explain here the magic we use to try to make our pages load faster and handle thousands of requests. 
+# Speed up your AVideo site
 
-Enabling these options will certainly make your site load faster, but the content presented may not be the most recent.
+Ways to make pages load faster and handle more visitors. The first ones are done in the browser; the server tuning at the end needs server access.
 
-for example, you just upload a video, and you can already see the video in the video manager, but it still does not appear on the main page. Do not worry, YouPHPTube is on the back updating it and will display for you soon, we will prioritize the quick presentation, even if this is not the latest content.
+Caching makes pages faster, but visitors may see changes a little later. For example, a video you just uploaded appears at once in **My videos**, but can take a moment to appear on the home page.
 
 # Enable Cache Plugin
 
-Websites are generally viewed hundreds, thousands, or sometimes even millions of times per month. Normally, each time a browser requests a web page, the server has to do a bunch of complex (and time-consuming) calculations.
-But if you enable this plugin instead process every request you will serve static pages that expire in a specific amount of time, and then this page will be recreated.
+Normally the server builds every page from scratch for each visit. The **Cache** plugin saves built pages for a while and serves the saved copy, which is much faster. Enable it in **Plugins** (it is free and included in AVideo).
 
 # Disable the Audit Plugin
 
-The audit plugin is useful when you want to track all database changes from your site (track users). but if you really do not need it feel free to disable it.
+The **Audit** plugin records changes made on the site (who changed what). It adds work to every change. If you do not need that record, disable it in **Plugins**.
 
 # Enable a CDN
 
-The purpose of this is to minimize the distance between your visitors and your video files, a CDN stores a cached version of your content in multiple geographic locations.
-
-To use a CDN please read this
-
-https://github.com/WWBN/AVideo/wiki/CDN-Plugin
-
-Certainly! Here's the revised text, incorporating the additional information you provided:
+A CDN keeps copies of your videos and images in many places around the world, so viewers download them from a nearby server and your server does less work. See [CDN Plugin](CDN-Plugin).
 
 # Optimize First Page Video Display
 
-To further enhance your site's performance and responsiveness, consider reducing the total number of videos displayed on the first page. By streamlining the content, users can experience quicker load times and a more efficient browsing experience.
+Fewer videos on the home page means a faster home page.
 
-## 1. **Reduce Video Count:** 
-Instead of showing 12 videos in sections like categories, trending, and latest added, you can display just 6 videos per section. This can make a significant difference in page load times. To adjust the number of videos displayed, you can configure this setting directly in the respective first-page plugin parameters (either Gallery or YouPHPFlix2).
+## 1. **Reduce Video Count:**
+
+Instead of showing 12 videos in each section (categories, trending, latest added...), show 6. Change it in the parameters of your home page plugin (**Gallery** or **YouPHPFlix2**): **Plugins**, button **Edit parameters** on that plugin.
 
 ![image](https://github.com/WWBN/AVideo/assets/18009293/4bcc0a00-2fdf-4153-859c-b38833ac6eb0)
 ![image](https://github.com/WWBN/AVideo/assets/18009293/1026ba2f-f42b-4c8b-9b8e-04761e00da1c)
 
 ### Total Columns in Gallery
 
-In the Gallery plugin, you might want to adjust the number of video columns. Make sure the total number of columns you choose is a number that can be divided by 12, given that the layout is based on the Bootstrap grid system.
+In the Gallery plugin you can change the number of video columns. Choose a number that divides 12 (1, 2, 3, 4, 6 or 12): the page layout is based on a 12-column grid.
+
 ![image](https://github.com/WWBN/AVideo/assets/18009293/2100eee0-a3f9-4265-a096-19f98c70ad72)
 
+## 2. **Limit Sections Displayed:**
 
-## 2. **Limit Sections Displayed:** 
-Another useful strategy is to not display all sections on the first page. If you have multiple sections like "Trending", "Most Watched", "Latest Added", and so on, consider displaying only the most crucial ones. This reduces the amount of content to load and makes the page feel less cluttered. Decide on which sections are essential and turn off the rest from the main page. To set up which sections to display or hide, head over to the settings of the respective first-page plugin (Gallery or YouPHPFlix2).
+Show only the sections you really need (for example "Trending", "Most Watched", "Latest Added") and turn off the others in the same plugin parameters.
 
 ![image](https://github.com/WWBN/AVideo/assets/18009293/0f30656e-8b15-4420-9a0a-d147c2acea82)
 
 ![image](https://github.com/WWBN/AVideo/assets/18009293/792dd5bd-44ba-4baf-90a5-f7b8039f519f)
 
-
 # Tuning Your Apache Server
+
+**Advanced (server access needed).** Make a backup of any configuration file before you change it.
 
 ## Apache2Buddy
 
-The Apache2Buddy script, similar to MySQLTuner, reviews your Apache setup and makes suggestions based on your Apache process memory and overall RAM. Although it is a fairly basic program, that focuses on the MaxClients directive, Apache2Buddy is useful. You can run the script with the following command:
+Apache2Buddy is a third-party script that looks at your Apache memory use and RAM and suggests a safe `MaxRequestWorkers` value. Download it, then run it:
 
-````bash
-curl -sL https://raw.githubusercontent.com/richardforth/apache2buddy/master/apache2buddy.pl | sudo perl
-````
-
-and edit this file to follow the apache2buddy recommendations 
-
-````bash
-nano /etc/apache2/mods-enabled/mpm_prefork.conf
-````
-
-Here is a sample configuration the apache2buddy will let you know the MaxRequestWorkers value
-
-```ini
-    <IfModule mpm_prefork_module>
-        ServerLimit             5000
-        StartServers            5
-        MinSpareServers         5
-        MaxSpareServers         10
-        MaxRequestWorkers       1500
-        MaxConnectionsPerChild  0
-    </IfModule>
+```bash
+curl -sL https://raw.githubusercontent.com/richardforth/apache2buddy/master/apache2buddy.pl -o ~/apache2buddy.pl
+sudo perl ~/apache2buddy.pl
 ```
 
-[More Details](https://www.linode.com/docs/web-servers/apache-tips-and-tricks/tuning-your-apache-server/)
+AVideo on Ubuntu uses Apache with mod_php, which uses the "prefork" settings in `/etc/apache2/mods-available/mpm_prefork.conf`. Apply the values Apache2Buddy recommends for **your** server. Too high a value can make the server run out of memory. This is only an example for a large server:
+
+```apache
+<IfModule mpm_prefork_module>
+    ServerLimit             1500
+    StartServers            5
+    MinSpareServers         5
+    MaxSpareServers         10
+    MaxRequestWorkers       1500
+    MaxConnectionsPerChild  0
+</IfModule>
+```
+
+Then check and apply:
+
+```bash
+sudo apache2ctl configtest && sudo systemctl restart apache2
+```
+
+[More details](https://www.linode.com/docs/web-servers/apache-tips-and-tricks/tuning-your-apache-server/)
 
 ## MySQLTuner script.
 
-The MySQLTuner is a script written in Perl and allows you to quickly test your MySQL configuration and it gives you suggestions for adjustments to increase performance and stability.
-
-According to the official GitHub page, it supports 300 indicators for MySQL/MariaDB/Percona Server in this last version.
-
-To run the script you could do the following:
-
-SSH to your server and run
+MySQLTuner is a third-party script that checks your MySQL or MariaDB settings and suggests changes. Download it, then run it:
 
 ```bash
-curl -sL http://mysqltuner.pl/ | sudo perl
-````
+curl -sL https://raw.githubusercontent.com/major/MySQLTuner-perl/master/mysqltuner.pl -o ~/mysqltuner.pl
+sudo perl ~/mysqltuner.pl
+```
 
-The script would run multiple checks against your MySQL instance
+Run it after the site has been working for at least a day, so it has real numbers.
 
-change the Variables to adjust, usually, you can add/change the variables on this file
+Database settings go in the `[mysqld]` section of:
 
-```bash
-nano /etc/mysql/mysql.conf.d/mysqld.cnf
-````
+- MySQL on Ubuntu: `/etc/mysql/mysql.conf.d/mysqld.cnf` (restart with `sudo systemctl restart mysql`)
+- MariaDB on Ubuntu: `/etc/mysql/mariadb.conf.d/50-server.cnf` (restart with `sudo systemctl restart mariadb`)
 
-```bash
-sudo /etc/init.d/mysql restart
-````
-
+If the database does not start after a change, remove the line you added and restart it again. Check the error with `sudo journalctl -u mysql -n 50` (or `-u mariadb`).
 
 ## MySQL Configuration Samples
 
-### 8 GB RAM:
+Starting points for a server where the database has most of the memory. If Apache, PHP and FFmpeg run on the same server (the usual small setup), use about half of the `innodb_buffer_pool_size` shown.
+
+| Server RAM | `innodb_buffer_pool_size` | `max_connections` | `thread_cache_size` | `join_buffer_size` |
+| --- | --- | --- | --- | --- |
+| 8 GB | `5G` | `100` | `10` | `256K` |
+| 16 GB | `10G` | `150` | `20` | `512K` |
+| 32 GB | `24G` | `250` | `30` | `768K` |
+| 64 GB | `48G` | `350` | `40` | `1M` |
+| 128 GB | `96G` | `500` | `60` | `2M` |
+
+Example for 8 GB:
 
 ```ini
-# General
-skip-name-resolve = ON
-max_connections = 100
-
-# InnoDB Specific
+[mysqld]
 innodb_buffer_pool_size = 5G
-innodb_buffer_pool_instances = 5
-innodb_log_file_size = 1G
-innodb_log_files_in_group = 2
-
-# Caches and limits
-binlog_cache_size = 4M
+max_connections = 100
 thread_cache_size = 10
-
-key_buffer_size=0
-join_buffer_size=256K
-
-expire_logs_days = 2
+join_buffer_size = 256K
 ```
 
-### 16 GB RAM:
-
-```ini
-# General
-skip-name-resolve = ON
-max_connections = 150
-
-# InnoDB Specific
-innodb_buffer_pool_size = 10G
-innodb_buffer_pool_instances = 10
-innodb_log_file_size = 2G
-innodb_log_files_in_group = 2
-
-# Caches and limits
-binlog_cache_size = 8M
-thread_cache_size = 20
-
-key_buffer_size=0
-join_buffer_size=512K
-
-expire_logs_days = 2
-```
-
-### 32 GB RAM:
-
-```ini
-# General
-skip-name-resolve = ON
-max_connections = 250
-
-# InnoDB Specific
-innodb_buffer_pool_size = 24G
-innodb_buffer_pool_instances = 24
-innodb_log_file_size = 3G
-innodb_log_files_in_group = 2
-
-# Caches and limits
-binlog_cache_size = 12M
-thread_cache_size = 30
-
-key_buffer_size=0
-join_buffer_size=768K
-
-expire_logs_days = 2
-```
-
-### 64 GB RAM:
-
-```ini
-# General
-skip-name-resolve = ON
-max_connections = 350
-
-# InnoDB Specific
-innodb_buffer_pool_size = 48G
-innodb_buffer_pool_instances = 48
-innodb_log_file_size = 6G
-innodb_log_files_in_group = 2
-
-# Caches and limits
-binlog_cache_size = 14M
-thread_cache_size = 40
-
-key_buffer_size=0
-join_buffer_size=1M
-
-expire_logs_days = 2
-```
-### 128 GB RAM:
-
-````ini
-# General
-skip-name-resolve = ON
-max_connections = 500
-
-# InnoDB Specific
-innodb_buffer_pool_size = 96G
-innodb_buffer_pool_instances = 96
-innodb_log_file_size = 12G
-innodb_log_files_in_group = 2
-
-# Caches and limits
-binlog_cache_size = 16M
-thread_cache_size = 60
-
-key_buffer_size=0
-join_buffer_size=2M
-
-expire_logs_days = 2
-````
+Do not copy old settings from other guides without checking them. For example, `expire_logs_days` no longer exists in MySQL 8.4 (Ubuntu 26.04): with it, MySQL does not start.
 
 # MySQL Binary Log Configuration (When Not Using Replication)
 
-If your MySQL server **does not use replication** and you **don’t need binary logs for point-in-time recovery**, you can safely disable binary logging to improve performance and reduce disk usage.
-
-Use the following configuration in your `my.cnf` file:
+MySQL 8 keeps binary logs by default; they are only needed for replication and point-in-time recovery. If you use neither, you can turn them off to save disk space and some work. Add this line to the `[mysqld]` section of `/etc/mysql/mysql.conf.d/mysqld.cnf` and restart MySQL:
 
 ```ini
-binlog_format=ROW
-binlog_row_image=MINIMAL
-binlog_transaction_compression=ON
-binlog_expire_logs_seconds=172800
-expire_logs_days=0
-max_binlog_size=268435456
-log_bin=OFF
+skip-log-bin
 ```
+
+If you keep binary logs, limit how long they are kept (2 days in this example):
+
+```ini
+binlog_expire_logs_seconds = 172800
+```
+
+MariaDB on Ubuntu does not write binary logs unless you enable them, so nothing is needed there.
 
 # YPTSocket
 
-If you will have over 1k users at the same time you may need to follow this http://socketo.me/docs/deploy#ulimit
+If more than about 1,000 users are connected to the socket server at the same time, install the PHP `event` extension. Without it, the socket server's event loop cannot handle more than about 1,024 open connections. The socket server runs with the command-line PHP, so the extension goes in the CLI configuration:
 
-Those are the commands that work for me
+```bash
+sudo apt-get install -y php-dev php-pear libevent-dev libssl-dev pkg-config make
+printf '\n\n\n\n\n\n\n\n\n' | sudo pecl install event
+PHP_VERSION="$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')"
+echo "extension=event.so" | sudo tee "/etc/php/${PHP_VERSION}/cli/conf.d/30-event.ini"
+php -m | grep -x event
+```
 
-````
-export PKG_CONFIG_PATH=/usr/lib/pkgconfig
-sudo apt-get install libevent-dev php-pear php-dev make pkg-config
-````
-
-Edit php.ini `nano /etc/php/7.4/apache2/php.ini` and add `extension=event.so`
-
+The `printf` line accepts the default answers of the installer. The last command must print `event`. Then restart the socket server (see [YPTSocket plugin](YPTSocket-Plugin)).

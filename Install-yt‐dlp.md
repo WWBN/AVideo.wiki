@@ -1,48 +1,88 @@
 # Installing yt-dlp for URL imports
 
-AVideo may use `yt-dlp` when importing media from a supported URL. It is not required for ordinary file uploads. Only download media that you are authorized to copy and follow the source site's terms and applicable law.
+The Encoder uses `yt-dlp` when you paste a link in its **Import Video** tab (YouTube, Vimeo, Dailymotion and many other sites). It is not needed for normal file uploads. Only import media you are allowed to copy, and follow the source site's terms.
 
-`youtube-dl` is the older tool. Do not install both under confusing aliases; confirm which executable AVideo is configured to call.
+Install it on the **Encoder** server. The Encoder looks for it at **`/usr/local/bin/yt-dlp`**. The Ubuntu package (`apt install yt-dlp`) installs an old version in `/usr/bin`, which the Encoder does not use.
 
-## Recommended Linux method
+## Install
 
-The [official yt-dlp installation guide](https://github.com/yt-dlp/yt-dlp/wiki/Installation) offers release binaries and package-manager methods. For a system-wide official release binary on a typical Linux server:
+**Advanced (server access needed).** Open a terminal on the Encoder server (SSH) and paste:
 
 ```bash
-set -e
 sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
-sudo chmod 0755 /usr/local/bin/yt-dlp
-/usr/local/bin/yt-dlp --version
-ffmpeg -version
+sudo chmod a+rx /usr/local/bin/yt-dlp
 sudo -u www-data /usr/local/bin/yt-dlp --version
 ```
 
-This downloads code that will run on the server. In a controlled production environment, verify the release and its published checksums/attestations before installation.
+This downloads the official release. The last line runs it as the web server user, like the Encoder does; it must print a version such as `2026.08.19`. It needs `python3`, which Ubuntu Server already has.
 
-The final three lines confirm yt-dlp, FFmpeg, and access by the normal Apache/PHP account. FFmpeg is needed for merging or converting many formats.
+## YouTube: install Deno
 
-## Test as the web-service account
+YouTube needs a JavaScript runtime. yt-dlp uses **Deno** automatically. Paste:
 
-A successful test as your SSH user does not prove PHP can execute the command. The installation block therefore also tests as `www-data`. Replace that name in the block when PHP uses another service account. If AVideo uses a different configured path, test that exact path. Do not grant shell access or broad filesystem permissions merely to make the test pass.
+```bash
+curl -fsSL "https://github.com/denoland/deno/releases/latest/download/deno-$(uname -m)-unknown-linux-gnu.zip" -o /tmp/deno.zip
+sudo unzip -o /tmp/deno.zip -d /usr/local/bin
+sudo chmod a+rx /usr/local/bin/deno
+sudo -u www-data /usr/local/bin/deno --version
+```
 
-## Updating
+It works on normal (x86_64) and ARM servers. If `unzip` is missing, run `sudo apt install -y unzip` first.
 
-For the official release binary, the project supports:
+Node.js 20 or newer also works, and the Encoder uses it if Deno is missing. The `nodejs` package of Ubuntu 26.04 is new enough; the one of Ubuntu 24.04 (version 18) is too old.
 
-`sudo /usr/local/bin/yt-dlp -U`
+To test everything, paste (it only reads the title of a public YouTube video):
 
-If installed through an operating-system package or isolated Python tool, update it with the same method used to install it. Avoid `sudo pip install` into the system Python: it can conflict with OS-managed packages.
+```bash
+sudo -u www-data /usr/local/bin/yt-dlp --simulate --print title "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+```
 
-Do not schedule an unattended daily update on a production server without monitoring and rollback. Extractors change frequently, but a new release can also change dependencies or behavior. Update deliberately, verify the version and test one authorized URL.
+It must print `Me at the zoo`.
+
+## Sites that need "impersonation" (for example Dailymotion)
+
+If an import fails with a message about `curl_cffi` or "impersonate targets", replace yt-dlp with the standalone build, which includes that support:
+
+```bash
+sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux -o /usr/local/bin/yt-dlp
+sudo chmod a+rx /usr/local/bin/yt-dlp
+/usr/local/bin/yt-dlp --list-impersonate-targets
+```
+
+On ARM servers use `yt-dlp_linux_aarch64` instead of `yt-dlp_linux`. The list must show targets with `curl_cffi` as source, not marked `(unavailable)`.
+
+## Update
+
+Sites change often, and an old yt-dlp is the most common reason imports stop working. Update it with:
+
+```bash
+sudo /usr/local/bin/yt-dlp -U
+```
+
+Optional: update it automatically every day at 04:30:
+
+```bash
+echo '30 4 * * * root /usr/local/bin/yt-dlp -U > /dev/null 2>&1' | sudo tee /etc/cron.d/yt-dlp-update
+```
+
+To stop the automatic update: `sudo rm /etc/cron.d/yt-dlp-update`.
 
 ## Common problems
 
-**Command not found:** verify AVideo's configured executable path and the PHP service account's `PATH`.
+| Problem | What to do |
+| --- | --- |
+| The Encoder uses an old version | Check `ls -l /usr/local/bin/yt-dlp`. If the file is missing, install it as shown above; a copy in `/usr/bin` is not used. |
+| It works in SSH but not in the Encoder | Run the test above with `sudo -u www-data`. Check the Encoder log: `/var/www/html/AVideo/Encoder/videos/avideo.log`. |
+| YouTube asks for a JavaScript runtime, or many formats are missing | Install Deno (above). |
+| "Sign in to confirm you're not a bot" | YouTube is blocking the server's IP address. Update yt-dlp and try again later. |
+| Age-restricted, private or members-only videos | They need a signed-in account (see below). |
+| Error mentions `curl_cffi` or impersonation | Use the standalone build (above). |
+| Other errors | See [URL import errors](youtube-dl-failed-to-extract-signature). |
 
-**Works in SSH but not AVideo:** run the version test as the web-service account and inspect AVideo/Encoder logs for disabled process functions or permission errors.
+**Using a signed-in account (cookies).** If a cookies file exists at `/var/www/.config/yt-dlp/cookies.txt`, the Encoder gives it to yt-dlp. The file gives full access to that account: use an account created only for this, make the file readable only by `www-data`, and never send it to anyone.
 
-**Signature/extractor error:** update yt-dlp from its official source and test again. See [URL import extraction errors](youtube-dl-failed-to-extract-signature).
+**Different path.** To use another yt-dlp file, add this line to the Encoder's `videos/configuration.php`, before the `require_once` line (replace the path):
 
-**Login, cookie or age restriction:** do not paste personal cookies into tickets or make them world-readable. Use only a supported, authorized integration and protect credentials.
-
-**Provider blocks the server:** a URL working in your browser does not guarantee server-side downloads are permitted. Do not use proxy or bypass instructions to evade a provider's controls.
+```php
+$global['youtube-dl'] = '/path/to/yt-dlp';
+```

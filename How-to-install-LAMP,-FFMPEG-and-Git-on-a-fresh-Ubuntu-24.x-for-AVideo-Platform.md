@@ -1,201 +1,259 @@
-# Install AVideo on Ubuntu 24.04
+# Install AVideo on Ubuntu 24.04 or 26.04
 
-This guide installs the main AVideo website, database, Apache, FFmpeg, and HTTPS with one copy-and-paste block. It asks for your domain and the current download address, then performs the server work for you.
+This guide installs the main AVideo site (the **Streamer**) on a new Ubuntu Server 24.04 LTS or 26.04 LTS: Apache, PHP, MySQL, FFmpeg, AVideo and a free HTTPS certificate. You paste one block, answer two questions, then finish in your browser.
 
-If you prefer to avoid Linux administration, choose a [professional installation service](https://streamphp.com/marketplace/). This is the easiest way to receive a working Streamer, Encoder, and live setup without building every server component yourself.
+If you prefer not to manage a Linux server, the [AVideo marketplace](https://streamphp.com/marketplace/) offers installation services.
 
-## What this installs
-
-| Part | What it does |
-| --- | --- |
-| Apache + PHP | Runs the AVideo website |
-| MySQL | Stores users, settings, and video information |
-| FFmpeg | Provides the media tools required by AVideo and the Encoder |
-| AVideo Streamer | Manages and plays your content |
-| HTTPS certificate | Protects sign-in and browser communication |
-
-The Encoder and Live server are separate components. Add them after the main site works.
-
-### Why Encoder and Live are installed separately
-
-The earlier guide compiled and configured Streamer, Encoder, NGINX RTMP, downloader tools, monitoring packages, database accounts, and HTTPS in one very large command. A failure in the middle could leave several half-configured services, and later updates were difficult to understand.
-
-| Component | Install it when | What must work first |
-| --- | --- | --- |
-| Streamer/main AVideo site | Always | Domain, Apache, PHP, MySQL, HTTPS |
-| Encoder | You will upload files that need conversion, thumbnails, or several qualities | Streamer login, URL, HTTPS, free temporary disk |
-| Live server | You will broadcast from OBS/mobile/RTMP or use live recording | Streamer, Live plugin, public ports, hooks, HLS path, HTTPS |
-| CDN | You want faster global delivery or a much larger audience | Origin video/live playback works correctly |
-| CDN Storage | You want a library that is not limited by one local disk | Upload/Encoder and CDN account work correctly |
-
-Installing one layer at a time lets a beginner know exactly which layer caused a problem.
+The Encoder (video conversion) and the Live server are separate parts. Add them after the main site works: see [Add your own Encoder](#add-your-own-encoder-optional) and [Add live streaming](#add-live-streaming) below.
 
 ## Before you begin
 
-You need a new Ubuntu Server 24.04 machine, a domain already pointing to it, and an SSH user that can run `sudo`. Open ports 80 and 443 in the hosting firewall.
+You need:
 
-Do not use this automated block on a server managed by cPanel, Plesk, or another control panel. Those products change paths, web-server settings, and PHP management.
+- A **new** Ubuntu Server 24.04 or 26.04 machine with no control panel (no cPanel, Plesk, Webmin and similar). Do not run this on a server that already hosts websites.
+- A user that can run `sudo`.
+- A domain (for example `video.example.com`) whose DNS **A record already points to the server's IP address**.
+- Ports **80** and **443** open in your hosting provider's firewall.
+- Free disk space for your videos. The AVideo download alone is more than 1 GB.
 
-## Copy once and follow the prompts
+## Step 1: Prepare the server
 
-Open the [official download page](https://streamphp.com/) in your browser first. Copy the current Git repository address shown there. Then paste the complete block below into the Ubuntu terminal. It will ask for the domain and repository address.
+Open a terminal on the server (SSH) and paste the whole block below. It saves an install script in your home folder and runs it with `sudo`.
 
 ```bash
-bash <<'AVIDEO_INSTALL'
+cat > ~/avideo-install.sh <<'AVIDEO_INSTALL'
+# AVideo Streamer installer for a new Ubuntu 24.04 or 26.04 server.
 set -euo pipefail
 
-echo "AVideo installer for a new Ubuntu 24.04 server"
-read -r -p "Public domain (example: video.example.com): " DOMAIN
-read -r -p "Current AVideo Git repository URL from the official download page: " REPOSITORY_URL
+INSTALL_DIR=/var/www/html/AVideo
+CREDENTIALS=/root/avideo-install-credentials.txt
 
-if [[ ! "$DOMAIN" =~ ^[A-Za-z0-9.-]+$ ]] || [[ "$DOMAIN" != *.* ]]; then
-  echo "The domain does not look valid. Nothing was changed."
-  exit 1
-fi
-if [[ "$REPOSITORY_URL" != https://* ]]; then
-  echo "Use the HTTPS repository URL from the official download page. Nothing was changed."
-  exit 1
-fi
-if [[ -e /var/www/html/AVideo ]] || [[ -e /etc/apache2/sites-available/avideo.conf ]]; then
-  echo "An AVideo directory or Apache configuration already exists. Nothing was overwritten."
-  exit 1
-fi
-if sudo mysql -Nse "SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME='avideo'" 2>/dev/null | grep -qx avideo; then
-  echo "A database named avideo already exists. Nothing was overwritten."
+if [ "$(id -u)" -ne 0 ]; then
+  echo "Start this script with sudo. Nothing was changed."
   exit 1
 fi
 
-sudo apt update
-sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y
-sudo DEBIAN_FRONTEND=noninteractive apt install -y \
-  apache2 mysql-server git curl unzip openssl ffmpeg libimage-exiftool-perl \
-  libapache2-mod-xsendfile php libapache2-mod-php php-mysql php-curl php-gd \
-  php-intl php-mbstring php-xml php-zip certbot python3-certbot-apache
+DOMAIN=""
+until [[ "$DOMAIN" =~ ^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$ ]]; do
+  read -r -p "Your domain, without https:// (example: video.example.com): " DOMAIN
+done
+EMAIL=""
+until [[ "$EMAIL" =~ ^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$ ]]; do
+  read -r -p "Your email (for the HTTPS certificate): " EMAIL
+done
 
-DB_PASSWORD="$(openssl rand -base64 24 | tr -d '\n')"
+if [ -e "$INSTALL_DIR" ] || [ -e /etc/apache2/sites-available/avideo.conf ] || [ -e "$CREDENTIALS" ]; then
+  echo "AVideo is already installed or was partly installed on this server. Nothing was changed."
+  exit 1
+fi
+if command -v mysql >/dev/null 2>&1 && mysql -Nse "SHOW DATABASES LIKE 'avideo'" 2>/dev/null | grep -qx avideo; then
+  echo "A database named avideo already exists. Nothing was changed."
+  exit 1
+fi
 
-sudo a2enmod rewrite headers expires xsendfile
-sudo git clone "$REPOSITORY_URL" /var/www/html/AVideo
-sudo chown -R www-data:www-data /var/www/html/AVideo/videos /var/www/html/AVideo/plugin
+echo "Installing packages. This can take several minutes..."
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+apt-get install -y apache2 mysql-server git curl unzip openssl cron ffmpeg \
+  libimage-exiftool-perl libapache2-mod-xsendfile php libapache2-mod-php \
+  php-cli php-mysql php-curl php-gd php-intl php-mbstring php-xml php-zip php-sqlite3 \
+  certbot python3-certbot-apache
 
-sudo mysql <<SQL
+echo "Creating the database..."
+DB_PASSWORD="$(openssl rand -hex 20)"
+mysql <<SQL
 CREATE DATABASE avideo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE USER 'avideo'@'localhost' IDENTIFIED BY '${DB_PASSWORD}';
 GRANT ALL PRIVILEGES ON avideo.* TO 'avideo'@'localhost';
 FLUSH PRIVILEGES;
 SQL
+cat > "$CREDENTIALS" <<CREDENTIALS_FILE
+Database host: localhost
+Database port: 3306
+Database name: avideo
+Database username: avideo
+Database password: ${DB_PASSWORD}
+CREDENTIALS_FILE
+chmod 600 "$CREDENTIALS"
 
-sudo tee /etc/apache2/sites-available/avideo.conf >/dev/null <<APACHE
+echo "Downloading AVideo..."
+git clone https://github.com/WWBN/AVideo.git "$INSTALL_DIR"
+mkdir -p "$INSTALL_DIR/videos"
+chown -R www-data:www-data "$INSTALL_DIR/videos" "$INSTALL_DIR/plugin" \
+  "$INSTALL_DIR/vendor/ezyang/htmlpurifier/library/HTMLPurifier/DefinitionCache/Serializer"
+
+echo "Configuring PHP..."
+PHP_VERSION="$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')"
+PHP_INI="/etc/php/${PHP_VERSION}/apache2/php.ini"
+sed -i -E 's/^upload_max_filesize\s*=.*/upload_max_filesize = 8G/' "$PHP_INI"
+sed -i -E 's/^post_max_size\s*=.*/post_max_size = 8G/' "$PHP_INI"
+sed -i -E 's/^memory_limit\s*=.*/memory_limit = 512M/' "$PHP_INI"
+sed -i -E 's/^max_execution_time\s*=.*/max_execution_time = 7200/' "$PHP_INI"
+
+echo "Configuring Apache..."
+a2enmod rewrite expires headers xsendfile
+cat > /etc/apache2/sites-available/avideo.conf <<APACHE
 <VirtualHost *:80>
     ServerName ${DOMAIN}
-    DocumentRoot /var/www/html/AVideo
+    DocumentRoot ${INSTALL_DIR}
 
-    <Directory /var/www/html/AVideo>
+    <Directory ${INSTALL_DIR}>
         Options -Indexes +FollowSymLinks
         AllowOverride All
         Require all granted
         XSendFile On
-        XSendFilePath /var/www/html/AVideo
+        XSendFilePath ${INSTALL_DIR}
     </Directory>
 
     ErrorLog \${APACHE_LOG_DIR}/avideo-error.log
     CustomLog \${APACHE_LOG_DIR}/avideo-access.log combined
 </VirtualHost>
 APACHE
+a2ensite avideo.conf
+a2dissite 000-default.conf
+apache2ctl configtest
+systemctl restart apache2
 
-sudo a2ensite avideo.conf
-sudo a2dissite 000-default.conf
-sudo apache2ctl configtest
-sudo systemctl restart apache2
+echo "Adding the AVideo scheduled task (runs every minute as www-data)..."
+{ crontab -u www-data -l 2>/dev/null | grep -v 'plugin/Scheduler/run.php' || true
+  echo "* * * * * php ${INSTALL_DIR}/plugin/Scheduler/run.php"; } | crontab -u www-data -
 
-sudo tee /root/avideo-install-credentials.txt >/dev/null <<CREDENTIALS
-AVideo installer URL: http://${DOMAIN}/install/
-Database host: localhost
-Database name: avideo
-Database user: avideo
-Database password: ${DB_PASSWORD}
-CREDENTIALS
-sudo chmod 600 /root/avideo-install-credentials.txt
+echo "Requesting the HTTPS certificate from Let's Encrypt..."
+if certbot --apache --non-interactive --agree-tos --no-eff-email --redirect \
+    --email "$EMAIL" -d "$DOMAIN"; then
+  echo "HTTPS is enabled."
+else
+  echo
+  echo "HTTPS could not be enabled. Check that ${DOMAIN} points to this server and that"
+  echo "ports 80 and 443 are open, then run this command:"
+  echo "  sudo certbot --apache --agree-tos --no-eff-email --redirect -m ${EMAIL} -d ${DOMAIN}"
+  echo "Do this BEFORE you open the installer."
+fi
 
 echo
-echo "Trying to enable HTTPS. Your domain must already point to this server."
-sudo certbot --apache -d "$DOMAIN"
-
-echo
-echo "Server preparation is complete. Use these private values in the browser installer:"
-sudo cat /root/avideo-install-credentials.txt
-echo
-echo "After installation, open: https://${DOMAIN}/"
+echo "Server ready. Open https://${DOMAIN}/install/ in your browser."
+echo "Database details (also saved in ${CREDENTIALS}):"
+cat "$CREDENTIALS"
 AVIDEO_INSTALL
+sudo bash ~/avideo-install.sh
 ```
 
-Read any error shown in the terminal. The block stops instead of continuing after a failed command, and it refuses to overwrite an existing AVideo directory, database, or Apache configuration.
+The script asks for:
 
-## Finish in the browser
-
-Open the installer URL printed at the end. Use the database values displayed in the terminal. The browser installer creates the first AVideo administrator account; save that password in a password manager. Each screen of the installer is explained in [Installation Setup Page](Installation-Setup-Page).
-
-The automated block creates a dedicated MySQL database user with a random password and saves it in `/root/avideo-install-credentials.txt` with root-only permissions. You do **not** need to replace it with the MySQL root account. `mysql_secure_installation` is an optional database-server hardening review, not the credential AVideo should use.
-
-After the installer finishes, confirm that:
-
-| Test | Expected result |
+| Question | What to type |
 | --- | --- |
-| Open the site with `https://` | No certificate warning |
-| Sign in as the new administrator | Administration menu appears |
-| Open site configuration | The public site URL uses HTTPS |
-| Check the Apache service | No repeated fatal error in `/var/log/apache2/avideo-error.log` |
-| Make the first backup | Database and `videos/configuration.php` are copied safely |
+| **Your domain** | Only the name, for example `video.example.com` (no `https://`, no `/`) |
+| **Your email** | Your email address. Let's Encrypt uses it for your certificate account. |
 
-## Add a private Encoder
+What it does:
 
-The Encoder converts phone, camera, editor, and screen-recording files into browser-friendly output. It can run on the same server for a small site or on a separate server so heavy encoding does not slow down viewers.
+1. Installs Apache, PHP (8.3 on Ubuntu 24.04, 8.5 on 26.04) with the extensions AVideo checks for, MySQL, FFmpeg, ExifTool, Git and Certbot.
+2. Creates an empty database `avideo` and a database user `avideo` with a random password. It saves them in `/root/avideo-install-credentials.txt` (only root can read this file).
+3. Downloads AVideo from the official repository (`https://github.com/WWBN/AVideo.git`) into `/var/www/html/AVideo` and lets the web server (`www-data`) write to the `videos` and `plugin` folders.
+4. Raises the PHP limits for large uploads: upload and post size 8G, memory 512M, execution time 7200 seconds.
+5. Creates the Apache site for your domain with the modules AVideo needs (rewrite, expires, headers, XSendFile).
+6. Adds the every-minute task that the **Scheduler** plugin needs (`plugin/Scheduler/run.php`, run by `www-data`).
+7. Gets a free HTTPS certificate from Let's Encrypt and redirects `http://` to `https://`. By running the script you accept the [Let's Encrypt terms](https://letsencrypt.org/repository/). The certificate renews automatically.
 
-1. Confirm the main AVideo site works over HTTPS.
-2. Install the current Encoder release on its intended server using the instructions supplied with that release.
-3. Give the Encoder enough CPU, temporary disk, and network access to reach the Streamer.
-4. In AVideo, enter the complete Encoder URL under **Site Configurations → Advanced Configurations → Encoder URL**.
-5. Follow [Private Encoder](Private-Encoder) to control the Encoder Network recommendation.
-6. Upload one very short file and verify queue, conversion, return transfer, thumbnail, audio, and playback.
+It stops at the first error. It refuses to run if AVideo, its Apache site, its credentials file or an `avideo` database already exist, so it never overwrites an existing installation.
 
-Do not reuse the Streamer database user or copy public example passwords. The Streamer and Encoder are separate applications and should have separate database credentials.
+At the end it shows the address of the installer and the database details. Keep them for the next step.
+
+## Step 2: Finish in your browser
+
+Open `https://your-domain.com/install/` (replace `your-domain.com` with your domain). Fill in:
+
+| Field | Value |
+| --- | --- |
+| **Database host** | `localhost` |
+| **Port** | `3306` |
+| **Username** | `avideo` (replace the suggested `root`) |
+| **Database password** | The password shown at the end of the script |
+| **Database name** | `avideo` |
+| **Database setup** | Leave **Create database and tables** |
+| **Site URL** | Check that it starts with `https://` |
+| **Site title**, **Site language**, **Contact email** | Your choice |
+| **Administrator password** | A strong password. The administrator user name is always `admin`. |
+
+Click **Test connection**, then **Install AVideo**. When you see **Installation complete**, click **Open application** and sign in as `admin`.
+
+Each part of this page is explained in [Installation Setup Page](Installation-Setup-Page).
+
+To see the database password again later:
+
+```bash
+sudo cat /root/avideo-install-credentials.txt
+```
+
+## Step 3: Check that it works
+
+| Check | Expected result |
+| --- | --- |
+| Open `https://your-domain.com/` | The site opens without a certificate warning |
+| Sign in as `admin` | The **Admin Panel** item appears in the menu |
+| Open **Admin Panel → Health Check** | No red errors you do not understand |
+| Upload a short MP4 video and play it | It plays |
+| Make a first [backup](How-to-make-a-backup) | Database and `videos/configuration.php` are copied off the server |
+
+Apache errors are logged in `/var/log/apache2/avideo-error.log`. AVideo's own log is `/var/www/html/AVideo/videos/avideo.log`.
+
+Then follow the [Quick Start Guide](Quick-Start-Guide). To keep the site current, see [Update AVideo](How-to-Update-your-AVideo-Platform).
+
+## Add your own Encoder (optional)
+
+**Advanced (server access needed).**
+
+The Encoder converts uploaded files (from phones, cameras, editors) into formats every browser can play, and can import videos from other sites. Until you install one, AVideo uses the public encoder `https://encoder1.wwbn.net/`. Your own Encoder is a separate application with its own database. On a small site it can run on the same server, in `/var/www/html/AVideo/Encoder`, as shown here. Encoding uses a lot of CPU; on a busy site use a separate server.
+
+1. Paste this block. It downloads the Encoder, creates its own database and user, saves the details in `/root/avideo-encoder-credentials.txt`, and installs the current `yt-dlp` (used to import videos from other sites):
+
+   ```bash
+   sudo git clone https://github.com/WWBN/AVideo-Encoder.git /var/www/html/AVideo/Encoder
+   sudo mkdir -p /var/www/html/AVideo/Encoder/videos
+   sudo chown -R www-data:www-data /var/www/html/AVideo/Encoder/videos
+   ENCODER_DB_PASSWORD="$(openssl rand -hex 20)"
+   sudo mysql -e "CREATE DATABASE avideo_encoder CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE USER 'avideo_encoder'@'localhost' IDENTIFIED BY '${ENCODER_DB_PASSWORD}'; GRANT ALL PRIVILEGES ON avideo_encoder.* TO 'avideo_encoder'@'localhost';"
+   printf 'Database host: localhost\nDatabase name: avideo_encoder\nDatabase username: avideo_encoder\nDatabase password: %s\n' "$ENCODER_DB_PASSWORD" | sudo tee /root/avideo-encoder-credentials.txt
+   sudo chmod 600 /root/avideo-encoder-credentials.txt
+   sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
+   sudo chmod a+rx /usr/local/bin/yt-dlp
+   ```
+
+2. Open `https://your-domain.com/Encoder/install/` and fill in the Encoder installer:
+
+   | Field | Value |
+   | --- | --- |
+   | **Database host** / **Port** | `localhost` / `3306` |
+   | **Username** / **Database password** | `avideo_encoder` and the password shown by the block |
+   | **Database name** | `avideo_encoder` |
+   | **Encoder URL** | `https://your-domain.com/Encoder/` |
+   | **Your AVideo site URL** | `https://your-domain.com/` |
+   | **Administrator username** / **Administrator password** | `admin` and your AVideo administrator password |
+   | **Allowed Streamers** | `https://your-domain.com/` |
+
+3. Install the Encoder's every-minute monitor task. It retries failed jobs and e-mails video owners about problems (see [Encoder problem alerts](Encoder-Problem-Alerts)):
+
+   ```bash
+   sudo php /var/www/html/AVideo/Encoder/install/installCron.php
+   ```
+
+4. In AVideo, open **Site Configurations**, tab **Advanced Configuration**, set **Encoder URL** to `https://your-domain.com/Encoder/` and click **Save**.
+5. Upload a short video and check that it is converted and plays. More details: [Private Encoder](Private-Encoder).
+6. To import videos from YouTube, also install Deno: see [Installing yt-dlp](Install-yt‐dlp#youtube-install-deno).
 
 ## Add live streaming
 
-The Live plugin connects AVideo to a live server; enabling the plugin alone does not install NGINX RTMP or open the network path.
+The Live plugin does not install the live server. Live streaming needs an NGINX server with the RTMP module (port `1935` for OBS and other broadcasters). Start with [Live Plugin](Live-Plugin) and [Set up my own Stream Server](Set-up-my-own-Stream-Server). If a live does not play, see [What to do if your live does not play](What-to-do-if-your-live-does-not-play).
 
-| Live part | What it does | Common check |
-| --- | --- | --- |
-| RTMP ingest, commonly port `1935` | Receives the broadcast from OBS or another publisher | Broadcaster shows connected and non-zero bitrate |
-| AVideo publish/play hooks | Approve the stream and connect it to the correct AVideo user/event | Live-server log shows successful hook responses |
-| HLS directory | Stores the current playlist and short video segments | New `.m3u8` and segment files appear while live |
-| HTTP/HTTPS delivery, sometimes `8080`/`8443` | Delivers HLS directly or through a proxy/CDN | Viewer loads every playlist and segment without mixed-content errors |
-| Live plugin | Shows and controls the broadcast inside AVideo | A normal signed-out/authorized viewer sees the correct event |
+## Problems
 
-Start with [Live Plugin](Live-Plugin), [set up a stream server](Set-up-my-own-Stream-Server), and [live troubleshooting](What-to-do-if-your-live-does-not-play). Add [Record Live Stream](Record-Live-Stream) only after ordinary live playback works.
-
-When NGINX and Apache both use HTTPS, plan their hostnames and ports before requesting certificates. Do not overwrite a working NGINX configuration with a generic file merely to add one domain.
-
-## Add the products that make AVideo scale
-
-| Product or plugin | Why add it |
+| Problem | What to do |
 | --- | --- |
-| [Private Encoder](Private-Encoder) | Faster, private control of video conversion |
-| [VideoHLS](VideoHLS-Plugin) | Adaptive-quality HLS video for changing connections |
-| [Live plugin](Live-Plugin) | Live broadcasting, recording, restreaming, and paid events |
-| [AVideo CDN](CDN-Plugin) | Faster global playback and support for a larger audience |
-| [CDN Storage](CDN-Storage) | Managed remote capacity for the video library |
-
-Follow the [Quick Start Guide](Quick-Start-Guide) before inviting users.
-
-## Quick answers
-
-**The domain shows the wrong page:** confirm DNS points to this server and that no proxy is sending traffic elsewhere.
-
-**The certificate step fails:** the domain must resolve publicly to this server and ports 80 and 443 must be open. Fix that, then run Certbot again.
-
-**The browser installer cannot connect to MySQL:** use the exact values saved in `/root/avideo-install-credentials.txt`. Do not use the Linux root password.
-
-**Uploads are too small or time out:** finish the installation, then follow [Uploading videos and other content](About-Video-Upload).
-
-**You want someone to do this for you:** contact [professional support](mailto:developer@streamphp.com) or select an installation service in the [Marketplace](https://streamphp.com/marketplace/).
+| The script says AVideo is already installed or was partly installed | On a working site, do not use this script; see [Update AVideo](How-to-Update-your-AVideo-Platform). If an earlier run stopped with an error on a new server, the easiest fix is to reinstall Ubuntu and run the block again. |
+| `sudo` asks for a password | Type your own Linux user's password. |
+| "HTTPS could not be enabled" | Your domain does not point to this server yet, or ports 80/443 are closed. Fix it, then run the `sudo certbot ...` command the script printed. Do it before using the installer, so the site address is saved with `https://`. |
+| The domain shows another page | Check that the DNS A record points to this server. DNS changes can take a while. |
+| The installer cannot connect to the database | Use user `avideo` (not `root`) and the password from `sudo cat /root/avideo-install-credentials.txt`. |
+| Uploads fail or stop | See [Uploading videos](About-Video-Upload). |
+| The **Scheduler** plugin says its cron is not running | Check it with `sudo crontab -u www-data -l`. It must show the `plugin/Scheduler/run.php` line. |
+| You want someone to do this for you | Use an installation service from the [marketplace](https://streamphp.com/marketplace/) or write to [developer@streamphp.com](mailto:developer@streamphp.com). |

@@ -1,9 +1,20 @@
 # FloatVideo plugin
 
-See [Player utility plugins](Player-Utility-Plugins). Test the floating player on mobile and with overlays before enabling it site-wide.
+FloatVideo is a free plugin. On a video page, when the viewer scrolls down past the player (for example to read comments), the video keeps playing in a small floating box. When they scroll back up, it returns to its place.
 
-| Related plugin | Added value |
+## Turn it on
+
+Open the left menu → **Plugins**, find **FloatVideo** and turn it on. Reload a video page and scroll down.
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| `doNotFloatVideo` | off | Turns the floating box off without disabling the plugin. |
+
+## Common problems
+
+| Problem | What to do |
 | --- | --- |
-| [Player Skins](Player-and-PlayerSkins-Plugin) | Changes the player presentation and supported controls |
-| [Video Logo Overlay](VideoLogoOverlay-Plugin) | Keeps your brand visible over the player |
-| [VideoHLS](VideoHLS-Plugin) | Delivers adaptive quality for changing connections |
+| The video does not float | Check that `doNotFloatVideo` is off, then clear the cache (left menu → **Clear Cache Directory**) and reload with **Ctrl+F5**. |
+| The floating box covers part of the page | Turn on `doNotFloatVideo`, or turn the plugin off. |
+
+See also: [Player utility plugins](Player-Utility-Plugins) · [TheaterButton](TheaterButton-Plugin)

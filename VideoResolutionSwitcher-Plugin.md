@@ -1,29 +1,37 @@
 # Video Resolution Switcher plugin
 
-Video Resolution Switcher adds a player control for manually choosing among the video qualities that already exist. It does not create missing resolutions.
+Video Resolution Switcher adds a quality menu to the player so viewers can choose among the resolutions that already exist for a video (for example 360p, 720p, 1080p). It works for on-demand videos in **MP4 or WebM**. It does not create resolutions; the Encoder does.
+
+Video Resolution Switcher is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
+
+For **HLS** videos this plugin does nothing: use the quality menu of the [VideoHLS plugin](VideoHLS-Plugin) (`qualitySelector`).
 
 ## Use it in the UI
 
-1. Sign in as an administrator.
-2. Open **Admin → Plugins** and enable **VideoResolutionSwitcher**.
-3. Play a video that has more than one encoded quality.
-4. Open the player's quality/resolution control and select a value such as 360p, 720p, or 1080p.
+1. Open **Admin Panel → Plugins**, find **VideoResolutionSwitcher** and enable it.
+2. Optional: click **Edit parameters** to change the options below.
+3. Play an MP4 video that has more than one resolution, open the player's quality menu and pick a value.
 
-If only one quality exists, there is nothing for the plugin to switch.
+| Parameter | What it does | Default |
+| --- | --- | --- |
+| `DefaultRes` | Resolution that starts playing. Use one of the three labels below, or a number such as `480`. | `HD` (720p) |
+| `LabelLow`, `LabelSD`, `LabelHD` | Names shown for older videos encoded as Low (360p), SD (480p) and HD (720p). | Low, SD, HD |
+
+If a video has only one resolution, there is nothing to switch.
 
 ## Manual switching compared with adaptive HLS
 
 | Feature | VideoResolutionSwitcher | [VideoHLS](VideoHLS-Plugin) |
 | --- | --- | --- |
-| Viewer selects a quality | Yes | Usually available |
-| Player changes quality automatically | No | Yes, when adaptive variants exist |
-| Creates additional resolutions | No | No; the Encoder creates them |
-| Best use | Giving the viewer direct control | Playback on connections that change speed |
+| Video format | MP4 / WebM | HLS |
+| Viewer picks a quality | Yes | Yes, with `qualitySelector` |
+| Quality changes automatically with the connection | No | Yes |
+| Creates resolutions | No | No (the Encoder does) |
 
 ## Common questions
 
-**Why is the button missing?** Confirm the plugin is enabled and the video has multiple valid resolutions.
+**Why is the quality menu missing?** The plugin is disabled, the video is HLS or audio, or the video has only one resolution.
 
-**Why is 1080p not listed?** The 1080p file was not created, was not returned by storage, or is unavailable to that viewer.
+**Why is 1080p not listed?** The 1080p file was not created (the original was smaller, or 1080p is not enabled in the Encoder or for the uploader's group, see [Resolutions by User Group](Resolutions-by-User-Group)), or it is missing from storage.
 
-**Does selecting a lower quality save data?** Usually yes, provided the selected source has a lower bitrate.
+**Does a lower quality use less data?** Yes, lower resolutions are encoded with a lower bitrate.

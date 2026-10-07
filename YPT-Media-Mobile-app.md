@@ -11,9 +11,9 @@ YPT Media is a mobile client for compatible AVideo sites. It supports video/audi
 ## Connect the app in the UI
 
 1. Open the AVideo site in a browser and sign in.
-2. Open the main menu (☰).
-3. Select **Connect Mobile App**.
-4. Copy the temporary code in the format `XXXX-XXXX`.
+2. Open the left menu (☰).
+3. In the **Mobile** section, select **Connect Mobile App**.
+4. Copy the temporary code in the format `XXXX-XXXX` (a code is valid for 10 minutes).
 5. Open YPT Media and use that code for the first connection.
 6. Confirm that the expected site/account appears, then test a normal video.
 
@@ -30,9 +30,9 @@ Current white-label availability is listed in the [Mobile Apps Marketplace](http
 
 ## Common questions
 
-**Why is Connect Mobile App missing?** Confirm `MobileYPT` and `API` are enabled, the account is signed in, and the active menu/theme exposes the action.
+**Why is Connect Mobile App missing?** Confirm the `MobileYPT` plugin is enabled, then look in the left menu under **Mobile**. The `API` plugin must also be enabled for the app to work.
 
-**Why is the code rejected?** Generate a new code, enter it exactly, confirm the correct site/HTTPS certificate, and check whether the code expired.
+**Why is the code rejected?** Codes expire after 10 minutes and work only once. Generate a new code, enter it exactly, and confirm the correct site/HTTPS certificate.
 
 **Why does a video work on the website but not in the app?** Check media format, privacy/payment rights, HTTPS, API access, app version, and the failed request in AVideo logs.
 

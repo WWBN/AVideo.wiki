@@ -1,151 +1,79 @@
-
 # WebRTC plugin
 
-The **AVideo WebRTC plugin** enables browser-based real-time streaming and can use the **WebRTC2RTMP server** to feed the Live system. Available video-call, stream-duration, watermark and concurrency features depend on the installed plugin/server version and current service plan.
+The **WebRTC** plugin lets users go live from the browser webcam (or screen) with one click, without OBS. It runs a small server program, **WebRTC2RTMP**, that receives the browser video and sends it to your live server as a normal RTMP stream. The plugin is free and included in AVideo.
 
-## Key Features
+## Requirements
 
-| Feature | Benefit |
-| --- | --- |
-| WebRTC to RTMP conversion | Broadcast from a browser into the AVideo Live workflow |
-| Video calls | Offer real-time conversations when the required network services are available |
-| Automatic start | The WebRTC2RTMP service starts with the enabled plugin |
-| Simple browser experience | Reduces the need for a separate broadcasting program for basic use |
+- The [Live plugin](Live-Plugin) with a working [live server](Set-up-my-own-Stream-Server).
+- The [Scheduler plugin](Scheduler-Plugin) with its cron job: the Scheduler starts the WebRTC2RTMP server and restarts it if it stops.
+- HTTPS on your site: browsers only open the camera on secure pages.
+- TCP port **3000** (or the port you set) open in the server and hosting firewalls. Browsers connect to `https://your-domain:3000`.
 
-## Prerequisite Plugins
+## Enable it
 
-The WebRTC plugin requires the following plugins to function properly:
-
-1. [Live Plugin](Live-Plugin)
-2. [Scheduler Plugin](Scheduler-Plugin)
-
-Make sure these plugins are installed and activated before enabling the WebRTC plugin.
-
-## How to Enable
-
-1. Go to the **Plugin Manager** page.
-2. Enable the **WebRTC plugin**.
-3. Wait for about 1 minute, and the WebRTC2RTMP server will start automatically as part of the plugin.
-
-## Configuration
-
-The visible plugin form may be short, but production also requires HTTPS, firewall/NAT, browser permissions and server capacity. Review the current parameters, including the service port:
-
-- By default, the server uses **port 3000**.
-- To change the port, go to the WebRTC plugin settings in the Plugin Manager and set your desired port.
-
-## Performance Note
-
-The WebRTC2RTMP server consumes CPU, memory and network resources. Usage varies with codec, resolution, duration and concurrency; measure it on your server before an event.
-
-## Choose the plan that fits your service
-
-Plans and limits can change, so use the values shown in the plugin or Marketplace account when buying. The starter option is a low-risk way to test, while a paid plan can turn browser broadcasting into a professional product.
-
-| Plan type | Good for | Reason to upgrade |
-| --- | --- | --- |
-| Starter/free option | A first test, demonstration, or occasional short broadcast | Confirm the browser, microphone, camera, and Live connection work |
-| Paid service | Longer events, more simultaneous use, and branding options | Use limits and features available in the selected plan |
-
-### Video Call Feature
-
-Video-call capacity can grow with your business. Choose a plan and server capacity for the participant count and call duration you want to offer; viewer devices, connection quality, and TURN availability also affect the experience.
-
-### Plan differences
-
-Depending on the current plan, paid options may include:
-
-- **Multiple Simultaneous Streams**: Run more than one supported stream at the same time.
-- **Longer Stream Durations**: Depending on the current purchased plan.
-- **Watermark-Free Streaming**: Remove the service watermark when the selected plan allows it.
-
-See the [WebRTC2RTMP Marketplace](https://streamphp.com/marketplace/WebRTC2RTMP/) for current plan limits and prices.
-
-## How to Use
-
-You can find the live streaming options in two places:
-
-1. **"Go Live" Menu**:
-   - Look for an item called **"Go Live"** with a camera icon in the top menu. It is located alongside other options like "Encoder," "Upload," and "Meet."
-
-![image](https://github.com/user-attachments/assets/6712b1b8-b280-41f6-b9f3-bfe1abce47be)
-
-2. **Live Configuration Page**:
-   - When you visit your live configuration page, you will see two options:
-     1. **Live Stream with Software**:
-        - This option provides your streaming credentials. Use these credentials with software like OBS to start your live stream.
-     2. **Live Stream with Webcam**:
-        - This option allows you to go live directly from your webcam. When you click on it, your webcam will open automatically, and you can start streaming immediately.
-
-![chrome-capture-2025-0-13 (3)](https://github.com/user-attachments/assets/0a49aaf5-8ebf-4f7b-8105-52b0dbeae9d6)
-
-Both options are designed to make live streaming simple. You can start a live stream with a single click, without needing to copy or paste any information.
-
-## Troubleshooting
-
-If something doesn't seem to be working, you can check the server status:
-
-1. In the WebRTC plugin settings, click the **Server Status** button.
-2. You will see detailed information about the server, including its current status and any errors.
-3. If you need further help, check the **Log Section** on the Server Status page.
-
-![image](https://github.com/user-attachments/assets/e84d6b4c-b547-4117-b71b-907bce5d0a5f)
-
-![chrome-capture-2025-0-14](https://github.com/user-attachments/assets/08985363-cded-4728-a6a9-a9ebc1be4e42)
-
-#### Forcing Stop, Update, and Restart of the WebRTC Server
-
-If the WebRTC server is not functioning as expected or you need to update it manually, follow these steps:
-
-1. **Run the maintenance tool with one copy and paste:**
+1. Open **Admin Panel → Plugins** and enable **Live**, **Scheduler** and **WebRTC**.
+2. **Advanced (server access needed):** if the Scheduler cron is not installed yet, open a terminal on the server (SSH) and paste:
 
    ```bash
-   cd /var/www/html/AVideo/plugin/WebRTC/tools && php forceAll.php
+   ( sudo crontab -u www-data -l 2>/dev/null | grep -v 'plugin/Scheduler/run.php'; echo "* * * * * php /var/www/html/AVideo/plugin/Scheduler/run.php" ) | sudo crontab -u www-data -
    ```
 
-   This tool stops, updates, and restarts the WebRTC server.
+3. Wait about one minute. The Scheduler starts WebRTC2RTMP.
+4. In the plugin list, click **Server Status** on the WebRTC row to check it.
 
-2. **Expected Output**:
-   The script performs the following actions:
-   - Searches for the WebRTC server's port (default: 3000 or configured port).
-   - Stops the server if it's already running.
-   - Checks and applies updates to ensure the latest version is running.
-   - Restarts the server.
+## Settings
 
-   Example output:
-   ```plaintext
-   Starting WebRTC Server
-   Searching for port: 3000
-   No Need to kill, port NOT found
-   WebRTC::checkAndUpdate: You are already running the latest version.
-   Starting WebRTC Server
-   [15-Jan-2025 12:54:46 Africa/Abidjan] Socket error: Connection refused
-   [15-Jan-2025 12:54:46 Africa/Abidjan] Port 3000 is not open, start the server
-   execAsync Linux: nohup sh -c "/var/www/html/AVideo/plugin/WebRTC/WebRTC2RTMP --port=3000 > /var/www/html/AVideo/videos/WebRTC2RTMP.log  & echo \$!" > /dev/null 2>&1 &
-   Command output: []
-   Return value: 0
-   ```
+In **Admin Panel → Plugins**, **WebRTC** row, **Edit parameters**:
 
-3. **Verify the Server Status**:
-   After running the script, check the WebRTC server status to confirm it's running correctly.
-   - Navigate to the **Server Status** section in the WebRTC plugin settings.
-   - Look for confirmation that the server is active and ready to use.
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `port` | `3000` | Port of the WebRTC2RTMP server. Open it in the firewall. |
+| `autoStartServerIfIsInactive` | on | The Scheduler starts the server again when it is not running. |
+| **Enable Quick Go Live** | on | Shows a one-click **Go Live** button in the top menu. |
+| **Quick Go Live Button Title** | `Go Live` | Text of that button. |
 
-4. **Log File**:
-   If there are issues, consult `/var/www/html/AVideo/videos/WebRTC2RTMP.log` for more details.
+## How to use it
 
-5. **Important Notes**:
-   - Ensure the configured port is not blocked by a firewall.
-   - If the server still doesn't start, verify that the WebRTC plugin is enabled and properly configured.
+Users with live permission (**Can Stream Videos**) can:
 
-### Common Issues
+- click **Go Live** in the top menu, or
+- open the live page (**LIVE** button) and choose the **Webcam** tab. The **Stream Software** tab still shows the OBS settings.
 
-1. **Server Not Starting**:
-   - Ensure the WebRTC plugin is enabled.
-   - Wait at least 1 minute after enabling the plugin.
-2. **Port Issues**:
-   - Verify that the port (default: 3000) is not blocked by a firewall.
+![Webcam broadcast](https://github.com/user-attachments/assets/0a49aaf5-8ebf-4f7b-8105-52b0dbeae9d6)
 
-### Resolving Update Issues with Git Pull
+![Go Live in the menu](https://github.com/user-attachments/assets/6712b1b8-b280-41f6-b9f3-bfe1abce47be)
 
-If you encounter update conflicts or permission errors, follow [the update-failure checklist](How-to-Update-your-AVideo-Platform#if-the-update-fails) and review the WebRTC service account and file ownership before retrying.
+## Free and premium
+
+The **Server Status** page shows the limits of your WebRTC2RTMP server: **Max RTMP Runtime** (minutes per broadcast), **Max Concurrent RTMP** (simultaneous broadcasts) and **Premium Features**. Without premium, broadcasts carry a watermark and have lower limits. The **Upgrade to Premium** button there opens the [WebRTC2RTMP marketplace page](https://streamphp.com/marketplace/WebRTC2RTMP/).
+
+The server uses CPU, memory and bandwidth for every browser broadcast. Test with your expected number of simultaneous broadcasters.
+
+## Check the server
+
+Click **Server Status** on the WebRTC row in the plugin list. It shows the port, domain, version, last activity, whether the port is open inside and outside the server, whether the server file is executable, and the server log.
+
+![Server Status button](https://github.com/user-attachments/assets/e84d6b4c-b547-4117-b71b-907bce5d0a5f)
+
+![Server Status page](https://github.com/user-attachments/assets/08985363-cded-4728-a6a9-a9ebc1be4e42)
+
+### Stop, update and restart the server by hand
+
+**Advanced (server access needed).** This stops the server, installs the WebRTC2RTMP version shipped with your AVideo files, and starts it again, as the same user as the Scheduler cron:
+
+```bash
+sudo -u www-data php /var/www/html/AVideo/plugin/WebRTC/tools/forceAll.php
+```
+
+The server log is `/var/www/html/AVideo/videos/WebRTC2RTMP.log`.
+
+## Problems
+
+| Problem | What to check |
+| --- | --- |
+| Server Status shows the server inactive | The Scheduler plugin is enabled and its cron runs; wait one minute; run the command above and read the log. |
+| Port open only inside the server | Open port 3000 (TCP) in the server firewall and in the hosting provider firewall. |
+| "File is not executable" | The plugin copies `plugin/WebRTC/assets/WebRTC2RTMP` to `plugin/WebRTC/WebRTC2RTMP` and makes it executable, so the `plugin` folder must belong to `www-data` (the [Ubuntu install guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) sets this). Then run the command above. |
+| The camera does not open | Use HTTPS and allow the camera in the browser. |
+| **Go Live** is missing | The user needs **Can Stream Videos**; **Enable Quick Go Live** must be on. |
+| The update failed | Follow [If the update fails](How-to-Update-your-AVideo-Platform#if-the-update-fails). |

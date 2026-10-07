@@ -1,39 +1,45 @@
-### Debugging Tools for Major Browsers: A Simplified Guide for Beginners
+# Using Your Browser Console to Diagnose JavaScript Errors
 
-If you're trying to find and fix issues in your web application, the browser's debugging tools (also known as developer tools) are incredibly useful. They help you spot problems in your JavaScript code and resolve them effectively. If you're unfamiliar with these tools, don't worry—this guide will walk you through the basics in each major browser.
+When a button, menu, or player on your AVideo site does nothing, the browser usually records the reason in its **Console**. This page shows how to open it and what to copy when asking for help.
 
-#### Why Should You Check the Console?
-The "Console" tab in the developer tools displays errors or warnings related to your JavaScript code. This is where you'll find valuable information when something breaks or behaves unexpectedly on your website. If you want to make sure your website works smoothly, checking the console for errors is a great starting point.
+## Open the console
 
-#### Accessing Debugging Tools
+The quickest way in most browsers on Windows and Linux is to press `F12` (or `Ctrl+Shift+J` in Chrome and Edge, `Ctrl+Shift+K` in Firefox), then select the **Console** tab.
 
-Here’s how to access debugging tools in different browsers:
+### Google Chrome
+1. Click the **three dots** menu in the top-right corner.
+2. Go to **More tools** > **Developer tools**.
+3. Click the **Console** tab.
 
-#### Google Chrome
-1. Open **Google Chrome**.
-2. Click on the **three dots** menu in the top-right corner.
-3. Go to **More tools** > **Developer tools**.
-4. In the opened Developer Tools panel, click on the **Console** tab.
+### Mozilla Firefox
+1. Click the **three horizontal lines** menu in the top-right corner.
+2. Go to **More tools** > **Web Developer Tools**.
+3. Click the **Console** tab.
 
-#### Mozilla Firefox
-1. Open **Mozilla Firefox**.
-2. Click on the **three horizontal lines** in the top-right corner.
-3. Select **Web Developer** > **Web Console**.
+### Microsoft Edge
+1. Click the **three dots** in the top-right corner.
+2. Go to **More tools** > **Developer tools**.
+3. Click the **Console** tab.
 
-#### Microsoft Edge
-1. Open **Microsoft Edge**.
-2. Click on the **three dots** in the top-right corner.
-3. Select **Developer Tools**.
-4. Navigate to the **Console** tab.
+### Opera
+1. Open the Opera menu.
+2. Go to **Developer** > **Developer tools**.
+3. Click the **Console** tab.
 
-#### Opera
-1. Open **Opera**.
-2. Click the **Opera logo** in the top-left corner.
-3. Hover over **Developer**, then click **Developer tools**.
-4. Select the **Console** tab.
+### Safari (Mac)
+1. Go to **Safari** > **Settings** (called **Preferences** in older versions) > **Advanced**.
+2. Turn on the option to show the **Develop** menu (or features for web developers).
+3. Click **Develop** > **Show JavaScript Console** (`Cmd+Option+C`).
 
-#### Safari (for Mac users)
-1. Open **Safari**.
-2. Go to **Safari** > **Preferences** > **Advanced**.
-3. Check the box for "Show Develop menu in the menu bar".
-4. Now, click **Develop** > **Show JavaScript Console**.
+## Find the error
+
+1. With the console open, reload the page.
+2. Repeat the action that fails (for example, click the button).
+3. Look for lines in **red**. The first red line after your action is usually the real cause; later errors are often a consequence of it.
+4. Copy that line (right-click > copy, or select the text) and note the page address and the time.
+
+If the console shows no error, the problem may be a request that the server answered with an error. See [Check the AJAX Response](Check-Ajax-answer).
+
+## Before sharing
+
+Console lines can contain your site address, user name, or tokens. Remove passwords, keys, and personal data before posting them. For server-side errors, see [How to Find Errors](How-to-find-errors-on-AVideo-Platform).

@@ -65,7 +65,7 @@ For example, the old guide suggested at least **50 GB free for one 5 GB 4K MP4 j
 
 ## Software baseline
 
-- A currently supported Ubuntu LTS release is recommended for a new installation.
+- Ubuntu Server 24.04 LTS or 26.04 LTS is recommended for a new installation.
 - PHP 8.1 or later is required by the current AVideo codebase.
 - A supported MySQL-compatible database and the PHP MySQL extension are required.
 - Apache with URL rewriting is the standard documented web-server setup.
@@ -129,7 +129,7 @@ AVideo CDN can serve repeated media requests away from the origin. CDN Storage a
 
 ## Live-stream capacity
 
-AVideo supports unlimited simultaneous live streams and unlimited viewers at the software level. This is a strong advantage: you can keep expanding without a fixed per-stream platform limit. The real capacity comes from input bitrate, transcoding, CPU speed, disk speed, and outbound bandwidth.
+AVideo has no fixed limit on the number of live streams or viewers. The real capacity comes from input bitrate, transcoding, CPU speed, disk speed, and outbound bandwidth.
 
 For a large live event, combine the [Live plugin](Live-Plugin) with [AVideo CDN](CDN-Plugin). Test the intended quality and audience before the event, then keep extra capacity for a sudden surge.
 

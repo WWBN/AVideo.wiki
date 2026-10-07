@@ -1,28 +1,33 @@
 # UserConnections plugin
 
-UserConnections lets users send, accept, reject, and remove connection requests. Connected users can use compatible chat, notification, and calling features when their required plugins are enabled.
+UserConnections lets users add each other as friends. It is free and included in AVideo. It has no settings.
 
-## User workflow in the UI
+Turn it on in **Admin Panel → Plugins**. If the row shows a red **Install tables** button, click it.
 
-1. Open another user's profile.
-2. Select **Send Friend Request/Connect**.
-3. The recipient opens the connection notification or connection list.
-4. The recipient accepts or rejects the request.
-5. Either user can later remove the connection from their profile/connections area.
+## How users connect
 
-## Related features
+1. Sign in and open the other user's channel page.
+2. Click **Send Friend Request**. The button changes to **Friend Request Sent, Awaiting Approval**, and the other user gets the notification "New Friend Request Received".
+3. The other user opens the sender's channel and clicks **Friend Request Pending Your Approval** to accept. Both now see **Friend Added**, and the sender gets the notification "Friend Request Accepted".
+4. To remove a friend or cancel a request, click **Friend Added** (or **Friend Request Sent, Awaiting Approval**) and confirm.
 
-| Feature | Required plugin/service |
+Each user's friends are listed in **My Account** → tab **My Friends**, and in the **Friends** button shown on every page for signed-in users.
+
+## With other plugins
+
+| Feature | Needs |
 | --- | --- |
-| Connection requests and list | UserConnections |
-| Direct chat between supported users | [Chat2](Chat2-Plugin) |
-| Real-time connection notifications | [YPTSocket](YPTSocket-Plugin) |
-| Audio/video call workflow | [Meet](Meet-Plugin) plus YPTSocket call support |
+| Chat button next to each friend | [Chat2](Chat2-Plugin) (paid add-on) |
+| Notifications of requests | [UserNotifications](UserNotifications-Plugin) (on by default) |
+| Online status of friends | [YPTSocket](YPTSocket-Plugin) |
 
-## Common questions
+## Administrators
 
-**Why is the Connect button missing?** Confirm UserConnections is enabled, both accounts are eligible, and the active theme/profile page exposes the control.
+**Admin Panel → Plugins** → **UserConnections** row → **Edit** shows all connections and lets you delete one.
 
-**Why can connected users not chat or call?** A connection does not enable those features by itself. Check Chat2, Meet, YPTSocket, HTTPS, permissions, and the socket connection.
+## Problems
 
-**Can an administrator see or remove connections?** Use the management controls available in the installed version and follow the site's privacy policy before inspecting user relationships.
+| Problem | What to check |
+| --- | --- |
+| No **Send Friend Request** button | The plugin is on, you are signed in, and you are on someone else's channel (not your own). |
+| No chat button next to friends | Turn on [Chat2](Chat2-Plugin). |

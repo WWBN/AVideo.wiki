@@ -1,46 +1,29 @@
-# Need Help Setting Up AVideo Platform or Your Server?
+# How to stream to AVideo with OBS
 
-If you require assistance with setting up the AVideo Platform app or configuring your server, feel free to reach out for support: [AVideo Marketplace](https://streamphp.com/marketplace/).
+The full guide, including webcam and phone broadcasting, is [How to start a live stream](How-to-make-a-live-stream). This page shows only the OBS steps with screenshots.
 
----
+1. Sign in to your AVideo site and click the **LIVE** button in the top menu.
 
-## How to Stream Directly from Your Computer Using OBS
+   ![Live button](https://www.streamphp.com/docs/wiki/howStream/liveButton.png)
 
-OBS Studio (Open Broadcaster Software) is a free, open-source tool for video recording and live streaming. Follow these steps to set up your live stream using OBS:
+2. In **RTMP Settings**, copy the **Server URL** and the **Stream name/key**. Treat the key like a password.
 
-### Step 1: Login and Access the Live Feature
+   ![Server URL and key](https://www.streamphp.com/docs/wiki/howStream/serverKey.png)
 
-- Log in to your AVideo platform account and click the **Live** button.
+3. In OBS Studio open **Settings → Stream**.
 
-![Live Button](https://www.streamphp.com/docs/wiki/howStream/liveButton.png)
+   ![OBS settings button](https://www.streamphp.com/docs/wiki/howStream/obsConfigButton.png)
 
-### Step 2: Retrieve the Server URL and Stream Key
+4. Choose **Service: Custom**, paste the Server URL into **Server** and the Stream name/key into **Stream Key**.
 
-- Locate your **Server URL** and **Stream Key**. These are required to connect OBS to your AVideo platform.
+   ![OBS stream settings](https://www.streamphp.com/docs/wiki/howStream/obsStream.png)
 
-![Server Key](https://www.streamphp.com/docs/wiki/howStream/serverKey.png)
+5. Click **Start Streaming**.
 
-### Step 3: Open OBS and Access the Stream Settings
+   ![OBS start streaming](https://www.streamphp.com/docs/wiki/howStream/obsStartStream.png)
 
-- Open OBS Studio.  
-- Go to **Settings** > **Stream**.
+6. Optional: on the live page, turn on **Make Stream Publicly Listed** and click **Save Stream Settings** so the live appears in the site lists.
 
-![OBS Config Button](https://www.streamphp.com/docs/wiki/howStream/obsConfigButton.png)
+   ![Publicly listed option](https://www.streamphp.com/docs/wiki/howStream/listTransmition.png)
 
-### Step 4: Enter the Server URL and Stream Key
-
-- Paste the **Server URL** and **Stream Key** into the OBS configuration fields. Ensure the information is accurate to avoid connection issues.
-
-![OBS Stream](https://www.streamphp.com/docs/wiki/howStream/obsStream.png)
-
-### Step 5: Start the Transmission
-
-- Click on **Start Streaming** in OBS to begin your live broadcast.
-
-![OBS Start Stream](https://www.streamphp.com/docs/wiki/howStream/obsStartStream.png)
-
-### Step 6: Make Your Stream Public (Optional)
-
-- If you want your stream to be public and appear in the platform’s main menu, check the **Listed Transmission** option. This allows viewers to easily find your live stream.
-
-![Listed Transmition](https://www.streamphp.com/docs/wiki/howStream/listTransmition.png)
+If the live does not appear, see [A live stream does not play](What-to-do-if-your-live-does-not-play). For help setting up your server, see the [AVideo marketplace](https://streamphp.com/marketplace/).

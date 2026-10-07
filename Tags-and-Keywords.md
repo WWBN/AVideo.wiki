@@ -1,41 +1,37 @@
-# What is it?
+# Tags and keywords
 
-Metadata is data (information) about data.
+Search engines read hidden information ("meta tags") in the header of each page, such as a description and keywords. This page explains where to set them in AVideo, and how this differs from video tags.
 
-The <meta> tag provides metadata about the HTML document. Metadata will not be displayed on the page but will be machine parsable.
+## Site keywords
 
-Meta elements are typically used to specify page description, keywords, author of the document, last modified, and other metadata.
+AVideo adds a `<meta name="keywords">` tag to every page. Its words come from the `keywords` option of the [CustomizeAdvanced plugin](CustomizeAdvanced-Plugin) (default: "AVideo, videos, live, movies").
 
-The metadata can be used by browsers (how to display content or reload the page), search engines (keywords), or other web services.
+1. Go to **Admin Panel → Plugins**, find **CustomizeAdvanced** and click **Edit parameters**.
+2. Change `keywords` to words that describe your site, separated by commas.
+3. Save.
 
-HTML5 introduced a method to let web designers take control over the viewport (the user's visible area of a web page), through the <meta> tag (See "Setting The Viewport" example below).
+## Page description
 
-# How to change 
+- On a video page, the description meta tag is made from the video's own description and category. Write good descriptions for your videos.
+- On other pages, it uses the site description set with the [Customize plugin](Customize-Plugin) (paid add-on): **Customize Site** button on the plugin row, **Metadata** tab, **Description**. The same tab also has the **About** page text and the **Footer**.
 
-## Customize plugin
+## Video tags
 
-There is the Customize plugin, where you can change the **About** Page, the **Footer**, and The **Description** Metatag
+Tags are keywords you attach to each video, shown on the video page, with a page per tag. They come from the free [VideoTags plugin](VideoTags-Plugin).
 
-## The Videos Tags Plugin
+## Other meta tags
 
-A tag is a keyword that you are adding to your video. These keywords describe and highlight the content that is in your video. Check this to use our tags: https://github.com/WWBN/AVideo/wiki/VideoTags-Plugin
+To add any other tag to the header of every page:
 
-## Extra metatags
+1. Open **Site Configurations** and the **Script Code** tab.
+2. Paste the tags in **Head Code** and save.
 
-Also you can add custom tags on the Configuration menu.
+More details: [Add a custom CSS or JavaScript](Site-Design-and-Templates#add-a-custom-css-or-javascript).
 
-To add your tags go to Left Top Menu-> **Site Configurations** -> **Script Code** (Tab) -> **Head Code** 
+Example: name the author of the site.
 
-more details [here](https://github.com/WWBN/AVideo/wiki/Site-Design-and-Templates#add-a-custom-css-or-javascript)
+```html
+<meta name="author" content="Your Name">
+```
 
-You can add your head codes to that space. below you can find some usable tags that you may want to use.
-
-### Examples
-
-#### Example 1 - Define keywords for search engines:
-
-`<meta name="keywords" content="YouTube, Videos, Vimeo">`
-
-#### Example 2 - Define the author of a page:
-
-`<meta name="author" content="Daniel Neto">`
+Do not add another `keywords` tag here: AVideo already prints one, so use the CustomizeAdvanced option instead.

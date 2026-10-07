@@ -1,13 +1,14 @@
-# YPTSocket plugin documentation
+# YPTSocket plugin
 
-YPTSocket is the real-time WebSocket component documented in [Socket plugin](Socket-Plugin).
+YPTSocket is the real-time WebSocket plugin of AVideo (chat, "watching now" counters, instant notifications, calls). It is free and included in AVideo.
 
-Production use requires a managed long-running process, valid `wss://` certificate, correct firewall/proxy configuration and monitoring. Do not use obsolete `nohup` or reboot-cron recipes.
+Setup, start at boot, firewall port (2053) and troubleshooting are on one page: [Socket plugin](Socket-Plugin).
 
 ## Related real-time plugins
 
 | Plugin | Added value |
 | --- | --- |
-| [Chat2](Chat2-Plugin) | Adds real-time viewer and creator conversations |
-| [Meet](Meet-Plugin) | Adds browser-based meetings and calls |
-| [User Notifications](UserNotifications-Plugin) | Shows supported alerts inside AVideo |
+| [Chat2](Chat2-Plugin) | Real-time chat for viewers and creators |
+| [LiveUsers](LiveUsers-Plugin) | Shows how many people are watching now |
+| [Meet](Meet-Plugin) | Browser meetings and calls |
+| [User Notifications](UserNotifications-Plugin) | Shows alerts inside AVideo |

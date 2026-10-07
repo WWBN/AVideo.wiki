@@ -1,65 +1,91 @@
-To restrict video access to logged users on AVideo, follow these streamlined steps:
+# Making content available only for signed-in users
 
-1. **[Create User Groups](https://github.com/WWBN/AVideo/wiki/Making-Content-Available-Only-for-Logged-Users-in-AVideo#step-1-understanding-user-groups)**: Define access by creating user groups.
-2. **[Add Content to Groups](https://github.com/WWBN/AVideo/wiki/Making-Content-Available-Only-for-Logged-Users-in-AVideo#creating-and-adding-content-to-user-groups)**: Assign videos/live streams to these groups for controlled access.
-3. **[Automate Associations](https://github.com/WWBN/AVideo/wiki/Making-Content-Available-Only-for-Logged-Users-in-AVideo#step-2-automating-video-association-with-user-groups)**:
-   - Use **PredefinedCategory Plugin** for automatic video grouping.
-   - Use **CustomizeUser plugin** for auto-adding new users to groups.
-4. **[Bulk Updates](https://github.com/WWBN/AVideo/wiki/Making-Content-Available-Only-for-Logged-Users-in-AVideo#step-4-bulk-operations-for-existing-content-and-users)** (if needed):
-   - Run `addAllUsersIntoUserGroup.php` for [existing users](https://github.com/WWBN/AVideo/wiki/Making-Content-Available-Only-for-Logged-Users-in-AVideo#for-existing-users).
-   - Run `addAllVideosIntoUserGroup.php` for [existing videos](https://github.com/WWBN/AVideo/wiki/Making-Content-Available-Only-for-Logged-Users-in-AVideo#for-existing-videos).
+There are two ways. Use the second one when the videos must really be protected.
+
+| Way | Result |
+| --- | --- |
+| **A. Hide the site from visitors** (`userMustBeLoggedIn`) | Visitors who are not signed in see a sign-in form instead of the home page, channel, trending and video pages. Quick, but not real protection (see below). |
+| **B. User groups** (steps 1–4) | Each video can be watched only by signed-in members of its groups. |
+
+Summary of way B:
+
+1. [Create a user group](#step-1-understanding-user-groups) and [link videos and live streams to it](#creating-and-adding-content-to-user-groups).
+2. [Link new videos automatically](#step-2-automating-video-association-with-user-groups) with the PredefinedCategory plugin.
+3. [Add new users automatically](#step-3-adding-users-to-user-groups) with the CustomizeUser plugin.
+4. [Update existing users and videos](#step-4-bulk-operations-for-existing-content-and-users) with two server commands.
+
+## Quick option: hide the site from visitors
+
+Turn on `userMustBeLoggedIn` in **Admin Panel → Settings → Social Login Settings** (or **Admin Panel → Plugins** → **CustomizeUser** → **Edit parameters**). The optional `userMustBeLoggedInCloseButtonURL` adds a button on the sign-in form that leads to the address you choose.
+
+Limits of this option:
+
+- Embedded players on other sites still play.
+- Search engine crawlers can still see the pages, so the site can still appear in search results.
+- Video titles and thumbnails can still appear in feeds, the sitemap and apps.
+
+To protect the videos themselves, use user groups.
 
 ## Step 1: Understanding User Groups
 
-User groups in AVideo control access to videos and live streams. To make content available only to logged users or specific groups of users, you first need to create and manage these groups.
+User groups decide who can watch videos and live streams. A video linked to a group can be watched only by signed-in members of that group (and administrators).
 
 ### Creating and Adding Content to User Groups
 
-1. **Create a User Group**: Begin by creating a user group. This group will be the basis for restricting access to your content. For detailed instructions, visit the [Create non-public videos and deal with user groups](https://github.com/WWBN/AVideo/wiki/Create-non-public-videos-and-deal-with-user-groups) guide on the AVideo wiki.
-   
-2. **Add Videos or Live Streams to User Groups**: Once you have a user group, you can add individual videos or live streams to it. This step ensures that only members of the group can access the content.
+1. **Create a group**, for example **Registered Viewers**: **Users Groups** in the left menu → **New User Groups**. Details: [Private videos with user groups](Create-non-public-videos-and-deal-with-user-groups).
+2. **Link videos**: edit the video, turn off **Public Media** and turn on the group under **Groups that can see this video**.
+3. **Link live streams**: on the live stream settings, use **Groups That Can See This Stream** ("Uncheck all to make it public").
 
-![chrome-capture-2024-1-1](https://github.com/WWBN/AVideo/assets/18009293/67e24ad0-b913-4b5c-8c30-854bce571967)
+![Linking content to a user group](https://github.com/WWBN/AVideo/assets/18009293/67e24ad0-b913-4b5c-8c30-854bce571967)
 
 ## Step 2: Automating Video Association with User Groups
 
-To streamline the process of associating new videos with a specific user group, you can use the **PredefinedCategory Plugin**.
-
-- **PredefinedCategory Plugin**: This plugin allows you to automatically add all new videos to a predetermined user group. For setup instructions, refer to the [PredefinedCategory Plugin documentation](https://github.com/WWBN/AVideo/wiki/PredefinedCategory-Plugin#usergroup-predefinition).
+The [PredefinedCategory](PredefinedCategory-Plugin#usergroup-predefinition) plugin can link every new video to a user group automatically.
 
 ## Step 3: Adding Users to User Groups
 
-To view videos restricted to a user group, a user must be a member of that group.
+- **By hand:** **Users** → edit the user → **User Groups**.
+- **Automatically for new users:** **Admin Panel → Plugins** → **CustomizeUser** → **Edit parameters** → set `userDefaultUserGroup` to the group. This also applies to users created by social login. After setting it, create a test account and check that it got the group.
 
-- **Manually Adding Users**: You can manually add users to a user group through the AVideo platform's user management area.
-- **Automatically Adding New Users**: If you wish to automatically add new sign-ups to a specific user group, adjust the settings in the **CustomizeUser plugin**. This ensures that all new users immediately gain access to the group-restricted content.
-
-![image](https://github.com/WWBN/AVideo/assets/18009293/94c17b65-70fd-4075-9a39-c3e922f64df0)
+![Default user group in CustomizeUser](https://github.com/WWBN/AVideo/assets/18009293/94c17b65-70fd-4075-9a39-c3e922f64df0)
 
 ## Step 4: Bulk Operations for Existing Content and Users
 
-If your AVideo platform hosts a substantial library of content or serves a large user base, and you need to streamline the process of assigning existing videos and users to specific user groups, AVideo offers powerful command-line tools designed for these bulk operations. These commands are intended for one-time use to update your current setup efficiently:
+Steps 2 and 3 only affect **new** videos and users. For the ones you already have, use these command-line tools once.
+
+**Advanced (server access needed).** Back up the database first ([How to make a backup](How-to-make-a-backup)). Open a terminal on the server (SSH). The scripts must be started from the `install` folder.
 
 ### Bulk Updating Existing Users and Videos
 
 #### For Existing Users
-- **Command**: `php /var/www/html/AVideo/install/addAllUsersIntoUserGroup.php`
-- **Purpose**: This command adds all existing users on your platform to a designated user group. When you execute this command, you'll be prompted to choose the user group to which all users will be added. It's a one-time operation, ideal for initial setup or major group reassignments.
+
+```bash
+cd /var/www/html/AVideo/install
+sudo -u www-data php addAllUsersIntoUserGroup.php
+```
+
+The script lists your groups as `[number] name`. Type the number of the group and press Enter. Every user is added to that group; their other groups are kept.
 
 #### For Existing Videos
-- **Command**: `php /var/www/html/AVideo/install/addAllVideosIntoUserGroup.php`
-- **Purpose**: Similar to the command for users, this one adds all existing videos to a specific user group. Upon execution, you're asked to select the target user group for the videos. This one-time operation helps in quickly aligning your video content access policies with user group restrictions.
+
+```bash
+cd /var/www/html/AVideo/install
+sudo -u www-data php addAllVideosIntoUserGroup.php
+```
+
+1. The script first asks "Do you want to remove instead of add the video into the usergroup? (yes/no)". Type `no` to add.
+2. It lists your groups as `[number] name`. Type the number of the group and press Enter.
+
+Every video is linked to that group. Running it again with `yes` removes that group from every video.
 
 ### Managing New Users and Videos
 
-For the ongoing management of new users and videos, leveraging AVideo plugins automates the process and ensures consistent access control without the need for manual updates:
+After the bulk update, keep `userDefaultUserGroup` (step 3) and PredefinedCategory (step 2) set, so new users and videos join the group automatically.
 
-#### CustomizeUser Plugin for New Users
-- **Usage**: Automatically adds new signed-up users to a predetermined user group. This ensures that all new users gain immediate access to group-restricted content based on your access control policies.
+## Problems
 
-#### PredefinedCategory Plugin for New Videos
-- **Usage**: Automatically assigns all new videos to a specific user group. This plugin streamlines content categorization and access control, making new videos immediately available to the right audience without manual intervention.
-
-## Conclusion
-
-By following these steps, you can effectively manage who has access to your content on the AVideo platform, ensuring that videos and live streams are available only to specific users or groups. This approach enhances the privacy and exclusivity of your content, making it accessible only to your intended audience.
+| Problem | What to check |
+| --- | --- |
+| A user who should have access cannot watch | The user is in the group, and has signed out and in again (access can take up to 10 minutes to change). See the diagnostic command in [Video privacy](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup). |
+| Visitors can still watch | The video is still **Public Media** or not linked to the group, or you are testing as an administrator. |
+| "This user group does not exists" from the script | You typed a number that is not in the list. |

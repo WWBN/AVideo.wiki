@@ -1,238 +1,138 @@
-# Uploading Files to AVideo (AVideo) for Third-Party Apps
+# Upload videos from third-party applications
 
-This tutorial provides step-by-step instructions for third-party applications to upload files to AVideo, ensuring secure authentication and detailed video metadata submission.
+A mobile app, a script or another system can send a file to AVideo with one HTTP `POST` request to:
+
+```
+https://your-domain.com/plugin/MobileManager/upload.php
+```
+
+Replace `your-domain.com` with your site address. Video and audio files are sent to your Encoder for conversion; images are published right away. A sample project is available at [WWBN/Upload-Sample](https://github.com/WWBN/Upload-Sample).
+
+The [AVideo API](AVideo-Platform-API) has no file-upload method. Use it after the upload if you need to change the video details (method `video_save`).
 
 ---
 
-## Obtaining the Password Hash
+## Before you start
 
-To interact with AVideo's API, you'll need to use an encrypted password. This is how you can obtain it:
-
-### 1. **Locate the Encryption Script**:
-
-Each AVideo installation comes with a script to encode passwords. It can vary, especially if the installation uses a salt for enhanced security. Typically, you would access it like so:
-
-```
-https://yourSite/objects/encryptPass.json.php?pass=YOUR_PASSWORD
-```
-
-Replace `yourSite` with your AVideo installation URL and `YOUR_PASSWORD` with the actual password you wish to encrypt.
-
-### 2. **Encrypt Your Password**:
-
-Navigate to the URL from step 1. This will return your encrypted password in JSON format. For example, using a browser or a tool like `curl`:
-
-```bash
-curl https://yourSite/objects/encryptPass.json.php?pass=123
-```
-
-This request returns an encrypted password that looks like this:
-
-```json
-{"encryptedPassword":"ENCRYPTED_PASSWORD_HERE"}
-```
+- The account must be allowed to upload. See [Who can upload?](About-Video-Upload#who-can-upload).
+- An Encoder must be set in **Site Configurations → Advanced Configuration → Encoder URL**, and your site and the Encoder must be able to reach each other: the Encoder downloads the file from your site to convert it. See [Private Encoder](Private-Encoder).
+- Use **HTTPS**. The account password is sent with the request.
+- The whole file is sent in one request, so your site's upload limits must be larger than your biggest file. See [Server limits](#important-notes-on-server-configuration).
 
 ---
 
 ## Uploading the File
 
-To upload files, use the Mobile Plugin Upload File endpoint. Here’s how:
+Send a `multipart/form-data` `POST` with these fields:
 
----
+| Field | Required | What to send |
+| --- | --- | --- |
+| `user` | Yes | The user name of an account that can upload |
+| `pass` | Yes | That account's password |
+| `upl` | Yes | The file |
+| `title` | No | The title (default: the file name) |
+| `description` | No | The description |
+| `categories_id` | No | The category ID (the API method `categories` lists them) |
+| `can_share` | No | `1` to allow sharing |
+| `video_password` | No | Viewers must type this password to watch |
+| `base64PNG` | No | A poster image as base64 PNG data |
+| `encodedPass` | No | `1` only if `pass` contains the encrypted password instead of the real one |
 
-### 1. **Construct the Upload URL**:
+Send `user` and `pass` as form fields, not in the URL: URLs are saved in server logs.
 
-Your URL will include your username and the encrypted password obtained previously:
+**Accepted file types:** mp4, avi, mov, mkv, flv, mp3, wav, m4v, webm, wmv, mpg, mpeg, f4v, m4a, m2p, rm, vob (sent to the Encoder) and jpg, jpeg, gif, png, webp (published as images). MP3 and WAV become audio items.
 
-```
-yourSite/plugin/MobileManager/upload.php?user=USERNAME&pass=ENCRYPTED_PASSWORD
-```
-
-Replace `yourSite` with your AVideo site URL, `USERNAME` with your actual username, and `ENCRYPTED_PASSWORD` with the encrypted password you received.
-
----
-
-### 2. **Submit the File Using `curl`**:
-
-Here’s an example of a `curl` command to upload the file:
+### Using `curl`
 
 ```bash
 curl -X POST \
+  --form-string "user=USERNAME" \
+  --form-string "pass=PASSWORD" \
   -F "upl=@/path/to/your/video.mp4" \
-  -F "title=Your Video Title" \
-  -F "description=A brief description of the video" \
-  -F "categories_id=1" \
-  -F "can_share=1" \
-  -F "video_password=YourVideoPassword" \
-  "https://yourSite/plugin/MobileManager/upload.php?user=USERNAME&pass=ENCRYPTED_PASSWORD"
+  --form-string "title=Your Video Title" \
+  --form-string "description=A short description of the video" \
+  --form-string "categories_id=1" \
+  "https://your-domain.com/plugin/MobileManager/upload.php"
 ```
 
-#### Explanation of the Parameters:
+Replace `USERNAME`, `PASSWORD`, the file path, the title, the description, the category ID and `your-domain.com` with your own values. `--form-string` sends the text exactly as written (safe for passwords with special characters); `-F "upl=@..."` attaches the file.
 
-- **`-X POST`**: Specifies that the request is a POST request.
-- **`-F`**: Sends form data.
-  - `upl=@/path/to/your/video.mp4`: Replace `/path/to/your/video.mp4` with the full path to your video file.
-  - `title=Your Video Title`: Replace `Your Video Title` with the desired title of the video.
-  - `description=A brief description of the video`: Replace `A brief description of the video` with your video description.
-  - `categories_id=1`: Replace `1` with the category ID for the video.
-  - `can_share=1`: Set to `1` if the video can be shared; otherwise, omit this field or set it to `0`.
-  - `video_password=YourVideoPassword`: If the video requires a password, include it here; otherwise, omit this field.
-
----
-
-### 3. **Submit the File Using an HTML Form**:
-
-You can also use an HTML form to submit files and metadata. Below is a sample form:
-
-```html
-<form enctype="multipart/form-data" method="post" action="https://yourSite/plugin/MobileManager/upload.php?user=USERNAME&pass=ENCRYPTED_PASSWORD">
-    <input name="title" type="text" placeholder="Video Title" /><br>
-    <input name="description" type="text" placeholder="Video Description" /><br>
-    <input name="categories_id" type="text" placeholder="Category ID" /><br>
-    <input name="can_share" type="checkbox" value="1" /> Can Share<br>
-    <input name="video_password" type="password" placeholder="Video Password" /><br>
-    <input name="upl" type="file" accept="video/*" /><br>
-    <input type="submit" value="Upload Video" />
-</form>
-```
-
-Replace `https://yourSite` with your AVideo site URL, `USERNAME` with your username, and `ENCRYPTED_PASSWORD` with your encrypted password.
-
----
-
-### 4. **Submit the File Using PHP**:
-
-Below is an example of how to upload a file using PHP:
+### Using PHP
 
 ```php
 <?php
-// Configuration
-$uploadUrl = "https://yourSite/plugin/MobileManager/upload.php";
-$username = "USERNAME";
-$encryptedPassword = "ENCRYPTED_PASSWORD";
+$uploadUrl = "https://your-domain.com/plugin/MobileManager/upload.php";
+$filePath  = "/path/to/your/video.mp4";
 
-// File and Metadata
-$filePath = "/path/to/your/video.mp4"; // Full path to the video file
-title = "Your Video Title";
-description = "A brief description of the video";
-categoriesId = 1; // Category ID
-canShare = 1; // Set to 1 for sharing; 0 otherwise
-videoPassword = "YourVideoPassword";
-
-// Build the full URL with credentials
-$uploadUrl .= "?user=" . urlencode($username) . "&pass=" . urlencode($encryptedPassword);
-
-// Prepare the POST data
 $postData = [
-    'upl' => new CURLFile($filePath, mime_content_type($filePath), basename($filePath)),
-    'title' => $title,
-    'description' => $description,
-    'categories_id' => $categoriesId,
-    'can_share' => $canShare,
-    'video_password' => $videoPassword,
+    'user'          => 'USERNAME',
+    'pass'          => 'PASSWORD',
+    'upl'           => new CURLFile($filePath, mime_content_type($filePath), basename($filePath)),
+    'title'         => 'Your Video Title',
+    'description'   => 'A short description of the video',
+    'categories_id' => 1,
 ];
 
-// Initialize cURL
-$ch = curl_init();
-curl_setopt($ch, CURLOPT_URL, $uploadUrl);
+$ch = curl_init($uploadUrl);
 curl_setopt($ch, CURLOPT_POST, true);
 curl_setopt($ch, CURLOPT_POSTFIELDS, $postData);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-// Execute the request
 $response = curl_exec($ch);
-
-// Check for errors
 if ($response === false) {
     die('Upload failed: ' . curl_error($ch));
 }
-
-// Close cURL
 curl_close($ch);
 
-// Output the response
-echo "Server Response: " . $response;
-?>
+echo $response;
 ```
+
+### The response
+
+The answer is JSON. A successful video upload looks like this:
+
+```json
+{"error":false,"videos_id":123,"msg":"We sent your video to the encoder","posterSent":false}
+```
+
+- `videos_id` is the new video's ID. The video stays in **Encoding** status until the Encoder finishes.
+- For an image the message is `your image was posted`.
+- `posterSent` is `true` when a `base64PNG` poster was saved. The Encoder keeps that poster instead of making its own.
 
 ---
 
-### 5. **Video Metadata Parameters**:
+## Video Metadata Parameters
 
-You can send additional metadata for the video using either GET or POST parameters:
-
-- `title`: The title of the video.
-- `description`: A brief description of the video.
-- `categories_id`: The ID for the video category.
-- `can_share`: Set this to `1` to allow sharing of the video.
-- `video_password`: If you wish to protect the video with a password.
+After the upload you can change the title, description, category, privacy and more with the API method `video_save` and the `videos_id` you received. See [AVideo Platform API](AVideo-Platform-API).
 
 ---
 
 ## Webhooks and Notifications
 
-AVideo supports webhooks through the Notifications Plugin for events like new video uploads. For setup and more details, refer to the [[Notifications Plugin documentation](https://github.com/WWBN/AVideo/wiki/Notifications-Plugin#webhooks)]
+The [Notifications plugin](Notifications-Plugin) (a paid add-on from the [AVideo plugin marketplace](https://streamphp.com/marketplace/)) has the option `notifyVideoUploadWebhook`: AVideo posts the video's data to that URL when a new video is published (after encoding).
 
 ---
 
 ## Important Notes on Server Configuration
 
-### **Check the `LimitRequestBody` Configuration**:
+This section needs server access.
 
-Ensure the `LimitRequestBody` directive in your server configuration allows uploads of large files. This directive sets the maximum size of the request body (in bytes) allowed by the server. If it is set too low, uploads will fail.
+- The upload limit for this method is the smaller of PHP's `upload_max_filesize` and `post_max_size` on your site. Open `https://your-domain.com/status` and look at `max_file_size` to see the current value.
+- Apache 2.4.54 and newer also refuse requests larger than 1 GB unless `LimitRequestBody` is raised.
 
-- **Default Value**: The default value for `LimitRequestBody` is **1 GB** if it is not set or is set to `0`.
-- **Recommended Value for AVideo**: Set this directive to a minimum of **5 GB**. For enhanced performance and larger uploads, consider setting it to **10 GB**, as used in many high-performance servers.
+The commands to raise both limits on Ubuntu 24.04 and 26.04 are in [Raise the limits](About-Video-Upload#raise-the-limits--advanced-server-access-needed).
 
-To update this setting:
+---
 
-1. Locate your Apache configuration file. This is typically `httpd.conf` or included files (e.g., `/etc/apache2/apache2.conf` or `.htaccess`).
-2. Open the file for editing. For example:
+## Problems
 
-```bash
-sudo nano /etc/apache2/apache2.conf
-```
+| Response or symptom | Cause and fix |
+| --- | --- |
+| `You need a user` | `user` or `pass` is missing. |
+| `You can not upload [0]` | Wrong user name or password, the account is inactive or not verified, or too many failed logins (wait 15 minutes). |
+| `You can not upload [123] name` | The account exists but is not allowed to upload. |
+| `File extension error (...)` | The file type is not in the accepted list. |
+| Empty response | The file did not arrive, usually because it is larger than the server limits above. |
+| `Sorry, your storage limit has run out.` | The site's total video-minutes limit is reached. |
+| Upload succeeds but the video stays in **Encoding** | The Encoder URL is wrong, or the Encoder cannot open your site. Check the Encoder's **Sharing Queue**. |
 
-3. Add or update the directive:
-
-```apache
-LimitRequestBody 10737418240  # 10 GB
-```
-
-4. Save and exit the file (`CTRL+O`, then `CTRL+X`).
-
-5. Restart your Apache server to apply the changes:
-
-```bash
-sudo systemctl restart apache2
-```
-
-### **Check PHP Configuration for Uploads**:
-
-Ensure the PHP configuration allows for large file uploads. Update the following parameters in the PHP configuration file (`php.ini`):
-
-1. Open the `php.ini` file for editing:
-
-```bash
-sudo nano /etc/php/7.4/apache2/php.ini
-```
-
-Replace `7.4` with your PHP version if different.
-
-2. Locate and modify the following parameters:
-
-```ini
-upload_max_filesize = 5G
-post_max_size = 5G
-```
-
-3. Save and exit the file (`CTRL+O`, then `CTRL+X`).
-
-4. Restart Apache to apply the changes:
-
-```bash
-sudo systemctl restart apache2
-```
-
-Ensure these settings match the intended maximum upload size for your application.
-
+Older versions of this page asked you to get an encrypted password from `objects/encryptPass.json.php`. That page now only works for a signed-in administrator, and you do not need it: send the normal password over HTTPS.

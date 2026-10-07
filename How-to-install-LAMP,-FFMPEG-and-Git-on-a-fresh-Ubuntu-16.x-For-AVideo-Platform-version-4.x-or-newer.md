@@ -1,5 +1,7 @@
 # Ubuntu 16.x / AVideo 4.x Installation — Archived
 
+> **Outdated page.** This page is kept only for reference and is not maintained. For a new installation, use [Install AVideo on Ubuntu 24.04 or 26.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform).
+
 This guide has been retired. Its operating system, PHP packages, downloader, repositories, permissions, and AVideo names no longer represent a safe new installation.
 
 Use [Install AVideo on Ubuntu 24.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform). For an existing server, create and test a complete backup before planning a fresh-server migration.

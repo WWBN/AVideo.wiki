@@ -1,94 +1,69 @@
 # Encoder error: “We could not find your streamer site”
 
-This message means the Encoder could not complete its request to the main AVideo site, called the **Streamer**. It does not necessarily mean that the Streamer is offline.
+The Encoder shows **We could not find your streamer site!** when it signs in to your AVideo site (the **Streamer**) and gets no valid answer. This happens on the Encoder's **Please sign in** form, also when you open the Encoder from AVideo with **Encode video and audio**.
 
-| Common cause | What it usually looks like |
+To sign in, the Encoder calls `https://your-domain.com/login` from the **Encoder server**. So it does not matter that the site opens on your computer: the Encoder server itself must reach it.
+
+## Other messages on the same form
+
+| Message | Meaning |
 | --- | --- |
-| Wrong Streamer URL | Redirect loop, wrong domain/subfolder, or a request reaching another site |
-| DNS or firewall | Name-resolution error, timeout, or connection refused from the Encoder server |
-| HTTPS certificate | Certificate name, expiry, issuer, or chain error |
-| Proxy/CDN/security rule | `403`, `429`, `502`, or `503` even though the public page opens in a browser |
-| PHP URL access | The application log explicitly says URL wrappers or `allow_url_fopen` are disabled |
-| Credentials/application response | The connection succeeds, but AVideo rejects or cannot understand the Encoder request |
+| **We could not find your streamer site!** | The Encoder got no answer, or not a valid one, from the site. Follow the checks below. |
+| **Your user or password is wrong!** | The site answered, but refused the user or password. |
+| **Too many failed login attempts. Try again later.** | The site blocked sign-ins after many wrong passwords. Wait about 15 minutes. |
+| **This streamer site is not allowed** | The site is not in the Encoder's allowed list. An Encoder administrator can add it in **Configurations → Allowed Streamers Sites**. |
+| **Invalid streamer site URL** | The address is not a complete `http://` or `https://` address. |
 
 ## Check these items in order
 
-### 1. Confirm the Streamer address
+### 1. Use the exact site address
 
-Open the Streamer address configured in the Encoder and check that it is the exact public base URL of AVideo, including the subfolder when one is used. For example:
+In the **Streamer Site** field, use the exact address of your AVideo site, with the subfolder if there is one, and no redirect. For example:
 
 ```text
 https://video.example.com/
 https://example.com/AVideo/
 ```
 
-Avoid redirects between HTTP and HTTPS or between different domain names. The Encoder server must be able to resolve and reach this address; success from your own computer is not enough.
+Avoid an address that redirects from `http` to `https`, from `www` to no `www`, or to another subfolder. When you open the Encoder from AVideo, the address comes from your site's `videos/configuration.php` (`$global['webSiteRootURL']`); to change it, see [Change the URL of your installation](Change-the-URL-of-your-installation).
 
 ### 2. Test from the Encoder server
 
-Run these checks on the server or container that hosts the Encoder. Replace the example URL with the exact Streamer base URL:
+**Advanced (server access needed).** Open a terminal on the Encoder server (SSH; in Docker, inside the Encoder container) and paste, replacing the address with your site:
 
 ```bash
-curl -IL --max-time 20 "https://video.example.com/"
-php -i | grep -i '^allow_url_fopen'
-tail -n 120 /var/www/html/AVideo-Encoder/videos/avideo.log
+curl -s --max-time 20 "https://video.example.com/login"
 ```
 
-If the Streamer is on the same server, also check its log:
-
-```bash
-tail -n 120 /var/www/html/AVideo/videos/avideo.log
-```
-
-A response proves that DNS and the basic HTTPS connection work. A timeout suggests routing or firewall trouble; a name-resolution error points to DNS; a certificate error points to HTTPS configuration. A `403` or `503` may come from a firewall, proxy, maintenance mode or security service.
-
-| Diagnostic result | Next action |
+| Result | What to do |
 | --- | --- |
-| `200`, `301`, or `302` and the final URL is correct | Basic web access works; inspect the first Streamer/Encoder application error and credentials |
-| Too many redirects or final URL is different | Save the final public base URL in the Encoder and correct conflicting redirects |
-| Could not resolve host | Correct DNS as seen by the Encoder server/container |
-| Connection timed out | Check route, outbound firewall, destination firewall, and proxy availability |
-| Connection refused | Confirm the destination port and that the web server is listening |
-| Certificate verify failed | Install a valid certificate and complete chain for the configured hostname |
-| `403` or `429` | Check WAF, rate limit, IP allowlist, bot protection, and access rules |
-| `502` or `503` | Check the proxy/CDN origin and maintenance/service status |
+| `{"error":"User and Password can not be blank"}` (or the same text translated) | The Encoder server reaches your site. Check the user and password, then the logs (below). |
+| `Could not resolve host` | The Encoder server cannot find the name. Fix DNS on the Encoder server. |
+| `Connection timed out` or `Connection refused` | A firewall or routing problem between the two servers. If both are on the same server, the public address may not work from inside; add the domain to `/etc/hosts` pointing to `127.0.0.1`. |
+| `SSL certificate problem` | Install a valid certificate on your site (see [Why use HTTPS](Why-use-HTTPS)). Do not turn certificate checks off. |
+| An HTML page (maintenance page, "Just a moment...", `403`, `429`, `503`) | A firewall, CDN (such as Cloudflare), bot protection or maintenance mode is blocking the Encoder. Allow the Encoder server's IP address. |
 
-### 3. Check HTTPS
+`curl` must be run on the Encoder server; a test from your own computer proves nothing here.
 
-Use a valid certificate whose domain matches the configured URL and whose certificate chain is complete. Do not disable certificate verification as a permanent fix. If the Streamer is behind a proxy or CDN, confirm that it accepts requests from the Encoder server.
+### 3. Read the logs
 
-### 4. Check firewalls and DNS
+Reproduce the error once, then look at the last lines of both logs:
 
-The Encoder normally needs outbound access to the Streamer on port 443 for HTTPS, or port 80 for HTTP. If both applications are on the same server, public DNS may still point through a router or proxy that cannot send the request back correctly. In that case, correct the server's DNS/host routing rather than exposing unnecessary ports.
+```bash
+sudo tail -n 100 /var/www/html/AVideo/Encoder/videos/avideo.log
+sudo tail -n 100 /var/www/html/AVideo/videos/avideo.log
+```
 
-Do not add broad firewall rules until the failed destination and port are known.
-
-### 5. Check PHP URL access only if the log points to it
-
-The diagnostic block shows the command-line value of `allow_url_fopen`. The web-server PHP can use a different configuration. If the application log specifically reports that URL wrappers are disabled, set `allow_url_fopen = On` in the applicable PHP configuration and restart the web service.
-
-To find the command-line PHP configuration, run `php --ini`. For web PHP, use the PHP information shown by the server control panel or a temporary protected `phpinfo()` page, then remove that page immediately. On common Ubuntu installations, Apache PHP and PHP-FPM have different `php.ini` files and different services. Restart only the service that actually handles the Encoder site.
-
-**Do not enable `allow_url_include`.** AVideo does not need remote PHP files to be included, and enabling it unnecessarily increases security risk.
-
-## Check the logs
-
-Reproduce the error once, then run the checks above. Your Encoder directory may instead be named `Encoder`; if so, change that path. Also inspect the web-server and proxy logs when the request never reaches AVideo. The first connection, HTTP, certificate or authentication error is generally more useful than later messages.
+The first path is the Encoder log, the second the AVideo log. Change them if you installed in other folders. In the Encoder log, lines starting with `Login::run` and `login.json` show the address the Encoder tried and what failed.
 
 ## Common questions
 
-**Does the final slash matter?** Use the complete base URL shown by the installation. More important is avoiding an address that redirects to a different protocol, domain or subfolder.
+**Can I use `localhost`?** Only when `localhost` on the Encoder server really is your AVideo site. In Docker, each container has its own `localhost`.
 
-**Can I use `localhost`?** Only when `localhost` inside the Encoder's environment really points to the Streamer. In Docker, each container has its own `localhost`.
+**Should I turn off SSL checks?** No. Fix the certificate instead.
 
-**Should I turn off SSL checks?** No. Fix the certificate, domain or trust chain. Disabling verification hides the problem and makes the connection vulnerable.
+**Is a ping test enough?** No. Many servers block ping, and ping does not test HTTPS or the site's answer. Use the `curl` test above.
 
-**What should I send when asking for help?** Include the two public URLs, whether the services share a server/container, the result of `curl -IL`, and relevant log lines. Remove passwords, tokens, cookies and database details.
+**What should I send when asking for help?** Both public addresses, whether they run on the same server, the result of the `curl` test, and the related log lines. Remove passwords, tokens and database details.
 
-**Why does the Streamer open on my laptop but fail from the Encoder?** Your laptop and server can use different DNS, firewalls, proxies, IPv4/IPv6 routes, or private networks. The connection must succeed from the Encoder's own server or container.
-
-**Is a ping test enough?** No. Many servers block ping, and ping does not test HTTPS, the certificate, redirects, or the application response. Use the `curl -IL` check above.
-
-**Should I open inbound ports on the Encoder?** Not for this error unless another documented feature needs them. This test is normally an outbound HTTPS request from the Encoder to the Streamer.
-
-See also [How to find errors](How-to-find-errors-on-AVideo-Platform) and [External FFmpeg server setup](External-FFMPEG-Server-Setup).
+See also [Using your own Encoder](Private-Encoder) and [How to find errors](How-to-find-errors-on-AVideo-Platform).

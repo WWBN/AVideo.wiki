@@ -1,28 +1,41 @@
 # Shorts plugin
 
-Shorts presents eligible short videos in a vertical, swipe-oriented experience. Eligibility is based on the configured duration range; it does not automatically crop landscape video or improve poor mobile encoding.
+The Shorts plugin adds a **Shorts** row to the home page with your shortest videos. When a visitor clicks one, it opens in a full-screen player where they can like, share and move to the next short.
 
-## Setup
+The plugin is free and included with AVideo. The **Shorts** row is part of the [Gallery](Gallery-Plugin) home page layout.
 
-1. Open **Admin → Plugins → Shorts**, enable it, and open its parameters.
-2. Review `shortMinDurationInSeconds` and `shortMaxDurationInSeconds` (current defaults: 2 and 60 seconds).
-3. Upload a disposable vertical video through the Encoder.
-4. Test portrait/landscape phones, sound start, captions, seeking and access control.
+## Which videos are shorts
 
-Use a web-compatible vertical source and poster. Browser autoplay policies may start a short muted until the viewer interacts.
+A video appears in the Shorts row when its duration is between the minimum and maximum set in the plugin (by default 2 to 60 seconds) and visitors are allowed to see it. Only the duration counts: the plugin does not check whether the video is vertical, and it does not crop landscape videos. For the best result, record or edit shorts in portrait format before uploading.
 
-## Common questions
+## Enable it
 
-**Why is my short missing?** Check final encoded duration, active/privacy status and whether the active layout exposes Shorts.
+1. Go to **Admin Panel → Plugins**.
+2. Find **Shorts** and turn on its switch.
+3. Optional: click **Edit parameters** to change the duration range.
 
-**Will it convert a horizontal video to vertical?** No. Prepare/crop the source intentionally before upload.
+| Option | Default | What it does |
+| --- | --- | --- |
+| `shortMinDurationInSeconds` | 2 | Shortest video, in seconds |
+| `shortMaxDurationInSeconds` | 60 | Longest video, in seconds |
 
-**Does the duration setting limit uploads?** It identifies/filters Shorts behavior; confirm normal catalog behavior separately.
+The Shorts row is ordered like the **Trending** list and loads more shorts as the visitor scrolls the row.
 
-## Related mobile-video plugins
+## Show or hide the row on the home page
 
-| Plugin | Added value |
+The row is controlled by the [Gallery plugin](Gallery-Plugin). In **Admin Panel → Plugins → Gallery → Edit parameters**:
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| `Shorts` | on | Shows the Shorts row |
+| `ShortsCustomTitle` | empty | Your own title for the row (empty = "Shorts") |
+| `ShortsOrder` | 1 | Position of the row on the home page |
+
+## Problems
+
+| Problem | What to do |
 | --- | --- |
-| [VideoLandscapeFullscreen](VideoLandscapeFullscreen-Plugin) | Improves supported landscape/fullscreen behavior on phones. |
-| [SubtitleSwitcher](SubtitleSwitcher-Plugin) | Gives short videos selectable captions. |
-| [Layout](Layout-Plugin) | Helps place Shorts in the site's navigation and design. |
+| No Shorts row on the home page | Check that the Shorts plugin is enabled, that the home page uses the Gallery layout, and that the Gallery option `Shorts` is on. |
+| A short video is missing | Check its duration against the minimum and maximum, and that it is **Active** and public. |
+| Long videos appear as shorts | Lower `shortMaxDurationInSeconds`. |
+| Shorts start without sound | Browsers often block autoplay with sound. See [Autoplay and browser policies](Autoplay-and-Browser-Policies). |

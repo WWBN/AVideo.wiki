@@ -1,28 +1,43 @@
 # AD_Server_Location plugin
 
-This companion plugin lets an administrator choose where an **AD_Server** advertisement may be displayed. It does not create advertisements by itself and requires `AD_Server`.
+AD_Server_Location lets you show an [AD Server](AD_Server-Plugin) campaign only to viewers in the countries, regions or cities you choose. The viewer's location is estimated from their IP address. The plugin is free and has no options of its own.
+
+## What you need
+
+- The [AD_Server](AD_Server-Plugin) plugin, with at least one working campaign.
+- The [User_Location](User_location-Plugin) plugin, with its IP location tables installed (the plugin description in **Admin Panel → Plugins** shows how). It finds the viewer's country.
 
 ## Setup
 
-1. Configure and test [AD Server](AD_Server-Plugin) first.
-2. Enable `AD_Server_Location`.
-3. Edit a campaign/ad and select only the locations where it should appear.
-4. Test each selected page/player while signed out and with an ad blocker disabled.
+1. Go to **Admin Panel → Plugins**, enable **AD_Server_Location** and click **Install tables**.
+2. Open the **Advertising Manager** (**Admin Panel → Monetize → Site Advertisement with VAST Video ads**).
+3. Create or edit a campaign. Below the campaign fields, choose a **Country**, then a **Region** and a **City** (or leave **All**).
+4. Click **Add Location Restriction**. Repeat for each place you want.
+5. Click **Save**.
 
-Available locations depend on the active layout and plugins. A selected location does not guarantee an impression: scheduling, targeting, frequency, browser policy and ad-blocking can still prevent delivery.
+## How it decides
+
+| Campaign settings | Who sees the campaign |
+| --- | --- |
+| No location added | Everyone |
+| Country chosen, Region **All** | Viewers in that country |
+| Country and Region chosen, City **All** | Viewers in that region |
+| Country, Region and City chosen | Viewers in that city |
+
+If the viewer's country cannot be found, location rules are ignored and all campaigns can play.
 
 ## Common questions
 
-**Why is no location option shown?** Confirm `AD_Server` is installed, enabled and compatible, then reload the ad editor.
-
-**Why does the ad appear somewhere else?** Clear relevant cache and confirm another ad plugin, theme slot or campaign is not producing it.
-
-**Can I use it with GoogleAds IMA?** It is specifically a companion to `AD_Server`; other ad plugins have their own placement rules.
+| Problem | What to check |
+| --- | --- |
+| No **Country** list in the campaign form | Is AD_Server_Location enabled, and are the User_Location IP tables installed? |
+| The ad plays in the wrong country | IP location is an estimate. VPNs, proxies and mobile networks can show another country. |
+| No ad plays at all | First check the campaign itself: see the common questions on the [AD Server](AD_Server-Plugin) page. |
 
 ## Related advertising plugins
 
 | Plugin | Added value |
 | --- | --- |
-| [AD Server](AD_Server-Plugin) | Creates and schedules the campaigns placed by this plugin |
-| [AD Overlay](AD_Overlay-Plugin) | Adds a banner or compatible advertising code over the player |
-| [GoogleAds IMA](GoogleAds_IMA---Videos-Ads-on-your-page) | Shows video ads before, during, or after content |
+| [AD Server](AD_Server-Plugin) | Creates the campaigns this plugin filters |
+| [AD Overlay](AD_Overlay-Plugin) | Adds ad code over the player |
+| [GoogleAds IMA](GoogleAds_IMA---Videos-Ads-on-your-page) | Shows video ads from an ad network |

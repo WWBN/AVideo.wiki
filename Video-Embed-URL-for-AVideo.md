@@ -1,11 +1,12 @@
 # Video Embed URL Guide
 
+The embed address opens a video player without the rest of your site, ready to be placed in an `<iframe>` on another web page. Replace `video.example.com` with your domain and `78` with the video ID in all examples below.
+
 ## URL options
 
-The following aliases load the same embedded player:
+These addresses load the same embedded player:
 
 - `/videoEmbed/(videos_id)`, for example `https://video.example.com/videoEmbed/78`
-- `/videoEmbeded/(videos_id)`, for example `https://video.example.com/videoEmbeded/78`
 - `/vEmbed/(videos_id)`, for example `https://video.example.com/vEmbed/78`
 
 `videoEmbed` is used in the examples below. A clean title may follow the video ID, but it is optional:
@@ -13,6 +14,14 @@ The following aliases load the same embedded player:
 ```text
 https://video.example.com/videoEmbed/78/welcome-to-avideo-platform
 ```
+
+The embed code that AVideo generates may look different. These forms work too:
+
+- With the channel name (used when the CustomizeUser option `addChannelNameOnLinks` is on, the default): `https://video.example.com/channel/MyChannel/videoEmbed/78/welcome-to-avideo-platform`
+- When **Make the videos ID harder to guess** (`makeVideosIDHarderToGuess` in CustomizeAdvanced) is on, the ID is a code that starts with a dot, for example `/videoEmbed/.aBc123`.
+- Audio files and articles use `audioEmbed` and `articleEmbed` instead of `videoEmbed` in the generated code.
+
+The video ID is the number in the normal video address (`/video/78/...`).
 
 ## HTML example
 
@@ -45,17 +54,18 @@ Unless stated otherwise, `1` enables an option and `0` disables it.
 | `mute` | `0`, `1` | Starts muted when set to `1`. Recommended with autoplay. |
 | `loop` | `0`, `1` | Replays the video continuously when set to `1`. |
 | `controls` | `1`, `0`, `-1`, `-2` | `1` or omitted: all controls. `0`: no controls. `-1`: basic controls. `-2`: restrictive basic mode without progress or play/pause; attempts to pause are resumed automatically. |
-| `showinfo` | `0`, `1` | Shows the top information overlay by default. `0` hides the complete overlay, including title, owner image, owner controls, and link. |
+| `showinfo` | `0`, `1` | Shows the top information overlay by default. `0` hides the complete overlay, including title, owner image, owner controls, and link. It also hides the player logo, like `modestbranding=1`. |
 | `disableOwnerImage` | `0`, `1` | Hides only the video owner's image while keeping the title/information overlay. |
 | `disableCloseButton` | `0`, `1` | Hides the close button normally added inside an iframe. Takes precedence over `forceCloseButton`. |
 | `forceCloseButton` | `0`, `1` | Forces the close button even when the player is not detected inside an iframe. Normally unnecessary for an iframe embed. |
 | `closeOnEnd` | `0`, `1` | Runs the same close/back action when playback ends. In an iframe, AVideo sends `closeFullscreen` to the parent window, which must handle that message. |
 | `disableShareButton` | `0`, `1` | Hides the PlayerSkins share control and its related context dropdown. |
 | `hideAutoplaySwitch` | `0`, `1` | Hides the PlayerSkins autoplay toggle. |
+| `disableContextMenu` | `0`, `1` | Blocks the right-click (or long-press) menu on the video. |
 | `showBigButton` | `0`, `1` | Shows the large play button when a started video is paused. |
 | `modestbranding` | `0`, `1` | Hides the PlayerSkins player logo. Use `showinfo=0` separately to hide the information overlay. |
 | `objectFit` | `cover`, `contain`, `fill`, `none`, `scale-down` | Controls how an HTML5 video fits its container. `cover` may crop; `contain` preserves the entire image and may leave empty space. |
-| `t` | non-negative integer | Initial playback position in seconds, for example `t=90`. Invalid and negative values resolve to `0`. |
+| `t` | non-negative integer | Initial playback position in seconds, for example `t=90`. Negative values become `0`. Without `t` (or with `t=0`), a signed-in viewer may resume where they stopped, or the video starts at its own configured start time. |
 
 PlayerSkins-dependent options have no visible effect when the corresponding PlayerSkins feature is disabled. Some parameters apply only to the native HTML5/Video.js player. Videos backed by an external embed provider may support only parameters AVideo explicitly forwards, such as autoplay.
 
@@ -79,9 +89,11 @@ Start at 60 seconds with basic controls:
 https://video.example.com/videoEmbed/78?t=60&controls=-1
 ```
 
-Site-wide autoplay and player appearance defaults are controlled by the AVideo and PlayerSkins settings. URL parameters override normal defaults where stated above. Administrator-enforced settings and browser media policies can still take precedence.
+Site-wide autoplay and player appearance defaults are controlled by the AVideo and PlayerSkins settings ([Autoplay and Browser Policies](Autoplay-and-Browser-Policies), [Player and PlayerSkins](Player-and-PlayerSkins-Plugin)). URL parameters override normal defaults where stated above. Administrator-enforced settings and browser media policies can still take precedence.
 
-![Default embed parameters in CustomizeAdvanced](https://user-images.githubusercontent.com/18009293/156472206-9d68564e-4468-45f7-95bc-42080f55bc4d.png)
+The CustomizeAdvanced plugin also has embed options (`embedControls`, `embedAutoplay`, `embedLoop`, `embedStartMuted`, `embedShowinfo`) used for some embed links AVideo builds. The parameters in the embed address are what the player actually reads.
+
+![Embed options in CustomizeAdvanced](https://user-images.githubusercontent.com/18009293/156472206-9d68564e-4468-45f7-95bc-42080f55bc4d.png)
 
 #### Control = 1 (All controls)
 
@@ -107,7 +119,7 @@ You can get the embed code from the video player page. The embed code includes p
 
 ### Share Button
 
-By default, on each video, you will find a share button. In the share button, you will see a "Share Code" tab, where you can copy and paste the embed code.
+By default, each video has a share button. Open it and go to the **Share Code** tab to copy the embed code (**Embed (Iframe)**).
 
 ![image](https://github.com/user-attachments/assets/df882cdd-8439-4899-839e-99a6931cb47e)
 
@@ -118,17 +130,17 @@ Select the options you want and the interface updates the embed code with the ma
 
 ![chrome-capture-2025-10-31](https://github.com/user-attachments/assets/3b572820-52c4-4c3f-aeb7-3ae9619faf14)
 
-You can also see the same code if you right-click on the video itself.
+You can also copy the embed code by right-clicking on the video itself (when the PlayerSkins option `contextMenuCopyEmbedCode` is on).
 
 ### Videos Manager
 
-You can also copy the embed code from the Videos Manager.
+In **My videos**, each video has a **Copy embed code** button and a **Copy embed URL** button. They use the `/vEmbed/VIDEO_ID` address. The administrator can hide them with the CustomizeAdvanced option `disableCopyEmbed`.
 
 ![chrome-capture-2024-6-12](https://github.com/user-attachments/assets/79171b2c-5fc1-4b74-91e8-0e6f46ce51f0)
 
 ### Customizing the HTML Code
 
-If you want to customize the HTML code (the iframe), you can do it in the CustomizeAdvanced plugin, under the `embedCodeTemplate` parameter.
+To change the HTML of the embed code (the iframe), open the left menu → **Plugins** → **CustomizeAdvanced** → **Edit parameters**, tick **Show Advanced Options**, and edit `embedCodeTemplate`. Keep the placeholders: `{embedURL}` is replaced with the embed address and `{videoLengthInSeconds}` with the video length.
 
 ![image](https://github.com/user-attachments/assets/8c5f9953-767a-4230-a24f-d6d7151f9585)
 

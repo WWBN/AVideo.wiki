@@ -1,71 +1,14 @@
 # Moving the local videos directory to another disk
 
-Yes. AVideo can keep video files on another local disk or use remote storage. Compare the operating work, cost, format support, and recovery plan before choosing.
+Yes, you can store your videos somewhere other than the `videos/` folder of your server. You have two choices:
 
-| Choice | Best when | Main advantage |
+| Choice | When to use it | Guide |
 | --- | --- | --- |
-| [CDN Storage](CDN-Storage) | You prefer managed remote capacity | Storage integrated with CDN delivery |
-| Mounted local disk | You already manage server hardware | Full control of one known disk and filesystem |
-| Other cloud/object storage | You have staff who manage provider details | Use an existing storage account and operations process |
+| Move the `videos/` folder to a bigger disk on the same server | The server has (or can get) a second, larger disk | [Move and protect video files](Moving-videos-directory-and-securing-files-from-direct-access-to-the-video-source-file) |
+| Send the video files to remote storage (CDN Storage, your own storage servers, S3, Backblaze B2 or FTP) | You do not want to manage disks, or the library keeps growing | [Storage options](Storage-Options) |
 
-Read [Storage options](Storage-Options) for the full comparison. The instructions below are only for moving the local `videos/` directory to another mounted disk. This operation can make the site unavailable if the copy is incomplete or the disk is not mounted, so use a maintenance window and keep a rollback copy.
+Moving the folder to another disk needs server access (SSH). The database is not moved, and the site address (`webSiteRootURL`) does not change.
 
-## Before moving data
+Before either choice, make a backup ([How to make a backup](How-to-make-a-backup)) and test with a few unimportant videos first.
 
-1. Make and test a database and media backup.
-2. Confirm the destination is a permanently mounted Linux filesystem with enough space and inodes.
-3. Confirm it supports the permissions and filenames required by AVideo.
-4. Record the current owner, group and permissions of `videos/`.
-5. Stop uploads, encoding, live recording and any job that writes media.
-6. Put the site in maintenance mode or stop the web/worker services during the final synchronization.
-
-Do not use a removable disk or a mount that appears only after AVideo starts.
-
-## Safer migration outline
-
-The examples assume AVideo is at `/var/www/html/AVideo` and the new mounted storage is `/mnt/avideo-data`. Adjust them to your verified paths.
-
-Create the destination, then copy while preserving attributes:
-
-```bash
-sudo install -d /mnt/avideo-data/videos
-sudo rsync -aHAX --info=progress2 /var/www/html/AVideo/videos/ /mnt/avideo-data/videos/
-```
-
-Compare file counts/sizes and perform a final `rsync` after writers are stopped. Keep the original directory as a rollback copy; do not delete it yet.
-
-### Bind mount (preferred for a permanent disk)
-
-A bind mount keeps the application path unchanged. Add an `/etc/fstab` entry only after confirming both absolute paths, then test it with `mount -a`. Configure service ordering so the mount is ready before Apache/PHP/workers start.
-
-### Symbolic link
-
-A symbolic link can also preserve the old path, but web-server security settings and XSendFile paths must allow the resolved destination. Rename the original directory, create the link, and verify it resolves to the intended mounted disk before restarting services.
-
-Do not issue a destructive move/delete command against a path you have not resolved and checked.
-
-## Permissions
-
-Copy the working owner/group model from the old directory. The web service and Encoder need only the access required for their tasks. Avoid `chmod 777` and avoid changing ownership of the entire AVideo source tree.
-
-## Test before cleanup
-
-- Open existing images, MP4 and HLS videos.
-- Upload/encode a disposable video and seek through it.
-- Check thumbnails, subtitles and downloads.
-- Test live recording if it uses the same storage.
-- Reboot once and confirm the disk mounts before AVideo starts.
-- Simulate or document what operators should do if the disk is unavailable.
-- Confirm the new location is included in monitoring and backups.
-
-Keep the rollback copy until after a successful reboot, full test and backup from the new location.
-
-## Common problems
-
-**Videos vanish after reboot:** the disk did not mount, mounted at the wrong path or mounted after the web service. Stop writers before they create a second set of files in the empty mount point.
-
-**Images work but videos return 403:** review resolved-path permissions, Apache/Nginx aliases, XSendFile and SecureVideosDirectory configuration.
-
-**Disk space did not decrease:** open files may still be held by a process, or the original rollback directory still exists. Verify before removing anything.
-
-**Database is on the old disk:** this procedure moves media data only. Do not move MariaDB files with the same steps.
+If you prefer not to manage storage yourself, [AVideo CDN Storage](CDN-Storage) is the managed option.

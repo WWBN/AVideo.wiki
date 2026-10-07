@@ -4,13 +4,17 @@ Start with the exact error, service status and logs. Installing a public databas
 
 ## Basic checks
 
+**Advanced (server access needed).** On a server installed with the [Ubuntu guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) the database service is `mysql`:
+
 ```bash
-sudo systemctl status mariadb
-sudo journalctl -u mariadb --since '15 minutes ago'
+sudo systemctl status mysql
+sudo journalctl -u mysql --since '15 minutes ago'
 mysql --version
 ```
 
-The service may be named `mysql`, run in Docker, or be hosted elsewhere. Test from the same server/container and with the same host, port, database and username used by AVideo. Do not expose the password on the command line or in a screenshot.
+If you use MariaDB, replace `mysql` with `mariadb` in the first two commands. With [Docker](Running-AVideo-with-Docker), use `docker compose logs --tail=200 database`. The database may also be hosted elsewhere.
+
+To test the same login AVideo uses, take the user and database from `videos/configuration.php` (`$mysqlUser`, `$mysqlDatabase`) and run `mysql -u avideo -p avideo` (replace both `avideo` with your values). It asks for the password, so it is not saved in your command history. Test from the same server/container and with the same host, port, database and username used by AVideo. Do not expose the password on the command line or in a screenshot.
 
 AVideo's database values are stored in `videos/configuration.php`; never publish this file. A successful administrator/root login does not prove AVideo's limited database user has access.
 

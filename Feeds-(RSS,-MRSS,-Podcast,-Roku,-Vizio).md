@@ -94,8 +94,9 @@ https://yoursite.com/rss?tags_id=12
 
 | Parameter | Effect |
 | --- | --- |
-| `rowCount` | Maximum number of videos returned (default is a site-wide setting; use e.g. `rowCount=10` for only the 10 latest videos) |
-| `sort[created]=ASC` / `DESC` | Sort by creation date (default is newest first) |
+| `rowCount` | Maximum number of videos returned (default 1000, or the site-wide `$global['rowCount']` if set; use e.g. `rowCount=10` for only the 10 latest videos) |
+
+Feeds are always sorted newest first, except playlist/program feeds, which keep the program order.
 
 ## Podcast (RSS) specifics
 
@@ -114,14 +115,15 @@ should be published as the podcast.
 ## Caching
 
 Feeds are cached for 12 hours (43200 seconds) per unique combination of query parameters, so a
-new video may take up to that long to appear (or until an admin clears the site cache). This
-keeps feed generation fast even for large sites.
+new video may take up to that long to appear. To refresh sooner, an administrator can click
+**Clear Cache Directory** in the left menu (**Admin Menu**). This keeps feed generation fast even
+for large sites.
 
 ## Disabling feeds
 
-An administrator can turn off every feed listed on this page from **Admin > Plugins >
-CustomizeAdvanced** by enabling the "Disable Feeds" option. When enabled, all feed URLs return a
-"Feeds are disabled" (403) response.
+An administrator can turn off every feed listed on this page: go to **Admin Panel → Plugins**,
+find **CustomizeAdvanced**, click **Edit parameters** and turn on the option `disableFeeds`.
+When enabled, all feed URLs return a "Feeds are disabled" (403) response.
 
 ## Related pages
 

@@ -1,34 +1,56 @@
-# This message appears, if the rewrite-rules are wrong. It's here, because it's a good howto.
+# "Error. Oops you've encountered an error" (mod rewrite)
 
-Error. Oops you've encountered an error
----------------------------------------
+AVideo shows this page when Apache does not apply AVideo's `.htaccess` rules:
 
-It appears that either something went wrong or the mod rewrite configration is not correct.  
+> **Error. Oops you've encountered an error**
+> It appears that either something went wrong or the mod rewrite configration is not correct.
 
-**If you don't use apache, just let .htaccess stay or create a empty file - then this check will pass.**
+It means one of these:
 
-We need to allow Apache to read .htaccess files located under the directory. You can do this by editing the Apache configuration file:
+- the Apache **rewrite** module is not enabled;
+- Apache is not allowed to read `.htaccess` files in the AVideo folder (`AllowOverride None`);
+- the `.htaccess` file in the AVideo folder is missing.
 
-Find the section `<directory /var/www/html>` and change **AllowOverride None** to **AllowOverride All**
+A server installed with the [Ubuntu guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) already has all of this.
 
-    sudo nano /etc/apache2/apache2.conf
+## Fix it
 
-After editing the above file your code should be like this:
+**Advanced (server access needed).**
 
-    <Directory /var/www/>
-              Options Indexes FollowSymLinks
-              AllowOverride All
-              Require all granted
-      </Directory>
+1. Enable the rewrite module:
 
-In order to use mod_rewrite you can type the following command in the terminal:
+   ```bash
+   sudo a2enmod rewrite
+   ```
 
-    sudo a2enmod rewrite
+2. Allow `.htaccess` in the AVideo folder. Open the Apache site file of your AVideo site (on Ubuntu it is in `/etc/apache2/sites-available/`; if you do not have one, use `/etc/apache2/apache2.conf`):
 
-Restart apache2 after
+   ```bash
+   sudo nano /etc/apache2/apache2.conf
+   ```
 
-    sudo /etc/init.d/apache2 restart
+   Find the `<Directory /var/www/>` block (or the block for your AVideo folder) and change `AllowOverride None` to `AllowOverride All`:
 
-or
+   ```apache
+   <Directory /var/www/>
+       Options Indexes FollowSymLinks
+       AllowOverride All
+       Require all granted
+   </Directory>
+   ```
 
-    sudo service apache2 restart
+3. Check the configuration and restart Apache:
+
+   ```bash
+   sudo apache2ctl configtest && sudo systemctl restart apache2
+   ```
+
+   `configtest` must answer `Syntax OK`. If it shows an error, fix the line it mentions before restarting.
+
+4. Check that the file `.htaccess` exists in the AVideo folder: `ls -la /var/www/html/AVideo/.htaccess`. If it is missing, restore it with `git pull` or from a fresh download.
+
+Reload the site in your browser.
+
+## Not using Apache?
+
+The `.htaccess` rules work only on Apache. On other web servers (for example NGINX with PHP-FPM) you must translate AVideo's `.htaccess` rules to that server's configuration yourself. The Ubuntu guide and the Docker image use Apache.

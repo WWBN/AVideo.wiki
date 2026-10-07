@@ -1,28 +1,43 @@
 # WWBNIndex plugin
 
-WWBNIndex submits/indexes eligible AVideo site information with the SearchTube/WWBN indexing service. The current source labels this integration as **Beta**. Enabling it does not guarantee that every page is accepted, ranked or displayed.
+WWBNIndex submits your AVideo site to [SearchTube](https://searchtube.com/), the video search engine of WWBN, so your videos can be found there. The plugin is free and included in AVideo, and its description marks it as a **Beta version**.
+
+It does not submit your site to Google or Bing. For those, see the [site indexing guide](Indexing-your-AVideo-Platform-instance).
 
 ## Before enabling
 
-1. Confirm the site has a public HTTPS domain, correct title/contact and content you are authorized to publish.
-2. Review what metadata leaves your server and the current external-service terms/privacy policy.
-3. Enable the plugin and follow its verification/indexing interface.
-4. Test that private, inactive, protected and unlisted content is not exposed unexpectedly.
+- Your site must be reachable from the internet with a real domain name. It does not work on `localhost` or on an IP address.
+- An account is created on WWBN with your site title and the site contact **E-mail** (**Site Configurations → Regular Configuration**). Make sure that address is correct, because a verification code is sent to it.
+- Your site's public content, title, logo and icon are used by SearchTube.
 
-See the general [site indexing guide](Indexing-your-AVideo-Platform-instance) for search-engine basics.
+## Set it up
+
+All actions are buttons on the WWBNIndex row in **Admin Panel → Plugins** (this plugin has no **Edit parameters**). Refresh the page if a button seems not to work.
+
+1. Enable **WWBNIndex**.
+2. Click **Authenticate**. An account is created for your site.
+3. Click **Verify Email** and enter the code sent to your site contact e-mail.
+4. Click **Submit Index** and confirm.
+5. The status changes to **In Review**, then to **Approved** (active) or **Index Inactive**. If it shows **Index Inactive**, click it to read the terms and submit again.
+
+Other buttons:
+
+- **Unindex** removes your site from the index.
+- **Request Reset** requests new keys if the connection between your site and WWBN breaks.
+- **Pending Account** means the WWBN account is not active yet.
 
 ## Common questions
 
-**Why is the site not visible immediately?** Verification, crawling and external review can be asynchronous; Beta services can also change.
+**"Site not accessible"?** Your site is on `localhost`, an IP address, or cannot be opened from the internet.
 
-**Does this submit to Google/Bing?** It is a specific AVideo/SearchTube integration, not a universal search-engine submission.
+**Why is the site not visible immediately?** Each site is reviewed before it is indexed.
 
-**Can disabling remove old indexed data?** Do not assume immediate deletion. Follow the external service's current removal process.
+**Can I remove my site later?** Yes, click **Unindex**. Disabling the plugin alone does not remove it.
 
 ## Related discovery plugins
 
 | Plugin | Added value |
 | --- | --- |
 | [Video Tags](VideoTags-Plugin) | Adds useful keywords to organize and describe content |
-| [Social Media Publisher](SocialMediaPublisher-Plugin) | Prepares supported social publishing workflows |
+| [JustWatch](JustWatch-Plugin) | Publishes a feed for the JustWatch streaming guide |
 | [Notifications](Notifications-Plugin) | Brings existing viewers back when content is published |

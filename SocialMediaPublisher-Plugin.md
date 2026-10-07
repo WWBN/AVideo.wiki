@@ -1,31 +1,33 @@
 # SocialMediaPublisher plugin — under development
 
-The current source tags `SocialMediaPublisher` as **under development**. It should not be treated as a production-ready promise to publish reliably to every social network.
+SocialMediaPublisher uploads a copy of an AVideo video to a user's own social network account. The plugin is free and included in AVideo, but its code is tagged **under development**: do not rely on it for important channels yet.
 
-The plugin contains preferences, tokens and publishing logs and may interact with `restream.ypt.me`. External platforms frequently change authentication, media requirements, review and rate limits.
+Networks in the current code: **YouTube**, **Facebook**, **Instagram** and **LinkedIn**.
+
+Account authorization and uploads go through an external service, `restream.ypt.me` (its Terms of Use and Privacy Policy links are shown on the authorization screen).
 
 ## If you evaluate it
 
-1. Use a staging AVideo site and disposable social accounts/content.
-2. Read the current plugin/provider requirements and privacy terms.
-3. Grant the minimum scopes and use short-lived/revocable credentials.
-4. Test duplicate retries, failed uploads, token expiry and removal.
-5. Verify title, privacy, comments and media actually published at the destination.
+1. Go to **Admin Panel → Plugins**, enable **SocialMediaPublisher** and click **Install tables** if shown.
+2. Open **My videos**, find a video and click **Share on Social Media**.
+3. Click the network button and authorize your account. Use a test account first.
+4. Publish the test video and check title, privacy and the result on the network.
+5. Instagram posts are confirmed by a background task that runs every minute, so the [Scheduler plugin](Scheduler-Plugin) and its cron job must be working. You get a message when the video is published.
 
-Do not enable automatic publishing for production channels until failure handling and ownership are understood.
+Administrators can review connected accounts, user preferences and publishing logs with the **Edit** button on the plugin row.
 
 ## Common questions
 
-**Why is a provider missing?** Only integrations implemented in the current plugin/service are available.
+**Why is a network missing?** Only the four networks above are in the current code.
 
-**Why does AVideo say success but the post is absent?** Check the provider/publishing log and asynchronous processing; “request accepted” may not mean “published.”
+**Why does AVideo say success but the post is not there?** The network may still be processing the upload. Check the publishing log (**Edit** on the plugin row).
 
-**Can I post private videos?** Do not assume AVideo privacy transfers to another platform. Publishing may create a new copy under that platform's rules.
+**Does the video keep its AVideo privacy?** No. A copy is created on the other network under that network's rules.
 
 ## Related publishing plugins
 
 | Plugin | Added value |
 | --- | --- |
-| [BitLy](BitLy-Plugin) | Creates shorter campaign links. |
-| [API](API-Plugin) | Connects supported external applications to AVideo. |
-| [Rebroadcaster](Rebroadcaster-Plugin) | Reuses recorded content in scheduled live-style broadcasts. |
+| [AutoPostOnSocialMedia](AutoPostOnSocialMedia-Plugin) | Posts video links on X (Twitter). |
+| [BitLy](BitLy-Plugin) | Creates short links for videos. |
+| [API](API-Plugin) | Connects external applications to AVideo. |

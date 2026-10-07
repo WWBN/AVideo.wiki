@@ -1,207 +1,136 @@
-The **GoogleAds_IMA** plugin integrates with the **Google IMA SDK**, supporting **VAST 3.0** and **VPAID 2 JS** standards. Despite its name, the plugin is **not limited to Google Ads services**. It works with any VAST-compliant ad server, offering powerful customization and control over video ad placement.
+The **GoogleAds_IMA** plugin plays video ads before, during and after your videos, and before lives. It uses the Google IMA SDK, but it is **not limited to Google**: it works with any ad server that gives you a VAST or VMAP ad tag (a URL).
 
----
+GoogleAds_IMA is a paid add-on, available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/). See all ad types in the [advertising overview](AVideo-Platform-Advertising).
 
-## **Configuration and Usage**
+## Configuration and Usage
 
-### **1. Apply for an AdSense account or another VAST-compatible service**
-   - Follow the service's approval process.
-   - Upon approval, you will receive a publisher ID for live video ads.
+1. Get a video ad tag (VAST or VMAP URL) from your ad network. With Google, follow their approval process; see [Google's help](https://support.google.com/adsense/answer/1705823). Any other VAST ad server also works.
+2. Go to **Admin Panel → Plugins**, find **GoogleAds_IMA** and click **Edit parameters**.
+3. Paste your tag in **AD Tag URL** (`adTagUrl`). Also fill **AD Tag URL For Kids** (`adTagUrlForKids`), used for videos marked "made for kids".
+4. Choose when ads play (see below) and click **Save changes**.
+5. Open a video in a private window, without an ad blocker, to check.
 
-### **2. Remove testing parameters**
-   - Ensure all instances of `adtest=on` are removed for ads to function in a live environment.
+The plugin comes with a sample Google test tag (it contains `adtest=on`). Use it to check that ads play on your site, then replace it with your own tag. Real tags must not contain `adtest=on`.
 
-### **3. Refer to Google AdSense if needed**
-   - For help with the AdSense setup process, refer to their tutorial [here](https://support.google.com/adsense/answer/1705823).
+You can put more than one tag in a field: separate them with a semicolon (`;`). All of them are added to each ad break, in order, so a second tag can fill the break when the first returns no ad.
 
----
+```plaintext
+https://company1.example/vast.xml;https://company2.example/vast.xml
+```
 
-## **Working Beyond Google**
+## Configuration Parameters
 
-The plugin is compatible with any **VAST-compliant ad server**. If you’re not using Google Ads, consider exploring other providers. A useful [list of ad server companies](https://www.adglare.com/top-ad-server-list) is available for reference.
+| Label (option) | What it does | Default |
+| --- | --- | --- |
+| **AD Tag URL** (`adTagUrl`) | Your main ad tag(s) | Google test tag |
+| **AD Tag URL For Kids** (`adTagUrlForKids`) | Tag(s) used for videos marked "made for kids" | Google test tag |
+| **Pre AD Tag** (`preAdTagUrl`) | A tag played first in every ad break | empty |
+| **Do not show ads for paid users** (`doNotShowAdsForPaidUsers`) | Users with an active [Subscription](Subscription-Plugin) plan see no ads | on |
+| **Disable VAST Proxy** (`disableVastProxy`) | When unchecked, tags from other domains are loaded through your server (helps when the browser blocks the ad server) | on |
+| **Pre Roll Live Stream** (`prerollLive`) | Shows ads on lives and LiveLinks | on |
+| **Show AD on Start** (`start`) | Ad before the video | on |
+| **Show AD on 25% / 50% / 75% of the video** (`mid25Percent`, `mid50Percent`, `mid75Percent`) | Ads in the middle of the video | on |
+| **Show AD at the end of the video** (`end`) | Ad after the video | on |
+| **Show AD in a specific time** (`timeIntervalInSeconds`) | Extra ad times in seconds, see below | `0,600,-1` |
+| **Users can set their own video Ads VAST URL** (`usersCanSetTheirOwnVideoAdsVASTURL`) | Lets creators use their own tag, see below | off |
 
----
+### Show ad in a specific time
 
-## **Configuration Parameters**
+**Show AD in a specific time** adds ad times, in seconds, separated by commas. These times are added to the positions you checked (start, 25%, 50%, 75%, end). If you want only these times, uncheck the percentage positions.
 
-### **1. Ad Tag URLs**
-- **Parameter**: `adTagUrl`
-- **Description**: The main URL for serving ads.
-- **Default Value**: A sample URL provided for Google Ads.
-- **Configuration**: Replace this with your VAST-compliant ad server URL(s). Multiple URLs can be added, separated by semicolons (`;`).
+Special values: `0` = before the video (pre-roll), `-1` = after the video (post-roll).
 
-#### **Ad Tag URL for Kids**
-- **Parameter**: `adTagUrlForKids`
-- **Description**: Used for videos marked as "made for kids."
-- **Configuration**: Provide a separate URL tailored for kid-safe ads.
+| You type | Ads play |
+| --- | --- |
+| `60` | Every 60 seconds (at 60, 120, 180...) |
+| `0,60` | Before the video, then every 60 seconds |
+| `0,600,-1` (default) | Before the video, every 600 seconds, and after the video |
+| `-1,60` | Every 60 seconds and after the video |
+| `10,60,130,190` | Only at 10, 60, 130 and 190 seconds (no repeat) |
 
----
+The rules:
 
-### **2. Pre-Roll Ads**
-- **Parameter**: `preAdTagUrl`
-- **Description**: This URL is used specifically for pre-roll ads, which play before the video starts.
-- **Configuration**: Add a dedicated pre-roll tag if required.
+- **One number**: ads repeat every that many seconds.
+- **Two or three numbers**: `0` and `-1` work as above. The last number that is not `-1` is the repeat interval (put it last). Other numbers are single ad times.
+- **Four or more numbers**: ads play only at those exact seconds and do not repeat. Do not use `-1` in this case.
 
----
+On **lives**, only these rules apply (the percentage positions are ignored), and a pre-roll is always added.
 
-### **3. Ad Timing Settings**
+### Different ad tags
 
-#### **Ad Timing Options**
-- **Start**:
-  - **Parameter**: `start`
-  - **Description**: Enables ads at the start of the video.
-- **25% Progress**:
-  - **Parameter**: `mid25Percent`
-  - **Description**: Plays ads when 25% of the video is watched.
-- **50% Progress**:
-  - **Parameter**: `mid50Percent`
-  - **Description**: Plays ads when 50% of the video is watched.
-- **75% Progress**:
-  - **Parameter**: `mid75Percent`
-  - **Description**: Plays ads when 75% of the video is watched.
-- **End**:
-  - **Parameter**: `end`
-  - **Description**: Enables ads at the end of the video.
+You can create up to 10 extra tags (**Tag 1** to **Tag 10**) to use different ads in different places, for example a mobile app, a TV app or a partner site. Each extra tag has:
 
-#### **Show AD in a Specific Time**
+| Option | What it does |
+| --- | --- |
+| `optionalAdTagUrlN` (for example `optionalAdTagUrl2`) | The tag(s) for Tag N |
+| `optionalAdTagUrlNFallBack` | If Tag N is empty, use the main **AD Tag URL** (on by default) |
+| `optionalAdTagUrlNForKids` and its fall back option | The same for "made for kids" videos |
+| `timeIntervalInSeconds_N` | The ad times for Tag N, with the same rules as above (default `10,60,130`) |
 
-The plugin lets you define when ads play. The following rules apply to both **Video On Demand (VOD)** and **live streams**:
+To use Tag N, add `optionalAdTagUrl=N` to the address:
 
----
+- On a video or embed page: `https://your-site.com/video/123?optionalAdTagUrl=2`
+- For apps, through the [API plugin](API-Plugin): `https://your-site.com/plugin/API/get.json.php?APIName=vmap&videos_id=123&optionalAdTagUrl=2` (returns the VMAP with Tag 2).
 
-##### **1. Specific Moments**
-- Provide exact times, separated by commas (e.g., `10,60,130,190`). Ads will play at these specific moments during the video or live stream:
-  - **Example**: `10,60,130,190` will play ads at 10, 60, 130, and 190 seconds.
-- **Important**: If more than 4 times are specified, ads will play only at these specific moments and will not repeat at regular intervals.
+Replace `your-site.com`, `123` and `2` with your site, video ID and tag number. These options are in the advanced options: check **Show Advanced Options** in the parameters window.
 
----
+## User Customization
 
-##### **2. Repeating Intervals**
-- For repeating ads during videos or live streams, provide 1, 2, or 3 values:
-  - **Single Value**:
-    - **Example**: `60`
-      Ads will repeat every 60 seconds (e.g., 60, 120, 180...).
-  - **Two Values**:
-    - Valid formats specify pre-roll or post-roll combined with an interval:
-      - `0,60`: Pre-roll at 0 seconds and repeat every 60 seconds.
-      - `-1,60`: Post-roll at the end and repeat every 60 seconds.
-      - `60,0`: Repeat every 60 seconds and include a pre-roll.
-      - `60,-1`: Repeat every 60 seconds and include a post-roll.
-    - **Invalid combinations**: Custom intervals like `10,60` are not allowed.
-  - **Three Values**:
-    - Valid combinations include one positive interval with pre-roll and/or post-roll:
-      - `0,60,-1`: Pre-roll at 0 seconds, repeat every 60 seconds, and post-roll at the end.
-      - `60,0,-1`: Repeat every 60 seconds, with both pre-roll and post-roll.
-    - **Invalid combinations**: Custom intervals like `10,60,130` are not allowed.
+To let creators use their own ad tag on their videos:
 
----
+1. Turn on **Users can set their own video Ads VAST URL**.
+2. Give the permission **Can set their own video Ads VAST URL** to the creators' user group (needs the [Permissions plugin](Permissions-Plugin)). Admins always have it.
+3. The creator opens **My Account**, tab **VAST ADS URL**, pastes the tag and clicks **Save**.
 
-##### **3. Special Cases**
-- `0`: Pre-roll at the start of the video or live stream.
-- `-1`: Post-roll at the end of the video or live stream.
-- Any positive number: Specifies the interval at which ads will repeat.
+The creator's tag replaces your tag on that creator's videos.
 
----
+## Paid User Exemption
 
-##### **Examples**
-- **Input: `60`**
-  Ads will repeat every 60 seconds (e.g., 60, 120, 180...). Works for both live streams and VOD.
+With **Do not show ads for paid users** on, users with an active [Subscription](Subscription-Plugin) plan see no ads. [PayPerView](PayPerView-Plugin) buyers also see no ads on the videos they bought. Admins can turn ads off for one video or one channel in the video edit form (**Do NOT Show Video Ads on this video / on this channel**).
 
-- **Input: `0,60`**
-  Ads will play at 0 seconds (pre-roll) and repeat every 60 seconds thereafter. Applies to both live and VOD content.
+## How These Parameters Are Updated
 
-- **Input: `0,60,-1`**
-  Ads will play at 0 seconds (pre-roll), repeat every 60 seconds, and include a post-roll at the end. Suitable for VOD and live streams.
+Your tag can contain placeholders. AVideo replaces them before sending the tag to the ad server (upper or lower case both work):
 
----
+| Placeholder | Replaced with |
+| --- | --- |
+| `{ip}` | Viewer's IP address |
+| `{content_page_url}`, `{{ENCODED_URL}}` | Address of the video page |
+| `{content_id}` | Video ID |
+| `{video_duration}`, `{{DURATION}}` | Video length in seconds |
+| `[VIDEO-TITLE-HERE]` | Video title (as in its URL) |
+| `{Category}` | Video category (URL-encoded) |
+| `{ChannelName}` | Channel name (URL-encoded) |
+| `{cb}`, `[ADS-TRACKING-ID]`, `{{CACHEBUSTER}}` | Current time number (cache buster) |
+| `{device_id}` | Viewer's device ID |
+| `[DEVICE-USER-AGENT]` | Viewer's browser user agent (URL-encoded) |
+| `{os}` | Viewer's operating system |
+| `{Country}` | Viewer's country (needs the [User_Location](User_location-Plugin) plugin) |
+| `{width}`, `[CONTENT-DISPLAY-WIDTH]`, `{{WIDTH}}` | `1024` (fixed value) |
+| `{height}`, `[CONTENT-DISPLAY-HEIGHT]`, `{{HEIGHT}}` | `720` (fixed value) |
+| `[LIMIT-TRACKING]` | `0` (fixed value) |
+| `{lat}`, `{lon}`, `{u_paln}`, `{ifa}`, `{ifa_type}` | The value of the same parameter sent by an app (empty on the website) |
+| `{adunit}` | `preroll`, `midroll` or `postroll` |
+| `{timeOffset}` | Time of the ad break |
+| `{ivid}` | A unique ID for each ad break |
 
-### **4. User Customization**
-- **Parameter**: `usersCanSetTheirOwnVideoAdsVASTURL`
-- **Description**: Allows users to provide their own VAST URLs for video ads.
-- **How to Use**: Users can set their VAST URL in the **"My Account"** page.
+## Ad Performance Reports
 
----
-
-### **5. Paid User Exemption**
-- **Parameter**: `doNotShowAdsForPaidUsers`
-- **Description**: Prevents ads from being shown to paid users.
-- **How to Use**: Works with plugins like:
-  - [PayPalYPT Plugin](https://github.com/WWBN/AVideo/wiki/PayPalYPT-Plugin)
-  - [Subscription Plugin](https://github.com/WWBN/AVideo/wiki/Subscription-Plugin)
-
----
-
-### **6. Optional Ad Tags**
-- **Parameters**: `optionalAdTagUrl1`, `optionalAdTagUrl2`, ..., `optionalAdTagUrl10`
-- **Description**: These advanced parameters allow different VAST tags for different apps.
-- **Use Case**: Only useful for building custom apps with specific ad configurations.
-  - **Note**: These tags are not typically used for the website.
-
----
-
-## **How These Parameters Are Updated**
-
-The placeholders in your ad URLs are dynamically replaced with real values. Here’s a table of all placeholders and how they are updated:
-
-| **Category**            | **Placeholder**           | **Updated By**                           | **Description**                                 |
-|--------------------------|---------------------------|-------------------------------------------|------------------------------------------------|
-| **General Information**  | `{ip}`                   | Server                                   | Viewer’s IP address.                           |
-|                          | `{content_page_url}`     | Server                                   | Content page URL (encoded).                    |
-| **Video Information**    | `{video_duration}`       | Video Metadata                           | Length of the video.                           |
-|                          | `[VIDEO-TITLE-HERE]`     | Video Metadata                           | Clean video title.                             |
-|                          | `{Category}`             | Video Metadata                           | URL-encoded video category.                    |
-|                          | `{ChannelName}`          | Video Metadata                           | URL-encoded video channel.                     |
-| **Ad Tracking**          | `{cb}`                   | Server                                   | Cache buster value.                            |
-|                          | `[ADS-TRACKING-ID]`      | Server                                   | Another cache buster.                          |
-|                          | `{{CACHEBUSTER}}`        | Server                                   | Similar to `{cb}`.                             |
-| **User Information**     | `{device_id}`            | Device/Session                           | Viewer’s device ID.                            |
-|                          | `[DEVICE-USER-AGENT]`    | Request Headers                          | URL-encoded user agent.                        |
-|                          | `{os}`                   | Device Metadata                          | Operating system.                              |
-|                          | `{Country}`              | Geolocation                              | Viewer’s country (URL-encoded).                |
-|                          | `{lat}`                  | App Request (`lat` parameter)            | Latitude sent by the app.                      |
-|                          | `{lon}`                  | App Request (`lon` parameter)            | Longitude sent by the app.                     |
-|                          | `{u_paln}`               | App Request (`u_paln` parameter)         | User plan.                                     |
-|                          | `{ifa}`                  | App Request (`ifa` parameter)            | Identifier for advertisers.                    |
-| **Screen Information**   | `{width}`                | Device Metadata                          | Screen width.                                  |
-|                          | `[CONTENT-DISPLAY-WIDTH]`| Device Metadata                          | Alternative for `{width}`.                     |
-|                          | `{{WIDTH}}`              | Device Metadata                          | Another alternative for `{width}`.            |
-|                          | `{height}`               | Device Metadata                          | Screen height.                                 |
-|                          | `[CONTENT-DISPLAY-HEIGHT]`| Device Metadata                         | Alternative for `{height}`.                    |
-|                          | `{{HEIGHT}}`             | Device Metadata                          | Another alternative for `{height}`.            |
-| **Additional Tracking**  | `[LIMIT-TRACKING]`       | Configuration                            | Tracking limit (0 or 1).                       |
-
-## **Ad Performance Reports**
-
-Monitor your ads with detailed reports on:
-- Impressions
-- Click-through rates
-- Skipped ads
-Refer to the [Ad Performance Report Tutorial](https://github.com/WWBN/AVideo/wiki/Video-Ad-Events-Report).
+Go to **Admin Panel → Plugins**, find **GoogleAds_IMA** and click **Advertising Reports**. It shows the ad events (started, quartiles, completed, skipped, clicked...) recorded by the player. The report belongs to the AD_Server plugin: enable **AD_Server** and click its **Install tables** button, even if you do not use its campaigns. See the [Video Ad Events Report](Video-Ad-Events-Report).
 
 ## Troubleshooting
 
 ### No ad appears
 
-Test with a VAST tag that is intended for testing. The following tag has been used for AVideo tests, but it is an external service and its availability is not guaranteed:
-
-```plaintext
-https://vast.forjesus.tv/vast.xml
-```
-
-| Result | What to check next |
+| What you see | What to check next |
 | --- | --- |
-| The test tag works, but your tag does not | Ask the ad provider about VAST validity, campaign dates, geographic/device targeting, consent, and inventory/no-fill responses |
-| Neither tag works | Check plugin status and parameters, HTTPS/mixed content, browser console/network errors, consent rules, and ad blockers |
-| Ads appear for one account but not another | Review paid-user, subscription, PPV, and user-specific ad settings |
+| The sample test tag works, but your tag does not | Ask your ad provider: is the tag approved, are there ads for this country and device (no "no-fill")? |
+| No tag works | Is the plugin enabled? Is an ad blocker on? Is the viewer a paid user? Is a percentage position or time checked? Look at errors in the browser console. Try unchecking **Disable VAST Proxy**. |
+| Ads appear for one account but not another | The other account may be a paid user (Subscription or PayPerView). |
+| Ads on videos but not on lives | Turn on **Pre Roll Live Stream**. |
 
-Do not disable payment plugins on a production site just to test an ad. Use a separate test account or maintenance environment and compare a user with access against one without access.
+Use a normal test account to test. Do not disable payment plugins on a live site to test ads.
 
 ### Multiple ad tags
 
-When the parameter accepts multiple tags, the plugin can try them in order. A fallback tag improves the chance of a response but cannot guarantee that an ad will be available or allowed for every viewer.
-
-```plaintext
-https://test-provider.example/vast.xml;https://company1.example/vast.xml;https://company2.example/vast.xml
-```
-
-If a test tag works while the production tag does not, send the provider the request time, affected page/device, and its VAST or network error. Remove cookies, credentials, and private viewer data before sharing logs.
+Separate several tags with `;`. They are tried in the order you wrote them. A second tag can raise the chance of getting an ad, but no tag can guarantee an ad for every viewer. If a tag fails, send your ad provider the time, page and device, and the error from the browser console.

@@ -1,36 +1,30 @@
-# SignUpAgreement Plugin
+# SignUpAgreement plugin
 
-This plugin adds one or more agreements to the registration page. Each agreement can appear as required checkbox text and may optionally open additional text in a popup.
+SignUpAgreement adds up to four agreements (for example terms of use and privacy policy) to the sign-up form. Users must tick each agreement's checkbox before they can create an account. It is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-## Configure it
+## Set it up
 
-1. Enable **SignUpAgreement** in the plugin manager.
-2. Open the plugin settings/menu.
-3. Enter a short label users can understand.
-4. Add the full agreement text or link to the current policy.
-5. Choose whether the full text opens in a popup.
-6. Save and test registration while signed out on desktop and mobile.
+1. Go to **Admin Panel → Plugins** and turn on **SignUpAgreement**.
+2. Click **Create Agreements** on the plugin row. Four boxes appear, **Agreement 1** to **Agreement 4**.
+3. For each agreement you need:
+   - **Label**: the checkbox text, for example "I accept the Terms of use". An agreement with an empty label is not used.
+   - **Text**: the full text. It is shown in a scrolling box above the checkbox. You can also leave it empty and put a link to your policy page in the label.
+   - **Use as a Popup**: leave it unticked for a checkbox agreement.
+4. Save, sign out and open the sign-up page to check it, on a computer and on a phone.
 
-## Before publishing
+In **Edit parameters**, `termsOfUse` (default "Terms of use") is the title shown next to each scrolling text box.
 
-- Have the wording reviewed for the countries and service you operate in.
-- State which documents users accept and keep a dated copy of each version.
-- Explain what happens when terms change.
-- Make privacy information available before users submit personal data.
-- Do not treat this plugin or this documentation as legal advice.
+## Good to know
 
-If public registration is disabled, the agreement will not create a registration page by itself.
+- Agreements appear only on the normal sign-up form. Users who create their account through social login or LDAP never see them, and the form does not exist when CustomizeUser `disableNativeSignUp` is on.
+- The plugin does not record which version of the text each user accepted. Keep dated copies of your texts.
+- This plugin is not legal advice. Have your texts checked for the countries where you operate.
 
-## Related registration plugins
+## Problems
 
-| Plugin | Added value |
+| Problem | What to check |
 | --- | --- |
-| [CookieAlert](CookieAlert-Plugin) | Displays a cookie and privacy notice. |
-| [LoginControl](LoginControl-Plugin) | Adds extra controls to the sign-in process. |
-| [CustomizeUser](CustomizeUser-Plugin) | Controls registration, verification, and user options. |
+| The checkbox does not appear | The agreement has a **Label**, **Use as a Popup** is unticked, the plugin is on, and you are looking at the sign-up page while signed out. |
+| An agreement with **Use as a Popup** does not appear | Untick **Use as a Popup** and use it as a checkbox agreement. |
 
-## Common questions
-
-**Why is the checkbox missing?** Confirm the agreement is active, assigned to registration, saved, and visible while signed out.
-
-**Does the plugin prove legal consent by itself?** Define wording, versioning, records, withdrawal, and retention with appropriate legal advice.
+Related: [CookieAlert](CookieAlert-Plugin) (cookie notice), [CustomizeUser](CustomizeUser-Plugin) (sign-up options).

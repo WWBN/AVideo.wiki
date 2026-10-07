@@ -1,81 +1,118 @@
-The YPTWallet plugin stores account credits that users can spend through compatible AVideo plugins. PayPalYPT and StripeYPT can add funds to the wallet; their payment providers may still charge transaction fees.
+The YPTWallet plugin gives every user an account balance on your site. Users add money with a payment gateway, then spend it on paid features: [Subscription](Subscription-Plugin) plans, [PayPerView](PayPerView-Plugin) videos, [FansSubscriptions](FansSubscriptions-Plugin), [Gift](Gift-Plugin)s, AI services and donations. Creators can also receive money in their wallet (sales, donations, [rewards per view](MonetizeUsers-Plugin)) and ask you to withdraw it. YPTWallet is free.
 
-You can refer to the PayPalYPT plugin setup [here](https://github.com/WWBN/AVideo/wiki/PayPalYPT-Plugin) and StripeYPT plugin setup [here](https://github.com/WWBN/AVideo/wiki/StripeYPT-Plugin).
+The real money is paid into **your** payment account (PayPal, Stripe...). The wallet is the balance AVideo keeps for each user.
 
----
+## How the money moves
+
+| Action | Wallet movement |
+| --- | --- |
+| A user adds funds with a gateway | The user's wallet goes up. The money arrives in your gateway account. |
+| A user buys a Subscription plan | The price moves from the user's wallet to the site owner's wallet. |
+| A user buys a PayPerView video | The price moves to the video owner's wallet; the plan's admin share then moves to the site owner. |
+| A user donates from the wallet | The amount moves to the creator's wallet. |
+| A creator withdraws | The amount moves to the site owner's wallet as a pending request. You pay the creator outside AVideo (or PayPal pays automatically). |
+
+The "site owner" wallet is the user ID in `manualWithdrawFundsTransferToUserId` (default `1`, usually the first admin). Keep `manualAddFundsTransferFromUserId` set to the same user.
+
+## Set up the wallet
+
+1. Go to **Admin Panel → Plugins**, enable **YPTWallet** and click **Install tables**.
+2. Go to **Admin Panel → Settings → Payments Settings** and set `currency` (for example `USD`), `currency_symbol` (for example `$`) and `decimalPrecision` (2 for most currencies).
+3. Enable and configure at least one payment gateway plugin, then turn on its matching option in the YPTWallet parameters (**Admin Panel → Plugins → YPTWallet → Edit parameters**):
+
+| Gateway plugin | YPTWallet option to turn on |
+| --- | --- |
+| [PayPalYPT](PayPalYPT-Plugin) | `enablePlugin_YPTWalletPayPal` |
+| [StripeYPT](StripeYPT-Plugin) | `enablePlugin_YPTWalletStripe` |
+| [AuthorizeNet](AuthorizeNet-Plugin) | `enablePlugin_YPTWalletAuthorizeNet` |
+| [BTCPayments](BTCPayments-Plugin) | `enablePlugin_YPTWalletBTC` |
+| [RazorPayYPT](RazorPayYPT-Plugin) | `enablePlugin_YPTWalletRazorPay` (check **Show Experimental Options**) |
+
+4. On the YPTWallet row, click **Test Payments** to check the payment buttons.
+
+Users open their wallet from the wallet button in the top menu (`showWalletOnTopMenu`) or from a tab in **My Account** (`showWalletOnProfile`). The menu has **Add Funds**, **Withdraw Funds**, **Transfer Funds**, **History** and **Configuration**. Admins also see **Manage Wallets** (see and edit any balance) and **Pending Requests**.
+
+The **Wallet Exports** button on the YPTWallet row downloads transactions and balances as CSV or PDF.
 
 ### 💰 **Adding Funds**
 
-Users can top up their wallets through various means. The site administrator has the option to approve or cancel the request manually. Once approved, the credits are automatically added to the user's wallet.
+**Automatic (gateway):** the user opens **Add Funds**, chooses an amount and pays with one of the enabled gateways. The balance is added when the gateway confirms the payment. The amounts offered come from `addFundsOptions` (default `[5,10,20,50]`).
 
-#### 🛠 Configuration
-- **decimalPrecision**: Set the decimal precision of the currency used (e.g., 2 for USD).
-- **wallet_button_title**: The label for the wallet button at the top.
-- **add_funds_text**: Text displayed on the add funds page.
-- **add_funds_success_success**: Text displayed upon a successful funds addition.
-- **add_funds_success_cancel**: Text displayed when the user cancels adding funds.
-- **add_funds_success_fail**: Text displayed when funds addition fails.
-- **addFundsOptions**: A JSON array with value options for adding funds (e.g., [5,10,20,50]).
+**Manual (for example a bank transfer):** turn on `enableManualAddFundsPage` (advanced option). The user tells you how much they paid and adds **Information**. You receive an e-mail at `manualAddFundsNotifyEmail` and the request appears in **Pending Requests**. When you set it to success, the amount moves from the site owner's wallet to the user, so the site owner's wallet must have enough balance (set it in **Manage Wallets**).
 
----
+Texts you can change: `wallet_button_title`, `add_funds_text`, `add_funds_success_success`, `add_funds_success_cancel`, `add_funds_success_fail`, `manualAddFundsMenuTitle`, `manualAddFundsPageButton`.
 
-### 💸 **Withdrawing Funds**
+## Withdrawl funds
 
-The **Withdrawing Funds** feature allows users to request withdrawals from their wallets, with the funds transferred manually by the administrator to their preferred payment method. This method is recommended for better control and security.
+Users can ask to take money out of their wallet (for example creators who earned money on your site).
 
-#### 🔍 **Manual Withdrawals (Recommended)**
-- **How It Works**: When users request a withdrawal, the amount is deducted from their wallet and marked as 'pending' until the admin processes the request manually.
-- **Processing**: The admin can either approve the request (and process the transaction) or cancel it, in which case the funds are refunded to the user's wallet.
-- **Withdraw Options**: The available withdrawal amounts are configurable using the **withdrawFundsOptions** parameter (e.g., [5,10,20,50,100,1000]).
+**Manual withdrawals** (`enableManualWithdrawFundsPage`, on by default):
 
-#### 🤖 **Automatic Withdrawals (via PayPal)**
-- **How It Works**: Automated withdrawals can be set up via PayPal, but both the admin and user must have valid PayPal accounts.
-- **PayPal Setting**: Enable this using **enableAutoWithdrawFundsPagePaypal** (default is false).
+1. The user opens **Withdraw Funds**, picks an amount (the list comes from `withdrawFundsOptions`) and writes in **Information** where to send the money. The page shows the **Fee** and the **Final** amount.
+2. The full amount leaves the user's wallet right away and the request appears as pending in **Pending Requests**.
+3. You pay the **Final** amount outside AVideo (bank, PayPal...), then mark the request as success.
+4. If you cancel the request, the amount goes back to the user's wallet.
 
-#### 🛠 Configuration
-- **withdraw_funds_text**: Text displayed on the withdrawal request page.
-- **withdraw_funds_success_success**: Text displayed when a withdrawal request is successfully submitted.
-- **withdraw_funds_success_fail**: Text displayed if the withdrawal fails.
-- **manualWithdrawFundsMenuTitle**: Menu label for withdrawals.
-- **manualWithdrawFundsPageButton**: Button text for withdrawal requests.
-- **manualWithdrawFundsNotifyEmail**: Admin email for withdrawal notifications.
+**Withdraw Funds Site Cut Percentage** (`withdrawFundsSiteCutPercentage`, default 10%) is the fee kept by the site on each withdrawal, for example to cover gateway fees.
 
----
+If `CryptoWalletEnabled` is on, users can save a crypto wallet address (named by `CryptoWalletName`) in the wallet **Configuration**, and it is added to their requests.
+
+**Automatic withdrawals with PayPal** (`enableAutoWithdrawFundsPagePaypal`, off by default):
+
+- Your PayPal account must be approved for PayPal Payouts, and [PayPalYPT](PayPalYPT-Plugin) must be configured.
+- Each user must enter a **PayPal payout email** in **My Account**.
+- The money is sent immediately when the user asks, without your review.
+
+Texts you can change: `withdraw_funds_text`, `withdraw_funds_success_success`, `withdraw_funds_success_fail`, `manualWithdrawFundsMenuTitle`, `manualWithdrawFundsPageButton`.
+
+## Transfer funds
+
+Users can send part of their balance to another user (**Transfer Funds**, by username or e-mail). Turn on `hideTransferFunds` to hide this option.
+
+## Donation from wallet
+
+Viewers can donate from their wallet to the creator of a video or live. This is set up in the [CustomizeUser plugin](CustomizeUser-Plugin) (**Admin Panel → Plugins → CustomizeUser → Edit parameters**):
+
+| Option | What it does |
+| --- | --- |
+| `allowWalletDirectTransferDonation` | Shows the donation button next to the player (off by default) |
+| `donationWalletButtonLabel` | Button text (default **Donate from your wallet**) |
+| `UsersCanCustomizeWalletDirectTransferDonation` | Creators get a **Donations Options** tab in **My Account** to create their own buttons (value, label, thank-you message, flying icon) |
+| `defaultDonationMessage` | Default message of a donation |
+| `disableCaptchaOnWalletDirectTransferDonation` | Removes the captcha from the donation form |
+
+The viewer must be logged in and have enough balance. The whole amount goes to the creator's wallet; the site keeps nothing. The creator can then withdraw it (see [Withdrawl funds](#withdrawl-funds)).
+
+![Donation from the AVideo wallet](https://user-images.githubusercontent.com/18009293/179529446-97f05cc4-4a9e-4bef-9c93-297ce09affaf.png)
 
 ### 💲 **Virtual Currency**
 
-You can enable a **virtual currency** system within the platform. This currency will not directly correspond to real-world money but can be exchanged and displayed in the wallet.
+You can show balances in a virtual currency (for example hearts) instead of money.
 
-#### 🛠 Configuration
-- **virtual_currency**: Name of the virtual currency (e.g., HEART).
-- **virtual_currency_symbol**: Symbol of the virtual currency (e.g., ❤).
-- **virtual_currency_exchange_rate**: Defines how many virtual currencies equate to one real-world currency unit. For example, an exchange rate of 2 means 1 real currency = 2 virtual currencies.
-- **virtual_currency_decimalPrecision**: Decimal precision of the virtual currency. For instance, if set to 2.5, purchasing 2 units of real currency will be equivalent to 5 virtual currency units.
-- **virtual_currency_enable**: Boolean to enable or disable virtual currency. If set to false, this feature is disabled.
-
----
+- `virtual_currency_enable`: turn it on (off by default).
+- `virtual_currency` and `virtual_currency_symbol`: name and symbol (default `HEART` and `❤`).
+- `virtual_currency_exchange_rate`: how many virtual units the user gets for 1 unit of real money added (default `2`).
+- `virtual_currency_decimalPrecision`: decimals shown for the virtual currency.
 
 ### 🔧 **Additional Configuration Options**
 
-- **showWalletOnlyToAdmin**: Whether to show the wallet only to admins or selected user groups.
-- **showWalletOnProfile**: Option to display the wallet on the user's profile.
-- **showWalletOnTopMenu**: Display the wallet on the top menu bar.
-- **CryptoWalletName**: Label for cryptocurrency wallet (e.g., "Bitcoin Wallet Address").
-- **CryptoWalletEnabled**: Whether to enable cryptocurrency wallets (false by default).
-- **hideTransferFunds**: Hide the option to transfer funds between users.
-- **hideConfiguration**: Hide the configuration page for non-admin users.
-
----
+| Option | What it does |
+| --- | --- |
+| `showWalletOnlyToAdmin` | **Show Wallet to Admin and selected user groups**: only admins and user groups with the permission **Can see wallet** ([Permissions plugin](Permissions-Plugin)) see the wallet |
+| `showWalletOnProfile` | Shows the wallet as a tab in **My Account** |
+| `showWalletOnTopMenu` | Shows the wallet button in the top menu |
+| `hideConfiguration` | Hides the **Configuration** item of the wallet menu |
+| `enableAutomaticAddFundsPage` | Shows **Add Funds** (gateway payments) |
 
 ### 🔔 **Important Note on Payment Gateway Fees**
 
-When users add funds to their wallet via PayPal or Stripe, they will see the **full amount** added to their AVideo wallet. However, it's crucial to understand that **payment gateways** such as PayPal and Stripe typically charge a **processing fee** for handling transactions. The fees may vary depending on the **location of the user** or the **specific agreement** the website owner has with the payment gateway.
+When a user adds funds, the full amount is added to the wallet, but the gateway (PayPal, Stripe...) keeps a fee. For example, a user who adds $10 sees $10 in the wallet, while you receive $10 minus the gateway fee. Plan your prices, plan splits and the withdrawal site cut with this in mind.
 
-#### 📌 **How Payment Gateway Fees Work**
-- **Example 1: Adding Funds via PayPal**
-  - If a user adds **$10** to their AVideo wallet using PayPal, they will receive the full **$10** credit in their AVideo wallet. However, PayPal might deduct **3%** or **$0.30** as a processing fee.
-  - This means the **website owner** (you) will receive **$9.70** in your PayPal account, while the user will still see **$10** in their AVideo wallet.
+## Common questions
 
-- **Example 2: Adding Funds via Stripe**
-  - Suppose a user adds **$50** via Stripe. Stripe might charge a processing fee of **2.9%** plus **$0.30**.
-  - In this case, the user will see the full **$50** credited to their AVideo wallet, but the **website owner** will receive **$48.25** after Stripe deducts its processing fees.
+| Problem | What to check |
+| --- | --- |
+| No payment button on **Add Funds** | Is the gateway plugin enabled and is its `enablePlugin_YPTWallet...` option on? |
+| The user paid but the balance did not change | Check the gateway's webhook/IPN (see the gateway's page) and the AVideo log. |
+| A manual add-funds approval fails | The site owner's wallet does not have enough balance. |
+| A user cannot see the wallet | Check `showWalletOnlyToAdmin` and the **Can see wallet** permission. |

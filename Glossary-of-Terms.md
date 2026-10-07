@@ -20,7 +20,9 @@ A simple guide to understanding AVideo terminology. No technical background requ
 | [Plugin](#plugin) | Feature add-on |
 | [UserGroup](#usergroup) | User organization tool |
 | [Embed](#embed) | Video on other websites |
-| [DVR](#dvr) | Live stream recording |
+| [DVR](#dvr) | Rewind a live stream |
+| [Stream key](#stream-key) | Secret password for going live |
+| [Cron job](#cron-job) | Task the server runs on a schedule |
 | [Following a Channel](#subscription-plugin-vs-following-a-channel) | Get updates from creators (free) |
 | [Subscription Plugin](#subscription-plugin-vs-following-a-channel) | Paid membership system |
 
@@ -46,7 +48,7 @@ The **Encoder** is a behind-the-scenes component that converts your uploaded vid
 
 ### RTMP
 
-**RTMP** (Real-Time Messaging Protocol) is the technology that carries your live video stream from your computer to your AVideo server. Imagine it as a video pipeline—when you go live using software like OBS, RTMP is the "tube" that transports your video in real-time to your platform. It's fast and reliable, which is why it's the standard for live streaming.
+**RTMP** (Real-Time Messaging Protocol) is the technology that carries your live video stream from your computer to the live server (NGINX with the RTMP module) used by your AVideo site. Imagine it as a video pipeline—when you go live using software like OBS, RTMP is the "tube" that transports your video in real-time to your platform. It's fast and reliable, which is why it's the standard for live streaming.
 
 → Related: [How to Make a Live Stream](https://github.com/WWBN/AVideo/wiki/How-to-make-a-live-stream) | [Live Plugin](https://github.com/WWBN/AVideo/wiki/Live-Plugin)
 
@@ -96,7 +98,7 @@ Higher resolution = sharper video, but also larger file size and more bandwidth 
 
 ### Bitrate
 
-**Bitrate** is the amount of video data transmitted per second, usually measured in Mbps (megabits per second) or Kbps (kilobits per second). Higher bitrate means better quality but requires faster internet. Think of it like water pressure in a hose—higher pressure (bitrate) delivers more water (video data) per second, resulting in a clearer picture. AVideo automatically adjusts bitrate based on the viewer's internet speed.
+**Bitrate** is the amount of video data transmitted per second, usually measured in Mbps (megabits per second) or Kbps (kilobits per second). Higher bitrate means better quality but requires faster internet. Think of it like water pressure in a hose—higher pressure (bitrate) delivers more water (video data) per second, resulting in a clearer picture. When a video is delivered as HLS with several resolutions, the player can switch to a lower bitrate automatically when the viewer's connection is slow.
 
 → Related: [Adaptive Bitrates on Livestream](https://github.com/WWBN/AVideo/wiki/Adaptive-Bitrates-on-Livestream)
 
@@ -136,9 +138,27 @@ A **UserGroup** is a way to organize users into categories and control what they
 
 ### DVR
 
-**DVR** (Digital Video Recording) in streaming context means recording a live stream so viewers can watch it later or rewind during the broadcast. Just like a home DVR that records TV shows, AVideo's DVR feature captures your live content. This is useful for viewers who miss the live broadcast or want to replay a moment they just watched.
+**DVR** (Digital Video Recording) lets viewers pause and rewind a live stream while it is still on air, back as far as the live server keeps the stream (set by `hls_playlist_length` in the live server's `nginx.conf`). The administrator can turn it off with the Live plugin option **Disable DVR**.
 
-→ Related: [Record Live Stream](https://github.com/WWBN/AVideo/wiki/Record-Live-Stream)
+Keeping the whole broadcast as a normal video after it ends is a separate feature: recording.
+
+→ Related: [Live Plugin](https://github.com/WWBN/AVideo/wiki/Live-Plugin) | [Record Live Stream](https://github.com/WWBN/AVideo/wiki/Record-Live-Stream)
+
+---
+
+### Stream key
+
+A **stream key** is the secret code that identifies your channel when you go live from software such as OBS. You copy the RTMP server URL and the stream key from AVideo into the broadcasting software. Anyone who has your stream key can broadcast on your channel, so never share it.
+
+→ Related: [How to Make a Live Stream](https://github.com/WWBN/AVideo/wiki/How-to-make-a-live-stream)
+
+---
+
+### Cron job
+
+A **cron job** is a task the server runs automatically on a schedule. AVideo needs one: the Scheduler, which must run every minute. Without it, videos with a release date are not published and scheduled e-mails are not sent.
+
+→ Related: [Scheduler Plugin](https://github.com/WWBN/AVideo/wiki/Scheduler-Plugin) | [Email and scheduled tasks](https://github.com/WWBN/AVideo/wiki/Admin-Manual#email-and-scheduled-tasks)
 
 ---
 
@@ -154,7 +174,7 @@ A **thumbnail** is the small preview image representing a video. It's what viewe
 
 A **playlist** is a collection of videos grouped together, played in order. Users can create playlists to organize content by topic, series, or any theme. Think of it like a music playlist, but for videos.
 
-→ Related: [AVideo Platform Channel Programming Documentation](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-Channel-Programming-Documentation)
+→ Related: [PlayLists Plugin](https://github.com/WWBN/AVideo/wiki/PlayLists-Plugin) | [AVideo Platform Channel Programming Documentation](https://github.com/WWBN/AVideo/wiki/AVideo-Platform-Channel-Programming-Documentation)
 
 ---
 
@@ -175,9 +195,9 @@ These are two different features that can be confusing:
 | **Following a Channel** | Get notified when a creator posts new videos | Free |
 | **Subscription Plugin** | Pay recurring fees to access premium content | Paid |
 
-**Following a channel** is like subscribing on YouTube—you follow creators to see their new videos in your feed.
+**Following a channel** is like subscribing on YouTube: viewers select the **Subscribe** button on a channel and can choose to be notified of new videos.
 
-**The Subscription Plugin** is for monetization. Site owners can create paid membership plans where users pay monthly/yearly to access exclusive content.
+**The Subscription Plugin** is for monetization (a paid add-on). Site owners can create paid membership plans where users pay to access exclusive content.
 
 → Related: [Subscription Plugin](https://github.com/WWBN/AVideo/wiki/Subscription-Plugin) | [How To Make Money on AVideo](https://github.com/WWBN/AVideo/wiki/How-To-Make-Money-on-AVideo-Platform)
 
@@ -199,6 +219,5 @@ An **API** (Application Programming Interface) lets other software communicate w
 
 ## Need More Help?
 
-- 📖 [Full Wiki Documentation](https://github.com/WWBN/AVideo/wiki)
-- ❓ [Frequently Asked Questions](https://github.com/WWBN/AVideo/wiki/Frequently-Asked-Questions)
-- 💬 [Discord Community](https://discord.gg/avideo)
+- [Full Wiki Documentation](https://github.com/WWBN/AVideo/wiki)
+- [Frequently Asked Questions](https://github.com/WWBN/AVideo/wiki/Frequently-Asked-Questions)

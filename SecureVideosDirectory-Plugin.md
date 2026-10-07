@@ -1,98 +1,77 @@
 # SecureVideosDirectory plugin
 
-SecureVideosDirectory helps AVideo authorize media delivery instead of allowing every file URL to be used directly. It is one layer of access control, not DRM: an authorized viewer can still record or capture delivered content.
+SecureVideosDirectory stops people from playing or downloading your video files directly by their file address. Video files then play only from your site (or from sites and apps you allow). It can also control where your videos may be embedded and show a watermark with the viewer's details.
 
-## Before enabling it
+SecureVideosDirectory is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-- Make a backup and test on staging.
-- Confirm normal local playback works first.
-- Identify whether the site uses Apache, Nginx, a proxy, CDN or external storage.
-- Confirm the web server supports the protected-file method used by your deployment, such as Apache XSendFile.
-- Keep a normal public test video and a protected test video for comparison.
+It is access control, not DRM: a viewer who can watch a video can still record the screen.
 
-| What you need | Why it is needed |
-| --- | --- |
-| AVideo administrator account | Enables and configures the plugin |
-| Server administrator or root access | Installs and configures Apache XSendFile when local Apache storage is used |
-| A known real video path | Prevents XSendFile from authorizing the wrong directory |
-| A backup and test video | Gives you a safe way to undo and verify the change |
+## Requirements
 
-## Apache XSendFile
-
-For Debian or Ubuntu with Apache, follow [Install Apache XSendFile](Install-Apache-XSendFIle). That page provides one copy-and-paste block that installs the module, checks the configuration, and reloads Apache.
-
-The trusted media path must be the real location used by this installation. Nginx and container deployments require different configuration; Apache instructions do not apply to them.
+- Apache with the **XSendFile** module enabled and allowed for the AVideo folder. Without it, Apache sends video files directly and this plugin cannot block them. Follow [Part 2 of Move and protect video files](Moving-videos-directory-and-securing-files-from-direct-access-to-the-video-source-file#part-2-protect-the-video-files) (server access needed). Nginx is not covered.
+- Videos stored on your server. Files on CDN Storage, S3, B2 or FTP are served by that service, not through this plugin.
 
 ## Enable and test
 
-1. Open **Plugins**, enable **SecureVideosDirectory**, and review its parameters.
-2. Test an authorized video from the normal player.
-3. Copy the media request URL and test it while signed out.
-4. Test an unauthorized user, an authorized group member and an administrator.
-5. Test seeking, HLS/MP4, subtitles, downloads, embeds and CDN/storage combinations you use.
-6. Inspect failed requests and `videos/avideo.log` before changing permissions.
+1. Open **Plugins** (left menu), find **SecureVideosDirectory**, enable it.
+2. On the plugin row, click **Test xsendfile**. You must see `"test": "VideosDirectory"`. A blank page means XSendFile is not working yet.
+3. The **Configure Directory** button shows the XSendFile setup for your server and whether it is detected.
+4. Play a video on your site: it must play normally.
+5. In the browser's developer tools (F12 → **Network**), copy the address of the video file, remove the part that starts with `?`, and open it in a private window. It must show `Empty Token` instead of the video.
+6. Test seeking, HLS and MP4 videos, subtitles, downloads and embeds that you use.
 
-The log can show the real media path used by the plugin. This is helpful when a file was moved or an XSendFile path is wrong.
+If videos stop playing, disable the plugin and check the log (**Log file** in the left menu). The log shows the file paths the plugin used, which helps when files were moved:
 
 ![Log example showing the paths used by SecureVideosDirectory](https://user-images.githubusercontent.com/18009293/89545475-c74feb00-d7d9-11ea-8936-12c32412d87a.png)
 
-## Restricting embeds
+## Main settings
 
-The plugin can use `embedWhiteList` and request-header allowlists. Treat them as compatibility controls, not strong identity proof: `User-Agent` and `X-Requested-With` headers can be forged by a client.
+Open **Plugins** → **SecureVideosDirectory** → **Edit parameters**. Some settings are hidden until you tick **Show Advanced Options** or **Show Experimental Options** at the top of the form.
 
-For `embedWhiteList`, add only domains you control or trust. Wildcards increase scope; prefer exact hostnames when possible. After saving, test from both an allowed and a disallowed page.
+| Setting | What it does |
+| --- | --- |
+| **Enable Token on Videos URL** (advanced) | Video file addresses opened outside your site must carry a token, and a copied link stops working when its token expires. On by default. |
+| **Token Timeout** (advanced) | How many seconds a token is valid. Default `21600` (6 hours). |
+| **Disable embed mode** | Nobody can embed your videos, except sites in **Embed Sites Whitelist**. |
+| **Play Only Whitelisted** | Videos play only when embedded on whitelisted sites or apps; normal playback on your own site is blocked. |
+| **Embed Sites Whitelist** | Sites allowed to embed your videos (see below). |
+| **Users can create embed whitelists on his videos** | Adds an **Embed Whitelist** button to each video in **My videos**, so the owner can limit where that video is embedded. |
+| **User Agent Whitelist**, **HTTP_X_REQUESTED_WITH Whitelist** (advanced) | Allow a specific app that identifies itself with these headers. |
+| **Screen protect** | Shows the viewer's IP address in random places when the browser tab loses focus. On by default. |
+| **Dynamic watermark** (experimental) | Shows the user name and IP address over the video, moving around. Uses no server resources. |
+| **Use encoder watermark** (experimental) | Burns the watermark into the video with the Encoder. Uses a lot of Encoder resources. The Encoder's `configuration.php` must contain `$global['watermarkDomainWhitelist'] = array('https://your-domain.com/');` (the plugin description shows the exact line for your site). |
 
-Add one pattern per line:
+## Embed whitelist
 
-| Pattern | What it allows | Example match |
+The site-wide **Embed Sites Whitelist** is used only when **Disable embed mode** or **Play Only Whitelisted** is checked. A per-video list (from the **Embed Whitelist** button) applies to that video even when both are unchecked. Your own site is always allowed unless **Play Only Whitelisted** is checked.
+
+Add one site per line:
+
+| Pattern | Allows | Example match |
 | --- | --- | --- |
-| `example.com` | Only that exact domain | `example.com` |
-| `*.example.com` | All subdomains below that domain | `video.example.com` |
-| `example*.com` | Names beginning with the text before `*` | `example-partner.com` |
-| `*.example.*` | Any subdomain and any ending around that name | `player.example.net` |
+| `example.com` | Only that exact site | `example.com` |
+| `*.example.com` | All subdomains | `video.example.com` |
+| `example*.com` | Names that start with the text before `*` | `example-partner.com` |
+| `*.example.*` | Any subdomain and any ending | `player.example.net` |
 
-Example:
+Use the narrowest pattern that works. After saving, test from an allowed and from a blocked page.
 
-```text
-*.mycompany.com
-partner1.com
-partner*.net
-*.trusted.*
-```
-
-Use the narrowest pattern that works. For example, `partner1.com` is safer than `*.partner1.*` because it allows fewer unrelated hosts.
-
-Header allowlists such as `userAgentWhitelist` and `HTTP_X_REQUESTED_WITHWhitelist` should be used only when a specific trusted application requires them. Do not put passwords or API keys in these fields.
-
-These two fields use a JSON array, including square brackets and quotation marks:
+The two header whitelists use a JSON list, with brackets and quotes:
 
 ```json
-["TrustedPlayer/1.0", "TrustedMobileApp/2.0"]
+["TrustedMobileApp/2.0", "com.example.android"]
 ```
 
-```json
-["com.example.android", "com.example.ios"]
-```
-
-`userAgentWhitelist` checks the browser/app identification text. `HTTP_X_REQUESTED_WITHWhitelist` checks a request header commonly sent by mobile apps. Both headers can be copied or forged, so they are compatibility filters, not passwords.
+The text matches if it appears anywhere in the header. These headers can be faked, so use them only when a specific app needs them, and never put passwords in them.
 
 ## Common problems
 
-**Every video returns 403:** disable the plugin temporarily, verify XSendFile/real paths and inspect the authorization log. Do not make all directories world-writable.
-
-**Local files work but CDN files fail:** confirm whether the selected CDN/storage integration supports this protection flow; origin authorization does not automatically protect an external public object.
-
-**Embed works everywhere despite a whitelist:** verify the request actually uses the protected embed path and that proxy/CDN caching is not serving an old public response.
-
-**Seeking/download fails:** check range-request handling and the response headers from the web server/proxy.
-
-## Related delivery products
-
-| Product or plugin | Added value |
+| Problem | What to check |
 | --- | --- |
-| [Install Apache XSendFile](Install-Apache-XSendFIle) | Efficient protected delivery for supported local Apache setups |
-| [VideoHLS](VideoHLS-Plugin) | Adaptive playback for changing viewer connections |
-| [CDN](CDN-Plugin) | Faster, more reliable delivery to viewers in many locations |
-| [CDN Storage](CDN-Storage) | Managed remote capacity for a growing video library |
+| **Test xsendfile** shows a blank page | XSendFile is not installed or not allowed for the AVideo folder. See the requirements above. |
+| Every video fails | Disable the plugin, confirm videos play, then run **Test xsendfile** again. |
+| A direct file link still downloads | The link still has a valid token (wait for **Token Timeout**), **Enable Token on Videos URL** is off, the XSendFile test fails, or the file is on remote storage. |
+| Embeds still work everywhere | Check **Disable embed mode**; the whitelist alone does nothing. A CDN or proxy may also be serving an old copy. |
+| A partner site cannot embed | Add its exact address to **Embed Sites Whitelist** and test again. |
 
-Also review [video embed URL options](Video-Embed-URL-for-AVideo) when protected videos will be shown on another website.
+Related: [Video embed URL options](Video-Embed-URL-for-AVideo), [VideoHLS plugin](VideoHLS-Plugin).

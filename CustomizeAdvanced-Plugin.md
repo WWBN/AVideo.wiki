@@ -1,7 +1,7 @@
-# CustomizeAdvanced plugin documentation
+# CustomizeAdvanced plugin
 
-See [Advanced Customization](Advanced-Customization-Plugin). This plugin contains many site-wide switches; change one option at a time, record the previous value and test while signed out.
+This page moved to [Advanced Customization plugin (CustomizeAdvanced)](Advanced-Customization-Plugin).
 
-In the AVideo interface, open **Admin → Plugins → CustomizeAdvanced → Edit parameters**.
+In short: CustomizeAdvanced is free and always enabled. Open the left menu → **Plugins**, find **CustomizeAdvanced**, click **Edit parameters** and tick **Show Advanced Options** to see all options. Change one option at a time and click **Save changes**.
 
-For branding/CSS use [Customize](Customize-Plugin) instead. Resetting CustomizeAdvanced removes saved parameters and can change many features at once.
+For the footer, About page and site colors, see [Customize Plugin](Customize-Plugin). For your own CSS or JavaScript, see [Add a custom CSS or JavaScript](Site-Design-and-Templates#add-a-custom-css-or-javascript).

@@ -1,176 +1,134 @@
-This guide provides developers with detailed instructions for accurately collecting and sending video and ad play statistics to AVideo. These statistics are crucial for generating reliable reports on user interactions and ad performance.
+This guide is for developers who build their own player or app (mobile, smart TV, custom web player) on top of an AVideo site. It explains which requests to send so that video views, watch time and ad events appear in the AVideo reports.
 
-> **Note:** If you are developing a custom application using our API, it is essential to implement these statistics tracking methods to ensure accurate reporting. On the **AVideo** platform, these events and statistics are already implemented, so following these guidelines ensures consistency and completeness in your custom app.
+> **Note:** The AVideo website player already sends all of these requests. You only need this guide for your own player or app.
 
-### 📌 Quick Links
-- [**🎥 Video Play Statistics Guide**](#1-video-play-statistics-)
-- [**🛑 Ad Play Statistics Guide**](#2-ad-play-statistics-)
-
----
-
-## 📊 Overview
-
-AVideo tracks:
-- **Video Play Statistics**: Monitors when videos start, end, and logs viewing duration. Requests should be sent every **30 seconds** while the video is playing to log progress.
-- **Ad Play Statistics**: Captures events and interactions with ads for detailed reporting.
+### Quick Links
+- [Video Play Statistics](#1-video-play-statistics)
+- [Ad Play Statistics](#2-ad-play-statistics)
 
 ---
 
-## 1. **Video Play Statistics** 🎥
+## Overview
 
-### Tracking Requirements
+AVideo records:
+- **Video play statistics**: views, the current position and the time watched. They feed the view counter, the watch-time reports and plugins such as [VideosStatistics](VideosStatistics-Plugin) and [MonetizeUsers](MonetizeUsers-Plugin).
+- **Ad play statistics**: ad events (started, completed, skipped, clicked...). They feed the [Video Ad Events Report](Video-Ad-Events-Report).
 
-For video tracking, developers must capture:
-- **Play Event**: When the video starts.
-- **End Event**: When the video finishes.
-- **Progress Tracking**: Send a request every **30 seconds** when the video is playing to log the current playback position (`currentTime`) and accumulated play duration (`seconds_watching_video`).
+In the examples, replace `your-site.com` with your site address.
 
-The seek action should not be treated as a distinct event but should be incorporated as part of the regular progress tracking process, along with the play and end events.
+---
+
+## 1. Video Play Statistics
+
+### When to send a request
+
+Send a request:
+- when the video starts playing,
+- when it is paused,
+- when it ends,
+- every **30 seconds** while it plays.
+
+A seek is not a separate event: the next request simply carries the new position.
 
 ### Endpoint
-**URL**: `{webSiteRootURL}/objects/videoAddViewCount.json.php`
+
+`https://your-site.com/objects/videoAddViewCount.json.php`
+
+Method: `POST`, with normal form fields (`application/x-www-form-urlencoded`), not JSON.
 
 ### Parameters
 
-| **Parameter**           | **Description**                                               | **Required** | **Example**       |
-|------------------------|---------------------------------------------------------------|--------------|------------------|
-| `id`                   | The unique ID of the video being watched.                     | Yes          | `4416`           |
-| `currentTime`          | The current position in the video (in seconds).               | Yes          | `120`            |
-| `seconds_watching_video` | Duration watched since the last log (in seconds).            | Yes          | `30`             |
-| `PHPSESSID`            | The PHP session ID, identifying the user's session.           | Yes          | `ea0ga3uh3ej0hdlplbs706nva3` |
-| `user`                 | The username for authentication.                              | No           | `username`       |
-| `pass`                 | The password or token for authentication.                     | No           | `userpassword`   |
+| Parameter | Where | Description | Required | Example |
+| --- | --- | --- | --- | --- |
+| `id` | POST field | The video ID | Yes | `4416` |
+| `currentTime` | POST field | Current position in the video, in seconds | Yes | `120` |
+| `seconds_watching_video` | POST field | Seconds actually watched **since the previous request** (do not count paused time) | Yes | `30` |
+| `PHPSESSID` | URL query string | The viewer's session ID (see below) | Recommended | `ea0ga3uh3ej0hdlplbs706nva3` |
+| `user`, `pass` | POST field | Username and password, so the view is linked to that user | No | |
 
-### Example API Call
+### Session and cookies
 
-**1. Initial Play Event**
-When the video starts:
-```json
-POST {webSiteRootURL}/objects/videoAddViewCount.json.php
-{
-    "id": "4416",
-    "currentTime": "0",
-    "seconds_watching_video": "0",
-    "PHPSESSID": "ea0ga3uh3ej0hdlplbs706nva3",
-    "user": "username",
-    "pass": "userpassword"
-}
+- The request must carry the site's session cookie. Without it the answer is `"msg": "Cookie is disabled"` and nothing is recorded. Use a cookie jar: open any page of the site once (for example the video page), then send the statistics requests with the same cookies. Apps whose User-Agent contains `AVideoMobileApp` skip this check.
+- `PHPSESSID` is read only from the URL query string, not from the POST body. The JSON answer returns the current `session_id`; keep using it.
+- One view is counted per video per session. Later requests in the same session only update the position and watch time.
+- Without `user`/`pass` (or a logged-in session), the view is recorded but not linked to a user.
+- Bots are ignored, and each client is limited to 240 requests per minute.
+
+### Example
+
+```bash
+curl -c cookies.txt -b cookies.txt \
+  -d "id=4416" -d "currentTime=120" -d "seconds_watching_video=30" \
+  "https://your-site.com/objects/videoAddViewCount.json.php?PHPSESSID=ea0ga3uh3ej0hdlplbs706nva3"
 ```
 
-**2. Progress Tracking (Every 30 Seconds)**
-While the video is playing:
-```json
-POST {webSiteRootURL}/objects/videoAddViewCount.json.php
-{
-    "id": "4416",
-    "currentTime": "120",
-    "seconds_watching_video": "30",
-    "PHPSESSID": "ea0ga3uh3ej0hdlplbs706nva3",
-    "user": "username",
-    "pass": "userpassword"
-}
-```
-
-**3. End Event**
-When the video ends:
-```json
-POST {webSiteRootURL}/objects/videoAddViewCount.json.php
-{
-    "id": "4416",
-    "currentTime": "600",
-    "seconds_watching_video": "600",
-    "PHPSESSID": "ea0ga3uh3ej0hdlplbs706nva3",
-    "user": "username",
-    "pass": "userpassword"
-}
-```
-
-### Important Implementation Notes 📝
-- **seconds_watching_video** should only increment while the video is playing. If the video is paused or stopped, this value should not increase.
-- If the `user` and `pass` parameters are not provided, the system will still log the event, but the user who watched the video will not be identifiable.
+For the first request use `currentTime=0` and `seconds_watching_video=0`. When the video ends, send the final position and the seconds watched since the last request.
 
 ---
 
-## 2. **Ad Play Statistics** 🛑
+## 2. Ad Play Statistics
 
 ### Endpoint
-**URL**: `{webSiteRootURL}/plugin/AD_Server/log.php`
+
+`https://your-site.com/plugin/AD_Server/log.php`
+
+Method: `POST` (form fields). The events are stored in the tables of the AD_Server plugin, so AD_Server must have its tables installed (**Admin Panel → Plugins → AD_Server → Install tables**).
 
 ### Parameters
 
-| **Parameter**           | **Description**                                               | **Required** | **Example**       |
-|------------------------|---------------------------------------------------------------|--------------|------------------|
-| `label`                | The type of ad event (e.g., `AdStarted`, `AdMidpoint`).       | Yes          | `AdStarted`      |
-| `videos_id`            | The ID of the video associated with the ad.                   | Yes          | `4416`           |
-| `video_position`       | The timestamp in the video when the ad event occurred.        | Yes          | `0.00`           |
-| `user`                 | The username for authentication.                              | No           | `username`       |
-| `pass`                 | The password or token for authentication.                     | No           | `userpassword`   |
+| Parameter | Description | Required | Example |
+| --- | --- | --- | --- |
+| `label` | The ad event name (see the list below) | Yes | `AdStarted` |
+| `videos_id` | The ID of the video the ad played on | Yes | `4416` |
+| `video_position` | Position in the video when the event happened, in seconds | Yes | `0` |
+| `campaign_has_videos_id` | Only for AD_Server ads: the campaign video ID. Events with it count as "Own Videos" in the report, events without it as "Third Party Ads". | No | `12` |
+| `user`, `pass` | Username and password, so the event is linked to that user | No | |
 
-### Example API Call
+Requests sent with the HTTP `Origin` header `https://imasdk.googleapis.com` are ignored.
 
-```json
-POST {webSiteRootURL}/plugin/AD_Server/log.php
-{
-    "label": "AdStarted",
-    "videos_id": "4416",
-    "video_position": "0.00",
-    "user": "username",
-    "pass": "userpassword"
-}
+### Example
+
+```bash
+curl -b cookies.txt \
+  -d "label=AdStarted" -d "videos_id=4416" -d "video_position=0" \
+  "https://your-site.com/plugin/AD_Server/log.php"
 ```
 
 ### Ad Event Labels
 
-| **Label**                     | **Description**                                | **Importance**      | **Icon**        |
-|------------------------------|------------------------------------------------|--------------------|----------------|
-| `AdStarted`                  | When an ad starts playing.                     | **Important**      | ✅              |
-| `AdFirstQuartile`            | When the ad reaches 25% completion.            | **Important**      | ✅              |
-| `AdMidpoint`                 | When the ad reaches 50% completion.            | **Important**      | ✅              |
-| `AdThirdQuartile`            | When the ad reaches 75% completion.            | **Important**      | ✅              |
-| `AdCompleted`                | When the ad finishes playing.                  | **Important**      | ✅              |
-| `AdSkipped`                  | When the ad is skipped.                        | **Important**      | ✅              |
-| `AdClicked`                  | When the ad is clicked by the user.            | **Important**      | ✅              |
-| `AdPaused`                   | When the ad is paused.                         | **Optional**       | 🟡             |
-| `AdResumed`                  | When the ad resumes after a pause.             | **Optional**       | 🟡             |
-| `AdError`                    | When an error occurs during ad playback.       | **Optional**       | 🟡             |
-| `AdMuted`                    | When the ad is muted.                          | **Optional**       | 🟡             |
-| `AdUnmuted`                  | When the ad is unmuted.                        | **Optional**       | 🟡             |
-| `AdRewind`                   | When the ad is rewound.                        | **Optional**       | 🟡             |
-| `AdFullscreen`               | When the ad is played in fullscreen mode.      | **Optional**       | 🟡             |
-| `AdCreativeView`             | When the ad creative is viewed.                | **Optional**       | 🟡             |
-| `AdExitFullscreen`           | When the ad exits fullscreen mode.             | **Optional**       | 🟡             |
-| `AdAcceptInvitationLinear`   | When an invitation to interact with a linear ad is accepted. | **Optional**       | 🟡             |
-| `AdCloseLinear`              | When a linear ad is closed.                    | **Optional**       | 🟡             |
+| Label | When to send it | Importance |
+| --- | --- | --- |
+| `AdStarted` | The ad starts playing | Important |
+| `AdFirstQuartile` | 25% of the ad was played | Important |
+| `AdMidpoint` | 50% of the ad was played | Important |
+| `AdThirdQuartile` | 75% of the ad was played | Important |
+| `AdCompleted` | The ad finished | Important |
+| `AdSkipped` | The viewer skipped the ad | Important |
+| `AdClicked` | The viewer clicked the ad | Important |
+| `AdPaused` | The ad was paused | Optional |
+| `AdResumed` | The ad resumed after a pause | Optional |
+| `AdError` | The ad could not play | Optional |
+| `AdMuted` / `AdUnmuted` | The ad was muted / unmuted | Optional |
+| `AdRewind` | The ad was rewound | Optional |
+| `AdFullscreen` / `AdExitFullscreen` | Fullscreen was entered / exited during the ad | Optional |
+| `AdCreativeView` | The ad creative was shown | Optional |
+| `AdAcceptInvitationLinear` | The viewer accepted a linear ad invitation | Optional |
+| `AdCloseLinear` | A linear ad was closed | Optional |
 
-### Icon Legend
-- **✅**: Important (Critical for comprehensive ad tracking)
-- **🟡**: Optional (Additional insights but not mandatory)
+Use exactly these names (they are case-sensitive): the report groups events by this text.
 
-### Notes:
-- **Important** events are critical for logging comprehensive ad performance metrics.
-- **Optional** events provide additional insights but are not mandatory for basic ad tracking.
-- If the `user` and `pass` parameters are not provided, the system will log the event, but it will not identify the user interacting with the ad.
+### Implementation guide for other platforms (mobile apps, smart TVs)
 
-### Implementation Guide for Other Platforms (Mobile Apps, Smart TVs)
+1. Listen to the ad events of your ad SDK (for example the Google IMA SDK for Android or iOS).
+2. Map each event to one of the labels above.
+3. Send one request to `log.php` for each event, with `label`, `videos_id` and `video_position`.
 
-To track ad events on other platforms:
-1. **Monitor Ad Events**:
-   - Use the native APIs provided by the platform (e.g., Google IMA SDK for mobile apps) to listen for ad events such as `AdStarted`, `AdCompleted`, etc.
-   
-2. **Log Events**:
-   - Structure the data to match the AVideo API parameters (`label`, `videos_id`, `video_position`).
-   - Make API calls to the endpoint (`AD_Server/log.php`) whenever a relevant ad event occurs.
-
-3. **Handle Authentication**:
-   - Ensure that the `PHPSESSID`, `user`, and `pass` parameters are included in the request for proper logging.
+To get the ads themselves in an app, request the VMAP of a video through the API: `https://your-site.com/plugin/API/get.json.php?APIName=vmap&videos_id=4416`. See [Different ad tags](GoogleAds_IMA---Videos-Ads-on-your-page#different-ad-tags) to serve different ads per app.
 
 ---
 
-## 📱 Cross-Platform Implementation
+## Cross-Platform Implementation
 
-To ensure consistent behavior across all devices and platforms:
-- **Mobile Apps**: Implement the API calls and tracking logic using native video player APIs (e.g., **AVPlayer** for iOS and **ExoPlayer** for Android).
--
-
-- **Smart TVs**: Utilize SDKs specific to each platform (e.g., Roku, Amazon Fire TV) to implement tracking logic.
-- **Web Players**: Follow the JavaScript guidelines as detailed in the [AVideo JS event tracking guide](https://github.com/WWBN/AVideo/blob/master/plugin/PlayerSkins/events/playerAdsEvents.js).
+- **Mobile apps**: use the native player events (for example AVPlayer on iOS, ExoPlayer on Android) to know when to send the requests.
+- **Smart TVs**: use the player events of each platform SDK (Roku, Amazon Fire TV...).
+- **Web players**: see how the AVideo player does it in [playerAdsEvents.js](https://github.com/WWBN/AVideo/blob/master/plugin/PlayerSkins/events/playerAdsEvents.js) (ad events) and [addView.js](https://github.com/WWBN/AVideo/blob/master/view/js/addView.js) (views).

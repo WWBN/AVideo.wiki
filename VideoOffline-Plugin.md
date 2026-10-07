@@ -1,79 +1,62 @@
 # VideoOffline plugin
 
-VideoOffline prepares supported videos for offline playback in compatible browsers/devices. Available space and offline behavior depend on the client.
+VideoOffline lets viewers save videos inside their web browser and watch them later without an internet connection.
 
-> This feature is not available in the mobile app
+VideoOffline is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-## Features
-
-- Works in major web browsers on PC and mobile devices.
-- Allows users to save videos for offline viewing.
-- Converts HLS videos to MP4 format and stores them locally.
-- Utilizes browser storage for efficient video caching.
+> This feature is not available in the AVideo mobile app. It works in web browsers on computers and phones.
 
 ## How it Works
 
-The VideoOffline Plugin converts HLS videos into MP4 format and saves the corresponding blob code locally, ensuring compatibility across different browsers and devices.
+1. When a viewer clicks **Watch Offline**, your server creates an offline MP4 copy of the video (from the MP4 or HLS version) with FFmpeg, if it does not exist yet.
+2. The browser downloads that copy and keeps it in its own storage.
+3. The viewer opens saved videos from **Offline Videos**.
 
-Please note that the maximum file size limit is determined by the browser. While the specific maximum file size may vary, successful tests have shown the capability to store 2-hour-long videos.
+The video stays inside the browser; it is not saved as a normal file in the viewer's Downloads folder. The browser decides how much space a site can use; tests have stored 2-hour videos. Browsers and phones can delete stored data when space is low, so offline storage is not a permanent backup.
 
 ## Expiration Time
 
-The VideoOffline Plugin provides the option to set an expiration time for offline videos. Users will need to renew the offline availability after the predefined expiration period.
+Saved videos expire after a period you choose (default: 7 days). After that, the viewer must save the video again while online.
 
 ## Usergroup Privileges
 
-You can configure the VideoOffline Plugin to grant offline privileges only to specific user groups. By selecting certain user groups, such as those with a subscription through the [Subscription Plugin](https://github.com/WWBN/AVideo/wiki/Subscription-Plugin), you can provide offline benefits to eligible users.
+You can choose who may save videos offline: everyone, only logged-in users, or only selected user groups. For example, give the permission only to the group your paying subscribers get from the [Subscription plugin](Subscription-Plugin).
 
 ## Use it in the interface
 
 ### Administrator
 
-1. Open **Admin → Plugins → VideoOffline** and enable the plugin.
-2. Select **Edit parameters**.
-3. Choose the offline expiration period.
-4. Under `canWatchOffline`, choose **All Users**, **Selected user groups**, or **Only Logged Users**.
-5. If you selected user groups, grant the **Video Offline** permission to the intended groups.
+1. Open **Admin Panel → Plugins**, find **VideoOffline** and enable it.
+2. Click **Edit parameters**.
+3. In `videoOfflineExpiration`, choose how long saved videos stay available.
+4. In `canWatchOffline`, choose **All Users**, **Selected user groups** or **Only Logged Users**, and save.
+5. If you chose **Selected user groups**: open **Admin Panel → Contents → Users Groups**, edit each group that should have it, and turn on the **Video Offline** permission.
+
+This plugin does not depend on the site's download setting ([Enable Video Download](Enable-Video-Download)); it has its own rules above. Viewers can only save videos they are allowed to watch.
 
 ### Viewer
 
-1. Open a supported MP4 or HLS video in a web browser.
-2. Select **Watch Offline** near the player or video listing.
-3. Keep the page open while the browser saves the video.
-4. Open **Offline Videos** from the user profile to view saved items.
-
-The button is intentionally hidden in the AVideo mobile app. Browser storage can also be limited or cleared by the device.
+1. Open a video (MP4 or HLS) in a web browser.
+2. Click **Watch Offline** under the player. When the video is saved, the button changes to **Offline Video**.
+3. Keep the page open until saving finishes. The first time, the server may need some minutes to prepare the offline copy.
+4. To watch saved videos, open **Offline Videos** in the left menu or in your profile.
 
 ## Pre-Convert All Your Videos
 
-To speed up the conversion process, you can use the following command before storing the videos offline. Please note that this conversion will consume additional disk space.
+**Advanced (server access needed).** To avoid the wait on the first save, you can create the offline copies of all videos in advance. Each copy uses extra disk space, and the process can take a long time.
 
-To convert your videos to the offline format using the VideoOffline Plugin in a Ubuntu command-line environment, follow these steps:
+Open a terminal on the server (SSH) and run:
 
-1. Open a terminal in your Ubuntu system.
+```bash
+sudo -u www-data php /var/www/html/AVideo/plugin/VideoOffline/convertVideo.commandLine.php
+```
 
-2. Navigate to the AVideo plugin directory using the `cd` command. Assuming your AVideo installation directory is `/var/www/html/AVideo`, run the following command:
-
-   ```bash
-   cd /var/www/html/AVideo/plugin/VideoOffline
-   ```
-
-3. Once you are in the `VideoOffline` plugin directory, execute the conversion command using PHP by running the following command:
-
-   ```bash
-   php convertVideo.commandLine.php
-   ```
-
-   This command creates the offline-compatible version for all supported videos.
-
-4. Wait for the conversion process to complete. The time taken will depend on the number and size of the videos being converted.
-
-5. After the conversion is finished, the videos will be ready for offline consumption by users through the VideoOffline Plugin.
+Replace `/var/www/html/AVideo` if your site is installed in another folder. The command goes through every video and converts the ones that do not have an offline copy yet. It shows progress while it runs.
 
 ## Common questions
 
-**Why is Save Offline missing?** Check plugin status, video format/preparation, browser support, permission, available client storage, and secure HTTPS context.
+**Why is the Watch Offline button missing?** The plugin is disabled, the viewer is not allowed by `canWatchOffline` (or their group lacks the **Video Offline** permission), the video has no MP4 or HLS version, or the page is open in the AVideo mobile app.
 
-**Why did the browser remove a saved video?** Browser storage can be cleared or evicted by the device; offline storage is not a permanent backup.
+**Why did the browser remove a saved video?** The video expired, the browser data was cleared, or the device ran low on space.
 
-**Does offline access bypass expiration or payment?** Test the intended license/access behavior before selling offline viewing.
+**Does offline access bypass payment rules?** Viewers can only save videos they are allowed to watch. A saved video keeps playing in that browser until it expires, even offline, so choose the expiration with your payment rules in mind.

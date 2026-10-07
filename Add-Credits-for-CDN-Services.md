@@ -1,58 +1,41 @@
 # Add credit to AVideo CDN services
 
-AVideo CDN and CDN Storage use the balance shown in the Marketplace CDN dashboard. Add credit before enabling production traffic and assign a monitored billing e-mail address.
+The AVideo [CDN](CDN-Plugin) and [CDN Storage](CDN-Storage) are prepaid services: they use the credit (balance) of your account in the AVideo marketplace. Add credit before you send real traffic through them.
 
-## Add credit in the UI
+## Add credit
 
-1. Open the [AVideo Marketplace](https://streamphp.com/marketplace/) and sign in to the account that owns the site.
+1. Open the [AVideo marketplace](https://streamphp.com/marketplace/) and sign in with the account that owns the site's CDN. (You can also open the CDN panel from AVideo: **Plugins** → **CDN** row → **CDN** button.)
 
 ![Sign in to the CDN account](images/cdn-credit-sign-in.gif)
 
-![Original sign-in example](https://github.com/WWBN/AVideo/assets/18009293/eb0bdd2d-c53f-4bda-9d7e-7bb798062720)
-
-2. Create an account if necessary. Use a password manager and verify the account e-mail.
+2. If you do not have an account yet, create one and confirm your e-mail address.
 
 ![Create a CDN account](images/cdn-credit-create-account.gif)
 
-![Original account-creation example](https://github.com/WWBN/AVideo/assets/18009293/fbdbb87d-837f-486b-a7df-f1e000dc704c)
-
-3. Select **CDN** and confirm that the dashboard shows the intended site/account.
+3. Click **CDN** in the top menu and check that the panel shows the right site.
 
 ![Open the CDN dashboard](images/cdn-credit-dashboard.gif)
 
-![Original CDN dashboard example](https://github.com/WWBN/AVideo/assets/18009293/b10219b1-aa36-4a27-92ba-964adc34653b)
-
-4. Open **Billing**.
+4. Open the **Billing** tab. It shows your current balance.
 
 ![Open CDN billing](images/cdn-credit-billing.gif)
 
-![Original billing-tab example](https://github.com/WWBN/AVideo/assets/18009293/2a394032-7482-4114-b8a7-5b1315b92c3f)
-
-5. Select **Recharge Account**, enter the amount and required billing information, review the displayed terms, and submit once.
+5. In **Recharge Account**, choose the amount, enter your card, accept the terms and click **Recharge Account** once.
 
 ![Recharge the CDN balance](images/cdn-credit-recharge.gif)
 
-![Original recharge example](https://github.com/WWBN/AVideo/assets/18009293/7ccafcfe-37c7-4b7c-89d2-426bf21c7e54)
+6. Check that the new balance appears in the **Billing** tab.
 
-6. Confirm the new balance, receipt, transaction status, and notification e-mail before sending production traffic.
+## Auto-recharge
 
-## Manual recharge compared with auto-recharge
-
-| Option | Advantage | Risk to manage |
-| --- | --- | --- |
-| Manual recharge | Every payment is explicitly approved | Service can stop if warnings are missed |
-| Auto-recharge | Reduces interruption caused by a low balance | Amount, card, limits, and billing e-mail must be monitored |
-
-Controls and billing rules can change. Read the values and conditions displayed in your account and use the [current price page](https://streamphp.com/marketplace/CDN/prices) instead of relying on an old screenshot.
+In the same screen, **Auto-Recharge** adds credit automatically when the balance gets low. Choose the amount and click **Save Auto-recharge**. This avoids an interruption when you miss a low-balance warning; keep the card valid and watch your billing e-mails.
 
 ## Common questions
 
-**Why did the balance not change?** Check the selected account, payment status, card authorization, and receipt. Do not submit the same charge repeatedly while the first is pending.
+**The balance did not change.** Check that you are signed in to the right account and that the payment was approved. Do not submit the same payment again while the first one is pending.
 
-**Can CDN and storage use the same balance?** The dashboard shows which enabled services debit the account. Review traffic and storage separately when estimating usage.
+**Do CDN and CDN Storage use the same balance?** Yes, both use the account credit. Storage, replication and viewer traffic are billed separately; see the [current CDN price page](https://streamphp.com/marketplace/CDN/prices).
 
-**What happens when credit is exhausted?** Follow the warning and service-state information shown in the current dashboard/terms. Keep an origin-capacity or maintenance plan for billing failures.
+**What happens when the credit runs out?** Follow the warnings in the CDN panel and keep the account funded. To go back to your own server temporarily, uncheck **Enable CDN** in the [CDN plugin](CDN-Plugin) settings.
 
-**What may I send to support?** Send the Marketplace user ID, site domain, time, amount, and transaction reference. Never send a full card number, security code, password, or API key.
-
-Related guides: [CDN plugin](CDN-Plugin), [CDN Storage](CDN-Storage), and [storage comparison](Storage-Options). Billing assistance is available through [professional support](mailto:developer@streamphp.com).
+**What can I send to support?** Your marketplace user number, site address, date, amount and payment reference. Never send a card number, security code, password or CDN key. Billing help: [professional support](mailto:developer@streamphp.com).

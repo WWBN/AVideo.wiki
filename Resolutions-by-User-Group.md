@@ -1,45 +1,46 @@
-This document explains how the "Resolutions by User Group" feature controls which video resolutions are available to users and how it interacts with the encoder configuration.
+# Resolutions by User Group
+
+This feature limits which resolutions (240p, 360p, 720p, ...) the Encoder creates for videos uploaded by the users of a group. For example, free users get only 240p and 360p, while paying users also get 720p and 1080p.
+
+It is part of the free **CustomizeUser** plugin. It needs an up-to-date Encoder, and it only affects videos encoded after you set it; existing videos keep their resolutions.
 
 ## Summary
 
-- The plugin lets administrators select which video resolutions a user group may access (for example: 240p, 360p, 480p, 720p, etc.).
-- At encode time the system takes the intersection between:
-  1. The resolutions allowed by the user's group(s)
-  2. The resolutions enabled in the encoder configuration
-  3. The source file/video maximum (the encoder will not upscale beyond the original height)
+The resolutions that are encoded for a video are those that are:
 
-Only resolutions that appear in all three sets are used for encoding and available in the player.
+1. allowed by the groups of the user who sends the video to the Encoder (normally the uploader), **and**
+2. enabled in the Encoder, **and**
+3. not larger than the original video (the Encoder never upscales).
 
 ## Where to enable and configure
 
-1. Go to **Plugins → CustomizeUser** and enable **"Enable Resolutions by User Group"**.
-2. Go to **Users → User Groups**, edit or create groups and select the allowed resolutions for each group.
-3. Encoder-side resolutions are configured in the encoder settings (the encoder configuration file used by the site). The encoder has its own list of enabled resolutions (for example: [240, 360, 480, 720]).
+1. Open **Admin Panel → Plugins**, find **CustomizeUser**, click **Edit parameters**, turn on **Enable Resolutions by User Group** and save.
+2. Open **Admin Panel → Contents → Users Groups**, edit (or create) a group. In the **Allowed Resolutions** panel, tick the resolutions this group may have, and save. If none is ticked, the group has no limit.
+3. The resolutions the Encoder can create are set in the Encoder: **Configurations** tab → **Resolutions**.
 
-If a user belongs to multiple groups, the user’s allowed resolutions are the union of all selected resolutions from those groups — then the intersection with the encoder’s enabled list is computed (see "How it is applied").
+To check the result, open the Encoder while logged in as the user: the **Resolutions** area of the upload page shows the resolutions that will be encoded for that user.
 
 ## How it is applied (details)
 
-When a video is encoded the system computes the final set of resolutions as follows:
-
-1. Read the allowed resolutions for the current user (union of their groups). If the user has no group assignment or the plugin is disabled, this initial set is treated as "all resolutions".
-2. Read the encoder-enabled resolutions (the encoder configuration / Format configuration). This is the canonical list the encoder is prepared to produce.
-3. Intersect the two sets: Final = (user allowed) ∩ (encoder enabled).
-4. Remove any resolution higher than the source video height (the encoder won't upscale). For example, if encoder and user allow 720 but the source height is 480, 720 is skipped.
-
-Result: only resolutions present in the encoder configuration and allowed by the user are encoded.
+1. **User without groups, or feature disabled:** no limit.
+2. **User in several groups:** the user gets every resolution ticked in any of their groups. Groups with nothing ticked add nothing.
+3. **Encoder:** only the resolutions that are both allowed for the user and enabled in the Encoder are used.
+4. **No match:** if none of the allowed resolutions is enabled in the Encoder, the Encoder ignores the limit and uses all its enabled resolutions.
+5. **Original size:** resolutions larger than the original video are skipped. If the original is smaller than every remaining resolution, the smallest one is used.
 
 ### Example
 
-- Encoder enabled: [240, 360, 480, 720]
-- User is in "Free" group: [240, 360]
-- Source video height: 480
+- Encoder enabled: 240, 360, 480, 720
+- User's group ("Free"): 240, 360
+- Original video height: 480
 
-Final encoded resolutions:
-- Intersection: [240, 360] (both are supported by the encoder)
-- Source height check: both are ≤ 480, so final = [240, 360]
+Encoded: 240p and 360p.
 
-If instead the user group allowed only [240] then final = [240] (even though the encoder supports more resolutions).
+If the group allowed only 240p, only 240p would be encoded. If the group allowed only 1080p (not enabled in the Encoder), the Encoder would use 240, 360 and 480 (720 is larger than the original).
 
-If user allowed set is empty (administrator left no resolution selected) the system treats it as "no restriction" and will fall back to the encoder-enabled list (but still respects source height). Always verify group settings if you expect a restriction.
+## Problems
 
+| Problem | What to check |
+| --- | --- |
+| The **Allowed Resolutions** panel does not appear | **Enable Resolutions by User Group** is on, and you are logged in as an administrator. |
+| A user still gets all resolutions | The user is in the restricted group, the group has resolutions ticked, at least one of them is enabled in the Encoder, and the Encoder is up to date. |

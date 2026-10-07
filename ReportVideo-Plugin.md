@@ -1,29 +1,41 @@
 # ReportVideo plugin
 
-ReportVideo adds a control that lets viewers report inappropriate or problematic content to the site team. It helps moderation but does not remove a video automatically.
+The ReportVideo plugin adds two buttons under each video: **Report**, to tell the site team that a video is inappropriate, and **Block User**, to hide a channel's content from yourself. A report does not hide or delete the video; an administrator decides what to do.
 
-## Setup
+The plugin is free and included with AVideo.
 
-1. Configure [outgoing e-mail](Setting-up-AVideo-Platform-to-send-emails) and the site contact address.
-2. Enable `ReportVideo` and optionally set `emailLogo` to a trusted HTTPS image.
-3. Report a disposable video from a normal account.
-4. Confirm the message reaches the intended moderators and contains enough context.
-5. Document who reviews reports, response times and escalation rules.
+## Before you start
 
-Treat reports as allegations, not proof. Protect reporter/user personal information and preserve relevant evidence according to your policy.
+Reports are sent by e-mail. Make sure your site can send e-mails ([Setting up AVideo to send e-mails](Setting-up-AVideo-Platform-to-send-emails)) and that the contact **E-mail** in **Site Configurations** is the address your team reads.
 
-## Common questions
+## Enable it
 
-**Why does no e-mail arrive?** Test SMTP separately, then inspect AVideo/mail-provider logs and spam filtering.
+1. Go to **Admin Panel → Plugins** and find **ReportVideo**. If the row shows **Install tables**, click it first.
+2. Turn on the switch.
+3. Optional: click **Edit parameters** and set `emailLogo` to the full address (https://...) of an image to show at the top of report e-mails.
 
-**Does a report hide the video?** No. An authorized moderator must review and choose an action.
+## How viewers report a video
 
-**Can visitors abuse it?** Rate limiting, authentication and moderation workflow should be reviewed; never follow links or attachments from a report without caution.
+1. The viewer must be signed in.
+2. Under the video, the viewer clicks **Report** (flag icon) and confirms.
+3. AVideo saves the report and sends an e-mail to the site contact address, with a copy to the person who reported.
 
-## Related moderation plugins
+Each user can report the same video only once ("You already reported this video"). The mobile apps can also send a reason and report users and comments.
 
-| Plugin | Added value |
+## Review reports
+
+1. Go to **Admin Panel → Plugins** and click **Reported videos** on the ReportVideo row.
+2. The list shows the date, video, author, who reported it and the reason.
+3. Open the video to review it. Use **Manage video** to unlist, deactivate or delete it, and **Manage user** to deactivate the author if needed.
+
+## Block User
+
+A signed-in viewer can click **Block User** under a video. The videos of that channel are then hidden for that viewer only. Click **Unblock User** to undo it. Blocking does not notify anyone and does not affect other viewers.
+
+## Problems
+
+| Problem | What to do |
 | --- | --- |
-| [Notifications](Notifications-Plugin) | Alerts the team through supported channels |
-| [Audit](Audit-Plugin) | Helps authorized staff review recorded activity |
-| [Permissions](Permissions-Plugin) | Gives moderators only the administrator tools they need |
+| No e-mail arrives | Test your e-mail settings, check the spam folder, and check the contact **E-mail** in **Site Configurations**. The report is still saved and appears under **Reported videos**. |
+| The **Report** button does nothing | The viewer must be signed in. |
+| "You already reported this video" | That user already sent a report for this video. |

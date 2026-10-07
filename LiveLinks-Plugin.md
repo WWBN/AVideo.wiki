@@ -1,29 +1,37 @@
 # LiveLinks plugin
 
-LiveLinks adds an external HLS (`.m3u8`) stream or supported external embed as an AVideo live event. AVideo lists the event, but the outside provider supplies the media.
+LiveLinks lists a live stream that is hosted somewhere else (Wowza, another streaming service or another server) as a live event on your AVideo site. You give it an HLS address (`.m3u8`); the outside server sends the video, and AVideo shows it with its own player, title, poster and schedule.
 
-## Add an external live event in the UI
+The plugin is free and included in AVideo. It requires the [Live plugin](Live-Plugin) to be enabled.
 
-1. Enable **LiveLinks** in **Admin → Plugins**.
-2. Open the plugin's live-link management screen.
-3. Add the title and external HLS/embed URL.
-4. Set **Starts on** and **Ends on** for a scheduled event.
-5. Save and test while signed out before the event begins.
-6. Confirm the event appears in the active live/gallery areas and disappears after its end time.
+## Enable it
 
-| Source | What to test |
+1. Open **Admin Panel → Plugins**, enable **Live** and **LiveLinks**. If the LiveLinks row shows **Install tables**, click it.
+2. Optional, in **Edit parameters**:
+   - `onlyAdminCanAddLinks` (on by default): only admins can add links. Turn it off to let users with live permission add their own.
+   - `buttonTitle` (default `Add a Live Link`): text of the menu item.
+   - **Hide Top Button** (`hideTopButton`, on by default): when off, a button is also shown in the top menu bar.
+
+## Add an external live event
+
+1. Open the upload menu and click **Add a Live Link**.
+2. Fill in the form:
+   - **Title** and **Description**.
+   - **Link (m3u8)**: the HLS address of the outside stream.
+   - **Starts on** and **End on**: the event appears only during this time.
+   - **Category**, **Type** (**Public**, **Unlisted** or **Logged Users Only**), **Status** (Active/Inactive) and, optionally, **User Groups** and a poster image.
+3. Click **Save**.
+4. Sign out (or use a private window) and check that the event plays during its scheduled time.
+
+Only HLS links work. A normal YouTube or Facebook page address is not an HLS link.
+
+If the link starts with `http://`, AVideo plays it through its own proxy (`plugin/LiveLinks/proxy.php`) so browsers on your HTTPS site do not block it. Use an `https://` link when you can: it does not load your server.
+
+## Problems
+
+| Problem | What to check |
 | --- | --- |
-| HLS `.m3u8` | HTTPS, CORS, playlists/segments, audio, qualities, and expiry tokens |
-| External embed | Provider embed permission, HTTPS, privacy, cookies, mobile/fullscreen, and domain restrictions |
-
-An HTTPS AVideo page cannot load an HTTP stream/embed because browsers block mixed content. Redirecting the site's HTTP address to HTTPS is normal; the restriction concerns insecure resources inside the secure page.
-
-## Common questions
-
-**Why is the event listed but the player is blank?** Open the browser network/console and check the external URL, certificate, CORS, provider restrictions, and token expiry.
-
-**Does AVideo record an external LiveLink?** Not automatically. Recording depends on the external source and a separately configured ingestion/recording workflow.
-
-**Why is it visible outside the scheduled time?** Check site timezone, start/end values, cache, and whether another live entry points to the same source.
-
-**Can a normal YouTube watch URL be used as HLS?** No. Use a provider-supported embed URL or authorized HLS URL according to the plugin field.
+| The event is listed but the player stays black | Open the `.m3u8` link in a new tab: it must download a playlist. The outside server must allow other sites to load it (CORS). Links with an expiry token stop working when the token expires. |
+| The event does not appear | Check **Status**, **Starts on**/**End on**, the site time zone and **Type**. |
+| Users cannot add links | `onlyAdminCanAddLinks` is on, or the user has no live permission. |
+| Does AVideo record a LiveLink? | No. Recording works only for streams sent to your own live server ([Record Live Stream](Record-Live-Stream)). |

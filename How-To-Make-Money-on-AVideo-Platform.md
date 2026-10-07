@@ -1,131 +1,104 @@
 # Make money with AVideo
 
-AVideo gives a site owner several ways to earn revenue. You can combine recurring subscriptions, one-time sales, advertisements, donations, AI services, and creator rewards on the same platform.
+AVideo has several ways to earn money: subscriptions, pay-per-view, ads, AI services, donations, and rewards for creators. You can use several of them on the same site.
 
-Browse the [AVideo Marketplace](https://streamphp.com/marketplace/) for available monetization plugins and packages.
+Most of them use the [wallet](YPTWallet-Usage): users add money with a payment gateway ([PayPal](PayPalYPT-Plugin), [Stripe](StripeYPT-Plugin), [Authorize.Net](AuthorizeNet-Plugin), [Razorpay](RazorPayYPT-Plugin), [Bitcoin](BTCPayments-Plugin)), then spend their balance on your site. Set up the wallet and one gateway first.
+
+Paid add-ons mentioned here are available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
+
+The **Monetize** section of the Admin Panel gives quick access to three of them: **Site Advertisement with VAST Video ads** (AD_Server), **Pay User per Video View** (MonetizeUsers and wallet) and **Create Subscription Plans** (Subscription).
 
 ## Who receives the money?
 
-AVideo can support both the platform owner and individual content creators, but the administrator decides which plugins, prices, commissions, and withdrawal rules are enabled.
+The real money always arrives in **your** gateway account. Inside AVideo, balances move between wallets. Creators get their share by asking for a [withdrawal](YPTWallet-Usage#withdrawl-funds).
 
-| Income source | Site owner can earn | Creator can earn | Important setup |
+| Income source | Site owner | Creator | Plugin |
 | --- | --- | --- | --- |
-| Site-wide advertisements | Yes | Only when a creator-sharing feature is configured | Ad provider/account, placements, consent, and content policy |
-| Creator overlay advertisement | Commission or indirect platform value | Yes, when allowed/approved | [AD Overlay](AD_Overlay-Plugin) user-ad settings and review |
-| Subscription | Yes | Depending on the configured plan/creator model | [Subscription](Subscription-Plugin), wallet/payment, groups, renewal rules |
-| Pay-per-view | Yes | Depending on ownership/commission rules | [PayPerView](PayPerView-Plugin), wallet/payment, access duration, refunds |
-| Reward per view | Controls budget/commission | Yes, for eligible views | [MonetizeUsers](MonetizeUsers-Plugin), valid-view rules, fraud review |
-| Direct external donation link | Normally no automatic platform cut | Creator receives through the outside service | `allowDonationLink` and the creator's trusted donation URL |
-| Wallet donation | Can control supported wallet rules | Creator receives supported wallet transfer | `allowWalletDirectTransferDonation`, wallet funds, withdrawal policy |
-| AI request | Sets price and margin | Usually a platform service unless another sharing model is configured | [AI](AI-Plugin), provider cost, wallet charge, selling price |
+| Subscription | Receives the plan price | No | [Subscription](Subscription-Plugin) (paid) |
+| Pay-per-view | Receives the admin split of each sale | Receives the rest (on their videos) | [PayPerView](PayPerView-Plugin) (paid) |
+| Fan subscription | Receives the admin cut | Receives the rest | [FansSubscriptions](FansSubscriptions-Plugin) (paid) |
+| Ads | Paid by your ad network | Only with their own approved ad code | [Advertising overview](AVideo-Platform-Advertising) |
+| Reward per view | Pays the rewards from the site owner's wallet | Receives a fixed amount per qualifying view | [MonetizeUsers](MonetizeUsers-Plugin) (free) |
+| Wallet donation | Nothing | Receives the whole donation | [CustomizeUser](CustomizeUser-Plugin) + [YPTWallet](YPTWallet-Usage) |
+| External donation link | Nothing | Receives it outside AVideo | [CustomizeUser](CustomizeUser-Plugin) |
+| AI request | Sets the price paid by the user | No | [AI](AI-Plugin) |
 
-Publish the rule in plain language. A creator should know what counts as revenue, the site's percentage, provider fees, minimum withdrawal, payment schedule, refund/chargeback handling, taxes, and reasons a transaction can be held.
+Write down your rules in plain words for your creators: the site's percentage, minimum withdrawal, how and when you pay, and refunds.
 
 ## Choose a revenue model
 
-| Revenue model | Who pays | Best for | Related plugins |
+| Revenue model | Who pays | Good for | Plugins |
 | --- | --- | --- | --- |
-| Subscription | Members pay regularly | A library of premium videos or a members-only community | [Subscription](Subscription-Plugin) + [YPTWallet](YPTWallet-Usage) |
-| Pay per view | A viewer pays for one video or event | Courses, films, concerts, sports, and special live events | [PayPerView](PayPerView-Plugin) + [YPTWallet](YPTWallet-Usage) |
-| Video advertising | Advertisers pay for video impressions | A free, high-traffic catalog | [GoogleAds IMA](GoogleAds_IMA---Videos-Ads-on-your-page) or [AD Server](AD_Server-Plugin) |
-| Overlay advertising | Advertisers or creators place an image/code over a video | Sponsorships and creator-controlled advertising | [AD Overlay](AD_Overlay-Plugin) |
-| AI services | Users pay for supported AI requests | Transcription, translation, dubbing, and other AI tools | [AI plugin](AI-Plugin) + [YPTWallet](YPTWallet-Usage) |
-| Reward creators by views | The platform shares revenue with publishers | Sites that want to attract and retain creators | [MonetizeUsers](MonetizeUsers-Plugin) + [YPTWallet](YPTWallet-Usage) |
-| Donations | Fans support a creator or the site | Community, ministry, education, and independent creators | [CustomizeUser](CustomizeUser-Plugin) + [YPTWallet](YPTWallet-Usage) |
+| Subscription | Members pay every period | A library of premium videos | [Subscription](Subscription-Plugin) + [YPTWallet](YPTWallet-Usage) |
+| Pay per view | A viewer pays for one video or live | Films, courses, events | [PayPerView](PayPerView-Plugin), [PayPerView Live](PayPerView-Live-Plugin) + [YPTWallet](YPTWallet-Usage) |
+| Video ads | Advertisers, through your ad network | A free catalog with many visitors | [GoogleAds IMA](GoogleAds_IMA---Videos-Ads-on-your-page) or [AD Server](AD_Server-Plugin) |
+| Banner and overlay ads | Advertisers, through your ad network or sponsors | Any free site | [ADs](ADs-plugin), [AD Overlay](AD_Overlay-Plugin) |
+| AI services | Users pay per AI request | Transcription, translation and other AI tools | [AI plugin](AI-Plugin) + [YPTWallet](YPTWallet-Usage) |
+| Reward creators by views | You pay creators | Attracting creators | [MonetizeUsers](MonetizeUsers-Plugin) + [YPTWallet](YPTWallet-Usage) |
+| Donations | Fans support a creator | Communities, independent creators | [CustomizeUser](CustomizeUser-Plugin) + [YPTWallet](YPTWallet-Usage) |
+| Gifts | A user pays a plan for someone else | Sites with Subscription or PPV | [Gift](Gift-Plugin) (paid) |
 
 ## 1. Sell subscriptions
 
-Use the [Subscription plugin](Subscription-Plugin) to sell recurring access. A plan can place paying users in a group that unlocks the correct videos. [YPTWallet](YPTWallet-Usage) manages the balance used by supported payment and monetization features.
-
-Subscriptions are a strong choice when you publish new premium content regularly because they create predictable recurring revenue.
+The [Subscription plugin](Subscription-Plugin) sells plans that put paying users in user groups for a period. Videos in those groups can be watched only by members. Plans renew automatically from the user's wallet.
 
 ## 2. Sell individual videos and live events
 
-Use [PayPerView](PayPerView-Plugin) for on-demand videos and [PayPerView Live](PayPerView-Live-Plugin) for live events. A viewer pays only for the content they want.
-
-This model works well for a premium film, lesson, conference, concert, or sports broadcast. Combine it with the [Live plugin](Live-Plugin), [VideoHLS](VideoHLS-Plugin), and [AVideo CDN](CDN-Plugin) to create a smooth paid event for a larger audience.
+Use [PayPerView](PayPerView-Plugin) for videos and [PayPerView Live](PayPerView-Live-Plugin) for lives. The viewer pays once for a limited access time.
 
 ## 3. Earn from advertisements
 
-| Advertising product | What it gives you |
+| Advertising plugin | What it gives you |
 | --- | --- |
-| [AD Server](AD_Server-Plugin) | Create and manage your own campaigns and placements. |
-| [GoogleAds IMA](GoogleAds_IMA---Videos-Ads-on-your-page) | Use supported VAST/VMAP video advertising. |
-| [AD Overlay](AD_Overlay-Plugin) | Place image or advertising code over the video. |
-| [AD_Server_Location](AD_Server_Location-Plugin) | Choose where an AD Server campaign may appear. |
-| [AdBlockerDetector](AdBlockerDetector-Plugin) | Ask viewers to allow advertising when a blocker is detected. |
+| [ADs](ADs-plugin) | Banners (AdSense code or your images) in fixed places on your pages |
+| [AD Overlay](AD_Overlay-Plugin) | Ad code over the video |
+| [GoogleAds IMA](GoogleAds_IMA---Videos-Ads-on-your-page) | Video ads from any VAST/VMAP ad network |
+| [AD Server](AD_Server-Plugin) | Your own videos as video ads, with campaigns |
+| [AD_Server_Location](AD_Server_Location-Plugin) | Shows an AD Server campaign only in chosen countries |
+| [AdBlockerDetector](AdBlockerDetector-Plugin) | Blocks the site for visitors with an ad blocker |
 
-See the [advertising overview](AVideo-Platform-Advertising) before choosing a format.
+See the [advertising overview](AVideo-Platform-Advertising) before choosing.
 
 ## 4. Sell AI services
 
-The [AI plugin](AI-Plugin) can charge users through the site wallet for supported AI requests. The site owner chooses the selling price, so the price can include the service cost and a profit margin.
-
-This turns useful tools—such as transcription, translation, dubbing, and metadata assistance—into another revenue stream.
+The [AI plugin](AI-Plugin) charges users from their wallet for AI requests. You choose the price, so it can include the service cost and your margin.
 
 ## 5. Share revenue with creators
 
-Use [MonetizeUsers](MonetizeUsers-Plugin) to reward eligible publishers according to supported view rules. Read [how video views are counted](How-Video-Count-Works), then publish clear rules for qualification, fraud review, minimum withdrawal, and platform commission.
+- [MonetizeUsers](MonetizeUsers-Plugin) pays creators a fixed amount per qualifying view. Read [how video views are counted](How-Video-Count-Works).
+- [PayPerView](PayPerView-Plugin) and [FansSubscriptions](FansSubscriptions-Plugin) let creators sell their own content, with a share for the site.
+- [AD Overlay](AD_Overlay-Plugin) and [ADs](ADs-plugin) can let creators show their own ads on their videos.
 
-Creators can also place their own overlay code when `allowUserAds` is enabled in [AD Overlay](AD_Overlay-Plugin). The optional administrator approval step helps the site owner review the code before it appears.
+See also [options for paying content producers](Options-for-Paying-Content-Producers).
 
 ## 6. Accept donations
 
 ### Direct donation link
 
-Enable `allowDonationLink` in [CustomizeUser](CustomizeUser-Plugin). A creator can then add an external donation link to the profile, video page, and channel.
+Turn on `allowDonationLink` in [CustomizeUser](CustomizeUser-Plugin). Each creator can then enter a **Donation Link** (for example a PayPal.me page) in **My Account**. A donation button (`donationButtonLabel`, default **Donation**) appears next to their videos. The money goes directly to the creator, outside AVideo.
 
 ![Donation link on an AVideo page](https://user-images.githubusercontent.com/18009293/130230239-a7a5749e-ecd5-4ee4-8bf2-6383e70d2094.png)
 
 ### Wallet donation
 
-Enable `allowWalletDirectTransferDonation` in CustomizeUser to let viewers donate from their AVideo wallet during on-demand or live playback.
+Turn on `allowWalletDirectTransferDonation` in CustomizeUser so logged-in viewers can donate from their wallet to the creator of a video or live. See [Donation from wallet](YPTWallet-Usage#donation-from-wallet).
 
 ![Donation from the AVideo wallet](https://user-images.githubusercontent.com/18009293/179529446-97f05cc4-4a9e-4bef-9c93-297ce09affaf.png)
 
-## A profitable starter combination
-
-| Goal | Recommended combination |
-| --- | --- |
-| Members-only video library | Subscription + YPTWallet + VideoHLS + CDN Storage |
-| Paid live event | Live + PayPerView Live + VideoHLS + AVideo CDN |
-| Free site funded by ads | AD Server or GoogleAds IMA + AdBlockerDetector + AVideo CDN |
-| Creator platform | MonetizeUsers + AD Overlay + donations + YPTWallet |
-
-CDN Storage adds managed remote capacity, while the CDN can reduce distance and origin load for paying viewers.
-
 ## Plan fees and withdrawals
 
-Payment providers normally deduct their own transaction fees. Set prices, creator shares, withdrawal minimums, refunds, taxes, and site commission so the business remains profitable after those costs. Test every payment flow with the provider's test mode before accepting real money.
-
-### Simple profit example
-
-| Customer adds | Example amount received after provider fees | Amount available before your other costs |
-| ---: | ---: | ---: |
-| US$10 | US$8 | US$8 |
-
-The US$8 figure is only an easy example, not a promised payment-provider fee. Use the real amount deposited by your provider when setting creator shares, withdrawal minimums, and your platform commission.
-
-For more detail, see [options for paying content producers](Options-for-Paying-Content-Producers).
+Payment gateways keep a fee on each payment, but the user's wallet receives the full amount. Set your prices, splits and the withdrawal site cut (`withdrawFundsSiteCutPercentage` in YPTWallet, default 10%) so you still earn after those fees. Test every payment flow in the gateway's test mode before accepting real money.
 
 ## Common monetization questions
 
 ### Can I use more than one revenue model?
 
-Yes. For example, a free catalog can show ads, members can pay a subscription to remove ads/unlock premium videos, and a special live event can still use pay-per-view. Test interactions so a paying customer is not charged twice or shown the wrong access message.
+Yes. For example, free videos can show ads, members can pay a subscription (subscribers see no ads on their plan's videos), and a special live can use pay-per-view. Test with normal user accounts so a customer is not charged twice or shown the wrong message.
 
 ### Does enabling a payment plugin mean money is ready to accept?
 
-No. You still need the provider account, test/live credentials, webhook/signature configuration, permitted currencies/countries, tax/refund policy, and a complete test purchase through access and receipt.
-
-### Does AVideo decide my prices and commissions?
-
-The administrator configures the supported values. Calculate provider fees, infrastructure/CDN/storage cost, taxes, creator share, refunds, and profit before publishing a plan.
+No. You also need your gateway account and keys, the gateway's webhook (see each gateway's page), the matching option in YPTWallet, and a complete test payment.
 
 ### Can creators withdraw the same amount customers paid?
 
-Usually not automatically. Provider fees, refunds, chargebacks, taxes, and platform commission can reduce the available balance. Publish how “gross,” “net,” and “available to withdraw” are calculated.
-
-### How can CDN products help revenue?
-
-[AVideo CDN](CDN-Plugin) can improve delivery beyond one origin server. [CDN Storage](CDN-Storage) adds managed capacity that can support storage-based service tiers.
+Not always. The site's share (plan split, admin cut) and the withdrawal site cut are deducted. Explain to creators how their balance is calculated.

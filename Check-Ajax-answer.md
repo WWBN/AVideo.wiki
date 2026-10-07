@@ -1,18 +1,30 @@
-# Chrome
+# Check the AJAX Response
 
-1. Use CTRL+SHIFT+I (or navigate to Current Page Control > Developer > Developer Tools. In the newer versions of Chrome, click the Wrench icon > Tools > Developer Tools.) to enable the Developer Tools.
-1. From within the developer tools click on the Network button. If it isn't already, enable it for the session or always.
-1. Click the "XHR" sub-button.
-1. Initiate an AJAX call.
-1. You will see items begin to show up in the left column under "Resources".
-1. Click the resource and there are 2 tabs showing the headers and return content.
+Many AVideo buttons (save, upload, delete, enable a plugin) send a request to the server in the background (AJAX) and wait for an answer. If a button seems to do nothing, or shows a generic error, the server's answer usually explains why. This page shows how to read it.
 
-[Check Here](https://developers.google.com/web/tools/chrome-devtools/network-performance/resource-loading)
+## Chrome and Edge
 
-# Firefox
+1. Press `F12` (or open the menu: **More tools** > **Developer tools**).
+2. Click the **Network** tab.
+3. Click the **Fetch/XHR** filter so only background requests are listed.
+4. Repeat the action that fails (for example, click the button).
+5. Click the new request in the list (red ones failed).
+6. Open the **Response** (or **Preview**) tab to read the server's answer. The **Headers** tab shows the address and the status code.
 
-1. Press  Ctrl + Shift + E ( Command + Option + E on a Mac).
-1. Select "Network" from the Web Developer menu, (which is a submenu in the Tools menu on OS X and Linux).
-1. Click the wrench icon (), which is in the main toolbar or under the Hamburger menu (), then select "Network".
+More help: [Chrome DevTools network reference](https://developers.google.com/web/tools/chrome-devtools/network-performance/resource-loading)
 
-[Check Here](https://developer.mozilla.org/en-US/docs/Tools/Network_Monitor)
+## Firefox
+
+1. Press `Ctrl+Shift+E` (`Cmd+Option+E` on a Mac), or open the menu: **More tools** > **Web Developer Tools**, then the **Network** tab.
+2. Click the **XHR** filter.
+3. Repeat the action that fails.
+4. Click the new request and open the **Response** tab.
+
+More help: [Firefox Network Monitor](https://developer.mozilla.org/en-US/docs/Tools/Network_Monitor)
+
+## Reading the answer
+
+- Most AVideo answers are JSON such as `{"error": true, "msg": "..."}`. When `error` is `true`, the `msg` text is the reason.
+- A status code of **403** usually means you are not signed in, your session expired, or your account lacks permission. Sign in again and retry.
+- A status code of **500**, or an answer that is HTML instead of JSON, means a server error. Note the time and read the AVideo log (Main Menu > **Admin Menu** > **Log file**). See [How to Find Errors](How-to-find-errors-on-AVideo-Platform).
+- Remove passwords, keys, and personal data before sharing a response.

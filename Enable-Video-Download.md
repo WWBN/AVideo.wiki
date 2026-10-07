@@ -1,45 +1,76 @@
+# Enable Video Download
 
-Make sure you enabled the video download globally
+By default, viewers cannot download videos. When downloads are allowed, a **Download** button appears under the video player and lists the files that can be saved.
+
+## Allow downloads on the whole site
+
+1. Open **Site Configurations** (or **Admin Panel → Settings → Site Settings**).
+2. Open the **Advanced Configuration** tab.
+3. Turn on **Allow download video** and save.
 
 ![image](https://user-images.githubusercontent.com/18009293/131700259-0a42987d-2ffa-4a8f-be73-740dce83045a.png)
 
-You also have the following options
+This is the main switch. When it is off, videos and audio cannot be downloaded from the video page, and the options below have no effect.
+
+## Limit who can download
+
+These options are in **Admin Panel → Plugins → CustomizeUser → Edit parameters**.
 
 ![image](https://user-images.githubusercontent.com/18009293/131702249-0fbc7d68-484c-4904-8ce2-5dc01758e56d.png)
 
-## nonAdminCannotDownload
+### nonAdminCannotDownload
 
-Only admin can download files
+Only administrators can download.
 
-## userCanAllowFilesDownload
+### userCanAllowFilesDownload
 
-The content owner will decide if wants to allow download or not (Globally)
+Each content owner decides whether all of their videos can be downloaded, with the switch **Allow Download My Videos** (shown in **My Account** and at the top of **My videos**). It is off until the owner turns it on.
 
 ![image](https://user-images.githubusercontent.com/18009293/131702803-cf0b0df1-fe19-485c-a7b5-b14cbf106aaf.png)
 
-## userCanAllowFilesDownloadSelectPerVideo
+### userCanAllowFilesDownloadSelectPerVideo
 
-The content owner will decide if wants to allow download or not, but he MUST select each video that he wants to allow to download, you can choose it when you edit a video
+The content owner must allow each video separately: edit the video, open the **Privacy** tab and turn on **Allow Download This media**.
 
 ![image](https://user-images.githubusercontent.com/18009293/131704758-5a65e8f8-8371-4328-bbd7-1fb490db46df.png)
+
+### Categories
+
+Each category has an **Allow Download** setting (**Admin Panel → Contents → Categories**, edit the category). It is **Yes** by default. When it is **No**, videos in that category cannot be downloaded.
+
+## Why can a video not be downloaded?
+
+Administrators can open a checker that lists every rule for one video. In **My videos**, click **Download File** on the video row, then the crossed-out download icon. You can also open this address (replace the domain and the video ID):
+
+`https://your-domain.com/view/downloadChecker.php?videos_id=123`
+
+The **Download** button is also hidden when the **CustomizeAdvanced** option `disableShareAndPlaylist` is on (it hides the Share and Download buttons).
+
+To also offer an MP3 of each video, see [How to Enable MP3 Download](How-to-Enable-MP3-Download-on-AVideo).
 
 # Download HLS files
 
 ## Understanding HLS Format
-- **What is HLS?**: HLS (HTTP Live Streaming) is a format designed primarily for fast playback and copyright protection. Typically, HLS is not meant for direct downloading.
+
+HLS videos are stored as many small encrypted pieces, so there is no single file to download. To download an HLS video, the site first converts it to one MP4 (or MP3) file. This needs the [VideoHLS plugin](VideoHLS-Plugin). The download rules above still apply, except that administrators can always use the **Download** button in **My videos**.
 
 ## Downloading Your HLS Video
-- **Converting HLS to MP4**: We've developed a feature that allows you to convert HLS videos into MP4 format, which can be downloaded.
-- **Manual Conversion Process**: This conversion is not automatic. It requires manual initiation and the time taken for conversion depends on your CPU's power and the length of the video.
+
+- **On the video page:** for HLS videos, the **Download** button also lists **MP4** and **MP3**.
+- **In My videos:** click **Download** on the video row.
+
+The conversion runs on your server when someone asks for it. It can take several minutes, depending on the video length and your server's CPU. Once a converted file exists, the next downloads start right away.
 
 ## Steps to Convert and Download
-1. **Go to Videos Manager**: Navigate to your video manager.
-2. **Initiate Download**: Find the video you wish to download and click on the download button located on the left side of the video. This will open a new window.
-3. **Choose Your Option**: In the new window, you will see up to three buttons:
-   - **Download MP4**: Converts the video to MP4 and downloads it.
-   - **Download MP3**: Extracts and downloads the audio in MP3 format.
-   - **Delete**: Available if a converted file already exists and allows you to delete it.
-4. **Conversion and Download**: If there’s no existing MP4 or MP3, clicking the respective button will start the conversion process. The file will automatically download once the conversion is complete.
+
+1. Open **My videos**.
+2. On the video row, click **Download**. A new window opens.
+3. Choose:
+   - **Download MP4**: converts the video to MP4 (if needed) and downloads it.
+   - **Download MP3**: extracts the audio as MP3 (if needed) and downloads it.
+   - **Delete**: shown when a converted MP4 already exists and you can edit the video. It removes the converted files to free space (currently this works only for videos stored on [CDN Storage](CDN-Storage)).
+4. Keep the window open. The download starts automatically when the conversion finishes.
 
 ![chrome-capture-2024-0-26](https://github.com/WWBN/AVideo/assets/18009293/f01d187d-c12e-465b-812c-e7dae428440e)
 
+To prepare MP4 copies in advance, turn on `autoConvertToMp4` in **VideoHLS → Edit parameters**. New HLS videos then get an MP4 copy automatically, and existing videos are converted in the background (this needs the [Scheduler plugin](Scheduler-Plugin) cron job). MP4 copies use extra disk space.

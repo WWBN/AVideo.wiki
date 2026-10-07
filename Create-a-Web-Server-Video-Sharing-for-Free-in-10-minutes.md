@@ -1,5 +1,7 @@
 # “Free video server in 10 minutes” — archived guide
 
+> **Outdated page.** This page is kept only for reference and is not maintained. For a new installation, use [Install AVideo on Ubuntu 24.04 or 26.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform).
+
 The original 2017 tutorial depended on an old cloud free-tier offer, an obsolete Ubuntu release and a retired AVideo installation guide. It no longer represents the cost, time or security work needed for a public video platform.
 
 This historical image is preserved so readers can recognize the cloud virtual-machine step. The provider's current screen may look different.

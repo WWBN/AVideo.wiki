@@ -1,24 +1,25 @@
-This article is intended to clarify the operation of uploading and extracting Thumbs from videos.
+# Automatic thumbnails (JPG/GIF) on uploaded videos
 
-There are two ways to submit videos to your streamer.
+Every video needs a poster image (JPG) and, for the mouse-over preview, an animated image (GIF and WebP). Whether they are created automatically depends on how the video was added. See [Uploading videos](About-Video-Upload) to choose a method.
 
 ## Encoder
 
-**The first** and most recommended is to submit through the [Encoder](https://github.com/WWBN/AVideo-Encoder). You can use the [Public Encoder](https://encoder.avideo.com/) or install and use a private encoder (recommended). 
+Videos uploaded with **Encode video and audio** get their images automatically. Use a [private Encoder](Private-Encoder) (recommended) or a public one, such as `https://encoder1.wwbn.net/` (suggested in **Site Configurations → Advanced Configuration → Encoder URL**).
 
-Advantages of using the encoder:
+The Encoder:
 
-1. You can use links from youtube and other sites to download and convert videos directly.
-2. It supports several video formats, because regardless of the format of the submitted video, it will be converted to MP4 in up to 3 resolutions (Low, SD and HD). 
-3. In addition it gives you the option to convert to WEBM, also in 3 resolutions, to support the old browsers.
-4. A JPG image and an animated GIF will be automatic extracted from the middle of the video.
+1. accepts most video formats and converts them for web playback (MP4, HLS or WebM);
+2. creates several resolutions, from 240p up to 2160p, without upscaling;
+3. can also download videos from YouTube and other sites (tab **Import Video**);
+4. creates the JPG poster and the GIF and WebP previews from the middle of the video.
 
 ## Direct Upload MP4
 
-**The second** option is to upload an already encoded MP4 file, in this option the extraction of the thumbs is not automatic, unless you have the [MP4ThumbsAndGif plugin](https://easytube.club/#plugins)
+Files sent with **Direct upload** are not converted, and **no images are created automatically**. You can:
 
-The MP4ThumbsAndGif plugin will use the encoder to extract the images, so you'll need your site to be located where your encoder can access it.
-In the case of the public encoder, your site must be in a public address.
-In case your site is on a local network, you will need to install an encoder locally.
+- upload the images yourself: in **My videos**, edit the video and open the **Images** tab (**Poster**, **Mouse Over Poster (WebP)**, **Mouse Over Poster (GIF)**, and the portrait versions); or
+- install the [MP4ThumbsAndGif plugin](MP4ThumbsAndGif-Plugin), a paid add-on that asks your Encoder to create the images for you.
 
-For instructions on how to install: https://tutorials.avideo.com/video/streamer-and-encoder
+MP4ThumbsAndGif uses the Encoder to extract the images, so your site and the Encoder must be able to reach each other. With a public Encoder, your site must have a public address. If your site is on a local network, install an Encoder on that network.
+
+Installation tutorial: [Streamer and Encoder](https://tutorials.avideo.com/video/streamer-and-encoder).

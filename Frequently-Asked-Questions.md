@@ -37,11 +37,15 @@ See [Running AVideo with Docker](Running-AVideo-with-Docker) and [Hardware Requi
 
 ### What server size should I start with?
 
-For testing or a very small private site, start around **2–4 CPU cores and 4–8 GB RAM**. For a small production site with uploads, **4–8 CPU cores and 8–16 GB RAM** is a more comfortable starting point. SSD space depends on the library and selected video qualities; [CDN Storage](CDN-Storage) is one managed remote-storage option.
+As a rough starting point: for testing or a very small private site, **2–4 CPU cores and 4–8 GB RAM**; for a small production site with uploads, **4–8 CPU cores and 8–16 GB RAM**. Disk space depends on the library and the selected video qualities. See [Hardware Requirements](AVideo-Platform-Hardware-Requirements); [CDN Storage](CDN-Storage) is one managed remote-storage option.
 
 ### I can sign in, but I cannot see the Admin menu. Why?
 
-The account is probably a normal user rather than an administrator. Signing in does not grant administration rights. Ask an existing administrator to check the account permissions.
+The administration links are in the **Main Menu** (☰ at the top left), section **Admin Menu**. If that section is missing, the account is not an administrator. Ask an existing administrator to turn on **is Admin** for the account in **Admin Panel** > **Contents** > **Users**.
+
+### Which background job must every site have?
+
+The Scheduler cron job. Without it, videos with a **Release Date** are never published, scheduled e-mails are not sent, and the log file is not rotated. See [Email and scheduled tasks](Admin-Manual#email-and-scheduled-tasks) for the command.
 
 ## Uploading and encoding
 
@@ -63,7 +67,7 @@ Try a very small video. If it succeeds, the installation is connected and the pr
 
 ### How long should encoding take?
 
-There is no guaranteed time based only on video duration. As a planning example, a **10-minute video may take about 5–15 minutes** on a suitable server. Source resolution and codec, server CPU, selected output resolutions, HLS generation, and queued jobs all matter. Check whether progress is moving before treating a long job as failed.
+There is no fixed time based only on video duration. Source resolution and codec, server CPU, the number of output resolutions, HLS generation, and other jobs in the queue all matter. Check whether progress is moving in the Encoder queue before treating a long job as failed.
 
 ### Why did the upload finish but the video is not visible?
 
@@ -127,9 +131,9 @@ See [Record a Live Stream](Record-Live-Stream).
 
 ### What is the difference between Restream and Rebroadcaster?
 
-**Restream** sends a live input to other destinations. **Rebroadcaster** schedules existing media to be transmitted like a live event. Choose based on whether your source is live now or already recorded.
+**Restream** (part of the Live plugin) sends your live broadcast to other platforms at the same time. Each destination has its own keys, rules, and limits. **Rebroadcaster** (a paid add-on) plays already recorded videos on a schedule, like a live channel. Choose based on whether your source is live now or already recorded.
 
-Yes, AVideo can send supported live streams to multiple outside destinations when the appropriate Restream workflow is configured. Each destination has its own keys, rules, limits, and rights requirements. See [Restream](Restream) and [Rebroadcaster](Rebroadcaster-Plugin).
+See [Restream](Restream) and [Rebroadcaster](Rebroadcaster-Plugin).
 
 ## Users, privacy, and permissions
 
@@ -147,17 +151,17 @@ See [Users Permissions](Users-Permissions) and [Permissions Plugin](Permissions-
 
 ### How do I create a group for private content?
 
-Create the group in the administrator's user-group area, add the intended users, and assign that group to the video. Then test with one member and one non-member. See [Create Non-Public Videos and User Groups](Create-non-public-videos-and-deal-with-user-groups).
+Create the group in **Admin Panel** > **Contents** > **Users Groups** (**New User Groups**), add users to it (edit the user and select the group under **User Groups**), and select that group on the video's **Privacy** tab. Then test with one member and one non-member. See [Create Non-Public Videos and User Groups](Create-non-public-videos-and-deal-with-user-groups).
 
 ### What is the difference between following a channel and a paid subscription?
 
-Following a channel is normally free and helps viewers find updates from a creator. The Subscription plugin creates paid plans and time-limited membership access. They are separate features.
+Following a channel (the **Subscribe** button) is free and helps viewers find updates from a creator. The [Subscription plugin](Subscription-Plugin), a paid add-on, creates paid plans and time-limited membership access. They are separate features.
 
 ## Email and notifications
 
 ### Why does “forgot password” not send an email?
 
-Saving SMTP settings is not enough; send a test message. Check the sender address, port and encryption combination, app-password requirements, spam folder, and the mail-provider log. Never publish the SMTP password in a support request.
+Saving SMTP settings is not enough; send a test message with **Test Email** (**Admin Panel** > **Settings** > **Site Settings** > **Advanced Configuration**). Check the sender address, port and encryption combination, app-password requirements, spam folder, and the AVideo log. Never publish the SMTP password in a support request.
 
 See [Set Up Email Sending](Setting-up-AVideo-Platform-to-send-emails).
 
@@ -183,7 +187,7 @@ See [Reset an AVideo Plugin](How-to-Reset-an-AVideo-Plugin).
 
 ### I changed a logo, color, or setting but nothing changed. Why?
 
-Clear the AVideo cache, reload without browser cache, and verify that a theme or custom CSS is not overriding the setting. Make one change at a time.
+Select **Clear Cache Directory** (Main Menu > **Admin Menu**), reload without browser cache, and verify that a theme or custom CSS is not overriding the setting. Make one change at a time.
 
 See [Design FAQ](Design-Frequently-Asked-Questions).
 
@@ -202,7 +206,7 @@ AVideo can support advertising, pay-per-view, subscriptions, paid promotion, wal
 
 ### Where should I look first when something fails?
 
-Write down the exact time and action, then check the AVideo log, web-server error log, browser console/network request, Encoder log, or live-server log that corresponds to that action. “It does not work” is not enough to identify the failing component.
+Write down the exact time and action, then check the AVideo log (Main Menu > **Admin Menu** > **Log file**), the web-server error log, the browser console/network request, the Encoder log, or the live-server log that corresponds to that action. Also open **Admin Panel** > **Health Check**. “It does not work” is not enough to identify the failing component.
 
 See [How to Find Errors](How-to-find-errors-on-AVideo-Platform).
 
@@ -226,7 +230,7 @@ Yes, through the Encoder and the configured output profiles. The generated forma
 
 ### Should I manually delete `videos/cache/`?
 
-Use the supported cache control or [Cache Plugin](Cache-Plugin) first. Broad manual deletion can remove the wrong files when the installation path or cache design differs. If a guide calls for a filesystem action, verify the exact directory and keep a backup.
+No. Use **Clear Cache Directory** (Main Menu > **Admin Menu**) instead. Manual deletion on the server can remove the wrong files when the installation path differs. If a guide calls for a filesystem action, verify the exact directory and keep a backup.
 
 ### Is it safe to post my logs online?
 
@@ -234,7 +238,7 @@ Only after removing passwords, database credentials, API keys, stream keys, cook
 
 ### How do I update AVideo safely?
 
-Back up the database and files, then run `git pull` in both the Streamer and Encoder checkouts. If local tracked files block the pull, discard them with the reset procedure in the update guide. After the files are current, run any offered database migrations, update plugins and install their new tables before testing the site.
+Back up the database and files, then run `git pull` in both the Streamer and Encoder folders. If local tracked files block the pull, discard them with the reset procedure in the update guide. Then open Main Menu > **Admin Menu** > **Update version** and apply every pending database update, and in **Plugins** select **Update All Plugins**. Test the site afterwards.
 
 See [Update AVideo](How-to-Update-your-AVideo-Platform) and [Backups](How-to-make-a-backup).
 
@@ -260,5 +264,5 @@ Do not include secrets. For installation-specific help, also state the operating
 
 - [Documentation home](Home)
 - [Glossary](Glossary-of-Terms)
-- [Professional support](mailto:developer@streamphp.com)
-- [Professional support](https://www.streamphp.com/services)
+- [Email support](mailto:developer@streamphp.com)
+- [Professional services](https://www.streamphp.com/services)

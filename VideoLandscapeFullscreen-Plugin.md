@@ -1,9 +1,22 @@
 # VideoLandscapeFullscreen plugin
 
-See [Player utility plugins](Player-Utility-Plugins). Browser and iOS policies can prevent automatic fullscreen/orientation changes.
+VideoLandscapeFullscreen is a free plugin for phones and tablets: when the viewer turns the device sideways, the video goes full screen, and full screen opens in landscape.
 
-| Related plugin | Added value |
+## Turn it on
+
+1. Open the left menu → **Plugins**, find **VideoLandscapeFullscreen** and turn it on.
+2. To change the options, click **Edit parameters**, then **Save changes**.
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| **Enter on Rotate** (`enterOnRotate`) | on | Enter full screen when the device is turned sideways. |
+| **Always in Landscape Mode** (`alwaysInLandscapeMode`) | on | Full screen always opens in landscape, even if the device is held upright. Works on Chrome-based browsers and Firefox. |
+| **iOS** (`iOS`) | off | On iPhone/iPad, use a "fake" full screen so the AVideo player controls are shown instead of the system controls. |
+
+## Common problems
+
+| Problem | What to do |
 | --- | --- |
-| [Theater Button](TheaterButton-Plugin) | Gives viewers a larger page-level player |
-| [Float Video](FloatVideo-Plugin) | Keeps video visible while a viewer moves around the page |
-| [Player Skins](Player-and-PlayerSkins-Plugin) | Changes player presentation and supported controls |
+| Turning the phone does not go full screen | The phone's screen rotation lock may be on. Some browsers, especially on iPhone, only allow full screen after the viewer taps the video. |
+
+See also: [Player utility plugins](Player-Utility-Plugins) · [TheaterButton](TheaterButton-Plugin)

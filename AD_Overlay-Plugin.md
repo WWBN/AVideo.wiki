@@ -1,65 +1,69 @@
 # AD Overlay plugin
 
-AD Overlay displays an image or compatible advertising code over the video player. The administrator can configure a site-wide overlay and may allow eligible creators to configure their own.
+AD Overlay shows ad code (for example a Google AdSense banner) over the video player while the video plays. The viewer can close it with the **x** button. You can also let creators use their own ad code on their videos. The plugin is free.
 
-First review the [AVideo advertising overview](AVideo-Platform-Advertising) to compare all available ad products.
+Compare all ad types in the [AVideo advertising overview](AVideo-Platform-Advertising).
 
-## Available overlay sources
+## Before you start
 
-| Option | What it does |
-| --- | --- |
-| Site-wide overlay | The site owner controls one advertising position across the platform |
-| Sponsor image | A simple way to sell a visible banner without an advertising network |
-| AdSense or compatible code | Use an existing advertising account and reporting system |
-| Creator ads | Give uploaders another earning benefit while the administrator keeps approval control |
+- The **ADs** plugin must be enabled (AD Overlay depends on it).
+- Go to **Admin Panel → Plugins**, find **AD_Overlay** and click **Install tables** once (needed for creator ads).
 
 ## Set up a site-wide overlay
 
-1. Open **Plugins**, choose **AD Overlay**, and open its settings.
-2. Create the banner or advertising code with your provider. A 468 x 60 pixel banner is a practical starting size for smaller screens.
-3. Paste the code into **adText**.
-4. Save, then open a video while signed out to test it.
-5. Test on both a phone and a computer before selling the position.
+1. Create a banner ad unit with your ad network. A 468 x 60 pixel banner fits most players. Google explains how in its [AdSense display-ad guide](https://support.google.com/adsense/answer/6002575?hl=en).
+2. Go to **Admin Panel → Plugins**, find **AD_Overlay** and click **Edit parameters**.
+3. Replace the sample code in **adText** (computers) and **mobileAdText** (phones) with your own code. You can also use your own HTML, for example an image with a link.
+4. Click **Save changes**.
+5. Open a video in a private window, on a computer and on a phone, to check it.
 
-Google explains how to create a fixed-size display unit in its [AdSense display-ad guide](https://support.google.com/adsense/answer/6002575?hl=en). The previous guide warned that a newly created network advertisement could take up to 24 hours to appear. Use that as planning guidance and check the provider's current status/policy if it remains blank.
+A new ad unit can stay blank for a while until the ad network starts serving it.
+
+| Option | What it does |
+| --- | --- |
+| `adText` / `mobileAdText` | The code shown on computers / on phones |
+| `align` | Where the overlay appears: `top-left`, `top`, `top-right`, `right`, `bottom-right`, `bottom`, `bottom-left` (default) or `left` |
+| `showBackground` | Shows a dark background behind the overlay |
+| `attachToControlBar` | Moves a bottom overlay up and down with the player controls |
+| `allowUserAds` | Lets creators enter their own code (on by default) |
+| `AdminMustApproveUserAds` | Creator code stays hidden until an admin approves it (on by default) |
 
 ## Let creators use their own ads
 
-Enable **allowUserAds** when uploaders should be able to enter their own advertising code. Enable **AdminMustApproveUserAds** when an administrator must review that code before visitors see it.
-
-| Setting | Result |
-| --- | --- |
-| `allowUserAds` off | Only the site-wide advertisement is used |
-| `allowUserAds` on | Eligible uploaders can enter their own code |
-| `AdminMustApproveUserAds` on | New or changed creator code stays hidden until approved |
-
-In the user manager, the yellow **Ad Code** button opens the creator's submitted code.
-
-![Ad Code button in the user manager](https://github.com/user-attachments/assets/b8742bf7-38a5-4d00-b531-277c4db549b5)
-
-The administrator can edit, approve, or reject the code.
-
-![Advertisement approval window](https://github.com/user-attachments/assets/0cfec545-2d9c-4bcd-b660-9a23205270a4)
-
-Creators with upload permission find the advertisement box in their profile.
+Users who can upload videos have an **Ad Overlay** tab in **My Account**. When `allowUserAds` is on, they paste their code there and click **Save Ad Code**. The tab shows **Ads Active** or **Ads Inactive**.
 
 ![Advertisement code field in a creator profile](https://github.com/user-attachments/assets/a09ecccf-0554-44ee-b24d-c99939e5bd3e)
 
-Changing approved code requires a new approval when **AdminMustApproveUserAds** is enabled. Test the complete creator-and-administrator process with a normal account.
+When a visitor watches a video, the video owner's approved code is used. If the owner has no approved code, your site-wide code is used.
+
+Each time a creator saves code, the site owner receives an e-mail. With `AdminMustApproveUserAds` on, the new or changed code stays inactive until you approve it.
+
+To review a creator's code:
+
+1. Go to **Admin Panel → Contents → Users**.
+2. Click the yellow **Ad Code** button on the user's row.
+
+![Ad Code button in the user manager](https://github.com/user-attachments/assets/b8742bf7-38a5-4d00-b531-277c4db549b5)
+
+3. Edit the code if needed, then click **Approve Ad Code**, **Disapprove Ad Code** or **Disapprove and Delete Ad Code**.
+
+![Advertisement approval window](https://github.com/user-attachments/assets/0cfec545-2d9c-4bcd-b660-9a23205270a4)
+
+Ad code runs on your pages. Approve only code from creators you trust.
 
 ## Related advertising plugins
 
 | Plugin | Use it for |
 | --- | --- |
-| [AD Server](AD_Server-Plugin) | Sell and schedule your own video advertising campaigns |
-| [GoogleAds IMA](GoogleAds_IMA---Videos-Ads-on-your-page) | Show video advertisements before, during, or after content |
-| [Ad Blocker Detector](AdBlockerDetector-Plugin) | Respond when a viewer blocks advertising |
-| [Customize User](CustomizeUser-Plugin) | Control creator permissions and account options |
+| [ADs](ADs-plugin) | Banners in fixed places on your pages |
+| [AD Server](AD_Server-Plugin) | Your own videos played as video ads |
+| [GoogleAds IMA](GoogleAds_IMA---Videos-Ads-on-your-page) | Video ads from an ad network before, during or after videos |
+| [Ad Blocker Detector](AdBlockerDetector-Plugin) | Blocking visitors who use an ad blocker |
 
 ## Common questions
 
-**Why is the overlay missing?** Check plugin status, ad content, schedule/permission, player size, ad blocker, and browser console.
-
-**Does it work in an iframe?** Test the embed route separately; iframe size, plugin parameters, and outside-page policy can change what is shown.
-
-**Can creators paste any JavaScript?** Grant that permission only to trusted creators. Advertising code can affect privacy, security, and page behavior.
+| Problem | What to check |
+| --- | --- |
+| The overlay does not appear | Is the plugin enabled, and is your code saved in `adText`/`mobileAdText`? Is an ad blocker on? Is the viewer a paying user who does not see ads? Look for errors in the browser console. |
+| A creator's ad does not appear | Check that the creator's tab says **Ads Active**. If not, approve the code in **Users → Ad Code**. |
+| An ad I do not know appears | The plugin comes with sample code. Replace it with your own code. |

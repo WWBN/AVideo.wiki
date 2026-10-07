@@ -1,85 +1,98 @@
+# Private videos with user groups
+
 ## Functionality
 
-A video's privacy is determined by the user group(s) associated with it. If a video has no associated user group, it is considered public. However, if one or more groups are associated with it, only the users who are part of these group(s) will have access to view the video.
+User groups decide who can watch a video:
+
+- A video with **no** user group is public.
+- A video linked to one or more user groups can be watched only by signed-in users who belong to **at least one** of those groups. Administrators can always watch.
+- Groups linked to the video's **category** count too (see below).
+
+Create groups in **Users Groups** in the left menu (or **Admin Panel → Contents → Users Groups**) → **New User Groups**.
 
 ## Adding a Video to a User Group
 
-To associate a video with a specific group of users, follow these steps:
+1. Edit the video (**My videos**, or **Admin Panel → Contents → Videos**).
+2. Turn off **Public Media**.
+3. Under **Groups that can see this video**, turn on the groups that may watch it.
+4. Save.
 
-1. Access the editing screen for the video.
-2. Uncheck the "public" option in the editing window.
-3. Select the group(s) of users you want to associate with the video from the list of available groups.
+![Linking a video to user groups](https://user-images.githubusercontent.com/18009293/152189917-a3777222-26b0-4c94-a3f4-7e884cc90a13.gif)
 
-![chrome-capture (4)](https://user-images.githubusercontent.com/18009293/152189917-a3777222-26b0-4c94-a3f4-7e884cc90a13.gif)
+Users cannot change the groups of their own videos when the CustomizeUser option `userCanNotChangeUserGroup` is on.
 
 ## User Group Categories
 
-One or more user groups can be specified for a particular category. When this is done, any video that is associated with this category will automatically be considered private. This means that only users who belong to the designated group(s) will have access to view the video.
+You can link user groups to a category: every video in that category is then restricted to those groups.
 
-![chrome-capture (2)](https://user-images.githubusercontent.com/18009293/152188704-7e8c847b-7558-4b3e-9951-f7499db942d5.gif)
+1. Open **Categories** (left menu, or **Admin Panel → Contents → Categories**) and edit the category.
+2. Open the tab **User Groups** ("All the videos on this category will be restricted to the user groups below") and turn on the groups. Uncheck all to make the category public again.
+3. Save.
+
+In the video form, these groups appear with the label **Category User Group**.
+
+![Linking a category to user groups](https://user-images.githubusercontent.com/18009293/152188704-7e8c847b-7558-4b3e-9951-f7499db942d5.gif)
+
+The category option **Privacy: Private** is something else: it only stops other users from adding videos to the category. It does not make videos private.
 
 ## Adding a User to a User Group
 
-To associate a user with a specific group, follow these steps:
+1. Open **Users** (left menu, or **Admin Panel → Contents → Users**) and edit the user.
+2. Under **User Groups**, turn on the groups.
+3. Click **Save changes**.
 
-1. Access the editing screen for the user.
-2. Choose the group(s) you want to associate with the user.
+![Adding a user to user groups](https://user-images.githubusercontent.com/18009293/152189302-37c7cb57-b165-41f6-b417-ead935eabb3d.gif)
 
-![chrome-capture (3)](https://user-images.githubusercontent.com/18009293/152189302-37c7cb57-b165-41f6-b417-ead935eabb3d.gif)
+After a change, the user may need up to 10 minutes, or to sign out and in again, before access changes.
 
 ## Automatic User Group Assignment
 
-Automate the user group associated with the [Subscription Plugin](https://github.com/WWBN/AVideo/wiki/Subscription-Plugin) or the [PayPerView Plugin](https://github.com/WWBN/AVideo/wiki/PayPerView-Plugin). With Subscription, create plans for users to be dynamically added to groups for a specific time. For example, create a "Private" group and add videos that should be private. The plugin adds and removes users from groups automatically. Subscription involves recurrent payments, and users can renew their subscription when it expires.
+- **New users:** CustomizeUser option `userDefaultUserGroup` puts every new account in a group. See [Making content available only for logged users](Making-Content-Available-Only-for-Logged-Users-in-AVideo).
+- **New videos:** [PredefinedCategory](PredefinedCategory-Plugin#usergroup-predefinition) can link every new video to a group.
+- **Paying users:** [Subscription](Subscription-Plugin) (recurring payments) and [PayPerView](PayPerView-Plugin) (one-time payment) are paid add-ons that give buyers access to the groups of their plan while the purchase is valid, and remove it when it ends.
 
-PayPerView lets users purchase exclusive content for a set time at a defined price, with a one-time payment.
+To check why a user can or cannot watch a video, see [Video privacy: troubleshooting access](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup).
 
 # Examples
 
 ## Example 1: Restrict Access to Premium Content
 
-Suppose you have a video platform that offers both free and premium content. To restrict access to premium content only to paid subscribers, you can create a user group named "Premium Subscribers" and associate all paid subscribers with this group. Then, when you upload a premium video, you can associate it with the "Premium Subscribers" group, ensuring that only paid subscribers can access it.
+Create a group **Premium Subscribers** and add the paying users to it (by hand, or with a Subscription plan). Link premium videos to this group. Only its members can watch them.
 
 ## Example 2: Create Private Categories
 
-If you want to create private categories for specific groups of users, you can create a user group for each category and associate the corresponding users with these groups. For example, suppose you have a category for internal company training videos. You can create a user group named "Internal Employees" and associate all internal employees with this group. Then, when you create the training videos, you can associate them with the "Internal Employees" group, ensuring that only internal employees can access them.
+For internal training videos, create a group **Internal Employees**, add the employees to it, and link the **Training** category to the group (tab **User Groups** of the category). Every video in that category is then restricted to employees.
 
 ## Example 3: Allow External Access to Specific Videos
 
-Suppose you have a video platform that is only accessible to internal employees, but you want to allow external access to specific videos for a limited time. You can create a user group named "External Access" and associate specific external users with this group. Then, when you upload the videos you want to share with external users, you can associate them with the "External Access" group, ensuring that only these specific external users can access them.
+Create a group **External Access**, add the outside users to it, and link only the videos they may see to that group. To end their access, remove them from the group (or use a Subscription plan with an end date).
 
 ## Example 4: Enforcing Login for Video Viewing
 
-To ensure that only registered and logged-in users can view videos, follow these steps:
+To let only signed-in users watch new videos:
 
-1. **Create a User Group**: Establish a user group named "Registered Viewers" that all new videos will be associated with.
+1. **Create a user group** named **Registered Viewers**.
 
-![chrome-capture-2024-3-13 (1)](https://github.com/WWBN/AVideo/assets/18009293/3b3f1d03-1df6-408e-8e76-54870c24bd2f)
+   ![Creating the group](https://github.com/WWBN/AVideo/assets/18009293/3b3f1d03-1df6-408e-8e76-54870c24bd2f)
 
-2. **Automatic Video Assignment**: Implement the [PredefinedCategory Plugin](https://github.com/WWBN/AVideo/wiki/PredefinedCategory-Plugin) to automatically assign newly uploaded videos to the "Registered Viewers" group, making them accessible only to logged-in members of this group.
+2. **Link new videos automatically** with the [PredefinedCategory](PredefinedCategory-Plugin#usergroup-predefinition) plugin, so every new video is linked to **Registered Viewers**.
 
-![chrome-capture-2024-3-13](https://github.com/WWBN/AVideo/assets/18009293/5950a587-ff91-4f4e-ace3-c32ab902ad6d)
+   ![PredefinedCategory user group](https://github.com/WWBN/AVideo/assets/18009293/5950a587-ff91-4f4e-ace3-c32ab902ad6d)
 
-3. **Default User Group for New Users**: Configure the CustomizeUser plugin to set "Registered Viewers" as the default user group for all new sign-ups. This ensures that only authenticated users can access the videos.
+3. **Add new users automatically**: in CustomizeUser, set `userDefaultUserGroup` to **Registered Viewers**.
 
-![image](https://github.com/WWBN/AVideo/assets/18009293/b8e08d6d-c296-492a-a4bd-f6299dbab9f9)
+   ![Default user group in CustomizeUser](https://github.com/WWBN/AVideo/assets/18009293/b8e08d6d-c296-492a-a4bd-f6299dbab9f9)
+
+For existing users and videos, see the bulk commands in [Making content available only for logged users](Making-Content-Available-Only-for-Logged-Users-in-AVideo).
 
 ## Example 5: Multi-Level Access – Free, Registered, Subscribers, and Premium
 
-This scenario describes a video platform with four levels of access and monetization:
+| Level | How |
+| --- | --- |
+| Free, no sign-in | Leave the video **Public Media**, with no group. |
+| Free, sign-in required | Link the video to **Registered Viewers**; new users join it through `userDefaultUserGroup` (Example 4). |
+| Subscribers | Create a **Subscribers** group and a [Subscription](Subscription-Plugin) plan that gives access to it. Link subscriber videos to it. |
+| Premium | Create a **Premium** group and a separate, more expensive plan for it. Link premium videos only to it. |
+| One-time purchase | Use [PayPerView](PayPerView-Plugin) for viewers who prefer to pay once. |
 
-- **Completely Free with Ads (No Login)**  
-  Upload videos without associating them with any group and leave them as "public". Ads will be shown to all viewers.
-
-- **Free with Ads (Login Required)**  
-  Create a group named `Registered Viewers`. Mark these videos as private and associate them with this group. Use the CustomizeUser plugin to automatically add new users to this group.
-
-- **Subscribers (No Ads)**  
-  Create a `Subscribers` group. Use the [Subscription Plugin](https://github.com/WWBN/AVideo/wiki/Subscription-Plugin) to add users to this group upon payment. Users in this group can access public and registered videos without ads.
-
-- **Premium (More Expensive Subscription)**  
-  Create a `Premium` group. Create a separate subscription plan that adds users to this group. Associate premium videos only with this group.
-
-- **Optional One-Time Access**  
-  Use the [PayPerView Plugin](https://github.com/WWBN/AVideo/wiki/PayPerView-Plugin) for users who prefer one-time payments instead of a subscription. Access will be granted temporarily based on payment.
-
-
+Whether ads are shown to each level depends on your ad and payment plugin settings; test each level with a normal account.

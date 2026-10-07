@@ -22,6 +22,10 @@ Follow these steps to create a simple plugin for AVideo.
    - In your `SamplePlugin.php` file, define a new class that extends the `PluginAbstract` class, like this:
 
 ```php
+<?php
+global $global;
+require_once $global['systemRootPath'] . 'plugin/Plugin.abstract.php';
+
 class SamplePlugin extends PluginAbstract {
     public function getDescription() {
         return "This is a sample plugin";
@@ -46,7 +50,10 @@ class SamplePlugin extends PluginAbstract {
    - **getDescription()**: Describes what your plugin does.
    - **getName()**: Returns the plugin name. This name should match your class name.
    - **getUUID()**: Returns a unique ID for your plugin.
-   - **getEmptyDataObject()** (optional): Defines any settings or options for your plugin.
+   - **getEmptyDataObject()** (optional): Defines any settings or options for your plugin. Administrators change them with **Edit parameters** on the plugin row in **Admin Panel → Plugins**. Read them in your code with `AVideoPlugin::getDataObject('SamplePlugin')`.
+   - **getPluginVersion()** (optional): Returns your plugin's version (default `"1.0"`).
+
+After the folder is in place (or uploaded as a ZIP, see [How to install a new plugin](How-To-Install-a-new-Plugin)), go to **Admin Panel → Plugins** and enable it.
 
 ---
 
@@ -70,7 +77,7 @@ Your plugin folder might look like this:
 
 ### 5. Use the Plugin Generator Tool
 
-To make things even easier, AVideo offers a tool to help you start your plugin. This tool generates a base code structure for a new plugin based on the SQL you provide. This base isn’t a complete plugin but gives you a starting point. You can find it by going to your AVideo plugin manager and clicking **"Create a Plugin"** at the top.
+To make things even easier, AVideo offers a tool to help you start your plugin. In **Admin Panel → Plugins**, click **Create a Plugin** at the top. Enter a **Plugin Name** and, optionally, a **CREATE TABLE SQL** statement for your plugin's database tables. The tool builds a ZIP file with the base code. This base isn’t a complete plugin but gives you a starting point.
 
 ![image](https://github.com/user-attachments/assets/3a21141b-e8f3-4cf0-bb9e-5a917e1f464b)
 
@@ -82,7 +89,7 @@ AVideo provides several event hooks that allow your plugin to execute custom act
 
 #### How to Add Event Functions
 
-To create event-based functionality, you need to add a function to your plugin class exactly as it is described in the `[Plugin.abstract.php](https://github.com/WWBN/AVideo/blob/master/plugin/Plugin.abstract.php)` file. The event function must match the method signature in the abstract class, or it will not work.
+To create event-based functionality, you need to add a function to your plugin class exactly as it is described in the [Plugin.abstract.php](https://github.com/WWBN/AVideo/blob/master/plugin/Plugin.abstract.php) file. The event function must match the method signature in the abstract class, or it will not work.
 
 You can view all available events in the `Plugin.abstract.php` file here: [Plugin.abstract.php](https://github.com/WWBN/AVideo/blob/master/plugin/Plugin.abstract.php).
 

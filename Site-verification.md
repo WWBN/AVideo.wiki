@@ -1,19 +1,21 @@
 # Why we verify your site.
 
-Unfortunately, this software is being widely used for pornography and bullying, such as harassment and stalker.
+Unfortunately, this software has been used for pornography and bullying, such as harassment and stalking.
 
-This kind of use of the software is expressly prohibited in the license as we quoted in the app's Readme file.
+This kind of use is expressly prohibited: the LICENSE says "The Software shall be used for Good, not Evil", and the README forbids sexually explicit and adult content.
 
-We are very happy to let you use this app for free, as long as it's for good.
+We are very happy to let you use AVideo for free, as long as it's for good.
 
-Due to the lack of respect and insistence of some users, from now on the verification feature was added to the code. This feature will check if the site has been banned because it is in disagreement with the license or not.
+Because of the lack of respect and insistence of some users, a verification feature was added to the code. It checks whether a site has been banned for breaking these rules.
 
-The verification feature will be present from now on in Encoder, Streamer, Plugins and Mobile app, any site that uses YouPHPTube for evil could have your site banned.
+By default all sites are welcome, active and verified. A site is banned only if we detect that the rules are not respected.
 
-By default all sites are welcome, active and verified, being banned only if we detect that the rules are not respected.
+I know some users do not agree with this restriction, but I would rather discontinue the platform than contribute to evil.
 
-We are also developing a video search site. (It is still in development) but it will also control whether the sites have been banned or not.
+I'm sure everyone understands. This was a difficult decision, but it's a principle I will not give up.
 
-I know there have been topics from users who do not agree with the restriction but know that I'd rather discontinue the platform than contribute to the evil.
+## What the verification does
 
-I'm sure everyone's understanding, this was a difficult decision, but it's a principle I will not give up.
+- **Encoder:** when a site connects to an Encoder, the Encoder asks the verification service (`search.avideo.com`) about that site. A banned site cannot log in to the Encoder and gets the message **Your site is banned**.
+- **Your site:** **Admin Panel → Health Check** asks the verification service (`search.ypt.me`) to open your site from the internet. It shows **Server Checked from outside** when it works, or **We could not verify your server from outside** when your site cannot be reached.
+- Results are cached (1 hour on the Encoder, 24 hours on your site).

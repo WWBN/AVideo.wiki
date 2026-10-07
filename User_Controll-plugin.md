@@ -1,79 +1,63 @@
-# 🛡️ User_Controll Plugin for AVideo
+# User_Controll plugin
 
-The **User_Controll** plugin empowers administrators to secure and manage their AVideo platform by providing tools to:
+User_Controll lets administrators ban users and IP addresses, records the IP of each sign-in, and limits how many videos the members of a user group can upload per hour. It is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-- Log login activity
-- Ban users and IP addresses
-- Interrupt active live streams
-- ✅ Define upload limits per user group (configurable but not enforced by default)
+Turn it on in **Admin Panel → Plugins**. If the row shows a red **Install tables** button, click it. The plugin row has two buttons: **Manage Bans** and **Limit Uploads (1h)**.
 
-> ⚠️ Live stream control requires the [NGINX RTMP control module](https://github.com/arut/nginx-rtmp-module/wiki/Control-module) to be installed and enabled on your server.
+## Ban a user or an IP address
 
----
+1. Open **Users** in the left menu (or **Admin Panel → Contents → Users**).
+2. Click **Ban** on the user's row. The window **Ban User From the Site** lists the IP addresses this user signed in from.
+3. Choose what to do:
+   - click **Ban IP *address*** next to an address to block that IP (click it again to remove the ban);
+   - click **Ban User** to ban the account.
 
-## 🔐 Features
+You can also click **Ban From Site** on the user's channel page (administrators only).
 
-| Feature                          | Description                                                                 |
-|----------------------------------|-----------------------------------------------------------------------------|
-| IP & Login Tracking              | Automatically logs all login attempts with associated IP addresses          |
-| Ban Users or IPs                 | Instantly block site access and streaming for specific users or IPs         |
-| Stop Active Live Streams         | Immediately disconnects any live broadcast from a banned user               |
-| Upload Limit Per User Group      | (New) Lets you define how many videos each user in a group may upload hourly |
+| Ban | Result |
+| --- | --- |
+| **Ban User** | The account is made inactive, so it cannot sign in. If the user is live, AVideo asks the live server to stop the broadcast (see below). |
+| **Ban IP** | Every request from that IP gets an empty page, for every visitor using it. |
 
----
+**Manage Bans** (plugin row, or the button in the ban window) lists all bans. There you can add an IP by hand (**Save IP**) or delete a ban.
 
-## 🚫 How to Ban a User or IP
+Deleting a user ban does not make the account active again: edit the user and tick **is Active**.
 
-1. Go to **Admin Panel → Users**.
-2. Find the user you want to block.
-3. Click the **"Ban"** button in that user’s row.
-4. You will see a list of all IPs that the user has logged in with.
-5. Select one or more IPs and click **"Add"**.
+## Stop the live stream of a banned user
 
-> ✅ Once banned, the user cannot access the platform using those IPs. If currently broadcasting, their live stream will be forcibly stopped.
+AVideo calls the `control` address of the NGINX RTMP live server to drop the user's stream. Settings in **Edit parameters**:
 
----
+| Option | Default | What it is |
+| --- | --- | --- |
+| `nginxServer` | `http://your-domain.com:8080/` (`https://your-domain.com:444/` on HTTPS sites) | Address of your live server's HTTP port |
+| `hls_path` | `/HLS/live` | Not used in the current version |
+| `logLoginActivity` | on | Records the IP of each sign-in (used for the IP list in the ban window) |
 
-## 📈 Login and IP Tracking
+The live server must have the [NGINX RTMP control module](https://github.com/arut/nginx-rtmp-module/wiki/Control-module) and a `/control` location that accepts requests from the AVideo server. The AVideo live server configuration (`nginx.conf`) only allows `/control` from `127.0.0.1`, so this works out of the box only when AVideo and the live server are on the same machine.
 
-- Navigate to `Plugins → User_Controll`.
-- A history table is displayed showing login attempts, usernames, and IPs.
-- This is useful for auditing and identifying suspicious access patterns.
+## Limit uploads per hour
 
----
+1. **Admin Panel → Plugins** → **User_Controll** row → **Limit Uploads (1h)**. The tab **Max Uploads per Hour** opens.
+2. In **Create**, choose the **Max Uploads per Hour** and the **User Groups**, then click **Save**.
 
-## 📤 Limiting Uploads Per Hour (Per User Group)
+How the limit works:
 
-### What It Does
+- It counts the videos the user created in the last 60 minutes.
+- If the user is in several limited groups, the highest limit applies.
+- Users who are in no limited group have no limit. Administrators are not exempt.
+- When the limit is reached, the upload is refused with a message such as "Upload limit reached (5 uploads allowed per hour). You uploaded 5 in the last hour. Please wait ... before uploading again".
 
-This feature lets you configure a maximum number of uploads **per user** in a **specific user group**, within a 1-hour window.
+Example:
 
----
+| Group | Limit | Result |
+| --- | --- | --- |
+| Free | 5 uploads per hour | Each member can upload 5 videos in any 60 minutes |
+| Premium | 20 uploads per hour | A member of both Free and Premium can upload 20 |
 
-### How to Configure
+## Problems
 
-1. Go to **Plugins → User_Controll**
-2. Open the **“Max Uploads Per Hour”** tab
-3. Click **“Create”**
-4. Fill out the following:
-   - **User Group**
-   - **Max Uploads**
-5. Click **Save**
-
-Once saved, the rule will be applied to all users in the selected group.
-
----
-
-### Example
-
-| Group   | Limit             | Result                                                           |
-|---------|-------------------|------------------------------------------------------------------|
-| Default | 5 uploads/hour    | Each user in the `Default` group can upload 5 videos per hour.  |
-| Premium | 20 uploads/hour   | Premium users can upload up to 20 videos every 60 minutes.      |
-
-## Common questions
-
-**Why is a user still blocked after changing a limit?** Check every assigned group, the measurement window, cached session/permissions, and whether another upload restriction applies.
-
-**Do limits from multiple groups add together?** Test the installed version and document the effective rule; do not publish plan limits until overlap behavior is confirmed.
-
+| Problem | What to check |
+| --- | --- |
+| The live stream of a banned user does not stop | `nginxServer` address and port, and that the live server's `/control` location accepts requests from the AVideo server. |
+| A whole office or school cannot open the site | One of its users' IPs was banned. Delete that IP in **Manage Bans**. |
+| The IP list in the ban window is empty | `logLoginActivity` was off, or the user has not signed in since the plugin was turned on. |

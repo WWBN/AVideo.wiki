@@ -1,152 +1,95 @@
-### Common NGINX RTMP Live Server Installation Errors and How to Resolve Them
+# Common NGINX RTMP live server errors and how to fix them
 
-#### Overview
-There are several common errors that occur during the installation and configuration of the NGINX live server, particularly involving SSL, the `on_publish` parameter, and incorrect server start/stop commands. This guide will help you identify and resolve these issues to ensure your live streaming server functions correctly.
+Most live server problems come from three mistakes: an HTTP→HTTPS redirect on the callbacks, `https://` in the `on_*` lines, and starting the wrong NGINX. This page shows how to recognize and fix them. To install the live server, see [Set up your own live server](Set-up-my-own-Stream-Server).
 
----
+## Symptoms
 
-### Symptoms of Misconfiguration
-- Your NGINX live server redirects all traffic from HTTP to HTTPS.
-- Live streaming functions are not working correctly.
-- The stats image displays incorrectly, indicating a misconfiguration.
+- OBS connects and is disconnected right away, or AVideo never shows the live.
+- The NGINX statistics page looks wrong (no RTMP tables).
 
-**Incorrect Stats Image:**
+**Wrong statistics page:**
 
 ![Incorrect Stats Image](https://github.com/WWBN/AVideo/assets/18009293/08d0a35d-f0b4-4940-82a4-ae63e88b2063)
 
-**Correct Stats Image:**
+**Correct statistics page:**
 
 ![Correct Stats Image](https://github.com/WWBN/AVideo/assets/18009293/d68d32ac-dc44-4387-a3ef-37f45ed443e5)
 
----
+A wrong page usually means you opened another web server (for example the Ubuntu NGINX package or Apache) instead of the compiled NGINX on port 8080/8443, or `stat.xsl` is missing from `/usr/local/nginx/html`.
 
-### Common Issues and Resolutions
+## Common causes
 
-#### HTTP to HTTPS Redirection
+### The callbacks use HTTPS or are redirected
 
-- **Issue:** The NGINX server is configured to redirect all HTTP traffic to HTTPS. This is a common misconfiguration.
-- **Resolution:** The NGINX RTMP server must be configured to work with both HTTP and HTTPS. Ensure that your NGINX configuration allows for both protocols without forced redirection.
+NGINX RTMP calls AVideo (`on_publish`, `on_publish_done`, `on_play`, `on_record_done`) to check the stream key. These calls only work with plain `http://` and must not be redirected.
 
-#### `on_publish` Parameter Misconfiguration
+- Every `on_*` line in `nginx.conf` must start with `http://`, not `https://`.
+- Opening that `http://` address must not redirect to `https://`. On the same server, use `http://localhost/...` (see [NGINX RTMP hooks and HTTPS redirects](Nginx-RTMP-Hooks-and-HTTPS-Redirect-Issue)).
 
-- **Issue:** The `on_publish` parameter and other `on_*` parameters in the `nginx.conf` file are set to use HTTPS.
-- **Resolution:** All `on_*` parameters in the `nginx.conf` must use HTTP, not HTTPS. They must not redirect to HTTPS. 
+This only concerns the callbacks. The viewers' player address (port 8443) should still use HTTPS.
 
-#### Incorrect NGINX Start/Stop Commands
+### The wrong NGINX is started
 
-- **Issue:** A very common error is attempting to start NGINX using the following command:
+The live server is NGINX compiled in `/usr/local/nginx`. Commands such as `/etc/init.d/nginx start` or `systemctl start nginx` control the Ubuntu NGINX package, which has no RTMP module.
 
-    ```bash
-    /etc/init.d/nginx start
-    ```
+Use the service created in [Set up your own live server](Set-up-my-own-Stream-Server), or the program directly:
 
-    This does not work because NGINX in this setup is a compiled version, not the default system version.
+| Task | Command |
+| --- | --- |
+| Test the configuration | `sudo /usr/local/nginx/sbin/nginx -t` |
+| Start | `sudo systemctl start nginx-rtmp` (or `sudo /usr/local/nginx/sbin/nginx`) |
+| Stop | `sudo systemctl stop nginx-rtmp` (or `sudo /usr/local/nginx/sbin/nginx -s stop`) |
+| Apply changes | `sudo systemctl reload nginx-rtmp` (or `sudo /usr/local/nginx/sbin/nginx -s reload`) |
 
-- **Resolution:** Use the correct start/stop commands for the compiled NGINX version:
+If both NGINX versions are installed, they cannot use the same ports. Check which program listens on the RTMP port with `sudo ss -lntp | grep 1935`.
 
-    - Stop NGINX:
+### The live server is on another server and has no secret
 
-        ```bash
-        sudo /usr/local/nginx/sbin/nginx -s stop
-        ```
+AVideo accepts callbacks only from local or private IP addresses, or with the right secret. If NGINX runs on another server, add `?secret=YOUR_SECRET` to every `on_*` URL and put the same value in **Admin Panel → Plugins**, **Live** row, **Edit parameters**, **RTMP Callback Secret**. Otherwise the AVideo log shows `BLOCKED an RTMP callback` and the stream is rejected.
 
-    - Start NGINX:
+## Fix it step by step
 
-        ```bash
-        sudo /usr/local/nginx/sbin/nginx
-        ```
+**Advanced (server access needed).**
 
----
+1. Back up and open the configuration:
 
-### Steps to Correct Configuration
+   ```bash
+   sudo cp /usr/local/nginx/conf/nginx.conf /usr/local/nginx/conf/nginx.conf.bak
+   sudo nano /usr/local/nginx/conf/nginx.conf
+   ```
 
-1. **Edit NGINX Configuration:**
+2. In `application live`, check the four callback lines. For AVideo installed in `/var/www/html/AVideo` on the same server they are:
 
-    - Open your `nginx.conf` file in a text editor.
-    - Locate the sections where `on_publish` and other `on_*` parameters are defined.
+   ```nginx
+   on_publish http://localhost/AVideo/plugin/Live/on_publish.php;
+   on_publish_done http://localhost/AVideo/plugin/Live/on_publish_done.php;
+   on_play http://localhost/AVideo/plugin/Live/on_play.php;
+   on_record_done http://localhost/AVideo/plugin/Live/on_record_done.php;
+   ```
 
-    ```nginx
-    application live {
-        live on;
-        on_publish http://localhost/AVideo/plugin/Live/on_publish.php;
-        # Other on_* parameters
-    }
-    ```
+3. Test and apply:
 
-2. **Ensure HTTP Usage:**
+   ```bash
+   sudo /usr/local/nginx/sbin/nginx -t && sudo systemctl reload nginx-rtmp
+   ```
 
-    - Make sure all `on_*` parameters use HTTP.
+## Check that the callback reaches AVideo
 
-    ```nginx
-    on_publish http://localhost/AVideo/plugin/Live/on_publish.php;
-    ```
+1. In OBS open **Settings → Stream**, choose **Custom**, and paste the **Server URL** and **Stream name/key** exactly as shown on your AVideo live page.
+2. Click **Start Streaming**.
+3. On the AVideo server, watch the log:
 
-3. **Prevent HTTP to HTTPS Redirection:**
+   ```bash
+   sudo tail -f /var/www/html/AVideo/videos/avideo.log | grep -i "NGINX ON Publish"
+   ```
 
-    - Ensure your server blocks for RTMP and HTTP do not force redirect HTTP traffic to HTTPS.
+| What you see | Meaning |
+| --- | --- |
+| `NGINX ON Publish success` | The key was accepted. If the live still does not play, see [A live stream does not play](What-to-do-if-your-live-does-not-play). |
+| `NGINX ON Publish denied` or `Password not found` | The callback arrived but the server URL or key in OBS is wrong or old. Copy both again from the live page. |
+| `can not stream` | The user does not have **Can Stream Videos**. |
+| Nothing at all | The callback never reached AVideo: wrong URL in `nginx.conf`, a redirect, or a blocked callback (look for `BLOCKED an RTMP callback`). |
 
-    ```nginx
-    server {
-        listen 80;
-        server_name your-server.com;
+Press **Ctrl+C** to stop watching the log.
 
-        location / {
-            # No redirection to HTTPS here
-        }
-    }
-    ```
-
-4. **Restart NGINX:**
-
-    - After making these changes, restart the NGINX server to apply the new configuration.
-
-    ```bash
-    sudo /usr/local/nginx/sbin/nginx -s stop && sudo /usr/local/nginx/sbin/nginx
-    ```
-
----
-
-### Additional Information
-
-If you access the URL `http://localhost/AVideo/plugin/Live/on_publish.php` (which could also be your IP address or domain name, depending on your `on_publish` parameter) directly in your browser, an HTTP error code 401 is expected. This means you did not send the correct credentials. Your RTMP publisher, like OBS, will send the correct credentials to NGINX, which will then forward them to the `on_publish` script.
-
-- If the credentials are correct, it will return HTTP code 200, allowing the connection.
-- If your `on_publish` is correctly configured, when you use the RTMP publisher, you will see some lines in your AVideo logs with the string:
-
-    ```
-    AVideoLog::DEBUG: NGINX ON Publish
-    ```
-
----
-
-### Testing the Configuration
-
-To ensure your configuration is correct and the `on_publish` script is working properly, follow these steps:
-
-1. **Configure OBS:**
-    - Open OBS.
-    - Go to `Settings` -> `Stream`.
-    - Set the `Service` to `Custom`.
-    - Set the `Server` to your RTMP URL (e.g., `rtmp://your-server.com/live`).
-    - Set the `Stream Key` to your desired stream key.
-
-2. **Start Streaming:**
-    - Click `Start Streaming` in OBS.
-
-3. **Check AVideo Logs:**
-    - Open a terminal on your server.
-    - Use the following command to monitor the AVideo logs in real-time and filter for `NGINX ON Publish` entries:
-
-    ```bash
-    tail -f /var/www/html/AVideo/videos/avideo.log | grep -i "NGINX ON Publish"
-    ```
-
-4. **Verify Log Entries:**
-    - If your `on_publish` is correctly configured and the credentials are correct, you should see log entries like:
-
-    ```
-    AVideoLog::DEBUG: NGINX ON Publish ...
-    ```
-
-5. **Troubleshoot if Necessary:**
-    - If you do not see any `NGINX ON Publish` entries in the logs, it means the `on_publish` request has never reached your server. Double-check your NGINX and OBS configurations.
+Opening `on_publish.php` in a browser is not a useful test: AVideo answers `403` (not a local request) or `401` (no stream key), which is normal.

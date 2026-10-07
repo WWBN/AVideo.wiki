@@ -1,28 +1,37 @@
 # ImageGallery plugin
 
-ImageGallery provides an image-oriented gallery for supported image content in AVideo. It does not convert arbitrary videos into image albums.
+The ImageGallery plugin turns an image post into a photo gallery. You upload one image to create the post, then add more images (and short MP4 clips) to it. Visitors see a slideshow they can browse.
 
-## Setup
+The plugin is free and included with AVideo.
 
-1. Enable the plugin on a test site or after a backup.
-2. Add a small supported image item through the normal upload/content workflow.
-3. Open the plugin/gallery menu and verify thumbnails and full images.
-4. Test privacy, user groups, mobile layout and deletion.
+## Enable it
 
-Large images still use storage and bandwidth. Resize/optimize them before upload and confirm backups include the image files.
+1. Go to **Admin Panel → Plugins**.
+2. Find **ImageGallery** and turn on its switch.
 
-## Common questions
+## Create a gallery
 
-**Why does an image appear like a video item?** AVideo uses a shared content catalog; the type controls how it is displayed.
+1. Upload one image as a new post: open the upload menu at the top of the site (tooltip **Submit your videos**) and click **Direct upload**. Choose a JPG, PNG, GIF or WEBP file.
+   The post is saved with the type "image".
+2. Open **My videos** and edit that post.
+3. Open the **Image Gallery** tab. This tab only appears for image posts.
+4. Click **Browse files** and add the other images. Accepted files: JPG, PNG, GIF, WEBP and MP4.
+5. Set the title, category and status as for any video, and save.
 
-**Why is the gallery empty?** Confirm the items are a supported image type, active and visible to the test user.
+Open the post: instead of a single image, visitors see the gallery slideshow. Clicking an image opens it larger.
 
-**Can visitors upload images?** Only when their normal upload permission and the site's enabled upload methods allow it.
+## Problems
 
-## Related content plugins
-
-| Plugin | Added value |
+| Problem | What to do |
 | --- | --- |
-| [Articles](Articles-Plugin) | Publishes text content beside videos and images. |
-| [Layout](Layout-Plugin) | Helps present the catalog in a clear design. |
-| [CDN Storage](CDN-Storage) | Adds managed remote capacity for supported media. |
+| The **Image Gallery** tab is missing | The post must be an image post (created by uploading an image file), and the plugin must be enabled. |
+| The post shows only one image | No extra images were added in the **Image Gallery** tab, or the plugin is disabled. |
+| A file is refused | Only JPG, PNG, GIF, WEBP and MP4 files are accepted. The file type is checked, not only the extension. |
+| **Direct upload** does not accept images | Image uploads can be turned off with the `disableImageUpload` option of the [CustomizeAdvanced plugin](CustomizeAdvanced-Plugin). |
+
+Gallery images are stored on your server with the post's files. Large photos use disk space and bandwidth: resize them before uploading, and include the `videos` folder in your [backups](How-to-make-a-backup).
+
+## Related pages
+
+- [Articles plugin](Articles-Plugin)
+- [Uploading videos and other content](About-Video-Upload)

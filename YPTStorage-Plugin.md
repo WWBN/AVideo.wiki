@@ -1,51 +1,103 @@
 # YPTStorage plugin
 
-YPTStorage connects AVideo to one or more self-managed [AVideo Storage](https://github.com/WWBN/AVideo-Storage) servers.
+YPTStorage moves your videos (MP4 and HLS) to one or more storage servers that you run yourself with the free [AVideo-Storage](https://github.com/WWBN/AVideo-Storage) app. Viewers then download the video files from the storage server, which also saves bandwidth on your main server. YPTStorage is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
-# Saving your encoded videos on the storage automatically
+If you do not want to run storage servers, see [CDN Storage](CDN-Storage) and [Storage options](Storage-Options).
 
-First, you need to install the plugin and click on the **Default Storages** button
+## 1. Set up a storage server (Advanced (server access needed))
 
-![image](https://user-images.githubusercontent.com/18009293/99094498-a9e9a480-25b2-11eb-98af-4d200e22602e.png)
+Use a separate Ubuntu 24.04 or 26.04 server with a domain name pointing to it (for example `storage1.your-domain.com`). Open a terminal on that server (SSH) and paste:
 
-then you will see a page where you can choose the rules for your uploads
+```bash
+sudo apt update
+sudo apt install -y apache2 php libapache2-mod-php php-curl php-gd php-intl php-zip php-xml php-mbstring git libapache2-mod-xsendfile certbot python3-certbot-apache
+sudo a2enmod rewrite headers expires xsendfile
+sudo git clone https://github.com/WWBN/AVideo-Storage.git /var/www/html/AVideo-Storage
+sudo mkdir -p /var/www/html/AVideo-Storage/videos
+sudo chown www-data:www-data /var/www/html/AVideo-Storage/videos
+sudo tee /etc/apache2/conf-available/avideo-storage.conf >/dev/null <<'EOF'
+<Directory /var/www/html/AVideo-Storage/>
+    Options -Indexes +FollowSymLinks
+    AllowOverride All
+    Require all granted
+    XSendFile On
+    XSendFilePath /var/www/html/AVideo-Storage/
+</Directory>
+EOF
+sudo a2enconf avideo-storage
+sudo apache2ctl configtest && sudo systemctl reload apache2
+```
 
-![image](https://user-images.githubusercontent.com/18009293/99094559-bcfc7480-25b2-11eb-96ae-49255bc2ebf4.png)
+This installs Apache and PHP, downloads AVideo-Storage into `/var/www/html/AVideo-Storage` and allows it to send files. Then enable HTTPS (replace the domain with yours and answer the questions):
 
-# Move All Videos to Storage
+```bash
+sudo certbot --apache -d storage1.your-domain.com
+```
 
-In this guide, we will explain how to use the `moveAllVideosToStorage.php` script. This script is instrumental in migrating all of your videos to the storage. It will conveniently skip any video already present in the storage.
+The storage address is now `https://storage1.your-domain.com/AVideo-Storage/`.
 
-**Location:** By default, you can find this script at `/var/www/html/AVideo/plugin/YPTStorage/tools/moveAllVideosToStorage.php`. However, this might vary based on your specific installation.
+## 2. Register the storage server in AVideo
 
-**Prerequisites:** This script requires the YPTStorage plugin version 4.6 or higher to function correctly.
+1. In AVideo, enable **YPTStorage** in **Plugins** (left menu).
+2. Create a long random secret. On any Linux terminal, `openssl rand -hex 24` prints one.
+3. On the **YPTStorage** row, click **Storage Sites**. Fill in **Name**, **URL** (the storage address above, ending with `/`), **Secret**, set **Status** to **Active** and click **Save**.
+4. On the storage server, create its configuration file:
 
-## Using the `moveAllVideosToStorage.php` script
+   ```bash
+   sudo nano /var/www/html/AVideo-Storage/configuration.php
+   ```
 
-To execute this script, you will need to use the command line interface (CLI). Please follow these steps:
+   Paste the text below. Replace the secret and both addresses with yours (`aVideoStorageURL` must be exactly the **URL** saved in step 3; `aVideoURL` is your AVideo site address). Save with **Ctrl+O**, **Enter**, **Ctrl+X**.
 
-1. Open your terminal or command line interface.
+   ```php
+   <?php
+   global $global;
+   $global['secret'] = 'paste-the-secret-here';
+   $global['aVideoStorageURL'] = 'https://storage1.your-domain.com/AVideo-Storage/';
+   $global['aVideoURL'] = 'https://your-domain.com/';
+   $global['videos_directory'] = '/var/www/html/AVideo-Storage/videos/';
+   session_name(md5($global['aVideoStorageURL']));
+   session_start();
+   ```
 
-2. Navigate to the directory where the script is located using the `cd` command. For example:
+5. Open the storage address in your browser. It must show a login form (sign in with your AVideo administrator account to see the storage). If it shows "Your Streamer Answer an error!", read the message below it and see **Common problems**.
 
-    ```
-    cd /var/www/html/AVideo/plugin/YPTStorage/tools/
-    ```
+The storage app also shows a **Register Storage** form when it has no configuration file. On current AVideo versions this form may answer "You cant do this"; use the steps above instead.
 
-3. Once you are in the correct directory, you can run the script by entering the following command:
+## 3. Choose where new videos go
 
-    ```
-    php moveAllVideosToStorage.php
-    ```
+On the **YPTStorage** row, click **Default Storages**:
 
-The script will then begin processing, moving all of your videos to the storage. As mentioned, if a video is already in storage, it will be skipped, preventing any duplication or redundancy.
+- **Site Default Storage**: where every new video goes (**Local** or a storage server).
+- **Default Storage per User**: select a user, then a storage, to override the site default for that user.
 
-Please note: This process might take some time depending on the number of videos and their sizes. Ensure that your system has sufficient resources to perform this operation smoothly.
+![Default Storages button](https://user-images.githubusercontent.com/18009293/99094498-a9e9a480-25b2-11eb-98af-4d200e22602e.png)
 
-## Common questions
+![Choosing the default storage](https://user-images.githubusercontent.com/18009293/99094559-bcfc7480-25b2-11eb-96ae-49255bc2ebf4.png)
 
-**Why is a video marked remote but does not play?** Check storage-node status, URL/HTTPS, file presence, authentication, network access, and the browser's failed request.
+New videos are moved to the chosen storage after encoding.
 
-**Can I remove the local copy immediately?** Keep a recovery copy until remote playback, seeking, privacy, deletion, and backup/restoration are verified.
+## Move existing videos
 
-**Is YPTStorage the same as CDN Storage?** No. YPTStorage uses storage servers your team operates; CDN Storage is the managed storage option integrated with the CDN plugin.
+These buttons are shown to administrators only.
+
+- One video: in **My videos**, click **Move Storage** on the video and choose a storage (or **Local** to bring it back).
+- Several videos: in **My videos**, select them and use **Move selected videos to Storage**.
+- All videos (**Advanced (server access needed)**): first choose the **Site Default Storage**, then run on the AVideo server:
+
+  ```bash
+  sudo -u www-data php /var/www/html/AVideo/plugin/YPTStorage/tools/moveAllVideosToStorage.php
+  ```
+
+  It moves every video that is still local to the storage chosen for its owner, and skips videos that are already on a storage server. It can take hours; keep the terminal open. Make a backup first.
+
+## Common problems
+
+| Problem | What to check |
+| --- | --- |
+| Storage page says "This Storage Site is not enabled on your streamer" | Set **Status** to **Active** in **Storage Sites**. |
+| Storage page says "Site not found" | `aVideoStorageURL` in the storage's `configuration.php` is not exactly the **URL** saved in **Storage Sites** (check `https`, folder name and the final `/`). |
+| A video is on the storage but does not play | Open the storage address in the browser, check its HTTPS certificate, and check that the storage server can reach your AVideo site. |
+| `moveAllVideosToStorage.php` moves nothing | **Site Default Storage** is still **Local**. |
+
+Keep a backup of the storage servers too; YPTStorage does not copy files between them. Only one storage method should be used at a time; see [Storage options](Storage-Options).

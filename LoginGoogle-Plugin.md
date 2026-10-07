@@ -1,10 +1,19 @@
 # LoginGoogle plugin
 
-See [Social and external login plugins](Social-Login-Plugins). Keep the Google OAuth client secret server-side and register AVideo's exact HTTPS redirect URI.
+Adds a **Google** button to the AVideo sign-in page. Free and included in AVideo. The site must use HTTPS.
 
-In the AVideo interface, open **Admin → Plugins → LoginGoogle**, enable it, then select **Edit parameters**. Test the Google sign-in button in a private browser before relying on it.
+## Set it up
 
-| Related plugin | Added value |
-| --- | --- |
-| [Login Control](LoginControl-Plugin) | Adds sign-in and account-security rules |
-| [Customize User](CustomizeUser-Plugin) | Controls registration and user options |
+1. Open the [Google Cloud Console credentials page](https://console.developers.google.com/apis/credentials) and create an **OAuth client ID** of type **Web application**.
+2. In **Authorized redirect URIs**, add (replace `your-domain.com` with your site address, and add the sub-folder if AVideo is installed in one):
+   `https://your-domain.com/objects/login.json.php?type=Google`
+3. In AVideo, go to **Admin Panel → Plugins**, turn on **LoginGoogle** and click **Edit parameters**:
+   - `id` = the Google **Client ID**
+   - `key` = the Google **Client secret**
+4. Save, then test the Google button in a private browser window.
+
+You can also fill in these fields in **Admin Panel → Settings → Social Login Settings**.
+
+Only if you use the AVideo mobile app, also add `https://your-domain.com/plugin/MobileManager/oauth2.php?type=Google` as a redirect URI.
+
+How accounts are created, and common errors: [Social and external login plugins](Social-Login-Plugins).

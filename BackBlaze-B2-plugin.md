@@ -1,47 +1,59 @@
-# Configuring Backblaze Cloud Storage access in YouPHPTube
+# Configuring Backblaze B2 cloud storage in AVideo
 
-This guide covers configuring the BlackBlaze plugin to store the video files to the Backblaze B2 Cloud Storage service.
+The **Blackblaze_B2** plugin stores your video files in a [Backblaze B2](https://www.backblaze.com/) bucket instead of your server's disk. Blackblaze_B2 is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/). (The plugin name keeps the historical spelling "Blackblaze".)
 
-It is assumed that you have already set up a [Backblaze](https://www.backblaze.com/) account and bucket. For instructions on setting up Backblaze, please see their B2 Starter Guide.
+A video tutorial is linked in the plugin description: <https://tutorials.wwbn.net/v/111>.
 
-> Please Note: To use Backblaze, you will need to install the BlackBlaze_B2 plugin.
+## What it stores
 
-This videos also may help you configure it https://tutorials.avideo.com/video/111/how-to-configure-backblaze
+- MP4, WebM and MP3 files, and HLS files, of new videos are uploaded to the bucket when the Encoder delivers them. The local files are replaced by tiny placeholder files that AVideo needs; do not delete them.
+- When you delete a video in AVideo, its files are deleted from the bucket too.
 
-## Using a bucket-specific application key
+## 1. Prepare Backblaze
 
-This method restricts access to a single bucket
+1. Create a B2 account and a bucket. Write down the bucket name and the bucket's **Endpoint** (shown on the bucket, for example `s3.us-west-004.backblazeb2.com`).
+2. Get your **Master Application Key**: its **keyID** and **applicationKey**. The plugin works with the master key only; keys restricted to one bucket are not supported yet. The application key is shown only once, so copy it. Generating a new master key invalidates the old one, so do not do it if another service already uses it.
 
-First, log in to your Backblaze account and open the Application Keys page: https://secure.backblaze.com/app_keys.htm
+## 2. Configure the plugin
 
-Generate a new application key using the button below your Master Key.
+Open **Admin Panel → Settings → S3, B2, FTP settings** (or **Plugins** → **Blackblaze_B2** → **Edit parameters**), enable the plugin and fill in:
 
-Enter a name for the key and select the bucket to allow access to. We will require Read and Write access. the hit the Create the new key button.
+| Setting | What to enter |
+| --- | --- |
+| `bucket_name` | The bucket name, exactly as in Backblaze |
+| `keyId` | The master key's keyID |
+| `applicationKey` | The master application key |
+| `Endpoint` | The bucket's endpoint, without `https://`. Replace the default `s3.us-west-000.backblazeb2.com` with yours |
+| `CDN_Link` | Optional. Address of a CDN in front of the bucket, for example [Cloudflare](https://help.backblaze.com/hc/en-us/articles/217666928-Using-Backblaze-B2-with-the-Cloudflare-CDN) |
+| `useDirectLink` | Keep checked (default): the player loads files straight from B2. If unchecked, your site redirects each request to B2, which needs Apache XSendFile |
+| `presignedRequestSecondsTimeout` | How long each access link works, in seconds. Default `43200` (12 hours) |
+| `usePublicBucket` | Check only if the bucket is public. Links then have no access token |
 
-After the key is created, you will be shown the application key details. Copy or note these down, especially the application key itself, as this will only be displayed once.
+![Bucket name](https://user-images.githubusercontent.com/18009293/104764727-8f64b080-5746-11eb-9bcb-15dfc157f4b7.png)
 
-In the plugin settings, enter the following details:
+![Where the keyID is shown](https://user-images.githubusercontent.com/18009293/104764932-d5217900-5746-11eb-8d75-ffda15f365ea.png)
 
-* bucket_name: the name of the bucket you will use, the same as you just create the key
-![image](https://user-images.githubusercontent.com/18009293/104764727-8f64b080-5746-11eb-9bcb-15dfc157f4b7.png)
-* accountId: your Account ID is the same as the Master Application KeyID
-![image](https://user-images.githubusercontent.com/18009293/104764801-a4414400-5746-11eb-9ff1-663966df77e3.png)
-* keyId: It is related to your bucket
-![image](https://user-images.githubusercontent.com/18009293/104764932-d5217900-5746-11eb-8d75-ffda15f365ea.png)
-* applicationKey:The new application key that you copied above
-![image](https://user-images.githubusercontent.com/18009293/104764961-df437780-5746-11eb-8b37-df013b44b70a.png)
-* CDN_Link: Just in case you set up a [CDN](https://help.backblaze.com/hc/en-us/articles/217666928-Using-Backblaze-B2-with-the-Cloudflare-CDN) for your bucket
-* useDirectLink: If you uncheck it will hide the BackBlaze URL. It requires the apache xsendfile module, for a faster response I recommend you to leave it checked.
-* presignedRequestSecondsTimeout: how long the access token will be renewed.
-* usePublicBucket: in case you do not want to use tokens to access your files.
-![image](https://user-images.githubusercontent.com/18009293/104765009-faae8280-5746-11eb-9839-0803b78922e3.png)
+![Where the application key is shown](https://user-images.githubusercontent.com/18009293/104764961-df437780-5746-11eb-8b37-df013b44b70a.png)
 
-After entering your credentials save your settings at the bottom of the page, then test the Backblaze settings
+![Plugin settings](https://user-images.githubusercontent.com/18009293/104765009-faae8280-5746-11eb-9839-0803b78922e3.png)
 
-## Common questions
+Click **Save changes**.
 
-**Why does the connection test fail?** Check endpoint/region, bucket name, application-key ID/secret, bucket restriction, and server clock.
+## 3. Test
 
-**Why did upload work but playback fail?** Check public versus signed access, endpoint HTTPS/CORS, file availability, and seeking/range support.
+1. In **Plugins**, click **Test it** on the **Blackblaze_B2** row. It uploads a small test file and shows the upload result, a download link and the total storage used. Open the link; you should see the test file.
+2. Upload a short video, wait until it is encoded, and play it while signed out. In the browser's developer tools (F12 → **Network**) the video file should come from B2 (or from your `CDN_Link`).
 
-**Can I move the full library immediately?** Test MP4, HLS compatibility, privacy, deletion, and backup with a small batch first.
+## Existing videos
+
+Only videos encoded after you enable the plugin go to B2. Videos that were already on your server stay there and keep playing from your server.
+
+## Common problems
+
+| Problem | What to check |
+| --- | --- |
+| **Test it** shows an error | `keyId` and `applicationKey` must be the master key; `bucket_name` must match exactly. |
+| You receive an e-mail "BackBlaze fail" | AVideo could not connect to B2 after several tries. Check the keys and the server's internet access. |
+| Upload works but the video does not play | Check `Endpoint`, `usePublicBucket` (only for public buckets), `CDN_Link`, and the server clock. |
+
+Only one storage plugin should be enabled at a time; see [Storage options](Storage-Options).

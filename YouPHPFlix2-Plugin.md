@@ -1,14 +1,9 @@
-# YouPHPFlix2 plugin documentation
+# YouPHPFlix2 plugin
 
-YouPHPFlix2 provides a streaming-catalog/series-oriented layout. See [Configure a Netflix-style page](Configure-a-Netflix-Clone-Page).
+YouPHPFlix2 is a free plugin that gives your home page a Netflix-style layout. The full guide is [Configure a Netflix-style home page](Configure-a-Netflix-Clone-Page).
 
-It changes presentation, not content rights. Test privacy, subscription/group rules and mobile performance with a non-administrator account.
+In short: open the left menu → **Admin Panel → Design → First Page Style** and turn on **Netflix**. To change the rows, open **Plugins** → **YouPHPFlix2** → **Edit parameters**.
 
-## Related catalog plugins
+The layout only changes how videos are shown. Who can watch what is still decided by user groups and by paid add-ons such as [Subscription](Subscription-Plugin) or [Pay Per View](PayPerView-Plugin).
 
-| Plugin | Added value |
-| --- | --- |
-| [Layout](Layout-Plugin) | Controls navigation and page presentation |
-| [Subscription](Subscription-Plugin) | Sells recurring access to a catalog or user group |
-| [Pay Per View](PayPerView-Plugin) | Sells an individual title or event |
-| [Video Thumbnails](VideoThumbnails-Plugin) | Improves the images used to present each title |
+See also: [Homepage Layout Options](Homepage-Layout-Options)

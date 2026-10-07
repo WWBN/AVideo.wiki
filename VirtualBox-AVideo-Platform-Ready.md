@@ -1,5 +1,7 @@
 # Legacy VirtualBox Image — Do Not Use for a New Installation
 
+> **Outdated page.** This page is kept only for reference and is not maintained. For a new installation, use [Install AVideo on Ubuntu 24.04 or 26.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform).
+
 The previously published image was created in 2018 with Ubuntu 18, YouPHPTube/AVideo 5.8, simple default passwords, and an old server configuration. It is not a secure or supported starting point for an internet-facing site.
 
 Do not expose that image to a network, reuse its credentials, or attempt to update it directly into a current production installation.

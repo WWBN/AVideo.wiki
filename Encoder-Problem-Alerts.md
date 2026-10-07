@@ -7,7 +7,7 @@ There are two kinds of alerts:
 | Alert | What it is about | Who receives it |
 | --- | --- | --- |
 | **Video alerts** | A problem with **one specific video** | The **owner of that video** |
-| **System alerts** | A problem that can affect **several or all videos** | The **accounts marked as Admin in the Encoder** |
+| **System alerts** | A problem that can affect **several or all videos** | The **Encoder administrators**: the AVideo accounts set to **Admin** in the Encoder's **Streamers** tab |
 
 ## Video alerts: sent to the video owner
 
@@ -47,7 +47,7 @@ Uploading the same file as a separate video entry does not cancel alerts for the
 
 ## System alerts: sent to the administrators
 
-The accounts marked as **Admin** in the Encoder are warned about these service problems:
+The Encoder administrators (the AVideo accounts set to **Admin** in the Encoder's **Streamers** tab) are warned about these service problems:
 
 | Alert | What it means |
 | --- | --- |
@@ -57,7 +57,7 @@ The accounts marked as **Admin** in the Encoder are warned about these service p
 
 To avoid flooding their inbox, each of these alerts is sent **at most once every 6 hours**.
 
-The e-mail goes to the address of the account used to connect to each AVideo site marked as **Admin** in the Encoder's **Streamers** tab. It is not sent to every administrator account on that site.
+Each row of the **Streamers** tab is one AVideo site and the account the Encoder uses to sign in to it. For every row set to **Admin**, the e-mail goes to that account's address on that site. It is not sent to every administrator account of the site. The site added during the Encoder installation is set to **Admin** automatically.
 
 ## Do administrators receive an e-mail when one video fails?
 
@@ -103,7 +103,9 @@ The alerts depend on a scheduled task (a **cron**) that runs every minute on the
   sudo php /var/www/html/AVideo/Encoder/install/installCron.php
   ```
 
-Only root can install it. The task runs as the web server user, never as root, on the same server or container as the Encoder. The cron service must be running. The missing-task warning clears after the first run; any remaining errors are shown on the Monitor tab.
+It must print `Installed /etc/cron.d/avideo-encoder-...` and `runs as www-data`. To check it later: `ls -l /etc/cron.d/avideo-encoder-*`.
+
+Only root can install it. The task runs as the web server user, never as root, on the same server or container as the Encoder. The cron service must be running. The missing-task warning clears after the first run; any remaining errors are shown on the Monitor tab. If the server's PHP version changes, run the command again.
 
 ### Changing the alert settings
 

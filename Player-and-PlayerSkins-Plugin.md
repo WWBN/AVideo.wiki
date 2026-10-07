@@ -1,20 +1,39 @@
 # Player and PlayerSkins plugin
 
-AVideo uses [Video.js](https://videojs.com/) for its integrated player. PlayerSkins changes the supported visual skin and context-menu options; it does not replace the playback engine.
+AVideo plays videos with the [Video.js](https://videojs.com/) player. **PlayerSkins** is a free plugin, always enabled, that changes how the player looks and which buttons it shows. It does not replace the player.
 
-## Configure it in the UI
+## Choose a skin
 
-1. Open **Admin → Plugins → PlayerSkins → parameters**.
-2. Select one of the skins available in the installed version.
-3. Review the context-menu options.
-4. Save, clear cache, and test MP4, HLS, live, mobile, fullscreen, captions, ads, and iframe playback.
+1. Open the left menu → **Admin Panel → Design → Player Skin**.
+2. Each box shows a preview. Turn on the skin you want: **Default** or one of the others (for example Avideo, Facebook, Twitch, Youtube).
+3. Reload a video page to see it.
+
+## Player options
+
+Open the left menu → **Plugins**, find **PlayerSkins**, click **Edit parameters**, change options and click **Save changes**.
+
+| Option | What it does |
+| --- | --- |
+| `skin` | The skin name (same as **Player Skin** above). |
+| `playbackRates` | The speeds viewers can choose. |
+| `showLoopButton`, `showPictureInPicture` | Show the loop and picture-in-picture buttons. |
+| `showFullscreenToggle` | Show the full-screen button on all devices, mobile only or desktop only. |
+| `showShareSocial` | Show the share button in the player. |
+| `showShareAutoplay` | Show the autoplay switch in the player. |
+| `forceAlwaysAutoplay` | Always try to start videos automatically, and hide the autoplay switch. See [Autoplay and Browser Policies](Autoplay-and-Browser-Policies). |
+| `showLogo`, `showLogoOnEmbed` | Add a logo button to the player's control bar that opens your site (on all players / only on embedded players). |
+| `disableEmbedTopInfo` | Hide the title bar on embedded players. |
+| `contextMenuLoop`, `contextMenuCopyVideoURL`, `contextMenuCopyVideoURLCurrentTime`, `contextMenuCopyEmbedCode`, `contextMenuShare` | Items of the right-click menu on the player. |
+| `chromeCast`, `airPlay` | Show the Chromecast and AirPlay buttons. Off by default. |
 
 ![PlayerSkins context-menu settings](https://user-images.githubusercontent.com/18009293/94491948-95e31280-01bf-11eb-9d61-035e9e88a093.png)
 
+More player buttons come from small separate plugins: see [Player utility plugins](Player-Utility-Plugins).
+
 ## Common questions
 
-**Can I replace Video.js from this plugin?** No. Playback, security checks, ads, and statistics are integrated with the AVideo player. A separate frontend should use the [AVideo API](AVideo-Platform-API).
+**Can I replace Video.js with another player?** No. Playback, access checks, ads and statistics are built into the AVideo player. A separate front end can use the embed player and the [AVideo API](AVideo-Platform-API).
 
-**Why did the selected skin not appear?** Clear AVideo/browser cache and check whether custom CSS, the theme, or another player plugin overrides it.
+**Why did the skin not change?** Clear the cache (left menu → **Clear Cache Directory**) and reload with **Ctrl+F5**. Custom CSS in **Head Code** can also override the skin.
 
-**Why is a player button missing?** Controls appear only when the plugin, media type, permissions, browser, and selected skin support them.
+**Why is a player button missing?** Some buttons appear only for some content: for example, the autoplay switch is not shown on live streams. On screens up to 768 pixels wide, the picture-in-picture, logo, seek, loop and autoplay buttons are hidden; untick the matching `hideButtonFromPlayerIfIsSmall...` option to keep one.

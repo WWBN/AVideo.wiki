@@ -6,7 +6,7 @@ This guide is for viewers and content creators using an AVideo site that is alre
 
 ### Create an account
 
-1. Select **Sign Up**, **Register**, or **Create Account**.
+1. Select **Login**, then **Sign up**.
 2. Enter the requested information.
 3. Choose a unique password that you do not use on another site.
 4. Accept the site's terms if required.
@@ -20,14 +20,16 @@ Check spam/junk, confirm the email address was typed correctly, and wait a few m
 
 ### Sign in or recover a password
 
-Use **Login** or **Sign In**. If the password is forgotten, use the recovery link and follow [Password Recovery](Reset-a-Password). Never send your password to a site administrator or include it in a screenshot.
+Select **Login**. If the password is forgotten, select **I forgot my password** and follow [Password Recovery](Reset-a-Password). Never send your password to a site administrator or include it in a screenshot.
+
+After several wrong passwords, the site refuses new attempts for up to 15 minutes. Wait, then try again or recover the password.
 
 ## Profile and channel
 
-Open the profile icon on the top menu and select **My Account**. The page has up to two tabs (the second one can be hidden by the site):
+Open the profile icon on the top menu and select **My Account**. The page has up to two tabs (the second one can be hidden by the site; plugins can add more tabs):
 
 - **Basic Info**: Name, User/Email, New Password/Confirm New Password, Phone, Birth Date, Channel Name, Donation Link, Analytics Code, About (rich-text box), Profile Photo, and Channel Art.
-- **Personal Info**: First Name, Last Name, Address, Zip Code, Country/Region/City, and a Document Image upload (used for identity/company verification).
+- **Personal Info**: First Name, Last Name, Address, Zip Code, Country/Region/City, and **Upload a Document Image**.
 
 Your login username, display Name, and **Channel Name** are three different fields — the Channel Name is the identifier used in your public channel URL. Changing your display name does not change the channel URL. See [User Identification](User-Identification).
 
@@ -44,26 +46,35 @@ Your login username, display Name, and **Channel Name** are three different fiel
 | --- | --- |
 | Channel Name | Your channel URL and video credits |
 | About | Your channel page, under **My Channel** |
-| Donation Link | Shown on your channel when the site enables it |
+| Donation Link | Used only if the site allows donation links |
 | Analytics Code | Lets you track your own videos with Google Analytics |
 | Embed Player | A ready-to-copy `<iframe>` code for your live channel (only shown if you can upload or stream) |
 
 ## Upload a video
 
-You need upload permission. If the camera/upload menu is missing, ask the administrator whether your account is allowed to upload.
+You need upload permission. If the upload menu (video camera icon at the top) is missing, ask the administrator whether your account is allowed to upload. If it shows **Only verified users can upload**, confirm your e-mail address first.
 
-### Recommended method
+### Recommended method: Encode video and audio
 
-Select the upload/camera icon on the top menu (or **My Videos** > the add-video button) to open the video form. It is a modal window with these tabs:
+1. Open the upload menu (video camera icon) and select **Encode video and audio**. The Encoder opens in a new window.
+2. On the **From File** tab, select or drag your video file. Keep the window open until the upload finishes.
+3. The Encoder converts the file. When it is done, the video appears in **My videos**.
+4. In **My videos**, select **Edit** on the video to complete its information (see the tabs below) and select **Save**.
 
-1. **Direct upload**/**Encode video and audio** (the first tab, label depends on the option chosen) — browse or drag the source file here.
-2. **Images** — optional **Poster**, **Portrait Poster**, and the mouse-over preview (**WebP**/**GIF**).
-3. **Meta Data** — **Title**, **Category**, and **Description** (required).
+The browser upload and the encoding are separate stages: closing the window during the upload interrupts it, but once the file is in the Encoder queue, encoding continues without that window.
+
+### The video form
+
+**Direct upload**, **Embed a video link**, and **Edit** in **My videos** open the video form. It has these tabs:
+
+1. **Direct upload** — only when adding a new direct upload: browse or drag the file here.
+2. **Images** — optional **Poster**, **Portrait Poster**, and mouse-over previews (**WebP**/**GIF**).
+3. **Meta Data** — **Title**, **Category**, and **Description**.
 4. **SEO** — **Clean Title**, used to build the video's URL.
-5. **Privacy** — **Video Status**, an optional **Password Protected** field, **User Groups** checkboxes, and (if your account allows it) **Allow Download**/**Allow Share** switches.
-6. **Advanced** — extra fields added by enabled plugins.
+5. **Privacy** — **Video Status**, an optional **Password Protected** field, the user groups that can see the video, and (if your account allows it) **Allow Download This media**/**Allow Share This media** switches.
+6. **Advanced** — extra fields such as **Release Date** and fields added by enabled plugins.
 
-Fill in the tabs and select **Save**. The browser upload and server encoding are separate stages: closing the page during the browser upload can interrupt it, but once the file reaches the Encoder queue, processing continues without keeping that page open.
+Fill in the tabs and select **Save**.
 
 ### Fill in the video information
 
@@ -76,19 +87,21 @@ Fill in the tabs and select **Save**. The browser upload and server encoding are
 | Poster / Portrait Poster | Images | The thumbnail shown in listings; portrait poster is used by mobile/vertical layouts |
 | Video Status | Privacy | See [Understand video access](#understand-video-access) below |
 | Password Protected | Privacy | Requires the viewer to type this password before playing (see [Protect Video with a Password](Protect-Video-with-a-Password)) |
-| User Groups | Privacy | Check one or more groups to restrict the video to their members; leaving every group unchecked makes it public |
+| User groups | Privacy | Turn on one or more groups to restrict the video to their members; with no group selected the video is public |
 | Allow Download / Allow Share | Privacy | Only shown if your account/plan is allowed to toggle them per video |
+| Release Date | Advanced | **Now**, **1 hour**, or **Specific date and time**: the video stays hidden until then |
 
 ### Choosing an upload option
 
 | Option | What happens | Use it when... |
 | --- | --- | --- |
-| Encode video and audio | The file is sent to the configured Encoder, which converts it and can generate multiple resolutions/qualities and thumbnails | You want the safest browser compatibility, or the source is a phone/camera/screen recording |
-| Direct upload | The file is stored and served as-is, with no conversion | The file is already a web-compatible MP4/WebM/MP3/OGG/PDF/image and the administrator has not disabled this option |
-| Import (local storage) | Imports files already sitting on the server's disk, without going through the browser upload | You (or the administrator) already copied files to the server outside the browser |
-| Embed link | AVideo stores only the external video URL/iframe and plays it through that provider's embed player | The media should remain hosted by YouTube/Vimeo/another external provider |
+| Encode video and audio | The file is sent to the Encoder, which converts it and can create several resolutions and thumbnails | You want the safest browser compatibility, or the source is a phone/camera/screen recording |
+| Direct upload | The file is stored and served as it is, with no conversion. Accepts MP4, MP3, PDF, images, and ZIP | The file already plays in browsers |
+| Direct Import Local Videos | Imports files already sitting on the server's disk, without a browser upload | You (or the administrator) already copied files to the server |
+| Embed a video link | AVideo stores only the external video address and plays it with that provider's player | The video should stay on YouTube, Vimeo, or another site |
+| Add Article | Creates a text article instead of a video | Only when the site uses the [Articles plugin](Articles-Plugin) |
 
-Direct upload does not mean “faster encoding”; it skips encoding entirely. An MP4 filename alone does not guarantee that its internal video and audio codecs work in every browser. Any of these options can be hidden by the administrator.
+Direct upload does not mean “faster encoding”; it skips encoding entirely. An MP4 filename alone does not guarantee that its internal video and audio codecs work in every browser. The administrator can hide any of these options or rename them.
 
 See [About Video Upload](About-Video-Upload).
 
@@ -102,35 +115,31 @@ Check the video manager for its status, release date, category, access groups, a
 
 ## Edit and organize your content
 
-Open **My Videos** or the video manager to edit content you own. Available actions may include:
+Open **My videos** (profile menu or Main Menu) to edit content you own. Select **Edit** on a video to:
 
-- Change title, description, category, and tags
-- Replace or select a thumbnail
-- Change visibility or user-group access
-- Allow or prevent download/sharing
-- Schedule a release
-- Add subtitles
-- Delete or deactivate the video
+- Change title, description, and category (**Meta Data**)
+- Replace the poster images (**Images**)
+- Change the status or user-group access (**Privacy**)
+- Allow or prevent download/sharing (**Privacy**, when your account allows it)
+- Schedule a release (**Advanced** > **Release Date**)
 
-Deleting a video may remove files permanently. If you only want to hide it temporarily, use an inactive/restricted status when available.
+Use **Delete** in the form or in the list to remove a video. Deleting may remove the files permanently; to hide a video temporarily, set it to **Inactive** instead. Subtitles and other extras appear only when the site has the related plugin.
 
 ### Playlists and programs
 
-Playlists (also called Programs) are provided by the [PlayLists plugin](PlayLists-Plugin), enabled on most sites:
+Playlists are provided by the [PlayLists plugin](PlayLists-Plugin). By default the site calls them **Program**; the administrator can rename this.
 
-1. Open a video and select the **Add to Playlist** button/popover.
-2. Type a name in the search box to find an existing playlist, or use the **Create new playlist** option inside the same popover to create one without leaving the page.
+1. Open a video and select **Add to** below the player.
+2. Use the search box to find one of your playlists, or open **Create a New Program**, type a name, choose **Make it public** if others may see it, and create it.
 3. Check the playlist(s) that should contain the video.
-4. Open **My Channel** > **Playlists** (or **Programs**) to manage a playlist afterwards: rename it, reorder videos by dragging them, remove videos, or delete the playlist.
-5. Each playlist has its own privacy icon/button to switch between **Private**, **Public**, and **Unlisted** — select it to change who can open the playlist link.
+4. To manage your playlists, open **Organize Program** in the Main Menu (or the **Program** tab of your channel): rename, reorder, remove videos, or delete a playlist.
+5. Each playlist has a privacy button that switches between private, public, and unlisted.
 
 See [Programs and Series](<Program-(Playlist)-to-series>) for advanced scheduling of a playlist as a channel/series.
 
-### My Videos
+### My videos
 
-**My Videos** is the creator's main content list. Use it to find your uploads, correct information, change access, review statistics, or remove content. If you cannot find a recent upload, clear any search or status filter and check whether it is still encoding.
-
-See [Programs and Series](<Program-(Playlist)-to-series>) for advanced organization.
+**My videos** is the creator's main content list. Use it to find your uploads, correct information, change access, review statistics, or remove content. If you cannot find a recent upload, clear any search or status filter and check whether it is still encoding.
 
 ## Understand video access
 
@@ -142,14 +151,15 @@ The **Video Status** field on the **Privacy** tab is the setting that controls w
 | Inactive | The video is hidden and not available to users |
 | Unlisted | Not listed publicly, but can be played by anyone who has the direct link |
 | Unlisted but Searchable | Not shown while browsing, but can be found through the site's search |
-| Scheduled Release Date | Stays hidden, then automatically switches to **Active** on the date/time you set |
 | Draft | Saved but not published yet, useful while you are still filling in the video form |
 
-A few statuses are set automatically by the system rather than chosen by you: **Active and Encoding**, **Encoding**, **Encoding Error**, **Downloading**, **Transferring**, and **Recording** (all part of the upload/encoding pipeline), plus **Broken Missing files** if the site can no longer find the video's file. **FansOnly** is set automatically when the [FansSubscriptions plugin](FansSubscriptions-Plugin) is enabled and the video is restricted to paying subscribers. **Unpublished** is generally reserved for administrators.
+To publish later, set **Release Date** on the **Advanced** tab. Until that date the video shows the status **Scheduled Release Date**; then the site publishes it automatically. If a scheduled video is never published, tell the site administrator (the site's scheduled task may not be running).
+
+A few statuses are set automatically by the system rather than chosen by you: **Active and Encoding**, **Encoding**, **Encoding Error**, **Downloading**, **Transferring**, and **Recording** (all part of the upload/encoding pipeline), plus **Broken Missing files** if the site can no longer find the video's file. **FansOnly** is set automatically when the [FansSubscriptions plugin](FansSubscriptions-Plugin) is enabled and the video is restricted to paying subscribers. **Unpublished** can be chosen only by administrators and moderators.
 
 On top of the status, two independent controls narrow access further:
 
-- **User Groups** (Privacy tab): restricts playback to members of the checked group(s); leaving every group unchecked keeps the video open to anyone the status already allows.
+- **User groups** (Privacy tab): restricts playback to members of the selected group(s); with no group selected, the video is open to anyone the status already allows.
 - **Password Protected** (Privacy tab): requires visitors to type the configured password before the player loads — see [Protect Video with a Password](Protect-Video-with-a-Password).
 
 See [Video Statuses](Video-Statuses) and [Video Privacy](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup) for more background.
@@ -164,11 +174,11 @@ These lists have different purposes:
 
 | List | Use it for | How to add or remove a video |
 | --- | --- | --- |
-| Watch Later | A video you plan to watch later | Select the clock or **Watch Later** button; select it again to remove the video |
-| Favorites | A video you want to keep easy to find | Select the heart or **Favorite** button; select it again to remove the video |
-| Playlist | A named collection you organize or share | Select **Add to Playlist** and choose a list |
+| Watch Later | A video you plan to watch later | Select **Add to** below the player and check **Watch Later** (clock icon); uncheck it to remove the video |
+| Favorite | A video you want to keep easy to find | Select **Add to** below the player and check **Favorite** (heart icon); uncheck it to remove the video |
+| Playlist | A named collection you organize or share | Select **Add to** and choose a list |
 
-Open the profile or side menu to find **Watch Later**, **Favorites**, and **Playlists**. These entries may be hidden when the site has disabled the related feature.
+Open the profile menu or the Main Menu to find **Watch Later**, **Favorite**, and **Organize Program**. These entries may be hidden when the site has disabled the related feature.
 
 ### Player controls
 
@@ -184,7 +194,7 @@ Open the profile or side menu to find **Watch Later**, **Favorites**, and **Play
 | Cast | Sends playback to a compatible device when available |
 | Fullscreen | Uses the full screen |
 
-Common keyboard shortcuts include **Space** for play/pause, **M** for mute, **F** for fullscreen, and the **left/right arrow keys** to move backward or forward when supported. Shortcuts can vary by player and may not work while you are typing in a form.
+When the site enables the Hotkeys plugin: **Space** plays/pauses, **M** mutes, **F** toggles fullscreen, the **left/right arrow keys** move backward or forward, the **up/down arrow keys** change the volume, and the number keys **0**–**9** jump to 0%–90% of the video. Shortcuts do not work while you are typing in a form.
 
 ### A video does not play
 
@@ -213,16 +223,18 @@ Be careful with links and personal information in comments. Use the site's repor
 
 ### Like or comment
 
-To like a video, select the thumbs-up or **Like** button below the player. To comment, open the comments area, enter the message, and select **Post** or **Comment**. Use **Reply** below a comment when you want your answer to stay in that conversation.
+To like a video, select the thumbs-up button below the player. To comment, type the message in the comments area below the video and select **Comment**. Use the reply option below a comment when you want your answer to stay in that conversation.
 
 If the button is missing, the site owner or video owner may have disabled that feature. Some sites also require you to sign in or verify your email first.
 
 ### Follow a channel
 
 1. Open the creator's channel or one of their videos.
-2. Select **Follow**, **Subscribe**, or the equivalent button near the channel name.
-3. Open **Following** or **Subscriptions** in your menu to see the channels you follow.
-4. To stop following, select the active **Following/Subscribed** button and confirm when asked.
+2. Select **Subscribe** near the channel name. It changes to **Subscribed**.
+3. Select the bell next to it to choose whether you are notified of every new video.
+4. To stop following, select **Subscribed**.
+
+Depending on the site's layout, channels you subscribe to can also appear in their own section on the home page.
 
 The word “subscribe” can mean two different things. Following a channel is normally free and helps you find new videos. A paid subscription or membership is a separate purchase and should show a price before payment.
 
@@ -245,29 +257,33 @@ To delete an account, read [Delete Your User Account](How-to-Delete-Your-User-Ac
 
 ## Menu guide
 
-Your theme may use a side menu, a top menu, or icons. These are the most common destinations:
+Most items are in the profile menu (your photo at the top right) and in the **Main Menu** (☰ at the top left). These are the most common destinations:
 
 | Menu item | What you can do there |
 | --- | --- |
-| My Account/Profile | Change your personal details, password, photo, banner, and preferences |
+| My Account | Change your personal details, password, photo, and channel art |
 | My Channel | View the public channel page that other people see |
-| My Videos | Manage the videos you uploaded |
-| Upload/Camera | Add or import a video when your account has permission |
+| My videos | Manage the videos you uploaded (only if you can upload) |
+| Upload menu (video camera icon) | Add, import, or embed a video when your account has permission |
+| Dashboard | Statistics of your videos, when the site allows it |
+| My Subscribers | People who subscribed to your channel (only if you can upload) |
+| My Comments | Comments you wrote |
 | Watch Later | Return to videos saved for later |
-| Favorites | Find videos marked as favorites |
-| Playlists/Organize Program | Create lists and set their order |
-| Following/Subscriptions | Find channels you follow |
-| Notifications | Review notices created by enabled notification features |
+| Favorite | Find videos marked as favorites |
+| Organize Program | Create playlists and set their order |
+| Notifications (bell icon) | Notices about likes, comments, and new subscribers |
+
+The site can rename or hide some of these items.
 
 ## Common questions
 
 ### Why do I not see the Upload button?
 
-The administrator may have disabled uploads for your account or user group. Sign in, check the camera/profile menus, and ask the site owner whether you have upload permission.
+The administrator may have disabled uploads for your account or user group, or the site may require a verified e-mail before uploading. Sign in, check the video camera icon and the profile menu, and ask the site owner whether you have upload permission.
 
 ### Can I close the browser after uploading?
 
-Keep the page open until the file finishes uploading to the Encoder. After the site says the job was accepted and processing started, the server can usually continue without that page.
+Keep the window open until the file finishes uploading to the Encoder. Once the job is in the Encoder queue, encoding continues without that window.
 
 ### Why does my video say Encoding or Processing?
 
@@ -287,7 +303,7 @@ The video may not have that resource, or the site owner may have disabled the co
 
 ### Why did my profile or thumbnail image get cropped?
 
-The site fits images into fixed shapes. Use a square image for a profile photo and a wide image for a banner or thumbnail, keeping important content away from the edges.
+The site fits images into fixed shapes. Use a square image for a profile photo and a wide image for channel art (about 2560 x 1440 pixels) and video posters, keeping important content away from the edges.
 
 ### Where can I see what visitors see?
 

@@ -1,33 +1,27 @@
 # Player utility plugins
 
-These small plugins change player controls or presentation. Enable one at a time and test desktop, Android, iPhone/iPad, embedded players, live streams and ordinary videos; browser behavior varies.
+These small plugins add buttons or behaviors to the video player. All are free except VideoHLSOverlay.
 
-| Plugin | What it does | Important setting or limitation |
+To use one: open the left menu → **Plugins**, find it, turn it on, and (if it has options) click **Edit parameters** → change options → **Save changes**. Then reload a video page. Turn on one plugin at a time and test on a computer and on a phone.
+
+| Plugin | What it does | Options |
 | --- | --- | --- |
-| [FloatVideo](FloatVideo-Plugin) | Keeps a small video visible while the page scrolls. | `doNotFloatVideo` disables the behavior. Test overlays and mobile layout. |
-| [Hotkeys](Hotkeys-Plugin) | Adds keyboard shortcuts for play/pause, volume, seek and fullscreen. | Shortcuts can conflict with forms, accessibility tools or the browser. |
-| [NextButton](NextButton-Plugin) | Adds a next-video control. | Requires a valid next item from playlist/autoplay context. |
-| [SeekButton](SeekButton-Plugin) | Adds backward/forward controls. | Defaults are 10 seconds back, 30 forward, hidden on mobile; values are configurable. |
-| [TheaterButton](TheaterButton-Plugin) | Switches the page/player between normal and theater-style layout. | Can show a switch and choose theater mode as default. Theme CSS may conflict. |
-| [VideoLandscapeFullscreen](VideoLandscapeFullscreen-Plugin) | Enters fullscreen/landscape behavior on supported mobile browsers. | Rotation/fullscreen APIs differ, especially on iOS; it cannot override every device policy. |
-| [VideoLogoOverlay](VideoLogoOverlay-Plugin) | Places a logo over the video. | Configure position, opacity, URL and whether to use the channel image. It is not a forensic watermark. |
-| [VideoHLSOverlay](VideoHLSOverlay-Plugin) | Displays configured image/text overlays on HLS video. | Requires HLS and should be tested at every quality and in embeds. |
-| [VR360](VR360-Plugin) | Uses a panoramic 360-degree player. | The source must be prepared as supported 360 media; ordinary flat video is not converted automatically. |
-
-## Safe setup
-
-1. Open **Plugins**, enable one utility and review its parameters.
-2. Clear/reload the player page and test a disposable video.
-3. Test keyboard and screen-reader use where relevant.
-4. Test with `controls=0`, embeds and PlayerSkins if your site uses them.
-5. If a control is duplicated or layout breaks, disable the most recently enabled utility first.
+| [FloatVideo](FloatVideo-Plugin) | When the viewer scrolls down past the player, the video keeps playing in a small floating box. | `doNotFloatVideo` turns the floating off. |
+| [Hotkeys](Hotkeys-Plugin) | Keyboard shortcuts: Space (play/pause), Left/Right arrows (seek), Up/Down arrows (volume), M (mute), F (full screen), 0–9 (jump to 0%–90%). Double-click toggles full screen. | None. |
+| [NextButton](NextButton-Plugin) | Adds a "next video" button to the control bar when there is a next video to play. | None. |
+| [SeekButton](SeekButton-Plugin) | Adds "back" and "forward" buttons to the control bar. | `back` (default 10 seconds), `forward` (default 30 seconds), `hideOnMobile` (default on). |
+| [TheaterButton](TheaterButton-Plugin) | Adds a button that switches the video page between the normal layout and a wide "theater" layout. Not shown on phones or in embedded players. | `show_switch_button` (default on), `compress_is_default` (see the plugin page). |
+| [VideoLandscapeFullscreen](VideoLandscapeFullscreen-Plugin) | On phones and tablets, goes full screen when the device is turned sideways. | **Enter on Rotate**, **Always in Landscape Mode**, **iOS**. |
+| [VideoLogoOverlay](VideoLogoOverlay-Plugin) | Shows a logo over the video. | Logo image, position, opacity, link, `useUserChannelImageAsLogo`. |
+| [VideoHLSOverlay](VideoHLSOverlay-Plugin) | Shows images and text over HLS videos. Paid add-on. | See its page. |
+| [VR360](VR360-Plugin) | Plays 360° videos so viewers can look around. You turn it on per video. | None. |
 
 ## Common questions
 
-**Why does a button appear on VOD but not live?** Some controls require a known duration, seekable timeline, playlist or compatible player type.
+**Why does a button appear on some videos and not others?** Some buttons need a specific situation: for example, the next button needs a next video, and some buttons are hidden on live streams or on screens up to 768 pixels wide (see [Player and PlayerSkins](Player-and-PlayerSkins-Plugin)).
 
-**Why does fullscreen not start automatically?** Browsers restrict fullscreen and orientation actions without a user gesture. A plugin cannot safely bypass browser policy.
+**Why does full screen not start by itself?** Browsers only allow full screen after the viewer taps or clicks. A plugin cannot get around that, and iPhones are the most limited.
 
-**Does a logo prevent copying?** No. It is a visible overlay, not DRM, and may be removed from a captured/cropped recording.
+**Does a logo over the video stop copying?** No. It is only a picture on top of the video.
 
-**Why are shortcuts typing into a form?** Focus and theme integration matter. Disable the plugin while diagnosing and avoid assigning common text-entry keys.
+See also: [Player and PlayerSkins plugin](Player-and-PlayerSkins-Plugin)

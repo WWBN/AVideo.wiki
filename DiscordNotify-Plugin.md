@@ -1,11 +1,22 @@
 # DiscordNotify plugin
 
-See [Discord and Slack notification plugins](Notification-Integration-Plugins). Its Discord webhook URL is a credential; rotate it immediately if exposed.
+DiscordNotify posts a message in a Discord channel when a new video is published. The message shows the uploader's name, the video title, link, duration and thumbnail. The plugin is free and included in AVideo.
 
-In the AVideo interface, open **Admin → Plugins → DiscordNotify**, enable it, then select **Edit parameters** to enter the webhook.
+Read [Discord and Slack notification plugins](Notification-Integration-Plugins) for when messages are sent and common problems.
 
-| Related plugin | Added value |
+## Set up
+
+1. In Discord, open the channel settings and create a **webhook** (Integrations → Webhooks). Copy its URL.
+2. In AVideo, go to **Admin Panel → Plugins**, enable **DiscordNotify**, and click **Edit parameters**.
+3. Fill in:
+
+| Option | What to enter |
 | --- | --- |
-| [Notifications](Notifications-Plugin) | Adds email, push, and webhook notification options |
-| [User Notifications](UserNotifications-Plugin) | Shows supported alerts inside AVideo |
-| [Socket](Socket-Plugin) | Powers supported real-time experiences |
+| `webhook_url` | The Discord webhook URL (required). |
+| `bot_username` | Name shown as the sender, also used as footer text. Optional. |
+| `avatar_url` | Image URL for the sender's picture. Optional. |
+| `footer_image` | Small image URL shown in the message footer. Optional. |
+
+4. **Save** and upload a short test video.
+
+The webhook URL is a secret. If it leaks, delete the webhook in Discord and create a new one.

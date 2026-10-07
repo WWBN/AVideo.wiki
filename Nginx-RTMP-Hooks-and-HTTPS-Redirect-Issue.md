@@ -1,103 +1,61 @@
-### Problem
+# NGINX RTMP hooks and the HTTPS redirect issue
 
-* The `on_publish`, `on_play`, `on_done` and similar hooks from **nginx-rtmp-module** use **only HTTP**
-* They **do not support HTTPS**
-* If your server redirects HTTP → HTTPS:
+## The problem
 
-  * All `on_*` hooks will **fail**
-  * AVideo will not receive the events correctly
+The NGINX RTMP module calls AVideo when a stream starts and stops. These calls (hooks) are the `on_publish`, `on_publish_done`, `on_play` and `on_record_done` lines in `nginx.conf`.
 
----
+- The hooks work **only with plain HTTP** (`http://`).
+- They **do not follow redirects**.
+
+So if the hook address redirects from `http://` to `https://`, or is written with `https://`, AVideo never receives it. OBS is then disconnected right away, or the live never appears on the site.
+
+This only concerns the hooks. Your site and the viewers' player can and should use HTTPS.
 
 ## What breaks the hooks
 
-* ❌ Using `https://` in `on_*` URLs
-* ❌ Automatic HTTP → HTTPS redirect
-* ❌ Any proxy/CDN forcing HTTPS
-* ❌ Domain that does not respond directly on HTTP
+- `https://` in an `on_*` line.
+- A redirect from HTTP to HTTPS for the hook address (web server rule, `.htaccess`, proxy or CDN).
+- A domain that does not answer on plain HTTP.
 
----
+## Same server: use localhost
 
-## Expected behavior (working)
+If NGINX RTMP and AVideo run on the same server, call AVideo through `localhost`. This avoids redirects, certificates and DNS. For AVideo installed in `/var/www/html/AVideo` (the default), the lines are:
 
-* The hook must be called like:
-
-```
-http://your-server/plugin/Live/on_publish.php
-```
-
-* And must return:
-
-```
-HTTP 200 OK
+```nginx
+on_publish http://localhost/AVideo/plugin/Live/on_publish.php;
+on_publish_done http://localhost/AVideo/plugin/Live/on_publish_done.php;
+on_play http://localhost/AVideo/plugin/Live/on_play.php;
+on_record_done http://localhost/AVideo/plugin/Live/on_record_done.php;
 ```
 
-* **No redirect allowed**
+If AVideo is installed directly in `/var/www/html`, remove `/AVideo` from each line. `127.0.0.1` works the same as `localhost`.
 
----
+AVideo accepts these calls because they come from a local address.
 
-## Broken behavior (common issue)
+## Separate server
 
-If this happens:
+If NGINX runs on another server:
 
-```
-http://your-server/plugin/Live/on_publish.php
-→ 301 redirect → https://your-server/...
-```
+1. Use an `http://` address of the AVideo server that does not redirect. If your domain redirects HTTP to HTTPS, ask your server administrator for an HTTP address without that redirect (for example the server IP, if your web server answers on it).
+2. Add a secret to each hook, for example `on_publish http://your-site.com/plugin/Live/on_publish.php?secret=YOUR_SECRET;`.
+3. Put the same value in AVideo: **Admin Panel → Plugins**, **Live** row, **Edit parameters**, **RTMP Callback Secret**.
 
-Then:
+Without the secret, AVideo blocks the call and writes `BLOCKED an RTMP callback` in its log (`videos/avideo.log`). Do not work around this by pointing your domain to `127.0.0.1` in `/etc/hosts`; use the secret.
 
-* nginx-rtmp **cannot follow properly**
-* Hook fails
-* Live streaming logic breaks
+## Check it
 
----
+**Advanced (server access needed).** From the live server, run (use your hook address):
 
-## Recommendation (important)
-
-### Same server setup
-
-* If Nginx RTMP and AVideo are on the same server:
-
-```
-use http://127.0.0.1
+```bash
+curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" http://localhost/AVideo/plugin/Live/on_publish.php
 ```
 
-Example:
+| Result | Meaning |
+| --- | --- |
+| `401` | Good: AVideo answered directly (401 only means no stream key was sent). |
+| `403` | AVideo blocked the call: not a local address and no valid secret. |
+| `301` or `302` with an `https://` address | A redirect: the hooks will fail. Remove the redirect for this address or use another address. |
+| `404` | Wrong path, for example `/AVideo` is missing or extra. |
+| Another code, no redirect | AVideo answered directly; read `videos/avideo.log` for details. |
 
-```
-on_publish http://127.0.0.1/plugin/Live/on_publish.php;
-on_play    http://127.0.0.1/plugin/Live/on_play.php;
-on_done    http://127.0.0.1/plugin/Live/on_done.php;
-```
-
-* This avoids:
-
-  * redirects
-  * SSL issues
-  * DNS problems
-
----
-
-## Mandatory requirement
-
-* The `on_*` URLs:
-
-  * **MUST be HTTP**
-  * **MUST NOT redirect**
-
-If any redirect or HTTPS is involved:
-
-* ❌ It will not work
-* ❌ There is no workaround inside nginx-rtmp
-
----
-
-## Conclusion
-
-* nginx-rtmp hooks require **direct HTTP access**
-* HTTPS or redirects will break the integration
-* The safest approach is:
-
-  * use `127.0.0.1` when possible
-  * ensure zero redirects on these endpoints
+After changing `nginx.conf`, apply it with `sudo /usr/local/nginx/sbin/nginx -t && sudo systemctl reload nginx-rtmp`. Then follow the log check in [Common NGINX RTMP errors](Common-NGINX-RTMP-Live-Server-Installation-Error-and-How-to-Resolve-It#check-that-the-callback-reaches-avideo).
