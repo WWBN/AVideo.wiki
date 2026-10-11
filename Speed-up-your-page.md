@@ -95,27 +95,117 @@ If the database does not start after a change, remove the line you added and res
 
 ## MySQL Configuration Samples
 
-Starting points for a server where the database has most of the memory. If Apache, PHP and FFmpeg run on the same server (the usual small setup), use about half of the `innodb_buffer_pool_size` shown.
+These examples are for the usual AVideo setup, where **one server runs Apache/PHP, MySQL and FFmpeg**. They split the memory like this:
 
-| Server RAM | `innodb_buffer_pool_size` | `max_connections` | `thread_cache_size` | `join_buffer_size` |
-| --- | --- | --- | --- | --- |
-| 8 GB | `5G` | `100` | `10` | `256K` |
-| 16 GB | `10G` | `150` | `20` | `512K` |
-| 32 GB | `24G` | `250` | `30` | `768K` |
-| 64 GB | `48G` | `350` | `40` | `1M` |
-| 128 GB | `96G` | `500` | `60` | `2M` |
+- about 1/3 for MySQL
+- about 1/3 for Apache and PHP
+- the rest for FFmpeg (video encoding), the live server and the system. Memory that looks free is not wasted: Linux uses it to keep video files in memory, so they are sent faster.
 
-Example for 8 GB:
+| Server RAM | `innodb_buffer_pool_size` | `innodb_redo_log_capacity` | `max_connections` | `thread_cache_size` | Apache `MaxRequestWorkers` (about) |
+| --- | --- | --- | --- | --- | --- |
+| 8 GB | `2G` | `512M` | `100` | `16` | 40 |
+| 16 GB | `4G` | `1G` | `150` | `32` | 90 |
+| 32 GB | `8G` | `2G` | `250` | `48` | 175 |
+| 64 GB | `16G` | `4G` | `400` | `64` | 350 |
+| 128 GB | `32G` | `4G` | `750` | `100` | 700 |
+
+How the values were chosen, so you can adapt them:
+
+- `innodb_buffer_pool_size` is the memory where MySQL keeps data and indexes. It is the most important setting. A value larger than your database does not help (see [Check the size of your database](#check-the-size-of-your-database)).
+- Each Apache process that runs PHP opens one database connection, so `max_connections` must be higher than Apache `MaxRequestWorkers`: about 50 more, for cron jobs, the socket server and command-line scripts. The Apache column assumes about 60 MB per Apache process; Apache2Buddy shows the real number on your server. If you use a different `MaxRequestWorkers`, change `max_connections` too.
+- `innodb_redo_log_capacity` uses disk, not memory. A bigger value helps when there are many writes (for example, video statistics).
+
+`innodb_redo_log_capacity` needs MySQL 8.0.30 or newer (check with `mysql --version`). On MariaDB or an older MySQL, write `innodb_log_file_size` with the same value instead: they do not know `innodb_redo_log_capacity` and do not start with it.
+
+Add the lines to the `[mysqld]` section of the file above. If a setting is already in the file, change it there instead of adding it a second time.
+
+### 8 GB RAM
 
 ```ini
 [mysqld]
-innodb_buffer_pool_size = 5G
+# About 3 GB for MySQL; the rest for Apache/PHP, FFmpeg and the system
+innodb_buffer_pool_size = 2G
+innodb_redo_log_capacity = 512M
 max_connections = 100
-thread_cache_size = 10
-join_buffer_size = 256K
+thread_cache_size = 16
 ```
 
-Do not copy old settings from other guides without checking them. For example, `expire_logs_days` no longer exists in MySQL 8.4 (Ubuntu 26.04): with it, MySQL does not start.
+### 16 GB RAM
+
+```ini
+[mysqld]
+# About 5 GB for MySQL; the rest for Apache/PHP, FFmpeg and the system
+innodb_buffer_pool_size = 4G
+innodb_redo_log_capacity = 1G
+max_connections = 150
+thread_cache_size = 32
+```
+
+### 32 GB RAM
+
+```ini
+[mysqld]
+# About 10 GB for MySQL; the rest for Apache/PHP, FFmpeg and the system
+innodb_buffer_pool_size = 8G
+innodb_redo_log_capacity = 2G
+max_connections = 250
+thread_cache_size = 48
+```
+
+### 64 GB RAM
+
+```ini
+[mysqld]
+# About 20 GB for MySQL; the rest for Apache/PHP, FFmpeg and the system
+innodb_buffer_pool_size = 16G
+innodb_redo_log_capacity = 4G
+max_connections = 400
+thread_cache_size = 64
+```
+
+### 128 GB RAM
+
+```ini
+[mysqld]
+# About 40 GB for MySQL; the rest for Apache/PHP, FFmpeg and the system
+innodb_buffer_pool_size = 32G
+innodb_redo_log_capacity = 4G
+max_connections = 750
+thread_cache_size = 100
+```
+
+Optional: `skip-name-resolve` makes each new connection a little faster, because MySQL stops looking up host names. Use it only if your database users are `'user'@'localhost'` or `'user'@'<IP address>'`, not `'user'@'<host name>'`; otherwise those users cannot log in.
+
+### Database on its own server
+
+If MySQL runs alone on a server (Apache and PHP are on other servers), it can use about 70% of the RAM:
+
+| Server RAM | `innodb_buffer_pool_size` |
+| --- | --- |
+| 8 GB | `5G` |
+| 16 GB | `11G` |
+| 32 GB | `24G` |
+| 64 GB | `48G` |
+| 128 GB | `96G` |
+
+Set `max_connections` to the total `MaxRequestWorkers` of all web servers that use this database, plus 50. Use the other values from the table above.
+
+### Check the size of your database
+
+```bash
+sudo mysql -e "SELECT ROUND(SUM(data_length + index_length) / 1024 / 1024 / 1024, 1) AS size_gb FROM information_schema.tables WHERE engine = 'InnoDB';"
+```
+
+If the result is 1.5 (GB), a `2G` buffer pool already holds all of it. A bigger value only takes memory that Apache and FFmpeg could use. Leave some room for the database to grow, and check again from time to time.
+
+### Old settings to avoid
+
+Do not copy old settings from other guides (or older versions of this page) without checking them:
+
+- `expire_logs_days` no longer exists in MySQL 8.4 (Ubuntu 26.04): with it, MySQL does not start. Use `binlog_expire_logs_seconds` (see below).
+- `innodb_log_file_size` and `innodb_log_files_in_group` are replaced by `innodb_redo_log_capacity` in MySQL 8.0.30 and newer.
+- `innodb_buffer_pool_instances`: the maximum is 64, and MySQL chooses a good value by itself. Leave it out.
+- `join_buffer_size`, `sort_buffer_size` and `binlog_cache_size` are used **per connection**. Large values, multiplied by `max_connections`, can use all the memory. Keep the defaults unless MySQLTuner tells you to change them.
 
 # MySQL Binary Log Configuration (When Not Using Replication)
 
