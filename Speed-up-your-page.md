@@ -115,7 +115,7 @@ How the values were chosen, so you can adapt them:
 - Each Apache process that runs PHP opens one database connection, so `max_connections` must be higher than Apache `MaxRequestWorkers`: about 50 more, for cron jobs, the socket server and command-line scripts. The Apache column assumes about 60 MB per Apache process; Apache2Buddy shows the real number on your server. If you use a different `MaxRequestWorkers`, change `max_connections` too.
 - `innodb_redo_log_capacity` uses disk, not memory. A bigger value helps when there are many writes (for example, video statistics).
 
-`innodb_redo_log_capacity` needs MySQL 8.0.30 or newer (check with `mysql --version`). On MariaDB or an older MySQL, write `innodb_log_file_size` with the same value instead: they do not know `innodb_redo_log_capacity` and do not start with it.
+`innodb_redo_log_capacity` needs MySQL 8.0.30 or newer (check with `mysql --version`). On MariaDB or an older MySQL, write `innodb_log_file_size` with the same value instead: they do not know `innodb_redo_log_capacity` and do not start with it. On MariaDB, also remove the `skip-log-bin` line: MariaDB does not write binary logs unless you enable them.
 
 Add the lines to the `[mysqld]` section of the file above. If a setting is already in the file, change it there instead of adding it a second time.
 
@@ -128,6 +128,8 @@ innodb_buffer_pool_size = 2G
 innodb_redo_log_capacity = 512M
 max_connections = 100
 thread_cache_size = 16
+# Turn off binary logs. Remove this line if you use replication (see below)
+skip-log-bin
 ```
 
 ### 16 GB RAM
@@ -139,6 +141,8 @@ innodb_buffer_pool_size = 4G
 innodb_redo_log_capacity = 1G
 max_connections = 150
 thread_cache_size = 32
+# Turn off binary logs. Remove this line if you use replication (see below)
+skip-log-bin
 ```
 
 ### 32 GB RAM
@@ -150,6 +154,8 @@ innodb_buffer_pool_size = 8G
 innodb_redo_log_capacity = 2G
 max_connections = 250
 thread_cache_size = 48
+# Turn off binary logs. Remove this line if you use replication (see below)
+skip-log-bin
 ```
 
 ### 64 GB RAM
@@ -161,6 +167,8 @@ innodb_buffer_pool_size = 16G
 innodb_redo_log_capacity = 4G
 max_connections = 400
 thread_cache_size = 64
+# Turn off binary logs. Remove this line if you use replication (see below)
+skip-log-bin
 ```
 
 ### 128 GB RAM
@@ -172,6 +180,8 @@ innodb_buffer_pool_size = 32G
 innodb_redo_log_capacity = 4G
 max_connections = 750
 thread_cache_size = 100
+# Turn off binary logs. Remove this line if you use replication (see below)
+skip-log-bin
 ```
 
 Optional: `skip-name-resolve` makes each new connection a little faster, because MySQL stops looking up host names. Use it only if your database users are `'user'@'localhost'` or `'user'@'<IP address>'`, not `'user'@'<host name>'`; otherwise those users cannot log in.
@@ -209,13 +219,13 @@ Do not copy old settings from other guides (or older versions of this page) with
 
 # MySQL Binary Log Configuration (When Not Using Replication)
 
-MySQL 8 keeps binary logs by default; they are only needed for replication and point-in-time recovery. If you use neither, you can turn them off to save disk space and some work. Add this line to the `[mysqld]` section of `/etc/mysql/mysql.conf.d/mysqld.cnf` and restart MySQL:
+MySQL 8 keeps binary logs by default; they are only needed for replication and point-in-time recovery. If you use neither, you can turn them off to save disk space and some work. The [samples above](#mysql-configuration-samples) already include this line; if you did not use them, add it to the `[mysqld]` section of `/etc/mysql/mysql.conf.d/mysqld.cnf` and restart MySQL:
 
 ```ini
 skip-log-bin
 ```
 
-If you keep binary logs, limit how long they are kept (2 days in this example):
+If you keep binary logs, remove `skip-log-bin` and limit how long they are kept instead (2 days in this example):
 
 ```ini
 binlog_expire_logs_seconds = 172800
