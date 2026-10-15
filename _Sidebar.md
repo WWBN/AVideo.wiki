@@ -22,6 +22,7 @@
 
 **Videos**
 - [Upload a video](About-Video-Upload)
+- [Local Encoder (on your computer)](Local-Encoder)
 - [Bulk upload by FTP](Bulk-Upload-Videos)
 - [Import a channel](Import-Channel-command-line)
 - [Privacy options](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup)

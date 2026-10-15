@@ -1,8 +1,16 @@
 # Using your own AVideo Encoder
 
-The **Encoder** converts uploaded files (from phones, cameras, editors) into formats every browser can play, and imports videos from other sites. It is a separate application from your AVideo site (the **Streamer**), with its own database. One Encoder can serve several AVideo sites.
+The **Web Encoder** converts uploaded files (from phones, cameras, editors) into formats every browser can play, and imports videos from other sites. It is a separate application from your AVideo site (the **Streamer**), with its own database. One Encoder can serve several AVideo sites.
 
 Until you set your own, AVideo uses the public encoder `https://encoder1.wwbn.net/`. Install your own Encoder when you want faster, private encoding, or when your site is on a private network (for example `localhost`, `10.x.x.x` or `192.168.x.x`): the public encoder cannot send finished videos back to such a site.
+
+## Use Local Encoder alongside your Web Encoder
+
+Your AVideo site still needs a working Web Encoder. For everyday video uploads and single-video URL imports, we recommend [Local Encoder](https://github.com/YPT-ME/Local-Encoder) as an additional desktop option alongside it. It runs on Windows, macOS and Linux, converts videos on your own computer and uploads the results directly to AVideo. With supported hardware it can encode faster and reduce server load. Downloading through your own connection can also be more reliable when YouTube blocks the Web Encoder server's IP address.
+
+Local Encoder does not replace the Web Encoder services used for live preview images, video thumbnails and timeline previews, recorded lives and DVR, meeting recordings, mobile uploads, playlist-to-live processing and external-link metadata. See [why the Web Encoder is still required](Local-Encoder#why-the-web-encoder-is-still-required). Keep **Encoder URL** pointing to your Web Encoder; do not remove it when adopting Local Encoder. The [Local Encoder guide](Local-Encoder) includes downloads, setup and current limits.
+
+The instructions below install the server-based Web Encoder.
 
 ## Same server or separate server?
 

@@ -4,6 +4,14 @@ When you paste a link in the Encoder's **Import Video** tab, the Encoder first a
 
 Most of the time the site changed and the installed yt-dlp is too old. It can also mean the video is private, blocked for the server, or from a site yt-dlp does not support. Only import media you are allowed to copy.
 
+## Recommended desktop option: import with Local Encoder
+
+For an individual video import, try [Local Encoder](https://github.com/YPT-ME/Local-Encoder) alongside your site's Web Encoder. It downloads through your own internet connection, converts the video on your computer and uploads it to AVideo. This can improve YouTube download reliability when the Web Encoder server's IP address is blocked, and encoding may be faster with supported hardware.
+
+Use the latest ready-to-use package, which includes yt-dlp, FFmpeg and Deno. Follow the [Local Encoder guide](Local-Encoder), connect to your AVideo site and paste the individual video link. Update the program when a new release is offered. Source-site restrictions can still prevent a download; Local Encoder does not import whole playlists or channels.
+
+**The Web Encoder remains required for AVideo's server-side media services.** Keep it configured in **Encoder URL**; Local Encoder does not replace its live previews, thumbnails, timeline previews, recording flows or other integrations. See [why the Web Encoder is still required](Local-Encoder#why-the-web-encoder-is-still-required). To repair imports on that server, continue below.
+
 ## Check in this order
 
 **Advanced (server access needed).** Run these on the Encoder server.
@@ -53,6 +61,7 @@ Most of the time the site changed and the installed yt-dlp is too old. It can al
 
 | Page/plugin | Use it for |
 | --- | --- |
+| [Local Encoder](Local-Encoder) | Download and encode a single video on your computer, then upload it to AVideo |
 | [Install yt-dlp](Install-yt‐dlp) | Install, test, and update yt-dlp |
 | [Import a YouTube playlist](Import-a-Full-playlist-from-Youtube) | Import many videos from a playlist |
 | [Bulk Embed](BulkEmbed-Plugin) | Add external videos as embeds, without copying or encoding them |

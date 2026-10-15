@@ -4,10 +4,11 @@ This page explains the ways to add content to AVideo, which one to choose, and h
 
 ## Which method should I use?
 
-| What you want to do | Menu item | Important detail |
+| What you want to do | Where to start | Important detail |
 | --- | --- | --- |
-| Upload a video or audio file from your computer | **Encode video and audio** | Recommended. The Encoder converts the file so it plays everywhere and creates several qualities and preview images. |
-| Copy a video from YouTube or another site | **Encode video and audio** → tab **Import Video** | The Encoder downloads it (it needs [yt-dlp](Install-yt‐dlp)). Only import videos you are allowed to publish. |
+| Prepare video files or import a single video link on your own computer | [Local Encoder](https://github.com/YPT-ME/Local-Encoder) | Recommended desktop option alongside the required Web Encoder. Can encode faster with supported hardware and improve YouTube download reliability. See the [Local Encoder guide](Local-Encoder). |
+| Upload a video or audio file through the Web Encoder | **Encode video and audio** | The Web Encoder converts the file on a server and creates several qualities and preview images. Use it for audio-only input and workflows not yet supported locally. |
+| Copy a video from YouTube or another site using the Web Encoder | **Encode video and audio** → tab **Import Video** | The Encoder downloads it (it needs [yt-dlp](Install-yt‐dlp)). Only import videos you are allowed to publish. |
 | Publish a file that is already web-ready (MP4, WebM, MP3, OGG), an image or a PDF | **Direct upload** | Fast, no conversion. Hidden by default (see [Direct MP4 or WebM upload](#direct-mp4-or-webm-upload)). |
 | Show a video hosted by another service | **Embed a video link** | Nothing is stored on your server. |
 | Add many files at once | — | See [Bulk upload](Bulk-Upload-Videos). |
@@ -15,13 +16,32 @@ This page explains the ways to add content to AVideo, which one to choose, and h
 
 The upload menu is the camera icon in the top bar. Depending on your settings and enabled plugins it can also show **Add Article** ([Articles](Articles-Plugin)), **Bulk Embed** ([BulkEmbed](BulkEmbed-Plugin)) and **Direct Import Local Videos** (see [Bulk upload](Bulk-Upload-Videos)).
 
-The Encoder your site uses is set by an administrator in **Site Configurations → Advanced Configuration → Encoder URL**. That page suggests the public Encoder `https://encoder1.wwbn.net/`; your own Encoder is faster and private. See [Private Encoder](Private-Encoder).
+The Web Encoder your site uses is set by an administrator in **Site Configurations → Advanced Configuration → Encoder URL**. That page suggests the public Encoder `https://encoder1.wwbn.net/`; your own Encoder is faster and private. See [Private Encoder](Private-Encoder).
 
-If you are unsure, use the Encoder.
+For everyday video uploads and single-video imports, try [Local Encoder](Local-Encoder) alongside your Web Encoder. **The Web Encoder is still required:** AVideo uses it for live preview images, thumbnail and timeline-preview generation, recordings, server-side uploads and other media services. See [why it must remain configured](Local-Encoder#why-the-web-encoder-is-still-required). Keep **Encoder URL** pointing to a working Web Encoder.
 
 ## Detailed comparison: pros and cons
 
-### 1. Encode video and audio — recommended
+### 1. Local Encoder — recommended desktop option
+
+[Local Encoder](https://github.com/YPT-ME/Local-Encoder) prepares videos on your computer and sends the finished files and preview images to your site.
+
+**Pros**
+
+- Can encode faster using your processor or a supported graphics card, without waiting for a shared server queue.
+- Moves conversion work off the Encoder server.
+- Downloads YouTube and other supported links through your own connection, which can help when the source site blocks the Encoder server's IP address.
+- Ready-to-use downloads for Windows, macOS and Linux; no separate Python or FFmpeg installation needed.
+
+**Cons**
+
+- Your computer and the program must stay running until processing and upload finish.
+- Speed depends on your computer and connection; YouTube restrictions can still prevent a download.
+- A working Web Encoder is still required for AVideo's media services; Local Encoder does not replace it. Audio-only input and WebM output also remain Web Encoder workflows.
+
+See [Local Encoder: download, setup and when to use it](Local-Encoder).
+
+### 2. Encode video and audio — Web Encoder
 
 **Pros**
 
@@ -36,7 +56,7 @@ If you are unsure, use the Encoder.
 - Uses a lot of CPU on the Encoder server, especially for 4K or many jobs at once.
 - Uses more disk space: every quality is a separate copy.
 
-### 2. Direct MP4 or WebM upload
+### 3. Direct MP4 or WebM upload
 
 **Pros**
 
@@ -49,7 +69,7 @@ If you are unsure, use the Encoder.
 - Only the uploaded quality exists; there are no lower qualities for slow connections.
 - No poster or animated preview is created automatically. Upload them yourself (tab **Images** when you edit the video) or install the [MP4ThumbsAndGif](MP4ThumbsAndGif-Plugin) plugin.
 
-### 3. Embed a video link
+### 4. Embed a video link
 
 **Pros**
 
@@ -61,7 +81,7 @@ If you are unsure, use the Encoder.
 - The other service controls the video: it can delete it, block countries, add its own ads or forbid embedding.
 - Privacy rules of the other service apply.
 
-### 4. Third-party application upload
+### 5. Third-party application upload
 
 - Lets a mobile app, a script or another system send files to AVideo. Video files still go through the Encoder.
 - The application must handle the account password safely, retries and errors.
@@ -75,7 +95,7 @@ See [Upload from third-party applications](Upload-videos-from-third-party-applic
 - The server has enough free disk space for the original file, temporary files and the converted versions.
 - An Encoder is set when you use **Encode video and audio**.
 
-## Recommended method: use the Encoder
+## Use the Web Encoder
 
 1. Click the camera icon and choose **Encode video and audio**. The Encoder opens (usually in a new browser tab) and signs you in with your site account.
 2. At the top, choose the output: **HLS**, **MP4**, **WEBM** or **Audio**. The Encoder remembers your choice.
@@ -326,7 +346,8 @@ When asking for help, include the upload method, the file size, the time of the 
 
 | Page or plugin | Why it helps |
 | --- | --- |
-| [Private Encoder](Private-Encoder) | Install and connect your own Encoder. |
+| [Local Encoder](Local-Encoder) | Encode on your computer and upload the finished videos to AVideo. |
+| [Private Encoder](Private-Encoder) | Install and connect your own Web Encoder. |
 | [Bulk upload](Bulk-Upload-Videos) | Add many files at once. |
 | [Upload videos from third-party applications](Upload-videos-from-third-party-applications) | Send files from apps and scripts. |
 | [VideoHLS plugin](VideoHLS-Plugin) | Adaptive-quality HLS playback (paid add-on). |

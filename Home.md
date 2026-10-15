@@ -21,6 +21,7 @@ This documentation is organized by what you want to accomplish. You do not need 
 ## Most common tasks
 
 - [Upload a video](About-Video-Upload)
+- [Use Local Encoder on your computer](Local-Encoder) — recommended for video uploads and YouTube imports alongside your Web Encoder
 - [Start a live stream](How-to-make-a-live-stream)
 - [Change the site design](Site-Design-and-Templates)
 - [Set up email](Setting-up-AVideo-Platform-to-send-emails)
@@ -52,7 +53,8 @@ For a new server, use the current [installation guide for Ubuntu 24.04 or 26.04]
 | Component | Plain-language purpose |
 | --- | --- |
 | [AVideo Platform](Quick-Start-Guide) | The main website where people manage and watch content |
-| [AVideo Encoder](Private-Encoder) | Converts uploaded files into formats suitable for browsers and devices |
+| [AVideo Web Encoder](Private-Encoder) | Required server service for encoding, live and video preview images, timeline previews, recordings and other AVideo integrations |
+| [Local Encoder](https://github.com/YPT-ME/Local-Encoder) | Desktop companion for video uploads; can encode faster with supported hardware and improve YouTube downloads. Keep the Web Encoder configured ([guide](Local-Encoder)) |
 | [Live server](Set-up-my-own-Stream-Server) | Receives live broadcasts (RTMP) and delivers them to viewers (HLS); needed only for live streaming |
 | [AVideo storage options](Storage-Options) | Local, cloud, CDN, and self-managed choices for video files |
 

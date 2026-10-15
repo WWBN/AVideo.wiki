@@ -4,6 +4,12 @@ The Encoder uses `yt-dlp` when you paste a link in its **Import Video** tab (You
 
 Install it on the **Encoder** server. The Encoder looks for it at **`/usr/local/bin/yt-dlp`**. The Ubuntu package (`apt install yt-dlp`) installs an old version in `/usr/bin`, which the Encoder does not use.
 
+## Additional desktop option: Local Encoder
+
+For single-video imports, we recommend trying [Local Encoder](https://github.com/YPT-ME/Local-Encoder). Its ready-to-use downloads include yt-dlp, FFmpeg and Deno for processing the videos you add on your computer. Downloads use your own connection, which can improve reliability when YouTube blocks a hosting server's IP address; encoding uses your computer and can be faster with supported hardware.
+
+See the [Local Encoder guide](Local-Encoder) for setup and limits, and keep its installed copy updated. **Your site still needs the Web Encoder configured for AVideo's media services.** Keep its server tools installed and maintained; the instructions below apply to its **Import Video** tab and server-side import jobs.
+
 ## Install
 
 **Advanced (server access needed).** Open a terminal on the Encoder server (SSH) and paste:
