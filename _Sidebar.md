@@ -25,6 +25,7 @@
 - [Local Encoder (on your computer)](Local-Encoder)
 - [Bulk upload by FTP](Bulk-Upload-Videos)
 - [Import a channel](Import-Channel-command-line)
+- [Publish on YouTube and social media](SocialMediaPublisher-Plugin)
 - [Privacy options](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup)
 - [Only for logged-in users](Making-Content-Available-Only-for-Logged-Users-in-AVideo)
 - [Resolutions by user group](Resolutions-by-User-Group)

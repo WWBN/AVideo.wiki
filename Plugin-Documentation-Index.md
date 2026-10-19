@@ -178,8 +178,8 @@ See also [Social login plugins](Social-Login-Plugins).
 | `SlackNotify` | Free | New-video messages to a Slack webhook | [SlackNotify](SlackNotify-Plugin) |
 | `SlackBot` | Free | New-video messages to subscribed Slack users | [SlackBot](SlackBot-Plugin) |
 | `AutoPostOnSocialMedia` | Free | Posts new content on social media automatically (currently Twitter only) | [AutoPostOnSocialMedia](AutoPostOnSocialMedia-Plugin) |
-| `SocialMediaPublisher` | Free | Publishes videos to YouTube, Facebook, Instagram, Twitch and LinkedIn. Marked as under development. | [SocialMediaPublisher](SocialMediaPublisher-Plugin) |
-| `YouTubeAPI` | Free | Uploads your videos to YouTube | [YouTubeAPI](YouTubeAPI-Plugin) |
+| `SocialMediaPublisher` | Free | Publishes your videos to your YouTube, Facebook, Instagram or LinkedIn account. Marked as under development. | [SocialMediaPublisher](SocialMediaPublisher-Plugin) |
+| `YouTubeAPI` | Free | Shows YouTube search results on your home page (does not upload; see SocialMediaPublisher) | [YouTubeAPI](YouTubeAPI-Plugin) |
 | `VimeoAPI` | Free | Uploads your videos to Vimeo | [VimeoAPI](VimeoAPI-Plugin) |
 | `BulkEmbed` | Free | Searches YouTube and embeds many videos at once | [BulkEmbed](BulkEmbed-Plugin) |
 | `BitLy` | Free | Short links with Bitly | [BitLy](BitLy-Plugin) |

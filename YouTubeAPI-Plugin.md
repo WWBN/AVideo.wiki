@@ -32,7 +32,7 @@ Every request counts against your Google API quota. Extra keys do not change Goo
 
 ## For uploads to YouTube
 
-Uploading AVideo videos to YouTube is **not available** in this plugin: the upload code is disabled in the current version. To publish copies on YouTube, see the [SocialMediaPublisher plugin](SocialMediaPublisher-Plugin) (under development).
+This plugin does **not** upload videos. To publish your AVideo videos on your YouTube channel, use the [SocialMediaPublisher plugin](SocialMediaPublisher-Plugin#publish-a-video-on-youtube): **My videos → Share on Social Media → YouTube**. It needs no API key on your site.
 
 ## Security and troubleshooting
 
