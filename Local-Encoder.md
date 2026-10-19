@@ -42,6 +42,12 @@ Local Encoder sends the videos you add to its own queue. It does not provide the
 
 Local Encoder prepares MP4 or HLS video according to what the AVideo site accepts; HLS playback needs the [VideoHLS plugin](VideoHLS-Plugin). It does not yet cover every Web Encoder feature.
 
+## Site administrator controls
+
+On updated AVideo sites, the upload menu and upload form link to a download guide hosted on your own site at `plugin/CustomizeAdvanced/localEncoder.php`. It offers direct downloads for Windows, macOS and Linux. An updated Web Encoder also recommends this guide when an individual video-link import fails, either during the initial lookup or later in the download queue.
+
+To hide the promotion, open **Admin Panel → Plugins → CustomizeAdvanced → Edit parameters**, turn off **Show Local Encoder** (`showLocalEncoder`, enabled by default) and save. Reload the upload or Web Encoder page after changing it. The download guide, menu links and import-failure recommendations are hidden when the option is off. This setting does not disable the Web Encoder or change upload permissions. Update both AVideo and the Web Encoder for the full integration; older sites without this option do not show the Encoder recommendation.
+
 ## Get started
 
 1. Open the [Local Encoder project](https://github.com/YPT-ME/Local-Encoder) and follow **Download for your computer**, or choose the package for your computer in the [latest release](https://github.com/YPT-ME/Local-Encoder/releases/latest). Use the ready-to-use program, rather than GitHub's **Code** or **Source code** downloads. Python and a separate FFmpeg installation are not needed for these packages.
