@@ -128,7 +128,7 @@ Then copy the two `.sql` files, the folders `.compose/videos`, `.compose/encoder
 
 1. Make a backup (see above).
 2. Update the files: `git pull`. If it fails, see the problems below and [Update AVideo](How-to-Update-your-AVideo-Platform).
-3. Rebuild and restart: `docker compose up -d --build`.
+3. Rebuild and restart: `docker compose build --pull --no-cache avideo live`, then `docker compose up -d`. The `--no-cache` part installs the latest security updates for PHP and the system; with only `--build`, Docker reuses the packages it downloaded the first time.
 
 At every start, the `avideo` service applies pending AVideo database updates automatically. Then open **Plugins**, click any **Update** or **Install tables** button that appears, and test sign-in, playback, an upload and a live test.
 
