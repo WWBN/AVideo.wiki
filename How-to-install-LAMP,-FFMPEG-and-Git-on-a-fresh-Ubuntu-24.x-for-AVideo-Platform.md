@@ -78,9 +78,8 @@ chmod 600 "$CREDENTIALS"
 
 echo "Downloading AVideo..."
 git clone https://github.com/WWBN/AVideo.git "$INSTALL_DIR"
-mkdir -p "$INSTALL_DIR/videos"
-chown -R www-data:www-data "$INSTALL_DIR/videos" "$INSTALL_DIR/plugin" \
-  "$INSTALL_DIR/vendor/ezyang/htmlpurifier/library/HTMLPurifier/DefinitionCache/Serializer"
+mkdir -p "$INSTALL_DIR/videos" "$INSTALL_DIR/plugin/YPTSocket/nodeSocket"
+chown www-data:www-data "$INSTALL_DIR/videos" "$INSTALL_DIR/plugin/YPTSocket/nodeSocket"
 
 echo "Configuring PHP..."
 PHP_VERSION="$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')"
@@ -149,7 +148,7 @@ What it does:
 
 1. Installs Apache, PHP (8.3 on Ubuntu 24.04, 8.5 on 26.04) with the extensions AVideo checks for, MySQL, FFmpeg, ExifTool, Git and Certbot.
 2. Creates an empty database `avideo` and a database user `avideo` with a random password. It saves them in `/root/avideo-install-credentials.txt` (only root can read this file).
-3. Downloads AVideo from the official repository (`https://github.com/WWBN/AVideo.git`) into `/var/www/html/AVideo` and lets the web server (`www-data`) write to the `videos` and `plugin` folders.
+3. Downloads AVideo from the official repository (`https://github.com/WWBN/AVideo.git`) into `/var/www/html/AVideo`. The files belong to `root`; the web server (`www-data`) can write only to the `videos` folder and to the folder where the socket server keeps its updates. See [Secure file permissions](Secure-File-Permissions).
 4. Raises the PHP limits for large uploads: upload and post size 8G, memory 512M, execution time 7200 seconds.
 5. Creates the Apache site for your domain with the modules AVideo needs (rewrite, expires, headers, XSendFile).
 6. Adds the every-minute task that the **Scheduler** plugin needs (`plugin/Scheduler/run.php`, run by `www-data`).

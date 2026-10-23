@@ -76,7 +76,7 @@ Sign in as administrator and as a normal user, play a video, upload a short vide
 
 | What you see | What to do |
 | --- | --- |
-| `git pull` says "Permission denied" or "detected dubious ownership" | Run it as the owner of the folder, as shown above. |
+| `git pull` says "Permission denied" or "detected dubious ownership" | Run it as the owner of the folder, as shown above. If parts of the folder belong to the web server user (`www-data`), see [Secure file permissions](Secure-File-Permissions). |
 | `git pull` says "Your local changes to the following files would be overwritten" | Someone edited AVideo's own files on the server. See [Resolving Update Conflicts](#resolving-update-conflicts). |
 | **Update Now** shows a database error | Write down the error and the version. Do not edit the database version. If the site stopped working, restore your backup and ask for help with the exact message. |
 | A blank page or an error after updating | Read `videos/avideo.log` and the Apache error log. Then clear the cache: **Site Configurations**, tab **Advanced Configuration**, button **Clear Cache Directory**. |

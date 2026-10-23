@@ -44,11 +44,7 @@ What AVideo checks in the ZIP:
 - Hidden files, scripts such as `.sh` or `.py`, and paths outside that folder are refused.
 - If a plugin with the same folder name already exists, **its folder is deleted and replaced** by the new one. Back up first.
 
-**Advanced (server access needed).** The upload works only when the web server user (`www-data`) can write to the `plugin` folder. If it cannot, the upload window shows **You need to make the plugin dir writable before upload** with the command to fix it. The [Ubuntu 24.x installation guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) already sets this up. To fix it yourself, open a terminal on the server (SSH) and run (replace the path if AVideo is in another folder):
-
-```bash
-sudo chown -R www-data:www-data /var/www/html/AVideo/plugin
-```
+**Advanced (server access needed).** The upload works only when the web server user (`www-data`) can write to the `plugin` folder. If it cannot, the upload window shows **You need to make the plugin dir writable before upload**. Servers installed with the [Ubuntu 24.04/26.04 guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) or set up as in [Secure file permissions](Secure-File-Permissions) show this message on purpose: a web server that can write to `plugin` could also replace any plugin. Use Method 2 there, and do not run the command the window shows.
 
 Never use `chmod 777`. The administrator can turn off plugin upload completely with `$global['disableAdvancedConfigurations']` in `videos/configuration.php`; then use Method 2.
 
@@ -62,11 +58,12 @@ unzip PluginName.zip -d plugin-new
 ls plugin-new
 ```
 
-`ls` must show one folder named like the plugin (for example `VideoHLS`), containing a file with the same name plus `.php` (for example `VideoHLS/VideoHLS.php`). Then copy it and give it to the web server user:
+`ls` must show one folder named like the plugin (for example `VideoHLS`), containing a file with the same name plus `.php` (for example `VideoHLS/VideoHLS.php`). Then copy it. The web server only needs to read it:
 
 ```bash
 sudo cp -r /tmp/plugin-new/PluginName /var/www/html/AVideo/plugin/
-sudo chown -R www-data:www-data /var/www/html/AVideo/plugin/PluginName
+sudo chown -R root:root /var/www/html/AVideo/plugin/PluginName
+sudo chmod -R u+rwX,go+rX,go-w /var/www/html/AVideo/plugin/PluginName
 ```
 
 The result must look like this:
@@ -109,7 +106,7 @@ Saved settings stay after an update. Removing a plugin folder does not remove it
 | Problem | What to do |
 | --- | --- |
 | The upload finishes but the plugin does not appear in the list | The ZIP was refused or has the wrong layout. It must be `Name/Name.php`, not `Name/Name/Name.php`; download the original ZIP again. The exact reason is in the upload's answer, see [Check the AJAX Response](Check-Ajax-answer) |
-| **You need to make the plugin dir writable** | Fix the folder owner as shown in Method 1, then reload the page |
+| **You need to make the plugin dir writable** | Use Method 2. On a server set up as in [Secure file permissions](Secure-File-Permissions) this message is expected |
 | **Make sure you have the unzip app on your server** | Run `sudo apt install -y unzip` on the server |
 | No on/off switch next to the plugin | Select **Install tables** first. Some plugins are always on and have no switch (CustomizeUser, CustomizeAdvanced, Layout, PlayerSkins, Permissions, Scheduler, UserNotifications) |
 | The site breaks after enabling a plugin | Turn the plugin off again, then read the AVideo log (Main Menu > **Admin Menu** > **Log file**); see [How to Find Errors](How-to-find-errors-on-AVideo-Platform) |

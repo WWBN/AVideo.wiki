@@ -17,6 +17,7 @@
 - [Docker](Running-AVideo-with-Docker)
 - [Update AVideo](How-to-Update-your-AVideo-Platform)
 - [Backup](How-to-make-a-backup)
+- [Secure file permissions](Secure-File-Permissions)
 - [Server command-line tools](Command-lines-on-install-directory)
 - [Hidden configuration options](<Configuration.php-variable-(-some-are-hidden-)>)
 
