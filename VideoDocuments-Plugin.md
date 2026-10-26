@@ -2,7 +2,7 @@
 
 The VideoDocuments plugin attaches files to a video, such as a PDF handout, slides or a spreadsheet. The files are listed on the video page under a **Documents** title, and viewers download them with one click.
 
-VideoDocuments is a paid add-on, available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
+This is a separately distributed commercial add-on. See the [AVideo plugin marketplace](https://streamphp.com/marketplace/) or contact AVideo for package availability. A catalog entry does not necessarily mean the package is available for purchase.
 
 ## Enable it
 
@@ -32,12 +32,18 @@ To remove a file, open the same window and click the red trash button next to it
 
 - Files are stored inside the database, not in the `videos` folder. Large files make the database (and its backups) bigger. Prefer small files.
 - Files are always downloaded, never opened inside your site.
-- Treat attached files as public to anyone who can open the video page. Do not attach private or confidential files.
+- Downloads require an active attachment and permission to watch its video, including any video password. File names and attachment metadata can appear with public video metadata. Verify access using a viewer account before attaching restricted material.
 
 ## Problems
 
 | Problem | What to do |
 | --- | --- |
 | **Upload a Document** is missing | Check that the plugin is enabled and that your account can edit the video. |
-| The file type cannot be selected | Add its extension to `allowedExtensions`. |
+| The file type cannot be selected | Choose a supported type listed above and allow its extension in `allowedExtensions`. Extension and detected content type must agree; renaming a file is insufficient. |
 | Upload of a big file fails | The file is larger than your PHP upload limit (`upload_max_filesize`, `post_max_size`) or your database packet limit. Use a smaller file. |
+
+## Compatibility and checks
+
+The current review covers VideoDocuments **1.1**. Supported defaults are Word, Excel, PowerPoint, PDF, plain text, MP4 and WebM; extension and detected MIME type are validated. A custom extension alone does not add a content validator. No wallet plugin is required for ordinary attachments, and this interface does not sell individual documents.
+
+Local validation covered real multipart uploads, byte-for-byte downloads, deletion, rejected mismatched file types and ownership restrictions.

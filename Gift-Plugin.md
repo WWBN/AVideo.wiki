@@ -2,7 +2,7 @@
 
 Gift lets a user buy a [Subscription](Subscription-Plugin) plan or a [PayPerView](PayPerView-Plugin) plan for another person. The recipient receives an e-mail with a gift link and redeems it on their own account.
 
-Gift is a paid add-on, available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
+This is a separately distributed commercial add-on. See the [AVideo plugin marketplace](https://streamphp.com/marketplace/) or contact AVideo for package availability. A catalog entry does not necessarily mean the package is available for purchase.
 
 ![Gift purchase option](https://github.com/WWBN/AVideo/assets/18009293/1c2aaf58-c852-4edb-8987-c5f059ff2261)
 
@@ -17,7 +17,7 @@ Gift is a paid add-on, available from the [AVideo plugin marketplace](https://st
 
 ## Set it up
 
-1. Go to **Admin Panel → Plugins**, enable **Gift** and click **Install tables**.
+1. Go to **Admin Panel → Plugins**, enable **Gift**. If no Gift tables are installed, use **Initialize Gift tables** on its row. Version 1.1 initializes without requiring tables from unused optional plan plugins. Existing installations receive a guarded update; existing gifts are preserved.
 2. Click **Edit parameters** and review:
 
 | Option | What it does |
@@ -31,7 +31,7 @@ Gift is a paid add-on, available from the [AVideo plugin marketplace](https://st
 
 3. Check that the Scheduler cron job runs (see the [Scheduler plugin](Scheduler-Plugin) page). Without it, no gift e-mail is sent.
 
-The **Edit** button on the Gift row lists all gifts.
+Once initialized, **Edit** on the Gift row lists all gifts. Keep YPTWallet and the selected plan plugin enabled and up to date.
 
 ![Gift choices](https://github.com/WWBN/AVideo/assets/18009293/2d94f0a3-75a5-4db7-a594-ffa43135f8de)
 
@@ -39,10 +39,12 @@ The **Edit** button on the Gift row lists all gifts.
 
 1. Open the buy page (`https://your-site.com/buy`, or the top bar button). It lists the plans.
 2. Next to **Buy**, click **Buy as a Gift** on the plan you want to give.
-3. Fill in **How Many** (1 to 12; the price is multiplied), **Your email**, **Recipient's email** and an optional **Personalized gift message**.
+3. Fill in **How Many** (1 to 12 access periods), **Recipient's email** and an optional **Personalized gift message**.
 4. Check the **Total** and click **Purchase**. The total is taken from your wallet. If the balance is too low, click **Add Funds** first.
 
-The gift e-mail is sent by the Scheduler within about a minute. The **Preferred delivery date** field is currently not used.
+The buyer address comes from the signed-in account. One purchase creates **one gift code**; **How Many** multiplies both price and access duration, rather than creating separate recipient codes. For example, 2 times a 30-day Subscription plan grants two renewal periods; 2 times a 24-hour PPV plan grants 48 hours.
+
+The Scheduler attempts delivery on its next run. Delivery depends on the mail service and can take longer. Keep the code/link private: it can be claimed by the signed-in account that redeems it. The form currently offers no scheduled-delivery selector.
 
 ![Gift details and purchase](https://github.com/WWBN/AVideo/assets/18009293/3124eee3-1b2a-4193-97db-b2bafd07ea41)
 
@@ -61,8 +63,18 @@ The buyer sees their gifts and their status (**Active**, **Email Sent**, **Redee
 
 **Why did the recipient not receive the e-mail?** Check the Scheduler cron job, the site e-mail settings, the recipient address and the spam folder. Check the gift status in **My Gifts** before buying again.
 
-**Can a gift code be used twice?** No. After redemption its status is **Redeemed**. Keep the link private until it is redeemed.
+**Can a gift code be used twice?** No. Purchase retries do not charge again for the same request, and redemption is serialized with cancellation. After redemption its status is **Redeemed**. Keep the link private until it is redeemed.
 
 **Is a gift recurring?** No. A gift is a one-time purchase. It does not renew automatically for the buyer.
 
-**Why did redemption fail?** The code was already redeemed or canceled, or the plan could not be activated. When the plan cannot be activated, the gift value is not lost: it goes back to the site owner's wallet. Contact the site admin.
+**Why did redemption fail?** The code was already redeemed or canceled, or the plan could not be activated. When activation fails, redemption is rolled back: the gift remains available and the recipient is not charged. A disabled, missing or more expensive plan cannot be redeemed until the administrator resolves it. Contact the site admin.
+
+**Can I cancel an unused gift?** The buyer or an administrator can cancel an Active or Email Sent gift. Its full stored purchase value returns to the buyer's wallet. Redeemed and already canceled gifts cannot be refunded through this action.
+
+## Compatibility and checks
+
+The current review covers Gift **1.1**, Subscription **9.7** and PayPerView **11.14**, with a YPTWallet version providing atomic `processPaymentOnce()` transactions. Update these components together. With an older incompatible dependency, purchase/redemption fails instead of granting incomplete access.
+
+Gift supports Subscription plans and PPV plans that grant access through user groups. Configure plan groups and protected content before offering it. FansSubscription gifts and individual video-specific rental selections are not implemented by this form. Changes to a plan after purchase may affect redemption; keep gift plans stable or refund the unused gift.
+
+Local validation covered purchases with synthetic wallet balance, quantities, duplicate retries, both supported plan relationships, activation duration, cancellation/refund, and rollback on forced save/activation failures. Real SMTP delivery and external payment-provider funding require separate tests with the configured services.
