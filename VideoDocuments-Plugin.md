@@ -23,7 +23,7 @@ You can attach files to any video you are allowed to edit.
 
 1. Open **My videos**.
 2. On the video row, click **Upload a Document**.
-3. Choose the file and click **Save changes**.
+3. Click **Browse**, choose the file and click **Save changes**.
 4. Open the video page and check that the file is listed.
 
 To remove a file, open the same window and click the red trash button next to it.
@@ -46,4 +46,4 @@ To remove a file, open the same window and click the red trash button next to it
 
 The current review covers VideoDocuments **1.1**. Supported defaults are Word, Excel, PowerPoint, PDF, plain text, MP4 and WebM; extension and detected MIME type are validated. A custom extension alone does not add a content validator. No wallet plugin is required for ordinary attachments, and this interface does not sell individual documents.
 
-Local validation covered real multipart uploads, byte-for-byte downloads, deletion, rejected mismatched file types and ownership restrictions.
+Local validation covered real multipart uploads, byte-for-byte downloads, deletion, rejected mismatched file types and ownership restrictions. The complete file-picker, upload, download and deletion flow was also checked in Chrome on desktop and at a 390 × 844 mobile viewport. Successful uploads show confirmation and refresh the attachment list. Rejected files show the server's validation message and release the loading indicator.
