@@ -33,7 +33,7 @@ A question is shown only after it has at least one answer. Enable `showBookmark`
 ## What happens when the viewer answers
 
 - If at least one answer **in that question** is marked **Is Correct**, the buttons turn green (correct) or red (wrong), and the viewer sees a success or error message before continuing.
-- If the chosen answer has a **Video Destination**, the viewer is sent to that video. When it ends, the viewer returns to the first video at the same point.
+- If the chosen answer has a **Video Destination**, the viewer is sent to that video. When it ends, the viewer returns to the first video at the same point without being asked that answered question again. Depending on browser autoplay rules, the viewer may need to press **Play** after navigation.
 - Otherwise the question closes and the video continues.
 
 The answers given by viewers are not saved as grades or scores.
@@ -51,4 +51,4 @@ Administrators can see all questions and answers of the site with the **Edit** b
 
 The current review covers InteractiveVideo **1.9**, using AVideo's bundled Video.js and Bootstrap components. Uploaders manage their own videos; administrators can manage all videos. Saving an answer keeps its selected question, so more answers can be entered without selecting it again.
 
-Local validation covered question/answer creation, listing, deletion, ownership checks, correct/wrong feedback and playback continuation in desktop Chrome and a 390 px mobile embed. This interface does not provide examination grades or an answer-history report. Test destination videos with their actual privacy, payment and embed settings before publishing a branching course.
+Local validation covered question/answer creation, listing, deletion, ownership checks, correct/wrong feedback and playback continuation, branching to another video and automatic return in desktop Chrome and a 390 px mobile embed. This interface does not provide examination grades or an answer-history report. Test destination videos with their actual privacy, payment and embed settings before publishing a branching course.
