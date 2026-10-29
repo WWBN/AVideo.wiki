@@ -39,7 +39,7 @@ Pages become public/live only after the relevant wiki changes are committed and 
 
 The reviewed AIAgent ingestion implementation supports `.md`, `.markdown` and `.pdf`. Its document discovery uses recursive glob patterns, so technical Markdown in subdirectories is discovered when the wiki is the configured document tree. `_Sidebar`, `_Footer` and `_Header` are navigation fragments and are not indexed. Loading this content does not require putting documents into the AVideo application repository.
 
-Markdown is split along its headings, and every chunk starts with its page name and heading path, so a row of a long reference table keeps the plugin and section it belongs to. Relative wiki links are stored as absolute wiki URLs.
+Markdown is split along its headings, and every chunk starts with its page name and heading path, so a row of a long reference table keeps the plugin and section it belongs to. Long table fragments repeat their column headers. Fenced code examples do not create headings or page metadata. Relative wiki links are stored as absolute wiki URLs.
 
 Each Markdown chunk records the unique page name and its wiki URL (without the local subfolder), the first `#` title, and a category derived from the page name:
 
@@ -51,6 +51,20 @@ Each Markdown chunk records the unique page name and its wiki URL (without the l
 | Generated source inventory | `Technical-Reference-*` pages, except the index |
 
 The `Audience:`, review date, reported plugin version and code ownership lines are recorded only when the page states them; nothing is inferred for pages that do not. PDFs are recorded by file name and page number and have no wiki URL. The agent's search tool can be limited to basic guides (with the PDFs), technical pages or source inventories; it searches everything by default.
+
+Scoped retrieval fetches all vector candidates before filtering categories, so guides cannot disappear just because many source-inventory chunks rank first. Search output reports squared L2 distance (lower is closer); it does not enforce a relevance threshold or prove that an excerpt answers the question.
+
+## Index updates and prompt deployment
+
+Incremental ingestion replaces changed files, removes deleted/orphan chunks, and re-embeds legacy chunks with missing/random IDs or inconsistent counts. It loads and scans the existing index even when no file changed. IDs currently use absolute paths: moving the document directory or changing between Windows and Linux re-embeds files and replaces the old identities.
+
+New index writes atomically replace a single `index.snapshot` containing vectors, metadata and their mapping. Legacy `index.faiss`/`index.pkl` pairs remain readable and are preserved during migration. Deploy the updated readers before authorizing ingestion; older code cannot read the new format. Snapshot and manifest are separate atomic writes, in that order. A manifest-write failure is reported and reconciled on a subsequent run; multiple ingestion writers must be serialized externally. Parsing or embedding failure, including a partial rebuild, preserves the previous storage. An empty document tree is an error and does not silently erase the knowledge base.
+
+The running agent checks storage signatures and reloads changed snapshots without a restart. If a replacement is corrupt, an already loaded copy remains usable; a cold process reports an unavailable knowledge base. A Windows file-sharing violation fails replacement while retaining the previous snapshot. These serialized files must come from trusted local storage.
+
+The effective `backend/system_prompt.txt` is copied into the image at build time and read once when the agent starts. Applying a prompt change requires an image rebuild and backend recreation; restarting the old image or running ingestion alone does not copy the changed prompt. `system_prompt.example.txt` is only the fallback for a missing/unreadable effective file. Building an image does not run ingestion, but backend recreation runs its entrypoint and can call the embedding provider.
+
+The primary wiki checkout and the agent's `data/docs` clone are separate trees. Publish reviewed wiki changes, then synchronize the ingestion clone while preserving deployment-only PDFs, before authorizing reindexing. Editing this page does not perform any of those operations.
 
 Tools, JSON manifests and source code are maintenance artifacts rather than Markdown knowledge pages. Their presence does not mean the loader interprets them or follows their source links. Keep these page conventions stable (unique `Technical-` names, a `#` title, an `Audience:` line and the `Source baseline` list on plugin pages): the loader reads them.
 
