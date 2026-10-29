@@ -8,6 +8,7 @@ AVideo sends password resets, e-mail verification messages, notifications and th
 | --- | --- | --- |
 | Domain or hosting SMTP | Your provider already gives you a mailbox such as `support@your-domain.com` | Hosting plans may have low sending limits |
 | [Gmail or Google Workspace SMTP](#gmail-and-google-workspace) | You send a small number of messages | Requires a Google app password; daily sending limits; not for large mailings |
+| [Forward Email SMTP](#forward-email) | You own a domain but have no mailbox for it, and want a low-cost SMTP account | Sending requires a paid plan, DNS setup and approval of the domain for outbound mail |
 | Transactional SMTP service | Password resets and notifications are important, or volume will grow | Separate account, DNS setup, possible costs |
 | Server mail program (no SMTP) | A server administrator already runs a working mail server (for example Postfix) | Hardest to make reliable; a new server is usually not ready to send trusted mail |
 
@@ -126,6 +127,57 @@ For other responses from Google, see [Google's SMTP error codes](https://knowled
 Gmail has daily sending limits, which differ between [personal Gmail](https://support.google.com/mail/answer/22839) and [Google Workspace](https://support.google.com/a/answer/166852). A successful test does not guarantee that a large mailing will fit those limits.
 
 Keep the app password private. If it is exposed, revoke it in [Google App passwords](https://myaccount.google.com/apppasswords), generate a replacement, and save the replacement in AVideo.
+
+## Forward Email
+
+[Forward Email](https://forwardemail.net) is an open-source e-mail service that gives you an SMTP account for an address on your own domain, such as `noreply@your-domain.com`, without hosting a mailbox. You need a domain and access to its DNS.
+
+**The free plan only forwards incoming mail and cannot send.** AVideo needs outbound SMTP, which is included in all paid plans. Check the [current plans](https://forwardemail.net/en/private-business-email) before you start.
+
+### 1. Add and verify your domain
+
+1. Create an account at [forwardemail.net](https://forwardemail.net) and choose a paid plan.
+2. Open **My Account → Domains** and add your domain.
+3. Add every DNS record the setup page shows (MX, SPF, DKIM, Return-Path and DMARC) at your DNS provider. Copy the values from your own Forward Email domain page; they are specific to your domain.
+4. Wait until Forward Email reports the records as verified.
+
+Forward Email approves outbound SMTP for each domain. Many domains are approved automatically after the records verify; others are reviewed by their team, usually within 24 hours. The AVideo test fails until the domain is approved.
+
+### 2. Create an alias and generate its password
+
+1. In **My Account → Domains**, open your domain and create an alias, for example `noreply@your-domain.com`.
+2. Set the alias to forward to a mailbox you read, such as your personal Gmail address. AVideo sends the test e-mail and admin messages to this address, and visitors' replies arrive here too.
+3. Click **Generate Password** next to the alias and copy the password. Store it safely; it is the SMTP password for AVideo.
+
+### 3. Enter the settings in AVideo
+
+1. In **Regular Configuration**, set **E-mail** to the alias, for example `noreply@your-domain.com`.
+2. Open **Advanced Configuration → Email Configuration** and enter:
+
+| Field | Value |
+| --- | --- |
+| **Enable SMTP** | **On** |
+| **Enable SMTP Auth** | **On** |
+| **SMTP Host** | `smtp.forwardemail.net` |
+| **SMTP Secure** | **SSL** |
+| **SMTP Port** | `465` |
+| **SMTP Username** | The full alias, the same address entered in **E-mail** |
+| **SMTP Password** | The password generated for the alias |
+
+If your server blocks port `465`, use **TLS / 587** instead. Forward Email also accepts `2465` (SSL) and `2587` (TLS) for servers that block the standard ports.
+
+3. Click **Save**, then **Test Email**. The message goes to the alias and is forwarded to the mailbox you set in step 2. Check its inbox and spam folder.
+
+### Forward Email limits and errors
+
+New senders start with a daily sending limit that grows as the domain builds a good reputation. See [Forward Email's outbound SMTP limits](https://forwardemail.net/en/faq) before sending notifications to many users.
+
+| Error or symptom | What to do |
+| --- | --- |
+| Authentication failed | Check that **SMTP Username** is the full alias and **SMTP Password** is the generated alias password, not your Forward Email account password. If unsure, generate a new password, save it in AVideo, and test again. |
+| Sending rejected although login works | Check in **My Account → Domains** that the DNS records are verified and outbound SMTP is approved for the domain. |
+| Sender rejected | **E-mail** in Regular Configuration must be an address on the domain you set up in Forward Email. |
+| Connection timed out or refused | Your server may block outgoing SMTP ports. Try `587`, `2465` or `2587` with the matching security type, or ask your hosting provider to open the port. |
 
 ## Deliverability: messages sent but not received
 
