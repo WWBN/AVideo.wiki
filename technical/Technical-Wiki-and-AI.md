@@ -37,11 +37,22 @@ Pages become public/live only after the relevant wiki changes are committed and 
 
 ## Existing AI loader
 
-The reviewed AIAgent ingestion implementation supports `.md`, `.markdown` and `.pdf`. Its document discovery uses recursive glob patterns, so technical Markdown in subdirectories can be discovered when the wiki is the configured document tree. Loading this content does not require putting documents into the AVideo application repository.
+The reviewed AIAgent ingestion implementation supports `.md`, `.markdown` and `.pdf`. Its document discovery uses recursive glob patterns, so technical Markdown in subdirectories is discovered when the wiki is the configured document tree. `_Sidebar`, `_Footer` and `_Header` are navigation fragments and are not indexed. Loading this content does not require putting documents into the AVideo application repository.
 
-The Markdown loader currently stores the file path/name and file type in document metadata. The technical folder and unique page names therefore help identify the source, but this does not automatically create a structured audience filter. Audience statements in the page text are explicit context. Any automatic metadata-based routing would require a separate agent change and evaluation.
+Markdown is split along its headings, and every chunk starts with its page name and heading path, so a row of a long reference table keeps the plugin and section it belongs to. Relative wiki links are stored as absolute wiki URLs.
 
-Tools, JSON manifests and source code are maintenance artifacts rather than Markdown knowledge pages. Their presence does not mean the loader interprets them or follows their source links.
+Each Markdown chunk records the unique page name and its wiki URL (without the local subfolder), the first `#` title, and a category derived from the page name:
+
+| Category | Pages |
+| --- | --- |
+| Basic guide | Pages without the `Technical-` prefix |
+| Technical explanation | `Technical-*` pages, including the plugin and reference indexes |
+| Technical plugin reference | `Technical-Plugin-<Name>` pages |
+| Generated source inventory | `Technical-Reference-*` pages, except the index |
+
+The `Audience:`, review date, reported plugin version and code ownership lines are recorded only when the page states them; nothing is inferred for pages that do not. PDFs are recorded by file name and page number and have no wiki URL. The agent's search tool can be limited to basic guides (with the PDFs), technical pages or source inventories; it searches everything by default.
+
+Tools, JSON manifests and source code are maintenance artifacts rather than Markdown knowledge pages. Their presence does not mean the loader interprets them or follows their source links. Keep these page conventions stable (unique `Technical-` names, a `#` title, an `Audience:` line and the `Source baseline` list on plugin pages): the loader reads them.
 
 ## Answering different audiences
 
