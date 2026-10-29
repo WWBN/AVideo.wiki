@@ -65,6 +65,7 @@
 **Other**
 - [Translate your site](How-to-translate-AVideo-Platform-to-your-idiom-using-google-translate)
 - [Write a plugin (developers)](How-to-code-a-AVideo-Platform-plugin)
+- [Technical reference (developers and advanced administrators)](Technical-Documentation)
 
 **Old and retired guides**
 - [Ubuntu 22](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-22.x-for-AVideo-Platform-version-11.x-or-newer) · [20](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-20.x-for-AVideo-Platform-version-11.x-or-newer) · [18](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-18.x-for-AVideo-Platform-version-4.x-or-newer) · [16](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-16.x-For-AVideo-Platform-version-4.x-or-newer) · [16 (v3)](How-to-install-LAMP,--FFMPEG-and-Git-on-a-fresh-Ubuntu-16.x---For-AVideo-Platform-version-3.x-or-older)
