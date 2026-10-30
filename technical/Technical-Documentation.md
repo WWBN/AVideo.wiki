@@ -22,6 +22,7 @@ Both the basic guides and these technical references live in the **AVideo wiki r
 | Work on the browser/player interface | [Frontend](https://github.com/WWBN/AVideo/wiki/Technical-Frontend) |
 | Diagnose a failure across components | [Troubleshooting](https://github.com/WWBN/AVideo/wiki/Technical-Troubleshooting) |
 | Maintain backups and documentation | [Maintenance](https://github.com/WWBN/AVideo/wiki/Technical-Maintenance) |
+| Confirm a yptDocker restore and diagnose lock contention | [Docker restore verification](https://github.com/WWBN/AVideo/wiki/Technical-Docker-Restore-Verification) |
 | Understand wiki organization and AI ingestion | [Wiki and AI ingestion](https://github.com/WWBN/AVideo/wiki/Technical-Wiki-and-AI) |
 | Look up exact source symbols | [Source references](https://github.com/WWBN/AVideo/wiki/Technical-Reference-Index) |
 | Check revisions, coverage and untested areas | [Coverage](https://github.com/WWBN/AVideo/wiki/Technical-Source-Coverage) |

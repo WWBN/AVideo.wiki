@@ -72,6 +72,8 @@ Restoring is more than copying the `videos` folder:
 
 If the domain or folder changed, also follow [Change the Installation URL](Change-the-URL-of-your-installation).
 
+For an automated restore, ask for a dated completion record showing that the data copy and the service checks passed. A job that was scheduled, started, or skipped because another task held its lock is not a confirmed restore. Keep the previous successful record when a later attempt fails. Administrators using the yptDocker tools can consult [Docker restore verification](https://github.com/WWBN/AVideo/wiki/Technical-Docker-Restore-Verification).
+
 ## Common backup mistakes
 
 - Keeping the only backup on the same server
