@@ -17,7 +17,7 @@ The Permissions plugin lets you give a user group some administrator tasks (for 
 | **Sitemap** | Generate the sitemap |
 | **Log** | See the log file menu |
 
-Other plugins add their own permissions when they are on, for example Live, Meet, Chat2, PlayLists, AI and YPTWallet.
+Other plugins add their own permissions when they are on, for example Live, Meet, Chat2, PlayLists, AI, YPTWallet and CustomizeUser (**Can use Donation Link**).
 
 ## Give a permission to a group
 

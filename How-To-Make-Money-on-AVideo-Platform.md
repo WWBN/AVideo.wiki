@@ -77,6 +77,8 @@ See also [options for paying content producers](Options-for-Paying-Content-Produ
 
 Turn on `allowDonationLink` in [CustomizeUser](CustomizeUser-Plugin). Each creator can then enter a **Donation Link** (for example a PayPal.me page) in **My Account**. A donation button (`donationButtonLabel`, default **Donation**) appears next to their videos. The money goes directly to the creator, outside AVideo.
 
+To allow only some creators, set **Who can use the Donation Link** to **Selected user groups** and give the permission **Can use Donation Link** to their user groups (see [Permissions plugin](Permissions-Plugin)). Admins can always use it.
+
 ![Donation link on an AVideo page](https://user-images.githubusercontent.com/18009293/130230239-a7a5749e-ecd5-4ee4-8bf2-6383e70d2094.png)
 
 ### Wallet donation

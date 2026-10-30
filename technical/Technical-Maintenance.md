@@ -1,6 +1,6 @@
 # Technical maintenance and documentation updates
 
-Audience: maintainers and advanced administrators. Baseline reviewed: 2026-10-29.
+Audience: maintainers and advanced administrators. Baseline reviewed: 2026-10-30.
 
 ## Documentation ownership
 
@@ -39,6 +39,18 @@ The core entry point is `install/mysqlDump.php`. In the reviewed source it is CL
 For authorized backups, use that installation tool with its intended exclusions, preserve the AVideo videos directory and deployment configuration, and account for other sites/services as applicable. Verify the dump/archive and off-host recovery copy. A same-server copy alone does not provide independent recovery protection.
 
 This documentation task did not run the backup tool, modify production data, execute retention jobs or test a database restore.
+
+## Changing the site address
+
+`install/updateStreamerURL.php` (CLI, run as root; helpers in `install/updateStreamerURL-functions.php`, covered by `tests/Unit/UpdateStreamerURLTest.php`) prints a plan, asks for `yes` (`--dry-run`, `--yes`) and keeps copies in `~/avideo-url-change-backups/<date>/` (`files/`, `streamer-database.json`, `encoder-database.json`, mode 0700/0600). Only the host, scheme and port may change; a different path is refused.
+
+- **Replacement rule**: the old host changes only as a site address: after `//` (plain, `\/`, `\\/` (older Live parameters are escaped twice) or `%2F%2F`, optional `user:pass@`), as a whole value or a quoted JSON value, and in `/etc/letsencrypt/live/<host>[-NNNN]/` only when the new certificate exists. E-mails, folders (`/var/www/<host>/`), subdomains and longer domains are kept. In web server files the `ServerName`/`ServerAlias`/`server_name`/`RewriteCond` lines also change; URLs keep their scheme (nginx-rtmp `on_publish` needs `http://`).
+- **configuration.php**: read with the tokenizer, never executed. Every plain-text setting with the site address changes by the same rule (paths never match it; `$mysql*` are kept, `mysqlHost` on the old domain is reported); runtime expressions (the old installer's `if (false && !empty($_SERVER['SERVER_NAME']))` block) and arrays are kept and their lines reported. The new file is written next to the original with the same mode/owner, checked with `php -l`, and renamed only after the database commit.
+- **Database**: every text column of every base table (`information_schema`), skipping caches, logs, statistics, sessions, `ip2location*`, payment records (invoice/payment/checkout/wallet/transaction) and, when the Encoder shares the database, the Encoder tables. `live_restreams_logs` is not skipped: `Live_restreams_logs::getURL()` reuses its `restreamer` URL to check and stop running restreams. Serialized PHP and values that would stop being valid JSON are not changed (some old `plugins.object_data`, such as Live, are already invalid JSON and still load). Updates run in one transaction, keyed by primary key plus the old value compared as `utf8mb4_bin` (a byte comparison fails on `latin1` columns with accents); the tables are then scanned again and anything left is reported.
+- **Encoder** (`<root>/Encoder/videos/configuration.php`): credentials and `tablesPrefix` read with the tokenizer; separate mysqli connection. Only rows of this site change (`streamers.siteURL` compared without the scheme, the old line of `allowedStreamersURL`, that site's `encoder_queue` URLs); other Streamers of the same Encoder are untouched. Skipped when the Streamer change failed.
+- **Web servers / HTTPS**: Apache files in `sites-available`/`sites-enabled`/`/etc/httpd`, NGINX files under `/usr/local/nginx/conf` (`--apache-dir`/`--nginx-dir`); each group is checked (`apache2ctl configtest`, `nginx -t`), restored when the check fails, then reloaded. Then `certbot --apache --redirect --cert-name <new host> --keep-until-expiring` (or `certonly --webroot` without Apache), and a second pass changes the certificate paths. Inside Docker (`/.dockerenv`) web servers and certbot are skipped: the entrypoint builds them from `SERVER_NAME`.
+- **Afterwards**: `ObjectYPT::deleteALLCache()`, then the generated files it does not remove: `videos/permanentCache/getVideosPaths_*.tmp` (`Video::getVideosPaths()` answers from them, with the old video source URLs, while the cache is empty) and `videos/EPGCache/*.cache` (24 h). Apache graceful and `php*-fpm` reload (OPcache/APCu of the web processes), `plugin/YPTSocket/serverRestart.php force`, and the WebRTC2RTMP server is stopped (the Scheduler cron starts it, or `tools/start.php` when `autoStartServerIfIsInactive` is off) unless it forwards a live: it reads the domain only at start, and `restartIfCertificateIsOutdated()` checks the domain it already uses. The old certificate is not deleted (`certbot delete --cert-name <old host>` is suggested).
+- **Only reported**: lines with the old domain in `/etc/hosts` (servers often map their own domain to 127.0.0.1), crontabs, `/etc/systemd/system/*.service` and `/etc/nginx`; the unused Encoder watermark cache `Encoder/videos/watermarked/<old host>/`. Outside this server: a remote live server (`$streamerURL` in its `plugin/Live/standAloneFiles/*.php`), a remote Encoder, YPTStorage servers, the CDN origin, OAuth/webhook registrations. HLS keys need nothing: playlists use relative `../enc_*.key` URIs.
 
 ## Deployment verification
 
