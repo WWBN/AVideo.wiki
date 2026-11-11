@@ -57,6 +57,12 @@ This inventory distinguishes implementation files from an API specification. Inc
 | [saveImage.json.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/ADs/saveImage.json.php) | JSON entry point; inspect caller and guard | `filename`, `is_regular_user`, `type`, `url` |
 | [saveImagesMetadata.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/ADs/saveImagesMetadata.php) | PHP page/include/worker; inspect caller | `is_regular_user`, `metadata`, `type`, `url` |
 
+### Ads folder ownership
+
+Banner images live in `videos/ADs/<type>/` (site-wide) and `videos/ADs/<type>/<users_id>/` (a creator's custom ads). The editor endpoints (`saveImage.json.php`, `saveImagesMetadata.php`, `deleteImage.json.php`) take the folder from `ADs::getEditableAdsUsersId()`: an admin chooses it with `is_regular_user` (empty or `false` = site-wide), a user with **Can have custom ads** always gets their own id, whatever the request sends. `ADs::getAdsPath()` casts the owner to an integer, so it never adds a path fragment. Covered by `tests/Security/ADsEditorOwnershipTest.php` (GHSA-58h3-9722-fgpm).
+
+Image save/delete calls `saveAdsHTML()` only for the site-wide folder: that method clears the position's global ad-code parameter. Editing or deleting custom ads must leave this parameter unchanged, including when no image matches the deletion request.
+
 ## Data and migrations
 
 No CREATE TABLE names were extracted from available plugin SQL. The plugin can still use core tables, PHP-created schema or another component's data.

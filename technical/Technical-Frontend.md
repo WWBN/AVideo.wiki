@@ -35,6 +35,12 @@ Gallery, YouPHPFlix2, FirstPageChannelList and shared Layout wrappers can render
 
 ## Diagnosis
 
+### Video Source tag encoding and caches
+
+`objects/functionTags.php::getVideoTagsSource()` HTML-escapes the hostname from `videoDownloadedLink` with `ENT_QUOTES`, UTF-8 and `double_encode=false` (GHSA-2qq6-qfcq-jmr9). The videos manager inserts tag text as HTML; trusted icon tags keep their existing markup. Normal hostnames, previously encoded entities, the `Local File` label and empty links retain their behavior. JSON-body imports can populate the stored link after bootstrap request filtering, so the Source producer must escape the host independently of the import transport.
+
+Both `Video::getTags()` and `getVideoTags()` use the `getTags_v2_<type>_<language>` cache suffix; keep the versions synchronized. `Video::getInfo()` uses `getVideoInfo_v2_<language>` because its cached rows also contain tags. The personal video-info cache, playlist list/item snapshots and API catalog cache keys also carry the new format version. These versions exclude entries containing pre-fix raw Source text without waiting for expiration or deleting other caches. The requested tag lifetime is 1–5 hours, but cache refresh limits and backend behavior can cause older entries to be read without an age limit. The PHPUnit regression test is `tests/Security/VideoTagsSourceXSSTest.php`.
+
 Capture the failing request and console error, identify which file loaded the script, confirm actual library/runtime versions and trace the event to its server endpoint. Preserve input/output contracts and loading/error states. Browser console inspection should not expose credential-bearing request URLs in reports.
 
 No browser UI, player/media or theme compatibility tests were run by generating the documentation.

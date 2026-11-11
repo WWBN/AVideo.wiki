@@ -79,7 +79,7 @@ In **Edit parameters**, check **Show Advanced Options** and turn on `<position>A
 1. Go to **Admin Panel → Contents → Users** and edit the creator.
 2. Check **Can have custom ads** and save.
 
-The creator now sees a **Custom ADs** button in the left menu. It opens the same editor, with only the allowed positions.
+The creator now sees a **Custom ADs** button in the left menu. It opens the same editor, with only the allowed positions. A creator can only add, change or delete their own ads, never the site-wide ads or another creator's.
 
 ![Give a user permission for custom ads](https://user-images.githubusercontent.com/18009293/203068562-f270ce5d-1c27-4288-a164-908238c35d1e.gif)
 
