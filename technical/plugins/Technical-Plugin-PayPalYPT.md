@@ -18,7 +18,7 @@ Confirm the installed plugin version independently of the Streamer version. Conf
 
 ## Behavior and operational checks
 
-Browser return, webhook/IPN and status polling converge on checkout reconciliation. Payment state is re-read from the provider. Agreement approval alone does not establish a completed payment. Wallet credit and plan/rental fulfillment are separate outcomes.
+Modern checkout return, webhook/IPN and polling reconcile provider state; agreement approval alone grants nothing. FansSubscriptions still uses the separate legacy ipnV2.php token return: no IPN credit, positive amount in the wallet currency, atomic token-log/wallet credit through processPaymentOnce, and renewal only for a newly credited token and the signed-in buyer. A logged-out return credits without renewal; secure deferred fulfillment needs a persisted buyer/plan binding. Legacy setup_fee fallback is a configured amount, not settlement evidence. Wallet funding and entitlement are distinct outcomes.
 
 ## Dependencies
 
@@ -82,7 +82,7 @@ This inventory distinguishes implementation files from an API specification. Inc
 | [install/install.sql](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/PayPalYPT/install/install.sql) | schema/migration SQL | — |
 | [install/updateV3.0.sql](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/PayPalYPT/install/updateV3.0.sql) | schema/migration SQL | — |
 | [ipn.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/PayPalYPT/ipn.php) | PHP page/include/worker; inspect caller | `amount`, `currency_code`, `initial_payment_amount`, `initial_payment_status`, `initial_payment_txn_id`, `invoice`, `ipn_track_id`, `mc_currency`, `mc_gross`, `payment_status`, `recurring_payment_id`, `txn_id`, `txn_type`, `verify_sign` |
-| [ipnV2.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/PayPalYPT/ipnV2.php) | PHP page/include/worker; inspect caller | `amount`, `currency_code`, `json`, `mc_currency`, `mc_gross`, `payment_status`, `success`, `token`, `txn_id`, `txn_type`, `verify_sign` |
+| [ipnV2.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/PayPalYPT/ipnV2.php) | Buyer's return from PayPal after approving a FansSubscriptions agreement; credits nothing from IPN notifications (GHSA-5gg3-9jhh-xf86) | `json`, `success`, `token`, `txn_type` |
 | [payOutReceiverEmailForm.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/PayPalYPT/payOutReceiverEmailForm.php) | PHP page/include/worker; inspect caller | — |
 | [payout.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/PayPalYPT/payout.php) | PHP page/include/worker; inspect caller | `payout_batch` |
 | [resend.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/PayPalYPT/resend.php) | PHP page/include/worker; inspect caller | `event_id` |

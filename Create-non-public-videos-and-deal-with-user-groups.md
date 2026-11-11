@@ -5,10 +5,12 @@
 User groups decide who can watch a video:
 
 - A video with **no** user group is public.
-- A video linked to one or more user groups can be watched only by signed-in users who belong to **at least one** of those groups. Administrators can always watch.
+- Ordinary visibility groups match **at least one** of the selected groups. Payment plugins and free viewing with ads can also grant access; these selections are not an independent mandatory prerequisite. Administrators can always watch.
 - Groups linked to the video's **category** count too (see below).
 
 Create groups in **Users Groups** in the left menu (or **Admin Panel → Contents → Users Groups**) → **New User Groups**.
+
+For a category that must always require a particular membership, even when PPV or free playback with ads is enabled, use [mandatory playback access rules](Playback-Access-Rules). Configure the category once; its videos and subcategories inherit the rule. Only an administrator can create an explicit exception.
 
 ## Adding a Video to a User Group
 

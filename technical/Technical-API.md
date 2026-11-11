@@ -24,6 +24,20 @@ Metadata fields and actual playable source URLs have different access implicatio
 
 Responses joining user data must follow the current API field-filtering behavior. A computed display name and a raw database user row are different data contracts.
 
+## Subscribed tag playlists
+
+Reviewed on 2026-11-09 against the local, uncommitted GHSA-3w98-8958-84rh changes. `API::get_api_tags()` returns all tag records, with a playlist envelope only for subscribed tags. An unsubscribed tag retains `videos: []`. A subscribed tag with no remaining videos retains an envelope whose nested `videos` array is empty; selected video ID, indexes, duration and progress are zero, and title/path are empty. Its photo remains the placeholder.
+
+The API requests up to 100 tag rows with `Video::SORT_TYPE_VIEWABLENOTUNLISTED`, restores `id` from `videos_id` because the shared `SELECT v.*, thv.*` overwrites it, and applies `Video::userGroupAndVideoGroupMatch()` when the caller is not an administrator and `isToHidePrivateVideos()` is enabled. The latter follows the active layout's listing setting. The existing `Video::getViewableStatus(false)` rules still apply, including searchable-unlisted status during a search. Filtering occurs after the 100-row query; the API does not promise to fill the result with later visible rows.
+
+Each video row passes through `cleanUpRowFromDatabase()` before playlist enrichment. `video_password` is a presence flag (`''` or `'1'`), never the stored plaintext/hash. The `ApiObject` constructor's top-level cleanup does not recursively protect these nested rows. Metadata added by the playlist converter is generated through the existing Video/Category helpers.
+
+`response[].videos` contains the converter's `videos`, `index`, `nextIndex`, selected `videos_id`, `path`, title and duration/progress fields. The optional `audioOnly` conversion and metadata lookups use actual video IDs. `response[].photo` comes from `response[].videos.videos[0].images.poster`, independently of the selected index. Empty lists use the placeholder. An out-of-range index falls back to zero; removing an unavailable selected video keeps indexes aligned with the remaining array and selection terminates when no playable files remain.
+
+The shared tag query and the website tag/playlist callers retain their existing contracts; do not infer that every website tag-related route applies the same listing and playback rules. The local PayPerView implementation called by the group matcher reads plans and rentals; it does not record a view or charge a payment in this path. Its per-row cost can matter for many subscribed tags and depends on the independently deployed plugin version and database caches.
+
+`tests/Security/ApiTagsVideoListingTest.php` executes the production API method, cleanup, tag query builder, status helper, duration helpers and playlist converter with in-memory database/media dependencies. It covers password redaction, IDs, status/group filtering, empty results, unavailable files, indexes, audio arguments and posters. It does not execute FFmpeg, verify storage/CDN delivery or exercise a native mobile client.
+
 ## Cookies and cross-origin requests
 
 Router preflight handling, actual-response CORS behavior, browser cookies, bearer tokens and request credentials are distinct mechanisms. Inspect the relevant layer when a client works in one environment and fails in another.

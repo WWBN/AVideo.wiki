@@ -13,7 +13,7 @@ Adds a **Twitter / X** button to the AVideo sign-in page. Free and included in A
    - **Consumer API Key Secret** = the app's API Key Secret
 4. Save, then test the button in a private browser window.
 
-If X does not return an e-mail address, the person's X display name becomes the AVideo username.
+If X does not return an e-mail address, the account is tied to the person's X account, with a username like `Twitter_123456789`; see [Social and external login plugins](Social-Login-Plugins).
 
 Only if you use the AVideo mobile app, also add `https://your-domain.com/plugin/MobileManager/oauth2.php?type=Twitter`.
 

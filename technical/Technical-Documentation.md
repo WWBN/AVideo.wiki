@@ -17,7 +17,10 @@ Both the basic guides and these technical references live in the **AVideo wiki r
 | Investigate ingest, HLS, restream or recording | [Live streaming](https://github.com/WWBN/AVideo/wiki/Technical-Live-Streaming) |
 | Investigate file locations, remote objects or playback | [Storage and delivery](https://github.com/WWBN/AVideo/wiki/Technical-Storage) |
 | Build an integration or investigate an API request | [API contracts](https://github.com/WWBN/AVideo/wiki/Technical-API) |
+| Configure Marketplace OAuth or diagnose a lost login session | [Marketplace login](https://github.com/WWBN/AVideo/wiki/Technical-Marketplace-Login) |
+| Trace social sign-in and provider account bindings | [Social login](https://github.com/WWBN/AVideo/wiki/Technical-Social-Login) |
 | Investigate payment credit or purchased access | [Payments](https://github.com/WWBN/AVideo/wiki/Technical-Payments) |
+| Configure mandatory playback groups and category inheritance | [Playback access](https://github.com/WWBN/AVideo/wiki/Technical-Playback-Access) |
 | Investigate cron, queues and watchdogs | [Background jobs](https://github.com/WWBN/AVideo/wiki/Technical-Background-Jobs) |
 | Work on the browser/player interface | [Frontend](https://github.com/WWBN/AVideo/wiki/Technical-Frontend) |
 | Diagnose a failure across components | [Troubleshooting](https://github.com/WWBN/AVideo/wiki/Technical-Troubleshooting) |

@@ -95,6 +95,8 @@ Screenshots can become outdated; use the values and mode shown in the current Pa
 
 ## Common questions
 
+**FansSubscriptions uses a separate PayPal return.** Keep the buyer signed in to AVideo while approving the creator's plan. The legacy `ipnV2.php` return credits a new token once and renews only for the signed-in buyer; it never credits IPN notifications. A return after the AVideo session expires can fund the wallet without activating the fan subscription. Check the wallet and subscription before trying again; do not pay twice. The modern checkout's automatic recovery through notifications does not apply to this legacy flow.
+
 **The buyer paid, but has no access yet.** Open **Check configuration** and look at the webhook. In the PayPal dashboard, check that the webhook delivery shows **200**. Do not ask the buyer to pay again: the purchase completes when PayPal confirms it.
 
 **Can Sandbox and Live be mixed?** No. The Client ID, Secret, buyer account, webhook and `disableSandbox` must all be from the same mode.

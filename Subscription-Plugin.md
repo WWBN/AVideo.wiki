@@ -1,6 +1,6 @@
 # What is it
 
-The Subscription plugin sells plans that put a user into one or more **user groups** for a period of time (for example 30 days). Videos that belong to those user groups can then be watched only by members of the groups.
+The Subscription plugin sells plans that put a user into one or more **user groups** for a period of time (for example 30 days). These memberships grant the corresponding video access. Sites can also offer PPV or viewing with ads; use [mandatory playback access rules](Playback-Access-Rules) when a category must require a particular group regardless of those other options. A viewer without that group sees the plans linked to it on an **Unlock this content** page.
 
 Example: create a user group called "Premium", put your premium videos in that group, and create a plan "Premium monthly" linked to the group. When a user pays, they join "Premium" until the plan expires. You never add or remove users by hand.
 

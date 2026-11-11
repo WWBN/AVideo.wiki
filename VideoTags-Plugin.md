@@ -31,6 +31,8 @@ The tags appear on the video page. Clicking a tag opens its page (`/tag/` follow
 
 On a tag, signed-in users can click **Subscribe**. Their subscribed tags then appear as rows on the [Gallery](Gallery-Plugin) home page (Gallery option `SubscribedTags`). If the paid [Notifications plugin](Notifications-Plugin) is enabled, subscribers are also notified of new videos with that tag.
 
+In a connected app, a subscribed tag can have an empty video list when none of its videos can be listed. The subscription stays active. The tag uses a placeholder image until a video is available in its list.
+
 ![Tag subscription/discovery example](https://user-images.githubusercontent.com/18009293/220410657-5e2ed78d-e8c7-4209-9ce0-939b2094408d.png)
 
 ## Options

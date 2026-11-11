@@ -47,6 +47,8 @@ A visitor who opens a Fans Only video without a subscription is sent to the crea
 
 **Why is a Fans Only video still unavailable after payment?** Check the fan's wallet **History** for the payment, the subscription in the **Subscriptions** tab, its expiration, and that the plan belongs to the creator of that video.
 
+Keep the buyer signed in to AVideo while approving a PayPal fan plan. A session that expires during checkout can leave a funded wallet without an active fan subscription; do not pay again before checking both records. Older FansSubscriptions code can also fail on the first subscription to a creator because it reuses an empty follower lookup, and its failure message may claim a refund that went back to the creator instead. Review both users' wallet histories when investigating that message. The local correction must be deployed from the separately versioned FansSubscriptions repository as well as the PayPalYPT fix in AVideo.
+
 **Who receives the actual gateway payment?** The admin's gateway account. The creator's share is kept in the creator's AVideo wallet until withdrawal.
 
 **Can every creator make plans?** Every user who can upload videos sees the **Plans** sub-tab in **My Account → Fans Plans**.

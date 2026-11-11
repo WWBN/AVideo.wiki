@@ -46,8 +46,9 @@ Only if you use the AVideo mobile app, also register `https://your-domain.com/pl
 
 ## What happens when someone signs in
 
-- The e-mail address sent by the provider becomes the AVideo username. If the provider sends no e-mail, the person's display name is used.
-- If an AVideo account with that username already exists, the person is signed in to it. If not, a new account is created with its e-mail marked as verified, and it is added to the CustomizeUser default user group (`userDefaultUserGroup`).
+- The e-mail address sent by the provider becomes the AVideo username. If an AVideo account with that username already exists, it is selected for sign-in. Otherwise a new account is created and added to the CustomizeUser default user group (`userDefaultUserGroup`). Web sign-in marks the account as verified; mobile sign-in does not automatically mark a new account as verified, so the site's verification restrictions may still block it.
+- If the provider sends no e-mail (common with X, and with Facebook when the person does not share it), the account is tied to that person's provider account, not to their name. The username is the provider name and their provider ID, for example `Twitter_123456789`; very long IDs use a shortened account name. Their display name is still shown as their name. Once linked, the person keeps the same account even after changing their name or photo.
+- Older accounts created without an e-mail used the display name as username. The person gets that account back the first time they sign in again only if the account has no e-mail, is not an administrator and still has the same non-default profile photo address as the provider. Once reattached, that account remains linked when their name changes. Otherwise they get a new account, and an administrator can give the old one a password or e-mail so they can sign in to it.
 - New accounts get the same rights as any other new user (see [User permissions](Users-Permissions)). They never become administrators.
 - Someone who already has an account under a different username can end up with a second account.
 - Accounts created this way skip the sign-up form, so they do not see [SignUpAgreement](SignUpAgreement-Plugin) checkboxes.

@@ -16,6 +16,12 @@ Audience: developers, advanced administrators and AI-assisted diagnosis. [Plugin
 
 Confirm the installed plugin version independently of the Streamer version. Configuration defaults below are not a dump of this installation's saved settings.
 
+## Behavior and operational checks
+
+The first renewal creates a Subscribe row. Its earlier empty lookup is cached within the request: after save, getOrCreateSubscribes reads the saved ID with Subscribe::getSubscribe instead of repeating that lookup. If entitlement saving fails, refund from the creator to subscriber_users_id. These fixes belong to the independent plugin repository; core PayPalYPT updates alone do not ship them.
+
+Local Chrome/PayPal Sandbox testing on 2026-11-09 reproduced the prior failure: USD 1 was credited and transferred, then `fsubscriptions.subscribes_id=0` failed its foreign key; the old refund transferred from the creator to itself. PayPal transaction lookup confirmed `Completed`. After the correction, a first renewal succeeded against the real local database. The original test buyer's wallet was manually refunded and renewed through the existing helper, without another PayPal charge; the sandbox agreement was suspended. A fresh automatic browser return after the correction was not verified. See `tests/FansSubscriptionsRenewalTest.php` in the plugin repository for first renewal, inactive follower and refund coverage. The source baseline below is a released revision; these local changes are uncommitted.
+
 ## Dependencies
 
 No literal dependency declaration was extracted. This does not prove the plugin is standalone.

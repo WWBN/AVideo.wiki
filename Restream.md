@@ -48,6 +48,8 @@ Treat stream keys as passwords.
 - The **Active Lives** button on the Restream tab shows the running restreams.
 - Admins see all restreams and their logs in **Admin Panel → Plugins**, **Live** row, **Edit Live Servers**, tabs **Live Restreams** and **Live Restreams Logs**.
 
+For ordinary users, the Active Lives start/stop, status and log actions require both their own destination and a live belonging to them or to an affiliate whose live history names their account as the company. Owning a destination does not grant control of another user's live. Administrator controls and automatic restream recovery have separate access rules.
+
 ## Run the restreamer on another server (advanced)
 
 By default, AVideo calls `plugin/Live/standAloneFiles/restreamer.json.php` on its own server (option **Restreamer URL**, under **Show Advanced Options**). To move the FFmpeg work to another server:

@@ -30,12 +30,14 @@
 - [Privacy options](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup)
 - [Only for logged-in users](Making-Content-Available-Only-for-Logged-Users-in-AVideo)
 - [Resolutions by user group](Resolutions-by-User-Group)
+- [Mandatory playback access rules](Playback-Access-Rules)
 - [Storage options](Storage-Options)
 - [Move and protect video files](Moving-videos-directory-and-securing-files-from-direct-access-to-the-video-source-file)
 - [Video does not play](What-to-do-if-your-video-does-not-play)
 
 **Users**
 - [Social login](Social-Login-Plugins)
+- [Marketplace sign-in](Marketplace-Login)
 - [Permissions](Users-Permissions)
 - [Affiliates and companies](User-Affiliates-and-Companies)
 - [Reset a password](Reset-a-Password)

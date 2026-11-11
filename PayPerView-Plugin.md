@@ -4,6 +4,8 @@ The **Pay-Per-View** (PPV) plugin lets you sell access to a video for a limited 
 
 PayPerView is a paid add-on, available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/). For lives, see [PayPerView Live](PayPerView-Live-Plugin).
 
+To keep a category exclusive to particular members while still offering rentals elsewhere, configure [mandatory playback access rules](Playback-Access-Rules). A rental or free playback with ads cannot bypass that prerequisite. With the coordinated PayPerView update, users missing the required group are refused before a normal video rental debit; instead of an error they see an **Unlock this content** page that lists the PPV and subscription plans giving that group. Membership and ad-free benefits remain separate decisions.
+
 ---
 
 ### 🎯 What Can You Do with PPV?
@@ -95,9 +97,15 @@ See also [options for paying content producers](Options-for-Paying-Content-Produ
 
    ![PPV Plan](https://user-images.githubusercontent.com/18009293/88927193-72e2c380-d24d-11ea-91c6-b6783d5aced4.png)
 
-3. Open the **PPV Videos** tab, check the plan(s) for each video that must be paid, and click **Save**.
+3. Open the **PPV Videos** tab and click the plan you want to fill. Then:
+   * Turn the switch on beside each video that must be paid with this plan. Each switch is saved right away; there is no Save button.
+   * Use the search box (title or video ID), the category list and **All / In plan / Not in plan** to find videos. **Clear filters** returns to the full list.
+   * To change many videos at once, tick their boxes to show **Add selected** and **Remove selected**. **Select this page** selects only the visible page; **Clear** unticks them.
+   * Open **Bulk actions → Add all matching** or **Remove all matching** to change every video matching the current search and category, on all pages. Review the count and plan in the confirmation before continuing.
+   * The selected plan shows whether a change is saving, saved automatically, or failed. Controls pause while a save is pending. If the list fails to load, click **Retry**; bulk actions stay unavailable until it loads.
+   * Plans that give access to user groups appear greyed out: their videos come from the groups, not from this list.
 
-   ![PPV Videos](https://user-images.githubusercontent.com/18009293/88927282-93ab1900-d24d-11ea-8a38-be4b2eadf698.png)
+   Removing a video from a plan stops selling it with that plan; rentals already bought stay in the purchase history. You can also open a single video in **My Videos** and click **PPV Plans** to switch its plans on or off.
 
 The **PPV Users** tab lists the users. Click the button on a user's row to see and edit their PPV plans.
 
@@ -134,6 +142,10 @@ Good to know:
 ---
 
 ## 🧪 How to Test
+
+When an administrator changes the end date of a customer's plan, saving it must also update the access used for the plan's video groups. Test both shortening and extending an existing purchase. For purchases affected before the expiration fix, the administrator can run the batch repair described in the [technical payments guide](Technical-Payments). It checks all plan purchases and synchronizes the internal access timestamp with each recorded end date and timezone, with a preview and backup. There is no need to edit each student's account individually. Updating the plugin alone does not run this maintenance command automatically.
+
+The plan history and its Active/Expired totals use the saved access timestamp. The timezone shown beside each plan's expiration belongs to that purchase. A different server or viewer timezone must not make a plan appear expired before its actual end time. Updating the expiration also updates its internal timestamp and the timezone used to interpret the edited date.
 
 - Create a plan with a low price and attach it to a video.
 - With a normal user account, add funds to the wallet and buy the video.

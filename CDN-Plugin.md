@@ -12,8 +12,8 @@ A CDN does not store your videos and does not replace your server: AVideo, the d
 
 1. Your site must use a public domain name. The CDN does not work when the site address is a private IP (for example `192.168.x.x`).
 2. Open **Plugins** (left menu), find **CDN** and enable it.
-3. On the **CDN** row, click the **CDN** button. The AVideo CDN panel opens. Sign in or create your marketplace account and create the CDN for this site.
-4. The panel sends the key and the CDN addresses to your site automatically.
+3. On the **CDN** row, click the **CDN** button. The AVideo CDN panel opens. Sign in or create your marketplace account.
+4. Open **My Sites**, type your site address (for example `mysite.com`) and click **Connect site**. The panel checks your site, creates the CDN and sends the key and the CDN addresses to your site automatically. If a step fails, it shows which one and what to check.
 5. Add credit ([Add credit for CDN services](Add-Credits-for-CDN-Services)).
 6. Click **Clear Cache Directory** in the left menu.
 7. Test a video page, an HLS video in every quality and a live stream if you use one. In the browser's developer tools (F12 → **Network**), images and video files should now come from the CDN address.
@@ -49,5 +49,9 @@ Prices can change; see the [current CDN price page](https://streamphp.com/market
 | --- | --- |
 | Files still come from your server | Click **Clear Cache Directory**; make sure **Enable CDN** is checked; the site must not be on a private IP. Some requests (first views, private content) still reach your server. |
 | Videos or images stop loading after enabling | Check the account balance and the CDN panel. Uncheck **Enable CDN** to go back to your server while you investigate. |
+| **Connect site** says "Your site answered with a web page" | Update AVideo. Versions from late August to early November 2026 blocked the CDN panel's connection to the site. Also check that the CDN plugin is enabled and that no firewall challenge (for example Cloudflare) is in front of `/plugin/CDN/status.json.php`. |
+| **Connect site** says "The CDN plugin is disabled on your site" | Enable the CDN plugin in **Plugins**, click **Clear Cache Directory** and try again. |
+
+To stop using the CDN for a site, click **Remove** next to it in **My Sites**. The panel points your site back to your own server before it deletes the CDN.
 
 Never share the key, storage passwords or the CDN panel in screenshots or public support tickets. Setup help is available through [professional support](mailto:developer@streamphp.com).

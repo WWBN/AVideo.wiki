@@ -155,6 +155,16 @@ When a **new user creates an account**:
 
 ---
 
+# Message to Your Subscribers
+
+Users who can upload open **My Subscribers** in the user menu, write a message and click **Notify Subscribers**. It goes to their channel subscribers (an admin's message goes to every subscriber of the site).
+
+- Bold, italic, colors, alignment, links, lists, tables and images (by web address) are kept.
+- E-mail programs cannot play videos, so a video added with the media button is sent as a link.
+- Anything else (scripts, forms, embedded pages) is removed.
+
+---
+
 # Web Push Notifications (OneSignal)
 
 Push notifications to browsers and the mobile app, sent to **everyone subscribed to your OneSignal app**. Setup steps: [Notifications plugin → OneSignal](Notifications-Plugin#onesignal).

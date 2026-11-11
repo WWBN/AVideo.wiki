@@ -29,6 +29,20 @@ Restream sources can remain reloadable after ingest stops. Distinguish a normal 
 
 Each destination needs its own assessment. A local FFmpeg process proves that sending was attempted, not that a remote platform accepted/playable/archived the broadcast. Playlist-scheduled relays are separate from individual restream destinations and must retain their own process identity.
 
+## Interactive restream action authorization
+
+Reviewed on 2026-11-09 against the local, uncommitted GHSA-233c-vfmw-6rw9 changes in the Streamer-owned Live plugin. Confirm deployed source independently; no restreamer deployment or live broadcast was exercised by this review.
+
+`LiveTransmitionHistory::isFromUserOrCompany(historyId, userId)` loads the history row through the inherited `ObjectYPT` constructor/load path. It compares the numeric `users_id` and `users_id_company` with a nonzero caller ID; NULL/zero company IDs and nonexistent histories do not authorize an ordinary caller. This matches the owner/company predicate in `getAllFromUser()` used by the Active Lives list. Finished histories remain usable for authorized log requests; this helper is not an active-live filter or a check of the user's current affiliation records.
+
+For non-admins, `getAction.json.php`, `getRestream.json.php` and `getLogContent.json.php` require ownership of both the destination and the history's owner/company scope. When a log ID is supplied, the destination and history are resolved from that log before authorization. `getAction.json.php` builds its signed action URL only after those checks, so denied requests do not mint or log a token before the refusal. Admin behavior is unchanged. The standalone log viewer is a page wrapper; fetching its content still goes through the protected endpoint.
+
+Do not move this interactive authorization into the shared signer or `verifyTokenForAction.json.php`: automatic restream and watchdog recovery can intentionally use a destination belonging to a different account from the live owner. `Live::getRestreamObject()` documents that contract. `restreamInBackground.php` is CLI-only, and the watchdog resolves its histories/destinations from stored active usage. `resendRestreamer.json.php` retains its existing, narrower direct-owner check for non-admins.
+
+Signed tokens remain capabilities accepted by `verifyTokenForAction.json.php`; its existing default validity is 3,600 seconds. The new issuer checks do not revoke previously issued tokens. Keep logs and tokens private.
+
+`tests/Security/LiveRestreamHistoryOwnershipTest.php` exercises the production ownership helper and the three endpoints' authorization/control flow with isolated configuration, identity/data, signing, logging, network, headers and exits. It checks ordinary owners, company accounts, administrators, foreign destinations/histories and log-ID resolution. No installation configuration is loaded and the fixture makes no network calls or file writes. Full validation still needs a real live server: owner/company panel polling and start/stop/log operations, administrative cross-account destinations, automatic publish restream, watchdog recovery and the standalone token callback.
+
 ## WebRTC
 
 [WebRTC](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-WebRTC) controls a separate WebRTC2RTMP service. Check its listener, served certificate and child conversion processes. Certificate files renewed on disk can differ from what a long-running process serves. Thread listings are not a reliable count of independent service instances.
