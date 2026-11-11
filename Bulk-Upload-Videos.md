@@ -46,13 +46,14 @@ The jobs then appear in the **Sharing Queue** tab. The file name becomes the vid
 This imports MP4 files that are already on your **site's** server, without encoding (like a [direct upload](About-Video-Upload#direct-mp4-or-webm-upload)).
 
 1. Turn it on: **Admin Panel → Plugins**, **CustomizeAdvanced**, **Edit parameters**, tick **Show Advanced Options**, untick `doNotShowImportMP4Button`, save.
-2. Copy the MP4 files into a folder **inside** your site's `videos` folder, for example `/var/www/html/AVideo/videos/import/`. Other folders are refused. Make sure `www-data` can read (and, to delete them after import, write) the files.
+2. Copy the MP4 files into a folder **inside** your site's `videos` folder, for example `/var/www/html/AVideo/videos/import/`. Other folders are refused, and so are the folders of existing videos, unless you can edit that video (its owner, an admin or a Videos Admin). Make sure `www-data` can read (and, to delete them after import, write) the files.
 3. Click the camera icon → **Direct Import Local Videos**, type the folder path and click **List Files**.
 4. Select the files and click **Direct Import all**.
 
 Notes:
 
 - Only `.mp4` files are listed.
+- Importing an existing video's MP4 directly from the `videos/` folder also requires permission to edit that video. Use a separate staging folder such as `videos/import/` for new files.
 - **Delete files after submit** is ticked by default: the files are removed from the folder after import. Untick it to keep them.
 - If a `.txt`, `.html` or `.htm` file has the same name as a video, its content becomes the description, and its first characters (100 by default) become the title.
 
@@ -63,4 +64,4 @@ Notes:
 | No **Bulk Encode** tab | Encoder administrators always see it. For other users it can be turned off in the Encoder's configuration (`$global['disableBulkEncode']`). |
 | **List Files** shows nothing | Wrong path, the folder is on another server, or `www-data` cannot read it (see Step 1). Only video and audio types accepted by the Encoder are listed. |
 | No **Direct Import Local Videos** item | `doNotShowImportMP4Button` is still on, or your account cannot upload. |
-| **Direct Import Local Videos** lists nothing | The folder is not inside your site's `videos` folder, it has no `.mp4` files, or `www-data` cannot read it. |
+| **Direct Import Local Videos** lists nothing or reports access denied | The folder is outside your site's `videos` folder, belongs to a video you cannot edit, has no `.mp4` files, or `www-data` cannot read it. |
