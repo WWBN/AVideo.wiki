@@ -2,6 +2,8 @@ The YPTWallet plugin gives every user an account balance on your site. Users add
 
 The real money is paid into **your** payment account (PayPal, Stripe...). The wallet is the balance AVideo keeps for each user.
 
+For a buyer walkthrough, see the [rental checkout](Video-Access-and-Payment-Guide#what-the-buyer-does) and [subscription checkout](Video-Access-and-Payment-Guide#what-a-non-member-sees), including real Stripe test confirmations. A gateway approval, wallet credit and content activation are separate stages. Use **Check payment status** when offered and inspect **History** before paying again; a credited balance alone is not a rental receipt.
+
 ## How the money moves
 
 | Action | Wallet movement |

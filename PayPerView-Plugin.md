@@ -2,6 +2,8 @@
 
 The **Pay-Per-View** (PPV) plugin lets you sell access to a video for a limited time, for example 48 hours. Buyers pay with the balance of their [wallet](YPTWallet-Usage).
 
+Follow the [visual rental example](Video-Access-and-Payment-Guide#4-rent-one-lesson-without-creating-user-groups) for the editor, automatic video inclusion, buyer checkout and a completed Stripe test payment. For the difference between a rental and membership, start with the [access comparison](Video-Access-and-Payment-Guide).
+
 PayPerView is a paid add-on, available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/). For lives, see [PayPerView Live](PayPerView-Live-Plugin).
 
 To keep a category exclusive to particular members while still offering rentals elsewhere, configure [mandatory playback access rules](Playback-Access-Rules). A rental or free playback with ads cannot bypass that prerequisite. With the coordinated PayPerView update, users missing the required group are refused before a normal video rental debit; instead of an error they see an **Unlock this content** page that lists the PPV and subscription plans giving that group. Membership and ad-free benefits remain separate decisions.
@@ -93,9 +95,9 @@ See also [options for paying content producers](Options-for-Paying-Content-Produ
    * **How many hours** the access lasts
    * **Status**
    * **Admin Split** / **Publisher Split** (admins only)
-   * Optional, tab **User Groups** (admins only): user groups the buyer is added to when paying, to sell access to all videos of those groups
+   * Optional, tab **User Groups** (admins only): sell a group pass. Leave this empty for a direct-video rental. A group plan and a single-video purchase from that plan can have different scopes; see [group passes](Video-Access-and-Payment-Guide#6-sell-a-group-pass-with-a-one-time-payment).
 
-   ![PPV Plan](https://user-images.githubusercontent.com/18009293/88927193-72e2c380-d24d-11ea-91c6-b6783d5aced4.png)
+   ![PayPerView editor with PPV Plans selected and the Academy 48-hour plan loaded](images/access-guides/ppv-editor-overview.png)
 
 3. Open the **PPV Videos** tab and click the plan you want to fill. Then:
    * Turn the switch on beside each video that must be paid with this plan. Each switch is saved right away; there is no Save button.
@@ -106,6 +108,20 @@ See also [options for paying content producers](Options-for-Paying-Content-Produ
    * Plans that give access to user groups appear greyed out: their videos come from the groups, not from this list.
 
    Removing a video from a plan stops selling it with that plan; rentals already bought stay in the purchase history. You can also open a single video in **My Videos** and click **PPV Plans** to switch its plans on or off.
+
+![Actual video switch saving inclusion in the selected rental plan](images/access-guides/attach-rental-video.webp)
+
+[MP4 with playback controls](images/access-guides/attach-rental-video.mp4) · [Still image](images/access-guides/ppv-video-in-plan.png). The recording changes only the demonstration lesson and finishes with it included; switches save immediately.
+
+### Buy and recognize success
+
+The viewer signs in, opens the video, checks the title, price and duration, and chooses a payment method. A **48-hour** plan is a rental period, not automatic renewal. To prevent free-with-ads access to a paid-only title, save **Only Paid Users Can see** in the video's **Privacy** tab.
+
+![Rental checkout with the Academy lesson, $4.99 price, 48-hour duration and gateway buttons](images/access-guides/rental-checkout.png)
+
+[Watch the completed Stripe test rental (MP4)](images/access-guides/stripe-rental-checkout.mp4) · [Payment confirmed, still image](images/access-guides/rental-payment-confirmed.png)
+
+Wait for **Payment confirmed** and **Watch Now**. If payment is approved but the rental is pending, use **Check payment status** rather than submitting another payment. Check **Wallet → History** and the purchase record. A credited wallet does not by itself prove that the rental finished; complete the purchase with that balance if prompted.
 
 The **PPV Users** tab lists the users. Click the button on a user's row to see and edit their PPV plans.
 
@@ -156,11 +172,11 @@ The plan history and its Active/Expired totals use the saved access timestamp. T
 
 **Why is the buy button missing?** Check that the plan is active and attached to the video in **PPV Videos**, that `hideActionButton` is off, and whether the user already has access.
 
-**Why did the purchase fail?** The buyer's wallet balance must be at least the plan price. The buyer adds funds first, then buys.
+**Why did the purchase fail?** Check the payment status, wallet credit and rental activation separately. Wallet purchases need sufficient balance; supported integrated checkouts can fund and activate the rental in one flow. Do not charge again if the existing payment was approved.
 
 **Why was payment recorded but playback denied?** Check the purchase and its expiration in **PPV Users**, the account used, and the video's privacy and user groups.
 
-**Does PPV override a private/user-group restriction?** Do not assume so. Test the complete combination with a normal buyer account.
+**Does PPV require the selected groups too?** Ordinary visibility groups and plugin access are alternative ways to grant access. A [mandatory playback group rule](Playback-Access-Rules) is checked first and cannot be replaced by a normal rental. Test the complete combination with a normal buyer account.
 
 **I do not see the Decision reports button.** Update the PayPerView plugin to the latest version, then reload the Plugins page.
 

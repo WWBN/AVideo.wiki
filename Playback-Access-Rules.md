@@ -4,6 +4,16 @@ Use a mandatory rule when a category must require a particular membership even i
 
 This is an additional requirement. Passing it does not make a paid video free, remove a password, or remove advertisements. Administrators keep their existing access.
 
+## See the rule in action
+
+Follow the [Academy Members OR Academy Partners example](Video-Access-and-Payment-Guide#3-always-require-one-of-the-selected-groups) for selecting groups, free partner access, subscription offers and the saved-rule test.
+
+![Playback access rules with the lesson name, saved rule and selector visible](images/access-guides/mandatory-rule-overview.png)
+
+![Saved-rule test showing a partner passing and a viewer without membership blocked](images/access-guides/test-group-access.webp)
+
+[MP4 with playback controls](images/access-guides/test-group-access.mp4) · [Blocked visitor, still image](images/access-guides/mandatory-visitor-blocked.png). This tests only the saved membership prerequisite; it does not check every payment/password/playback condition. The viewer in this recording had not subscribed yet.
+
 ## Before you start
 
 Update the Streamer and run its database update to **30.3**. If you use **VideoHLS**, update it to **25.10 or newer**; if you use **PayPerView**, update it to **11.16 or newer**. Sites using the custom FlixHouse app also need its matching API update. These plugins have separate releases; updating only the Streamer does not update them.

@@ -5,7 +5,7 @@ There are two ways. Use the second one when the videos must really be protected.
 | Way | Result |
 | --- | --- |
 | **A. Hide the site from visitors** (`userMustBeLoggedIn`) | Visitors who are not signed in see a sign-in form instead of the home page, channel, trending and video pages. Quick, but not real protection (see below). |
-| **B. User groups** (steps 1–4) | Each video can be watched only by signed-in members of its groups. |
+| **B. User groups** (steps 1–4) | Require signed-in membership; add a mandatory playback rule when payment/ads alternatives must not bypass it. |
 
 Summary of way B:
 
@@ -28,12 +28,12 @@ To protect the videos themselves, use user groups.
 
 ## Step 1: Understanding User Groups
 
-User groups decide who can watch videos and live streams. A video linked to a group can be watched only by signed-in members of that group (and administrators).
+User groups decide who can watch videos and live streams. Ordinary groups match at least one video/category group, while plugins can also grant access. To always require registered membership, use a [mandatory playback rule](Playback-Access-Rules) for **Registered Viewers**. Administrators keep their existing access. See the [visual group walkthrough](Video-Access-and-Payment-Guide#2-give-selected-groups-access-without-charging).
 
 ### Creating and Adding Content to User Groups
 
 1. **Create a group**, for example **Registered Viewers**: **Users Groups** in the left menu → **New User Groups**. Details: [Private videos with user groups](Create-non-public-videos-and-deal-with-user-groups).
-2. **Link videos**: edit the video, turn off **Public Media** and turn on the group under **Groups that can see this video**.
+2. **Link videos**: edit the video, turn off **Public Media** and turn on the group under **Groups that can see this video**. To enforce this prerequisite even with payment/ads alternatives, also configure **Playback access rules → Require membership in selected user groups → Registered Viewers → Save** on the video or category.
 3. **Link live streams**: on the live stream settings, use **Groups That Can See This Stream** ("Uncheck all to make it public").
 
 ![Linking content to a user group](https://github.com/WWBN/AVideo/assets/18009293/67e24ad0-b913-4b5c-8c30-854bce571967)

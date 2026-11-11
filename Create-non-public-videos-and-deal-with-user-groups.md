@@ -1,10 +1,12 @@
 # Private videos with user groups
 
+Follow the [visual access guide](Video-Access-and-Payment-Guide#2-give-selected-groups-access-without-charging) for private free access, multiple allowed groups, paid membership and a saved-rule test.
+
 ## Functionality
 
 User groups decide who can watch a video:
 
-- A video with **no** user group is public.
+- A video with no video/category groups and no other payment, password or mandatory restriction can be public. Video Status still controls whether it appears in lists.
 - Ordinary visibility groups match **at least one** of the selected groups. Payment plugins and free viewing with ads can also grant access; these selections are not an independent mandatory prerequisite. Administrators can always watch.
 - Groups linked to the video's **category** count too (see below).
 
@@ -19,7 +21,13 @@ For a category that must always require a particular membership, even when PPV o
 3. Under **Groups that can see this video**, turn on the groups that may watch it.
 4. Save.
 
-![Linking a video to user groups](https://user-images.githubusercontent.com/18009293/152189917-a3777222-26b0-4c94-a3f4-7e884cc90a13.gif)
+![Video editor with Privacy active, payment/Public Media switches and the group section](images/access-guides/video-privacy-overview.png)
+
+This detail animation previews **Academy Members OR Academy Partners**; it does not save. Select **Save** on your own video to apply the choice.
+
+![Preview of selecting allowed video groups](images/access-guides/choose-viewer-groups.webp)
+
+[MP4 with playback controls](images/access-guides/choose-viewer-groups.mp4) · [Still image](images/access-guides/selected-viewer-groups.png)
 
 Users cannot change the groups of their own videos when the CustomizeUser option `userCanNotChangeUserGroup` is on.
 
@@ -43,7 +51,9 @@ The category option **Privacy: Private** is something else: it only stops other 
 2. Under **User Groups**, turn on the groups.
 3. Click **Save changes**.
 
-![Adding a user to user groups](https://user-images.githubusercontent.com/18009293/152189302-37c7cb57-b165-41f6-b417-ead935eabb3d.gif)
+![User Groups detail: permanent Academy Partners membership selected for the example user](images/access-guides/user-membership-groups.png)
+
+Video visibility and user membership must match at least one group. Selecting Members and Partners means **either group**, not both. If someone qualifies through a payment plugin, ordinary groups may not be the final restriction; use [mandatory playback access rules](Playback-Access-Rules) when needed.
 
 After a change, the user may need up to 10 minutes, or to sign out and in again, before access changes.
 
@@ -59,7 +69,7 @@ To check why a user can or cannot watch a video, see [Video privacy: troubleshoo
 
 ## Example 1: Restrict Access to Premium Content
 
-Create a group **Premium Subscribers** and add the paying users to it (by hand, or with a Subscription plan). Link premium videos to this group. Only its members can watch them.
+Create a group **Premium Subscribers** and a Subscription plan that supplies membership for the paid period. Link premium videos to this group and add a mandatory group rule if membership must always be required. Do not also assign permanent manual membership when paid access must expire. Manual groups are appropriate for access you intend to manage yourself, such as free partner training.
 
 ## Example 2: Create Private Categories
 

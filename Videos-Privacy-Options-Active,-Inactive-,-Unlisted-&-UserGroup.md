@@ -1,5 +1,7 @@
 # Choosing who can see a video
 
+For illustrated examples of free groups, strict membership, PPV rentals and subscriptions, use the [visual access and payment guide](Video-Access-and-Payment-Guide).
+
 Three things decide who can see a video: its **Video Status**, its **user groups**, and optional plugins (password, payment, geo-blocking). "Hidden from lists" and "protected from viewing" are different things, so always test with a signed-out browser and with a normal user account, not only as administrator.
 
 ## Video Status
@@ -9,8 +11,8 @@ Set it when you edit the video (**My videos**, or **Admin Panel → Contents →
 | Status | Shown in lists and search? | Who can open it |
 | --- | --- | --- |
 | **Active** | Yes | Everyone, unless a group or plugin restricts it |
-| **Unlisted** | No | Anyone who has the link |
-| **Unlisted but Searchable** | Only in search results | Anyone who has the link or finds it by search |
+| **Unlisted** | No | Anyone with the link, subject to the other access rules |
+| **Unlisted but Searchable** | Only in search results | Anyone with the link/search result, subject to the other access rules |
 | **Inactive** | No | Administrators only |
 | **Draft** | No | Not published yet |
 | **Unpublished** (administrators and Videos Moderators only) | No | Waiting for moderation; only administrators and [Videos Moderators](Permissions-Plugin) can publish it |
@@ -37,7 +39,9 @@ This short browser recording previews **Active**, **Draft** and **Unlisted**. It
 
 ## Restrict by user group
 
-In the video form, turn off **Public Media** and choose the groups under **Groups that can see this video**. Viewers must sign in and belong to one of those groups. Groups linked to the video's category also apply. Administrators can always watch.
+In the video form, turn off **Public Media** and choose the groups under **Groups that can see this video**. Ordinary group matching accepts at least one video/category group; payment plugins can also grant access. To always require one of your selected groups, configure [mandatory playback access rules](Playback-Access-Rules). Administrators keep their existing access.
+
+![Privacy tab with payment, Public Media and groups controls in context](images/access-guides/video-privacy-overview.png)
 
 See [Private videos with user groups](Create-non-public-videos-and-deal-with-user-groups) and [Making content available only for signed-in users](Making-Content-Available-Only-for-Logged-Users-in-AVideo).
 
@@ -47,7 +51,7 @@ See [Private videos with user groups](Create-non-public-videos-and-deal-with-use
 - Payment: [PayPerView](PayPerView-Plugin), [PayPerView Live](PayPerView-Live-Plugin), [Subscription](Subscription-Plugin).
 - Countries: [Video Location Block](Video_Location_Block-Plugin).
 
-A viewer must pass every rule that applies. Test a signed-out visitor, a new user, a user with access and, for payments, an expired purchase.
+A mandatory playback rule is checked before payment/ordinary visibility grants. Passing it does not remove passwords or other restrictions. Ordinary groups and plugin grants are not all independent requirements that must each pass. Test a signed-out visitor, a new user, a user with access and, for payments, an expired purchase.
 
 ## Hiding items from galleries
 

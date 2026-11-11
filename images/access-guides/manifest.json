@@ -1,0 +1,354 @@
+{
+  "captured_on": "2026-11-11",
+  "browser": "Google Chrome, isolated Playwright profile",
+  "language": "English",
+  "environment": "local https://vlu.me/",
+  "versions": {
+    "AVideo_database": "30.3",
+    "PayPerView": "11.18",
+    "Subscription": "9.9"
+  },
+  "method": "Actual browser screenshots/recordings, focused crops and added instructional headers. No fabricated UI. Contextual overviews precede detail crops.",
+  "demonstration_changes": {
+    "groups": [
+      "Academy Members (#718)",
+      "Academy Partners (#719)",
+      "Academy Team (#720)"
+    ],
+    "non_admin_users": [
+      2498,
+      2499,
+      2500
+    ],
+    "plans": [
+      "Subscription #414: $9.99 / 30 days",
+      "PPV #441: $4.99 / 48 hours, video #4930",
+      "PPV #442: $14.99 / 168 hours, group #718"
+    ],
+    "reused_unlisted_videos": [
+      4931,
+      4930,
+      4929
+    ],
+    "video_rules": "#4930 paid-only; #4929 ordinary and mandatory Members OR Partners; #4931 left free by link.",
+    "manual_membership": "Partner #2499 manually in Academy Partners; no permanent member assignment to the paid buyer.",
+    "payment_tests": "Stripe test rentals ($4.99 each) completed as #2498 and #2500; #2500 supplies the final responsive rental recording. Stripe test subscription ($9.99) completed as #2498. Membership and watch permissions verified; recurring Stripe subscription then canceled through the buyer UI (gateway response canceled, AVideo label Canceled). Existing paid access remained valid through its saved expiration.",
+    "paypal": "Sandbox checkout reached, but no guest-card option offered; no PayPal purchase claimed.",
+    "scope": "No production changes, commits, pushes, publication or reindexing. No real card or real-money payment."
+  },
+  "limitations": [
+    "No automatic renewal or expiry clock test",
+    "No refund, dispute, withdrawal or production test",
+    "No completed PayPal guest-card payment",
+    "No mobile/TV/casting test",
+    "Saved-rule test checks prerequisite only"
+  ],
+  "assets": [
+    {
+      "file": "attach-rental-video.mp4",
+      "bytes": 121562,
+      "sha256": "14fe37c8d0519dc8d168cd8e7bada82666c6ea552bb3c7a8c70842a3616cba0b",
+      "width": 886,
+      "height": 438,
+      "codec": "h264",
+      "duration_seconds": 7.0
+    },
+    {
+      "file": "attach-rental-video.webp",
+      "bytes": 205518,
+      "sha256": "c9f2a4d3c57545fcd58edafdc5b55e24cfd5737cbe1c0351ea505b20a19a9730",
+      "width": 886,
+      "height": 438,
+      "frames": 26,
+      "duration_seconds": 6.999
+    },
+    {
+      "file": "choose-viewer-groups.mp4",
+      "bytes": 39628,
+      "sha256": "11d7571e0cb3b883269061ec9117a6279be0ed18062203b132aac5e1dd02507a",
+      "width": 902,
+      "height": 214,
+      "codec": "h264",
+      "duration_seconds": 6.75
+    },
+    {
+      "file": "choose-viewer-groups.webp",
+      "bytes": 57022,
+      "sha256": "cc52425d73664c6673bc24cf840db14a07ddb63aed61f987390df24b4af4113e",
+      "width": 902,
+      "height": 214,
+      "frames": 23,
+      "duration_seconds": 6.832
+    },
+    {
+      "file": "mandatory-partner-passed.png",
+      "bytes": 9131,
+      "sha256": "58c31f8f0ec989d3e3f421be2665659fd49752126e8b565973a3e91694853643",
+      "width": 906,
+      "height": 155,
+      "frames": 1
+    },
+    {
+      "file": "mandatory-rule-overview.png",
+      "bytes": 38194,
+      "sha256": "3a93988f3d97b0e68d0164307e8756a8d0fd6be1ef66ffb16f487a1a0d54bcb5",
+      "width": 1100,
+      "height": 410,
+      "frames": 1
+    },
+    {
+      "file": "mandatory-selected-groups.png",
+      "bytes": 5549,
+      "sha256": "fef8e531eb939b25aac096e641c38fa4672ec4f387c5701133b27874fffe891a",
+      "width": 906,
+      "height": 80,
+      "frames": 1
+    },
+    {
+      "file": "mandatory-visitor-blocked.png",
+      "bytes": 8414,
+      "sha256": "46bdcafc3b1fa060e88f9e70298771e1947aee57829bc2d597dec6cdceb4d6e5",
+      "width": 906,
+      "height": 155,
+      "frames": 1
+    },
+    {
+      "file": "member-unlock-offers.png",
+      "bytes": 324179,
+      "sha256": "8045fbf71d188df356b35fd4500fb5e0810dc41585786fa10bfa8055d9089880",
+      "width": 1000,
+      "height": 1100,
+      "frames": 1
+    },
+    {
+      "file": "paid-video-overview.png",
+      "bytes": 34219,
+      "sha256": "5f81351ca6fab5974fae5485a91794152ed5c1994a85454786ca19c3fdf4e066",
+      "width": 1100,
+      "height": 435,
+      "frames": 1
+    },
+    {
+      "file": "ppv-editor-overview.png",
+      "bytes": 36165,
+      "sha256": "411c11fe3a7c61eb5709dc11523de1db2262ca97a800cd9711ee6e86638a0bee",
+      "width": 1100,
+      "height": 425,
+      "frames": 1
+    },
+    {
+      "file": "ppv-video-in-plan.png",
+      "bytes": 25686,
+      "sha256": "843e04a312e279ed3db08fb772159082f09c3114dd01c62a8ec4087bbfc1bdff",
+      "width": 886,
+      "height": 359,
+      "frames": 1
+    },
+    {
+      "file": "rental-checkout.png",
+      "bytes": 34036,
+      "sha256": "8f837e0af2cd7c7b8548ceed11355001d420512a4d039daf25bdb27a8f80a7dc",
+      "width": 600,
+      "height": 469,
+      "frames": 1
+    },
+    {
+      "file": "rental-payment-confirmed.png",
+      "bytes": 255457,
+      "sha256": "c1497c92da4e7c1a9954e3e0cd28190b7e83ccf0de02b8e5596a55a555310306",
+      "width": 900,
+      "height": 950,
+      "frames": 1
+    },
+    {
+      "file": "selected-viewer-groups.png",
+      "bytes": 11144,
+      "sha256": "26cb232287d2f2ae42440e8ba28c7c8ad2553cd1759beadb0fdeb393e6acfe90",
+      "width": 902,
+      "height": 134,
+      "frames": 1
+    },
+    {
+      "file": "stripe-rental-checkout.mp4",
+      "bytes": 513153,
+      "sha256": "ff0ad5aab696d667e534d76d6b9c8a2b9fc7c4a90fecb08439cdd6287e48ea35",
+      "width": 900,
+      "height": 1030,
+      "codec": "h264",
+      "duration_seconds": 14.5
+    },
+    {
+      "file": "subscribe-and-unlock.mp4",
+      "bytes": 657284,
+      "sha256": "421ae039f05642caf1373327995a3282a05a83abdbd6719babdfdd704a341b27",
+      "width": 780,
+      "height": 1020,
+      "codec": "h264",
+      "duration_seconds": 16.917
+    },
+    {
+      "file": "subscribe-and-unlock.webp",
+      "bytes": 775636,
+      "sha256": "f3a304b0a7df63fa73270adbd95480a8e24a701846eeae72a8c164986ef460e5",
+      "width": 780,
+      "height": 1020,
+      "frames": 91,
+      "duration_seconds": 16.999
+    },
+    {
+      "file": "subscription-active.png",
+      "bytes": 70105,
+      "sha256": "c1e4f7f95b8fd291e54bdb7e9651d77c4c9bf232242d39edeb48ee4b5693d120",
+      "width": 1000,
+      "height": 1100,
+      "frames": 1
+    },
+    {
+      "file": "subscription-canceled.png",
+      "bytes": 33531,
+      "sha256": "01f889625c2e5798e3ed03bccb63a40411ff944b3d97e4a87c951f4ea00e9732",
+      "width": 1100,
+      "height": 850,
+      "frames": 1
+    },
+    {
+      "file": "subscription-editor-overview.png",
+      "bytes": 52197,
+      "sha256": "2715d20059c49f3a480aceb26920f91c8c8c17a056df9b7448a2143aa8000307",
+      "width": 1100,
+      "height": 670,
+      "frames": 1
+    },
+    {
+      "file": "subscription-history.png",
+      "bytes": 36109,
+      "sha256": "8d20039623dbf920d8c1fb98a76abb8289bdf7cb26aa58edbb8151b2d45ac1cc",
+      "width": 1100,
+      "height": 850,
+      "frames": 1
+    },
+    {
+      "file": "subscription-plan-checkout.png",
+      "bytes": 68332,
+      "sha256": "cb95e2fabe0f547e9087d69e9dbc5396e45d90d98d101c1fa293b8ec38a50486",
+      "width": 1000,
+      "height": 1100,
+      "frames": 1
+    },
+    {
+      "file": "subscription-plan-groups.png",
+      "bytes": 3636,
+      "sha256": "b7ff2a9c68188a270c9e176a4a7b7b3e2a6ba13bd9d2e3c2ea121bdb37fd6afc",
+      "width": 428,
+      "height": 91,
+      "frames": 1
+    },
+    {
+      "file": "test-group-access.mp4",
+      "bytes": 73291,
+      "sha256": "ff990d7e9d45213d227fef84a0cedd6fe1145436c36fdb392df30f360bf79277",
+      "width": 906,
+      "height": 234,
+      "codec": "h264",
+      "duration_seconds": 11.5
+    },
+    {
+      "file": "test-group-access.webp",
+      "bytes": 119908,
+      "sha256": "36325ce62037b6859ed554672c138ba603ff66a32a600e6a852146ef179f1808",
+      "width": 906,
+      "height": 234,
+      "frames": 29,
+      "duration_seconds": 11.499
+    },
+    {
+      "file": "user-membership-groups.png",
+      "bytes": 10953,
+      "sha256": "a2d0df7583e74568481ed27d979ab721d639501ea8de8c48759a709606cee7b5",
+      "width": 598,
+      "height": 149,
+      "frames": 1
+    },
+    {
+      "file": "video-privacy-overview.png",
+      "bytes": 33588,
+      "sha256": "b65b63964bdddf04bd294a908c06a7d1ca4f32556cb0c2ccd36e7c8b34b9199f",
+      "width": 1100,
+      "height": 435,
+      "frames": 1
+    }
+  ],
+  "total_bytes": 3653627,
+  "verification": {
+    "rentals": [
+      {
+        "users_id": 2498,
+        "ppv_plans_id": 441,
+        "videos_id": 4930,
+        "value_paid": 4.99,
+        "expiration": "2026-11-13 19:06:14",
+        "status": "a"
+      },
+      {
+        "users_id": 2500,
+        "ppv_plans_id": 441,
+        "videos_id": 4930,
+        "value_paid": 4.99,
+        "expiration": "2026-11-13 19:21:35",
+        "status": "a"
+      }
+    ],
+    "subscriptions": [
+      {
+        "subscriptions_plans_id": 414,
+        "good_until": "2026-12-11 19:13:05",
+        "status": "a",
+        "gateway": "Stripe"
+      }
+    ],
+    "access": {
+      "2498": {
+        "4929": {
+          "mandatory": true,
+          "watch": true
+        },
+        "4930": {
+          "mandatory": true,
+          "watch": true
+        },
+        "4931": {
+          "mandatory": true,
+          "watch": true
+        }
+      },
+      "2499": {
+        "4929": {
+          "mandatory": true,
+          "watch": true
+        },
+        "4930": {
+          "mandatory": true,
+          "watch": false
+        },
+        "4931": {
+          "mandatory": true,
+          "watch": true
+        }
+      },
+      "2500": {
+        "4929": {
+          "mandatory": false,
+          "watch": false
+        },
+        "4930": {
+          "mandatory": true,
+          "watch": true
+        },
+        "4931": {
+          "mandatory": true,
+          "watch": true
+        }
+      }
+    }
+  }
+}

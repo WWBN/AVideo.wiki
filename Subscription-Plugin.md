@@ -1,4 +1,8 @@
-# What is it
+# Subscription plans and member access
+
+Start with the [visual access and payment guide](Video-Access-and-Payment-Guide#5-sell-recurring-membership-to-a-group) for a complete example with the actual editor, checkout, animation and confirmed Stripe test subscription.
+
+## What it does
 
 The Subscription plugin sells plans that put a user into one or more **user groups** for a period of time (for example 30 days). These memberships grant the corresponding video access. Sites can also offer PPV or viewing with ads; use [mandatory playback access rules](Playback-Access-Rules) when a category must require a particular group regardless of those other options. A viewer without that group sees the plans linked to it on an **Unlock this content** page.
 
@@ -34,6 +38,12 @@ Fill in:
 
 Save. The **Reports** button on the Subscription row shows your subscription numbers.
 
+![Subscription Plans page with the monthly Academy plan selected](images/access-guides/subscription-editor-overview.png)
+
+Select the group that the plan grants, as well as linking the lessons to that group. Manual permanent membership is independent of paid membership and can retain access after a subscription ends.
+
+![Academy Members selected on the subscription plan](images/access-guides/subscription-plan-groups.png)
+
 # Subscribing
 
 Users reach the plans page (`/plugin/Subscription/showPlans.php`) in these ways:
@@ -50,22 +60,28 @@ The plan price goes from the user's wallet to the site owner's wallet (the user 
 
 Other options: `expiresAtTheEndOfTheDay` (access lasts until the end of the last day, on by default), `allowFreePlayWithAds`, `thanksForSubscribe`, and `notifyUsersOnTrial` (e-mail sent when a trial starts).
 
-# Screenshots with a single plan
+## Follow the buyer's checkout
 
-![image](https://user-images.githubusercontent.com/18009293/88306971-c3a06c80-cce1-11ea-93a5-146f95f12efb.png)
+1. Sign in with a normal viewer account, open the member lesson and choose an eligible plan.
+2. Review the price and period. **Subscribe With Credit Card (Stripe)** opens the card form; PayPal opens its own approval flow. Available buttons depend on your configured gateways.
+3. Submit once and wait for **You are subscribed** and **Watch Now**. Payment approval and access activation are separate stages.
+4. Open **My Account → Subscription History**, panel **Subscription Plans**, to check the expiration and the supported cancellation/card controls.
 
-![image](https://user-images.githubusercontent.com/18009293/88308941-0ebb7f00-cce4-11ea-8207-5a5af94aa492.png)
+![Monthly plan checkout and recurring payment options](images/access-guides/subscription-plan-checkout.png)
 
-![image](https://user-images.githubusercontent.com/18009293/88309587-e8e2aa00-cce4-11ea-9d6e-095fbd14d5db.png)
+![Stripe test subscription from card entry to activated membership](images/access-guides/subscribe-and-unlock.webp)
 
+[MP4 with playback controls](images/access-guides/subscribe-and-unlock.mp4) · [Confirmed test subscription, still image](images/access-guides/subscription-active.png)
 
-# Screenshots with more than one plan
+This local example completed a **$9.99 test subscription** and verified that the buyer could access the member lesson. It does not prove later renewals, expiry or refunds. If payment is approved but activation is pending, use **Check payment status** and inspect the existing subscription and wallet history before paying again.
 
+## Manage or cancel recurring billing
 
-![image](https://user-images.githubusercontent.com/18009293/88545924-0750ea00-cff2-11ea-8923-19b0a11e32a1.png)
+Open **My Account → Subscription History**. **Manage Credit cards** is available for the supported Stripe subscription. To cancel, select **Cancel → Confirm**, then reload and check for **Canceled**. Canceling recurring billing does not refund a previous charge. The access already granted may remain valid until its recorded expiration, as it did in this demonstration.
 
+![Subscription History with membership expiration and cancellation/card controls](images/access-guides/subscription-history.png)
 
-![image](https://user-images.githubusercontent.com/18009293/88546042-32d3d480-cff2-11ea-8dae-9d28136b0b1d.png)
+[Still image after cancellation](images/access-guides/subscription-canceled.png). The dedicated recurring Stripe test subscription was canceled after capturing activation, so it will not continue billing in the sandbox.
 
 # How to Add a Crontab on Ubuntu
 

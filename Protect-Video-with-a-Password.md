@@ -15,6 +15,10 @@ Keep it on while any video has a password: if you turn it off, the video page st
 3. Save.
 4. Test in a private browser window while signed out. The page shows "*title* is Private" and "This Video Requires a Password"; after the right password and **Confirm**, the video plays. The password is remembered until the browser session ends.
 
+![Video editor with Privacy active, Password Protected and Video Status visible](images/access-guides/video-privacy-overview.png)
+
+This screenshot locates the field; no demonstration password was saved. For choosing between passwords, account groups and payments, use the [visual access guide](Video-Access-and-Payment-Guide).
+
 ## Change the password
 
 When you edit a video that has a password, the **Password Protected** field looks empty (the password is stored scrambled and cannot be shown). Leave it empty to keep the current password, or type a new one to replace it. In current versions this form cannot remove a password completely.

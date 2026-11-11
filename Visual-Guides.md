@@ -14,9 +14,15 @@ Your site's theme, enabled plugins and account permissions can change which opti
 | Publish at a future date | [Schedule a release](User-manual#schedule-a-release) | A short animation of **Advanced → Release Date** |
 | Create a collection | [Create a program from a video](<Program-(Playlist)-to-series#create-a-program-from-a-video>) | A meaningful program name and **Make it public** |
 
+## Access, groups and payments
+
+Use the [visual access and payment guide](Video-Access-and-Payment-Guide) to choose free access, selected groups, PPV rentals, subscriptions or a shared password. It includes larger contextual screenshots, three short control animations, a completed Stripe rental video and an animated test subscription.
+
+These newer recordings distinguish **unsaved previews**, **automatic saves**, **saved-rule tests** and **completed test purchases**. Read the caption beside each one. The checkout demonstrations use sandbox/test mode and non-administrator viewers.
+
 ## Watching the short walkthroughs
 
-The animations show real browser interactions. They preview form choices and stop before **Save**; selecting a value alone does not apply the example to your own video. Read the steps beside each animation before making a change.
+The animations show real browser interactions. The creator form previews stop before **Save**; selecting a value alone does not apply the example to your own video. The access guide also contains automatic saves and completed test payments, explicitly labeled beside each recording. Read those captions before making a change.
 
 For playback controls, download the MP4 beside an animation and open it in your video player. Each walkthrough also has a still image and written instructions, so you do not need to watch motion to follow it.
 
@@ -24,4 +30,4 @@ For playback controls, download the MP4 beside an animation and open it in your 
 
 Captured in Chrome on AVideo **30.3**, on **November 11, 2026**. The example lessons contain original demonstration material. The three sample videos were kept **Unlisted**; the playlist form and future release date are unsaved previews.
 
-These examples explain the interface. They do not demonstrate a completed Encoder job, a live broadcast, a purchase, or an actual scheduled release. Use the task-specific guide for prerequisites and verification.
+The creator examples above do not demonstrate a completed Encoder job, a live broadcast or an actual scheduled release. The separate [access/payment guide](Video-Access-and-Payment-Guide#about-these-demonstrations) includes verified Stripe test purchases and states the PayPal and renewal-test limitations. Use the task-specific guide for prerequisites and verification.
