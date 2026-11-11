@@ -9,6 +9,7 @@ This documentation is organized by what you want to accomplish. You do not need 
 | I want to... | Read this |
 | --- | --- |
 | Use a site that is already installed | [User Manual](User-manual) |
+| Follow screenshots and short walkthroughs | [Visual Guides](Visual-Guides) |
 | Finish installing in the browser | [Installation Setup Page](Installation-Setup-Page) |
 | Configure a new installation | [Quick Start Guide](Quick-Start-Guide) |
 | Manage users, videos, plugins, and settings | [Admin Manual](Admin-Manual) |

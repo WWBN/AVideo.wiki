@@ -3,6 +3,7 @@
 **Start**
 - [Quick Start Guide](Quick-Start-Guide)
 - [User Manual](User-manual)
+- [Visual Guides](Visual-Guides)
 - [Admin Manual](Admin-Manual)
 - [FAQ](Frequently-Asked-Questions)
 - [Glossary](Glossary-of-Terms)

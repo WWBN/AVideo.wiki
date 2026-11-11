@@ -13,6 +13,19 @@ A program can also become a **series**: AVideo creates one item in your video li
 
 ## Add videos to a program
 
+### Create a program from a video
+
+1. Open a video and select **Add to** below the player.
+2. Search for an existing program first. If it does not exist, expand **Create a New Program**.
+3. Enter a clear collection name, such as **AVideo Academy | Creator Essentials**.
+4. Review **Make it public** before selecting **Create a New Program**. Turn it off when the collection should be private.
+
+![Create a New Program form with the English example AVideo Academy Creator Essentials and the Make it public option](images/visual-guides/create-playlist.png)
+
+The image is an unsaved example. A public program does not make a restricted video public; each video's access rules still apply.
+
+### Add to an existing program
+
 - On any video page or video list, click **Add to** and tick the program. You can also create a new one there with **Create a New Program**.
 - Or open the program and click **Add** to search your videos, or **Encode** to upload a new one.
 

@@ -20,6 +20,16 @@ The Web Encoder your site uses is set by an administrator in **Site Configuratio
 
 For everyday video uploads and single-video imports, try [Local Encoder](Local-Encoder) alongside your Web Encoder. **The Web Encoder is still required:** AVideo uses it for live preview images, thumbnail and timeline-preview generation, recordings, server-side uploads and other media services. See [why it must remain configured](Local-Encoder#why-the-web-encoder-is-still-required). Keep **Encoder URL** pointing to a working Web Encoder.
 
+## Find the upload menu
+
+Open the **camera icon** in the top bar. This example shows a site with the Web Encoder, Direct upload, Local Encoder and live options available:
+
+![The upload menu with Encode video and audio, Direct upload, Embed a video link and Local Encoder](images/visual-guides/upload-options.png)
+
+Choose **Encode video and audio** for server-side conversion, **Direct upload** for an already compatible file, or **Use Local Encoder on your computer** for desktop preparation. Live-stream buttons start a different workflow. Your administrator can hide or rename options.
+
+See the [illustrated video form](User-manual#fill-in-the-video-information) for the title, description and poster you add after uploading, or browse all [Visual Guides](Visual-Guides).
+
 ## Detailed comparison: pros and cons
 
 ### 1. Local Encoder — recommended desktop option

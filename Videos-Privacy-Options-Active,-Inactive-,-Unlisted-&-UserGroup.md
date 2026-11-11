@@ -21,7 +21,19 @@ If **Video moderation** (`enableVideoModeration`) is on in the [CustomizeAdvance
 
 An unlisted link is not a secret once it has been forwarded or posted. Add a password, a user group or a payment rule when the content must be protected.
 
-![Add a password to an unlisted video](https://user-images.githubusercontent.com/18009293/99549342-4daec800-2998-11eb-8023-0e95f2e33262.png)
+### Preview a status change
+
+1. Open **My videos**, edit the video and select **Privacy**.
+2. Choose the intended **Video Status**. For example, **Unlisted** is useful when sharing a direct link without listing the video publicly.
+3. Review the remaining access rules and select **Save** to apply the change.
+
+![Privacy tab with Video Status set to Unlisted and an empty Password Protected field](images/visual-guides/video-privacy.png)
+
+This short browser recording previews **Active**, **Draft** and **Unlisted**. It does not save the selections:
+
+![Animated walkthrough previewing the video status choices in the Privacy tab](images/visual-guides/choose-video-status.webp)
+
+[Download the MP4 walkthrough](images/visual-guides/choose-video-status.mp4) and open it in your video player for playback controls. The cropped view focuses on status and password; user-group and payment controls remain separate settings below it.
 
 ## Restrict by user group
 

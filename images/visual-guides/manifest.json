@@ -1,0 +1,111 @@
+{
+  "captured_on": "2026-11-11",
+  "application_version_shown": "30.3",
+  "browser": "Google Chrome",
+  "language": "English",
+  "source_environment": "local vlu.me",
+  "method": "Actual Chrome screenshots and recordings using Playwright; crops, captions and encoding applied locally.",
+  "examples": "Three original AVideo Academy videos kept Unlisted. Status, release-date and playlist-form previews were not saved.",
+  "assets": [
+    {
+      "file": "choose-video-status.mp4",
+      "bytes": 45340,
+      "sha256": "cb38d131b01fcb8618e29deb99a3e0d1bb821310b8a367640f57a734107510fe",
+      "width": 936,
+      "height": 254,
+      "codec": "h264",
+      "duration_seconds": 9.75
+    },
+    {
+      "file": "choose-video-status.webp",
+      "bytes": 505148,
+      "sha256": "138e6880c12397d43f30384b8b26e5bd99bb6a0d4811b6e1b5751426cc25111d",
+      "width": 936,
+      "height": 254,
+      "frames": 35,
+      "duration_seconds": 9.75
+    },
+    {
+      "file": "create-playlist.png",
+      "bytes": 10327,
+      "sha256": "9ba25b861b8942e2f5cb80feceb81d02625b07f329f8342f84d1da3eb777b0ca",
+      "width": 400,
+      "height": 190,
+      "frames": 1
+    },
+    {
+      "file": "my-videos-search.png",
+      "bytes": 37030,
+      "sha256": "d858ab94f3ffa795a2d372f17f1604e34a61808dd358581697c6cae2575b938a",
+      "width": 1055,
+      "height": 375,
+      "frames": 1
+    },
+    {
+      "file": "schedule-release.png",
+      "bytes": 6669,
+      "sha256": "9cc26158b1a956a7aa28324f9bf1dfebcde4cd267400e4a4c93d08969beeba7b",
+      "width": 934,
+      "height": 94,
+      "frames": 1
+    },
+    {
+      "file": "schedule-video-release.mp4",
+      "bytes": 34120,
+      "sha256": "7ed15abcb965769c06060d0d0c68f903f5f95ce8c11598ec1fb51b332a410c27",
+      "width": 930,
+      "height": 174,
+      "codec": "h264",
+      "duration_seconds": 7.917
+    },
+    {
+      "file": "schedule-video-release.webp",
+      "bytes": 100360,
+      "sha256": "7a0ce75fee42d4968a78c5c9199488d33f2e60ebf344675cc9ebc1f58f2fb270",
+      "width": 930,
+      "height": 174,
+      "frames": 39,
+      "duration_seconds": 8.0
+    },
+    {
+      "file": "upload-options.png",
+      "bytes": 15058,
+      "sha256": "8598e3e4cc3c90cb07142b39e8132bc45376560902a18952cf0152ccc9e1a01c",
+      "width": 321,
+      "height": 369,
+      "frames": 1
+    },
+    {
+      "file": "video-metadata.png",
+      "bytes": 26270,
+      "sha256": "d93c38a73debb247e9d1b14daae9681b1a1895e0bdc2f7e7987a73170f3d27df",
+      "width": 938,
+      "height": 357,
+      "frames": 1
+    },
+    {
+      "file": "video-poster.png",
+      "bytes": 39311,
+      "sha256": "ba827d520858a4cb903ab4ea824e366a08a799d446a700afe993ca66f46daa76",
+      "width": 938,
+      "height": 595,
+      "frames": 1
+    },
+    {
+      "file": "video-privacy.png",
+      "bytes": 10721,
+      "sha256": "b64de5acb85aa0e965c01fb32a1a004c075a80b9b8fc26ce61d7fc1b975e3d8c",
+      "width": 936,
+      "height": 174,
+      "frames": 1
+    },
+    {
+      "file": "video-status-filter.png",
+      "bytes": 12703,
+      "sha256": "063e20fed93fafb68644c08500ae151f0fa249b0cc55db8c9c10c4e3e68c06fe",
+      "width": 218,
+      "height": 325,
+      "frames": 1
+    }
+  ]
+}

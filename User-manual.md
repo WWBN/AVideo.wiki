@@ -78,6 +78,16 @@ Fill in the tabs and select **Save**.
 
 ### Fill in the video information
 
+Use **Meta Data** for the title, category and description. This example describes the lesson clearly without putting technical file names in the title:
+
+![Meta Data tab with the AVideo Academy Publishing Your First Video lesson and a concise English description](images/visual-guides/video-metadata.png)
+
+Use **Images** separately to upload a poster. **Portrait Poster** and the mouse-over previews have their own tabs; choosing an ordinary poster does not fill every image type.
+
+![Images tab with the original Publish with confidence poster and separate portrait and animated preview tabs](images/visual-guides/video-poster.png)
+
+Complete the relevant tabs, then select **Save**. The fields below explain what each value does.
+
 | Field | Tab | What to enter |
 | --- | --- | --- |
 | Title | Meta Data | A short, clear name for the video |
@@ -140,6 +150,29 @@ See [Programs and Series](<Program-(Playlist)-to-series>) for advanced schedulin
 ### My videos
 
 **My videos** is the creator's main content list. Use it to find your uploads, correct information, change access, review statistics, or remove content. If you cannot find a recent upload, clear any search or status filter and check whether it is still encoding.
+
+Type part of the title in **Search**. In this example, **Academy** finds the prepared lessons. **Search Fields** lets you choose where the search looks, such as the video title or description.
+
+![My videos search for Academy with the Publishing Your First Video lesson in the results](images/visual-guides/my-videos-search.png)
+
+Use **All Statuses** when you want only drafts, encoding jobs or another status. This [filter changes the list, not the video's status](Video-Statuses#filter-without-changing-a-video). Select **Edit** on the matching video to change its information.
+
+### Schedule a release
+
+1. Edit the video and open **Advanced**.
+2. Under **Release Date**, choose **Specific date and time**.
+3. Enter the intended date and time in the displayed format. Check the site's time zone before saving.
+4. Review the video and select **Save** when you want the schedule to take effect.
+
+![Release Date set to Specific date and time, with an example of December 1, 2026 at 09:00](images/visual-guides/schedule-release.png)
+
+The short walkthrough previews these fields. Its example date is not a saved schedule:
+
+![Animated browser walkthrough selecting a specific release date and entering the example date and time](images/visual-guides/schedule-video-release.webp)
+
+[Download the MP4 walkthrough](images/visual-guides/schedule-video-release.mp4) and open it in your video player for playback controls.
+
+Automatic publication requires the site's [Scheduler](Scheduler-Plugin) to be running. If publication does not happen, ask the administrator to check it; choosing a date alone does not prove that the scheduled task works.
 
 ## Understand video access
 

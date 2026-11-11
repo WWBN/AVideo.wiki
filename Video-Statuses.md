@@ -20,6 +20,14 @@ Every video has a status, stored as one letter. You see it as an icon in **My vi
 | **p** | Unpublished | Waiting for approval; not visible to users. |
 | **c** | Draft | Not published yet. |
 
+## Filter without changing a video
+
+Open **All Statuses** in **My videos** and choose a status to narrow the list. For example, select **Encoding** to find jobs in progress or **Draft** to find content you have not published. Choose **All Statuses** again to remove that filter.
+
+![The All Statuses filter with Active, Encoding, Unlisted, Draft and other available filters](images/visual-guides/video-status-filter.png)
+
+Filtering does not change any video's status. To change one, edit its **Privacy** tab and save; see the [short status walkthrough](<Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup#preview-a-status-change>). The separate bulk **Status** button changes selected videos, so use it only when that is your intention.
+
 ## Who can change a status
 
 - The video owner can switch a video between **Draft**, **Active**, **Inactive**, **Unlisted** and **Unlisted but Searchable**. In **My videos**, click the status icon on the video row (each click moves to the next status), or tick several videos and use the **Status** button at the top of the list.
