@@ -52,7 +52,7 @@ To hide the promotion, open **Admin Panel → Plugins → CustomizeAdvanced → 
 
 [Watch Local Encoder from file selection to Sent (MP4)](images/upload-guides/local-encoder-from-file.mp4). This real local upload starts after a successful connection; no password entry is recorded.
 
-The project's [first-upload walkthrough](https://github.com/YPT-ME/Local-Encoder#watch-your-first-upload) adds English narration and captions, explains the connection screen and checks playback on AVideo. Its [user guide](https://github.com/YPT-ME/Local-Encoder/blob/main/docs/user-guide.md#connect-and-send) compares **Files**, **Folder** and **Link** and provides the same steps in writing.
+The project's [first-upload walkthrough](https://github.com/YPT-ME/Local-Encoder#watch-your-first-upload) adds English AI narration and captions, explains the connection screen and checks playback on AVideo. Its [user guide](https://github.com/YPT-ME/Local-Encoder/blob/main/docs/user-guide.md#connect-and-send) compares **Files**, **Folder** and **Link** and provides the same steps in writing.
 
 Select **Files**, choose the source, fill the optional details and select **Add to queue**. Keep the program and computer running through **Download**, **Convert** and **Send**. Wait for **Sent → The video is on your site. → Open video**. A progress bar at 99% has not finished yet. The [visual guide](Upload-Visual-Guide#2-prepare-and-upload-with-local-encoder) also explains Files, Folder and Link.
 
