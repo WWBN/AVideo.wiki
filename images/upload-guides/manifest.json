@@ -1,0 +1,159 @@
+{
+  "recorded_on": "2026-11-12",
+  "environment": "local https://vlu.me/",
+  "language": "English",
+  "browser": "Installed Google Chrome, isolated Playwright profiles",
+  "method": "Real screen recordings with page/tab context, cropped viewport and added instructional headers. Wallet balance redacted in the menu recording. No synthetic UI or sign-in/password footage.",
+  "versions": {
+    "AVideo_database": "30.3",
+    "AVideo_commit": "02471a4dda",
+    "Web_Encoder_commit": "11138ba",
+    "Local_Encoder_commit": "ce6376b",
+    "Local_Encoder_UI": "v0.1.0"
+  },
+  "demonstration_changes": {
+    "unlisted_records": {
+      "4933": "Hosted MP4 link; no local copy in that video record",
+      "4934": "Direct upload; original poster added",
+      "4935": "Web Encoder file upload (first capture)",
+      "4936": "Local Encoder file upload",
+      "4937": "Web Encoder file upload (final paced capture)"
+    },
+    "drafts": {
+      "4932": "Direct upload preparation; no media; kept Draft"
+    },
+    "staging_files": "Two original MP4 examples with silent AAC audio in Encoder/videos/academy-upload-examples/ (bind-mounted local Encoder output); source input and isolated Local Encoder work/settings/history are outside the wiki.",
+    "local_encoder_runtime": "Separate temporary local server on 127.0.0.1:47810; application code unchanged, persistent user settings/history preserved. Stopped after confirming its only job was complete.",
+    "other_records": "Existing videos, old Encoder job and monitor/cron configuration preserved.",
+    "publication": "No production uploads, commits, pushes, wiki publication or reindexing."
+  },
+  "verified_browser_playback": [
+    {
+      "videos_id": 4933,
+      "duration": 12.096,
+      "width": 960,
+      "height": 540,
+      "playing": true,
+      "error": null
+    },
+    {
+      "videos_id": 4934,
+      "duration": 12.083333,
+      "width": 960,
+      "height": 540,
+      "playing": true,
+      "error": null
+    },
+    {
+      "videos_id": 4935,
+      "duration": 12.083333,
+      "width": 854,
+      "height": 480,
+      "playing": true,
+      "error": null
+    },
+    {
+      "videos_id": 4936,
+      "duration": 12.099999,
+      "width": 854,
+      "height": 480,
+      "playing": true,
+      "error": null
+    },
+    {
+      "videos_id": 4937,
+      "duration": 12.096,
+      "width": 854,
+      "height": 480,
+      "playing": true,
+      "error": null
+    }
+  ],
+  "local_encoder_prechecks": "429 pytest tests passed (one Starlette/httpx deprecation warning); ruff check and format checks passed; mypy passed for 20 source files. No application source changed.",
+  "previews_not_submitted": [
+    "Web Encoder Import Video / Share",
+    "Bulk Encode / Add on Queue"
+  ],
+  "limitations": [
+    "Original sample is silent; audible playback not reviewed",
+    "No real YouTube/Vimeo import or embed test",
+    "No bulk submission or third-party app upload test",
+    "No production, mobile-browser or interrupted-upload recovery test",
+    "Pre-existing Encoder monitor warning and unrelated old failed job remain"
+  ],
+  "assets": [
+    {
+      "file": "add-a-video-poster.webp",
+      "bytes": 293126,
+      "sha256": "50fdf86d44b84f6d8d7e92843a26c69f852b97d20bf136a89b7790dd3d6aed77",
+      "width": 940,
+      "height": 980,
+      "frames": 25,
+      "duration_seconds": 6.999
+    },
+    {
+      "file": "bulk-encode-server-folder.webp",
+      "bytes": 441434,
+      "sha256": "c1ca6b519ddfc6d327f9c78f3a53cc9ca7414d65473cc910d48c3c9efeea4893",
+      "width": 940,
+      "height": 980,
+      "frames": 26,
+      "duration_seconds": 6.332
+    },
+    {
+      "file": "choose-an-upload-method.webp",
+      "bytes": 272892,
+      "sha256": "e96a0d1dfaaf1e772b286e94c2f52fe8e1f1c517cbb9a5bb944cfe27a8957a4e",
+      "width": 940,
+      "height": 690,
+      "frames": 33,
+      "duration_seconds": 7.332
+    },
+    {
+      "file": "direct-upload-and-save.mp4",
+      "bytes": 678021,
+      "sha256": "365afe44ca5ebb008ec19d921eb342463641d81cc0fd20441a6a7a4ddc84d26b",
+      "width": 940,
+      "height": 980,
+      "duration_seconds": 10.834,
+      "codec": "h264"
+    },
+    {
+      "file": "import-a-video-link.webp",
+      "bytes": 186340,
+      "sha256": "3e07fa7c65cc592c5542a855376f2ec53405f63726a5658355638e0290f342d0",
+      "width": 940,
+      "height": 980,
+      "frames": 16,
+      "duration_seconds": 4.666
+    },
+    {
+      "file": "link-to-a-hosted-video.webp",
+      "bytes": 782274,
+      "sha256": "0a016a3d443d861bd9c083c5d67cd1e7030f3a1d4d2fe79e04de71eac12a3360",
+      "width": 940,
+      "height": 980,
+      "frames": 51,
+      "duration_seconds": 10.499
+    },
+    {
+      "file": "local-encoder-from-file.mp4",
+      "bytes": 675733,
+      "sha256": "a6fd9ff4c2399a9791aefbe1ab738f56e4cde4d322c6d312c1bf7b2c3bfb3a81",
+      "width": 940,
+      "height": 980,
+      "duration_seconds": 50.0,
+      "codec": "h264"
+    },
+    {
+      "file": "web-encoder-from-file.mp4",
+      "bytes": 359451,
+      "sha256": "db226a5aa82189e11a96f0cdd8cf4078ca7c1039c3a53c9716fe116ee6884883",
+      "width": 940,
+      "height": 940,
+      "duration_seconds": 11.75,
+      "codec": "h264"
+    }
+  ],
+  "total_bytes": 3689271
+}

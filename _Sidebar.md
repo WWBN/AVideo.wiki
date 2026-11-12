@@ -24,8 +24,9 @@
 
 **Videos**
 - [Upload a video](About-Video-Upload)
+- [Upload methods — visual guide](Upload-Visual-Guide)
 - [Local Encoder (on your computer)](Local-Encoder)
-- [Bulk upload by FTP](Bulk-Upload-Videos)
+- [Bulk upload from a server folder](Bulk-Upload-Videos)
 - [Import a channel](Import-Channel-command-line)
 - [Publish on YouTube and social media](SocialMediaPublisher-Plugin)
 - [Access and payments — visual guide](Video-Access-and-Payment-Guide)

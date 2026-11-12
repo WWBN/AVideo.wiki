@@ -21,7 +21,7 @@ This documentation is organized by what you want to accomplish. You do not need 
 
 ## Most common tasks
 
-- [Upload a video](About-Video-Upload)
+- [Upload a video](About-Video-Upload) — [watch the upload methods](Upload-Visual-Guide)
 - [Use Local Encoder on your computer](Local-Encoder) — recommended for video uploads and YouTube imports alongside your Web Encoder
 - [Start a live stream](How-to-make-a-live-stream)
 - [Change the site design](Site-Design-and-Templates)

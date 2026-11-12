@@ -2,6 +2,12 @@
 
 This page explains the ways to add content to AVideo, which one to choose, and how to fix the most common upload problems. An administrator can hide some options, so your menu may show fewer items.
 
+## Watch the upload methods
+
+Start with the [visual upload guide](Upload-Visual-Guide): real browser demonstrations of Web Encoder, Local Encoder, direct upload, hosted links and server-folder selection. It shows which actions start uploading immediately and which need **Upload**, **Share** or **Add to queue**.
+
+**Three separate stages:** send the source → convert/deliver when needed → review and publish. A bar at **100%** is not, by itself, proof that the video is ready for viewers.
+
 ## Which method should I use?
 
 | What you want to do | Where to start | Important detail |
@@ -24,7 +30,7 @@ For everyday video uploads and single-video imports, try [Local Encoder](Local-E
 
 Open the **camera icon** in the top bar. This example shows a site with the Web Encoder, Direct upload, Local Encoder and live options available:
 
-![The upload menu with Encode video and audio, Direct upload, Embed a video link and Local Encoder](images/visual-guides/upload-options.png)
+![Opening the upload menu with the surrounding page visible and comparing the available methods](images/upload-guides/choose-an-upload-method.webp)
 
 Choose **Encode video and audio** for server-side conversion, **Direct upload** for an already compatible file, or **Use Local Encoder on your computer** for desktop preparation. Live-stream buttons start a different workflow. Your administrator can hide or rename options.
 
@@ -116,6 +122,8 @@ See [Upload from third-party applications](Upload-videos-from-third-party-applic
 5. The job appears in the **Sharing Queue** tab. After the upload is complete you can close the page; the Encoder keeps working.
 6. When the job is done, the video appears in **My videos**. Open it and check picture, sound and qualities. Change tags, privacy and other details by editing the video there.
 
+[Watch the actual Web Encoder file upload (MP4)](images/upload-guides/web-encoder-from-file.mp4). The source upload was performed; the converted lesson was verified separately in AVideo. Read the [visual steps and queue stages](Upload-Visual-Guide#1-upload-and-convert-with-the-web-encoder) before treating upload completion as publication.
+
 How long encoding takes depends on the source file, the outputs chosen, the queue and the Encoder server's CPU. A long wait is not automatically an error: check in **Sharing Queue** that the job is still progressing before you upload again.
 
 ## Resolutions
@@ -205,7 +213,9 @@ Use direct upload only when you know the file is ready for web playback.
 
 **Accepted files:** MP4 and WebM (video), MP3 and OGG (audio), PDF, JPG, JPEG, PNG, GIF and WebP (images), and ZIP (off by default). Each type can be turned off with `disableMP4Upload`, `disableMP3Upload`, `disablePDFUpload`, `disableImageUpload` and `disableZipUpload`. Rename the menu item with `uploadMP4ButtonLabel`.
 
-**Upload:** click the camera icon → **Direct upload**, click **Browse files** and choose the file. The upload starts at once; then fill in the details.
+**Upload:** click the camera icon → **Direct upload**, click **Browse files** and choose the file. The upload starts at once. Wait for **Upload done**, then review **Meta Data**, **Images** and **Privacy**, and click **Save**.
+
+[Watch direct upload, metadata and privacy (MP4)](images/upload-guides/direct-upload-and-save.mp4). The example saves an original lesson as **Unlisted**. Add a poster separately under **Images → Poster**; see the [animated poster upload](Upload-Visual-Guide#add-a-clear-poster).
 
 Common signs of an incompatible file:
 
@@ -221,6 +231,10 @@ The simplest fix is to upload the original file again with **Encode video and au
 An embedded video stays on the other service. AVideo does not copy it and cannot stop that service from removing it, adding ads, blocking a country or forbidding embedding. Open the video page while signed out to test it before you share it.
 
 Only embed content you are allowed to publish.
+
+Open the camera menu → **Embed a video link**, enter **Video Link**, review **Meta Data** and **Privacy**, then **Save**. See the [hosted-MP4 link animation](Upload-Visual-Guide#5-embed-a-link-keep-the-video-on-its-host).
+
+To **download a copy** instead, use the Web Encoder's **Import Video** tab: paste an authorized URL, review the output/category/release options and click **Share**. Follow **Sharing Queue** afterward. The [URL import animation](Upload-Visual-Guide#4-import-a-url-download-a-copy) previews that form without submitting it. Importing and embedding are different workflows.
 
 ## MP4 or HLS?
 

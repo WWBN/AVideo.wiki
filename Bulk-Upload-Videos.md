@@ -2,6 +2,8 @@
 
 To add many videos at once, copy the files to the server first (with SFTP, for example) and then add them all to the Encoder queue with **Bulk Encode**. This avoids uploading large files one by one through the browser.
 
+If the files are still on your **own computer**, consider Local Encoder **Files** or **Folder** instead. Its queue prepares and uploads them without requiring SFTP or a server folder. See [the visual comparison](Upload-Visual-Guide).
+
 ## Step 1: Copy the files to your Encoder's server
 
 **Server access needed.**
@@ -29,7 +31,9 @@ It must list your files. If it says `Permission denied`, the Encoder cannot read
 
 The jobs then appear in the **Sharing Queue** tab. The file name becomes the video title; change titles and descriptions later in **My videos**.
 
-![chrome-capture-2023-7-13](https://github.com/WWBN/AVideo/assets/18009293/7b7d3577-58e0-49e8-b26c-cce0a1e8fd67)
+![Listing and selecting original Academy lessons from a Web Encoder server folder](images/upload-guides/bulk-encode-server-folder.webp)
+
+This real browser recording is a **selection preview**; **Add on Queue** is not pressed. It uses this local installation's server path. Use your own path and review the selected files before submitting. The source files are on the Encoder server, not on the browser user's computer.
 
 ## Other ways to add many videos
 

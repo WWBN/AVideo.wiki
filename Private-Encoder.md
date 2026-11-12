@@ -4,6 +4,12 @@ The **Web Encoder** converts uploaded files (from phones, cameras, editors) into
 
 Until you set your own, AVideo uses the public encoder `https://encoder1.wwbn.net/`. Install your own Encoder when you want faster, private encoding, or when your site is on a private network (for example `localhost`, `10.x.x.x` or `192.168.x.x`): the public encoder cannot send finished videos back to such a site.
 
+## Already installed? Start with the visual upload guide
+
+To **use** an Encoder that is already configured, follow the [Web Encoder walkthrough](Upload-Visual-Guide#1-upload-and-convert-with-the-web-encoder) and [file-upload video](images/upload-guides/web-encoder-from-file.mp4). Start from your site's camera menu → **Encode video and audio**, choose **From File**, add the source and click **Upload**. Follow **Sharing Queue**, then verify the lesson in AVideo.
+
+The installation commands below are for the administrator setting up a server; an ordinary uploader does not need to run them.
+
 ## Use Local Encoder alongside your Web Encoder
 
 Your AVideo site still needs a working Web Encoder. For everyday video uploads and single-video URL imports, we recommend [Local Encoder](https://github.com/YPT-ME/Local-Encoder) as an additional desktop option alongside it. It runs on Windows, macOS and Linux, converts videos on your own computer and uploads the results directly to AVideo. With supported hardware it can encode faster and reduce server load. Downloading through your own connection can also be more reliable when YouTube blocks the Web Encoder server's IP address.

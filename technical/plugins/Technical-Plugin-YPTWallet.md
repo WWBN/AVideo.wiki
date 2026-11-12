@@ -20,6 +20,8 @@ Confirm the installed plugin version independently of the Streamer version. Conf
 
 processPaymentOnce() serializes provider claims and wraps ledger changes in a transaction. runPaymentStep() uses a savepoint so a failed rental/renewal can be undone while legitimate wallet funding remains. Provider identity, credit and fulfillment must be checked separately.
 
+Local security review (2026-11-12, uncommitted working tree; plugin reports 6.3): view/saveConfiguration.php requires POST and explicitly calls forbidIfIsUntrustedRequest() before wallet access, since its filename does not receive autoCSRFGuard(). The form and secret-regeneration button both use POST. The shared isFromCDN() check matches the hostname cdn.ypt.me or its subdomains, including bare HTTP_CDN_HOST values; a matching string in another host, path or query is insufficient. The request guard preserves the configured site/CDN host and AVideo User-Agent exceptions. Same-host reverse proxies do not exempt a foreign Origin/Referer, and headerless GET cannot mutate wallet configuration. Automated request-path tests use in-memory wallet fixtures; authenticated browser, mobile and deployed CDN/proxy flows still need integration verification.
+
 ## Dependencies
 
 No literal dependency declaration was extracted. This does not prove the plugin is standalone.

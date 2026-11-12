@@ -54,11 +54,13 @@ Your login username, display Name, and **Channel Name** are three different fiel
 
 You need upload permission. If the upload menu (video camera icon at the top) is missing, ask the administrator whether your account is allowed to upload. If it shows **Only verified users can upload**, confirm your e-mail address first.
 
+Follow the [visual upload guide](Upload-Visual-Guide) for animations and videos of each method, including direct upload and Local Encoder.
+
 ### Recommended method: Encode video and audio
 
 1. Open the upload menu (video camera icon) and select **Encode video and audio**. The Encoder opens in a new window.
-2. On the **From File** tab, select or drag your video file. Keep the window open until the upload finishes.
-3. The Encoder converts the file. When it is done, the video appears in **My videos**.
+2. Choose an output such as **MP4**, then use **From File** to fill the title/category and select the source with **Add files...**. Click **Upload** and keep the page open until the source upload finishes.
+3. Follow **Sharing Queue** while the Encoder converts and delivers the file. When it is done, check the lesson and actual playback in **My videos**; review release date, status and moderation too.
 4. In **My videos**, select **Edit** on the video to complete its information (see the tabs below) and select **Save**.
 
 The browser upload and the encoding are separate stages: closing the window during the upload interrupts it, but once the file is in the Encoder queue, encoding continues without that window.
