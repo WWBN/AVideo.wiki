@@ -60,6 +60,10 @@ The plan price goes from the user's wallet to the site owner's wallet (the user 
 
 Other options: `expiresAtTheEndOfTheDay` (access lasts until the end of the last day, on by default), `allowFreePlayWithAds`, `thanksForSubscribe`, and `notifyUsersOnTrial` (e-mail sent when a trial starts).
 
+`plansThatRemoveAdsOnlyFromTheirVideos` (empty by default): IDs of plans that remove ads only from their own videos, such as a plan for one members-only category. Without it, any active subscription counts as a paid user, and ad plugins set to hide ads for paid users hide them on the whole site. See [ads for a plan that covers only one category](Playback-Access-Rules#ads-for-a-plan-that-covers-only-one-category).
+
+Use the coordinated FlixHouse, GoogleAds_IMA and Streamer updates for the same decision in app VMAP responses and Aniview SSAI. GoogleAds_IMA is distributed separately. With either scoped subscriptions or restricted-title rentals enabled, the VMAP cache separates responses with ads from those without ads; reload after changing a plan or finishing a rental.
+
 ## Follow the buyer's checkout
 
 1. Sign in with a normal viewer account, open the member lesson and choose an eligible plan.

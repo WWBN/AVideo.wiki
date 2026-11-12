@@ -30,7 +30,7 @@ An installation without a configured mandatory rule keeps its existing behavior.
 
 The rule covers the category's videos, its subcategories, and future videos added there. You do not need to edit every video.
 
-For After Dark, select the **After Dark** group. Also select **All-Access Annual Pass** only if that plan is supposed to include After Dark. Do not select a general **Video Rental PPV** or registered-users group: that would deliberately let those members pass the requirement.
+For After Dark, select the **After Dark** group. Also select **All-Access Annual Pass** if that plan includes After Dark; otherwise its subscribers are refused like everyone else. Do not select a general **Video Rental PPV** or registered-users group: that would deliberately let those members pass the requirement. To let people rent single After Dark movies, use the PayPerView option described in [Let viewers rent a single restricted video](#let-viewers-rent-a-single-restricted-video) instead.
 
 Keep the subscription plan linked to the appropriate group. The [Subscription plugin](Subscription-Plugin) supplies membership while a subscription is valid; do not manually assign a permanent group when access is meant to expire.
 
@@ -48,7 +48,7 @@ Only administrators can save these rules, including video exceptions. Ordinary u
 
 Edit the saved video, then click **Playback access rules** at the bottom. The summary identifies the category or video that supplies the effective rule. Leave **Inherit** selected for normal maintenance. Choose a different requirement or an explicit exception only when the content should follow a different rule.
 
-In **Test the saved mandatory rule for user ID**, enter a normal user's ID and click **Test**. Enter **0** to test a visitor. This tests the group prerequisite only; it does not purchase access or bypass the remaining checks. Unsaved changes are not included.
+In **Test the saved mandatory rule for user ID**, enter a normal user's ID and click **Test**. Enter **0** to test a visitor. This tests the saved prerequisite using current groups and, when enabled, an eligible existing title purchase. It does not purchase access or bypass the remaining checks. Unsaved changes are not included.
 
 ## Verify the result
 
@@ -56,8 +56,8 @@ In **Test the saved mandatory rule for user ID**, enter a normal user's ID and c
 - A current member of an allowed group must pass the prerequisite. Verify their normal payment/password requirements and playback too.
 - A user whose membership expired must be blocked unless another allowed membership remains. Check that no permanent manual group is still assigned.
 - Ordinary PPV movies outside the restricted category must keep working. Their ad-free benefits are still decided by the existing PPV/ad settings.
-- An unauthorized user must not be offered a normal PPV checkout for a restricted video. Already received provider payments must be reconciled with the wallet/checkout record, not charged again.
-- An unauthorized user must see the **Unlock this content** page with only the plans that give an allowed group, on a phone and on a computer.
+- An unauthorized user must not be offered a normal PPV checkout for a restricted video, unless you allowed rentals of restricted videos. Already received provider payments must be reconciled with the wallet/checkout record, not charged again.
+- An unauthorized user must see the **Unlock this content** page with only the plans that give an allowed group (plus the video's rental, if you allowed rentals), on a phone and on a computer.
 
 Restricted titles are left out of the public RSS, MRSS, Roku and Vizio feeds for everyone, including administrators. Playlist listings used by apps still show a restricted title and its images, but not its video or audio files, to someone who does not pass the rule.
 
@@ -71,12 +71,34 @@ When someone without an allowed group opens a restricted video, the site shows a
 
 - Subscription plans linked to one of the selected groups.
 - PayPerView plans linked to one of the selected groups.
+- A rental of just that video, when the PayPerView option below is on.
 
-A plan is listed only if buying it lets that person play the video: it must add an allowed group and satisfy the video's other access restrictions. Those restrictions can be satisfied by the video's user groups, access the viewer already owns, or a PPV plan that includes the title. A membership that does not unlock a paid-only title is not offered. Renting just that video is not offered, because a rental does not add the required group. Each button opens the plan's normal checkout. The plan marked **Most popular** in the Subscription plugin is highlighted. Visitors who are not signed in also see a **Sign In** button.
+A membership is listed only if buying it adds an allowed group and satisfies the video's other access restrictions. Those restrictions can be satisfied by the video's user groups, access the viewer already owns, or a PPV plan that includes the title. A membership that does not unlock a paid-only title is not offered. A single-title rental is listed only when enabled and eligible as described below. Each button opens the plan's normal checkout. The plan marked **Most popular** in the Subscription plugin is highlighted. Visitors who are not signed in also see a **Sign In** button.
 
-If no plan gives the required group, the page explains that the title is only for members of an authorized group. Link a Subscription or PPV plan to that group if you want to sell access.
+If no eligible membership or rental is available, the page explains that the title is only for members of an authorized group. Link a Subscription or PPV plan to that group if you want to sell membership access.
 
 Before selling access, test the plan as an ordinary viewer. If **Only for paid users** is enabled without any video/category user groups, adding membership alone may not grant access. The unlock page leaves out such plans; review the video's groups and the titles included in each PPV plan when configuring offers.
+
+## Let viewers rent a single restricted video
+
+With the current PayPerView update, **Allow renting videos that require a user group** is on by default. An eligible rental of that title can satisfy its mandatory rule (for example, a monthly subscriber renting one After Dark movie for 72 hours). To check the setting:
+
+1. Open **Plugins**, find **PayPerView** and click **Edit parameters**.
+2. Confirm **Allow renting videos that require a user group** is on and save if needed. An existing saved off setting is preserved after updating; enable it manually if you want rentals.
+3. Make sure the restricted videos are in a PPV rental plan (PayPerView → **PPV Videos**). A video that is in no active rental plan stays members-only.
+
+The **Unlock this content** page then also shows a **Rent this title** card with the plan's price and rental period. The rental unlocks only that video, until the rental ends; the viewer does not join the group. Cancelled rentals, inactive plans and inactive video links do not pass the rule. Turn the option off to require membership even for viewers with a title rental. Memberships keep working as before. In the FlixHouse apps, After Dark stays hidden from non-members; allowing single-title rentals does not expose its category listing. A viewer who opens an eligible title directly can still rent it.
+
+To check it, sign in as a user without the group, rent one restricted video and play it; another restricted video must stay locked.
+
+## Ads for a plan that covers only one category
+
+When the ad plugin hides ads for paid users (GoogleAds_IMA **Do not show ads for paid users**), any active subscription removes ads from the whole site. For a plan that should remove ads only from its own videos, such as After Dark:
+
+1. Open **Plugins**, find **Subscription** and click **Edit parameters**.
+2. In **Plans that remove ads only from their own videos**, type the plan's ID (for several plans, separate the IDs with commas) and save. To find the ID, open the subscription plans page and copy the link of the plan's button: the number after `plans_id=` is the ID.
+
+A subscriber who has only that plan sees no ads on the videos of the plan's user groups and normal ads on the other videos. A subscriber who also has an ad-free plan stays ad-free everywhere. Test it on the website and in each app with an account that has only that plan.
 
 Moving a video into a restricted category can leave its old source in cached Roku/Vizio output until that cache expires. Custom plugin feeds need their own review. These delivery and cache limitations must be resolved or accepted before enabling rules on a production catalog.
 

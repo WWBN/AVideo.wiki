@@ -6,7 +6,7 @@ Follow the [visual rental example](Video-Access-and-Payment-Guide#4-rent-one-les
 
 PayPerView is a paid add-on, available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/). For lives, see [PayPerView Live](PayPerView-Live-Plugin).
 
-To keep a category exclusive to particular members while still offering rentals elsewhere, configure [mandatory playback access rules](Playback-Access-Rules). A rental or free playback with ads cannot bypass that prerequisite. With the coordinated PayPerView update, users missing the required group are refused before a normal video rental debit; instead of an error they see an **Unlock this content** page that lists the PPV and subscription plans giving that group. Membership and ad-free benefits remain separate decisions.
+Configure [mandatory playback access rules](Playback-Access-Rules) to require particular memberships. With the current PayPerView update, `allowRentalOfGroupRestrictedVideos` is on by default: an eligible rental of a title can also satisfy its mandatory rule. Turn it off if the category must remain exclusive to members even when a title has a rental plan. Free playback with ads does not satisfy the rule. Users missing the required group see an **Unlock this content** page that lists the PPV and subscription plans giving that group, plus the video's eligible rental when the option is on. Membership and ad-free benefits remain separate decisions.
 
 ---
 
@@ -80,6 +80,7 @@ See also [options for paying content producers](Options-for-Paying-Content-Produ
 | `doNotShowAdsForPaidUsers` | Buyers see no ads on the video they bought | on |
 | `hideActionButton` | Hides the PPV buy button on video pages | off |
 | `userGroupPPVGrantsSpecificVideoOnly` | For plans attached to a user group: paying for one video gives access to that video only. Off: access to all videos of the group. | on |
+| `allowRentalOfGroupRestrictedVideos` | Videos under a [mandatory playback rule](Playback-Access-Rules#let-viewers-rent-a-single-restricted-video) can also be rented one by one, when they are in an active rental plan. The rental unlocks only that video. A saved off setting is preserved after updating. | on |
 | `payPerViewBuyLabel` | Text of the buy button | **Buy Now** |
 
 ---
@@ -176,7 +177,9 @@ The plan history and its Active/Expired totals use the saved access timestamp. T
 
 **Why was payment recorded but playback denied?** Check the purchase and its expiration in **PPV Users**, the account used, and the video's privacy and user groups.
 
-**Does PPV require the selected groups too?** Ordinary visibility groups and plugin access are alternative ways to grant access. A [mandatory playback group rule](Playback-Access-Rules) is checked first and cannot be replaced by a normal rental. Test the complete combination with a normal buyer account.
+For a mandatory playback rule with single-title rentals enabled, the rental, its video link and its PPV plan must all remain active, and the rental must not have expired. Wallet and direct-card checkouts reject ineligible selections before payment; Stripe wallet funding, PayPal and Bitcoin checkout details use the same eligibility check. A verified payment that can no longer fulfill the rental keeps its wallet credit for resolution rather than charging again.
+
+**Does PPV require the selected groups too?** Ordinary visibility groups and plugin access are alternative ways to grant access. A [mandatory playback group rule](Playback-Access-Rules) is checked first and cannot be replaced by a normal rental, unless `allowRentalOfGroupRestrictedVideos` is on: then a rental of that video also passes the rule. Test the complete combination with a normal buyer account.
 
 **I do not see the Decision reports button.** Update the PayPerView plugin to the latest version, then reload the Plugins page.
 
