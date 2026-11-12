@@ -52,11 +52,13 @@ To hide the promotion, open **Admin Panel → Plugins → CustomizeAdvanced → 
 
 [Watch Local Encoder from file selection to Sent (MP4)](images/upload-guides/local-encoder-from-file.mp4). This real local upload starts after a successful connection; no password entry is recorded.
 
+The project's [first-upload walkthrough](https://github.com/YPT-ME/Local-Encoder#watch-your-first-upload) adds English narration and captions, explains the connection screen and checks playback on AVideo. Its [user guide](https://github.com/YPT-ME/Local-Encoder/blob/main/docs/user-guide.md#connect-and-send) compares **Files**, **Folder** and **Link** and provides the same steps in writing.
+
 Select **Files**, choose the source, fill the optional details and select **Add to queue**. Keep the program and computer running through **Download**, **Convert** and **Send**. Wait for **Sent → The video is on your site. → Open video**. A progress bar at 99% has not finished yet. The [visual guide](Upload-Visual-Guide#2-prepare-and-upload-with-local-encoder) also explains Files, Folder and Link.
 
 ## Get started
 
-1. Open the [Local Encoder project](https://github.com/YPT-ME/Local-Encoder) and follow **Download for your computer**, or choose the package for your computer in the [latest release](https://github.com/YPT-ME/Local-Encoder/releases/latest). Use the ready-to-use program, rather than GitHub's **Code** or **Source code** downloads. Python and a separate FFmpeg installation are not needed for these packages.
+1. Open the [Local Encoder project](https://github.com/YPT-ME/Local-Encoder#download) and follow **Download**, or choose the package for your computer in the [latest release](https://github.com/YPT-ME/Local-Encoder/releases/latest). Use the ready-to-use program, rather than GitHub's **Code** or **Source code** downloads. Python and a separate FFmpeg installation are not needed for these packages.
 2. Extract the whole package and open **LocalEncoder** (**LocalEncoder.exe** on Windows). Keep the extracted files together. The program opens its control page in your browser.
 3. Enter your **AVideo site address**, **username** and **password**, then click **Connect**. Use an account with [upload permission](About-Video-Upload#who-can-upload). Your computer must be able to reach the site.
 4. Add a single video link or choose **Files** or **Folder**. Optionally set a title, description and category. Leave advanced options at their defaults to let the program choose compatible formats and qualities.
@@ -65,7 +67,7 @@ Select **Files**, choose the source, fill the optional details and select **Add 
 
 Keep your site's **Encoder URL** pointing to a working Web Encoder. Do not replace it with the Local Encoder page address or remove the Web Encoder when you start using Local Encoder. The local browser page controls the program on your computer; it does not provide the Web Encoder services listed above.
 
-For updates, finish current jobs, quit the old program, extract the new download and open the new copy. See the [project's installation and update instructions](https://github.com/YPT-ME/Local-Encoder#download-for-your-computer-recommended).
+For updates, finish current jobs, quit the old program, extract the new download and open the new copy. See the [project's installation and update instructions](https://github.com/YPT-ME/Local-Encoder/blob/main/docs/user-guide.md#update).
 
 ## Related guides
 
