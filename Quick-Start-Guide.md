@@ -8,9 +8,9 @@ Some labels can be renamed by the site, and some menus appear only when a plugin
 
 Follow a real AVideo site walkthrough: watch the pointer open menus, click tabs, type a title and description, upload a poster, and review the resulting video. The same demonstration explores membership plans, individual rentals, live controls and VAST/VMAP advertising. The site stays on screen throughout; there are no presentation slides or promotional title cards.
 
-<video controls preload="metadata" width="1000" poster="https://raw.githubusercontent.com/wiki/WWBN/AVideo/images/quickstart/avideo-quick-start-poster.jpg" src="https://raw.githubusercontent.com/wiki/WWBN/AVideo/images/quickstart/avideo-quick-start.mp4">
-  Your browser cannot play this video inline. <a href="https://raw.githubusercontent.com/wiki/WWBN/AVideo/images/quickstart/avideo-quick-start.mp4">Open the MP4 video</a>.
-</video>
+
+https://github.com/user-attachments/assets/ffa3e747-eeb5-4e66-95e2-4277594e1455
+
 
 [Open or download the video](images/quickstart/avideo-quick-start.mp4) · [English captions](images/quickstart/avideo-quick-start.en.vtt) · [Read the transcript](images/quickstart/avideo-quick-start-transcript.txt)
 
