@@ -38,6 +38,16 @@ The shared tag query and the website tag/playlist callers retain their existing 
 
 `tests/Security/ApiTagsVideoListingTest.php` executes the production API method, cleanup, tag query builder, status helper, duration helpers and playlist converter with in-memory database/media dependencies. It covers password redaction, IDs, status/group filtering, empty results, unavailable files, indexes, audio arguments and posters. It does not execute FFmpeg, verify storage/CDN delivery or exercise a native mobile client.
 
+## Program and related-video password flags
+
+Reviewed on 2026-11-13 against the local, uncommitted GHSA-7qrc-6vhr-4rhj changes. With `playlists_id`, `video_from_program` checks `PlayList::canSee()` and cleans each raw playlist video row before `PlayLists::videosToPlaylist()` enriches it. `audio_from_program` delegates to that same method with `audioOnly`. `video_password` remains a presence flag (`''` or `'1'`); other column names matching `/pass/i` are removed. Video selection, ordering, indexes, paths, durations, progress and playlist/channel metadata retain their existing contracts. `PlayLists::getLiveLink()` still uses the unchanged raw playlist query directly for its server-side existence check.
+
+The default program listing and the primary video/program API rows use `Video::getAllVideos()` or `Video::getVideo()`, which call `Video::getInfo()`. That helper cleans both freshly loaded rows and cache-hit rows after merging database values. Related-video rows are a separate path: the category and supplemental queries in `Video::getRelatedMovies()` now clean their raw rows too. The series branch already uses `Video::getAllVideos()`. Playback checks still use the flag and verify the submitted password against the stored value through a `Video` instance; clients must not expect the stored password/hash in a listing.
+
+`VideosListCacheHandler` includes `videoPasswordFormatVersion` in its catalog cache key so snapshots containing old raw related-video passwords are not reused. `SectionFirstPage` also versions the internal `_listingContext` HTTP-cache parameter, and YouPHPFlix2 versions its first-page cache name: otherwise cached program sections could retain old playlist passwords. These changes replace cache namespaces without deleting source data or changing the public section endpoint URLs. Independently cached responses in external clients/proxies may need to expire or be refreshed by their own operators.
+
+`tests/Security/ApiVideoFromProgramPasswordTest.php` executes the production program/audio methods, playlist converter, related-video query method, cleanup helper, catalog cache-key/lookup methods, section constructor and YouPHPFlix2 first-page cache lookup with in-memory dependencies. It covers plaintext/hash redaction, presence flags, removal of other password columns, playlist refusal, audio enrichment, indexes/timing, both related queries and exclusion of legacy catalog, section HTTP and Flix first-page snapshots. It does not exercise a real database, FFmpeg, storage/CDN delivery, native mobile clients or deployed third-party caches.
+
 ## Cookies and cross-origin requests
 
 Router preflight handling, actual-response CORS behavior, browser cookies, bearer tokens and request credentials are distinct mechanisms. Inspect the relevant layer when a client works in one environment and fails in another.
