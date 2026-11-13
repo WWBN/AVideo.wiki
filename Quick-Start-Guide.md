@@ -4,6 +4,31 @@ Use this guide after AVideo is installed and opens in a browser. It covers the f
 
 Some labels can be renamed by the site, and some menus appear only when a plugin is enabled.
 
+## Watch: build your video business
+
+Follow a real AVideo site walkthrough: watch the pointer open menus, click tabs, type a title and description, upload a poster, and review the resulting video. The same demonstration explores membership plans, individual rentals, live controls and VAST/VMAP advertising. The site stays on screen throughout; there are no presentation slides or promotional title cards.
+
+<video controls preload="metadata" width="1000" poster="https://raw.githubusercontent.com/wiki/WWBN/AVideo/images/quickstart/avideo-quick-start-poster.jpg" src="https://raw.githubusercontent.com/wiki/WWBN/AVideo/images/quickstart/avideo-quick-start.mp4">
+  Your browser cannot play this video inline. <a href="https://raw.githubusercontent.com/wiki/WWBN/AVideo/images/quickstart/avideo-quick-start.mp4">Open the MP4 video</a>.
+</video>
+
+[Open or download the video](images/quickstart/avideo-quick-start.mp4) · [English captions](images/quickstart/avideo-quick-start.en.vtt) · [Read the transcript](images/quickstart/avideo-quick-start-transcript.txt)
+
+| Position | What you will see | Continue with |
+| --- | --- | --- |
+| 0:00 | Choose an upload method | [Visual upload guide](Upload-Visual-Guide) |
+| 0:23 | Edit the video and viewing access | [Video information and privacy](User-manual#fill-in-the-video-information) |
+| 0:49 | Add the preview image | [Add a poster](Upload-Visual-Guide#add-a-clear-poster) |
+| 1:07 | Check playback | [Playback help](What-to-do-if-your-video-does-not-play) |
+| 1:24 | Explore a membership plan | [Subscriptions](Subscription-Plugin) |
+| 1:51 | Explore individual rentals | [Access and payment guide](Video-Access-and-Payment-Guide) |
+| 2:15 | Prepare a live broadcast | [Start a live stream](How-to-make-a-live-stream) |
+| 2:43 | Prepare an advertising campaign | [AD Server](AD_Server-Plugin) |
+| 3:10 | Find VAST and VMAP integration | [VAST/VMAP integration](GoogleAds_IMA---Videos-Ads-on-your-page) |
+| 3:37 | Return to your first video | [Your first successful setup](#your-first-successful-setup) |
+
+The English presenter uses the synthetic **OpenAI Cedar** voice. Captured in the real local AVideo site, with chapter cuts and original Academy material. File selection happens through the browser's file-input control; sign-in and credentials are excluded or redacted. The lesson upload, information save, poster upload and playback are completed operations. Existing subscription/rental plans are reviewed without making a purchase. Live and ad campaign forms are unsaved previews; no broadcast or ad campaign is started. Some features require paid plugins, a live server, payment providers or other services. Ad delivery and business results depend on your setup and providers.
+
 ## What you need
 
 - The address of your AVideo site

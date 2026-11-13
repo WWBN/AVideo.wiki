@@ -6,6 +6,7 @@ Your site's theme, enabled plugins and account permissions can change which opti
 
 | I want to... | Illustrated guide | What to look for |
 | --- | --- | --- |
+| Follow someone using AVideo | [Quick Start video](Quick-Start-Guide#watch-build-your-video-business) | Real site, visible pointer, clicks, typing, upload, poster, playback, plans, live controls and VAST/VMAP settings |
 | Add videos in different ways | [Visual upload guide](Upload-Visual-Guide) | Contextual menu animation, Web/Local Encoder upload videos, direct upload, URL import, hosted links and bulk selection |
 | Find a video to edit | [My videos](User-manual#my-videos) | Search, filters and the matching lesson |
 | Add a title, description and poster | [Video information](User-manual#fill-in-the-video-information) | **Meta Data** and **Images** are separate tabs |

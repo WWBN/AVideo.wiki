@@ -1,0 +1,32 @@
+AVideo Quick Start — A Real Site Walkthrough
+Synthetic English narration: OpenAI Cedar
+
+00:00:00.000 — Choose an upload method
+Let's put a video on a site you control. I'm already signed in to AVideo. Here in My videos, I'll open the camera menu. Direct upload is for a file that's already ready to play. The Web Encoder prepares other source files, and Local Encoder can prepare them on your computer. For this example, I'll choose Direct upload and select an original Academy lesson.
+
+00:00:23.400 — Edit the video and viewing access
+The file has arrived. Now let's make it useful to a viewer. I'll open Meta Data, type a clear title, and add a short description. These are the details people use to understand what they're about to watch. Under Privacy, I'll choose Unlisted while I review the lesson. Then Save. Unlisted keeps it out of the public listing, but anyone with its link may still open it.
+
+00:00:49.280 — Add the preview image
+Let's give the lesson a clear preview image. In Images, I'll choose Poster and select the artwork. The image has its own Upload button, separate from the video file. Once it finishes, we can check how the lesson looks in the list. Use an image you're allowed to publish.
+
+00:01:07.360 — Check playback
+Here's the uploaded lesson in AVideo's player. I'll start playback and try the progress bar. This is the check to make before sharing: does the video load, play, and seek correctly? Once you're happy with the content and viewing access, you can decide how it fits into your site.
+
+00:01:24.200 — Explore a membership plan
+Now let's look at a member library. In Subscription, I'll open Plans and find our Academy membership. The price is nine ninety-nine, and this example gives access for thirty days. Below, the selected user group connects the plan to the member content. I'm reviewing an existing demonstration plan here. A membership can give people a reason to return for your next lesson or premium series.
+
+00:01:51.560 — Explore individual rentals
+For a single workshop or special release, open Pay Per View. I'll find the Academy rental plan. Here are its price and forty-eight-hour access period. In PPV Videos, I'll choose that plan and search for the lesson. The included switch shows which video belongs to this offer. You can build an individual rental alongside a subscription, instead of charging every viewer for the whole library.
+
+00:02:15.160 — Prepare a live broadcast
+Let's open the live controls. Stream Software gives you the connection details for an application such as OBS; I've hidden the credentials. Under Stream Meta Data, I'll type a workshop title. Restream lets you configure destinations on other platforms. Further down, you can review recording and scheduling options. I'm preparing a preview here, not starting a broadcast. Live delivery needs a configured live server, and recording and ticketing have their own requirements.
+
+00:02:43.600 — Prepare an advertising campaign
+If you want some videos to stay free, here's another option: advertising. In AD Server, I'll type a campaign name, choose the dates and set an impression limit. I'll leave the campaign inactive while it's being prepared. This VMAP link describes the ad breaks for a compatible player; VAST describes the ad itself. This is an unsaved example, so no campaign or advertisement is being activated.
+
+00:03:10.160 — Find VAST and VMAP integration
+For an external ad provider, open Plugins and filter for advertising. Here is GoogleAds IMA. Its parameters include your ad tag and the choices for ad placement. The add-on supports VAST and VMAP tags, including providers other than Google. You configure the experience; your ad provider and the viewer's device affect actual ad delivery. This is a paid add-on, and I'm only reviewing the settings.
+
+00:03:37.680 — Return to your first video
+Back in My videos, I'll find the lesson we just uploaded. One video is a good starting point. From here, you can build a member library, offer a rental, plan a live workshop, or explore advertising. Follow the Quick Start Guide below for the setup steps, and test each experience as an ordinary viewer before inviting your audience.

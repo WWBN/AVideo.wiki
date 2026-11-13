@@ -12,6 +12,7 @@ This documentation is organized by what you want to accomplish. You do not need 
 | Follow screenshots and short walkthroughs | [Visual Guides](Visual-Guides) |
 | Finish installing in the browser | [Installation Setup Page](Installation-Setup-Page) |
 | Configure a new installation | [Quick Start Guide](Quick-Start-Guide) |
+| Follow a real site walkthrough | [Quick Start video: uploads and business options](Quick-Start-Guide#watch-build-your-video-business) |
 | Manage users, videos, plugins, and settings | [Admin Manual](Admin-Manual) |
 | Find the guide for a plugin | [Plugin Documentation Index](Plugin-Documentation-Index) |
 | Understand AVideo terminology | [Glossary](Glossary-of-Terms) |

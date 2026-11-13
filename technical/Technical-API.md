@@ -24,6 +24,16 @@ Metadata fields and actual playable source URLs have different access implicatio
 
 Responses joining user data must follow the current API field-filtering behavior. A computed display name and a raw database user row are different data contracts.
 
+## Live rows in category video listings
+
+Reviewed on 2026-11-13 against the local, uncommitted GHSA-75v5-gj76-crfw changes. With `catName` and no `videos_id` or `videoType`, `get_api_video()` can prepend live rows from `getLiveVideosFromCategory()`. These arrays have no `filename`. They now pass through the same `removeSensitiveUserFields()` check as VOD rows before the enrichment loop skips them. A valid APISecret or an authenticated caller matching that row's `users_id` retains the fields; other callers lose exactly the top-level fields in `getSensitiveUserFields()`. `emailVerified` is not in that shared list and remains present.
+
+Public live metadata, `identification`, `UserPhoto`, `images`, `stats` and `videos.m3u8` retain their existing values. The accepted key/HLS behavior is unchanged. `PlaybackAccess::filterVideoRows()` still runs afterward for callers without a valid APISecret. Gallery category pages and channel pages call the live helpers directly and retain their existing server-side rendering behavior. `SectionFirstPage` adds a `videoType` parameter, so its normal sections do not enter this live-row merge branch.
+
+`VideosListCacheHandler` includes `liveUserFieldsFormatVersion` in its catalog key. This excludes older snapshots containing raw live user fields, which otherwise return before the sanitization loop. Existing user, APISecret and request cache partitioning remains in place. Independently cached responses in external clients/proxies need their own expiry or refresh.
+
+`tests/Security/ApiLiveRowUserFieldsTest.php` executes the production loop prologue and catalog cache-key/lookup methods with in-memory dependencies. It covers anonymous and unrelated-user filtering, owner/APISecret exemptions, exact field removal for live/VOD/filename-less rows, retained playback metadata, early continuation and rejection of legacy snapshots. It does not exercise the entire HTTP endpoint, a real database/live server, native mobile clients or third-party frontends.
+
 ## Subscribed tag playlists
 
 Reviewed on 2026-11-09 against the local, uncommitted GHSA-3w98-8958-84rh changes. `API::get_api_tags()` returns all tag records, with a playlist envelope only for subscribed tags. An unsubscribed tag retains `videos: []`. A subscribed tag with no remaining videos retains an envelope whose nested `videos` array is empty; selected video ID, indexes, duration and progress are zero, and title/path are empty. Its photo remains the placeholder.

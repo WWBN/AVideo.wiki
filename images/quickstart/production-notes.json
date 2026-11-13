@@ -1,0 +1,241 @@
+{
+  "revision": 2,
+  "created_on": "2026-11-13",
+  "duration_seconds": 241.462,
+  "resolution": [
+    1280,
+    800
+  ],
+  "voice": "OpenAI Cedar (synthetic English narration)",
+  "narration_method": "OpenAI Speech API, gpt-4o-mini-tts; no demo application used for this revision.",
+  "authorized_budget_usd": 5,
+  "narration_requests": 10,
+  "billing_note": "Exact billing total is not returned by the speech download and is not asserted.",
+  "visual_method": "Only recordings of the real local AVideo browser viewport. Visible pointer and click ring follow real mouse events; clicks, scrolling and typing operate the actual site. Chapter cuts only; no slides, promotional cards, screenshot inserts, artificial freezes, loops, speed changes or composited layout.",
+  "capture_notes": "Chrome with isolated in-memory sessions. Authentication and file dialogs excluded. Credentials and account balance redacted. English captions are optional through the companion player, leaving the interface unobstructed when disabled.",
+  "demonstration_changes": {
+    "video_id": 5459,
+    "title": "Academy | Launch Your First Video",
+    "status": "Unlisted",
+    "media": "Original 12-second silent Academy lesson and original poster uploaded through the real interface.",
+    "other_changes": "No plan changes or purchases. Live/ad campaign forms not saved; no stream started, plugin enabled/updated or service restarted. No application source changes."
+  },
+  "verification": {
+    "full_decode": "passed",
+    "source_frame_parity": [
+      {
+        "chapter": "upload",
+        "mean_pixel_difference_from_live_capture": 0.729
+      },
+      {
+        "chapter": "details",
+        "mean_pixel_difference_from_live_capture": 0.335
+      },
+      {
+        "chapter": "poster",
+        "mean_pixel_difference_from_live_capture": 0.612
+      },
+      {
+        "chapter": "playback",
+        "mean_pixel_difference_from_live_capture": 0.902
+      },
+      {
+        "chapter": "members",
+        "mean_pixel_difference_from_live_capture": 0.368
+      },
+      {
+        "chapter": "rentals",
+        "mean_pixel_difference_from_live_capture": 0.286
+      },
+      {
+        "chapter": "live",
+        "mean_pixel_difference_from_live_capture": 0.599
+      },
+      {
+        "chapter": "ads",
+        "mean_pixel_difference_from_live_capture": 0.342
+      },
+      {
+        "chapter": "ima",
+        "mean_pixel_difference_from_live_capture": 0.628
+      },
+      {
+        "chapter": "finish",
+        "mean_pixel_difference_from_live_capture": 0.583
+      }
+    ],
+    "native_chrome_controls_audio_and_seeking": [
+      {
+        "chapter": "upload",
+        "time": 0.465623,
+        "width": 1280,
+        "height": 800,
+        "error": null,
+        "controls": true,
+        "audioBytes": 17145
+      },
+      {
+        "chapter": "details",
+        "time": 23.68785,
+        "width": 1280,
+        "height": 800,
+        "error": null,
+        "controls": true,
+        "audioBytes": 141591
+      },
+      {
+        "chapter": "poster",
+        "time": 49.669878,
+        "width": 1280,
+        "height": 800,
+        "error": null,
+        "controls": true,
+        "audioBytes": 172809
+      },
+      {
+        "chapter": "playback",
+        "time": 67.656737,
+        "width": 1280,
+        "height": 800,
+        "error": null,
+        "controls": true,
+        "audioBytes": 288642
+      },
+      {
+        "chapter": "members",
+        "time": 84.530833,
+        "width": 1280,
+        "height": 800,
+        "error": null,
+        "controls": true,
+        "audioBytes": 391280
+      },
+      {
+        "chapter": "rentals",
+        "time": 111.95149,
+        "width": 1280,
+        "height": 800,
+        "error": null,
+        "controls": true,
+        "audioBytes": 425706
+      },
+      {
+        "chapter": "live",
+        "time": 135.542083,
+        "width": 1280,
+        "height": 800,
+        "error": null,
+        "controls": true,
+        "audioBytes": 468847
+      },
+      {
+        "chapter": "ads",
+        "time": 163.973875,
+        "width": 1280,
+        "height": 800,
+        "error": null,
+        "controls": true,
+        "audioBytes": 508494
+      },
+      {
+        "chapter": "ima",
+        "time": 190.49154,
+        "width": 1280,
+        "height": 800,
+        "error": null,
+        "controls": true,
+        "audioBytes": 600396
+      },
+      {
+        "chapter": "finish",
+        "time": 218.041361,
+        "width": 1280,
+        "height": 800,
+        "error": null,
+        "controls": true,
+        "audioBytes": 662438
+      }
+    ],
+    "loaded_english_caption_cues": 69,
+    "loudness": {
+      "input_i": "-17.26",
+      "input_tp": "-1.21",
+      "input_lra": "4.30",
+      "input_thresh": "-27.92",
+      "output_i": "-17.09",
+      "output_tp": "-1.50",
+      "output_lra": "4.00",
+      "output_thresh": "-27.75",
+      "normalization_type": "dynamic",
+      "target_offset": "0.09"
+    },
+    "narration_transcript_match_ratios": {
+      "upload": 0.9924,
+      "details": 0.942,
+      "poster": 0.9899,
+      "playback": 0.98,
+      "members": 0.9466,
+      "rentals": 0.9701,
+      "live": 0.9722,
+      "ads": 0.9925,
+      "ima": 0.9296,
+      "finish": 1.0
+    },
+    "actual_upload_and_playback": {
+      "saved_video_status": "Verified u / Unlisted in the local database after the real Save",
+      "subscription_plan_review": "Existing Academy Membership, read-only; no save",
+      "rental_plan_review": "Existing 48-hour Academy rental and included video; no purchase or mutation",
+      "live": "Settings preview only; no save, broadcast, external restream, camera permission or service change",
+      "advertising": "Unsaved inactive campaign preview; AD Server activation preserved",
+      "ima": "Parameters reviewed without saving or changing plugin status",
+      "poster": "Original Academy artwork uploaded through the real image Upload control",
+      "playback": {
+        "duration": 12.083333,
+        "width": 960,
+        "height": 540,
+        "time": 7.4331,
+        "error": null
+      }
+    }
+  },
+  "limitations": [
+    "Local test site; production and mobile device flows were not exercised.",
+    "Live and advertising sections review setup options, not a completed broadcast, active ad delivery or revenue.",
+    "Existing subscription/rental plans are reviewed without a new checkout or payment.",
+    "GoogleAds IMA showed an existing installed-version update notice; the plugin was not updated.",
+    "Speech was compared with local word-timed transcription; this is not a human listening review.",
+    "Wiki changes remain local; public URLs for this revision require separate authorized publication."
+  ],
+  "assets": [
+    {
+      "file": "avideo-quick-start-poster.jpg",
+      "bytes": 138310,
+      "sha256": "727bfe42ca64e355711f2c643b32ce689cb831d5611ec8db7aa4ea8900b74f30"
+    },
+    {
+      "file": "avideo-quick-start-preview.html",
+      "bytes": 2456,
+      "sha256": "3ae4f6fb02f1404780d91eeaa469ed41be5505a4c9f555637acf4af1645dd42f"
+    },
+    {
+      "file": "avideo-quick-start-transcript.txt",
+      "bytes": 4229,
+      "sha256": "64e7ec9013ed397437533f4738d4590c5b37c79776c4e0bc93d0682dcb6327e4"
+    },
+    {
+      "file": "avideo-quick-start.en.vtt",
+      "bytes": 6019,
+      "sha256": "9003e1b9464049eb69f49518f1542d04eb33f444e046d7b3149947602dbfffa9"
+    },
+    {
+      "file": "avideo-quick-start.mp4",
+      "bytes": 10627408,
+      "sha256": "020673120f99d18b86d747040e5ef3036e4a2534686fbe0209f4a82f1da59b9b"
+    },
+    {
+      "file": "narration.json",
+      "bytes": 12773,
+      "sha256": "cc2d07879700849c4647417e20e7bb2e249ed58c767ffe3e0ee685d792c7d8dc"
+    }
+  ]
+}

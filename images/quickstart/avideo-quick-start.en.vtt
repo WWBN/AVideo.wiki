@@ -1,0 +1,208 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.310
+Let's put a video on a site you control.
+
+00:00:03.070 --> 00:00:04.470
+I'm already signed in to AVideo.
+
+00:00:05.230 --> 00:00:07.530
+Here in My videos, I'll open the camera menu.
+
+00:00:08.270 --> 00:00:11.170
+Direct upload is for a file that's already ready to play.
+
+00:00:11.830 --> 00:00:15.890
+The Web Encoder prepares other source files, and Local Encoder can prepare them on
+
+00:00:15.890 --> 00:00:16.270
+your computer.
+
+00:00:17.170 --> 00:00:21.350
+For this example, I'll choose Direct upload and select an original Academy lesson.
+
+00:00:23.750 --> 00:00:24.730
+The file has arrived.
+
+00:00:25.630 --> 00:00:27.230
+Now let's make it useful to a viewer.
+
+00:00:28.250 --> 00:00:31.850
+I'll open Meta Data, type a clear title, and add a short description.
+
+00:00:32.910 --> 00:00:35.950
+These are the details people use to understand what they're about to watch.
+
+00:00:36.790 --> 00:00:40.190
+Under Privacy, I'll choose Unlisted while I review the lesson.
+
+00:00:41.170 --> 00:00:41.410
+Then Save.
+
+00:00:42.430 --> 00:00:46.150
+Unlisted keeps it out of the public listing, but anyone with its link may still
+
+00:00:46.150 --> 00:00:46.530
+open it.
+
+00:00:49.630 --> 00:00:52.150
+Let's give the lesson a clear preview image.
+
+00:00:53.010 --> 00:00:55.710
+In Images, I'll choose Poster and select the artwork.
+
+00:00:56.610 --> 00:00:59.750
+The image has its own Upload button, separate from the video file.
+
+00:01:00.470 --> 00:01:03.290
+Once it finishes, we can check how the lesson looks in the list.
+
+00:01:04.250 --> 00:01:05.530
+Use an image you're allowed to publish.
+
+00:01:07.710 --> 00:01:10.130
+Here's the uploaded lesson in AVideo's player.
+
+00:01:10.930 --> 00:01:12.690
+I'll start playback and try the progress bar.
+
+00:01:13.410 --> 00:01:17.430
+This is the check to make before sharing: does the video load, play, and seek
+
+00:01:17.610 --> 00:01:17.870
+correctly?
+
+00:01:18.770 --> 00:01:22.110
+Once you're happy with the content and viewing access, you can decide how it fits
+
+00:01:22.110 --> 00:01:22.630
+into your site.
+
+00:01:24.550 --> 00:01:26.090
+Now let's look at a member library.
+
+00:01:27.010 --> 00:01:30.810
+In Subscription, I'll open Plans and find our Academy membership.
+
+00:01:32.130 --> 00:01:36.210
+The price is nine ninety-nine, and this example gives access for thirty days.
+
+00:01:37.230 --> 00:01:41.130
+Below, the selected user group connects the plan to the member content.
+
+00:01:42.230 --> 00:01:44.670
+I'm reviewing an existing demonstration plan here.
+
+00:01:45.570 --> 00:01:49.130
+A membership can give people a reason to return for your next lesson or premium
+
+00:01:49.130 --> 00:01:49.490
+series.
+
+00:01:51.910 --> 00:01:54.870
+For a single workshop or special release, open Pay Per View.
+
+00:01:55.670 --> 00:01:57.050
+I'll find the Academy rental plan.
+
+00:01:57.610 --> 00:02:00.110
+Here are its price and forty-eight-hour access period.
+
+00:02:00.850 --> 00:02:04.150
+In PPV Videos, I'll choose that plan and search for the lesson.
+
+00:02:04.890 --> 00:02:07.370
+The included switch shows which video belongs to this offer.
+
+00:02:08.310 --> 00:02:12.050
+You can build an individual rental alongside a subscription, instead of charging
+
+00:02:12.050 --> 00:02:13.430
+every viewer for the whole library.
+
+00:02:15.510 --> 00:02:17.070
+Let's open the live controls.
+
+00:02:18.070 --> 00:02:21.370
+Stream Software gives you the connection details for an application such as OBS;
+
+00:02:22.250 --> 00:02:22.830
+I've hidden the credentials.
+
+00:02:24.090 --> 00:02:26.250
+Under Stream Meta Data, I'll type a workshop title.
+
+00:02:27.090 --> 00:02:29.470
+Restream lets you configure destinations on other platforms.
+
+00:02:30.550 --> 00:02:33.230
+Further down, you can review recording and scheduling options.
+
+00:02:34.130 --> 00:02:36.430
+I'm preparing a preview here, not starting a broadcast.
+
+00:02:37.470 --> 00:02:41.090
+Live delivery needs a configured live server, and recording and ticketing have
+
+00:02:41.090 --> 00:02:41.710
+their own requirements.
+
+00:02:43.950 --> 00:02:47.870
+If you want some videos to stay free, here's another option: advertising.
+
+00:02:48.810 --> 00:02:53.030
+In AD Server, I'll type a campaign name, choose the dates and set an impression
+
+00:02:53.030 --> 00:02:53.370
+limit.
+
+00:02:54.130 --> 00:02:56.690
+I'll leave the campaign inactive while it's being prepared.
+
+00:02:57.830 --> 00:03:02.710
+This VMAP link describes the ad breaks for a compatible player; VAST describes the
+
+00:03:02.710 --> 00:03:03.070
+ad itself.
+
+00:03:04.070 --> 00:03:08.350
+This is an unsaved example, so no campaign or advertisement is being activated.
+
+00:03:10.510 --> 00:03:14.410
+For an external ad provider, open Plugins and filter for advertising.
+
+00:03:15.510 --> 00:03:16.870
+Here is GoogleAds IMA.
+
+00:03:17.790 --> 00:03:20.990
+Its parameters include your ad tag and the choices for ad placement.
+
+00:03:21.990 --> 00:03:25.990
+The add-on supports VAST and VMAP tags, including providers other than Google.
+
+00:03:27.250 --> 00:03:31.310
+You configure the experience; your ad provider and the viewer's device affect
+
+00:03:31.310 --> 00:03:32.230
+actual ad delivery.
+
+00:03:33.330 --> 00:03:36.010
+This is a paid add-on, and I'm only reviewing the settings.
+
+00:03:38.030 --> 00:03:41.530
+Back in My videos, I'll find the lesson we just uploaded.
+
+00:03:42.450 --> 00:03:44.110
+One video is a good starting point.
+
+00:03:44.850 --> 00:03:50.330
+From here, you can build a member library, offer a rental, plan a live workshop, or
+
+00:03:50.330 --> 00:03:51.250
+explore advertising.
+
+00:03:52.390 --> 00:03:57.210
+Follow the Quick Start Guide below for the setup steps, and test each experience as
+
+00:03:57.210 --> 00:03:59.670
+an ordinary viewer before inviting your audience.

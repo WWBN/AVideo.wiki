@@ -2,6 +2,7 @@
 
 **Start**
 - [Quick Start Guide](Quick-Start-Guide)
+- [Watch the Quick Start video](Quick-Start-Guide#watch-build-your-video-business)
 - [User Manual](User-manual)
 - [Visual Guides](Visual-Guides)
 - [Admin Manual](Admin-Manual)

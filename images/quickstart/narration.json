@@ -1,0 +1,364 @@
+{
+  "language": "en-US",
+  "voice": "OpenAI Cedar (synthetic)",
+  "model": "gpt-4o-mini-tts",
+  "direction": "You are a friendly, experienced male software presenter using a website while explaining it to a business owner. Warm, human-sounding conversational American English, relaxed confidence, light enthusiasm and varied intonation. This is an actual screen walkthrough, not an advertisement voice. Pause briefly between actions so viewers can follow the mouse. Aim for 155 to 165 words per minute. Read exactly the script with no additions. Pronounce AVideo as \"A Video\", OBS as \"O B S\", VAST as \"vast\", and VMAP as \"vee map\".",
+  "duration_seconds": 241.44,
+  "chapters": [
+    {
+      "name": "upload",
+      "title": "Choose an upload method",
+      "start_seconds": 0,
+      "duration_seconds": 23.4,
+      "narration": "Let's put a video on a site you control. I'm already signed in to AVideo. Here in My videos, I'll open the camera menu. Direct upload is for a file that's already ready to play. The Web Encoder prepares other source files, and Local Encoder can prepare them on your computer. For this example, I'll choose Direct upload and select an original Academy lesson.",
+      "actions": [
+        {
+          "action": "Open the camera menu",
+          "start": 4.804,
+          "end": 8.589
+        },
+        {
+          "action": "Point to direct upload",
+          "start": 8.589,
+          "end": 9.034
+        },
+        {
+          "action": "Point to the Web Encoder",
+          "start": 10.007,
+          "end": 10.453
+        },
+        {
+          "action": "Point to Local Encoder",
+          "start": 13.007,
+          "end": 13.546
+        },
+        {
+          "action": "Open Direct upload",
+          "start": 16.008,
+          "end": 16.974
+        },
+        {
+          "action": "Point to Browse files",
+          "start": 19.998,
+          "end": 20.754
+        }
+      ]
+    },
+    {
+      "name": "details",
+      "title": "Edit the video and viewing access",
+      "start_seconds": 23.4,
+      "duration_seconds": 25.88,
+      "narration": "The file has arrived. Now let's make it useful to a viewer. I'll open Meta Data, type a clear title, and add a short description. These are the details people use to understand what they're about to watch. Under Privacy, I'll choose Unlisted while I review the lesson. Then Save. Unlisted keeps it out of the public listing, but anyone with its link may still open it.",
+      "actions": [
+        {
+          "action": "Open Meta Data",
+          "start": 2.014,
+          "end": 3.055
+        },
+        {
+          "action": "Type the lesson title",
+          "start": 4.004,
+          "end": 6.785
+        },
+        {
+          "action": "Type the description",
+          "start": 7.004,
+          "end": 10.625
+        },
+        {
+          "action": "Open Privacy",
+          "start": 13.01,
+          "end": 13.98
+        },
+        {
+          "action": "Choose Unlisted",
+          "start": 16.015,
+          "end": 16.762
+        },
+        {
+          "action": "Save the lesson",
+          "start": 19.012,
+          "end": 25.533
+        }
+      ]
+    },
+    {
+      "name": "poster",
+      "title": "Add the preview image",
+      "start_seconds": 49.28,
+      "duration_seconds": 18.08,
+      "narration": "Let's give the lesson a clear preview image. In Images, I'll choose Poster and select the artwork. The image has its own Upload button, separate from the video file. Once it finishes, we can check how the lesson looks in the list. Use an image you're allowed to publish.",
+      "actions": [
+        {
+          "action": "Open Images",
+          "start": 2.005,
+          "end": 3.158
+        },
+        {
+          "action": "Open Poster",
+          "start": 4.009,
+          "end": 4.902
+        },
+        {
+          "action": "Select the original poster artwork",
+          "start": 6.006,
+          "end": 8.034
+        },
+        {
+          "action": "Upload the poster image",
+          "start": 9.007,
+          "end": 12.925
+        }
+      ]
+    },
+    {
+      "name": "playback",
+      "title": "Check playback",
+      "start_seconds": 67.36,
+      "duration_seconds": 16.84,
+      "narration": "Here's the uploaded lesson in AVideo's player. I'll start playback and try the progress bar. This is the check to make before sharing: does the video load, play, and seek correctly? Once you're happy with the content and viewing access, you can decide how it fits into your site.",
+      "actions": [
+        {
+          "action": "Start playback",
+          "start": 2.007,
+          "end": 3.939
+        },
+        {
+          "action": "Use the progress bar",
+          "start": 7.013,
+          "end": 8.413
+        }
+      ]
+    },
+    {
+      "name": "members",
+      "title": "Explore a membership plan",
+      "start_seconds": 84.2,
+      "duration_seconds": 27.36,
+      "narration": "Now let's look at a member library. In Subscription, I'll open Plans and find our Academy membership. The price is nine ninety-nine, and this example gives access for thirty days. Below, the selected user group connects the plan to the member content. I'm reviewing an existing demonstration plan here. A membership can give people a reason to return for your next lesson or premium series.",
+      "actions": [
+        {
+          "action": "Open Plans",
+          "start": 1.008,
+          "end": 4.605
+        },
+        {
+          "action": "Find the membership",
+          "start": 4.605,
+          "end": 7.176
+        },
+        {
+          "action": "Open the Academy plan",
+          "start": 7.176,
+          "end": 8.073
+        },
+        {
+          "action": "Point to price",
+          "start": 10.008,
+          "end": 10.8
+        },
+        {
+          "action": "Point to the access period",
+          "start": 13.017,
+          "end": 13.432
+        },
+        {
+          "action": "Show the member group",
+          "start": 16.004,
+          "end": 16.822
+        }
+      ]
+    },
+    {
+      "name": "rentals",
+      "title": "Explore individual rentals",
+      "start_seconds": 111.56,
+      "duration_seconds": 23.6,
+      "narration": "For a single workshop or special release, open Pay Per View. I'll find the Academy rental plan. Here are its price and forty-eight-hour access period. In PPV Videos, I'll choose that plan and search for the lesson. The included switch shows which video belongs to this offer. You can build an individual rental alongside a subscription, instead of charging every viewer for the whole library.",
+      "actions": [
+        {
+          "action": "Find the rental plan",
+          "start": 2.01,
+          "end": 4.472
+        },
+        {
+          "action": "Open the rental plan",
+          "start": 5.017,
+          "end": 5.905
+        },
+        {
+          "action": "Point to rental price",
+          "start": 7.509,
+          "end": 8.365
+        },
+        {
+          "action": "Point to the 48-hour period",
+          "start": 9.018,
+          "end": 9.455
+        },
+        {
+          "action": "Open PPV Videos",
+          "start": 12.013,
+          "end": 15.682
+        },
+        {
+          "action": "Select the example rental",
+          "start": 15.682,
+          "end": 16.671
+        },
+        {
+          "action": "Find the included lesson",
+          "start": 16.671,
+          "end": 19.068
+        },
+        {
+          "action": "Point to the inclusion switch",
+          "start": 20.015,
+          "end": 20.8
+        }
+      ]
+    },
+    {
+      "name": "live",
+      "title": "Prepare a live broadcast",
+      "start_seconds": 135.16,
+      "duration_seconds": 28.44,
+      "narration": "Let's open the live controls. Stream Software gives you the connection details for an application such as OBS; I've hidden the credentials. Under Stream Meta Data, I'll type a workshop title. Restream lets you configure destinations on other platforms. Further down, you can review recording and scheduling options. I'm preparing a preview here, not starting a broadcast. Live delivery needs a configured live server, and recording and ticketing have their own requirements.",
+      "actions": [
+        {
+          "action": "Open Stream Software",
+          "start": 2.004,
+          "end": 2.898
+        },
+        {
+          "action": "Point to the redacted server settings",
+          "start": 4.012,
+          "end": 4.444
+        },
+        {
+          "action": "Open Stream Meta Data",
+          "start": 8.001,
+          "end": 9.018
+        },
+        {
+          "action": "Type a live workshop title",
+          "start": 10.002,
+          "end": 13.164
+        },
+        {
+          "action": "Open Restream",
+          "start": 14.008,
+          "end": 15.432
+        },
+        {
+          "action": "Review automatic recording",
+          "start": 17.009,
+          "end": 17.96
+        },
+        {
+          "action": "Review scheduling",
+          "start": 20.016,
+          "end": 20.794
+        }
+      ]
+    },
+    {
+      "name": "ads",
+      "title": "Prepare an advertising campaign",
+      "start_seconds": 163.6,
+      "duration_seconds": 26.56,
+      "narration": "If you want some videos to stay free, here's another option: advertising. In AD Server, I'll type a campaign name, choose the dates and set an impression limit. I'll leave the campaign inactive while it's being prepared. This VMAP link describes the ad breaks for a compatible player; VAST describes the ad itself. This is an unsaved example, so no campaign or advertisement is being activated.",
+      "actions": [
+        {
+          "action": "Type a campaign name",
+          "start": 4.007,
+          "end": 6.809
+        },
+        {
+          "action": "Choose the start date",
+          "start": 7.003,
+          "end": 8.679
+        },
+        {
+          "action": "Choose the end date",
+          "start": 9.003,
+          "end": 10.642
+        },
+        {
+          "action": "Set an impression limit",
+          "start": 11.014,
+          "end": 12.56
+        },
+        {
+          "action": "Leave the campaign inactive",
+          "start": 13.012,
+          "end": 13.018
+        },
+        {
+          "action": "Point to the VMAP link",
+          "start": 16.003,
+          "end": 16.694
+        },
+        {
+          "action": "Return to the unsaved campaign",
+          "start": 21.014,
+          "end": 21.579
+        }
+      ]
+    },
+    {
+      "name": "ima",
+      "title": "Find VAST and VMAP integration",
+      "start_seconds": 190.16,
+      "duration_seconds": 27.52,
+      "narration": "For an external ad provider, open Plugins and filter for advertising. Here is GoogleAds IMA. Its parameters include your ad tag and the choices for ad placement. The add-on supports VAST and VMAP tags, including providers other than Google. You configure the experience; your ad provider and the viewer's device affect actual ad delivery. This is a paid add-on, and I'm only reviewing the settings.",
+      "actions": [
+        {
+          "action": "Filter plugins for Ads",
+          "start": 2.004,
+          "end": 3.075
+        },
+        {
+          "action": "Open GoogleAds IMA parameters",
+          "start": 5.001,
+          "end": 6.531
+        },
+        {
+          "action": "Review the ad tag",
+          "start": 8.002,
+          "end": 8.671
+        },
+        {
+          "action": "Review placement settings",
+          "start": 11.008,
+          "end": 11.499
+        }
+      ]
+    },
+    {
+      "name": "finish",
+      "title": "Return to your first video",
+      "start_seconds": 217.68,
+      "duration_seconds": 23.76,
+      "narration": "Back in My videos, I'll find the lesson we just uploaded. One video is a good starting point. From here, you can build a member library, offer a rental, plan a live workshop, or explore advertising. Follow the Quick Start Guide below for the setup steps, and test each experience as an ordinary viewer before inviting your audience.",
+      "actions": [
+        {
+          "action": "Find the uploaded lesson",
+          "start": 1.001,
+          "end": 4.218
+        },
+        {
+          "action": "Point to the new video",
+          "start": 7.002,
+          "end": 7.926
+        },
+        {
+          "action": "Point to viewing status",
+          "start": 12.001,
+          "end": 12.435
+        }
+      ]
+    }
+  ]
+}

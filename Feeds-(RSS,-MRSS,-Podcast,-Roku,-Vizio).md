@@ -82,6 +82,12 @@ The playlist's videos are returned in the order configured for the program/serie
 playlist name and description for the feed metadata. Go to **My Channel > Program** tab to get a
 ready-made link/button for this instead of building the URL by hand.
 
+If the ordinary feed opens but a program feed returns HTTP 500, check the server's PHP
+error log. Older installations may report `Class "PlayList" not found`: update the core
+feed entry point to a revision that explicitly loads the playlist dependency. This fix
+applies to both fresh and cached program feeds and keeps playlist access checks in place.
+An HTTP 200 from the ordinary feed alone does not verify a program feed.
+
 ### Tag
 
 ```
