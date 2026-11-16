@@ -45,6 +45,8 @@ Treat stream keys as passwords.
 
 - Restreaming starts automatically when you start your live. Every **Active** destination receives the stream.
 - If a destination disconnects while you are still live, the **Restream Watchdog** restarts it (option **Enable Restream Watchdog**, on by default; it tries 3 times in 15 minutes by default).
+- A YouTube destination connected with the **YouTube** button gets a new YouTube video each time a live starts. If it reconnects during the same live, it continues the same YouTube video while YouTube still shows it as live. YouTube ends that video shortly after the stream stops, so a longer interruption starts a new video. If you run the restreamer on another server, update its AVideo copy too.
+- A temporary error checking YouTube does not deliberately create a different video: recovery retries instead. Updated components also check a reused video's status shortly after the restream starts; if YouTube ended it during startup, recovery requests a new video. Check playback on YouTube after a long interruption. Clicking **Stop** and then **Start** manually requests a new video.
 - The **Active Lives** button on the Restream tab shows the running restreams.
 - Admins see all restreams and their logs in **Admin Panel → Plugins**, **Live** row, **Edit Live Servers**, tabs **Live Restreams** and **Live Restreams Logs**.
 

@@ -212,6 +212,7 @@ sudo chmod 755 /etc/letsencrypt/renewal-hooks/deploy/reload-nginx-rtmp.sh
 3. Open the Stats Page URL in a browser. You should see the NGINX RTMP statistics page.
 4. In the plugin list, the **Live** row has a **Test Stats** button that checks the same address from AVideo.
 5. Start a stream with OBS ([how to](How-to-make-a-live-stream)) and watch it on the site.
+6. Recommended: the stats page shows the stream keys and the broadcaster's IP address to anyone who opens it. Once the test works, limit it to your AVideo server. In `/usr/local/nginx/conf/nginx.conf`, inside `location /stat {`, add `allow 127.0.0.1;`, `allow YOUR-AVIDEO-SERVER-IP;` and `deny all;`, then reload NGINX ([how](How-to-Restart-Nginx)). If AVideo now shows every live as offline, the IP is wrong: use the IP the site's server connects from.
 
 ## Problems
 

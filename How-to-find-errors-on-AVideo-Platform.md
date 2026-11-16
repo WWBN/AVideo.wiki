@@ -126,7 +126,7 @@ Open the live server's stats page. If the stream appears there but AVideo does n
 ### Check if Nginx is Running
 
 1. Find the stats page address in **Admin Panel** > **Miscellaneous** > **Plugins** > **Live** > **Edit parameters**, option **Stats Page URL** (usually `https://your-domain.com:8443/stat` or `http://your-domain.com:8080/stat`).
-2. Open it in your browser. If the page shows the RTMP statistics, NGINX is running.
+2. Open it in your browser. If the page shows the RTMP statistics, NGINX is running. A **403 Forbidden** also means NGINX is running: the stats page was limited to your servers.
 
 If it does not open:
 
