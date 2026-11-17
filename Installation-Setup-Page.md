@@ -40,6 +40,15 @@ If you are not comfortable running server commands, ask the person or company th
 
 **Database setup**: leave **Create database and tables**. It also works when the database already exists and is empty (for example, one created by your hosting company).
 
+**Encrypted connection (SSL/TLS)**: leave it closed if the database is on this server. Open it only when your database is on another server that accepts only encrypted connections (your database provider tells you):
+
+| Field | What to choose |
+| --- | --- |
+| **Connection security** | **Encrypted, verify the server certificate** (recommended). It also checks that you reached the right server, so the **Database host** must be the name written in the server certificate (usually the address your provider gives you, not an IP). Use **Encrypted, do not verify the server certificate** only if the check fails and you cannot fix it. |
+| **CA certificate file** | Full path, on your server, of the certificate file your database provider gives you, for example `/etc/mysql/ca.pem`. Leave blank if the provider says its certificate is trusted by default. |
+
+The installation saves this choice; you can change it later in `videos/configuration.php` ([`$global['mysqlSSL']`](Configuration.php-variable-(-some-are-hidden-))).
+
 Click **Test connection**. It only tests; it does not change anything.
 
 > Always use a new, empty database. Never install over a database that already has a site in it.
@@ -83,7 +92,7 @@ The checklist does not test everything. Before opening your site to the public:
 | **Install AVideo** button is grey | An item in **Required for installation** needs attention. Fix it and reload the page. |
 | **Configuration write access** needs attention | The web server cannot write to the `videos` folder. On Ubuntu with Apache, someone with server access can run `sudo mkdir -p /var/www/html/AVideo/videos` and `sudo chown -R www-data:www-data /var/www/html/AVideo/videos` (adjust the path to your installation). |
 | **Composer dependencies** or **Frontend assets** needs attention | Files are missing. The `vendor` and `node_modules` folders come with the AVideo download, so the download is probably incomplete: download AVideo again with `git clone https://github.com/WWBN/AVideo.git`. |
-| **Test connection** fails | Check the database host, user and password. Confirm MySQL or MariaDB is running. |
+| **Test connection** fails | Check the database host, user and password. Confirm MySQL or MariaDB is running. If the message says the server only accepts encrypted connections (MariaDB may only say "Access denied"), choose an encrypted option under **Encrypted connection (SSL/TLS)**. |
 | The installation stopped with an error | Read the message: it says what to fix. Fix it and try again. Your data is not deleted. |
 | I lost the admin password | See [Reset a Password](Reset-a-Password). Do not reinstall. |
 | I need to move my site to a new server | Do not use the setup page. Restore your [backup](How-to-make-a-backup) instead. |
