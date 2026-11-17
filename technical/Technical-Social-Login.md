@@ -12,7 +12,21 @@ Without an email, a provider identifier is required. Display names do not author
 
 The bundled Hybridauth adapters populate identifiers from Twitter `id_str`, Facebook/LinkedIn `id` and Yahoo/Google/Apple `sub`. These are source mappings, not verification of a provider's current live API behavior.
 
-`LoginWordPress::login()` for a custom WordPress site still calls `createUserIfNotExists()` directly and is unaffected. The plugin's optional WordPress.com OAuth button uses the shared web/mobile endpoints and is affected: its adapter maps `ID` to the identifier and reports the exact email when verified, or an empty `emailVerified` otherwise. Unverified WordPress.com profiles therefore use the same provider-ID fallback.
+The plugin's optional WordPress.com OAuth button uses the shared web/mobile endpoints: its adapter maps `ID` to the identifier and reports the exact email when verified, or an empty `emailVerified` otherwise. Unverified WordPress.com profiles therefore use the same provider-ID fallback. Custom WordPress sites use the separate binding flow below.
+
+## Custom WordPress sites (GHSA-9wm7-g9h5-92xq)
+
+Reviewed on 2026-11-17 against uncommitted local Streamer changes; LoginWordPress still reports version `1.0`. Verify deployed code independently. The plugin is deprecated and scheduled for removal; this is not a WordPress.com OAuth change.
+
+`LoginWordPress::login()` authenticates through the configured site's `wp-json/wp/v2/users/me` endpoint. The `loginWordPressUser` external option binds an AVideo account to the returned positive numeric WordPress ID and the configured site's normalized scheme, lowercase host, nondefault port and installation path. A trailing slash or explicit default port does not change identity. Empty or invalid site addresses cannot supply a binding. Changing to another installation does not authorize reuse of an earlier installation's accounts, even on the same host. The earlier uncommitted host-only binding format is deliberately not accepted as an alias.
+
+A serialized key/value lookup only supplies candidates: the decoded top-level option must match exactly. The selected account is then logged in by its numeric AVideo ID. An account already bound to another WordPress ID is refused. An unbound username can be attached only after `getVerifiedCredentialsUserId(false, true)` checks its local password with the existing failed-login penalty and returns that exact account ID; username/email alias resolution cannot select a different account. A current session must belong to the selected account and does not replace the local password check for a new binding.
+
+Legacy binding holds the existing account-mutation lock, preserves other options, and must save successfully before login cookies, last-login writes or sign-in hooks run. New-account creation passes `onlyCreate = true` to `createUserIfNotExists()`, preventing its existing-account branch from saving or marking a competing account's email verified. The binding is in the INSERT; the database's unique username index also rejects a competing INSERT. The new optional arguments default to the existing behavior for other callers.
+
+The password-saving option only chooses the initial local password; later WordPress password changes do not replace it. Database fallback remains a normal password login when WordPress authentication fails. Configured group assignment remains after account selection. The final login retains `ignoreEmailVerification = true` for this custom-site flow; it does not mark an existing account's email verified. LoginControl hooks run only in the final login, after binding persistence, and still enforce their configured challenges.
+
+`tests/Security/LoginWordPressAccountBindingTest.php` exercises extracted production methods with the same in-memory infrastructure as the social-login tests. It covers identity collisions, current sessions, failed persistence, a simulated registration race, site changes, fallback, random initial passwords and group assignment. Real WordPress authentication, SQL collation/cache/concurrency, browser cookies and LoginControl challenges still require integration testing; these tests do not prove those end-to-end flows.
 
 ## Persistence and legacy accounts
 

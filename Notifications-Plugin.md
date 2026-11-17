@@ -44,7 +44,7 @@ It is a paid add-on available from the [AVideo plugin marketplace](https://strea
 | `notifyCommentsToVideoOwner`, `notifyResponseToVideoOwner`, `notifyResponseToCommenter` | Who gets comment and reply e-mails. |
 | `notifyVideoUploadWebhook` | See [Webhooks](#webhooks). |
 | `notifySubscribersWhenSomeoneGoesLive` + `...Subject` / `...Text` | Live-stream e-mail, bell and push. |
-| `notifyNewUserSignUp`, `signUpRequestUploadRights`, `signUpRequestLivestreamRights` | If any of these is on, the sign-up form data is e-mailed to the site contact address. |
+| `notifyNewUserSignUp`, `signUpRequestUploadRights`, `signUpRequestLivestreamRights` | If any of these is on, the sign-up form data is e-mailed to the site contact address (passwords are left out; extra sign-up fields appear with their names). |
 | `signUpAutoResponseMessage` | Welcome e-mail to new users. Leave it empty to send none. |
 | `oneSignal...` | See [OneSignal](#onesignal). |
 

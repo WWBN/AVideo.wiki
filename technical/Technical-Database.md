@@ -8,6 +8,12 @@ The core database layer is `sqlDAL` in `objects/mysql_dal.php`. Its main read in
 
 The initial schema lives in `install/database.sql`; core upgrades live in `updatedb/`. Plugin schema is defined by the relevant plugin's installer/migrations and can be independently versioned. The [source reference index](https://github.com/WWBN/AVideo/wiki/Technical-Reference-Index) lists DDL table references and links to the actual historical SQL.
 
+## Encrypted (SSL/TLS) connection
+
+`$global['mysqlSSL']` in `videos/configuration.php` (not set by default) makes the Streamer and the Encoder connect over SSL/TLS. Both build the connection with `_mysql_new_connection()` (Streamer `objects/functionsMySQL.php`; Encoder `objects/mysqlConnection.php`, loaded by `include_config.php` before `functions.php`). Without the setting it is the same `new mysqli(...)` as before. With it, `getMySQLSSLConnectionSettings()` reads `ca`, `capath`, `cert`, `key`, `cipher` and `verifyServerCert`, and the connection uses `mysqli_init()` + `ssl_set()` + `real_connect()` with `MYSQLI_CLIENT_SSL`. The server certificate (chain and host name) is checked when `ca`/`capath` is set, or when `verifyServerCert` is `true` (then against the system CAs); `true` alone, or `verifyServerCert => false`, encrypts without checking. PHP's mysqlnd never switches to TLS by itself, so before this setting a server with `require_secure_transport=ON` refused every AVideo connection (GitHub issue #10689).
+
+Covered: the request connection (`_mysql_connect()`, persistent `p:` included), the offline-page check, `dumpMySQLDatabase()`/`restoreMySQLBackup()` connections, and the Encoder connection and reconnect (`Object.php`). Not covered: the command-line `mysqldump`/`mysql` run by backups and CloneSite (they do not read this setting; whether they use TLS depends on the defaults of the MySQL/MariaDB client installed on the server) and the web installer, which connects without SSL. Tests: `tests/Unit/MySQLSSLConnectionSettingsTest.php`, Encoder `tests/encoder-mysql-ssl-settings-regression.php`; a real SSL-only server is not part of the suite (verified manually with MySQL 8.4 `--require-secure-transport=ON` in Docker).
+
 ## Tables and installed state
 
 Core domains include videos, users, categories, comments, plugin registry and site configuration. Exact columns must be verified in the actual schema/migrations and current object class. The existence of a class or an old CREATE TABLE statement does not prove the installation has completed its migrations.

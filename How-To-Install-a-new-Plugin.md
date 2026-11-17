@@ -18,6 +18,8 @@ Install plugins only from the official marketplace or another source you trust: 
 
 Open **Admin Panel** > **Miscellaneous** > **Plugins** (or Main Menu > **Admin Menu** > **Plugins**). The **Installed Plugins** tab lists every plugin on your server; the **Plugins Store** tab shows what is available in the marketplace.
 
+Next to each plugin name, a label shows its type: green **Free** (included in AVideo), yellow **Premium** (installed separately), and red **Deprecated** (will be removed in a future version; avoid it on new sites). The buttons above the list filter by these labels.
+
 ## Before installing
 
 1. Read the plugin's page in the [Plugin Documentation Index](Plugin-Documentation-Index) and check what it requires.
