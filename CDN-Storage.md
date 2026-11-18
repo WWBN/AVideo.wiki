@@ -61,8 +61,26 @@ Replication keeps copies of the stored video files in other regions. It does not
 | Problem | What to check |
 | --- | --- |
 | **Test Storage** fails | `storage_hostname`, `storage_username` and `storage_password`. Uploads use FTP (port 21), so the server must be allowed to connect out on that port. |
-| A video stays **Local** | `storage_autoupload_new_videos` is off, the move is still running, or no file is eligible. Open **CDN Storage** on the video to see its files and log. |
+| A video stays **Local** | `storage_autoupload_new_videos` is off, the move is still running, or no file is eligible. Open **CDN Storage** on the video to see its files and log. Until it moves, its files use your server's disk and bandwidth. |
 | Plays for administrators but not for visitors | Test while signed out and check the failed request in the browser's developer tools (F12 → **Network**). Check the account balance. |
 | The disk did not get free space | `storage_keep_original_files` is checked, or some files were not uploaded yet (placeholders are created only after every file is confirmed). |
 
-Do not change files in the storage manually: AVideo would not know about the change. Setup and migration help is available through [professional support](mailto:developer@streamphp.com).
+Do not change files in the storage manually: AVideo would not know about the change.
+
+## Common questions
+
+### What does "storage suspended" mean?
+
+Your marketplace balance reached zero. The storage then refuses every request, so the videos stored there stop playing for everyone. Your site, images and videos still on your disk keep working. You receive an e-mail "Your storage ... has been suspended".
+
+Add credit right away ([Add credit](Add-Credits-for-CDN-Services)). The CDN terms say content may be deleted permanently 24 hours after the balance turns negative. If the videos still do not play after your payment appears in the **Billing** tab, contact support with your site address.
+
+### Is CDN Storage unlimited?
+
+AVideo sets no size limit. You pay for every GB stored each month, plus replication regions and viewer traffic, so the cost grows with your library. See the [current CDN price page](https://streamphp.com/marketplace/CDN/prices) and keep the balance funded (or turn on **Auto-Recharge**).
+
+### How do I stop using CDN Storage?
+
+Bring the videos back to your disk first: select them in **My videos** and use **Storage → Download selected**, then check that they play. Only then uncheck `enable_storage` or disable the CDN plugin. Your disk needs enough free space for all of them.
+
+Setup and migration help is available through [professional support](mailto:developer@streamphp.com).

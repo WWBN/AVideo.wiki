@@ -54,4 +54,32 @@ Prices can change; see the [current CDN price page](https://streamphp.com/market
 
 To stop using the CDN for a site, click **Remove** next to it in **My Sites**. The panel points your site back to your own server before it deletes the CDN.
 
+## Common questions
+
+### What happens when my CDN credit runs out?
+
+The CDN is suspended: the CDN addresses send every request back to your own server. Your site stays online, but your server carries all the traffic again. Videos in [CDN Storage](CDN-Storage) are blocked and stop playing (see [Storage suspended](CDN-Storage#what-does-storage-suspended-mean)).
+
+When the balance gets low, the marketplace charges your card if **Auto-Recharge** is on; otherwise it e-mails you. See [Add credit](Add-Credits-for-CDN-Services).
+
+### Does my site go offline if I turn off the CDN?
+
+No. Uncheck **Enable CDN** and your server delivers the files again. Videos in CDN Storage keep playing from the storage.
+
+Do not disable the **CDN** plugin itself in **Plugins** while videos are in CDN Storage: your server only has placeholders for them, so they stop playing. Bring them back to your disk first ([Move existing videos](CDN-Storage#move-existing-videos)).
+
+### Why is my server's bandwidth still high with the CDN on?
+
+- Your server's access log only lists requests that reached your server. Traffic delivered by the CDN is not in it.
+- Pages, logins, comments, view counters and other site requests always go to your server. Only files (images, scripts, videos) go through the CDN.
+- The CDN downloads each file from your server the first time it is requested.
+- Files named `original_...` in `videos/` are uploads waiting for the Encoder. The Encoder downloads them from your site to convert them; they are deleted when encoding finishes.
+- The CDN does not block direct links. A file that is still on your disk can be downloaded from your own domain (`https://your-site.com/videos/...`), and that traffic uses your server. Bots can do this; see [Blocking bots](Blocking-Bots-on-Your-AVideo-Platform). With [CDN Storage](CDN-Storage), a moved video leaves only a tiny placeholder on your disk.
+
+### Why do some viewers get a 403 error or seem blocked?
+
+- Check your balance first: a suspended storage refuses every request for the videos stored there.
+- The AVideo CDN does not block viewers by IP. Blocks usually come from your own server: a firewall, a rate limit, a bot blocker or a web server rule. The CDN downloads files from your server, so when your server blocks a CDN server, every viewer served by it fails.
+- A `403` on a `.key` file of an HLS video comes from [VideoHLS download protection](VideoHLS-Plugin#download-protection).
+
 Never share the key, storage passwords or the CDN panel in screenshots or public support tickets. Setup help is available through [professional support](mailto:developer@streamphp.com).

@@ -29,7 +29,9 @@ Next to each plugin name, a label shows its type: green **Free** (included in AV
 
 ## Download a purchased plugin
 
-After the purchase, download the plugin ZIP from your account on the [marketplace](https://streamphp.com/marketplace/). Install the ZIP as supplied: do not rename it, unpack and re-pack it, or mix files from different versions. Keep a copy of the ZIP and of the purchase record in a private backup.
+Sign in to the [marketplace](https://streamphp.com/marketplace/) with the account used for the purchase. Bought plugins are marked **Purchased** and have a **Download** button; you can download them again at any time, so a lost e-mail or receipt is not a problem. No **Download** button, or you cannot sign in? See [Sign in to the Marketplace](Marketplace-Login).
+
+Install the ZIP as supplied: do not rename it, unpack and re-pack it, or mix files from different versions. Keep a copy of the ZIP and of the purchase record in a private backup.
 
 ## Method 1: upload the ZIP in AVideo
 
@@ -46,13 +48,17 @@ What AVideo checks in the ZIP:
 - Hidden files, scripts such as `.sh` or `.py`, and paths outside that folder are refused.
 - If a plugin with the same folder name already exists, **its folder is deleted and replaced** by the new one. Back up first.
 
+### Addressing permission issues for plugin uploads
+
 **Advanced (server access needed).** The upload works only when the web server user (`www-data`) can write to the `plugin` folder. If it cannot, the upload window shows **You need to make the plugin dir writable before upload**. Servers installed with the [Ubuntu 24.04/26.04 guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform) or set up as in [Secure file permissions](Secure-File-Permissions) show this message on purpose: a web server that can write to `plugin` could also replace any plugin. Use Method 2 there, and do not run the command the window shows.
 
 Never use `chmod 777`. The administrator can turn off plugin upload completely with `$global['disableAdvancedConfigurations']` in `videos/configuration.php`; then use Method 2.
 
+<a name="method-2-uploading-the-unzipped-folder"></a>
+
 ## Method 2: copy the folder on the server (advanced, server access needed)
 
-Use this method when the upload is disabled or fails. Open a terminal on the server (SSH). Replace `PluginName.zip` with your file name and `/var/www/html/AVideo` with your AVideo folder if it is different.
+Use this method when the upload is disabled or fails, or when an uploaded update does not change the plugin version. Open a terminal on the server (SSH). Replace `PluginName.zip` with your file name and `/var/www/html/AVideo` with your AVideo folder if it is different.
 
 ```bash
 cd /tmp
@@ -60,7 +66,15 @@ unzip PluginName.zip -d plugin-new
 ls plugin-new
 ```
 
-`ls` must show one folder named like the plugin (for example `VideoHLS`), containing a file with the same name plus `.php` (for example `VideoHLS/VideoHLS.php`). Then copy it. The web server only needs to read it:
+`ls` must show one folder named like the plugin (for example `VideoHLS`), containing a file with the same name plus `.php` (for example `VideoHLS/VideoHLS.php`).
+
+If you are **updating**, first move the old folder out of the way, so old and new files are not mixed (its settings stay in the database):
+
+```bash
+sudo mv /var/www/html/AVideo/plugin/PluginName /tmp/PluginName-old
+```
+
+Then copy the new folder. The web server only needs to read it:
 
 ```bash
 sudo cp -r /tmp/plugin-new/PluginName /var/www/html/AVideo/plugin/
@@ -97,7 +111,7 @@ Before disabling a plugin, check whether another plugin lists it under **Require
 ## Updating a plugin
 
 - **Free plugins** are updated together with AVideo when you update it (`git pull`). See [Update AVideo](How-to-Update-your-AVideo-Platform).
-- **Paid plugins:** download the new ZIP and install it again with Method 1 or Method 2. Upload replaces the whole plugin folder; do not keep old and new files mixed.
+- **Paid plugins:** `git pull` does not update them. A yellow **Update Available: v...** label in the plugin list means a newer ZIP is in the [Marketplace](Marketplace-Login#download-a-plugin-you-bought). Download it and install it again with Method 1 or Method 2. Upload replaces the whole plugin folder; do not keep old and new files mixed.
 
 After the new files are in place, the plugin list shows **Installed (@old version) Current Version (@new version), please update** under the plugin. Select the **Update** button below that text to run its database update, or select **Update All Plugins** at the top of the list to update every plugin that needs it. These buttons do not download files; they only apply the database changes of files you already installed.
 
@@ -109,6 +123,9 @@ Saved settings stay after an update. Removing a plugin folder does not remove it
 | --- | --- |
 | The upload finishes but the plugin does not appear in the list | The ZIP was refused or has the wrong layout. It must be `Name/Name.php`, not `Name/Name/Name.php`; download the original ZIP again. The exact reason is in the upload's answer, see [Check the AJAX Response](Check-Ajax-answer) |
 | **You need to make the plugin dir writable** | Use Method 2. On a server set up as in [Secure file permissions](Secure-File-Permissions) this message is expected |
+| The upload of an update says it is done, but the plugin keeps the old version | The web server could not replace the old folder (its files belong to another user). Use Method 2: move the old folder away, copy the new one, then select **Update** on the plugin. Reload the list with **Ctrl+F5** |
+| The site's **Buy This Plugin** button opens an empty cart | That button only opens the Marketplace. Add the plugin there with **Add to cart**; see [Buy a plugin](Marketplace-Login#buy-a-plugin) |
+| I lost the download link of a plugin I bought | Sign in to the Marketplace and use **Download**; see [Download a plugin you bought](Marketplace-Login#download-a-plugin-you-bought) |
 | **Make sure you have the unzip app on your server** | Run `sudo apt install -y unzip` on the server |
 | No on/off switch next to the plugin | Select **Install tables** first. Some plugins are always on and have no switch (CustomizeUser, CustomizeAdvanced, Layout, PlayerSkins, Permissions, Scheduler, UserNotifications) |
 | The site breaks after enabling a plugin | Turn the plugin off again, then read the AVideo log (Main Menu > **Admin Menu** > **Log file**); see [How to Find Errors](How-to-find-errors-on-AVideo-Platform) |

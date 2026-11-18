@@ -128,8 +128,15 @@ Go to **Admin Panel → Plugins**, find **GoogleAds_IMA** and click **Advertisin
 | No tag works | Is the plugin enabled? Is an ad blocker on? Is the viewer a paid user? Is a percentage position or time checked? Look at errors in the browser console. Try unchecking **Disable VAST Proxy**. |
 | Ads appear for one account but not another | The other account may be a paid user (Subscription or PayPerView). |
 | Ads on videos but not on lives | Turn on **Pre Roll Live Stream**. |
+| Ads work on phones but not on a computer | Usually an ad blocker or browser privacy setting on the computer. Test in a private window without extensions. |
+| Ads stopped after an update | Update AVideo and **every** plugin (download paid plugins again from the marketplace). An outdated plugin can break the player's JavaScript; look for errors in the browser console. |
+| A video or channel never shows ads | Check **Do NOT Show Video Ads on this video / on this channel** in the video edit form. |
 
 Use a normal test account to test. Do not disable payment plugins on a live site to test ads.
+
+### Where do I put the AD Server link?
+
+Nowhere. When [AD Server](AD_Server-Plugin) and GoogleAds_IMA are both enabled, GoogleAds_IMA adds the active AD Server campaigns to its ad tags automatically, after the tags in **AD Tag URL**. Remove the sample test tag from **AD Tag URL** if you want only your campaigns.
 
 ### Multiple ad tags
 

@@ -1,15 +1,26 @@
 # Rebroadcaster plugin
 
-The Rebroadcaster plugin plays a recorded video as a live stream at a time you choose. Viewers see it on your channel as a live broadcast, and restreaming to other platforms works as for any live. You can schedule the same video again at other times.
+The Rebroadcaster plugin plays a video you already uploaded as a live stream (a "fake live"). It is the base for scheduled lives, programs played live and 24/7 channels.
 
 It is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
+## Which option do I need?
+
+| You want | Use | Needs |
+| --- | --- | --- |
+| One video live at a set time | **Schedule Broadcast** (this page) | Rebroadcaster |
+| A program (playlist) live, one video after the other, between a start and a finish time | **Play Live** on the program: [Programs and playlists](<Program-(Playlist)-to-series#play-a-program-live>) | Rebroadcaster, PlayLists |
+| A weekly TV grid: shows booked in time slots that repeat every week (24/7 if you fill the week) | [VideoPlaylistScheduler](VideoPlaylistScheduler-plugin) calendar | Rebroadcaster, PlayLists, VideoPlaylistScheduler (paid) |
+| One program in an endless loop, as one live that never stops | **Play Live Loop** on the program ([below](#play-a-program-in-an-endless-loop)) | Rebroadcaster, PlayLists, VideoPlaylistScheduler (paid) |
+
+All of them are real lives on your live server. None of them creates a TV guide (EPG).
+
 ## Requirements
 
-- [Live plugin](Live-Plugin) with a working live server. The AVideo server sends the video to it with FFmpeg.
-- [Scheduler plugin](Scheduler-Plugin) with its cron job running every minute. It starts the scheduled broadcasts.
-- The video must be stored on your site. External or embedded videos (YouTube links, embeds) cannot be scheduled.
-- The user needs live permission (**Can Stream Videos**), or must be an admin.
+1. The [Live plugin](Live-Plugin) with a working live server. **First test a normal live with OBS** ([how](How-to-make-a-live-stream)). If OBS does not work, the Rebroadcaster cannot work either.
+2. The [Scheduler plugin](Scheduler-Plugin) with its cron job running every minute. It starts the scheduled broadcasts.
+3. The video must be stored on your site. External or embedded videos (YouTube links, embeds) cannot be scheduled.
+4. The user needs live permission (**Can Stream Videos**), or must be an admin.
 
 ## Schedule a video
 
@@ -22,7 +33,14 @@ It is a paid add-on available from the [AVideo plugin marketplace](https://strea
 
 ![Schedule Broadcast](https://github.com/user-attachments/assets/715f9eca-b584-4a91-815f-6046a8d2feca)
 
-The Scheduler checks every minute. A broadcast with a start time in the past or now starts within about one minute. When it starts, its status changes to **Executed** automatically (you cannot choose **Executed** yourself).
+The Scheduler checks every minute. A broadcast with a start time in the past or now starts within about one minute. When it starts, its status changes to **Executed** automatically (you cannot choose **Executed** yourself). To play the video again, add a new schedule.
+
+What happens:
+
+- The live appears on the channel of the user who **created the schedule**. An admin who schedules another user's video broadcasts it on the admin's own channel.
+- The live title is the video title. It is also saved as the **Title** in that channel's live **Stream Settings**, so check the title before your next OBS live.
+- The video plays once, from start to end, then the live ends.
+- The broadcast is not recorded again as a new video.
 
 ## See all scheduled broadcasts
 
@@ -33,18 +51,41 @@ The **Scheduled Broadcasts** table shows **Start Time**, **Video**, **Status** (
 
 An **Active** schedule whose time has passed is marked **Scheduled time has passed** in red. This usually means the Scheduler cron is not running.
 
-## Output quality
+## Play a program in an endless loop
 
-**Admin Panel → Plugins**, **Rebroadcaster** row, **Edit parameters**, option `ffmpegParameters`: the FFmpeg settings used to send the video. The default sends 1280×720 at about 2800 Kbps with AAC audio. Change it only if you know FFmpeg.
+With the VideoPlaylistScheduler plugin enabled, each program on **Organize Program** gets a second live button with an infinity icon (tooltip **Play Live Loop**).
 
-## Rebroadcast a playlist
+1. Click it. The **FFmpeg Process Manager** window opens.
+2. Click **Start**. The videos of the program play one after the other, then again from the first, as one continuous live on the program owner's channel.
+3. Click **Stop** to end it.
 
-To play a whole playlist live, see [Programs and playlists](<Program-(Playlist)-to-series#play-a-program-live>) and the [VideoPlaylistScheduler plugin](VideoPlaylistScheduler-plugin). Both use this plugin.
+Good to know:
+
+- Only videos that have an MP4 file are included.
+- The video list is read when you click **Start**. After changing the program, click **Stop** and **Start** again.
+- The output is 1280×720, 30 FPS.
+- It is not recorded and sends no live notifications.
+
+This is the only option with no break between videos. In the others, each video is sent as a new connection, so viewers and restream destinations can see a short break between videos.
+
+## Output quality and server load
+
+**Admin Panel → Plugins**, **Rebroadcaster** row, **Edit parameters**, option `ffmpegParameters`: the FFmpeg settings used to send the video. The default sends 1280×720, 30 FPS, about 2800 Kbps, AAC audio. Change it only if you know FFmpeg: a value with options that are not allowed is ignored, and the default is used.
+
+Each broadcast is one FFmpeg process that re-encodes the video, by default on your AVideo server. Several at once can use all the CPU. To run them on another machine, set up an [External FFmpeg server](External-FFMPEG-Server-Setup). With [adaptive mode](Adaptive-Bitrates-on-Livestream) on, the live server also re-encodes every broadcast into three qualities.
+
+## Restream to YouTube, Facebook and others
+
+A rebroadcast is a normal live, so it is sent to the channel's [Restream](Restream) destinations. Between two videos the destination sees the live stop and start again, and some platforms end the live at that moment. For a feed that never stops, use [Play Live Loop](#play-a-program-in-an-endless-loop).
 
 ## Problems
 
 | Problem | What to check |
 | --- | --- |
 | The broadcast did not start | The Scheduler plugin is enabled and its cron runs (see [Scheduler plugin](Scheduler-Plugin)); the schedule is **Active**; the time is right for your time zone. |
-| It started but nothing plays | The live server works for a normal OBS live; the video plays normally on the site. |
+| It started but nothing plays | A normal OBS live works on the same channel; the video plays normally on the site. |
+| I see no live at all, no **LIVE** button | The Live plugin is disabled or has no live server. Rebroadcaster needs both. |
+| One video in a program never plays | Play it on the site. A video that does not play there cannot be broadcast: re-encode or remove it. |
+| The server CPU is at 100% | See [Output quality and server load](#output-quality-and-server-load). Encoder jobs on the same server also use the CPU. |
+| My live title changed by itself | A rebroadcast on your channel replaced it with the video title. Change it in **Stream Settings** and click **Save Stream Settings**. |
 | Logs | `videos/Rebroadcaster.log` and the files in `videos/rebroadcastVideoLogs/` (kept for 24 hours). |

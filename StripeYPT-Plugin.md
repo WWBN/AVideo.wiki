@@ -1,46 +1,57 @@
 # StripeYPT configuration
 
-StripeYPT handles card payments for YPTWallet, PayPerView movie rentals, PayPerViewLive events and recurring Subscription plans. Enable YPTWallet and its `enablePlugin_YPTWalletStripe` option. Enable each content plugin you intend to use. Independently distributed plugins need compatible checkout versions; an approved card payment alone does not establish access to a movie or live event.
+StripeYPT lets buyers pay by card through **your** Stripe account. It only collects the money; what they buy comes from other plugins:
 
-## Configure in AVideo
+| To sell | Also enable |
+| --- | --- |
+| Wallet credit (**Add Funds**) | [YPTWallet](YPTWallet-Usage) and its `enablePlugin_YPTWalletStripe` option |
+| One video or a movie rental | [PayPerView](PayPerView-Plugin) |
+| A live event | [PayPerView Live](PayPerView-Live-Plugin) |
+| A recurring membership (premium account) | [Subscription](Subscription-Plugin) |
 
-1. Select the correct Stripe account and sandbox. Copy its publishable key and create a restricted server key with the permissions below. Do not post keys in issues or commit them.
-2. In **Admin Panel → Plugins → StripeYPT → Edit parameters**, save `Publishablekey` and `Restrictedkey`. Defaults are blank. There is no separate sandbox switch: `pk_test_` with `rk_test_` (or `sk_test_`) uses test mode; live keys use real payments. Prefixes must match, and both keys must belong to the same Stripe account.
-3. Open **Check configuration → Run checks**. Review every failure and every item marked for further verification.
-4. Click **Configure webhook automatically** if needed. With **Webhook Endpoints: Read + Write**, the tool creates the site's endpoint with the two required events and a pinned API version, then saves its new signing secret encrypted on the server. It never returns that secret to the browser. If one exact matching endpoint already exists, it enables it and adds missing events, preserving other events and existing secrets. A correct existing endpoint needs no write operation.
-5. If an endpoint already exists, its secret cannot be recovered with the v1 API. Reveal its secret in Stripe and paste it into `SigningSecret`. Automatic setup does not overwrite this field. If creation succeeded but saving failed, use this same manual recovery before accepting payments.
-6. Complete the sandbox tests below. API checks do not replace a signed webhook delivery or an actual checkout/playback test.
-7. To go live, repeat setup with the live account's keys and webhook secret. Keep test and live credentials separate.
+YPTWallet is needed in every case. To choose what to sell, see [Make money with AVideo](How-To-Make-Money-on-AVideo-Platform) and [Choose who can watch](Video-Access-and-Payment-Guide). Keep StripeYPT, YPTWallet and the selling plugins updated together: an approved card payment alone does not give access to a movie or live event.
 
-Automatic configuration is an explicit administrator **POST** protected by `globalToken`. It is serialized across PHP workers and uses Stripe idempotency for creation. Ordinary payments and IPNs no longer list or create webhook endpoints. The legacy `createWebhook.json.php` URL remains an alias for the secured checker: POST with a valid token and `action=check` (default) or `action=configure`. Its `webhook` field contains only safe endpoint details.
+**Stripe is not available in my country.** Use another gateway with YPTWallet: [PayPal](PayPalYPT-Plugin), [Authorize.Net](AuthorizeNet-Plugin), [Razorpay](RazorPayYPT-Plugin) or [Bitcoin](BTCPayments-Plugin), or accept bank transfers with the wallet's manual add-funds page (see [YPTWallet](YPTWallet-Usage)).
+
+## Connect your Stripe account
+
+1. In the correct Stripe account (sandbox or live), copy the publishable key and create a restricted server key with the [permissions below](#restricted-key-permissions). Do not post keys in issues or commit them.
+2. In **Admin Panel → Plugins → StripeYPT → Edit parameters**, save `Publishablekey` and `Restrictedkey` (both blank by default). There is no sandbox switch: `pk_test_` with `rk_test_` (or `sk_test_`) uses test mode; live keys take real payments. Both keys must have the same prefix and belong to the same Stripe account.
+3. On the StripeYPT row, open **Check configuration** and click **Run checks**. Review every failure and every item marked for further verification.
+4. Click **Configure webhook automatically** if needed. With **Webhook Endpoints: Read + Write**, it creates your site's endpoint with the two required events and a pinned API version, then saves its signing secret encrypted on the server (it is never shown in the browser). If one exact matching endpoint already exists, it enables it and adds missing events, keeping other events and existing secrets. A correct endpoint is left unchanged.
+5. If an endpoint already exists, Stripe cannot give its secret back to the tool: reveal it in Stripe and paste it into `SigningSecret`. Automatic setup never overwrites this field. Do the same if the endpoint was created but saving its secret failed.
+6. Run the [sandbox checks](#sandbox-acceptance-checks). API checks do not replace a real signed webhook delivery and a checkout/playback test.
+7. To go live, repeat the setup with the live account's keys and webhook secret. Keep test and live credentials separate.
+
+The webhook button changes Stripe only when an administrator clicks it; payments never list or create webhook endpoints. Code details: [Technical StripeYPT](Technical-Plugin-StripeYPT).
 
 | Setting | Purpose |
 | --- | --- |
 | `Publishablekey` | Browser key, `pk_test_…` or `pk_live_…` |
-| `Restrictedkey` | Private server key, preferably `rk_test_…` or `rk_live_…`. Full `sk_` keys are supported but grant more access. |
-| `SigningSecret` | Manually configured webhook secret, `whsec_…`. Comma-separated secrets are supported during rotation. |
-| `automaticWebhookSecret` | Internal encrypted secret and binding saved by automatic creation. Valid only for the same server key and webhook URL; changing either requires configuration review. Keep the installation's encryption configuration when restoring backups. |
-| `paymentButtonLabel` | One-time payment button text |
-| `subscriptionButtonLabel` | Recurring subscription button text |
+| `Restrictedkey` | Private server key, preferably `rk_test_…` or `rk_live_…`. Full `sk_` keys work but grant more access. |
+| `SigningSecret` | Webhook secret you set manually, `whsec_…`. Separate several with commas while rotating secrets. |
+| `automaticWebhookSecret` | Internal encrypted secret saved by automatic setup. It is valid only for the same server key and webhook URL; after changing either, run the checks again. Keep the installation's encryption configuration when restoring backups. |
+| `paymentButtonLabel` | One-time payment button text (default **Pay With Credit Card**) |
+| `subscriptionButtonLabel` | Recurring subscription button text (default **Subscribe With Credit Card**) |
 
 ## Required webhook
 
 | Property | Required value |
 | --- | --- |
-| URL | The installation's public HTTPS base URL + `plugin/StripeYPT/ipn.php` (including any installation subdirectory) |
+| URL | Your site's public HTTPS address + `plugin/StripeYPT/ipn.php` (including any subfolder) |
 | Account | Your own account, in the same sandbox/live mode as the API keys |
 | Payload | **Snapshot**, not thin events |
 | API version | **2022-11-15**, matching StripeYPT's API requests |
 | Events | `charge.succeeded`, `invoice.payment_succeeded` |
 | Status | Enabled |
 
-The tool paginates endpoints and matches the exact URL. It will not choose between duplicates, replace an endpoint with a different API version, delete unrelated endpoints, rotate secrets or change API key permissions. Version changes and duplicate cleanup need review in Stripe. An endpoint with `api_version=null` follows the account default and is not pinned.
+The tool matches the exact URL. It does not choose between duplicate endpoints, change an endpoint's API version, delete other endpoints, rotate secrets or change key permissions: fix those in Stripe. An endpoint with `api_version=null` follows the account default and is not pinned.
 
-Your domain, TLS, reverse proxy and forwarded ports must allow **Stripe's external servers** to POST to this URL. A successful local HTTP request or a well-formed HTTPS URL does not establish external reachability. Stripe CLI forwarding has a different signing secret from a Dashboard endpoint; use the secret of the delivery source you are actually testing.
+**Stripe's servers** must be able to POST to this URL: check your domain, certificate, proxy and forwarded ports. A request that works from your own server does not prove that. Stripe CLI forwarding uses a different signing secret from a Dashboard endpoint; use the secret of the delivery you are testing.
 
 ## Restricted key permissions
 
-Write permission includes read access. Stripe Dashboard labels can vary; check the resource corresponding to each API below.
+Write permission includes read access. Stripe Dashboard labels can vary; look for the resource of each API below.
 
 | Feature | Stripe resource | Required access | Reason |
 | --- | --- | --- | --- |
@@ -55,11 +66,11 @@ Write permission includes read access. Stripe Dashboard labels can vary; check t
 | Recurring subscriptions | Subscriptions | Write | Create, retrieve, update and cancel recurring subscriptions |
 | Recurring subscriptions | Invoices | Read | Recover subscription metadata from a charge's invoice when needed |
 
-The checker probes **read access**, using requests with a limit of one, for the resources needed by enabled features. It reports missing access without returning customer/payment records or raw API error messages. It does **not** discover or grant a restricted key's permission list, and a successful GET does **not** prove Write access. Review required Write permissions in Stripe and exercise them in sandbox checkout. Webhook Write is proved only when an actual requested setup change succeeds; an unchanged endpoint does not prove it.
+**Run checks** tests **read** access for the resources your enabled features need, without showing customer or payment records. It cannot list a restricted key's permissions, and a successful read does not prove Write access: check Write permissions in Stripe and test a sandbox checkout. Webhook Write is proved only when a requested setup change succeeds.
 
-An optional current-account probe reports the account ID and `charges_enabled`. A false value blocks live readiness; in a sandbox it is reported for review, with a request to verify test payments separately. Sandbox success does not prove live activation. If a restricted key cannot read this resource, the report asks for a Dashboard check and continues the payment resource probes. Account read access is optional for this additional diagnostic, not a new checkout requirement. The tool does not submit onboarding information or change the account's capabilities.
+It also reports the account ID and `charges_enabled`. A false value blocks going live; a sandbox success does not prove the live account is activated. If the key cannot read the account, the report asks you to check it in the Dashboard and continues. The tool never changes the account.
 
-Keys can also be limited by IP, account, expiration or Stripe policy. A denied request can require checking those settings as well as the resource permission. The tool uses only StripeYPT's keys; independent integrations with their own Stripe settings (for example DiskUploadQuota) require separate review.
+Keys can also be limited by IP, expiry or Stripe policy, so a denied request can come from those settings too. Plugins with their own Stripe settings (for example DiskUploadQuota) need to be checked separately.
 
 ## Payment and access flow
 
@@ -87,9 +98,9 @@ Use [Stripe's current test cards](https://docs.stripe.com/testing), never real c
 
 **Card charged, access missing:** check the correct account/mode, exact content metadata, signed delivery and AVideo processing logs. HTTP 200 means the handler acknowledged an event; confirm the resulting purchase too.
 
-**Five-minute duplicate guard:** the guard can intentionally delay a different new one-time payment after a recent successful payment. **Charges: Read** gives the actual Stripe charge timestamp and refund state; granting it does not remove the guard. A paid but uncredited intent can block a new charge for Stripe's retry window (up to three days). Finish or investigate that payment instead of creating another charge.
+**Five-minute duplicate guard:** the guard can intentionally delay a different new one-time payment after a recent successful payment. **Charges: Read** gives the actual Stripe charge timing and refund state; granting it does not remove the guard. A paid but uncredited intent can block a new charge for Stripe's retry window (up to three days). Finish or investigate that payment instead of creating another charge.
 
-**Signing secret check says review needed:** presence and format do not prove the secret belongs to the endpoint. After this version receives and successfully handles a real signed payment event, it caches the event type and reception time for up to seven days. The report shows that historical evidence for the current server key, URL and secret set. A settings change or cache cleanup requires a fresh delivery. This evidence does not prove current reachability or content access; confirm the delivery and resulting purchase in Stripe/AVideo. The tool never signs its own probe and presents it as evidence that Stripe delivery works.
+**Signing secret check says review needed:** the presence and format of a secret do not prove it belongs to the endpoint. After a real signed payment event is processed, the report shows it as evidence for up to seven days (for the current key, URL and secrets); after a settings change or cache cleanup it needs a new delivery. This does not prove current reachability or content access: confirm the delivery and the purchase in Stripe and AVideo.
 
 **No webhook inspection permission:** configure it manually in Stripe using the table above. The checkout does not require webhook-management access. Add Read only if you want the tool to inspect it, and Write only if you want automatic configuration.
 

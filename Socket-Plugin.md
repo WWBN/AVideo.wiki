@@ -106,6 +106,9 @@ If the server is down, the [Scheduler plugin](Scheduler-Plugin) also tries to re
 | Works on the server, not in the browser | Port 2053 is closed in a firewall, or **Server host** is not the domain of the certificate. Open the browser console (F12) for the error. |
 | Certificate error | The certificate does not match **Server host**, or it expired and the server was not restarted after renewal. |
 | Two socket processes | Two start methods are active. Keep only the service. |
+| Live viewer count stays at 0, chat messages do not appear | The browser is not connected to the socket. Check the connection status icon (step 2 above) and the browser console (F12). |
+| The socket keeps restarting | The Scheduler watchdog restarts it whenever the socket port does not answer on this server, for example when the socket runs behind a proxy or on another machine. Run it as the service above and turn off `watchDogSocket` (**Admin Panel → Plugins**, **Scheduler** row, **Edit parameters**). |
+| The site is behind a reverse proxy (Cloudflare, HAProxy, NGINX) | The proxy must pass WebSocket connections on the socket port to this server. If the proxy provides HTTPS, tick **Force not to use wss (non secure)** so the socket server runs without its own certificate. Cloudflare proxies port 2053 by default. |
 | The server is not an x86-64 machine (for example ARM) | The `yptsocket` program is built for Linux x86-64. On other machines `server.php` needs Node.js and the AVideo-Socket source code in `plugin/YPTSocket/AVideo-Socket` (with its npm packages). |
 
 The socket server only carries messages. It does not carry video: live video uses the [live server](Set-up-my-own-Stream-Server).

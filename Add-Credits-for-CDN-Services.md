@@ -36,6 +36,10 @@ In the same screen, **Auto-Recharge** adds credit automatically when the balance
 
 **Do CDN and CDN Storage use the same balance?** Yes, both use the account credit. Storage, replication and viewer traffic are billed separately; see the [current CDN price page](https://streamphp.com/marketplace/CDN/prices).
 
-**What happens when the credit runs out?** Follow the warnings in the CDN panel and keep the account funded. To go back to your own server temporarily, uncheck **Enable CDN** in the [CDN plugin](CDN-Plugin) settings.
+**What happens when the credit runs out?** The CDN is suspended and sends visitors back to your own server, so your site stays online but your server carries all the traffic. Videos in CDN Storage stop playing, and the terms allow deleting them 24 hours after the balance turns negative. Details: [CDN questions](CDN-Plugin#what-happens-when-my-cdn-credit-runs-out) and [Storage suspended](CDN-Storage#what-does-storage-suspended-mean).
+
+**Does unused credit expire?** Yes. The CDN terms say unused balance expires after one year, and the CDN content is then deleted.
+
+**Can I pay the CDN with my site's wallet balance?** No. Your site's [wallet](YPTWallet-Usage) belongs to your site and your users; the CDN credit is a separate balance in the marketplace, paid in the **Billing** tab.
 
 **What can I send to support?** Your marketplace user number, site address, date, amount and payment reference. Never send a card number, security code, password or CDN key. Billing help: [professional support](mailto:developer@streamphp.com).

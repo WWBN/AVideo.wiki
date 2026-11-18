@@ -1,268 +1,289 @@
 # Frequently Asked Questions
 
-Short answers to the questions AVideo users and administrators ask most often. Follow the linked guide when you need detailed steps.
+Short answers to the questions AVideo site owners ask most. Each one links to the full steps.
 
 | I need help with... | Go to |
 | --- | --- |
-| First setup | [Getting started](#getting-started) |
-| Upload or Encoder | [Uploading and encoding](#uploading-and-encoding) |
-| Playback or privacy | [Playback](#playback) and [users, privacy, and permissions](#users-privacy-and-permissions) |
-| Live streaming | [Live streaming](#live-streaming) |
-| Storage and growth | [Storage options](Storage-Options) and [backups](How-to-make-a-backup) |
-| Plugins and business features | [Plugins and design](#plugins-and-design) and [monetization](How-To-Make-Money-on-AVideo-Platform) |
+| First setup and admin access | [Getting started](#getting-started) |
+| Uploads, the Encoder, YouTube import | [Uploading and encoding](#uploading-and-encoding) |
+| Videos that do not play | [Playback](#playback) |
+| Live streams, recordings, 24/7 channels | [Live streaming](#live-streaming) |
+| Selling, payments, buying plugins, ads | [Selling and plugins](#selling-and-plugins) |
+| CDN and external storage | [CDN and storage](#cdn-and-storage) |
+| Who can watch or upload | [Users, privacy, and permissions](#users-privacy-and-permissions) |
+| E-mails | [Email and notifications](#email-and-notifications) |
+| Design, menus, plugins | [Plugins and design](#plugins-and-design) |
+| Errors, updates, backups | [Maintenance and troubleshooting](#maintenance-and-troubleshooting) |
 
 ## Getting started
 
 ### Is AVideo a hosted service or software I install?
 
-AVideo is self-hosted software. You normally need a Linux web server, a database, storage, HTTPS, and an Encoder. If another company hosts it for you, ask that provider which server tasks they manage.
-
-See [Hardware Requirements](AVideo-Platform-Hardware-Requirements) and the [Quick Start Guide](Quick-Start-Guide).
+Software you install on your own Linux server. You need a web server, a database, HTTPS, an Encoder and, for live, a live server. If a company hosts it for you, they handle the server. See the [Quick Start Guide](Quick-Start-Guide).
 
 ### What is the difference between AVideo, the Streamer, and the Encoder?
 
-The **AVideo Platform**, sometimes called the **Streamer**, is the website where users manage and watch content. The **Encoder** processes uploaded files and sends the finished versions to the platform. They may be installed on the same server or on separate servers.
-
-See the [Glossary](Glossary-of-Terms) and [About Video Upload](About-Video-Upload).
+The **Streamer** (AVideo Platform) is your website. The **Encoder** converts uploaded files and sends them to the website. They can be on the same server or on different ones. See the [Glossary](Glossary-of-Terms).
 
 ### Which installation guide should I use?
 
-For a new server, use the [Ubuntu 24.x guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform). Pages for Ubuntu 16, Ubuntu 18, Debian 9, and other end-of-life systems are historical references for existing legacy installations, not recommendations for new servers.
+For a new server: [Ubuntu 24.04 or 26.04](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform). Guides for older systems are only for existing servers.
 
 ### Can I use shared hosting or Windows?
 
-Shared hosting often blocks the long-running processes, command-line tools, file sizes, and CPU usage required for video encoding and live streaming. AVideo is designed for Linux servers. Docker or a virtual machine can be useful for testing, but production capacity still depends on the host server.
-
-See [Running AVideo with Docker](Running-AVideo-with-Docker) and [Hardware Requirements](AVideo-Platform-Hardware-Requirements).
+No for production. Shared hosting blocks the long-running processes and file sizes video needs, and AVideo runs on Linux. For tests, use [Docker](Running-AVideo-with-Docker).
 
 ### What server size should I start with?
 
-As a rough starting point: for testing or a very small private site, **2–4 CPU cores and 4–8 GB RAM**; for a small production site with uploads, **4–8 CPU cores and 8–16 GB RAM**. Disk space depends on the library and the selected video qualities. See [Hardware Requirements](AVideo-Platform-Hardware-Requirements); [CDN Storage](CDN-Storage) is one managed remote-storage option.
+Tests or a small private site: **2–4 CPU cores, 4–8 GB RAM**. Small public site with uploads: **4–8 CPU cores, 8–16 GB RAM**. Disk depends on your library. See [Hardware Requirements](AVideo-Platform-Hardware-Requirements).
+
+### How do I sign in as administrator?
+
+Click **Login** on your site. The username is `admin` and the password is the one chosen at installation (on a hosted site, the one your provider gave you). Forgot it? Use **I forgot my password** or [Reset a Password](Reset-a-Password). See [First steps](Quick-Start-Guide#first-steps).
 
 ### I can sign in, but I cannot see the Admin menu. Why?
 
-The administration links are in the **Main Menu** (☰ at the top left), section **Admin Menu**. If that section is missing, the account is not an administrator. Ask an existing administrator to turn on **is Admin** for the account in **Admin Panel** > **Contents** > **Users**.
+The admin links are in ☰ (top left) → **Admin Menu**. If it is missing, the account is not an administrator: another admin must tick **is Admin** in **Admin Panel** → **Contents** → **Users**. See [no Admin Menu](Users-Permissions#i-am-signed-in-as-admin-but-there-is-no-admin-menu).
 
 ### Which background job must every site have?
 
-The Scheduler cron job. Without it, videos with a **Release Date** are never published, scheduled e-mails are not sent, and the log file is not rotated. See [Email and scheduled tasks](Admin-Manual#email-and-scheduled-tasks) for the command.
+The [Scheduler](Scheduler-Plugin) cron job. Without it, scheduled videos are not published, notification e-mails are not sent and scheduled lives do not start.
 
 ## Uploading and encoding
 
 ### Which upload option should I use?
 
-Use **Encode video and audio** unless you know the source file is already compatible and understand the requirements of direct upload. Encoding is slower but produces browser-friendly output, thumbnails, and selected resolutions.
+**Encode video and audio**. It creates web-friendly files, thumbnails and several resolutions. Use direct upload only for MP4 files already prepared for the web. See [About Video Upload](About-Video-Upload).
 
-See [About Video Upload](About-Video-Upload).
+### My upload never finishes or the video stays in the queue. What do I do?
 
-### Why is my upload stuck?
+Follow [A video is stuck: check in this order](Private-Encoder#a-video-is-stuck-or-never-finishes-check-in-this-order). Do not upload the same file again: it only adds another job to the queue.
 
-First identify where it stopped:
+### How do I upload bigger files?
 
-- If the browser upload has not finished, check the file-size limits, network connection, and free disk space.
-- If the upload finished but the job is waiting, check the Encoder queue and whether the Encoder can reach the AVideo URL.
-- If encoding failed, read the Encoder error instead of repeatedly uploading the same large file.
+The limit comes from PHP on the server that receives the file, not from an AVideo option. See [How do I upload bigger files?](About-Video-Upload#how-do-i-upload-bigger-files-size-limit).
 
-Try a very small video. If it succeeds, the installation is connected and the problem is more likely related to size, format, resources, or timeout limits.
+### The Encoder says it cannot find my site, or that my site is banned
 
-### How long should encoding take?
-
-There is no fixed time based only on video duration. Source resolution and codec, server CPU, the number of output resolutions, HLS generation, and other jobs in the queue all matter. Check whether progress is moving in the Encoder queue before treating a long job as failed.
+The Encoder server could not reach your site's address, or your site failed the directory check. See [Encoder cannot find the Streamer](Encoder-Error-We-could-not-found-your-streamer-site!).
 
 ### Why did the upload finish but the video is not visible?
 
-The video may still be encoding, scheduled for a future release, inactive, unlisted, restricted to a user group, or marked as broken because output files are missing. Check its status in the video manager.
+It may still be encoding, scheduled for later, inactive, unlisted, restricted to a group, or broken. Check its status in **My videos**. See [Video Statuses](Video-Statuses) and [Broken/Missing Files](Understanding-the-Broken-Missing-Files-Status).
 
-See [Video Statuses](Video-Statuses), [Video Privacy](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup), and [Broken/Missing Files](Understanding-the-Broken-Missing-Files-Status).
+### YouTube import fails ("Sign in to confirm you're not a bot", "JavaScript runtime required")
 
-### Can I import videos from YouTube or another URL?
+YouTube blocks server downloads. Install Deno and keep yt-dlp updated; if YouTube still blocks the server, use [Local Encoder](Local-Encoder) on your computer. See [Install yt-dlp](Install-yt‐dlp#common-problems). Only import content you have permission to copy.
 
-The Encoder can import supported URLs when `yt-dlp` and the required tools are installed. The remote service may change without notice, and you must have permission to copy the content.
+### Can I use more than one Encoder?
 
-See [Install yt-dlp](Install-yt‐dlp) and [Import a Playlist](Import-a-Full-playlist-from-Youtube).
+Yes, but not with automatic failover. See [Can I use more than one Encoder?](Private-Encoder#can-i-use-more-than-one-encoder).
 
-### Which video formats can I upload?
+### How long should encoding take?
 
-The Encoder accepts many common sources, including MP4, MKV, AVI, MOV, and WebM when the installed FFmpeg build supports their codecs. The source extension alone is not a compatibility guarantee; use the Encoder to create web-friendly output.
-
-See [About Video Upload](About-Video-Upload).
+It depends on the video's length and resolution, the server's CPU and how many resolutions you create. A 4K or long video can take hours. If the progress in the Encoder queue moves, wait.
 
 ## Playback
 
 ### Why does a video play for the administrator but not for visitors?
 
-Administrator access can bypass restrictions. Test while signed out or in a private browser window, then check status, release date, user-group restrictions, password protection, and whether embedding is allowed.
+Admins skip restrictions. Test in a private window while signed out, then check the video's status, release date, user groups and password. On a site with CDN Storage, also check your [CDN balance](CDN-Plugin#what-happens-when-my-cdn-credit-runs-out).
 
 ### Why does the player say the media could not be loaded?
 
-Common causes are missing output files, an encoding failure, HTTPS/mixed-content blocking, cross-origin restrictions, inaccessible storage, or an unsupported direct-upload codec. Check the browser console and the exact media request before re-encoding.
+Usually the video files are missing, encoding failed, or the browser blocked the file (HTTPS or storage problem). See [A video does not play](What-to-do-if-your-video-does-not-play).
 
-See [Video Playback Troubleshooting](What-to-do-if-your-video-does-not-play).
+### Why does it fail only on iPhone or iPad?
 
-### Why does autoplay not work?
+See [iPhone and iPad](What-to-do-if-your-video-does-not-play#why-does-it-fail-only-on-iphone-or-ipad).
 
-Browsers often block autoplay with sound. Start muted and make sure an iframe includes the autoplay permission. Browser policy can still override the player setting.
+### Why does autoplay not work, or start without sound?
 
-See [Autoplay and Browser Policies](Autoplay-and-Browser-Policies) and [Video Embed URLs](Video-Embed-URL-for-AVideo).
+Browsers block autoplay with sound. The player starts muted or waits for a click. See [Autoplay and Browser Policies](Autoplay-and-Browser-Policies).
 
-### Why is there no sound?
+### Why are there several MP4 and MP3 download buttons?
 
-Check the player's mute button, the device volume, Bluetooth/audio output, and whether the source file contains an audio track. Autoplaying players often start muted by browser policy.
+Each converted file has its own button. See [Why are there several MP4 and MP3 buttons?](Enable-Video-Download#why-are-there-several-mp4-and-mp3-buttons) and [Automatic MP4 and MP3](Automatically-Convert-Videos-to-MP4-and-MP3).
 
 ## Live streaming
 
 ### What do I need before going live?
 
-You need the Live plugin, a correctly configured live server such as NGINX RTMP, an allowed network/firewall path, and broadcasting software such as OBS. The AVideo website alone is not an RTMP server.
+The Live plugin, a live server (NGINX RTMP), and a broadcasting app such as OBS. The website alone cannot receive a live. See [Start a live stream](How-to-make-a-live-stream).
 
-See [How to Make a Live Stream](How-to-make-a-live-stream) and [Set Up a Stream Server](Set-up-my-own-Stream-Server).
+### Where are my server URL and stream key?
 
-### OBS says it is connected, but viewers see nothing. What should I check?
+Click **LIVE** in the top bar. Copy **both** the server URL and the key into OBS: after **Reset Key**, both change. See [Broadcast with OBS](How-to-make-a-live-stream#broadcast-with-obs).
 
-Confirm the stream key and server URL, then check whether the live server is receiving data, whether the HLS output is being created, whether HTTPS URLs are correct, and whether the viewer can request the playlist and segments.
+### I do not see the option to go live from my webcam
 
-See [Live Playback Troubleshooting](What-to-do-if-your-live-does-not-play).
+The **Webcam** option needs the WebRTC plugin. See [Broadcast from the browser webcam](How-to-make-a-live-stream#broadcast-from-the-browser-webcam).
 
-### Can AVideo record a live stream?
+### OBS says it is connected, but viewers see nothing
 
-Yes, when recording is configured on the live server and the AVideo recording workflow is enabled. Recording consumes disk space and the final file may still need encoding.
+See [OBS says connected, but AVideo still says offline](What-to-do-if-your-live-does-not-play#obs-says-connected-but-avideo-still-says-offline).
 
-See [Record a Live Stream](Record-Live-Stream).
+### Viewers say the live buffers or keeps loading
+
+Usually the broadcast bitrate is too high for viewers or for the server. See [Viewers say the live buffers](What-to-do-if-your-live-does-not-play#viewers-say-the-live-buffers-or-keeps-loading).
+
+### The viewer counter stays at 0, or the chat does not update
+
+The Socket server is not running or cannot be reached. See [Socket plugin problems](Socket-Plugin#problems).
+
+### My live was not saved as a video
+
+Recording needs the NGINX recorder and the [SendRecordedToEncoder](SendRecordedToEncoder-Plugin) plugin (paid). See [Record a live: problems](Record-Live-Stream#problems).
+
+### How do I run a 24/7 channel or play recorded videos as a live?
+
+Use the Rebroadcaster plugin. [Which option do I need?](Rebroadcaster-Plugin#which-option-do-i-need) compares a single scheduled video, a program, a weekly grid and an endless loop.
 
 ### What is the difference between Restream and Rebroadcaster?
 
-**Restream** (part of the Live plugin) sends your live broadcast to other platforms at the same time. Each destination has its own keys, rules, and limits. **Rebroadcaster** (a paid add-on) plays already recorded videos on a schedule, like a live channel. Choose based on whether your source is live now or already recorded.
+**Restream** sends your live broadcast to YouTube, Facebook and others at the same time. **Rebroadcaster** plays videos you already uploaded as a live. See [Restream](Restream) and [Rebroadcaster](Rebroadcaster-Plugin).
 
-See [Restream](Restream) and [Rebroadcaster](Rebroadcaster-Plugin).
+## Selling and plugins
+
+### I added Stripe or PayPal. How do I start selling?
+
+A payment plugin only receives money. You also need a selling plugin: Subscription, PayPerView or the wallet. See [I added Stripe. How do I start selling?](How-To-Make-Money-on-AVideo-Platform#i-added-stripe-or-paypal-how-do-i-start-selling) and the [visual access and payment guide](Video-Access-and-Payment-Guide).
+
+### Stripe is not available in my country
+
+See [What can I use instead?](How-To-Make-Money-on-AVideo-Platform#stripe-is-not-available-in-my-country-what-can-i-use).
+
+### Where do I download a plugin I bought?
+
+Sign in to the [Marketplace](https://streamphp.com/marketplace/) with the account used for the purchase. Bought plugins show a **Download** button. See [Download a plugin you bought](Marketplace-Login#download-a-plugin-you-bought).
+
+### I paid but there is no Download button
+
+See [I paid but there is no Download button](Marketplace-Login#i-paid-but-there-is-no-download-button). Do not pay again.
+
+### How do I install or update a plugin?
+
+Upload the ZIP in **Plugins**. See [Install or update a plugin](How-To-Install-a-new-Plugin).
+
+### My ads do not show
+
+See [No ad appears](GoogleAds_IMA---Videos-Ads-on-your-page#no-ad-appears).
+
+## CDN and storage
+
+### What happens when my CDN credit runs out?
+
+Your site stays online, but your own server delivers everything again, and videos in CDN Storage stop playing. See [When the credit runs out](CDN-Plugin#what-happens-when-my-cdn-credit-runs-out) and [Add credit](Add-Credits-for-CDN-Services).
+
+### What does "storage suspended" mean?
+
+Your balance reached zero and the stored videos stop playing. Add credit right away. See [Storage suspended](CDN-Storage#what-does-storage-suspended-mean).
+
+### I enabled a storage plugin, but my videos are still on my disk
+
+Existing videos are not moved automatically. See [Videos stay on my disk](Storage-Options#i-enabled-a-storage-plugin-but-videos-stay-on-my-disk).
+
+### What does "Broken Missing files" mean?
+
+AVideo cannot find the video's files. See [Broken Missing Files](Understanding-the-Broken-Missing-Files-Status).
 
 ## Users, privacy, and permissions
 
 ### How do I limit who can watch a video?
 
-Use the video's status and user-group access. Unlisted is not the same as private: anyone with an unlisted link may still be able to open it. Test restrictions with a normal account that does and does not belong to the allowed group.
-
-See [Video Privacy](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup) and [User Groups](Create-non-public-videos-and-deal-with-user-groups).
-
-### How do I control who may upload, live stream, or administer?
-
-Use user permissions and, where applicable, plugin-specific permissions. Do not make someone a full administrator just to grant one operational task.
-
-See [Users Permissions](Users-Permissions) and [Permissions Plugin](Permissions-Plugin).
+Put the video in a user group on its **Privacy** tab, or make it inactive. **Unlisted** is not private: anyone with the link can watch. See [Video Privacy](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup).
 
 ### How do I create a group for private content?
 
-Create the group in **Admin Panel** > **Contents** > **Users Groups** (**New User Groups**), add users to it (edit the user and select the group under **User Groups**), and select that group on the video's **Privacy** tab. Then test with one member and one non-member. See [Create Non-Public Videos and User Groups](Create-non-public-videos-and-deal-with-user-groups).
+1. **Admin Panel** → **Contents** → **Users Groups** → **New User Groups**.
+2. Edit each user and select the group under **User Groups**.
+3. Select the group on the video's **Privacy** tab.
+
+Test with one member and one non-member. See [User Groups](Create-non-public-videos-and-deal-with-user-groups).
+
+### How do I control who may upload, go live, or administer?
+
+Use [user permissions](Users-Permissions) and the [Permissions plugin](Permissions-Plugin). Do not make someone a full admin just for one task.
 
 ### What is the difference between following a channel and a paid subscription?
 
-Following a channel (the **Subscribe** button) is free and helps viewers find updates from a creator. The [Subscription plugin](Subscription-Plugin), a paid add-on, creates paid plans and time-limited membership access. They are separate features.
+The **Subscribe** button on a channel is free and only notifies the viewer. Paid plans come from the [Subscription plugin](Subscription-Plugin).
 
 ## Email and notifications
 
-### Why does “forgot password” not send an email?
+### Why does "forgot password" not send an email?
 
-Saving SMTP settings is not enough; send a test message with **Test Email** (**Admin Panel** > **Settings** > **Site Settings** > **Advanced Configuration**). Check the sender address, port and encryption combination, app-password requirements, spam folder, and the AVideo log. Never publish the SMTP password in a support request.
+The form always says **Message sent**, even when nothing was sent. Send a test with **Test Email** and check the username and the spam folder. See [Password recovery](Setting-up-AVideo-Platform-to-send-emails#password-recovery-says-message-sent-but-nothing-arrives).
 
-See [Set Up Email Sending](Setting-up-AVideo-Platform-to-send-emails).
+### Notification e-mails are not sent, or arrive twice
 
-### Why do some users receive notifications and others do not?
-
-The notification type may require a plugin, a user preference, a verified email address, a scheduled task, or push-notification permission in the browser. Identify the exact notification type first.
-
-See [Email and Push Notification Guide](Email-&-Push-Notification-Guide).
+Notification e-mails are sent by the Scheduler cron job. See [Notification e-mails are not sent](Setting-up-AVideo-Platform-to-send-emails#notification-e-mails-new-video-live-are-not-sent-or-stopped) and [The same e-mail arrives twice](Setting-up-AVideo-Platform-to-send-emails#the-same-e-mail-arrives-twice).
 
 ## Plugins and design
 
-Use the [Plugin Documentation Index](Plugin-Documentation-Index) to match the technical name shown in the Plugin Manager with its setup guide.
+Use the [Plugin Documentation Index](Plugin-Documentation-Index) to find the guide for a plugin name shown in **Plugins**.
 
 ### Should I enable every plugin?
 
-No. Enable only the features you need. Each plugin can add settings, scheduled work, external dependencies, or new permissions. Enable and test one plugin at a time.
+No. Enable only what you need, one at a time, and test after each.
 
 ### A plugin stopped working. Should I reset it?
 
-Not as the first step. A reset can remove configuration and, depending on the plugin, may affect plugin data. Record the current settings, check logs and dependencies, and make a backup before resetting.
+Not first. A reset erases its settings. Note the settings, check the log and make a backup first. See [Reset a plugin](How-to-Reset-an-AVideo-Plugin).
 
-See [Reset an AVideo Plugin](How-to-Reset-an-AVideo-Plugin).
+### I changed a logo, color, or setting but nothing changed
 
-### I changed a logo, color, or setting but nothing changed. Why?
+Click **Clear Cache Directory** (☰ → **Admin Menu**), then reload the page. See the [Design FAQ](Design-Frequently-Asked-Questions).
 
-Select **Clear Cache Directory** (Main Menu > **Admin Menu**), reload without browser cache, and verify that a theme or custom CSS is not overriding the setting. Make one change at a time.
+### My theme keeps switching back
 
-See [Design FAQ](Design-Frequently-Asked-Questions).
+See [Why does my theme keep switching back?](Design-Frequently-Asked-Questions#12-why-does-my-theme-keep-switching-back).
 
-### How can I make money with my platform?
+### My categories are not shown in the left menu
 
-AVideo can support advertising, pay-per-view, subscriptions, paid promotion, wallets, and payment providers through the relevant plugins. You choose the business model and enable only the pieces it needs. Compare the options in [How to Make Money](How-To-Make-Money-on-AVideo-Platform).
-
-| Goal | Related plugin/page |
-| --- | --- |
-| Recurring paid membership | [Subscription Plugin](Subscription-Plugin) |
-| Sell one video or event | [PayPerView Plugin](PayPerView-Plugin) |
-| Advertising | [AVideo advertising options](AVideo-Platform-Advertising) |
-| Sell creator storage plans | [Disk Upload Quota](DiskUploadQuota-plugin) + [CDN Storage](CDN-Storage) |
+See [Categories not in the left menu](Design-Frequently-Asked-Questions#14-why-are-my-categories-not-shown-in-the-left-menu).
 
 ## Maintenance and troubleshooting
 
 ### Where should I look first when something fails?
 
-Write down the exact time and action, then check the AVideo log (Main Menu > **Admin Menu** > **Log file**), the web-server error log, the browser console/network request, the Encoder log, or the live-server log that corresponds to that action. Also open **Admin Panel** > **Health Check**. “It does not work” is not enough to identify the failing component.
-
-See [How to Find Errors](How-to-find-errors-on-AVideo-Platform).
-
-For a page/button problem, [Browser Console Diagnostics](Using-Your-Browser-Console-to-Diagnose-JavaScript-Errors) explains how to capture the first failed request instead of only the final visible message.
-
-### Why does the Encoder say it cannot find my Streamer site?
-
-The Encoder must reach the exact public AVideo base URL from its own server or container. Check DNS, HTTPS certificate, redirects, firewall/proxy rules, and the URL saved in the Encoder. A site opening on your laptop does not prove the Encoder server can reach it.
-
-See [Encoder Cannot Find the Streamer](Encoder-Error-We-could-not-found-your-streamer-site!).
-
-### Why am I getting a MySQL or database error?
-
-Record the numeric error code first. A stopped database, wrong hostname/socket, incorrect credentials, connection exhaustion, packet size, slow queries, disk pressure, or a damaged table require different fixes. Do not grant the application global/root privileges or install a public database tool as a shortcut.
-
-See [MySQL Troubleshooting](Mysql-Troubleshooting) and [Error While Sending QUERY Packet](Error-while-sending-QUERY-packet-cpanel).
-
-### Can AVideo automatically create MP4, MP3, thumbnails, and several qualities?
-
-Yes, through the Encoder and the configured output profiles. The generated formats depend on the source, enabled profiles, and plugins such as VideoHLS. See [Automatic MP4 and MP3 Conversion](Automatically-Convert-Videos-to-MP4-and-MP3) and [About Video Upload](About-Video-Upload).
-
-### Should I manually delete `videos/cache/`?
-
-No. Use **Clear Cache Directory** (Main Menu > **Admin Menu**) instead. Manual deletion on the server can remove the wrong files when the installation path differs. If a guide calls for a filesystem action, verify the exact directory and keep a backup.
-
-### Is it safe to post my logs online?
-
-Only after removing passwords, database credentials, API keys, stream keys, cookies, authorization headers, private URLs, and personal information. Treat a complete configuration file as secret.
+Note the time, then open ☰ → **Admin Menu** → **Log file** and **Admin Panel** → **Health Check**. See [How to Find Errors](How-to-find-errors-on-AVideo-Platform). For a button or page that does nothing, see [Browser Console](Using-Your-Browser-Console-to-Diagnose-JavaScript-Errors).
 
 ### How do I update AVideo safely?
 
-Back up the database and files, then run `git pull` in both the Streamer and Encoder folders. If local tracked files block the pull, discard them with the reset procedure in the update guide. Then open Main Menu > **Admin Menu** > **Update version** and apply every pending database update, and in **Plugins** select **Update All Plugins**. Test the site afterwards.
+Back up, run `git pull` in the Streamer and Encoder folders, open ☰ → **Admin Menu** → **Update version**, then **Update All Plugins**. See [Update AVideo](How-to-Update-your-AVideo-Platform).
 
-See [Update AVideo](How-to-Update-your-AVideo-Platform) and [Backups](How-to-make-a-backup).
+### The site shows a blank page or errors after an update
+
+See [If the update fails](How-to-Update-your-AVideo-Platform#if-the-update-fails).
+
+### Why am I getting a MySQL or database error?
+
+Note the error number; each one has a different fix. See [MySQL Troubleshooting](Mysql-Troubleshooting).
+
+### Should I manually delete `videos/cache/`?
+
+No. Use **Clear Cache Directory** (☰ → **Admin Menu**).
 
 ### What should a backup contain?
 
-At minimum: the database, `videos/configuration.php`, uploaded media or a documented storage backup, custom plugins/themes, and any server configuration needed to restore the site. A backup stored only on the same disk as the live site is not sufficient.
+The database, `videos/configuration.php`, the video files (or your storage backup) and any custom plugins. Keep it on another disk or server. See [Backups](How-to-make-a-backup).
 
-### What information should I include when asking for help?
+### Is it safe to post my logs online?
 
-Include:
+Only after removing passwords, keys, stream keys, cookies and personal data.
 
-1. What you were trying to do
-2. The exact steps to reproduce it
-3. What you expected and what happened
-4. The exact error text and time
-5. AVideo version and relevant plugin name
-6. Browser/device or server component involved
-7. Relevant sanitized log lines
+### What should I include when asking for help?
 
-Do not include secrets. For installation-specific help, also state the operating system, web server, PHP version, and whether the Encoder or live server is separate.
+1. What you tried to do and the steps
+2. What you expected and what happened
+3. The exact error text and the time
+4. AVideo version and plugin name
+5. The related log lines, without secrets
 
 ## More help
 
+- [AVideo documentation assistant](https://avideoagent.ypt.me/)
 - [Documentation home](Home)
-- [Glossary](Glossary-of-Terms)
 - [Email support](mailto:developer@streamphp.com)
 - [Professional services](https://www.streamphp.com/services)

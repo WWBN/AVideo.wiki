@@ -37,4 +37,27 @@ Paid plugins are available from the [AVideo plugin marketplace](https://streamph
 4. Delete a test video and confirm its remote files are removed.
 5. Move a small batch and check it before moving the rest.
 
+## Common questions
+
+### I enabled a storage plugin, but videos stay on my disk
+
+- New videos go to the storage when the Encoder sends them. Videos you had before stay on your disk until you move them with the plugin's own tool: **Upload to S3** ([AWS S3](Use-AWS-S3-on-AVideo-Platform)), **Storage → Upload selected** ([CDN Storage](CDN-Storage#move-existing-videos)) or [YPTStorage](YPTStorage-Plugin#move-existing-videos).
+- Update the storage plugin: download it again from the marketplace. Older AWS_S3 versions copied the files without freeing the disk.
+- Only video and audio files move. Images and thumbnails stay on your server.
+- AWS_S3 does not send files larger than 5 GB.
+- A moved file leaves a tiny placeholder on your disk. If the full file is still there, the move did not finish: check the AVideo log.
+
+### Many videos stopped playing after I enabled a storage plugin
+
+1. Play one of them while signed out and open the browser's developer tools (F12 → **Network**). The first failed request shows where the file is loaded from and the error.
+2. Update AVideo and the storage plugin, then click **Clear Cache Directory**.
+3. Never delete the small placeholder files in `videos/`: AVideo needs them to find the file in the storage.
+4. Check that only one storage plugin is enabled (see the rules above).
+
+See also [A video does not play](What-to-do-if-your-video-does-not-play) and [Broken/Missing Files status](Understanding-the-Broken-Missing-Files-Status).
+
+### The transfer to the storage fails
+
+Run the plugin's test button first (**Upload Test**, **Test it** or **Test Storage**). Then look at the AVideo log at the time of the transfer ([How to find errors](How-to-find-errors-on-AVideo-Platform)). "ERROR on save file ... Directory is not writable" means the web server cannot write to the `videos/` folder; fix its owner and permissions ([Secure file permissions](Secure-File-Permissions)).
+
 Help with planning or migration is available through [professional support](mailto:developer@streamphp.com).

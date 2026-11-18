@@ -219,8 +219,10 @@ sudo chmod 755 /etc/letsencrypt/renewal-hooks/deploy/reload-nginx-rtmp.sh
 | Problem | What to check |
 | --- | --- |
 | `make` fails or `nginx -V` has no `nginx-rtmp-module` | Run step 1 again, then step 2 in a new folder. |
+| Apache (AVideo) already runs on this server | That is the normal setup: this NGINX uses only ports 1935, 8080 and 8443, Apache keeps 80 and 443. Do not install the Ubuntu `nginx` package and do not run `certbot --nginx`: use the certificate Apache already has (step 8). |
+| `nginx -t` or the service says `Address already in use` | Another program already uses 1935, 8080 or 8443, often a second NGINX. Find it with `sudo ss -lntp` and look for those ports. |
 | OBS cannot connect | NGINX is running (`systemctl status nginx-rtmp`), port 1935 is open, the server URL ends with `/live`. |
-| OBS connects but is disconnected at once | The `on_publish` callback failed. Check the URL, the secret and [these checks](Common-NGINX-RTMP-Live-Server-Installation-Error-and-How-to-Resolve-It). |
+| OBS connects but is disconnected at once (`error.log` shows `notify: publish` then `disconnect`) | AVideo refused the stream in the `on_publish` callback (HTTP 401). Copy the Server URL and key again, check the callback URL and the secret: [these checks](Common-NGINX-RTMP-Live-Server-Installation-Error-and-How-to-Resolve-It#check-that-the-callback-reaches-avideo). |
 | The stats page does not open | Port 8080/8443 is closed, or the certificate lines are wrong (`nginx -t`). |
 | The video does not play on an HTTPS site | The Player URL must be `https://...:8443/live` with a valid certificate. See [A live stream does not play](What-to-do-if-your-live-does-not-play). |
 | The certificate expired on port 8443 | Reload NGINX and add the renewal hook in step 8. |

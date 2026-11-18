@@ -1,6 +1,6 @@
 # Technical: Marketplace login and session isolation
 
-This page describes the PHP Marketplace in the separate youphptube.com repository,
+This page describes the PHP Marketplace (streamphp.com/marketplace) in its separate repository,
 not the independently configured AVideo LoginFacebook and LoginGoogle plugins.
 
 ## Provider configuration
@@ -64,7 +64,7 @@ session before the deployment configuration calls `session_start()`.
 - Cookie-only session IDs and PHP strict session mode enabled.
 
 For `/marketplace/`, the cookie path is `/marketplace/`. An installation at
-`/youphptube.com/marketplace/` uses that complete path. CDN, account and wallet
+`/subfolder/marketplace/` uses that complete path. CDN, account and wallet
 pages inside the Marketplace share this session. Already active sessions are
 left intact when another Marketplace component loads the class again.
 

@@ -43,12 +43,21 @@ When you have a menu of any **Action Per Video** type, a **Menu items** button a
 4. Choose the item **Type**:
    - **URL**: opens the link you type.
    - **URL Iframe**: opens the link inside your site, in a frame.
-   - **Page**: opens a page with the text you write. You can use HTML; the site uses Bootstrap 3 styles.
+   - **Page**: opens a page with the text you write (for example Terms, FAQ or Contact us). You can use HTML; the site uses Bootstrap 3 styles.
 5. Click **Save Menu Item**.
 
 ### Organizing Menu Items
 
-Drag the items in **Menu Items Order** to change their order.
+Drag the items in **Menu Items Order** to change their order. Each item there has an edit (pencil) button and a delete (trash) button.
+
+### Change or delete old menus
+
+**Plugins** → **TopMenu** → **Create Menus**, click the menu in **Menus Available**, then:
+
+- **Delete Menu** removes the whole menu from the site;
+- **Edit Menu Items** opens its items: use the pencil to change one, the trash to delete it.
+
+Menus that are not yours (Home, Trending, Categories, About, Contact...) are built in: hide them with CustomizeAdvanced, see [Design FAQ 5](Design-Frequently-Asked-Questions#5-how-do-i-hide-certain-menu-items).
 
 ## Plugin options
 

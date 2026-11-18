@@ -49,7 +49,21 @@ CustomizeUser options:
 
 An administrator can mark an e-mail as verified by ticking **E-mail Verified** when editing the user. Sending verification e-mails needs working e-mail: [Setting up AVideo to send e-mails](Setting-up-AVideo-Platform-to-send-emails).
 
+## Let users create categories
+
+Turn on `usersCanCreateNewCategories` in **CustomizeUser**. Every user who can upload then gets a **Categories** item in the left menu and can create categories and edit their own. Administrators can edit all of them. If a new category does not show up at once, clear the cache (left menu → **Clear Cache Directory**).
+
 ## Problems
+
+### I am signed in as admin but there is no Admin Menu
+
+The **Admin Menu** section of the left menu (☰) appears only for administrators.
+
+1. Check the account: another administrator opens **Users**, edits it and ticks **is Admin**. With server access, see [Make an existing user an administrator](Reset-a-Password#make-an-existing-user-an-administrator) or [Create a new administrator](Reset-a-Password#create-a-new-administrator), then sign out and in again.
+2. Sites opened with `http://` (no HTTPS) lost the admin session on versions older than April 2026: [update AVideo](How-to-Update-your-AVideo-Platform), clear the browser cookies for the site and sign in again.
+3. Users with only some admin tasks see **Extra Permissions** instead; that comes from the [Permissions plugin](Permissions-Plugin).
+
+### Other problems
 
 | Problem | What to check |
 | --- | --- |

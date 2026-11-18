@@ -118,3 +118,7 @@ When a user adds funds, the full amount is added to the wallet, but the gateway 
 | The user paid but the balance did not change | Check the gateway's webhook/IPN (see the gateway's page) and the AVideo log. |
 | A manual add-funds approval fails | The site owner's wallet does not have enough balance. |
 | A user cannot see the wallet | Check `showWalletOnlyToAdmin` and the **Can see wallet** permission. |
+| **Add Funds** with PayPal shows an error 500 | Update AVideo (PayPalYPT is included in it) and click **Clear Cache Directory**. The real cause is in the server's PHP error log ([How to find errors](How-to-find-errors-on-AVideo-Platform)). |
+| A subscription was paid from the wallet instead of the card | Expected. When the buyer already has enough balance, the plan page shows **Choose this plan** and takes the price from the wallet; no card is charged. When the period ends, the plan renews from the wallet if the balance is enough. Card/PayPal recurring buttons appear only when the balance is lower than the price. |
+| The wallet shows the full amount, not the amount minus the gateway fee | Expected; see the note on gateway fees above. |
+| Can I pay the AVideo CDN or AI services with my site's wallet? | No. Your site's wallet holds your users' balances. The CDN and AI services are paid from your own marketplace balance ([CDN credit](Add-Credits-for-CDN-Services), [AI plugin](AI-Plugin)). |

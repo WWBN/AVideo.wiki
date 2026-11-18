@@ -10,6 +10,8 @@ Live delivery has four stages: broadcaster → RTMP/live server → HLS files �
 | HLS files exist but the browser cannot load them | Public URL, HTTPS, reverse proxy, CDN, token/access rule, and web permissions |
 | Browser loads playlist but playback freezes | Segment requests, broadcaster stability, CPU/disk load, playlist window, and time synchronization |
 
+The live plays but buffers for viewers? Go to [Viewers say the live buffers](#viewers-say-the-live-buffers-or-keeps-loading).
+
 ## 1. Confirm the broadcaster is connected
 
 In OBS or the broadcasting application, check for a connected/live status and non-zero outgoing bitrate. Re-enter the server URL and stream key from AVideo; do not paste the key into a public ticket.
@@ -83,19 +85,34 @@ sudo ss -lntp | grep -E ':(1935|8080|8443) '
 
 If nothing listens on port 1935, NGINX is not running. If there are no recent files in `/HLS/live`, NGINX did not accept or did not convert the stream.
 
-## Common symptoms
+## Common problems
 
-**Admin can watch, visitors cannot:** check live access, user groups, pay-per-view, tokens and hook responses.
+### Viewers say the live buffers or keeps loading
 
-**Works inside the network only:** check public DNS, NAT/firewall, published ports and the URLs advertised to viewers.
+1. Open the **Stats Page URL** while the live runs and look at the stream's resolution, bitrate and frame rate. A broadcaster sending 1080p, 60 FPS or 4,000+ Kbps is the most common cause, even when the server has bandwidth to spare. Ask for 720p, 30 FPS, about 2,500 Kbps ([OBS settings](How-to-make-a-live-stream#good-starting-settings-for-obs)).
+2. If only viewers on slow connections buffer, use [adaptive mode](Adaptive-Bitrates-on-Livestream): each player picks a lower quality. It costs live-server CPU for every live.
+3. If the player only spins and `videos/avideo.log` shows `IP address in token ... does not match the client IP`, the viewer's IP changed during playback (mobile networks, proxies). Turn off `verifyTokenIP` in the [VideoHLS plugin](VideoHLS-Plugin) parameters (a copied video link then also works from another IP).
+4. If a viewer keeps seeing an old part of the live, they should reload the page (clear the cache once). Keep AVideo up to date.
 
-**Works briefly then freezes:** monitor broadcaster bitrate, CPU, disk, segment creation, playlist length and clock/time synchronization.
+### OBS says connected, but AVideo still says offline
 
-**Delay is high:** HLS latency depends on fragment length and playlist/player buffering. Reducing fragments can increase CPU and request load; change gradually and test.
+The live server did not accept the stream: AVideo's `on_publish` check refused it, or never received it. Check the key and the log as shown in [Check that the callback reaches AVideo](Common-NGINX-RTMP-Live-Server-Installation-Error-and-How-to-Resolve-It#check-that-the-callback-reaches-avideo).
 
-**OBS says connected, but AVideo still says offline:** check whether the live server calls AVideo's publish hook successfully and whether the stream key belongs to the expected account/event. A connected socket alone does not prove authorization completed.
+### The admin can watch, visitors cannot
 
-**The stream works without the CDN but fails through it:** verify HLS caching rules, query-token handling, segment expiry, CORS, HTTPS, and origin access. Start with one known stream, then enable CDN delivery after origin playback is reliable.
+Check the live's access options, user groups, pay-per-view and the token check (`verifyTokenIP` above).
+
+### It works inside my network only
+
+Check public DNS, the router/firewall (ports 1935 and 8443), and that the **Player URL** uses the public address, not a local IP.
+
+### It works for a while, then freezes
+
+Watch the broadcaster's bitrate and connection, the live server CPU and disk, and whether new segment files are still created in `/HLS/live`. Check that the server clock is correct.
+
+### It works without the CDN but fails through it
+
+Check the CDN's caching rules for `.m3u8` and segment files, tokens in the URL, HTTPS and CORS. Get playback working without the CDN first.
 
 ## Common questions
 
@@ -113,7 +130,7 @@ Yes, when recording is configured. See [Record Live Stream](Record-Live-Stream) 
 
 ### Why is the viewer delayed behind OBS?
 
-HLS creates and buffers segments before playback. Fragment duration (`hls_fragment`, 6 seconds in the AVideo `nginx.conf`), player buffering, transcoding and CDN all add delay. A delay of several fragments is normal.
+HLS creates and buffers segments before playback. Fragment duration (`hls_fragment`, 6 seconds in the AVideo `nginx.conf`), player buffering, transcoding and CDN all add delay. A delay of several fragments is normal. Shorter fragments reduce it but increase CPU and requests: change gradually and test.
 
 When asking for help, include the deployment layout, broadcaster error, whether the stream appears in stats, whether HLS files are created, the first failed browser request and relevant sanitized logs. Never share stream keys or callback credentials.
 

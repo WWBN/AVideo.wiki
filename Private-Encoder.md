@@ -4,6 +4,8 @@ The **Web Encoder** converts uploaded files (from phones, cameras, editors) into
 
 Until you set your own, AVideo uses the public encoder `https://encoder1.wwbn.net/`. Install your own Encoder when you want faster, private encoding, or when your site is on a private network (for example `localhost`, `10.x.x.x` or `192.168.x.x`): the public encoder cannot send finished videos back to such a site.
 
+Jump to: [a video is stuck](#a-video-is-stuck-or-never-finishes-check-in-this-order) · [public Encoders](#public-encoders-what-to-expect) · [more than one Encoder](#can-i-use-more-than-one-encoder) · [Encoder administrators](#encoder-administrators-are-not-site-administrators).
+
 ## Already installed? Start with the visual upload guide
 
 To **use** an Encoder that is already configured, follow the [Web Encoder walkthrough](Upload-Visual-Guide#1-upload-and-convert-with-the-web-encoder) and [file-upload video](images/upload-guides/web-encoder-from-file.mp4). Start from your site's camera menu → **Encode video and audio**, choose **From File**, add the source and click **Upload**. Follow **Sharing Queue**, then verify the lesson in AVideo.
@@ -138,13 +140,53 @@ The Encoder's **Import Video** tab uses `yt-dlp`, and the Encoder looks for it a
 
 If the Encoder says **We could not find your streamer site!**, see [Encoder cannot find the Streamer](Encoder-Error-We-could-not-found-your-streamer-site!).
 
-## Encoder Network recommendation
+## A video is stuck or never finishes: check in this order
 
-The **CustomizeAdvanced** plugin has the option `useEncoderNetworkRecomendation` (off by default). Leave it off so uploads use only your Encoder. The extra **Encoder Network** upload button stays hidden while `doNotShowEncoderNetwork` is on (the default).
+Find where it stopped, then check only that stage.
+
+1. **The browser upload never reaches 100%.** The problem is the upload, not the conversion: see [upload size limits](About-Video-Upload#how-do-i-upload-bigger-files-size-limit), your connection, and any proxy or CDN in front of the site.
+2. **Open the Encoder's Sharing Queue tab** (camera icon → **Encode video and audio**) and find the job:
+   - **Queued** with other jobs ahead: it is waiting its turn. An Encoder converts one video at a time unless its administrator raised `$global['concurrent']` in the Encoder's `videos/configuration.php`. Lower **Priority** numbers (Encoder **Streamers** tab) go first. Do not upload again.
+   - **Downloading**, **Encoding**, **Packing** or **Transferring** with progress moving: wait. Long or 4K videos can take hours.
+   - **Error**: read the message under the job (see the table below).
+   - **The job is not listed**: the Encoder did not accept it. A file name, title or link containing `porn`, `xvideos`, `xhamster` or `xnxx` is refused; rename it and upload again. Otherwise check the Encoder log.
+3. **Open the Queue Log tab** for jobs that ended. Its buttons: **Re-Queue** runs the job again, **Recheck** checks that the site received the files and sends them again if needed, **Renew site access** asks for the password of the account on the video site when the site refused the Encoder (your encoded files are kept), **Delete Queue** removes the job.
+4. **Encoder administrators: open the Monitor tab** (`https://your-encoder-address/index.php#monitor`). A red warning means the monitor task is not running; the tab shows the command to install it. When it runs, it restarts a queue that stopped, queues again jobs whose conversion process died (after 10 minutes) and retries temporary errors.
+5. **Check free disk space** on the Encoder and on your site (`df -h`). A full disk stops conversions and transfers.
+6. **Check that the Encoder reaches your site.** Run the `curl` test from [Encoder cannot find the Streamer](Encoder-Error-We-could-not-found-your-streamer-site!#2-test-from-the-encoder-server) on the Encoder server.
+7. **Update both** AVideo and the Encoder (`git pull` in each folder, see [Update the Encoder](#update-the-encoder)). Many stuck-queue reports were fixed by updating.
+8. **Read both logs** at the time of the problem (paths in [Common questions](#common-questions)). Search for the video title.
+
+A recorded live that never appeared as a video goes through the same queue; see also [SendRecordedToEncoder](SendRecordedToEncoder-Plugin).
+
+| Message on the job | What to do |
+| --- | --- |
+| **We could not get videos_id check the streamer logs** | Your site did not create the video entry. In the AVideo log at that time, read the lines with `aVideoEncoder`. Common causes: the account cannot upload, a storage limit, or the site returned an invalid answer (a PHP error, a redirect, a proxy page). |
+| Text that ends with **use Recheck** (for example **Site refused access**, **Timed out during transfer**, **Request exceeds an upload size limit (HTTP 413)**) | The video was encoded but not delivered; the files were kept. Fix what the message says, then click **Recheck** in **Queue Log**. For **Site refused access**, use **Renew site access**. |
+| **ERROR: JavaScript runtime required for YouTube** | Install Deno: [Install yt-dlp](Install-yt‐dlp#youtube-install-deno). |
+| **Could not save file** followed by a link | The import download failed. See [URL import errors](youtube-dl-failed-to-extract-signature). |
+| **The uploaded file exceeds the upload_max_filesize directive in php.ini** | The Encoder server's PHP limit is below 5 MB. See step 2 of [Install on a separate server](#install-on-a-separate-server). On a public Encoder, only its operator can fix it. |
+
+## Public Encoders: what to expect
+
+`https://encoder1.wwbn.net/` and the other public Encoders are shared by many sites:
+
+- Your video waits behind other sites' videos.
+- Their upload limits and settings are fixed; you cannot change them or see their **Monitor** tab.
+- Your site must be reachable from the internet over HTTPS.
+- If a public Encoder is slow, stopped or refuses files, nothing on your site fixes it. Try again later, use [Local Encoder](Local-Encoder), install your own Encoder, or report it on [AVideo-Encoder issues](https://github.com/WWBN/AVideo-Encoder/issues).
+
+**"Your site is banned"** can appear on any Encoder, public or private. See [Encoder cannot find the Streamer](Encoder-Error-We-could-not-found-your-streamer-site!#other-messages-on-the-same-form).
+
+## Can I use more than one Encoder?
+
+- **One Encoder URL per site.** The upload menu and all AVideo services (thumbnails, live previews, recordings) use the address in **Site Configurations → Advanced Configuration → Encoder URL**. There is no automatic failover: if that Encoder is down, change **Encoder URL** to another working Encoder and click **Save**. AVideo keeps the old address for about a minute.
+- **A second Encoder can be used by hand.** Open the other Encoder's address, type your site address in **Streamer Site** and sign in with your site account. The finished video goes to your site as usual. That Encoder must allow your site (**Allowed Streamers Sites**).
+- **Choosing an Encoder automatically** needs the separate [Encoder Network](https://github.com/WWBN/AVideo-Encoder-Network) project. In **Admin Panel → General Settings**, panel **Upload**, set `encoderNetwork` to your network's address and turn on `useEncoderNetworkRecomendation`. If the network does not answer, AVideo uses **Encoder URL** and pages get slower; turn the option off again. With the default network address and your own Encoder installed in the `Encoder` folder, the option is ignored.
 
 ![Disable the Encoder Network recommendation for one private Encoder](https://user-images.githubusercontent.com/18009293/90954907-302c9980-e44f-11ea-874b-f1a6f3bbdb5c.png)
 
-AVideo keeps the Encoder address in its cache for about a minute after you change it. Jobs already in the queue keep the site they were sent from.
+The extra **Encoder Network** upload button stays hidden while `doNotShowEncoderNetwork` is on (the default). Jobs already in a queue keep the site they were sent from.
 
 ## Update the Encoder
 
@@ -162,7 +204,14 @@ If the server's PHP version changes (for example after upgrading Ubuntu), run `s
 
 - **Allowed Streamers** (set during installation) limits which AVideo sites can use it. To change it later, sign in to the Encoder as administrator, open the **Configurations** tab, edit **Allowed Streamers Sites** (one address per line, empty for any site) and click **Save**.
 - Any user who can upload also sees **Bulk Encode**, which lists video files from a folder on the Encoder server. To keep it for administrators only, edit `/var/www/html/AVideo/Encoder/videos/configuration.php` and change the `$global['disableBulkEncode']` line to `$global['disableBulkEncode'] = true;`.
-- The site added during installation is an Encoder administrator. Other sites can be set to **Admin** in the Encoder's **Streamers** tab.
+
+## Encoder administrators are not site administrators
+
+The Encoder keeps its own list of administrators. An administrator of your AVideo site is **not** automatically an Encoder administrator. Only Encoder administrators see the **Configurations** (resolutions, allowed sites), **Update**, **Streamers** and **Monitor** tabs, and they receive the [system alerts](Encoder-Problem-Alerts#system-alerts-sent-to-the-administrators).
+
+- The account used during the Encoder installation is an Encoder administrator.
+- To add one: the person signs in to the Encoder once with their site account. An Encoder administrator then opens the **Streamers** tab, finds the row with that site address and user, and sets **Admin** to **Yes**.
+- If no one can sign in as Encoder administrator: **Advanced (server access needed)**, run `sudo -u www-data php /var/www/html/AVideo/Encoder/install/makeAdmin.php USERNAME` (replace `USERNAME`). Every row with that user name becomes an administrator.
 
 ## Problem alerts
 
@@ -172,10 +221,16 @@ The Encoder e-mails a video's owner when their video fails, takes too long, or w
 
 **Where are the logs?** Encoder: `/var/www/html/AVideo/Encoder/videos/avideo.log`. AVideo: `/var/www/html/AVideo/videos/avideo.log`. Compare both at the time of the problem.
 
+**How do I change which resolutions are created?** An Encoder administrator opens **Configurations → Resolutions**, ticks the ones to create and clicks **Save**. They apply to new jobs; your site's settings can limit them further. See [Resolutions](About-Video-Upload#resolutions).
+
+**How do I get a lower resolution for a video that is already published?** Resolutions are created only while encoding. Tick the resolution as above, then in the Encoder's **Advanced** tab use **Update existing video**: search for the video, then upload its original file again. The video keeps its page and link. The panel is hidden when the CustomizeAdvanced option `doNotAllowUpdateVideoId` is on.
+
+**My site's domain changed. What do I change in the Encoder?** Add the new address to **Allowed Streamers Sites** (if the list is not empty) and sign in again with the new address. See [Change the URL: surrounding services](Change-the-URL-of-your-installation#update-surrounding-services).
+
 **Can I use `localhost` as an address?** Only if it points to the other application from where the request is made. In Docker, each container has its own `localhost`.
 
 **Why is the public encoder still used?** Check the saved **Encoder URL**, wait a minute, and start a new upload.
 
-**Why does encoding finish but the video never appears?** Sending the files back failed. Check free disk space on both servers, that each server reaches the other over HTTPS, and both logs.
+**Why does encoding finish but the video never appears?** Sending the files back failed. Open **Queue Log**, read the message, fix it and click **Recheck**. Also check free disk space on both servers, that each server reaches the other over HTTPS, and both logs.
 
-**Uploads to the Encoder fail, even small files.** `upload_max_filesize` on the Encoder server is smaller than 5 MB. See step 2 above.
+**Uploads to the Encoder fail, even small files.** `upload_max_filesize` on the Encoder server is smaller than 5 MB. See step 2 of [Install on a separate server](#install-on-a-separate-server).

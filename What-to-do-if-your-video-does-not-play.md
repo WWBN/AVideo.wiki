@@ -97,13 +97,17 @@ Include the video ID (not a private token), the source type, the affected browse
 
 Desktop players support more formats. Browsers also need correct HTTPS, content type, byte-range support and access rules. Encode the original through AVideo when you are not sure.
 
+### Why does it fail only on iPhone or iPad?
+
+iPhone and iPad play videos with Apple's own player, which accepts fewer formats than other browsers. A direct upload is the usual cause: send the original through the Encoder (**Encode video and audio**) so it gets browser-friendly codecs (H.264 video, AAC audio). If encoded videos also fail, ask the viewer for the video and the time, and check the HLS playlists and pieces as in step 3.
+
 ### Why does only one quality fail?
 
 That quality may be missing, damaged, not fully transferred, wrongly listed in the HLS playlist, or stale in a cache. Compare its request and file with a quality that works.
 
 ### Why does playback work for the administrator but not for visitors?
 
-Administrators and video owners can bypass normal visibility rules. Test while signed out and review status, release date, groups, password, subscription, pay-per-view and country settings. For HLS videos, also see [VideoHLS download protection](VideoHLS-Plugin#download-protection).
+Administrators and video owners can bypass normal visibility rules. Test while signed out and review status, release date, groups, password, subscription, pay-per-view and country settings. For HLS videos, also see [VideoHLS download protection](VideoHLS-Plugin#download-protection). If you use the AVideo CDN or CDN Storage, check its balance ([CDN questions](CDN-Plugin#common-questions)).
 
 ### Should I clear the whole CDN cache first?
 

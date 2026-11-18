@@ -31,7 +31,9 @@ You can broadcast live on AVideo from streaming software such as OBS, from the b
 
 ![RTMP settings on the live page](https://github.com/user-attachments/assets/5b03ea50-c904-429b-b4fc-a16c7c390607)
 
-Treat the stream key like a password. If it leaks, click **Reset Key** on the live page and paste the new key into OBS.
+Treat the stream key like a password. To change it, click **Reset Key** on the live page, then copy **both** the Server URL and the new key into OBS again: the Server URL contains a code that must match the key.
+
+Set the **Title** and **Description** and click **Save Stream Settings** before you start streaming in OBS.
 
 ### Good starting settings for OBS
 
@@ -67,9 +69,12 @@ Use the [YPT Media app](YPT-Media-Mobile-app): sign in to your site in the app, 
 | Problem | What to check |
 | --- | --- |
 | The **LIVE** button is missing | The user needs **Can Stream Videos**. The Live option **Hide Top Live Settings Button** must be off. |
-| **Go Live** is missing | The WebRTC plugin must be enabled, with its option **Enable Quick Go Live** on. |
-| OBS cannot connect | Copy the Server URL and key again from the live page; check that the live server runs and port 1935 is open. See [Common NGINX RTMP errors](Common-NGINX-RTMP-Live-Server-Installation-Error-and-How-to-Resolve-It). |
+| No option to go live from the webcam (no **Webcam** tab, no **Go Live** button) | Enable the [WebRTC plugin](WebRTC-plugin) and check that its server runs. The **Go Live** button also needs the WebRTC option **Enable Quick Go Live** on. The user needs **Can Stream Videos**. |
+| OBS cannot connect | Check that the live server runs and port 1935 is open. See [Common NGINX RTMP errors](Common-NGINX-RTMP-Live-Server-Installation-Error-and-How-to-Resolve-It). |
+| OBS connects, then disconnects after a few seconds | AVideo refused the stream: copy **both** the Server URL and the key again from the live page (after **Reset Key** the old Server URL no longer works). Then [check the callback](Common-NGINX-RTMP-Live-Server-Installation-Error-and-How-to-Resolve-It#check-that-the-callback-reaches-avideo). |
 | OBS is connected but nothing plays | See [A live stream does not play](What-to-do-if-your-live-does-not-play). |
+| The title or description does not change | Click **Save Stream Settings** and reload the page. If the title changes back by itself, a [Rebroadcaster](Rebroadcaster-Plugin) broadcast on your channel replaced it with a video title. |
 | The camera or microphone does not open | Use HTTPS, allow the browser permission, close other apps using the camera. |
-| The video stops and buffers | Lower the OBS bitrate or resolution; test the broadcaster's upload speed. |
+| Viewers see buffering | Use 720p, 30 FPS, about 2,500 Kbps (table above); test the broadcaster's upload speed. More: [Viewers say the live buffers](What-to-do-if-your-live-does-not-play#viewers-say-the-live-buffers-or-keeps-loading). |
 | Video but no sound | The OBS audio source is muted or not selected; the audio must be AAC. |
+| The live was not saved as a video | Recording needs the SendRecordedToEncoder plugin and NGINX setup: [Record Live Stream](Record-Live-Stream). |

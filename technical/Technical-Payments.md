@@ -57,7 +57,7 @@ Use provider sandboxes or an explicitly authorized local testnet workflow for en
 
 ## Separate Marketplace: Send Money receipt security (2026-11-09)
 
-This applies to the separate `youphptube.com` repository's PHP Marketplace,
+This applies to the PHP Marketplace (streamphp.com/marketplace) in its separate repository,
 not AVideo's independently versioned StripeYPT plugin. Local changes must be
 deployed before this behavior can be expected on a server.
 

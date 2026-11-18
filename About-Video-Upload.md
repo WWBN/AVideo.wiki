@@ -2,6 +2,8 @@
 
 This page explains the ways to add content to AVideo, which one to choose, and how to fix the most common upload problems. An administrator can hide some options, so your menu may show fewer items.
 
+**Common problems:** [file too big / raise the size limit](#how-do-i-upload-bigger-files-size-limit) · [upload rejected](#why-was-my-upload-rejected) · [upload or encoding never finishes](Private-Encoder#a-video-is-stuck-or-never-finishes-check-in-this-order) · [YouTube or other link import fails](youtube-dl-failed-to-extract-signature) · [who can upload](#who-can-upload)
+
 ## Watch the upload methods
 
 Start with the [visual upload guide](Upload-Visual-Guide): real browser demonstrations of Web Encoder, Local Encoder, direct upload, hosted links and server-folder selection. It shows which actions start uploading immediately and which need **Upload**, **Share** or **Add to queue**.
@@ -22,9 +24,7 @@ Start with the [visual upload guide](Upload-Visual-Guide): real browser demonstr
 
 The upload menu is the camera icon in the top bar. Depending on your settings and enabled plugins it can also show **Add Article** ([Articles](Articles-Plugin)), **Bulk Embed** ([BulkEmbed](BulkEmbed-Plugin)) and **Direct Import Local Videos** (see [Bulk upload](Bulk-Upload-Videos)).
 
-The Web Encoder your site uses is set by an administrator in **Site Configurations → Advanced Configuration → Encoder URL**. That page suggests the public Encoder `https://encoder1.wwbn.net/`; your own Encoder is faster and private. See [Private Encoder](Private-Encoder).
-
-For everyday video uploads and single-video imports, try [Local Encoder](Local-Encoder) alongside your Web Encoder. **The Web Encoder is still required:** AVideo uses it for live preview images, thumbnail and timeline-preview generation, recordings, server-side uploads and other media services. See [why it must remain configured](Local-Encoder#why-the-web-encoder-is-still-required). Keep **Encoder URL** pointing to a working Web Encoder.
+The Web Encoder your site uses is set by an administrator in **Site Configurations → Advanced Configuration → Encoder URL**. That page suggests the public Encoder `https://encoder1.wwbn.net/`; your own Encoder is faster and private. See [Private Encoder](Private-Encoder). Keep it pointing to a working Web Encoder even if you use Local Encoder: AVideo still needs it for live preview images, thumbnails, timeline previews, recordings and server-side uploads ([why](Local-Encoder#why-the-web-encoder-is-still-required)).
 
 ## Find the upload menu
 
@@ -32,7 +32,7 @@ Open the **camera icon** in the top bar. This example shows a site with the Web 
 
 ![Opening the upload menu with the surrounding page visible and comparing the available methods](images/upload-guides/choose-an-upload-method.webp)
 
-Choose **Encode video and audio** for server-side conversion, **Direct upload** for an already compatible file, or **Use Local Encoder on your computer** for desktop preparation. Live-stream buttons start a different workflow. Your administrator can hide or rename options.
+Live-stream buttons start a different workflow. Your administrator can hide or rename options.
 
 See the [illustrated video form](User-manual#fill-in-the-video-information) for the title, description and poster you add after uploading, or browse all [Visual Guides](Visual-Guides).
 
@@ -124,7 +124,7 @@ See [Upload from third-party applications](Upload-videos-from-third-party-applic
 
 [Watch the actual Web Encoder file upload (MP4)](images/upload-guides/web-encoder-from-file.mp4). The source upload was performed; the converted lesson was verified separately in AVideo. Read the [visual steps and queue stages](Upload-Visual-Guide#1-upload-and-convert-with-the-web-encoder) before treating upload completion as publication.
 
-How long encoding takes depends on the source file, the outputs chosen, the queue and the Encoder server's CPU. A long wait is not automatically an error: check in **Sharing Queue** that the job is still progressing before you upload again.
+How long encoding takes depends on the source file, the outputs chosen, the queue and the Encoder server's CPU. A long wait is not automatically an error: check in **Sharing Queue** that the job is still progressing before you upload again. If it is not, follow [A video is stuck: check in this order](Private-Encoder#a-video-is-stuck-or-never-finishes-check-in-this-order).
 
 ## Resolutions
 
@@ -145,7 +145,7 @@ The Encoder reads the source and creates only the enabled resolutions that are *
 | 360p | Low | Slow connections and older devices |
 | 240p | Very low | Very slow connections |
 
-The Encoder administrator chooses which of these are created in the Encoder, tab **Configurations → Resolutions**.
+The Encoder administrator chooses which of these are created in the Encoder, tab **Configurations → Resolutions**. A site administrator is not automatically an Encoder administrator: see [Encoder administrators](Private-Encoder#encoder-administrators-are-not-site-administrators). To add a resolution to a video that is already published, see [lower resolution for a published video](Private-Encoder#common-questions).
 
 ### What happens with a standard source
 
@@ -294,15 +294,15 @@ Upload permission does not give administrator access. Do not make someone an adm
 
 ## Why was my upload rejected?
 
-### How the size limit works
+### How do I upload bigger files? (size limit)
 
-AVideo has no "maximum video size" option. The limit comes from the servers:
+AVideo has no "maximum video size" option. The limit is set in PHP on the server that receives the file. To go from, for example, 100 MB to 500 MB, set `upload_max_filesize` and `post_max_size` to `500M` or more on that server ([commands below](#raise-the-limits--advanced-server-access-needed)). Which server depends on the method:
 
-- **Encode video and audio:** the browser sends the file to the Encoder in 5 MB pieces, so the total size is limited only by free disk space on the Encoder. Each piece must still fit in PHP's limits on the Encoder server: a fresh Ubuntu allows only 2 MB per file (`upload_max_filesize = 2M`), which is too small. Set at least `100M` there. The Encoder then sends the finished files to your site by itself, in pieces, so your site's PHP limits do not matter for encoded videos.
+- **Encode video and audio:** the browser sends the file to the Encoder in 5 MB pieces, so the total size is limited only by free disk space on the Encoder. Each piece must still fit in PHP's limits on the Encoder server: a fresh Ubuntu allows only 2 MB per file (`upload_max_filesize = 2M`), which is too small. Set at least `100M` there. The Encoder then sends the finished files to your site by itself, in pieces, so your site's PHP limits do not matter for encoded videos. On a public Encoder, only its operator can change its limits.
 - **Direct upload** and **third-party app upload:** the whole file goes to your site in one request. The limit is the smaller of PHP's `upload_max_filesize` and `post_max_size` on your site. Apache 2.4.54 and newer also refuse any request larger than 1 GB unless `LimitRequestBody` is raised.
 - A proxy, firewall or CDN in front of your site (for example Cloudflare) can have its own, smaller upload limit.
 
-To see your site's current limit, open `https://your-domain.com/status` (replace `your-domain.com` with your site) and look at `max_file_size`. In the Encoder, the **Advanced** tab shows **Streamer info → Max File Size**.
+To see your site's current limit, open `https://your-domain.com/status` (replace `your-domain.com` with your site) and look at `max_file_size`. For the Encoder server's own limit, open the Encoder's **Advanced** tab: **Streamer info → Max File Size**.
 
 ### Raise the limits — Advanced (server access needed)
 
@@ -344,8 +344,9 @@ To undo: `sudo a2disconf avideo-upload`, copy `php.ini.bak` back over `php.ini`,
 | Encoder upload fails on every file, even small ones | `upload_max_filesize` on the Encoder server is smaller than 5 MB |
 | Progress stops before 100% | Internet connection, proxy/CDN limit, Apache `LimitRequestBody`, free disk space |
 | "Sorry, your storage limit has run out" | Your site has a total-minutes limit (`$global['videoStorageLimitMinutes']` in `videos/configuration.php`) |
-| Upload reaches 100% but no Encoder job appears | Encoder URL, the Encoder can reach your site, the **Sharing Queue** tab, logs |
-| Encoder job fails | Source codec, free disk and CPU/RAM on the Encoder, the error in the queue; see [Encoder problem alerts](Encoder-Problem-Alerts) |
+| Upload reaches 100% but no Encoder job appears, or the job never finishes | Follow [A video is stuck: check in this order](Private-Encoder#a-video-is-stuck-or-never-finishes-check-in-this-order) |
+| Encoder job fails | Source codec, free disk and CPU/RAM on the Encoder, the error in the queue (see the [message table](Private-Encoder#a-video-is-stuck-or-never-finishes-check-in-this-order)); see also [Encoder problem alerts](Encoder-Problem-Alerts) |
+| **Your site is banned** or **We could not find your streamer site!** in the Encoder | See [Encoder cannot find the Streamer](Encoder-Error-We-could-not-found-your-streamer-site!) |
 | Video finishes but has no image | For direct uploads, see [MP4ThumbsAndGif](MP4ThumbsAndGif-Plugin) or upload the image in the **Images** tab |
 
 Uploading the same large file again and again creates duplicate jobs and uses more disk space. Check the queue first.

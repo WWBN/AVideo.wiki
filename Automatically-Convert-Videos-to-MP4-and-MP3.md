@@ -123,6 +123,9 @@ sudo -u www-data php verifyAllMP3Lengths.php
 | Old videos have no MP3 | Open the video page once, or run `getMp3FromAll.php` |
 | The scripts print `Command Line only` | Run them in a terminal, not in the browser |
 | MP3 has the wrong length | Run `verifyAllMP3Lengths.php` |
+| New videos open as audio only (the address shows `/audio/`) | Update AVideo and the Encoder, click **Clear Cache Directory** and restart the web server (PHP can keep old files in memory). Videos encoded before the update stay marked as audio: encode them again. |
+| I do not want MP3 copies | Turn off `autoConvertVideosToMP3`. MP3 files already created stay until you delete them. |
+| Extra MP4/MP3 download buttons | See [Why are there several MP4 and MP3 buttons?](Enable-Video-Download#why-are-there-several-mp4-and-mp3-buttons) |
 
 ---
 

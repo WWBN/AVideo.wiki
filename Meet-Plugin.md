@@ -8,10 +8,10 @@ In **Admin Panel → Plugins**, **Meet** row, **Edit parameters**, option `serve
 
 | Choice | What it means |
 | --- | --- |
-| **Default public server** | The free shared server `meet.ypt.me`. Good for tests and small meetings. It is shared with other AVideo sites, so do not use it for private or confidential meetings. |
+| **Default public server** | The free shared server `meet.ypt.me`. Good for tests and small meetings. It is shared with other AVideo sites, so do not use it for private or confidential meetings. Limits: a meeting broadcast as a live stops after **10 minutes**, and meeting recording is not available. |
 | **Custom Jitsi** | Your own Jitsi server. Needed for private meetings and full control. See [Custom Jitsi](Custom-Jitsi). |
 
-The **Check Servers** button on the Meet row shows whether the server answers. Help with your own server is available as a [professional service](mailto:developer@streamphp.com).
+The **Check Servers** button on the Meet row shows whether the server answers. For longer meeting lives and recording, use your own Jitsi server or a premium meeting server; help with either is available as a [professional service](mailto:developer@streamphp.com).
 
 ## Who can create meetings
 
@@ -50,6 +50,10 @@ A user who can create meetings and has **Can Stream Videos** sees **Start a Live
 **Check Servers fails.** Check the server choice, and for Custom Jitsi the domain, HTTPS certificate and JWT values ([Custom Jitsi](Custom-Jitsi)).
 
 **Users join but cannot see or hear each other.** Use HTTPS, allow camera and microphone in the browser, and check the Jitsi server's network (firewall, UDP ports, TURN).
+
+**The meeting live stops after 10 minutes.** That is the limit of the default public server. Use your own Jitsi server or a premium meeting server (see "Choose the meeting server").
+
+**Which firewall ports does a meeting server need?** Meetings run on the Jitsi server, not on your AVideo server. A standard Jitsi server needs TCP 443 (and TCP 80 for the Let's Encrypt certificate) and UDP 10000 for audio and video. With the default public server you open nothing.
 
 ## Related features
 

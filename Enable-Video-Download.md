@@ -48,6 +48,18 @@ The **Download** button is also hidden when the **CustomizeAdvanced** option `di
 
 To also offer an MP3 of each video, see [How to Enable MP3 Download](How-to-Enable-MP3-Download-on-AVideo).
 
+## Why are there several MP4 and MP3 buttons?
+
+The **Download** list shows every file the video has: one button per quality, plus the MP3 if there is one (marked **Direct download**). For HLS videos, VideoHLS adds **MP4** and **MP3** buttons marked **Convert HLS**: they build the file on request. Without CDN Storage, they are not added when the converted file already exists on your disk.
+
+There is no setting to hide single buttons. To hide all **Convert HLS** buttons, add this CSS ([Add custom CSS](Site-Design-and-Templates#add-a-custom-css-or-javascript)):
+
+```css
+.downloadBtnMP3, .downloadBtnMP4 {
+    display: none;
+}
+```
+
 # Download HLS files
 
 ## Understanding HLS Format

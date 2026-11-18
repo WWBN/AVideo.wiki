@@ -8,6 +8,8 @@ When something fails, the exact error message is usually in a log. This page sho
 2. **Run the Health Check.** Open **Admin Panel** > **Health Check**. It lists missing PHP extensions, Apache modules, programs (ffmpeg, exiftool, yt-dlp...), upload limits, and HTTPS problems, with a hint to fix each one.
 3. **Check the browser.** For buttons or pages that fail without a message, see [Browser Console Diagnostics](Using-Your-Browser-Console-to-Diagnose-JavaScript-Errors) and [Check the AJAX Response](Check-Ajax-answer).
 
+A blank page or **Internal Server Error** usually happens before AVideo can write its log: read the Apache log (below). Clicking **Update Now** on the **Update version** page empties `avideo.log`, so copy any error you need before applying a database update.
+
 The **Log file** item can also be given to non-administrators with the [Permissions Plugin](Permissions-Plugin). It is not available when `$global['disableAdvancedConfigurations']` is set in `videos/configuration.php`.
 
 ## Log files on the server (advanced, server access needed)

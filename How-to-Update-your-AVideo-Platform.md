@@ -60,11 +60,11 @@ Free plugins are part of AVideo and were already updated by `git pull`.
 
 Paid plugins are **not** updated by `git pull`. Download their latest version from the [AVideo marketplace](https://streamphp.com/marketplace/) and install it over the old one (see [Install a plugin](How-To-Install-a-new-Plugin)).
 
-Then open **Plugins** and:
+Then open **Plugins** and click **Update** on every plugin that says "please update", or click **Update All Plugins**.
 
-1. Click **Update** on every plugin that says "please update", or click **Update All Plugins**.
-2. Click **Install tables** wherever it appears.
-3. Check disabled plugins too.
+### Run plugin tables
+
+In **Plugins**, click the red **Install tables** button wherever it appears, **also on disabled plugins**. Some database updates link to tables of other plugins (for example Live); when those tables are missing, **Update Now** fails with errors such as `errno: 150 "Foreign key constraint is incorrectly formed"`. Installing the tables does not enable the plugin.
 
 Do not reset a plugin just because it has an update: a reset can delete its settings. See [Reset a plugin](How-to-Reset-an-AVideo-Plugin).
 
@@ -78,18 +78,22 @@ Sign in as administrator and as a normal user, play a video, upload a short vide
 | --- | --- |
 | `git pull` says "Permission denied" or "detected dubious ownership" | Run it as the owner of the folder, as shown above. If parts of the folder belong to the web server user (`www-data`), see [Secure file permissions](Secure-File-Permissions). |
 | `git pull` says "Your local changes to the following files would be overwritten" | Someone edited AVideo's own files on the server. See [Resolving Update Conflicts](#resolving-update-conflicts). |
-| **Update Now** shows a database error | Write down the error and the version. Do not edit the database version. If the site stopped working, restore your backup and ask for help with the exact message. |
-| A blank page or an error after updating | Read `videos/avideo.log` and the Apache error log. Then clear the cache: **Site Configurations**, tab **Advanced Configuration**, button **Clear Cache Directory**. |
-| A paid plugin stopped working | Update it from the marketplace, then click its **Update** / **Install tables** buttons. |
+| **Update Now** says `Duplicate column name` or `Table ... already exists` | That part is already in the database, usually because the update ran twice (double click, two tabs). Reload **Update version**: if the version went up and nothing is listed, you are done. If the same update stays listed, apply it from the server (below). |
+| **Update Now** says `Foreign key constraint is incorrectly formed` (errno 150) | [Run plugin tables](#run-plugin-tables) for every plugin, including disabled ones, then click **Update Now** again. |
+| **Update Now** shows another database error | Write down the error and the version. Do not edit the database version. If the site stopped working, restore your backup and ask for help with the exact message. |
+| A blank or almost blank page after updating | Current AVideo needs **PHP 8.2 or newer**; check the version in **Health Check** or ask your host. Make sure `git pull` finished (copying files from another computer can leave old files). Read `videos/avideo.log` and the Apache error log, then clear the cache: **Site Configurations**, tab **Advanced Configuration**, button **Clear Cache Directory**. |
+| The Admin Panel opens only the Dashboard, or buttons do nothing | Reload with **Ctrl+F5** so the browser loads the new scripts. If it continues, run `git pull` again (fixes are published often) and check the [browser console](Using-Your-Browser-Console-to-Diagnose-JavaScript-Errors). |
+| The **Admin Menu** disappeared after the update | See [No Admin Menu](Users-Permissions#i-am-signed-in-as-admin-but-there-is-no-admin-menu). |
+| A paid plugin stopped working (for example, notification e-mails stopped) | Update it from the marketplace, then click its **Update** / **Install tables** buttons. |
 
-If you cannot open **Update version** in the browser, you can apply the database updates from the server:
+If you cannot open **Update version** in the browser, or an update keeps failing on a part that already exists, apply the database updates from the server:
 
 ```bash
 cd /var/www/html/AVideo/install
 sudo -u www-data php updatedb.php
 ```
 
-It applies every waiting database update, in order, and ends with `Done!`.
+It applies every waiting database update, in order, and ends with `Done!`. It prints an error for each part that is already in the database (such as `Duplicate column name`) and continues with the rest.
 
 ### Resolving Update Conflicts
 
@@ -110,3 +114,17 @@ On installations older than January 2025, the file `plugin/WebRTC/WebRTC2RTMP` c
 ## Why downloading the GitHub ZIP and copying files is not a good update method
 
 The ZIP has no Git information, leaves deleted files behind, can overwrite your settings and paid plugins, and makes later `git pull` updates fail. Always use `git pull` in the existing folder.
+
+## Common questions
+
+### Which PHP version does AVideo need?
+
+PHP 8.2 or newer (the installer checks this). **Health Check** in the Admin Panel shows the version your site uses. Update PHP before pulling a new AVideo version on an old server.
+
+### Is it safe to upgrade Ubuntu (for example 20.04 to 22.04)?
+
+An in-place Ubuntu upgrade replaces PHP, Apache, MySQL/MariaDB and FFmpeg at the same time, so test it on a copy first. Ubuntu 20.04 (PHP 7.4) and 22.04 (PHP 8.1) do not ship PHP 8.2 or newer by default; Ubuntu 24.04 (PHP 8.3) does, so 22.04 is not enough for current AVideo. The safest path is a new server:
+
+1. Install a new server with the [Ubuntu 24.04/26.04 guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform).
+2. Restore your backup there: see [Back up and restore AVideo](How-to-make-a-backup#restore-checklist).
+3. Test it, then point your domain to the new server.

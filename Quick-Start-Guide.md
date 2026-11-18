@@ -1,8 +1,18 @@
 # AVideo Quick Start Guide
 
-Use this guide after AVideo is installed and opens in a browser. It covers the first configuration and the first upload. For a new server, first follow the [Ubuntu 24.x installation guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform), then the [Installation Setup Page](Installation-Setup-Page).
+## First steps
 
-Some labels can be renamed by the site, and some menus appear only when a plugin is enabled.
+| I want to... | Do this | Details |
+| --- | --- | --- |
+| Sign in as administrator | Open your site and click **Login** (or open `https://your-site/user`). Username `admin` and the password chosen at installation; on a hosted site, use the ones your hosting provider gave you. | [Step 1](#1-sign-in-and-open-the-admin-panel) |
+| Open the admin area | Click ☰ (top left) → **Admin Menu** → **Admin Panel**. No **Admin Menu**? The account is not an administrator. | [Admin Manual](Admin-Manual#access-the-administration-area) |
+| Upload a video | Click the video-camera icon at the top → **Encode video and audio**, choose the file and keep the window open until the upload ends. | [Step 7](#7-upload-a-short-test-video), [Visual upload guide](Upload-Visual-Guide) |
+| Go live | Click **LIVE** in the top bar and copy the server URL and key into OBS. Needs the Live plugin and a live server. | [Start a live stream](How-to-make-a-live-stream) |
+| Charge for videos | Choose rentals, memberships or subscriptions. | [Access and payment guide](Video-Access-and-Payment-Guide) |
+| Send e-mails (password recovery) | ☰ → **Site Configurations** → **Advanced Configuration** → **Email Configuration**. | [Step 3](#3-configure-e-mail) |
+| Recover the admin password | Click **I forgot my password** on the login page, or reset it on the server. | [Reset a Password](Reset-a-Password) |
+
+The rest of this page is the full first-day setup. For a new server, first follow the [Ubuntu 24.x installation guide](How-to-install-LAMP,-FFMPEG-and-Git-on-a-fresh-Ubuntu-24.x-for-AVideo-Platform), then the [Installation Setup Page](Installation-Setup-Page). Some labels can be renamed by the site, and some menus appear only when a plugin is enabled.
 
 ## Watch: build your video business
 
@@ -62,10 +72,10 @@ If there is no **Admin Menu** section, the account is not an administrator. See 
 ## 2. Set the site identity
 
 1. In the Admin Panel, open **Settings** > **Site Settings**.
-2. On the **Regular Configuration** tab, set **Web site title**, **Description**, **Your Logo**, **Favicon**, **Language**, and the contact **E-mail**.
+2. On the **Regular Configuration** tab, set **Web site title**, **Your Logo**, **Favicon**, **Language**, and the contact **E-mail**.
 3. Select **Save**, then reload the public home page.
 
-If the change does not appear, select **Clear Cache Directory** (Main Menu > **Admin Menu**) and reload.
+If the change does not appear, select **Clear Cache Directory** (Main Menu > **Admin Menu**) and reload. Favicon or logo error when saving: see [Design FAQ](Design-Frequently-Asked-Questions#18-why-does-saving-the-favicon-show-an-error).
 
 Other identity settings:
 
@@ -206,7 +216,9 @@ Common next steps:
 
 ## Common first-day questions
 
-**Why do I not see the Admin Menu?** The signed-in account is not an administrator. Users with limited admin permissions see an **Extra Permissions** section instead.
+**Why do I not see the Admin Menu?** The signed-in account is not an administrator. Users with limited admin permissions see an **Extra Permissions** section instead. See [No Admin Menu](Users-Permissions#i-am-signed-in-as-admin-but-there-is-no-admin-menu).
+
+**Where do I download a plugin I bought?** In the [Marketplace](Marketplace-Login#download-a-plugin-you-bought), signed in with the account used to buy it.
 
 **Why do I not see the upload menu?** The account cannot upload. Check **Can Upload Videos** on the user, **Authenticated users can upload videos** in **Site Settings**, and whether the site requires a verified e-mail before upload.
 

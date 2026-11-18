@@ -12,7 +12,8 @@ To sign in, the Encoder calls `https://your-domain.com/login` from the **Encoder
 | **Your user or password is wrong!** | The site answered, but refused the user or password. |
 | **Too many failed login attempts. Try again later.** | The site blocked sign-ins after many wrong passwords. Wait about 15 minutes. |
 | **This streamer site is not allowed** | The site is not in the Encoder's allowed list. An Encoder administrator can add it in **Configurations → Allowed Streamers Sites**. |
-| **Invalid streamer site URL** | The address is not a complete `http://` or `https://` address. |
+| **Invalid streamer site URL** | The address is not a complete `http://` or `https://` address, or it is a local/private-network address and the Encoder's `videos/configuration.php` has `$global['allowPrivateNetworkURLs'] = false;`. |
+| **Your site is banned** | The Encoder checks every site with the AVideo site directory (`search.avideo.com`) and the answer was "not verified". First update the Encoder (`git pull`, see [Update the Encoder](Private-Encoder#update-the-encoder)): older Encoders also refused sites the directory could not reach, such as sites on a private network. The Encoder remembers the answer for 1 hour. If it continues on an updated Encoder, open an issue on [AVideo-Encoder](https://github.com/WWBN/AVideo-Encoder/issues) with your site address and the Encoder log line `Verification Response`. |
 
 ## Check these items in order
 
@@ -54,7 +55,7 @@ sudo tail -n 100 /var/www/html/AVideo/Encoder/videos/avideo.log
 sudo tail -n 100 /var/www/html/AVideo/videos/avideo.log
 ```
 
-The first path is the Encoder log, the second the AVideo log. Change them if you installed in other folders. In the Encoder log, lines starting with `Login::run` and `login.json` show the address the Encoder tried and what failed.
+The first path is the Encoder log, the second the AVideo log. Change them if you installed in other folders. In the Encoder log, lines starting with `Login::run` and `login.json` show the address the Encoder tried and what failed; `Verification Response` shows the site directory's answer.
 
 ## Common questions
 

@@ -68,7 +68,7 @@ Broadcasters can also use the **Start Record** and **Stop Record** buttons on th
 | --- | --- | --- |
 | **automaticRecord** | Save All Lives | Who records (see step 2). |
 | **Encoder Format** (`encoderFormat`) | Use Global Default | Format of the converted recording: HLS, MP4, WebM or MP3. The default follows the [VideoHLS plugin](VideoHLS-Plugin). |
-| **saveDVREnable** / **saveDVRLabel** | on / `Save Live Now` | Button that saves the part of the live still available in the DVR. |
+| **saveDVREnable** / **saveDVRLabel** | on / `Save Live Now` | Button that saves the part of the live still available in the DVR: at most the last 60 minutes with the AVideo `nginx.conf` (`hls_playlist_length 60m`). |
 | **Enable save the moment** (`saveTheMomentEnable`) | on | Button that saves only the last few segments as a short clip. |
 | **Save The moment Segments Count** | 6 | Clip length = segments × `hls_fragment`. With the AVideo `nginx.conf` (`hls_fragment 6s`), 6 segments ≈ 36 seconds. |
 | **downloadTheMomentEnable** / **Download The moment Segments Count** | on / 6 | Same, but the viewer downloads the clip. |
@@ -77,6 +77,7 @@ Broadcasters can also use the **Start Record** and **Stop Record** buttons on th
 | **doNotDeleteRecordedIfItIsOnSameServer** | off | Keeps the original `.flv` in `/var/www/tmp` instead of moving it. |
 | **maxRecorderTimeInMinutes** | 180 | Time limit for recordings started through `plugin/SendRecordedToEncoder/recordStart.json.php` (needs the [Scheduler plugin](Scheduler-Plugin)). |
 | **Start Recorder Callback** (`startRecorderCallback`) | the plugin's own `callback.json.php` | Address asked before a recording starts through `recordStart.json.php`. It must answer `{"error":false,"msg":"..."}` to allow, or `{"error":true,"msg":"..."}` to refuse. |
+| `webSiteRootURL` | empty | Site address used for the recording, and sent to the Encoder, instead of the address in your configuration. Leave it empty unless the Encoder must reach your site through another address; if you fill it, use the full address ending with `/`. |
 
 Old `.flv` files are not deleted automatically when **doNotDeleteRecordedIfItIsOnSameServer** is on. Watch the free disk space of `/var/www/tmp`.
 
@@ -93,8 +94,12 @@ When NGINX runs on another server, the recording file is on that server, and AVi
 
 | Problem | What to check |
 | --- | --- |
-| No `.flv` file is created | The `recorder video` block is active, `/var/www/tmp` is writable by `www-data`, the user may record and **Auto record this live** is on, and [Control](Live-Plugin#control) works (`/usr/local/nginx/logs/error.log`). |
+| First check: does a normal live play? | If OBS lives do not play, fix that first ([A live stream does not play](What-to-do-if-your-live-does-not-play)). Recording cannot work without it. |
+| No `.flv` file is created | The `recorder video` block is active, `/var/www/tmp` is writable by `www-data`, the user may record and **Auto record this live** is on, and [Control](Live-Plugin#control) works (`/usr/local/nginx/logs/error.log`). With `manual`, a wrong `allow` IP in `location /control` stops every recording; `record all;` (without `manual`) makes NGINX record every live without Control. |
 | The file exists but no video appears | The `on_record_done` callback did not reach AVideo, or the file is smaller than 1 MB. Search `videos/avideo.log` for `on_record_done`. |
-| The video stays in **Encoding** | Check the Encoder: it must be able to reach your site. |
+| The video stays in **Encoding**, or no video arrives although the file was sent | Check the Encoder: it must be able to reach your site. A firewall or security tool (fail2ban, CrowdSec, Cloudflare rules) that blocks the Encoder's IP stops it. |
+| The recording stops before the end of the live | The file reached `record_max_size`. The AVideo `nginx.conf` uses `20480M` (20 GB); older setups used `2048M`, which cuts long lives. Raise it and reload NGINX. |
+| **Save Live Now** fails, or says the file is too small | `/HLS` and `/var/www/tmp` must belong to `www-data`; the user must still be signed in; update AVideo and the plugin. It saves only what is still in the DVR (last 60 minutes by default). |
+| A rebroadcast or calendar live was not recorded | By design: [Rebroadcaster](Rebroadcaster-Plugin) and [VideoPlaylistScheduler](VideoPlaylistScheduler-plugin) lives are never recorded. |
 | Separate live server: video never arrives | **Get Remote File URL** is missing, wrong, or has no `?secret=`. |
 | Disk full | Delete old files in `/var/www/tmp` and check `record_max_size`. |

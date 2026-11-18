@@ -4,7 +4,7 @@ Most live server problems come from three mistakes: an HTTP→HTTPS redirect on 
 
 ## Symptoms
 
-- OBS connects and is disconnected right away, or AVideo never shows the live.
+- OBS connects and is disconnected right away, or AVideo never shows the live. The NGINX `error.log` shows `notify: publish '.../on_publish.php'` followed by `disconnect`: AVideo answered `401` and refused the stream. Find the reason with [Check that the callback reaches AVideo](#check-that-the-callback-reaches-avideo).
 - The NGINX statistics page looks wrong (no RTMP tables).
 
 **Wrong statistics page:**
@@ -43,6 +43,8 @@ Use the service created in [Set up your own live server](Set-up-my-own-Stream-Se
 
 If both NGINX versions are installed, they cannot use the same ports. Check which program listens on the RTMP port with `sudo ss -lntp | grep 1935`.
 
+Apache (AVideo) and this NGINX can run on the same server: NGINX uses only ports 1935, 8080 and 8443. Do not install the Ubuntu `nginx` package or use `certbot --nginx` for it. Add the certificate by hand as in [step 8](Set-up-my-own-Stream-Server#8-add-https-on-port-8443).
+
 ### The live server is on another server and has no secret
 
 AVideo accepts callbacks only from local or private IP addresses, or with the right secret. If NGINX runs on another server, add `?secret=YOUR_SECRET` to every `on_*` URL and put the same value in **Admin Panel → Plugins**, **Live** row, **Edit parameters**, **RTMP Callback Secret**. Otherwise the AVideo log shows `BLOCKED an RTMP callback` and the stream is rejected.
@@ -80,15 +82,16 @@ AVideo accepts callbacks only from local or private IP addresses, or with the ri
 3. On the AVideo server, watch the log:
 
    ```bash
-   sudo tail -f /var/www/html/AVideo/videos/avideo.log | grep -i "NGINX ON Publish"
+   sudo tail -f /var/www/html/AVideo/videos/avideo.log | grep -i -E "ON Publish|Live publish|RTMP callback"
    ```
 
 | What you see | Meaning |
 | --- | --- |
-| `NGINX ON Publish success` | The key was accepted. If the live still does not play, see [A live stream does not play](What-to-do-if-your-live-does-not-play). |
-| `NGINX ON Publish denied` or `Password not found` | The callback arrived but the server URL or key in OBS is wrong or old. Copy both again from the live page. |
+| `Live publish: publishing accepted` | The key was accepted. If the live still does not play, see [A live stream does not play](What-to-do-if-your-live-does-not-play). |
+| `Live publish: publishing denied`, `Password not found`, `password mismatch`, `stream not found` or `token does not match` | The callback arrived but the Server URL or key in OBS is wrong or old (for example after **Reset Key**). Copy **both** again from the live page. |
 | `can not stream` | The user does not have **Can Stream Videos**. |
-| Nothing at all | The callback never reached AVideo: wrong URL in `nginx.conf`, a redirect, or a blocked callback (look for `BLOCKED an RTMP callback`). |
+| `BLOCKED an RTMP callback` | The callback came from another server without the secret: see [above](#the-live-server-is-on-another-server-and-has-no-secret). |
+| Nothing at all | The callback never reached AVideo: wrong URL or folder in the `on_*` lines, or a redirect. |
 
 Press **Ctrl+C** to stop watching the log.
 

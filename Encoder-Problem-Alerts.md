@@ -16,7 +16,7 @@ The owner of the video receives an e-mail when their video:
 | Situation | When the e-mail is sent |
 | --- | --- |
 | **Could not be processed** | When the monitor detects a failure that is not waiting for an automatic retry. Some temporary failures are retried before an alert is sent. |
-| **Is taking too long to process** | After **1 hour or more** of processing |
+| **Is taking too long to process** | After **3 hours or more** of processing |
 | **Has been waiting in line too long** | After **1 day or more** waiting to start |
 
 These are the default limits. The monitor checks every minute; an alert may arrive later if other alerts are waiting or the site cannot be reached. The e-mail goes to the address on the owner's account and includes a link to manage the video.

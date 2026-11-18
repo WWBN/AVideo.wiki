@@ -2,7 +2,9 @@
 
 In adaptive mode, the live server turns each broadcast into three qualities. Each viewer's player picks the quality that fits its connection, so viewers on slow networks keep watching instead of buffering.
 
-The cost is CPU: the live server re-encodes every live stream into all qualities at the same time, for the whole broadcast. Test it with your real number of simultaneous broadcasters. More context: [Live plugin, adaptive mode](Live-Plugin#more-simultaneous-connected-users-adaptive-mode).
+The cost is CPU: the live server re-encodes every live stream into all qualities at the same time, for the whole broadcast. It applies to every live on that server, not to one channel. Test it with your real number of simultaneous broadcasters.
+
+Use it when viewers on slow connections buffer although the broadcaster already sends a reasonable stream (720p, 30 FPS, about 2,500 Kbps). If the broadcaster sends too much, fix that first: see [Viewers say the live buffers](What-to-do-if-your-live-does-not-play#viewers-say-the-live-buffers-or-keeps-loading). More context: [Live plugin, adaptive mode](Live-Plugin#more-simultaneous-connected-users-adaptive-mode).
 
 Get a normal single-quality live working first: [Set up your own live server](Set-up-my-own-Stream-Server).
 
@@ -91,4 +93,5 @@ The player then loads `https://your-domain:8443/live/STREAM-KEY.m3u8` (a list of
 | `nginx -t` fails with another error | A `#` is still in the middle of the `exec ffmpeg` block, or both `_hi` lines are active. Restore the backup and try again. |
 | Live plays, but no quality menu | **Adaptive mode** is off, or no `_low`/`_mid`/`_hi` folders appear (FFmpeg did not start). |
 | No `_low`/`_mid`/`_hi` folders | Read `/var/www/tmp/ffmpeg_nginx.log`. FFmpeg must be installed and `/var/www/tmp` must be writable by `www-data`. |
+| On some devices one quality jumps back or plays an old part of the live | Use the FFmpeg line exactly as above: `-r 30` gives every quality the same frame rate. Reload NGINX, then reload the player page. |
 | Stream stutters or the server is slow | The CPU cannot encode all qualities. Use fewer simultaneous broadcasts, a stronger server, or turn adaptive mode off. |

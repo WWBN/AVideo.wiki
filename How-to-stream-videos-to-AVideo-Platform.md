@@ -6,7 +6,7 @@ The full guide, including webcam and phone broadcasting, is [How to start a live
 
    ![Live button](https://www.streamphp.com/docs/wiki/howStream/liveButton.png)
 
-2. In **RTMP Settings**, copy the **Server URL** and the **Stream name/key**. Treat the key like a password.
+2. In **RTMP Settings**, copy the **Server URL** and the **Stream name/key**. Always copy both: they belong together, and both change when you click **Reset Key**. Treat them like a password.
 
    ![Server URL and key](https://www.streamphp.com/docs/wiki/howStream/serverKey.png)
 

@@ -6,9 +6,7 @@ Install it on the **Encoder** server. The Encoder looks for it at **`/usr/local/
 
 ## Additional desktop option: Local Encoder
 
-For single-video imports, we recommend trying [Local Encoder](https://github.com/YPT-ME/Local-Encoder). Its ready-to-use downloads include yt-dlp, FFmpeg and Deno for processing the videos you add on your computer. Downloads use your own connection, which can improve reliability when YouTube blocks a hosting server's IP address; encoding uses your computer and can be faster with supported hardware.
-
-See the [Local Encoder guide](Local-Encoder) for setup and limits, and keep its installed copy updated. **Your site still needs the Web Encoder configured for AVideo's media services.** Keep its server tools installed and maintained; the instructions below apply to its **Import Video** tab and server-side import jobs.
+For single-video imports, try [Local Encoder](Local-Encoder). Its ready-to-use downloads include yt-dlp, FFmpeg and Deno, and it downloads through your own connection, which helps when YouTube blocks a hosting server's IP address. Keep its installed copy updated. **Your site still needs the Web Encoder**; the instructions below are for the Web Encoder's **Import Video** tab and server-side import jobs.
 
 ## Install
 
@@ -79,13 +77,14 @@ To stop the automatic update: `sudo rm /etc/cron.d/yt-dlp-update`.
 | --- | --- |
 | The Encoder uses an old version | Check `ls -l /usr/local/bin/yt-dlp`. If the file is missing, install it as shown above; a copy in `/usr/bin` is not used. |
 | It works in SSH but not in the Encoder | Run the test above with `sudo -u www-data`. Check the Encoder log: `/var/www/html/AVideo/Encoder/videos/avideo.log`. |
-| YouTube asks for a JavaScript runtime, or many formats are missing | Install Deno (above). |
-| "Sign in to confirm you're not a bot" | YouTube is blocking the server's IP address. Update yt-dlp and try again later. |
+| **ERROR: JavaScript runtime required for YouTube**, or many formats are missing | Install Deno (above). |
+| "Sign in to confirm you're not a bot" | YouTube is blocking the server's IP address; updating the AVideo Encoder alone does not fix it. Update yt-dlp and try again later. If it keeps failing, import the video with [Local Encoder](Local-Encoder), which downloads through your own connection, or use a cookies file (below). |
+| Rumble, BitChute, Odysee or another site fails | Update yt-dlp, then run the test above with that video's link. If it fails in SSH too, that site is refusing the server or changed; try again later or use [Local Encoder](Local-Encoder). |
 | Age-restricted, private or members-only videos | They need a signed-in account (see below). |
 | Error mentions `curl_cffi` or impersonation | Use the standalone build (above). |
 | Other errors | See [URL import errors](youtube-dl-failed-to-extract-signature). |
 
-**Using a signed-in account (cookies).** If a cookies file exists at `/var/www/.config/yt-dlp/cookies.txt`, the Encoder gives it to yt-dlp. The file gives full access to that account: use an account created only for this, make the file readable only by `www-data`, and never send it to anyone.
+**Using a signed-in account (cookies).** If a cookies file exists at `/var/www/.config/yt-dlp/cookies.txt` (or at the path set in `$global['yt-dlp-cookies']` in the Encoder's `videos/configuration.php`), the Encoder gives it to yt-dlp. YouTube can block an account used this way. The file gives full access to that account: use an account created only for this, make the file readable only by `www-data`, and never send it to anyone.
 
 **Different path.** To use another yt-dlp file, add this line to the Encoder's `videos/configuration.php`, before the `require_once` line (replace the path):
 

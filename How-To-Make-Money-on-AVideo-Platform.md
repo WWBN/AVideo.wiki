@@ -93,6 +93,25 @@ Payment gateways keep a fee on each payment, but the user's wallet receives the 
 
 ## Common monetization questions
 
+### I added Stripe (or PayPal). How do I start selling?
+
+The gateway only collects the money. To sell something:
+
+1. Enable [YPTWallet](YPTWallet-Usage) and turn on the gateway's option in it (for Stripe, `enablePlugin_YPTWalletStripe`).
+2. Enable the plugin that sells: [Subscription](Subscription-Plugin) for memberships, [PayPerView](PayPerView-Plugin) for single videos, [PayPerView Live](PayPerView-Live-Plugin) for live events.
+3. Create a plan and link it to the videos or to a user group.
+4. Buy it with a normal test account before telling your users.
+
+[Choose who can watch](Video-Access-and-Payment-Guide) shows each setup step by step.
+
+### How do I make premium accounts that can upload or go live?
+
+Sell a [Subscription](Subscription-Plugin) plan that adds buyers to a user group, and give that group the **Upload Videos** and **Live Stream** permissions ([Permissions plugin](Permissions-Plugin)). Set **Authenticated users can upload videos** to **No** so other users cannot upload. See [User permissions](Users-Permissions).
+
+### Stripe is not available in my country. What can I use?
+
+[PayPal](PayPalYPT-Plugin), [Authorize.Net](AuthorizeNet-Plugin), [Razorpay](RazorPayYPT-Plugin), [Bitcoin](BTCPayments-Plugin), or manual add-funds requests (for example bank transfers) in [YPTWallet](YPTWallet-Usage). All of them fill the same wallet.
+
 ### Can I use more than one revenue model?
 
 Yes. For example, free videos can show ads, members can pay a subscription (subscribers see no ads on their plan's videos), and a special live can use pay-per-view. Test with normal user accounts so a customer is not charged twice or shown the wrong message.

@@ -17,6 +17,13 @@ Short answers to the most common questions about the look of your AVideo site.
 9. [How do I change the footer text?](#9-how-do-i-change-the-footer-text)
 10. [Where can I find free themes?](#10-where-can-i-find-free-themes)
 11. [Can I build a fully custom frontend with React?](#11-can-i-build-a-fully-custom-frontend-with-react)
+12. [Why does my theme keep switching back?](#12-why-does-my-theme-keep-switching-back)
+13. [How do I add or remove items in the left menu?](#13-how-do-i-add-or-remove-items-in-the-left-menu)
+14. [Why are my categories not shown in the left menu?](#14-why-are-my-categories-not-shown-in-the-left-menu)
+15. [How do I edit the About page or add new pages?](#15-how-do-i-edit-the-about-page-or-add-new-pages)
+16. [How do I choose which rows appear on the home page?](#16-how-do-i-choose-which-rows-appear-on-the-home-page)
+17. [Which AVideo file can I edit without losing it on update?](#17-which-avideo-file-can-i-edit-without-losing-it-on-update)
+18. [Why does saving the favicon show an error?](#18-why-does-saving-the-favicon-show-an-error)
 
 ---
 
@@ -141,6 +148,65 @@ Yes. Use the AVideo API with the AVideo React reference project.
 The [AVideo React Sample on GitHub](https://github.com/WWBN/AVideo-React-Sample) is a working implementation built with React, Vite, and Tailwind CSS. It demonstrates video browsing, search and playback; login and registration; likes, favorites and comments; playlists; dark mode; and responsive UI. [Open the live demo](https://react.tutorials.avideo.com/) to see the viewer experience.
 
 Read [Build Your Own Frontend](Build-Your-Own-Frontend) for setup and deployment, and the [AVideo Platform API](AVideo-Platform-API) for endpoints and authentication.
+
+---
+
+## 12. Why does my theme keep switching back?
+
+Your browser remembers its own choice. The **Change theme** button (left menu and profile menu) and the **Dark Mode**/**Light Mode** switch save the visitor's choice in a browser cookie, and that choice wins over the site theme in that browser.
+
+1. Set the site theme in **Admin Panel → Design → Themes** (one dark theme, one light theme, and which one is the default).
+2. Check it in a private/incognito window, or clear your browser's cookies for the site.
+3. To remove the **Change theme** button for everyone: **Plugins** → **Gallery** → **Edit parameters** → turn off `allowSwitchTheme`.
+
+---
+
+## 13. How do I add or remove items in the left menu?
+
+- **Add** items (links, pages): [TopMenu plugin](How-to-use-TopMenu-Plug-in), menu **Type** = **Left**. Delete or edit old items in the same place (**Plugins** → **TopMenu** → **Create Menus**).
+- **Remove** built-in items: CustomizeAdvanced options (see [question 5](#5-how-do-i-hide-certain-menu-items)).
+
+The **Contact** item opens a form; the address shown in it is the visitor's own. Messages go to the **E-mail** in **Site Settings → Regular Configuration**.
+
+---
+
+## 14. Why are my categories not shown in the left menu?
+
+Check, in this order:
+
+1. **Plugins** → **Layout** → **Edit parameters**: `categoriesTopLeftMenu` must be on (default).
+2. **Plugins** → **CustomizeAdvanced** → **Edit parameters** (tick **Show Advanced Options**): `doNotDisplayCategoryLeftMenu` must be off, and `CategoryShowOnlySuggested` off unless you want only suggested categories.
+3. A category appears only when it has at least one video the visitor can see. Sub-categories appear under their main category.
+4. Clear the cache (left menu → **Clear Cache Directory**) and reload.
+
+---
+
+## 15. How do I edit the About page or add new pages?
+
+- **About page and footer text:** **Admin Panel → Settings → Remove Branding**. Needs the paid [Customize](Customize-Plugin) plugin.
+- **New pages** (Terms, FAQ, Contact us...): [TopMenu plugin](How-to-use-TopMenu-Plug-in), item **Type** = **Page**.
+- **Hide the About item:** CustomizeAdvanced `disableAboutLeftMenu`.
+
+---
+
+## 16. How do I choose which rows appear on the home page?
+
+With the Gallery home page: **Plugins** → **Gallery** → **Edit parameters**. Each row has its own switch, for example `BigVideo`, `Shorts`, `Suggested`, `PlayLists`, `Trending`, `DateAdded`, `MostWatched`, `MostPopular`, `SubscribedChannels`, `Categories`. Turn off the rows you do not want, save, and clear the cache. See [Gallery Plugin](Gallery-Plugin).
+
+---
+
+## 17. Which AVideo file can I edit without losing it on update?
+
+None. `git pull` restores AVideo's own files, and an edited file can also block the update. Put CSS and JavaScript in **Head Code** ([question 3](#3-how-do-i-add-custom-css)). To find what to change (for example a white bar in the footer), right-click it in the browser, choose **Inspect**, note its class, and target that class in your CSS.
+
+---
+
+## 18. Why does saving the favicon show an error?
+
+- **Settings saved, but favicon.ico could not be generated. Check ImageMagick.** The favicon was saved; only the `.ico` copy failed. The server administrator installs ImageMagick (`sudo apt install -y imagemagick`; **Health Check** shows if it is missing), then you save again.
+- **Settings saved, but an image could not be saved. Please try again.** Choose the image again and save. If it repeats, the web server cannot write to the `videos` folder: see [Secure file permissions](Secure-File-Permissions).
+
+Use a square PNG; the box shows the recommended size (512 × 512).
 
 ---
 

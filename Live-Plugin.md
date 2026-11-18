@@ -59,6 +59,8 @@ Restream sends your live to other platforms (YouTube, Facebook, Twitch or any RT
 
 Admins control it with **Disable Restream**, **Who can Restream** (all users or selected user groups) and **Restream Output Resolution** (default 720p, or **Passthrough** to send the original without re-encoding). Full guide: [Restream](Restream).
 
+If a platform rejects the stream, drops it or shows only audio: first check that the live plays with video on your own site, then set **Restream Output Resolution** to 720p instead of **Passthrough** (the platform then gets H.264 video and AAC audio with its own settings), and read the log in [Restream problems](Restream#problems).
+
 ## Livestream server balance
 
 Use this when you have more than one live server.
@@ -140,3 +142,9 @@ For bigger audiences, a [CDN](CDN-Plugin) serves the viewers instead of your ser
 **One quality works and another does not (adaptive mode).** Check the live server CPU and the FFmpeg line in `nginx.conf`.
 
 **The LIVE button is missing.** The user needs **Can Stream Videos**, and the option **Hide Top Live Settings Button** must be off.
+
+**Viewers say the live buffers.** Usually the broadcaster sends too much: check the stream's resolution, bitrate and frame rate on the Stats page and use 720p, 30 FPS, about 2,500 Kbps. More in [A live stream does not play](What-to-do-if-your-live-does-not-play#viewers-say-the-live-buffers-or-keeps-loading).
+
+**The live thumbnail shows only the Online/Offline image.** Live thumbnails are captured by your Encoder about every 5 minutes. The Encoder must be online and able to open the live. To always use the static image instead, turn on **Disable Live thumbnails**.
+
+**The viewer count stays at 0.** The count and the live chat use the [Socket plugin](Socket-Plugin): check that its server runs and browsers can connect.

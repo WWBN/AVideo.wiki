@@ -98,6 +98,17 @@ The [AI plugin](AI-Plugin) can also create a translated (dubbed) audio track.
 
 **Why does HLS play for an administrator but not for visitors?** Check the video status and privacy, then look at the first failed request in the browser's Network panel. A `403` on a `.key` file points to download protection (see above).
 
+**What does the error on the `.key` request mean?** Open the failed `.key` request in the Network panel and read its answer:
+
+| Answer | Cause |
+| --- | --- |
+| `Token does not match` | The token was made for another IP (proxy or CDN in front of the site, or the viewer's IP changed), or it expired (`verifyTokenTimeout`). See the proxy note above, or turn off `verifyTokenIP`. |
+| `Key File does not exists` | The video's key is missing on the server: the transfer from the Encoder was incomplete or the files were moved. Encode the video again. |
+| `Invalid H*P_R*R` | The request did not come from a page of your site (missing or foreign referrer, for example a privacy extension or the file opened directly). |
+| `Playback requires membership in an authorized user group` | The viewer is not in a group allowed to watch this video. |
+
+**Why can people still download the MP4 of an HLS video?** Download protection covers only the encrypted HLS pieces. An MP4 or MP3 copy is a normal file. Copies exist when `autoConvertToMp4` is on, when someone used **Download MP4** (the converted file stays), or when the video also has MP4 files from the Encoder. To stop this, turn off `autoConvertToMp4`, restrict downloads ([Enable Video Download](Enable-Video-Download)) and encode new videos as HLS only.
+
 **Why is HLS not offered in the Encoder?** Check that VideoHLS is enabled on your site, and that HLS is not hidden by the **CustomizeAdvanced** options `doNotShowEncoderHLS` and `doNotShowEncoderAutomaticHLS`. When HLS is greyed out in the Encoder, point at the warning icon next to it to see the reason.
 
 **Why is an uploaded audio track silent or out of sync?** Use a normal MP3 with the same length as the video, and check the storage note above.

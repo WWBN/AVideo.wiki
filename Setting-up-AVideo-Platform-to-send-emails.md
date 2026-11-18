@@ -174,6 +174,42 @@ DNS records must come from your mail provider. Do not copy another domain's SPF 
 | Accepted but not delivered | Spam folder, SPF/DKIM/DMARC, provider logs and quotas. |
 | Password reset link has the wrong address | The site URL in `videos/configuration.php` (`$global['webSiteRootURL']`), HTTPS and proxy settings. |
 | Some notifications work, others do not | Plugin settings (see [Email & Push Notification Guide](Email-&-Push-Notification-Guide)) and the log. |
+| **Test Email** works but contact-form messages do not arrive | The contact form sends with the visitor's address as sender. Providers that only allow your own address refuse or rewrite it; the log shows the reason. |
+
+## E-mail problems
+
+### Password recovery says "Message sent" but nothing arrives
+
+For privacy, **I forgot my password** always answers **Message sent**, even when nothing was sent. Check:
+
+1. The username typed is right (the form asks for the **username**).
+2. The account is active and has an e-mail: left menu **Users** → edit the user.
+3. **Test Email** works (see [Configure AVideo](#configure-avideo)), and the spam folder.
+
+An administrator can also set a new password directly: [Reset a Password](Reset-a-Password).
+
+### The sign-up verification e-mail does not arrive
+
+By default AVideo does **not** send it automatically. Either:
+
+- turn on `sendVerificationMailAutomatic` in **Plugins** → **CustomizeUser** → **Edit parameters** (it is also sent automatically when `unverifiedEmailsCanNOTLogin` is on), or
+- let the user click **Verify e-mail** on their **My Account** page.
+
+An administrator can tick **E-mail Verified** when editing the user. See [Require a verified e-mail](Users-Permissions#require-a-verified-e-mail).
+
+### Notification e-mails (new video, live) are not sent, or stopped
+
+1. These e-mails wait in a queue that the **Scheduler** cron job sends every minute. Without the cron job they are never sent: install it as in [Quick Start step 4](Quick-Start-Guide#4-install-the-scheduler-cron-job-advanced-server-access-needed).
+2. After updating AVideo, also update the paid **Notifications** plugin from the [Marketplace](Marketplace-Login#download-a-plugin-you-bought).
+3. Make sure **Test Email** works.
+
+### The same e-mail arrives twice
+
+Update AVideo and the Notifications plugin (older versions could send duplicates). Then check that the Scheduler line appears only once: run `sudo crontab -u www-data -l` and `sudo crontab -l` on the server and remove any repeated `plugin/Scheduler/run.php` line.
+
+### E-mail stopped working although nothing changed
+
+Click **Test Email** and read the `SMTP ERROR` lines in the log (below). Common causes: the provider changed its rules or password (Gmail revokes app passwords when the account password changes), the server's outgoing port was blocked, or the provider's limit was reached.
 
 ## Safe troubleshooting
 

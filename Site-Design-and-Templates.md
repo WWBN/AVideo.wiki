@@ -8,12 +8,13 @@ Use the built-in settings first. They stay in place when you update AVideo. Chan
 | --- | --- | --- |
 | Site title, logo and favicon | **Admin Panel → Settings → Site Settings** (section **Logo and Title**) | — |
 | Home page layout | **Admin Panel → Design → First Page Style** | [Homepage Layout Options](Homepage-Layout-Options) |
+| Rows shown on the home page | **Plugins** → **Gallery** → **Edit parameters** | [Design FAQ 16](Design-Frequently-Asked-Questions#16-how-do-i-choose-which-rows-appear-on-the-home-page) |
 | Dark and light themes | **Admin Panel → Design → Themes** | [Dark and Light Themes](Dark-&-Light-Themes) |
 | Player look | **Admin Panel → Design → Player Skin** | [Player and PlayerSkins](Player-and-PlayerSkins-Plugin) |
 | Site colors | **Admin Panel → Design → Colors** (needs the paid Customize plugin) | [Customize Plugin](Customize-Plugin) |
 | Footer, About page, site description | **Admin Panel → Settings → Remove Branding** (needs the paid Customize plugin) | [Customize Plugin](Customize-Plugin) |
-| Add menus and links | TopMenu plugin | [Using the TopMenu plugin](How-to-use-TopMenu-Plug-in) |
-| Hide buttons and menu items | CustomizeAdvanced plugin | [Advanced Customization](Advanced-Customization-Plugin) |
+| Add menus, links and pages (left or top menu) | TopMenu plugin | [Using the TopMenu plugin](How-to-use-TopMenu-Plug-in) |
+| Hide buttons and menu items | CustomizeAdvanced plugin | [Design FAQ 5](Design-Frequently-Asked-Questions#5-how-do-i-hide-certain-menu-items), [Advanced Customization](Advanced-Customization-Plugin) |
 | Your own CSS or JavaScript | **Site Settings → Script Code** | [Add a custom CSS or JavaScript](#add-a-custom-css-or-javascript) |
 | A separate front end built on the API | — | [Build Your Own Frontend](Build-Your-Own-Frontend) |
 
@@ -84,3 +85,7 @@ Developers can build a separate site on top of the AVideo API. Start with the [A
 | My change disappeared after an update | It was made in an AVideo file. Move it to **Head Code** or to a plugin setting. |
 | My CSS has no effect | Check that it is inside `<style>` tags, add `!important`, clear the cache and reload with **Ctrl+F5**. |
 | The site broke after adding a script | Remove the script from **Head Code** and click **Save**. |
+| The theme keeps switching back | Your browser remembers its own theme choice. See [Design FAQ 12](Design-Frequently-Asked-Questions#12-why-does-my-theme-keep-switching-back). |
+| Categories are missing from the left menu | See [Design FAQ 14](Design-Frequently-Asked-Questions#14-why-are-my-categories-not-shown-in-the-left-menu). |
+| Error when saving the favicon or logo | See [Design FAQ 18](Design-Frequently-Asked-Questions#18-why-does-saving-the-favicon-show-an-error). |
+| An area has the wrong color (for example a white bar in the footer) | Right-click it, choose **Inspect**, note its class and override it in **Head Code** CSS. |

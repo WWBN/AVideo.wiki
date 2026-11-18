@@ -41,3 +41,13 @@ sudo -u www-data php reviewBrokenVideos.php
 ```
 
 Replace `/var/www/html/AVideo` if your site is installed in another folder.
+
+## Common questions
+
+### The video is in external storage but shows Broken Missing files
+
+AVideo first looks for the files in the video's folder inside `videos/`. For a video moved to CDN Storage, S3, B2 or FTP, that folder keeps a small placeholder file with the same name as each moved file. If the placeholders were deleted, the video is marked as broken even though the files are still in the storage. Restore the folder from a backup, then set the video to **Active** again. Never delete these placeholders.
+
+### Why do many videos turn broken at once?
+
+Usually one cause affects them all: the disk is full, the `videos` folder permissions changed, or the placeholders were deleted. Fix that cause first, then re-check all broken videos with the command above.
