@@ -29,6 +29,10 @@ All of the clean URLs above are rewritten internally to `feed/index.php` (see `.
 By default a feed lists every viewable video on the site, most recent first. You can narrow it
 down with the parameters below (combine with any format above):
 
+> Videos protected by a video password, and videos that require a
+> [mandatory playback group](Playback-Access-Rules), never appear in any feed. Feeds give apps the
+> media file itself and cannot ask for the password, so those videos are only watchable on the site.
+
 ### Whole site
 
 ```
@@ -124,6 +128,11 @@ Feeds are cached for 12 hours (43200 seconds) per unique combination of query pa
 new video may take up to that long to appear. To refresh sooner, an administrator can click
 **Clear Cache Directory** in the left menu (**Admin Menu**). This keeps feed generation fast even
 for large sites.
+
+Password protection is checked again when cached videos are used. Adding a video password
+removes that video from newly requested feeds, including previously cached feeds; removing
+the password makes it eligible again. Videos that require a mandatory playback group stay
+excluded. Third-party apps and directories may keep their own copies of an earlier feed.
 
 ## Disabling feeds
 
