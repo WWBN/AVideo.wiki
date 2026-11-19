@@ -134,6 +134,16 @@ removes that video from newly requested feeds, including previously cached feeds
 the password makes it eligible again. Videos that require a mandatory playback group stay
 excluded. Third-party apps and directories may keep their own copies of an earlier feed.
 
+### MRSS opens but a feed reader rejects it
+
+An HTTP 200 response does not guarantee valid XML. Older MRSS templates can emit an
+unescaped `&` in a channel or video title, or in a media URL with query parameters.
+The reader then rejects the document even though the website opens normally.
+Update the MRSS template to the XML-escaping correction and validate the affected
+channel feeds with an XML parser. Titles and media URLs must retain their original
+meaning after parsing; removing characters from video titles is not required.
+The correction regenerates MRSS caches without clearing the entire site's cache.
+
 ## Disabling feeds
 
 An administrator can turn off every feed listed on this page: go to **Admin Panel → Plugins**,

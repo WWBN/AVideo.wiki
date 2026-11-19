@@ -171,3 +171,7 @@ php -r 'error_reporting(E_ALL & ~E_DEPRECATED); require "marketplace/hybridauth/
 
 The isolated session regression also passed on the server. These fixtures do
 not exercise payments or replace browser sign-in and session-persistence tests.
+
+## Invalid bridge input
+
+The AVideo login bridge returns HTTP 400 for array/object or oversized user/password inputs before contacting AVideo. String credentials and the verified-email identity rules above remain unchanged; no credential values are logged.

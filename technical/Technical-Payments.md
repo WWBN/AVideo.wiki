@@ -109,3 +109,7 @@ expiry/storage bounds, the real SDK request shape against a fake HTTP client,
 amount validation, session persistence and both endpoints end to end with real
 PHP file sessions and fake includes. No production payment, provider contact or
 mail is needed for this test.
+
+## Marketplace BTC verification failures
+
+The separate Marketplace bridge rejects malformed/error invoice and payment-method responses before calculating a BTC balance. The verification endpoint returns HTTP 502 and `error: true`, allowing a later read; it does not confirm or replay a payment. `getInvoiceBalance()` returns false on verification failure, so payout callers cannot treat an error object as money. Valid response totals keep the numeric contract; non-BTC currency amounts are not added to BTC totals. Test using isolated API fixtures, never production payment replays.

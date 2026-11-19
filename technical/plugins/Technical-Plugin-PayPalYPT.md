@@ -294,3 +294,7 @@ Declared classes: `PayPalClient`.
 4. Reproduce the relevant workflow in a test environment. External provider, Encoder, live-server, storage, payment and authenticated flows require their real integrations.
 
 [Shared diagnostic workflow](https://github.com/WWBN/AVideo/wiki/Technical-Troubleshooting). This page is not a security audit or a claim of end-to-end validation.
+
+## Webhook failure diagnostics
+
+Plugin initialization and verified-event processing share the retry/error boundary. A caught failure returns HTTP 500 and records `paypal_webhook_error` with a server-generated request ID, exception class and code location. This diagnostic omits exception messages, request/provider bodies, headers and payer data. Invalid signatures still return 400; unrelated verified events still return 200. A diagnostic is not a payment replay or proof of fulfillment.

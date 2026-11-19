@@ -58,6 +58,24 @@ Discover actual vhosts, paths, PHP versions/SAPIs/extensions, databases, custom 
 
 Operational work remains subject to the user's authorization and applicable production-service confirmation requirements. Documentation changes do not authorize restarts, reboots, upgrades, cleanup, database changes, publication or AI reindexing.
 
+### Encoder recovery after a connectivity failure
+
+The Encoder must reach the job's own Streamer over HTTPS before conversion or recovery can continue. Test the actual Encoder request and destination endpoint; a plain curl User-Agent may receive the site's intentional bot response even with HTTP 200. Distinguish a TLS timeout, an HTTP rejection and a valid JSON authorization response. Check firewall decisions, enforcement rules and any Apache request limits separately. A trusted Encoder IP may need a persistent CrowdSec allowlist, a firewall exception and `DOSWhitelist` for mod_evasive. Validate Apache configuration before the separately authorized reload; keep other client protections active.
+
+In the Encoder's `objects/Encoder.php`, `recoverJobAutomatically()` checks the recorded `downloadedFileName`, an available local bulk-import `fileURI`, a remote HTTP(S) source, and the job's canonical retained input under `videos/<queue-id>_tmpFile[.<format-input-extension>]`. `getInputFilePath()` builds that canonical name for both recovery and `downloadFile()`. A preflight failure can occur before `downloadedFileName` is recorded, so an empty field does not prove that the original file is missing. A canonical file must exceed 20 bytes, matching the existing download reuse check; this is an availability check, not full media validation. Destination authorization, non-transient conversion failures and the retry limit still apply. Regression coverage: `tests/encoder-auto-recovery-regression.php` in the independently versioned Encoder repository.
+
+After correcting connectivity or upgrading a previously terminal `output_missing` job, recheck that specific job's destination and retained file before resetting its recovery state. Keep the source and output files. Confirm that FFmpeg makes progress and that the Streamer accepts the final transfer; a queued state or an HTTP 200 alone does not demonstrate successful publication.
+
+The queue and status endpoints pass the current job status to `getRecoveryMessage()`: recovery warnings are shown only for jobs still in error. Retained diagnostics must not replace the current encoding, packing or transfer stage after a manual or automatic retry.
+
+## Clone SQL dump retention
+
+`install/cleanup_clone_dumps.sh` is a standalone Linux/Bash maintenance script for `/var/www/html/AVideo/videos/clones`. Copy it to the server before use. It keeps 30 days (30 × 24 hours, rather than a calendar month), measured by modification time. Only regular files named `Clone_mysqlDump_<hexadecimal-id>.sql` directly in that directory are eligible. Recent dumps, symlinks, nested files, unrelated SQL backups and media are preserved. The target must resolve to the exact configured path; the script enters it physically and operates relative to that directory.
+
+Preview first with `bash cleanup_clone_dumps.sh --dry-run`, then run `bash cleanup_clone_dumps.sh` as a user allowed to delete those dumps. The second command permanently removes eligible files. The script loads no AVideo configuration and does not connect to the database. Running it once does not install a recurring schedule; arrange any authorized scheduled invocation separately from the cloning job. The hardcoded target must be reviewed before copying this tool to another deployment.
+
+Regression coverage is `tests/clone-dump-cleanup-regression.sh`, run in an explicitly disposable Linux container with an empty tmpfs at `/var/www/html/AVideo/videos`. It refuses an existing `clones` directory. Cases cover dry-run preservation, invalid arguments, expired versus recent dumps, unrelated backups/media, nested paths and symlinks.
+
 ## Login returns 502 behind a reverse proxy
 
 Compare the same credential POST to `objects/login.json.php` through the public proxy and directly to the Apache origin, preserving the hostname, HTTPS certificate validation, Origin and Referer. Keep passwords, session cookies and the login response's authentication token out of logs and command-line arguments. A proxy 502 paired with an Apache access-log 200 can mean the proxy could not accept the origin response; it does not establish that Apache or the separate RTMP Nginx is down.

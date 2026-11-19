@@ -26,7 +26,7 @@ These are the default limits. The monitor checks every minute; an alert may arri
 | What the e-mail says | What to do |
 | --- | --- |
 | **Still waiting or taking longer than usual** | Wait. Large or long videos can take more time. You do not need to upload the video again. |
-| **Could not be downloaded or converted, or processing stopped** | Upload the video again. If it fails again, contact the site administrator. |
+| **Could not be downloaded or converted, or processing stopped** | Check the job's recovery message. Temporary problems may be retried automatically using the original file kept by the Encoder. If recovery is blocked or the original is missing, contact the site administrator before uploading again. |
 | **Could not be sent back to the site** | Contact the site administrator to retry the transfer. The converted files were kept; you do not need to upload the video again. |
 
 Follow the instructions in the e-mail. When contacting the administrator, include the job reference shown in the message.
