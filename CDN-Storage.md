@@ -73,7 +73,7 @@ Do not change files in the storage manually: AVideo would not know about the cha
 
 Your marketplace balance reached zero. The storage then refuses every request, so the videos stored there stop playing for everyone. Your site, images and videos still on your disk keep working. You receive an e-mail "Your storage ... has been suspended".
 
-Add credit right away ([Add credit](Add-Credits-for-CDN-Services)). The CDN terms say content may be deleted permanently 24 hours after the balance turns negative. If the videos still do not play after your payment appears in the **Billing** tab, contact support with your site address.
+Add credit right away ([Add credit](Add-Credits-for-CDN-Services)). The CDN terms say content may be deleted permanently 24 hours after the balance turns negative. The videos play again automatically once the payment is credited. If they still do not play after your payment appears in the **Billing** tab, contact support with your site address.
 
 ### Is CDN Storage unlimited?
 

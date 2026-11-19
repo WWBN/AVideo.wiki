@@ -14,6 +14,8 @@ It does not submit your site to Google or Bing. For those, see the [site indexin
 
 All actions are buttons on the WWBNIndex row in **Admin Panel → Plugins** (this plugin has no **Edit parameters**). Refresh the page if a button seems not to work.
 
+Use an administrator account and open the panel at your site's configured address. The action endpoints reject non-administrators and browser requests from untrusted domains. If your session expires, sign in again and reload the panel before retrying.
+
 1. Enable **WWBNIndex**.
 2. Click **Authenticate**. An account is created for your site.
 3. Click **Verify Email** and enter the code sent to your site contact e-mail.
@@ -32,7 +34,7 @@ Other buttons:
 
 **Why is the site not visible immediately?** Each site is reviewed before it is indexed.
 
-**Can I remove my site later?** Yes, click **Unindex**. Disabling the plugin alone does not remove it.
+**Can I remove my site later?** Yes, click **Unindex**. Disabling the plugin also attempts to unindex an already indexed site, depending on its WWBN status. If the request fails, confirm the status in WWBN before assuming the site was removed.
 
 ## Related discovery plugins
 

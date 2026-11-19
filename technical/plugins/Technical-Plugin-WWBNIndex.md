@@ -16,6 +16,12 @@ Audience: developers, advanced administrators and AI-assisted diagnosis. [Plugin
 
 Confirm the installed plugin version independently of the Streamer version. Configuration defaults below are not a dump of this installation's saved settings.
 
+## Behavior and operational checks
+
+Authorization review (2026-11-19): the local correction under review for GHSA-6vp4-97cm-mrr8 requires `User::isAdmin()` and `forbidIfIsUntrustedRequest()` in both `ajax.php` and the legacy `submitIndex.php`, before plugin actions or the availability self-fetch. These plain PHP filenames do not receive the automatic guards for `*.json.php`. The origin helper preserves configured-site/CDN, trusted AVideo user-agent, CLI and headerless loopback exceptions; none replaces the administrator check. No globalToken requirement was added because the existing WWBNIndex browser callers do not send it.
+
+`script.js` calls `ajax.php` from the administrator plugin manager. `view/managerPlugins_body.php` also calls `changePluginStatus` after toggling WWBNIndex, including after disabling it; requiring the plugin to remain enabled would break that unindex notification. The legacy `submitIndex.php` remains web-reachable, but no current installer/include caller was found. Version remains `1.0`; verify the actual endpoint source rather than relying on the version label. Authorization regressions are covered by `tests/Security/WWBNIndexAjaxAuthorizationTest.php` with the real origin classifier and isolated identities. No WWBN service request was made during this review; provider-side submission, key exchange and index removal remain unverified.
+
 ## Dependencies
 
 No literal dependency declaration was extracted. This does not prove the plugin is standalone.

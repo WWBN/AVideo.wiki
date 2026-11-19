@@ -34,6 +34,8 @@ In the same screen, **Auto-Recharge** adds credit automatically when the balance
 
 **The balance did not change.** Check that you are signed in to the right account and that the payment was approved. Do not submit the same payment again while the first one is pending.
 
+**I paid, but CDN or Storage is still suspended.** The credited balance must be greater than zero to reactivate the service. A payment that leaves the balance at zero or below does not restore access. If the **Billing** tab shows a positive balance but access is still suspended, contact support with your site address and payment reference. Reactivation can fail even after a payment is credited; do not pay again just to retry it.
+
 **Do CDN and CDN Storage use the same balance?** Yes, both use the account credit. Storage, replication and viewer traffic are billed separately; see the [current CDN price page](https://streamphp.com/marketplace/CDN/prices).
 
 **What happens when the credit runs out?** The CDN is suspended and sends visitors back to your own server, so your site stays online but your server carries all the traffic. Videos in CDN Storage stop playing, and the terms allow deleting them 24 hours after the balance turns negative. Details: [CDN questions](CDN-Plugin#what-happens-when-my-cdn-credit-runs-out) and [Storage suspended](CDN-Storage#what-does-storage-suspended-mean).
