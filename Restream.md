@@ -37,13 +37,15 @@ Admins always see the **Restream** tab.
 4. Click **Save**. The destination appears in the table below.
 5. Click **Test** to check the restreamer.
 
-With the **YouTube** button, Google asks which account to use. After you sign in, a page shows the YouTube channel that was connected (name, @handle and picture). Click **Use this channel** to save it, or **Choose another account** to sign in again. Google only offers channels you own or manage as a Brand Account; a channel you were only invited to manage in YouTube Studio is not offered, so fill in that channel's stream URL and stream key by hand. Connecting a channel that is already in the list updates that destination instead of adding a copy.
+With the **YouTube** button, Google asks which account to use. After you sign in, a page shows the YouTube channel that was connected (name, @handle and picture). Click **Use this channel** to save it, or **Choose another account** to sign in again. Google only offers channels you own or manage as a Brand Account; a channel you were only invited to manage in YouTube Studio is not offered ([YouTube Help: users invited with channel permissions can't access YouTube APIs](https://support.google.com/youtube/answer/9481328)), so fill in that channel's stream URL and stream key by hand. Connecting a channel that is already in the list updates that destination instead of adding a copy.
+
+**Facebook** and **Twitch** work the same way: after you sign in, a page shows the Facebook page (or your own profile) or the Twitch channel that was connected, with its picture and link. Click **Use this page** / **Use this channel**, or **Choose another page** / **Choose another account**. Twitch connects the account logged in on twitch.tv in that browser; to connect another channel, use **Not you?** on the Twitch screen or log out of twitch.tv first.
 
 ## Check a destination before the live
 
 The **Health** column of the destinations table shows, for each destination:
 
-- the YouTube channel it sends to (under the name);
+- the YouTube channel, Facebook page or Twitch channel it sends to (under the name, with its picture and a link);
 - whether the last live connected there, with a link to it, or why it could not start (connection expired, channel that cannot go live yet, other error);
 - a warning when two destinations send to the same channel (each one sends its own copy of the live);
 - a reminder for YouTube destinations filled in by hand: the stream key decides the channel.
