@@ -87,6 +87,12 @@ https://your-encoder-address/index.php#monitor
 
 It shows whether the monitor is running, queue counts, free disk space, sites that did not accept alerts, and owner alert results. The job list shows **up to 30 jobs**; errors older than the configured 7-day period are excluded. It is not a complete history of failed videos. The tab refreshes every 30 seconds while open and visible.
 
+### Dismiss an old delivery warning
+
+An Encoder administrator can click **Dismiss notice** beside an account in the **Encoder alerts** warning or the Monitor tab's **AVideo sites** panel. This hides that occurrence for the Encoder's administrators. It does not stop alerts, remove their retry pause, or confirm that e-mail delivery has recovered.
+
+The current occurrence remains under **Dismissed notices** in the Monitor tab for the existing 24-hour reporting window. A new delivery failure appears again, even for the same account and error. If the warning changed while the page was open, refresh the page before dismissing it.
+
 <details>
 <summary>Technical setup — for administrators</summary>
 

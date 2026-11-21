@@ -37,6 +37,10 @@ Broadcast records still contain only `broadcast_id` and `saved_at`. Writes now u
 
 Validation commands: the Streamer `tests/Unit/LiveRestreamYouTube*Test.php`, `ObjectCacheMaintenanceTest.php`, full Unit/Security suites and PHP lint; in the broker checkout, `php tests/youtube-broadcast-reuse.php`. These use isolated fixtures/mocked Google responses. A real YouTube live with a brief reconnect, interruption near auto-stop, manual Stop/Start and mixed component versions remains required before deployment. Linux FFmpeg/process integration was not run in this local Windows validation.
 
+Manually configured ("Local" provider) destinations get their key from the first branch of `getLiveKey.json.php`. For YouTube URLs it may add `forceProtocol` from the select option `restreamForceProtocolForYouTubeTest` (`{type, value}`); only the plain value is sent, via `normalizeRestreamForceProtocol()` in `restreamProfiles.php`, which `applyRestreamProtocolTestOverride()` also applies to whatever it receives. Before 2026-11-21 the whole option object was sent and the `(string)` cast caused a PHP fatal, an empty restreamer answer (`Restreamer[Empty]`) and no FFmpeg process for every manual YouTube destination. Coverage: `tests/Unit/LiveRestreamProfilesTest.php`.
+
+Deleting a destination (`Live_restreams/delete.json.php`) removes the row only; an FFmpeg relay already running for it keeps sending until it is stopped or the source live ends. Stop it from **Active Lives** before deleting. The restream.ypt.me YouTube OAuth request uses `prompt=select_account consent` so Google shows its account (and brand-channel) chooser instead of silently reusing the browser's active Google session.
+
 ## Interactive restream action authorization
 
 Reviewed on 2026-11-09 against the local, uncommitted GHSA-233c-vfmw-6rw9 changes in the Streamer-owned Live plugin. Confirm deployed source independently; no restreamer deployment or live broadcast was exercised by this review.

@@ -68,6 +68,12 @@ After correcting connectivity or upgrading a previously terminal `output_missing
 
 The queue and status endpoints pass the current job status to `getRecoveryMessage()`: recovery warnings are shown only for jobs still in error. Retained diagnostics must not replace the current encoding, packing or transfer stage after a manual or automatic retry.
 
+### Dismissal of Encoder delivery notices
+
+The Encoder's `view/monitorDismiss.json.php` accepts an Encoder-admin POST with the existing per-session `csrfToken`, a positive `streamers_id` and the displayed occurrence version. It acknowledges only that occurrence; stale versions return HTTP 409. This does not reset delivery cooldowns, change job alerts or prove SMTP health. `EncoderMonitor::dismissStreamerIssue()` stores a separate `streamer_issue_dismissed_<id>` marker in the existing monitor state table and preserves the failure diagnostic. The version is bound to the account and the serialized failure, and newly recorded failures have a fresh event ID, including same-code failures in the same second. A failure arriving during acknowledgement stays visible because its version differs.
+
+`getStatusReport()` returns active `streamerIssues` and separate `dismissedStreamerIssues`, both within the existing relevance and 24-hour rules. The warning and Monitor tab show **Dismiss notice** for active occurrences, and the tab retains dismissed ones under **Dismissed notices**. No schema migration is required. Standalone regressions: `tests/encoder-monitor-dismiss-regression.php` and `tests/encoder-monitor-dismiss-endpoint-regression.php` in the independent Encoder repository.
+
 ## Clone SQL dump retention
 
 `install/cleanup_clone_dumps.sh` is a standalone Linux/Bash maintenance script for `/var/www/html/AVideo/videos/clones`. Copy it to the server before use. It keeps 30 days (30 × 24 hours, rather than a calendar month), measured by modification time. Only regular files named `Clone_mysqlDump_<hexadecimal-id>.sql` directly in that directory are eligible. Recent dumps, symlinks, nested files, unrelated SQL backups and media are preserved. The target must resolve to the exact configured path; the script enters it physically and operates relative to that directory.
