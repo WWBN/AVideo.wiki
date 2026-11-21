@@ -13,6 +13,8 @@ API secrets can provide powerful server access. Use them only in a trusted serve
 5. Use an API secret only for trusted server-to-server applications.
 6. Read the JSON response and check for errors before using its data.
 
+Playback URLs follow the video's publication status. Without a valid API secret, `video_file` refuses scheduled, unpublished, draft and other non-viewable videos unless the signed-in user can edit or moderate them. Playlist and catalog responses retain descriptive information but remove non-viewable videos' playable media URLs. Unlisted videos remain accessible by link; group, subscription and password requirements still apply where supported by the endpoint. Use an owner's account for previews and keep API secrets in trusted server-side integrations.
+
 ### Working React example
 
 If you are building a separate web interface, see the [AVideo React Sample](https://github.com/WWBN/AVideo-React-Sample). It is a working reference frontend that uses the API for video browsing and search, account access, reactions, favorites, comments, and playlists, while using the AVideo embed player for playback. Follow [Build Your Own Frontend](Build-Your-Own-Frontend) for setup notes and production security considerations.

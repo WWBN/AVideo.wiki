@@ -44,3 +44,5 @@ To let a user group manage the programs of all users, give it the **Can Manage A
 | [VideoVoteSystem](VideoVoteSystem-Plugin) (paid) | Voting contests between the videos of a program |
 
 Adding a video to a program does not change who can watch it. Each video keeps its own privacy, user group and payment rules.
+
+A scheduled, unpublished or draft video does not become available to viewers just because it is already in a playlist. Its descriptive information may remain visible, while playback stays unavailable. Owners and authorized staff can still use the preview access available to their accounts.
