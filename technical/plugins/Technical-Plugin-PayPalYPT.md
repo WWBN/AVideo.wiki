@@ -20,6 +20,8 @@ Confirm the installed plugin version independently of the Streamer version. Conf
 
 Modern checkout return, webhook/IPN and polling reconcile provider state; agreement approval alone grants nothing. FansSubscriptions still uses the separate legacy ipnV2.php token return: no IPN credit, positive amount in the wallet currency, atomic token-log/wallet credit through processPaymentOnce, and renewal only for a newly credited token and the signed-in buyer. A logged-out return credits without renewal; secure deferred fulfillment needs a persisted buyer/plan binding. Legacy setup_fee fallback is a configured amount, not settlement evidence. Wallet funding and entitlement are distinct outcomes.
 
+**Demo maintenance note (2026-11-22)**: branch `fix/demo-maintenance-20261119`, commit `fb74b2a5dbd09bdff57d68f922514f11fa4eb25e`, rejects a notification with HTTP 400 when the shared public Sandbox app has no site webhook. It never treats that notification as verified or credits it. Private apps and Live retain the missing-webhook retry error; an existing webhook still requires provider signature verification. This is a Demo deployment behavior, not a claim that a private payment integration has been configured.
+
 ## Dependencies
 
 | Plugin | Required by declaration | Source reason |

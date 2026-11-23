@@ -35,6 +35,14 @@ Gallery, YouPHPFlix2, FirstPageChannelList and shared Layout wrappers can render
 
 ## Diagnosis
 
+### Current-page URLs in templates
+
+Local security review on 2026-11-23 (GHSA-qmxq-pxm6-q5w8): `objects/functions.php::getSelfURI()` retains `PHP_SELF`/PATH_INFO for legacy IIS routes through `/index.php/{path}`. It percent-encodes raw control characters, whitespace, quotes, angle brackets, backslashes and selected unsafe delimiters; existing percent escapes remain unchanged. A raw apostrophe or space therefore changes representation, while parsed query values and nested redirect URLs retain their meaning. Do not decode the result before embedding it in a template, and continue using escaping appropriate to the output context.
+
+URL encoding alone does not protect a CSS comment: an asterisk followed by a slash is valid in a URL and terminates the comment. `plugin/MobileYPT/head.php` now keeps its Bootstrap override comment static rather than inserting the current URL. MobileYPT's Chat2 exclusion and color overrides retain their existing behavior. This change belongs to the Streamer checkout; MobileYPT reports plugin version `1.0` and schema version `2`, so those version labels alone do not establish whether the correction is installed.
+
+Regression coverage: `tests/Security/SelfURIPathInfoXSSTest.php` exercises decoded PATH_INFO, ASCII delimiters, existing percent escapes, language/pagination query helpers, nested redirects, video identity, the mobile test-host rewrite and the rendered MobileYPT CSS. These local tests do not establish end-to-end compatibility with IIS, a native mobile app, a live socket server or authenticated payment/login flows. The Chrome browser host was unavailable during this review; browser application of injected/imported CSS was not exercised.
+
 ### Video Source tag encoding and caches
 
 `objects/functionTags.php::getVideoTagsSource()` HTML-escapes the hostname from `videoDownloadedLink` with `ENT_QUOTES`, UTF-8 and `double_encode=false` (GHSA-2qq6-qfcq-jmr9). The videos manager inserts tag text as HTML; trusted icon tags keep their existing markup. Normal hostnames, previously encoded entities, the `Local File` label and empty links retain their behavior. JSON-body imports can populate the stored link after bootstrap request filtering, so the Source producer must escape the host independently of the import transport.

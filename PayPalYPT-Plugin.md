@@ -35,6 +35,8 @@ Start with PayPal **Sandbox** (test money) and test every flow before you accept
 
 Your site must use **HTTPS** and be reachable from the internet, so PayPal can send its notifications.
 
+On the public Demo maintenance branch, notifications for the shared Sandbox example app are rejected with HTTP 400 when that site has no webhook. They are not accepted or credited. This avoids treating an intentionally unconfigured demonstration as a temporary server failure; a payment integration still needs your own app and a configured webhook.
+
 ## What Check configuration shows
 
 The check only reads from PayPal. It never charges anyone, and it never deletes or changes anything in PayPal.
