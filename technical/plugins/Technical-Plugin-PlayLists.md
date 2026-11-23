@@ -16,6 +16,14 @@ Audience: developers, advanced administrators and AI-assisted diagnosis. [Plugin
 
 Confirm the installed plugin version independently of the Streamer version. Configuration defaults below are not a dump of this installation's saved settings.
 
+## Behavior and operational checks
+
+Reviewed on 2026-11-23 against the local uncommitted GHSA-4rj2-3rcg-34fm changes (reported plugin version remains 3.0; verify source, not only the version label). `setAutoAddPlaylist()` accepts 0 or a playlist owned by its target user. `onNewVideo()` independently checks the stored selection against the video's owner, including values saved before the fix; it does not use the session identity. Missing/deleted or reassigned playlists are skipped. There is no admin/delegate exception for automatic additions.
+
+Explicit `playlists_id` attachments in `objects/videoAddNew.json.php` and `objects/videoEditLight.php` require both `PlayLists::canAddVideoOnPlaylist()` and `PlayLists::canManagePlaylist()`. This corrects an inverted video-access condition and prevents attachment to another user's playlist by an ordinary uploader. Admins and delegates retain manual playlist management through the existing helper. A denied explicit attachment is skipped; the video's save result is unchanged.
+
+`tests/Security/PlayListsAutoAddPlaylistOwnerTest.php` executes extracted production methods and the two endpoint attachment blocks with isolated in-memory collaborators. It covers automatic ownership, historical selections, session-independent callbacks, deletion, manual ownership/access and admin/delegate management. It does not exercise real database persistence, authenticated HTTP/mobile/Encoder upload flows or live broadcasting.
+
 ## Dependencies
 
 | Plugin | Required by declaration | Source reason |

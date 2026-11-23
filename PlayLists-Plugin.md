@@ -34,6 +34,12 @@ Open **Admin Panel → Plugins**, find **PlayLists** and click **Edit parameters
 
 To let a user group manage the programs of all users, give it the **Can Manage All Playlists** permission in **Admin Panel → Contents → Users Groups** (this needs the [Permissions plugin](Permissions-Plugin)).
 
+## Add new videos automatically
+
+In **My Account**, choose one of your programs in **Auto add new videos on PlayList**. The choice is saved when you change the selection. Choose **Do not add** to turn it off.
+
+Automatic additions use the video's owner and only that owner's programs, including when an administrator or a background upload process creates the video. This ownership rule also applies to administrators and users with **Can Manage All Playlists**. If the chosen program is deleted or changes owner, new videos are no longer added to it; choose another program in **My Account**.
+
 ## Plugins that work with PlayLists
 
 | Plugin | What it adds |
