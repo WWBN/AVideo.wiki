@@ -16,6 +16,12 @@ Audience: developers, advanced administrators and AI-assisted diagnosis. [Plugin
 
 Confirm the installed plugin version independently of the Streamer version. Configuration defaults below are not a dump of this installation's saved settings.
 
+## Behavior and operational checks
+
+The local issue #10697 correction keeps position keys lowercase, recognizes legacy labels such as Top Right at playback and in Edit Logo, and preserves the current position when an invalid or missing position is submitted. Numeric opacity is stored as an integer bounded to 0–100; invalid or missing opacity preserves the current value. The reported plugin version remains 2.2, so verify the source rather than relying on that version alone.
+
+The site logo uses the site's own videos/logoOverlay.png URL with a modification/change-time cache parameter. Do not rely on getURL(path, true) to enforce the origin here: getURL's session cache is keyed only by path, and Edit Logo can already have cached the CDN URL for that same image. The channel-owner photo and channel link still override the site logo when useUserChannelImageAsLogo is enabled. Regression coverage is in tests/Unit/VideoLogoOverlayPositionTest.php; the CDN reproduction executes the actual URL helpers with an isolated temporary file, not a live CDN.
+
 ## Dependencies
 
 No literal dependency declaration was extracted. This does not prove the plugin is standalone.

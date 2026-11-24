@@ -69,7 +69,18 @@ Finishing may take much longer when the site moves videos to external storage. I
 
 Keep your site's **Encoder URL** pointing to a working Web Encoder. Do not replace it with the Local Encoder page address or remove the Web Encoder when you start using Local Encoder. The local browser page controls the program on your computer; it does not provide the Web Encoder services listed above.
 
-For updates, finish current jobs, quit the old program, extract the new download and open the new copy. See the [project's installation and update instructions](https://github.com/YPT-ME/Local-Encoder/blob/main/docs/user-guide.md#update).
+## Update Local Encoder
+
+The update notice opens the download page; it does not install the update automatically.
+
+1. Wait for every queued video to finish. The queue is cleared when Local Encoder closes, so update between batches.
+2. Click **Stop Local Encoder** at the top of the control page and confirm. You can then close the browser tab. Alternatively, choose **Quit** from the app's icon near the Windows clock or in the Mac menu bar.
+3. Choose the latest program for your computer from the [project's download table](https://github.com/YPT-ME/Local-Encoder#download).
+4. Extract the whole download into a new folder. On Windows, right-click the ZIP and choose **Extract All…**. Keep the old folder until the new version works.
+5. Open **LocalEncoder.exe** on Windows or **LocalEncoder** on Mac from the new folder; on Linux, run `./LocalEncoder` there. Keep all extracted files together.
+6. Check that the version at the top of the app's control page matches the release you downloaded. Connect again if asked, update any desktop shortcut to use the new copy, and open the new copy once before launching it from AVideo again.
+
+Saved sites, preferences and send history stay on this computer, separately from the program folder. Videos already published stay on AVideo. If the old version still opens, see the [detailed update checks](https://github.com/YPT-ME/Local-Encoder/blob/main/docs/user-guide.md#update).
 
 ## Related guides
 

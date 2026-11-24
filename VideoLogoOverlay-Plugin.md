@@ -15,7 +15,8 @@ VideoLogoOverlay is a free plugin that shows a logo on top of the video while it
 | Problem | What to do |
 | --- | --- |
 | The channel's photo shows instead of my logo | Untick `useUserChannelImageAsLogo` (step 2). |
-| The old logo still shows | Clear the cache (left menu → **Clear Cache Directory**) and reload with **Ctrl+F5**. |
+| The old logo still shows | Reload the video page after saving. Current code changes the logo's image URL when the file changes. If the page itself is cached, clear the cache (left menu → **Clear Cache Directory**) and reload with **Ctrl+F5**. |
+| No logo shows at all after saving in **Edit Logo** | Older versions saved the position wrongly and the logo ended up hidden below the video. Install the AVideo fix for issue #10697 and reload the video page; it also recognizes positions saved by the old editor, without saving again. |
 
 The logo is only a picture over the video. It does not stop anyone from copying or recording the video.
 
