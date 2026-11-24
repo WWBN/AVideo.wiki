@@ -80,7 +80,7 @@ Use a split banner to give two sponsors independent images and links in the same
 2. Open **Desktop layout**, then choose **Two banners side by side**. This saves immediately.
 3. Under **Choose what to edit**, select **Left half**. Upload its image, choose **Save Image**, enter its URL/title and choose **Save Order and Metadata**.
 4. Select **Right half** in the same diagram and repeat for the other sponsor.
-5. Check the result as a visitor. At full desktop width, each half is **364 × 90 pixels**, with a **16-pixel space** between the ads.
+5. Check the result as a visitor. At full desktop width, each half is **half as wide as the banner and just as tall** (a 728 × 90 banner gives two 364 × 90 halves), with a **16-pixel space** between the ads.
 
 The same diagram appears on the original banner and on both halves, so you can move between them without losing your place. Its thumbnails and badges help you see which part has images or code.
 
@@ -88,9 +88,9 @@ The same diagram appears on the original banner and on both halves, so you can m
 
 To return to the original banner, select **Whole banner** and choose **One banner**. Your original images and code are preserved. The two halves are preserved too, ready to use again when you switch back. Each of the four desktop banners has its own layout choice, initially **One banner**.
 
-Banners are centered within their page area and have a small **Advertisement** caption. A 728 × 90 image stays at its native width on a large screen, rather than stretching across the page. The two-half area is up to 744 pixels wide, including its 16-pixel gap. Both kinds shrink to fit smaller spaces.
+Banners are centered within their page area and have a small **Advertisement** caption. A banner is never wider than its configured size, so a 728 × 90 image stays at its native width on a large screen rather than stretching across the page. The two-half area is the banner width plus its 16-pixel gap. Both kinds shrink to fit smaller spaces.
 
-If only one half has an ad, it stays on its own side. If both halves are empty, nothing is shown. On narrow desktop windows, halves shrink and oversized content is clipped within its half.
+If only one half has an ad, it stays on its own side. If both halves are empty, nothing is shown. On narrow desktop windows, halves shrink while keeping their shape; content taller than that shape is clipped within its half.
 
 **Phones and tablets keep using their mobile positions.** Splitting a desktop banner does not create or replace a mobile ad.
 
@@ -133,7 +133,7 @@ In **Mobile (phones and tablets)**, choose the matching **Top banner**, **Second
 | Desktop Second banner | Below the player; home page position depends on the layout | 728 × 90 |
 | Desktop Channel top banner | Above the channel cover | 728 × 90 |
 | Desktop Between video sections | Between rows/sections on home and channel pages | 728 × 90 |
-| A left or right half | One side of its split desktop banner | 364 × 90 |
+| A left or right half | One side of its split desktop banner | Half the banner width × the banner height (364 × 90 by default) |
 | Featured video banner / Sidebar rectangle | Beside featured content or in the video sidebar | 300 × 250 |
 | Mobile positions | The matching spaces on phones/tablets | 300 × 250 |
 
@@ -159,7 +159,7 @@ Use **Edit parameters** on the ADs plugin row for settings that apply beyond the
 | `bannerIntervalInSeconds` | Seconds between images when a position has several; default 5. |
 | `<position>ShowOnVideoPlayerPage` | Whether the position is shown on video pages; an advanced option. |
 | `<position>AllowUserToModify` | Whether permitted creators can use their own images there; an advanced option. |
-| `<position>Width` / `<position>Height` | The size used to crop images. |
+| `<position>Width` / `<position>Height` | The size used to crop images and the largest width the ad takes on the page. Change the banner size here; the halves of a split banner follow it automatically. |
 | `<position>Label` | Label used by the position/debug tools; an advanced option. |
 
 The normal editor supplies the layout choices and code fields; you can also manage those values in **Edit parameters**. For exact parameter names, the unchanged API catalog and developer behavior, use the [technical reference](Technical-Plugin-ADs).
