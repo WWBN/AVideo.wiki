@@ -73,6 +73,8 @@ Keep your site's **Encoder URL** pointing to a working Web Encoder. Do not repla
 
 The update notice opens the download page; it does not install the update automatically.
 
+[Watch a Windows update from 2.1.3 to 2.1.4 (MP4, 1:21)](images/upload-guides/local-encoder-update-windows.mp4). This real recording follows the notice to GitHub, stops the old version, downloads and extracts the new release into a new folder, gets past the Windows SmartScreen warning (**More info → Run anyway**), and checks the new version number. The Windows menus in the recording are in Portuguese; English captions name each step. No password is entered.
+
 1. Wait for every queued video to finish. The queue is cleared when Local Encoder closes, so update between batches.
 2. Click **Stop Local Encoder** at the top of the control page and confirm. You can then close the browser tab. Alternatively, choose **Quit** from the app's icon near the Windows clock or in the Mac menu bar.
 3. Choose the latest program for your computer from the [project's download table](https://github.com/YPT-ME/Local-Encoder#download).
