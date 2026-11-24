@@ -64,3 +64,7 @@ As an administrator, open a channel page and click **Add to first page**. That c
 | A section does not appear | Check that it is on (in **Edit parameters** or **Sort Sections**), that there are videos for it (for example, Suggested needs videos marked as Suggested), and clear the cache. |
 | The Gallery does not show at all | Another layout is on. Use **Admin Panel → Design → First Page Style** → **Gallery**. When YouPHPFlix2 is on, it wins over Gallery. |
 | I see more videos than my visitors | Administrators can see more content. Test in a private window while signed out. |
+
+## Advertisement banners
+
+Use the [ADs editor](ADs-plugin) to configure the home page banners. In Gallery 1.1, the top banner also fits narrow screens when divided into two ads. Category pages intentionally omit this top banner.

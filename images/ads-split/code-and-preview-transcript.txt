@@ -1,0 +1,21 @@
+Ad code, previews and mobile positions
+
+English narration: synthetic OpenAI Cedar voice. Recorded in the real AVideo interface on November 24, 2026.
+
+00:00:00 — Code
+For provider code, choose a position, then open Advanced. Here we select an empty second-banner half. Paste the HTML or JavaScript into Ad code, and choose Save ad code. Only site administrators can edit code.
+
+00:00:15 — Code Right
+Repeat for the other half if needed. Use either images or code for each space. Saving or deleting a site image clears that position's code, so keep a copy before changing methods.
+
+00:00:29 — Preview
+Choose Show preview to inspect a real page with the position outlined. The preview follows your selection. Reload refreshes it, and Close preview stops it. An ad-free account may see outlines without the ads.
+
+00:00:43 — Code Result
+Signed out, our example JavaScript renders two clickable blocks below the player. Check each link. With a real ad network, the provider decides whether an approved ad is available.
+
+00:00:56 — Mobile
+For phones, choose the matching position in the Mobile list. Here we choose the second mobile banner, upload an image, and save it. Then we enter its link and title, and save the metadata. Desktop halves never replace these mobile settings.
+
+00:01:28 — Verify
+This is the mobile result. Finish by checking your site as a signed-out visitor, on desktop and on a phone. If a network ad is missing, also check your ad blocker and the provider's approval status.

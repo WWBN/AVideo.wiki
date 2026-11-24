@@ -1,0 +1,261 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><base href="../../"><meta name="viewport" content="width=device-width"><title>ADs beginner guide: video preview</title><style>body{max-width:960px;margin:32px auto;padding:0 24px;font:16px/1.6 system-ui;color:#172d43}h1,h2,h3{line-height:1.2}table{border-collapse:collapse}td,th{padding:8px;border:1px solid #d2dce5}video,img{max-width:100%;height:auto}video{display:block;background:#101722;margin:18px 0}a{color:#125b94}code{background:#eef2f6;padding:2px 4px}</style><body><h1>ADs: add banner ads to your site</h1>
+<p>Use <strong>ADs</strong> to place a sponsor image or an ad provider's code around your videos. An <strong>ad position</strong> is a space on a page, such as the banner above the player. You choose what goes into each space. The ADs plugin is free.</p>
+<p>This guide starts with an image and a website link. You do not need to write code or change server files. You need an installed AVideo site and an <strong>administrator account</strong>. A creator who has been given permission should start with <a href="#custom-ads-for-creators">Custom ads for creators</a>.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>I want to…</th>
+<th>Start here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add a sponsor's clickable image</td>
+<td><a href="#1-add-your-first-image-banner">Your first image banner</a></td>
+</tr>
+<tr>
+<td>Show two sponsors beside each other</td>
+<td><a href="#2-show-two-banners-side-by-side">Split a desktop banner</a></td>
+</tr>
+<tr>
+<td>Paste code supplied by an ad network</td>
+<td><a href="#3-use-ad-code-instead-of-an-image">Use ad code</a></td>
+</tr>
+<tr>
+<td>Check the exact place on a real page</td>
+<td><a href="#preview-and-visitor-checks">Preview and visitor checks</a></td>
+</tr>
+<tr>
+<td>Let a creator manage their own images</td>
+<td><a href="#custom-ads-for-creators">Custom ads for creators</a></td>
+</tr>
+<tr>
+<td>Put an advertisement before a video starts</td>
+<td><a href="AVideo-Platform-Advertising">Video advertising options</a></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2>Open the banner editor</h2>
+<ol>
+<li>Sign in as an administrator. Open <strong>☰</strong> at the top left of your site.</li>
+<li>Scroll to <strong>Admin Menu</strong> and choose <strong>Plugins</strong>.</li>
+<li>Find <strong>ADs</strong> under <strong>Installed Plugins</strong>. Enable its switch if necessary; green means enabled.</li>
+<li>On the ADs row, choose <strong>Edit</strong> to open the banner editor.</li>
+</ol>
+<p><strong>Edit</strong> opens the banner editor. <strong>Edit parameters</strong> opens the plugin's overall settings. These are different buttons. If the editor says the plugin is disabled, return to Plugins and enable ADs first.</p>
+<p>The editor starts with <strong>1 Position → 2 Image → 3 Link</strong>. Choose a space in the <strong>Position</strong> list; the heading below confirms its name, device and crop size. The usual starting position is the desktop <strong>Top banner</strong> above the player. If it is already split, the editor starts with its visible <strong>Left half</strong>.</p>
+<p>Start with this short walkthrough of the simplified editor:</p>
+<video controls="" width="960" src="images/ads-split/editor-quick-start.mp4">
+  
+  <a href="images/ads-split/editor-quick-start.mp4">Watch: A simpler first banner</a>
+</video>
+<p><a href="images/ads-split/editor-quick-start.mp4">Open the MP4</a> · <a href="images/ads-split/editor-quick-start.en.vtt">English captions</a> · <a href="images/ads-split/editor-quick-start-transcript.txt">Transcript</a></p>
+<p><strong>Advanced</strong> is closed until you need HTML/JavaScript or technical details. <strong>Desktop layout</strong> opens the one-banner/two-banner choice. Below the editor, <strong>Where the ads appear</strong> opens the optional map, <strong>Real page preview</strong> checks a real page, and <strong>Ad positions</strong> opens the detailed list. A chevron marks sections you can expand with a click or keyboard.</p>
+<p>To use the optional map, open <strong>Where the ads appear</strong>, then choose <strong>Video page</strong>, <strong>Home page</strong> or <strong>Channel page</strong> and a space in the desktop/mobile diagram. The map, Position list and detailed list select the same editor; you do not need to use all three.</p>
+<p>The map is a guide to possible spaces. Your home page layout, a category page or the absence of a featured video can change which spaces actually appear. Each position's <strong>Where it appears</strong> section describes the relevant pages.</p>
+<h2>1. Add your first image banner</h2>
+<p>Watch the full current workflow: open Plugins, enable ADs, choose <strong>Edit</strong>, select <strong>Position</strong>, crop an image, save its link and check the result on a video page.</p>
+<video controls="" width="960" src="images/ads-split/first-image-banner.mp4">
+  
+  <a href="images/ads-split/first-image-banner.mp4">Watch or download: Your first image banner</a>
+</video>
+<p><a href="images/ads-split/first-image-banner.mp4">Open the MP4</a> · <a href="images/ads-split/first-image-banner.en.vtt">English captions</a> · <a href="images/ads-split/first-image-banner-transcript.txt">Transcript</a></p>
+<p>Before starting, prepare an image with a clear message and the website address it should open. For a desktop <strong>Top banner</strong>, the editor uses <strong>728 × 90 pixels</strong>. Keep important text away from the edges so it survives cropping.</p>
+<ol>
+<li>In <strong>Position</strong>, choose the desktop <strong>Top banner (728 × 90)</strong>.</li>
+<li>Under <strong>Image</strong>, choose <strong>Upload Image</strong> and select your file.</li>
+<li>Drag the image inside the crop frame and use the zoom slider to keep the important text visible. Choose <strong>Save Image</strong>.</li>
+<li>In the image list below, enter the destination <strong>URL</strong>, including <code class="notranslate">https://</code>, and a short <strong>Title</strong>.</li>
+<li>Choose <strong>Save Order and Metadata</strong>.</li>
+<li>Open a video page as a signed-out visitor and check the banner and its link.</li>
+</ol>
+<p><strong>Save Image</strong> saves the picture. <strong>Save Order and Metadata</strong> saves the link, title and rotation order. Complete both steps to make a useful clickable ad. A saved image appears in the list; the position's image badge and thumbnail update too.</p>
+<p>To change an existing picture, use its <strong>Edit image</strong> button, adjust the crop and choose <strong>Save Image</strong>. To remove it, use <strong>Delete image</strong>. If a position has several images, drag them into the order you want and choose <strong>Save Order and Metadata</strong>; they rotate as a slideshow.</p>
+<p><strong>Already using ad code in this position?</strong> Saving or deleting a site image clears that position's code. Keep a copy of the code before switching to images.</p>
+<h2>2. Show two banners side by side</h2>
+<p>Use a split banner to give two sponsors independent images and links in the same desktop space.</p>
+<video controls="" width="960" src="images/ads-split/split-banner.mp4">
+  
+  <a href="images/ads-split/split-banner.mp4">Watch or download: Show two banners side by side</a>
+</video>
+<p><a href="images/ads-split/split-banner.mp4">Open the MP4</a> · <a href="images/ads-split/split-banner.en.vtt">English captions</a> · <a href="images/ads-split/split-banner-transcript.txt">Transcript</a></p>
+<ol>
+<li>Select the desktop <strong>Top banner</strong>, <strong>Second banner</strong>, <strong>Channel top banner</strong> or <strong>Between video sections</strong>.</li>
+<li>Open <strong>Desktop layout</strong>, then choose <strong>Two banners side by side</strong>. This saves immediately.</li>
+<li>Under <strong>Choose what to edit</strong>, select <strong>Left half</strong>. Upload its image, choose <strong>Save Image</strong>, enter its URL/title and choose <strong>Save Order and Metadata</strong>.</li>
+<li>Select <strong>Right half</strong> in the same diagram and repeat for the other sponsor.</li>
+<li>Check the result as a visitor. At full desktop width, each half is <strong>364 × 90 pixels</strong>, with a <strong>16-pixel space</strong> between the ads.</li>
+</ol>
+<p>The same diagram appears on the original banner and on both halves, so you can move between them without losing your place. Its thumbnails and badges help you see which part has images or code.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="images/ads-split/editor-split.webp"><img src="images/ads-split/editor-split.webp" alt="Opening Desktop layout and switching to two side-by-side banners in the current editor" style="max-width: 100%;"></a></p>
+<p>To return to the original banner, select <strong>Whole banner</strong> and choose <strong>One banner</strong>. Your original images and code are preserved. The two halves are preserved too, ready to use again when you switch back. Each of the four desktop banners has its own layout choice, initially <strong>One banner</strong>.</p>
+<p>Banners are centered within their page area and have a small <strong>Advertisement</strong> caption. A 728 × 90 image stays at its native width on a large screen, rather than stretching across the page. The two-half area is up to 744 pixels wide, including its 16-pixel gap. Both kinds shrink to fit smaller spaces.</p>
+<p>If only one half has an ad, it stays on its own side. If both halves are empty, nothing is shown. On narrow desktop windows, halves shrink and oversized content is clipped within its half.</p>
+<p><strong>Phones and tablets keep using their mobile positions.</strong> Splitting a desktop banner does not create or replace a mobile ad.</p>
+<h2>3. Use ad code instead of an image</h2>
+<p>Use this option when a provider gives you HTML or JavaScript. Only site administrators can edit code in the site ads editor.</p>
+<video controls="" width="960" src="images/ads-split/code-and-preview.mp4">
+  
+  <a href="images/ads-split/code-and-preview.mp4">Watch or download: Ad code, previews and mobile positions</a>
+</video>
+<p><a href="images/ads-split/code-and-preview.mp4">Open the MP4</a> · <a href="images/ads-split/code-and-preview.en.vtt">English captions</a> · <a href="images/ads-split/code-and-preview-transcript.txt">Transcript</a></p>
+<ol>
+<li>Select the position you want, including a left or right half if you use a split layout.</li>
+<li>Open <strong>Advanced → Ad code / Details</strong> and paste the provider's code into <strong>Ad code</strong>.</li>
+<li>Choose <strong>Save ad code</strong>. It saves only the selected position.</li>
+<li>Check the site as a visitor. For network ads, approval and ad availability are controlled by the provider.</li>
+</ol>
+<p>Choose either site images or site code for each position to avoid surprises. <strong>Saving or deleting a site image clears that position's code</strong>, including when deleting the last image. Clearing the code can reveal an image that was already saved.</p>
+<p>On a creator's video/channel, a permitted custom image from that creator takes priority. When the creator has no image, site code comes before fallback site images. On pages without a creator, site images come before site code. See the <a href="Technical-Plugin-ADs">technical ADs reference</a> for implementation details and examples that also work in dynamically loaded page sections.</p>
+<h2>Preview and visitor checks</h2>
+<ul>
+<li>Below the image editor, <strong>Show preview</strong> loads a real page and outlines the selected position. Selecting a different position updates it.</li>
+<li><strong>Reload</strong> refreshes the preview. <strong>Open in a new tab</strong> opens the same page separately. <strong>Close preview</strong> hides and stops it.</li>
+<li><strong>View on site</strong>, beside a position heading, opens a sample page with the position highlighted. Open <strong>Where the ads appear</strong> to find <strong>Show Ads Positions</strong>, which marks positions on the home page. Only administrators see these debugging marks.</li>
+<li>A preview can legitimately have no ad: the current layout may omit that space, or your own subscription may remove ads. <strong>Use a private window, signed out, to check what visitors see.</strong></li>
+</ul>
+<p>A mobile preview selects the mobile ads even when you are using a desktop browser. The rest of the page still follows your browser, so also check on a real phone or with your browser's mobile-device emulation.</p>
+<h3>Choose the matching mobile position</h3>
+<p>In <strong>Mobile (phones and tablets)</strong>, choose the matching <strong>Top banner</strong>, <strong>Second banner</strong> or other position and add its image/code separately. The mobile <strong>Second banner</strong> is supported. The <strong>Sidebar rectangle</strong> uses the same 300 × 250 image/code on desktop and mobile; it needs no duplicate mobile setup.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Editor position</th>
+<th>Typical place</th>
+<th>Image crop size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop Top banner</td>
+<td>Above the video player; home page placement depends on the layout</td>
+<td>728 × 90</td>
+</tr>
+<tr>
+<td>Desktop Second banner</td>
+<td>Below the player; home page position depends on the layout</td>
+<td>728 × 90</td>
+</tr>
+<tr>
+<td>Desktop Channel top banner</td>
+<td>Above the channel cover</td>
+<td>728 × 90</td>
+</tr>
+<tr>
+<td>Desktop Between video sections</td>
+<td>Between rows/sections on home and channel pages</td>
+<td>728 × 90</td>
+</tr>
+<tr>
+<td>A left or right half</td>
+<td>One side of its split desktop banner</td>
+<td>364 × 90</td>
+</tr>
+<tr>
+<td>Featured video banner / Sidebar rectangle</td>
+<td>Beside featured content or in the video sidebar</td>
+<td>300 × 250</td>
+</tr>
+<tr>
+<td>Mobile positions</td>
+<td>The matching spaces on phones/tablets</td>
+<td>300 × 250</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>Gallery category pages intentionally omit the top banner. A position beside a featured video needs that featured area to be present. The map and <strong>Where it appears</strong> help you select an appropriate page to check.</p>
+<h2>Custom ads for creators</h2>
+<p>An administrator can let a creator manage their own images on their videos/channel.</p>
+<ol>
+<li>In <strong>Edit parameters</strong> for ADs, check <strong>Show Advanced Options</strong>. Enable the relevant position's <code class="notranslate">AllowUserToModify</code> option.</li>
+<li>In the user administration area, edit the creator, enable <strong>Can have custom ads</strong>, and save.</li>
+<li>The creator opens <strong>☰ → Custom ADs</strong> and adds images, links and titles using the same image workflow above.</li>
+</ol>
+<p>Creators only edit their own images; they do not get site-wide code editing or layout controls. While a desktop banner is split, allowed creators can edit its halves. When it is set to one banner, those half tabs are not offered. The site administrator controls the desktop layout and the allowed positions.</p>
+<h2>Administrator settings</h2>
+<p>Use <strong>Edit parameters</strong> on the ADs plugin row for settings that apply beyond the current image. Names containing a position apply only to that position; half positions follow their original banner's video-page and creator permissions.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">doNotShowAdsForPaidUsers</code></td>
+<td>On by default. Hides banners, including site-image fallback, for viewers whose plans remove site-wide ads.</td>
+</tr>
+<tr>
+<td><code class="notranslate">bannerIntervalInSeconds</code></td>
+<td>Seconds between images when a position has several; default 5.</td>
+</tr>
+<tr>
+<td><code class="notranslate">&lt;position&gt;ShowOnVideoPlayerPage</code></td>
+<td>Whether the position is shown on video pages; an advanced option.</td>
+</tr>
+<tr>
+<td><code class="notranslate">&lt;position&gt;AllowUserToModify</code></td>
+<td>Whether permitted creators can use their own images there; an advanced option.</td>
+</tr>
+<tr>
+<td><code class="notranslate">&lt;position&gt;Width</code> / <code class="notranslate">&lt;position&gt;Height</code></td>
+<td>The size used to crop images.</td>
+</tr>
+<tr>
+<td><code class="notranslate">&lt;position&gt;Label</code></td>
+<td>Label used by the position/debug tools; an advanced option.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>The normal editor supplies the layout choices and code fields; you can also manage those values in <strong>Edit parameters</strong>. For exact parameter names, the unchanged API catalog and developer behavior, use the <a href="Technical-Plugin-ADs">technical reference</a>.</p>
+<h2>Remove an ad</h2>
+<p>Select the position, empty <strong>Ad code</strong> and choose <strong>Save ad code</strong> if it contains code. Delete its images as well. For a split banner, check each half. Switching to <strong>One banner</strong> only hides the halves; it does not delete them.</p>
+<h2>Common questions</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>What happened?</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I cannot see <strong>Plugins</strong> or <strong>Edit</strong></td>
+<td>Sign in with an administrator account. A creator with permission uses <strong>Custom ADs</strong> instead.</td>
+</tr>
+<tr>
+<td>I saved the image, but its link does not work</td>
+<td>Enter a full <code class="notranslate">https://</code> address in the image list, then choose <strong>Save Order and Metadata</strong>.</td>
+</tr>
+<tr>
+<td>The original banner disappeared</td>
+<td><strong>Two banners side by side</strong> displays the halves instead. Add ads to them or choose <strong>One banner</strong>.</td>
+</tr>
+<tr>
+<td>The desktop ad does not appear on a phone</td>
+<td>Configure the matching position in the <strong>Mobile</strong> list. Desktop halves are separate.</td>
+</tr>
+<tr>
+<td>Preview shows outlines but no ads</td>
+<td>Your account may have an ad-free plan. Check in a private window, signed out. Also check whether the layout displays that position.</td>
+</tr>
+<tr>
+<td>I saved code and still see an image</td>
+<td>Review the image/code precedence above. Keep only the method you want in that position.</td>
+</tr>
+<tr>
+<td>A network ad remains empty</td>
+<td>Check your ad blocker and the provider's approval/fill status. For technical diagnosis, see <a href="Using-Your-Browser-Console-to-Diagnose-JavaScript-Errors">browser console help</a>.</td>
+</tr>
+<tr>
+<td>The creator cannot find <strong>Custom ADs</strong></td>
+<td>Check <strong>Can have custom ads</strong> on the user and <code class="notranslate">AllowUserToModify</code> for at least one position.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2>About these videos</h2>
+<p>Recorded in the real local AVideo interface in Chrome on <strong>November 24, 2026</strong>, against the reviewed <strong>ADs 1.2</strong> implementation. They show actual menu navigation, file-input selection, cropping, saves, layout changes and visitor results. The Academy/Community banners are original demonstration material. Example links use <code class="notranslate">example.com</code>; the code example is illustrative HTML/JavaScript, not an activated ad-network account.</p>
+<p>The English narrator is the <strong>synthetic OpenAI Cedar voice</strong>, generated through the OpenAI API with a natural software-demo delivery. English captions and transcripts accompany every video. Sign-in, passwords and tokens are excluded; the wallet amount is blurred. Chapter cuts omit idle navigation waits, while the AVideo interface stays on screen throughout. Mobile footage uses an actual mobile user agent and 390-pixel viewport.</p>
+<p>All four videos show the <strong>current simplified editor</strong>. The three full walkthroughs were re-recorded after the screen was reorganized: they use <strong>Position</strong>, open <strong>Desktop layout</strong> for split banners and <strong>Advanced</strong> for code, and use the optional preview below the image editor. The visitor views show the current <strong>Advertisement</strong> caption, bounded banner width and spacing between the two halves. The layout animation above was replaced with a recording of these same controls.</p>
+<p>These are completed local demonstrations. The test site's original plugin settings, creator options and ADs files/directories are restored afterwards. The recordings do not demonstrate a live ad-network impression, earnings, payment or a real broadcast. Your site's theme, layout, subscription rules and permissions may change what appears.</p></body></html>

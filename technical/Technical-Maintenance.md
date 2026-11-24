@@ -32,6 +32,14 @@ Generated pages carry an identifying comment. `technical/tools/plugin-notes.json
 
 `--check` compares expected references with files on disk. It is not a PHP application test, link-availability test, security audit or end-to-end validation. Review the diff, updated symbols/settings, renamed/removed plugins and stale pages after regeneration. The generator intentionally does not delete old pages automatically.
 
+## PHP opcode cache and long requests
+
+Reviewed 2026-11-24: local, uncommitted changes to Streamer `objects/functions.php::clearCache()` on base `56c375685db72592f2d75f74f5f3ec6daa88b0bc`. A full clear checks cached scripts belonging to the current installation with `opcache_get_status(true)` and `opcache_invalidate($script, false)`, rather than requesting a pool-wide `opcache_reset()`. The per-file call bypasses `revalidate_freq`, retains unchanged bytecode when timestamp checking is enabled, and invalidates when timestamp checking is disabled (verified against PHP 8.2/8.3 source and native PHP 8.2.12). Home-page-only clears continue to affect data caches only. Other sites' scripts are excluded by the installation directory boundary. The former reset intentionally scheduled the global forced restart that interrupted long CDN/FTP completion requests.
+
+Locale generation already invalidates its own PHP file (`LocaleTranslator::writeFileAtomically()`). The [PHP invalidation API](https://www.php.net/manual/en/function.opcache-invalidate.php) also addresses the corresponding disk-cache entry, but the script inventory covers shared memory only: file-cache-only or API-restricted configurations need their own deployment validation. Preloaded code requires a separately authorized PHP restart ([PHP preloading manual](https://www.php.net/manual/en/opcache.preloading.php)); neither a data-cache clear nor individual invalidation replaces that. OPcache exhaustion can still trigger its own restart; this change does not disable PHP's automatic memory management or promise uninterrupted requests under every condition.
+
+`tests/cache-clear-opcache-regression.php` isolates filesystem effects and checks full/home-page clearing, per-file refresh, absent/disabled APIs and neighboring-site isolation. Native PHP 8.2.12 probes reloaded a changed cached script with timestamps both enabled and disabled and `revalidate_freq=3600`, without a pending restart. A real long-running storage request and production OPcache SAPIs remain manual checks. No restart, PHP configuration change or production operation is authorized by this documentation.
+
 ## Backup implementation
 
 The core entry point is `install/mysqlDump.php`. In the reviewed source it is CLI-only, creates a private output path with `createPrivateMySQLDumpPath()` and calls `dumpMySQLDatabase()`. Its output location is reported on successful completion. Inspect the current entry point and helper before execution; do not invent command-line flags or assume a fixed dump filename.

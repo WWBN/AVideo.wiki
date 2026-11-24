@@ -1,0 +1,102 @@
+{
+  "language": "en-US",
+  "provider": "OpenAI API",
+  "model": "gpt-4o-mini-tts",
+  "voice": "cedar",
+  "synthetic_voice": true,
+  "budget_usd": 5,
+  "clips": [
+    {
+      "id": "first-image-banner",
+      "title": "Your first image banner",
+      "segments": [
+        [
+          "open",
+          "A banner is a clickable image that appears in a space on your AVideo site. Start signed in as an administrator. Open the menu at the top left, scroll to Admin Menu, and choose Plugins."
+        ],
+        [
+          "find",
+          "Find ADs in the installed plugins. Make sure it is enabled, then choose Edit. This opens the banner editor. You do not need to change any server files."
+        ],
+        [
+          "position",
+          "Choose a space from Position. For this example, select the desktop Top banner above the video player. The heading confirms its name and image size. The optional map is under Where the ads appear, below the editor."
+        ],
+        [
+          "upload",
+          "Choose Upload Image and select your banner. Adjust the crop so the important text stays inside the frame. Then choose Save Image. This saves the picture, but its destination link is a separate step."
+        ],
+        [
+          "metadata",
+          "In the image list, enter the website address visitors should open, and a short title. Choose Save Order and Metadata. If you add more pictures, drag them into order and save again."
+        ],
+        [
+          "visitor",
+          "Here is the saved banner on a video page, viewed as a visitor. Select it to check the destination. If your administrator account has an ad-free plan, use a private window for this final check."
+        ]
+      ]
+    },
+    {
+      "id": "split-banner",
+      "title": "Show two banners side by side",
+      "segments": [
+        [
+          "layout",
+          "Now let us give two sponsors their own space. Open the desktop Top banner. Under Desktop layout, choose Two banners side by side. The change is saved immediately. Phones and tablets keep their separate mobile banner."
+        ],
+        [
+          "left",
+          "Under Choose what to edit, select Left half. This is a separate ad, three hundred and sixty-four pixels wide and ninety pixels high. Upload its image, check the crop, and choose Save Image."
+        ],
+        [
+          "left-link",
+          "Add the left sponsor's website address and title, then choose Save Order and Metadata. Each half has its own images and link, so visitors can open the correct sponsor."
+        ],
+        [
+          "right",
+          "Select Right half in the same diagram. Upload its image, check the crop, and choose Save Image. Now enter the second sponsor's website address and title, and choose Save Order and Metadata. Both halves are separate, so each sponsor keeps the correct link."
+        ],
+        [
+          "result",
+          "Here is the result for a visitor: two independent ads, left and right. A half with no ad stays on its own side. If both halves are empty, the banner does not appear."
+        ],
+        [
+          "restore",
+          "To return to the original banner, choose Whole banner, then One banner. Your original image comes back. The two halves are still saved, so choosing Two banners side by side brings them back whenever you need them."
+        ]
+      ]
+    },
+    {
+      "id": "code-and-preview",
+      "title": "Ad code, previews and mobile positions",
+      "segments": [
+        [
+          "code",
+          "For provider code, choose a position, then open Advanced. Here we select an empty second-banner half. Paste the HTML or JavaScript into Ad code, and choose Save ad code. Only site administrators can edit code."
+        ],
+        [
+          "code-right",
+          "Repeat for the other half if needed. Use either images or code for each space. Saving or deleting a site image clears that position's code, so keep a copy before changing methods."
+        ],
+        [
+          "preview",
+          "Choose Show preview to inspect a real page with the position outlined. The preview follows your selection. Reload refreshes it, and Close preview stops it. An ad-free account may see outlines without the ads."
+        ],
+        [
+          "code-result",
+          "Signed out, our example JavaScript renders two clickable blocks below the player. Check each link. With a real ad network, the provider decides whether an approved ad is available."
+        ],
+        [
+          "mobile",
+          "For phones, choose the matching position in the Mobile list. Here we choose the second mobile banner, upload an image, and save it. Then we enter its link and title, and save the metadata. Desktop halves never replace these mobile settings."
+        ],
+        [
+          "verify",
+          "This is the mobile result. Finish by checking your site as a signed-out visitor, on desktop and on a phone. If a network ad is missing, also check your ad blocker and the provider's approval status."
+        ]
+      ]
+    }
+  ],
+  "direction": "Warm, confident, conversational American male software-demo delivery. Natural pauses and varied intonation, without sales hype or over-enunciation. Comfortable pace around 165 words per minute. Pronounce AVideo as A Video, ADs as ads, HTML as H T M L, and JavaScript naturally. Read only the supplied narration, exactly as written.",
+  "layout": "Current simplified editor: Position, Image, Link; optional layout/map/Advanced"
+}

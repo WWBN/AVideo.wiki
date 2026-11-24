@@ -23,7 +23,7 @@ If the network gives you a script that must go inside the page `<head>`, paste i
 
 # ADs plugin
 
-Shows banners in fixed positions on your pages. Each position can use ad code or your own images. See [ADs plugin](ADs-plugin).
+Shows banners in fixed positions on your pages. Each position can use ad code or your own images. Start with the [ADs beginner guide and three narrated walkthroughs](ADs-plugin): add your first image and link, divide a desktop banner between two sponsors, and check code/previews/mobile positions.
 
 # AD_Overlay Plugin
 
@@ -45,7 +45,7 @@ GoogleAds_IMA and AD_Server can be enabled together: AD_Server then stops placin
 - Viewers who paid:
   - a [PayPerView](PayPerView-Plugin) buyer, on the video they bought (PayPerView option `doNotShowAdsForPaidUsers`);
   - a [Subscription](Subscription-Plugin) member, on the videos of their plan's user groups;
-  - any user with an active subscription plan, when `doNotShowAdsForPaidUsers` is on in the ADs or GoogleAds_IMA plugin.
+  - a viewer whose active plan removes site-wide ads, when `doNotShowAdsForPaidUsers` is on in the ADs or GoogleAds_IMA plugin.
 - Videos and channels where an admin turned on **Do NOT Show Video Ads on this video** or **Do NOT Show Video Ads on this channel** in the video edit form (needs the CustomizeAdvanced plugin).
 
 ## See the ad results

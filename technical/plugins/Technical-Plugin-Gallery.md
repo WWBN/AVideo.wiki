@@ -10,7 +10,7 @@ Audience: developers, advanced administrators and AI-assisted diagnosis. [Plugin
 
 - Review date: 2026-10-29. Method: static source analysis; runtime/provider behavior was not exercised.
 - Code ownership: AVideo Streamer repository.
-- Reported version: `1.0`.
+- Reported version: `1.1` (local reviewed source; pending publication).
 - Source revision: `7d48f2dfc0289236718a3f9fba7c5ffecff4a37f`.
 - Entry class file: [Gallery.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Gallery/Gallery.php).
 
@@ -238,3 +238,7 @@ Related test filenames (name matches only; not executed by generation):
 - [tests/Unit/GalleryActionMenuTest.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/tests/Unit/GalleryActionMenuTest.php)
 
 [Shared diagnostic workflow](https://github.com/WWBN/AVideo/wiki/Technical-Troubleshooting). This page is not a security audit or a claim of end-to-end validation.
+
+## ADs responsive banner integration
+
+Local review on 2026-11-23: Gallery 1.1 removes the Bootstrap `row` class from the top advertisement wrappers in `view/modeGallery.php` and `view/mainAreaLive.php`. These wrappers contain no grid columns; their negative margins made the 728?90 split banner overflow narrow pages. The split stays within the available width, including 500 and 390 px. Category pages retain their existing rule of omitting the top banner. See [ADs integration](Technical-Plugin-ADs).

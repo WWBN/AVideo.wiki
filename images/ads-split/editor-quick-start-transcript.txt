@@ -1,0 +1,5 @@
+ADs: a simpler first banner
+
+Synthetic English OpenAI Cedar narration. Real AVideo interface, November 24, 2026.
+
+Start with Position, and choose where the banner should appear. Upload your image, adjust its crop, and select Save Image. Then add a website address and title, and select Save Order and Metadata. Open Advanced only when you need ad code or technical details.

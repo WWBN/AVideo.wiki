@@ -1,0 +1,75 @@
+WEBVTT
+
+1
+00:00:00.050 --> 00:00:06.649
+A banner is a clickable image that appears in a space on your AVideo site. Start
+
+2
+00:00:06.649 --> 00:00:13.249
+signed in as an administrator. Open the menu at the top left, scroll to Admin
+Menu,
+
+3
+00:00:13.249 --> 00:00:14.486
+and choose Plugins.
+
+4
+00:00:15.650 --> 00:00:21.321
+Find ADs in the installed plugins. Make sure it is enabled, then choose Edit. This
+opens
+
+5
+00:00:21.321 --> 00:00:25.574
+the banner editor. You do not need to change any server files.
+
+6
+00:00:28.330 --> 00:00:34.095
+Choose a space from Position. For this example, select the desktop Top banner
+above the video
+
+7
+00:00:34.095 --> 00:00:39.860
+player. The heading confirms its name and image size. The optional map is under
+Where the
+
+8
+00:00:39.860 --> 00:00:41.662
+ads appear, below the editor.
+
+9
+00:00:42.830 --> 00:00:48.325
+Choose Upload Image and select your banner. Adjust the crop so the important text
+stays inside
+
+10
+00:00:48.325 --> 00:00:53.819
+the frame. Then choose Save Image. This saves the picture, but its destination
+link is a
+
+11
+00:00:53.819 --> 00:00:54.506
+separate step.
+
+12
+00:00:55.670 --> 00:01:00.908
+In the image list, enter the website address visitors should open, and a short
+title. Choose
+
+13
+00:01:00.908 --> 00:01:06.146
+Save Order and Metadata. If you add more pictures, drag them into order and save
+again.
+
+14
+00:01:07.310 --> 00:01:12.604
+Here is the saved banner on a video page, viewed as a visitor. Select it to
+
+15
+00:01:12.604 --> 00:01:17.897
+check the destination. If your administrator account has an ad-free plan, use a
+private window for
+
+16
+00:01:17.897 --> 00:01:18.890
+this final check.
+

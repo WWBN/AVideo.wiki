@@ -1,0 +1,21 @@
+Your first image banner
+
+English narration: synthetic OpenAI Cedar voice. Recorded in the real AVideo interface on November 24, 2026.
+
+00:00:00 — Open
+A banner is a clickable image that appears in a space on your AVideo site. Start signed in as an administrator. Open the menu at the top left, scroll to Admin Menu, and choose Plugins.
+
+00:00:15 — Find
+Find ADs in the installed plugins. Make sure it is enabled, then choose Edit. This opens the banner editor. You do not need to change any server files.
+
+00:00:28 — Position
+Choose a space from Position. For this example, select the desktop Top banner above the video player. The heading confirms its name and image size. The optional map is under Where the ads appear, below the editor.
+
+00:00:42 — Upload
+Choose Upload Image and select your banner. Adjust the crop so the important text stays inside the frame. Then choose Save Image. This saves the picture, but its destination link is a separate step.
+
+00:00:55 — Metadata
+In the image list, enter the website address visitors should open, and a short title. Choose Save Order and Metadata. If you add more pictures, drag them into order and save again.
+
+00:01:07 — Visitor
+Here is the saved banner on a video page, viewed as a visitor. Select it to check the destination. If your administrator account has an ad-free plan, use a private window for this final check.

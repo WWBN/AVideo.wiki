@@ -7,6 +7,7 @@ Your site's theme, enabled plugins and account permissions can change which opti
 | I want to... | Illustrated guide | What to look for |
 | --- | --- | --- |
 | Follow someone using AVideo | [Quick Start video](Quick-Start-Guide#watch-build-your-video-business) | Real site, visible pointer, clicks, typing, upload, poster, playback, plans, live controls and VAST/VMAP settings |
+| Add sponsor banners around videos | [ADs banner walkthroughs](ADs-plugin) | A short tour of the simplified editor, plus three detailed narrated videos: image/link, two desktop halves, code, preview and mobile checks |
 | Add videos in different ways | [Visual upload guide](Upload-Visual-Guide) | Contextual menu animation, Web/Local Encoder upload videos, direct upload, URL import, hosted links and bulk selection |
 | Find a video to edit | [My videos](User-manual#my-videos) | Search, filters and the matching lesson |
 | Add a title, description and poster | [Video information](User-manual#fill-in-the-video-information) | **Meta Data** and **Images** are separate tabs |
@@ -35,6 +36,6 @@ For playback controls, open or download the MP4 provided for the relevant walkth
 
 ## About the examples
 
-Captured in Chrome on AVideo **30.3**, on **November 11, 2026**. The example lessons contain original demonstration material. The three sample videos were kept **Unlisted**; the playlist form and future release date are unsaved previews.
+The earlier creator examples were captured in Chrome on AVideo **30.3**, on **November 11, 2026**. The [ADs walkthroughs](ADs-plugin#about-these-videos) use the updated ADs 1.2 editor recorded on **November 24, 2026**. The example lessons contain original demonstration material. The three sample videos were kept **Unlisted**; the playlist form and future release date are unsaved previews.
 
 The creator examples above do not demonstrate a completed Encoder job, a live broadcast or an actual scheduled release. The separate [access/payment guide](Video-Access-and-Payment-Guide#about-these-demonstrations) includes verified Stripe test purchases and states the PayPal and renewal-test limitations. Use the task-specific guide for prerequisites and verification.

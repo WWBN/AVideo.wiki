@@ -10,11 +10,13 @@ Audience: developers, advanced administrators and AI-assisted diagnosis. [Plugin
 
 - Review date: 2026-10-29. Method: static source analysis; runtime/provider behavior was not exercised.
 - Code ownership: AVideo Streamer repository.
-- Reported version: `1.0`.
+- Reported version: `1.1` in the uncommitted local ADs integration reviewed on 2026-11-23. Historical source links below retain the earlier baseline.
 - Source revision: `7d48f2dfc0289236718a3f9fba7c5ffecff4a37f`.
 - Entry class file: [YouPHPFlix2.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YouPHPFlix2/YouPHPFlix2.php).
 
 Confirm the installed plugin version independently of the Streamer version. Configuration defaults below are not a dump of this installation's saved settings.
+
+The category HTML cache includes `leaderBoardTop2`. With ADs 1.2 available, `view/modeFlixCategory.php` adds `ADs::getAdsCacheKey('leaderBoardTop2')` before looking up cached HTML, so saved split/code/image metadata and viewer ad-free rules do not remain stale for the 10/30 minute cache lifetime. The method is guarded for older ADs copies. The top banner appears inside the featured area when `BigVideo` is on and above rows when it is off. Manual ad JavaScript in AJAX-loaded rows must write to its own DOM container; `document.write()` can replace an already-parsed page, including with an unsplit banner. See [ADs technical reference](Technical-Plugin-ADs).
 
 ## Dependencies
 

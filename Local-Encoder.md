@@ -56,6 +56,8 @@ The project's [first-upload walkthrough](https://github.com/YPT-ME/Local-Encoder
 
 Select **Files**, choose the source, fill the optional details and select **Add to queue**. Keep the program and computer running through **Download**, **Convert** and **Send**. Wait for **Sent → The video is on your site. → Open video**. A progress bar at 99% has not finished yet. The [visual guide](Upload-Visual-Guide#2-prepare-and-upload-with-local-encoder) also explains Files, Folder and Link.
 
+Finishing may take much longer when the site moves videos to external storage. In the reviewed local changes (2026-11-24; not a released-version guarantee), **Cancel** stops Local Encoder waiting, while the site may continue its storage work. **Try again** keeps the same site, account and destination. Once the video has arrived, it retries pending preview/audio uploads and completion without converting or sending the video again. Reconnect if access expired; check upload/edit permissions if access is refused. If the destination was deleted, add a new video explicitly. Failed attempts keep local files. See the [technical completion notes](https://github.com/WWBN/AVideo/wiki/Technical-Encoding#local-encoder-completion-recovery).
+
 ## Get started
 
 1. Open the [Local Encoder project](https://github.com/YPT-ME/Local-Encoder#download) and follow **Download**, or choose the package for your computer in the [latest release](https://github.com/YPT-ME/Local-Encoder/releases/latest). Use the ready-to-use program, rather than GitHub's **Code** or **Source code** downloads. Python and a separate FFmpeg installation are not needed for these packages.

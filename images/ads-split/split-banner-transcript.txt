@@ -1,0 +1,21 @@
+Show two banners side by side
+
+English narration: synthetic OpenAI Cedar voice. Recorded in the real AVideo interface on November 24, 2026.
+
+00:00:00 — Layout
+Now let us give two sponsors their own space. Open the desktop Top banner. Under Desktop layout, choose Two banners side by side. The change is saved immediately. Phones and tablets keep their separate mobile banner.
+
+00:00:13 — Left
+Under Choose what to edit, select Left half. This is a separate ad, three hundred and sixty-four pixels wide and ninety pixels high. Upload its image, check the crop, and choose Save Image.
+
+00:00:41 — Left Link
+Add the left sponsor's website address and title, then choose Save Order and Metadata. Each half has its own images and link, so visitors can open the correct sponsor.
+
+00:01:02 — Right
+Select Right half in the same diagram. Upload its image, check the crop, and choose Save Image. Now enter the second sponsor's website address and title, and choose Save Order and Metadata. Both halves are separate, so each sponsor keeps the correct link.
+
+00:01:36 — Result
+Here is the result for a visitor: two independent ads, left and right. A half with no ad stays on its own side. If both halves are empty, the banner does not appear.
+
+00:01:48 — Restore
+To return to the original banner, choose Whole banner, then One banner. Your original image comes back. The two halves are still saved, so choosing Two banners side by side brings them back whenever you need them.

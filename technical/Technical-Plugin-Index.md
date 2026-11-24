@@ -14,7 +14,7 @@ Every plugin reference is stored in this wiki, including independently versioned
 | [AD_Server](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-AD_Server) | `5.0` | Selects advertising campaigns and generates VAST/VMAP responses. |
 | [AD_Server_Location](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-AD_Server_Location) | `1.0` | Adds geographic selection to advertising campaigns. |
 | [AdBlockerDetector](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-AdBlockerDetector) | `1.0` | Detects browser ad blocking and presents the configured site response. |
-| [ADs](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-ADs) | `1.1` | Manages advertising markup/images and per-user or per-video ad selection. |
+| [ADs](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-ADs) | `1.2` | Manages advertising markup/images and per-user or per-video ad selection. |
 | [AdsForJesus](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-AdsForJesus) | `1.0 (inherited; verify package)` | Connects the video player to the AdsForJesus VMAP feed. |
 | [AI](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-AI) | `6.1` | Submits metadata, transcription, translation, dubbing and shorts work to the AVideo AI service. |
 | [API](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-API) | `1.0 (inherited; verify package)` | Provides HTTP integration methods for metadata, users, playback, playlists and enabled plugins. |
@@ -36,7 +36,7 @@ Every plugin reference is stored in this wiki, including independently versioned
 | [DiscordNotify](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-DiscordNotify) | `1.2` | Sends configured video announcements to a Discord webhook. |
 | [FirstPageChannelList](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-FirstPageChannelList) | `1.0` | Supplies the channel-list homepage. |
 | [FloatVideo](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-FloatVideo) | `1.0 (inherited; verify package)` | Adds floating-player behavior through page assets. |
-| [Gallery](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-Gallery) | `1.0` | Supplies the gallery homepage, sections and navigation. |
+| [Gallery](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-Gallery) | `1.1` | Supplies the gallery homepage, sections and navigation. |
 | [Hotkeys](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-Hotkeys) | `1.1` | Adds keyboard shortcuts to the existing video player. |
 | [ImageGallery](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-ImageGallery) | `1.0 (inherited; verify package)` | Manages image files attached to video image galleries. |
 | [JustWatch](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-JustWatch) | `1.0 (inherited; verify package)` | Builds a JustWatch-oriented feed with content, crew and package metadata. |
@@ -86,7 +86,7 @@ Every plugin reference is stored in this wiki, including independently versioned
 | [VR360](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-VR360) | `1.0 (inherited; verify package)` | Adds panoramic/360-degree playback projections. |
 | [WebRTC](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-WebRTC) | `1.1` | Connects browser capture to WebRTC2RTMP and the live pipeline. |
 | [WWBNIndex](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-WWBNIndex) | `1.0` | Connects content to the WWBN indexing integration. |
-| [YouPHPFlix2](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-YouPHPFlix2) | `1.0` | Supplies the Flix-style homepage with category rows/carousels. |
+| [YouPHPFlix2](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-YouPHPFlix2) | `1.1` | Supplies the Flix-style homepage with category rows/carousels. |
 | [YouTubeAPI](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-YouTubeAPI) | `1.0` | Provides YouTube search/gallery integration; video publishing belongs to SocialMediaPublisher. |
 | [YPTSocket](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-YPTSocket) | `2.3` | Provides real-time socket integration and event notifications. |
 | [YPTWallet](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-YPTWallet) | `6.3` | Maintains wallet balances, payment idempotency and transaction-scoped fulfillment. |

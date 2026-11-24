@@ -1,0 +1,75 @@
+WEBVTT
+
+1
+00:00:00.050 --> 00:00:06.627
+For provider code, choose a position, then open Advanced. Here we select an empty
+second-banner half.
+
+2
+00:00:06.627 --> 00:00:13.205
+Paste the HTML or JavaScript into Ad code, and choose Save ad code. Only site
+administrators
+
+3
+00:00:13.205 --> 00:00:14.438
+can edit code.
+
+4
+00:00:15.570 --> 00:00:21.888
+Repeat for the other half if needed. Use either images or code for each space.
+Saving
+
+5
+00:00:21.888 --> 00:00:28.206
+or deleting a site image clears that position's code, so keep a copy before
+changing methods.
+
+6
+00:00:29.612 --> 00:00:35.796
+Choose Show preview to inspect a real page with the position outlined. The preview
+follows your
+
+7
+00:00:35.796 --> 00:00:41.979
+selection. Reload refreshes it, and Close preview stops it. An ad-free account may
+see outlines without
+
+8
+00:00:41.979 --> 00:00:42.752
+the ads.
+
+9
+00:00:43.946 --> 00:00:50.136
+Signed out, our example JavaScript renders two clickable blocks below the player.
+Check each link. With
+
+10
+00:00:50.136 --> 00:00:55.166
+a real ad network, the provider decides whether an approved ad is available.
+
+11
+00:00:56.363 --> 00:01:02.146
+For phones, choose the matching position in the Mobile list. Here we choose the
+second mobile
+
+12
+00:01:02.146 --> 00:01:07.930
+banner, upload an image, and save it. Then we enter its link and title, and save
+
+13
+00:01:07.930 --> 00:01:11.183
+the metadata. Desktop halves never replace these mobile settings.
+
+14
+00:01:28.697 --> 00:01:33.865
+This is the mobile result. Finish by checking your site as a signed-out visitor,
+on desktop
+
+15
+00:01:33.865 --> 00:01:39.033
+and on a phone. If a network ad is missing, also check your ad blocker and
+
+16
+00:01:39.033 --> 00:01:40.325
+the provider's approval status.
+

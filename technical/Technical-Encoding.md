@@ -30,6 +30,20 @@ The Encoder source defines states including `queue`, `downloading`, `downloaded`
 
 The completion handler uses a per-video nonblocking lock. Concurrent completion can return `completion_in_progress`. A successful-completion marker is written after the operation; a previous incomplete timestamp is not accepted as proof that hooks finished. `completion_failed`, destination availability and upload access need separate diagnosis.
 
+### Local Encoder completion recovery
+
+Reviewed 2026-11-24 against the uncommitted Local Encoder worktree, Streamer `56c375685db72592f2d75f74f5f3ec6daa88b0bc` plus local cache changes, and the independently versioned Web Encoder `63457042566fd47748edb01da56ffe9666f0c9d9` (reference only). These are source review baselines, not release or deployment claims.
+
+Local Encoder's `files_sent` checkpoint means all primary video media arrived; `extras_sent` means auxiliary transfers also finished. It never sends `fail=1` after the first checkpoint, even on MP3/image failure or cancellation, because Streamer `Video::setAutoStatus()` would turn a complete video into encoding error `x`. MP3 extraction remains best effort; MP3 transfer and image rejection/transport failures retain work for retry. Web UI retries resume before probing or choosing a new format, preserve the original video ID/plan and skip registration. A completed transfer can be confirmed even if local source/output files have since disappeared.
+
+`AVideoClient.notify_done()` requires explicit `error: false`. It polls `completion_in_progress` against a four-hour monotonic deadline and retries disconnected/read-write/gateway failures up to eight times with 15/30/60/120-second backoff. HTTP 500 is surfaced immediately: the marker is written after both hook groups, and `afterNewVideo` implementations such as SlackNotify/DiscordNotify can send duplicate notifications if interrupted and replayed. The same risk remains for ambiguous transport failures; this is recovery with a successful-completion marker, not an exactly-once plugin transaction. Third-party hooks require their own idempotency strategy.
+
+The web worker checks cancellation during backoff and while a completion request is in flight. A daemon request thread allows local cancellation without waiting for the long HTTP read timeout; closing the client ends local ownership, but the server's authorized hook may continue (`ignore_user_abort(true)`). Cancellation must neither roll back remote storage nor send `fail=1`. CLI interruption follows the same media-receipt rule.
+
+Completion retries use the current same-account login and an empty video hash, avoiding replay of a revoked/expired job hash. Access codes `streamer_access_denied` and `destination_unavailable` are preserved and translated. The latter conflates deletion with lost edit permission, so Local Encoder does not silently create a replacement destination. Restore access and retry, or explicitly add a new video after confirmed deletion. Video hashes must not enter API/SSE, logs or CLI output.
+
+Coverage: Local Encoder `tests/test_avideo_client.py`, `tests/test_server.py`, `tests/test_cli_import.py` and `tests/test_errors.py`. Real long-running CDN/FTP hooks, older Streamers and playback remain integration checks; mocked tests do not prove remote storage continuity. See [cache maintenance](https://github.com/WWBN/AVideo/wiki/Technical-Maintenance#php-opcode-cache-and-long-requests).
+
 The alert callback deliberately does not return video identity fields: `Encoder::sendToStreamer()` interprets those fields as job/video updates. Its system-alert path can use an unsaved job object. Adding an apparently convenient response field can therefore alter persistence.
 
 ### Encoder job hash and login identity
