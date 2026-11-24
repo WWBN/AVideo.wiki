@@ -26,10 +26,7 @@ The editor starts with **1 Position → 2 Image → 3 Link**. Choose a space in 
 
 Start with this short walkthrough of the simplified editor:
 
-<video controls preload="metadata" width="960" src="images/ads-split/editor-quick-start.mp4">
-  <track kind="captions" srclang="en" label="English" src="images/ads-split/editor-quick-start.en.vtt">
-  <a href="images/ads-split/editor-quick-start.mp4">Watch: A simpler first banner</a>
-</video>
+https://github.com/user-attachments/assets/8b712d79-31a2-4a23-971e-24c3cb8c8473
 
 [Open the MP4](images/ads-split/editor-quick-start.mp4) · [English captions](images/ads-split/editor-quick-start.en.vtt) · [Transcript](images/ads-split/editor-quick-start-transcript.txt)
 
@@ -43,10 +40,7 @@ The map is a guide to possible spaces. Your home page layout, a category page or
 
 Watch the full current workflow: open Plugins, enable ADs, choose **Edit**, select **Position**, crop an image, save its link and check the result on a video page.
 
-<video controls preload="metadata" width="960" src="images/ads-split/first-image-banner.mp4">
-  <track kind="captions" srclang="en" label="English" src="images/ads-split/first-image-banner.en.vtt">
-  <a href="images/ads-split/first-image-banner.mp4">Watch or download: Your first image banner</a>
-</video>
+https://github.com/user-attachments/assets/67c8bc05-b40c-402d-a850-b20f42f208d7
 
 [Open the MP4](images/ads-split/first-image-banner.mp4) · [English captions](images/ads-split/first-image-banner.en.vtt) · [Transcript](images/ads-split/first-image-banner-transcript.txt)
 
@@ -69,10 +63,7 @@ To change an existing picture, use its **Edit image** button, adjust the crop an
 
 Use a split banner to give two sponsors independent images and links in the same desktop space.
 
-<video controls preload="metadata" width="960" src="images/ads-split/split-banner.mp4">
-  <track kind="captions" srclang="en" label="English" src="images/ads-split/split-banner.en.vtt">
-  <a href="images/ads-split/split-banner.mp4">Watch or download: Show two banners side by side</a>
-</video>
+https://github.com/user-attachments/assets/7816c1fc-3c81-40df-b8d1-114ab3f8d0ca
 
 [Open the MP4](images/ads-split/split-banner.mp4) · [English captions](images/ads-split/split-banner.en.vtt) · [Transcript](images/ads-split/split-banner-transcript.txt)
 
@@ -98,10 +89,7 @@ If only one half has an ad, it stays on its own side. If both halves are empty, 
 
 Use this option when a provider gives you HTML or JavaScript. Only site administrators can edit code in the site ads editor.
 
-<video controls preload="metadata" width="960" src="images/ads-split/code-and-preview.mp4">
-  <track kind="captions" srclang="en" label="English" src="images/ads-split/code-and-preview.en.vtt">
-  <a href="images/ads-split/code-and-preview.mp4">Watch or download: Ad code, previews and mobile positions</a>
-</video>
+https://github.com/user-attachments/assets/2af481b2-d322-49fa-ae1a-c4226b3b6df6
 
 [Open the MP4](images/ads-split/code-and-preview.mp4) · [English captions](images/ads-split/code-and-preview.en.vtt) · [Transcript](images/ads-split/code-and-preview-transcript.txt)
 
