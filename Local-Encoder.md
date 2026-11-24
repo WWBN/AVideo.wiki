@@ -50,7 +50,7 @@ To hide the promotion, open **Admin Panel → Plugins → CustomizeAdvanced → 
 
 ## Watch a complete file upload
 
-[Watch Local Encoder from file selection to Sent (MP4)](images/upload-guides/local-encoder-from-file.mp4). This real local upload starts after a successful connection; no password entry is recorded.
+https://github.com/user-attachments/assets/5c34508f-3327-4a07-a47e-9958a30080b5
 
 The project's [first-upload walkthrough](https://github.com/YPT-ME/Local-Encoder#watch-your-first-upload) adds English AI narration and captions, explains the connection screen and checks playback on AVideo. Its [user guide](https://github.com/YPT-ME/Local-Encoder/blob/main/docs/user-guide.md#connect-and-send) compares **Files**, **Folder** and **Link** and provides the same steps in writing.
 
@@ -79,6 +79,8 @@ The update notice opens the download page; it does not install the update automa
 4. Extract the whole download into a new folder. On Windows, right-click the ZIP and choose **Extract All…**. Keep the old folder until the new version works.
 5. Open **LocalEncoder.exe** on Windows or **LocalEncoder** on Mac from the new folder; on Linux, run `./LocalEncoder` there. Keep all extracted files together.
 6. Check that the version at the top of the app's control page matches the release you downloaded. Connect again if asked, update any desktop shortcut to use the new copy, and open the new copy once before launching it from AVideo again.
+
+https://github.com/user-attachments/assets/7b73c87b-0e4c-472a-80b3-5db71b3a0ba3
 
 Saved sites, preferences and send history stay on this computer, separately from the program folder. Videos already published stay on AVideo. If the old version still opens, see the [detailed update checks](https://github.com/YPT-ME/Local-Encoder/blob/main/docs/user-guide.md#update).
 
