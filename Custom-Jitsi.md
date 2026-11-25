@@ -34,7 +34,7 @@ Open **Admin Panel → Plugins**, **Meet** row, **Edit parameters**:
 | `JWT_APP_ID` | The same value as `JWT_APP_ID` in the Jitsi `.env` |
 | `JWT_APP_SECRET` | The same value as `JWT_APP_SECRET` in the Jitsi `.env` |
 | `invitation` | Text of the invitation users copy (placeholders `{UserName}`, `{topic}`, `{meetLink}`, `{password}`) |
-| `secret` | Leave it. It is used as the JWT secret only if `JWT_APP_SECRET` keeps its default value `my_jitsi_app_secret`. |
+| `secret` | Keep it private. The recording uploader uses it as its Bearer token. It is also the JWT secret if `JWT_APP_SECRET` keeps its default value `my_jitsi_app_secret`. |
 
 Save, then click **Check Servers** on the Meet row and start a test meeting.
 

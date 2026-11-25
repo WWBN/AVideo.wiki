@@ -32,6 +32,7 @@ If the link starts with `http://`, AVideo plays it through its own proxy (`plugi
 | Problem | What to check |
 | --- | --- |
 | The event is listed but the player stays black | Open the `.m3u8` link in a new tab: it must download a playlist. The outside server must allow other sites to load it (CORS). Links with an expiry token stop working when the token expires. |
+| The proxy says "URL targets restricted network" | Use a publicly reachable stream address. The proxy blocks private, loopback, shared-address (CGNAT), cloud-platform, documentation and benchmarking destinations. A link that works only inside your network may therefore be refused. |
 | The event does not appear | Check **Status**, **Starts on**/**End on**, the site time zone and **Type**. |
 | Users cannot add links | `onlyAdminCanAddLinks` is on, or the user has no live permission. |
 | Does AVideo record a LiveLink? | No. Recording works only for streams sent to your own live server ([Record Live Stream](Record-Live-Stream)). |

@@ -16,6 +16,12 @@ Audience: developers, advanced administrators and AI-assisted diagnosis. [Plugin
 
 Confirm the installed plugin version independently of the Streamer version. Configuration defaults below are not a dump of this installation's saved settings.
 
+## Behavior and operational checks
+
+The external Jitsi/Jibri recording uploader posts multipart field `upl` to `plugin/Meet/uploadRecordedVideo.json.php` with `Authorization: Bearer <Meet secret>`; the numeric filename prefix selects the owner, which must be an active account (`status = 'a'`, as the former `User::login()` call required). After verifying the token and owner, the endpoint switches from the caller's session to a server-generated session with `session.use_cookies` disabled. The selected user and `User::getUserHash()` passhash belong only to that isolated session: `Video::queue()` needs the passhash to authenticate to the configured Encoder. Do not replace this with `User::login()` or assign the selected user to the incoming session.
+
+`tests/Security/MeetUploadRecordedVideoSessionTest.php` covers active/inactive/unknown owners, files sessions, strict mode on/off, anonymous/authenticated callers, close/reopen and the production queue fields with external dependencies stubbed. A handler-ID warning/fallback is covered with debug output enabled. Native memcached was also exercised with PHP 8.5.4 in an isolated key namespace (strict mode on/off, anonymous/authenticated callers and close/reopen); its `session_create_id()` failure uses the cryptographic fallback without output. Real Jibri multipart upload, Encoder authentication/conversion/callbacks and multi-Streamer execution still require integration verification. This behavior was reviewed in the local uncommitted security fix on 2026-11-25; the source baseline above remains the earlier generated inventory.
+
 ## Dependencies
 
 No literal dependency declaration was extracted. This does not prove the plugin is standalone.

@@ -60,7 +60,7 @@ Replication keeps copies of the stored video files in other regions. It does not
 
 | Problem | What to check |
 | --- | --- |
-| **Test Storage** fails | `storage_hostname`, `storage_username` and `storage_password`. Uploads use FTP (port 21), so the server must be allowed to connect out on that port. |
+| **Test Storage** fails | `storage_hostname`, `storage_username` and `storage_password`. The test connects by FTP (port 21), so the server must be allowed to connect out on that port. Video uploads use HTTPS first and switch to FTP only if that fails. |
 | A video stays **Local** | `storage_autoupload_new_videos` is off, the move is still running, or no file is eligible. Open **CDN Storage** on the video to see its files and log. Until it moves, its files use your server's disk and bandwidth. |
 | Plays for administrators but not for visitors | Test while signed out and check the failed request in the browser's developer tools (F12 → **Network**). Check the account balance. |
 | The disk did not get free space | `storage_keep_original_files` is checked, or some files were not uploaded yet (placeholders are created only after every file is confirmed). |
