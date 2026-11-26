@@ -67,5 +67,6 @@ Notes:
 | --- | --- |
 | No **Bulk Encode** tab | Encoder administrators always see it. For other users it can be turned off in the Encoder's configuration (`$global['disableBulkEncode']`). |
 | **List Files** shows nothing | Wrong path, the folder is on another server, or `www-data` cannot read it (see Step 1). Only video and audio types accepted by the Encoder are listed. |
+| **Add on Queue** fails with "This file address is not allowed" | The file is inside the Encoder's own `videos` folder (it holds the Encoder's working files), is not a video or audio type, or your account cannot use **Bulk Encode**. Move the files to a folder of your own (see Step 1). |
 | No **Direct Import Local Videos** item | `doNotShowImportMP4Button` is still on, or your account cannot upload. |
 | **Direct Import Local Videos** lists nothing or reports access denied | The folder is outside your site's `videos` folder, belongs to a video you cannot edit, has no `.mp4` files, or `www-data` cannot read it. |

@@ -159,6 +159,8 @@ Type part of the title in **Search**. In this example, **Academy** finds the pre
 
 Use **All Statuses** when you want only drafts, encoding jobs or another status. This [filter changes the list, not the video's status](Video-Statuses#filter-without-changing-a-video). Select **Edit** on the matching video to change its information.
 
+Administrators and users allowed to moderate videos see every user's videos in this list. To see only your own, open the **All users** menu and choose **My videos**; choose **All users** again to see everything. Other users always see only their own videos, so they do not have this menu.
+
 ### Schedule a release
 
 1. Edit the video and open **Advanced**.

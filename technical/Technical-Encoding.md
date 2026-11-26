@@ -16,6 +16,20 @@ Local Encoder prepares files on the user's computer and uploads finished media. 
 4. Streamer callbacks update metadata/state and dispatch completion hooks.
 5. Storage/publication hooks can continue work after transfer. Playback must be checked against the final delivery backend.
 
+### Queue input sources (`view/queue.php`)
+
+`Encoder::downloadFile()` saves a job's input as `videos/<queue-id>_tmpFile.<ext>`, and the Encoder serves `videos/` publicly, so whatever it fetches can be read back. Since the GHSA-96v7-pc9h-f4w7 fix, `view/queue.php` validates the source of a new job (`getQueueSourceFileURI()`, `isQueueDownloadLinkAllowed()` in the Encoder's `objects/functions.php`):
+
+- An http(s) `fileURI` must pass `getExternalHttpUrlForShell()`, which removes the URL brackets before validating an IPv6 literal. With `allowPrivateNetworkURLs` on (the default, so the Encoder can reach a Streamer on a private network), a private, loopback or unresolvable address is accepted only on the job's own Streamer host and port (`streamers.siteURL`, where `Video::queue()` sends `videos/original_*` from), except for explicit `trustedPrivateDomains` configuration honored by the existing helper. Ports 80 and 443 count as the same, so an http → https redirect still works.
+- A `fileURI` that contains the Encoder's own `webSiteRootURL` is refused: `downloadFile()` would move that file out of the Encoder's `videos/`. Encoder uploads (`view/upload.php`) create those jobs without this endpoint.
+- Any other `fileURI` is a Bulk Encode path. It needs `Login::canBulkEncode()`, an extension from `$global['allowed']` (the same list `view/listFiles.json.php` uses), and a location outside the Encoder's `videos/`, which holds `configuration.php` and other Streamers' job files.
+- When `videoDownloadedLink` is set (`sendToEncoder()`, and the Import Video tab through `view/youtubeDl.json.php`), only that link is downloaded, by FTPDownloader or yt-dlp, and `fileURI` is never fetched. `view/queue.php` requires an `http(s)://` or `ftp(s)://` address for it, because `getYoutubeDl()` moves a local path. The host rules above apply to `fileURI` downloads.
+- At download time, `downloadQueueSourceURL()` checks each `fileURI` URL **before connecting**, with automatic redirects disabled. It resolves relative, protocol-relative and query-only targets and makes at most `http.max_redirects` requests (20 by default), keeping the default stream/TLS options. Remote URLs of jobs queued earlier are checked the same way.
+- Retained inputs are reused only for the same `streamers_id`; matching another account's `fileURI` does not authorize reuse. `getFromFileURI()` requires a positive Streamer identity and `downloadFile()` supplies the job's identity.
+- Re-queuing an existing job (`id` set) follows the `view/deleteQueue.php` rule: an Encoder admin, or the job's own Streamer.
+
+The host check and the request resolve DNS separately. `$global['forceStreamerSiteURL']` replaces the address used for the host comparison. Coverage: the Encoder's `tests/encoder-queue-source-regression.php` (queue endpoint with stubs, real loopback HTTP transfers, the real `Encoder::getVideoFile()`, a mocked cache query); it does not exercise real encoding or publication.
+
 The Encoder source defines states including `queue`, `downloading`, `downloaded`, `encoding`, `packing`, `transferring`, `fixing`, `done` and `error`. These names describe Encoder jobs, not identical Streamer video statuses. Read the [Encoder source references](https://github.com/WWBN/AVideo/wiki/Technical-Reference-Index) for exact transitions.
 
 ## Streamer callback contracts

@@ -203,6 +203,7 @@ If the server's PHP version changes (for example after upgrading Ubuntu), run `s
 ## Who can use your Encoder
 
 - **Allowed Streamers** (set during installation) limits which AVideo sites can use it. To change it later, sign in to the Encoder as administrator, open the **Configurations** tab, edit **Allowed Streamers Sites** (one address per line, empty for any site) and click **Save**.
+- When a site sends a video to the Encoder, the Encoder downloads it only from a public address or from that site's own address. Addresses of the Encoder itself are refused.
 - Any user who can upload also sees **Bulk Encode**, which lists video files from a folder on the Encoder server. To keep it for administrators only, edit `/var/www/html/AVideo/Encoder/videos/configuration.php` and change the `$global['disableBulkEncode']` line to `$global['disableBulkEncode'] = true;`.
 
 ## Encoder administrators are not site administrators
