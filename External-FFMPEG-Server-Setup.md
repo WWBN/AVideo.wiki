@@ -12,10 +12,12 @@ Only **one** external FFmpeg server can be set.
 
 ## How it works
 
-1. Your site sends each FFmpeg job to `https://ffmpeg.your-domain.com/plugin/API/standAlone/ffmpeg.json.php`, encrypted and signed with the **API** plugin's secret.
+1. Your site sends each FFmpeg job to `https://ffmpeg.your-domain.com/plugin/API/standAlone/ffmpeg.json.php`, encrypted with the site's secret and accompanied by the **API** plugin's secret for authentication.
 2. The external server asks your site to check the secret and decrypt the job, then runs FFmpeg.
 
 So both servers must reach each other over HTTPS, and both clocks must be correct: a job request is valid for only 30 seconds. The external server needs no database.
+
+With the notification security fix reviewed locally on 2026-11-28 (not yet released), a completed file conversion must return the signed token issued when its job started, valid for 24 hours. Existing workers can return the new token unchanged. Jobs started before the main site's update carry the old token and their completion notification is refused; let those conversions finish before updating, or rerun them afterward. The normal remote connection test does not verify this file-return step.
 
 ## Set up the external server
 

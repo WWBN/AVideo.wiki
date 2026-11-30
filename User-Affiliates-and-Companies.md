@@ -38,9 +38,15 @@ Companies can then look for affiliates among your users, and users can look for 
 
    ![Confirm the affiliation](https://user-images.githubusercontent.com/18009293/157464485-d163e787-d728-4325-b0de-ed2f00ee592c.png)
 
+Each agreement belongs to the two accounts shown on that row. To link a different account, send a new invitation and wait for that account to confirm. A site administrator can manage both accounts and agreement dates in the affiliation editor.
+
+If an administrator changes your **is a Company** setting later, your existing affiliations remain in the list. **Confirm**, **Cancel** and **Delete** still apply to your side of each existing agreement. The setting controls which kind of new invitation you can create.
+
 # Publishing videos
 
 When an affiliate edits a video, the field **Company** lets them link the video to the company. The company then has full control of the video: it can edit or delete it, and give its ownership to itself or to another affiliate (field **Media Owner**).
+
+Only companies with an active (confirmed by both sides) affiliation to you can be chosen. A video keeps the company it already has when it is saved again, even after the affiliation ends. Site administrators and Videos Admins can set any company.
 
 ![Company field in the video form](https://user-images.githubusercontent.com/18009293/157467073-c6856eb8-ae2f-47ed-aa1c-2990749b1f69.png)
 

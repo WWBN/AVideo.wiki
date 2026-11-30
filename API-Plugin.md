@@ -22,6 +22,8 @@ Buttons on the plugin row:
 - **Info** opens the interactive API documentation (`https://your-domain.com/plugin/API/`).
 - **FFmpeg Process** and **Test Remote FFmpeg** are for the external FFmpeg server.
 
+Use **FFmpeg Process** from the site's administrative interface to stop a process. The local security patch reviewed on 2026-11-28 is not a complete CSRF fix: a known exception for local requests can also accept a malicious request forwarded by a proxy on the same server. That exception was explicitly retained and remains a release blocker. See the [technical API plugin reference](Technical-Plugin-API) for the affected conditions and validation limits.
+
 API secrets must remain in trusted server-side applications; never put them in iframe URLs, public JavaScript, mobile packages or tickets.
 
 ## Related integration plugins
