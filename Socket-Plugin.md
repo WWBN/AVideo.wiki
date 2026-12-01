@@ -113,6 +113,8 @@ If the server is down, the [Scheduler plugin](Scheduler-Plugin) also tries to re
 
 The socket server only carries messages. It does not carry video: live video uses the [live server](Set-up-my-own-Stream-Server).
 
+With the local administrative-token expiry update, browsers renew their socket access automatically. Mobile configuration supplies long-lived ordinary socket access, including when the account has admin permissions; HTTP administration remains available. If an app retained an older administrative socket URL, reload its site configuration once after updating. The Streamer and separate socket server update must be installed together; see the [technical deployment notes](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-YPTSocket).
+
 ## Related plugins
 
 | Plugin | Uses the socket for |

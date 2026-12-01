@@ -18,6 +18,8 @@ Confirm the installed plugin version independently of the Streamer version. Conf
 
 ## Dependencies
 
+Local socket expiry review (2026-12-01, uncommitted Streamer changes): `getConfiguration.json.php` supplies an ordinary socket token even when configuration is requested by an admin, preserving the account identity and long-lived mobile connection while excluding administrative presence. This uses the optional fourth argument of `getEncryptedInfo()` and must ship with that Streamer helper. Existing ordinary/anonymous tokens remain accepted. Previously cached admin-bearing configuration URLs need a one-time configuration reload. HTTP admin permissions are unchanged. See [YPTSocket technical behavior](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-YPTSocket); native app execution was not tested.
+
 No literal dependency declaration was extracted. This does not prove the plugin is standalone.
 
 Literal runtime plugin references: `API`, `Chat2`, `CustomizeAdvanced`, `CustomizeUser`, `Notifications`, `ReportVideo`, `YPTSocket`. These calls do not mean every referenced plugin is mandatory.

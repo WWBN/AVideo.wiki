@@ -62,6 +62,12 @@ This documentation task did not run the backup tool, modify production data, exe
 
 ## Deployment verification
 
+### Slow Apache requests and malformed pagination
+
+Check the Apache scoreboard and HTTPS listen queue alongside CPU, memory and database activity. A prefork pool full of `R` workers, long connection ages and blank requests can exhaust the pool before PHP runs, even when CPU and MySQL are quiet. Correlate connections and logs before attributing intent or banning clients. Apache's `RequestReadTimeout` TLS handshake stage is disabled by default; a separately authorized, tested handshake timeout can bound this wait without changing application upload limits. Size workers from measured process memory and database capacity. Check live/encoding work before any separately authorized reload or restart.
+
+The root `.htaccess` rejects malformed `isInfiniteScroll` query fields with HTTP 403 before PHP. Decimal pagination, including percent-encoded parameter names and decimal digits, remains accepted. Empty/nondecimal values and PHP array forms are rejected; a similarly named field or an encoded pagination string inside an unrelated query value is left alone. The rejection sets `AVIDEO_MALFORMED_SCROLL=1`, so an administrator can configure a dedicated Apache `CustomLog ... combined env=AVIDEO_MALFORMED_SCROLL` and acquire that log separately in CrowdSec. Use a scenario restricted to this acquisition label and HTTP 403; ordinary forbidden responses and legitimate HLS/media traffic must not trigger this pagination rule. Prefer temporary bans after repeated failures, and verify parsing, decisions and actual bouncer/firewall enforcement. `tests/Security/InfiniteScrollQueryGuardTest.php` covers the query matrix; a real Apache check must also verify rejection logging. These protections do not establish that every malformed URL is malicious or that a request-level guard can prevent pre-request connection exhaustion.
+
 Discover actual vhosts, paths, PHP versions/SAPIs/extensions, databases, custom binaries, cron/timers, certificates, Docker projects, volumes and restart mechanisms. Deployment samples do not prove a running host matches them.
 
 Operational work remains subject to the user's authorization and applicable production-service confirmation requirements. Documentation changes do not authorize restarts, reboots, upgrades, cleanup, database changes, publication or AI reindexing.

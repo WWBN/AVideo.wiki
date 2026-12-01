@@ -34,6 +34,8 @@ Open **Admin Panel → Plugins**, find **PlayLists** and click **Edit parameters
 
 To let a user group manage the programs of all users, give it the **Can Manage All Playlists** permission in **Admin Panel → Contents → Users Groups** (this needs the [Permissions plugin](Permissions-Plugin)).
 
+In **Organize Program**, regular users see their own programs, including **Favorite** and **Watch Later**. Administrators and users with **Can Manage All Playlists** can select another owner; searching and changing pages keep the selected owner.
+
 ## Add new videos automatically
 
 In **My Account**, choose one of your programs in **Auto add new videos on PlayList**. The choice is saved when you change the selection. Choose **Do not add** to turn it off.
