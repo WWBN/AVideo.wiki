@@ -16,6 +16,10 @@ Audience: developers, advanced administrators and AI-assisted diagnosis. [Plugin
 
 Confirm the installed plugin version independently of the Streamer version. Configuration defaults below are not a dump of this installation's saved settings.
 
+## Behavior and operational checks
+
+The local defensive change for GHSA-qgvw-ffr4-rqp3 makes page/editorSave.php, a plain .php file outside the automatic *.json.php origin check, call forbidIfIsUntrustedRequest() then forbidIfNotPost() after the admin check and before the default-category, per-user category or group add-video settings are written. The only in-repo caller is the same-origin jQuery POST from page/editor.php. Requests classified as untrusted receive 403; a non-POST that passes that check receives 405; a non-admin is still redirected to the home page. Covered by tests/Security/PredefinedCategoryEditorSaveCsrfTest.php with stubbed writes and local header/IP fixtures; real browser, CDN and proxy integrations were not exercised.
+
 ## Dependencies
 
 No literal dependency declaration was extracted. This does not prove the plugin is standalone.

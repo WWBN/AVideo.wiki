@@ -35,6 +35,12 @@ Gallery, YouPHPFlix2, FirstPageChannelList and shared Layout wrappers can render
 
 ## Diagnosis
 
+### Video manager stored values
+
+In `view/managerVideos_body.php`, `saveVideo()` copies each `.externalOptions` input value using `externalOptionsObject[name] = $(this).val()` before JSON serialization (GHSA-m8f6-j929-7gm2). Stored values remain data, including quotes, backslashes and line breaks. The server continues merging existing and submitted option keys; plugin hooks and their independently stored options retain their existing contracts. The core inputs are `views_count`, `videoStartSeconds` and `videoSkipIntroSecond`.
+
+The next-video label uses a DOM element's `title` and `textContent` properties before serializing its `outerHTML`. Video title sanitization preserves apostrophes, so concatenating a title into a quoted HTML attribute is unsafe even after `safeString()`. The label retains the complete tooltip and the existing 18-character truncation plus two dots for titles longer than 20 characters. Local regression coverage is in `ManagerVideosExternalOptionsEvalTest.php` and `ManagerVideosNextTitleEncodingTest.php` under `tests/Security/`; JavaScript runtime checks skip when Node is unavailable. These checks do not establish authenticated browser or playback integration behavior.
+
 ### Current-page URLs in templates
 
 Local security review on 2026-11-23 (GHSA-qmxq-pxm6-q5w8): `objects/functions.php::getSelfURI()` retains `PHP_SELF`/PATH_INFO for legacy IIS routes through `/index.php/{path}`. It percent-encodes raw control characters, whitespace, quotes, angle brackets, backslashes and selected unsafe delimiters; existing percent escapes remain unchanged. A raw apostrophe or space therefore changes representation, while parsed query values and nested redirect URLs retain their meaning. Do not decode the result before embedding it in a template, and continue using escaping appropriate to the output context.
