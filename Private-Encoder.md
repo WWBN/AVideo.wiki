@@ -198,6 +198,15 @@ cd /var/www/html/AVideo/Encoder && sudo git pull
 
 Sign in to the Encoder as administrator. If the **Update** tab shows a number, open it and click **Update Now**.
 
+Alternatively, apply all pending **Encoder database** updates from the command line, using the web server user (usually `www-data`). Replace the example path with your Encoder folder:
+
+```bash
+sudo -u www-data php /var/www/html/AVideo/Encoder/install/updatedb.php --dry-run
+sudo -u www-data php /var/www/html/AVideo/Encoder/install/updatedb.php
+```
+
+`--dry-run` lists pending migrations without executing their SQL. The second command applies them in version order and stops on an error; check the Encoder/PHP error log before retrying. If there are no pending updates, it reports **No pending database updates**. This command updates the database using the files already installed; use `git pull` first to obtain newer code. Very old migrations can reset the queue and format definitions, so keep a database backup and review the listed migrations before updating. See [technical migration details](technical/Technical-Maintenance#encoder-database-updates-from-the-command-line).
+
 If the server's PHP version changes (for example after upgrading Ubuntu), run `sudo php /var/www/html/AVideo/Encoder/install/installCron.php` again: the monitor task contains the PHP path.
 
 ## Who can use your Encoder

@@ -41,6 +41,8 @@ Adding a video to a program does not change who can watch it. Each video keeps i
 2. In the window that opens, click **Create**.
 3. A new item appears in **My videos**. Edit it like any video: title, description, thumbnail, category and status.
 
+Turning a program into a series does not change the program's own privacy setting. For apps, the [series-details API endpoints](AVideo-Platform-API) return a private program's members only to its owner, an administrator or a trusted integration with a valid API secret.
+
 To undo it, click **Serie** again and choose **Delete**. Only the series item is removed; the program and its videos stay unchanged.
 
 ## Play a program live

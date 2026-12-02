@@ -14,6 +14,20 @@ For changes affecting documented behavior, inspect and update the relevant basic
 
 Keep user guides focused on the actions and expected result a nontechnical user needs. Update detailed control flow, symbols and diagnostics here. Small internal changes that do not affect documented facts do not require unrelated wiki edits.
 
+## Encoder database updates from the command line
+
+The CLI explicitly loads `objects/Configuration.php` after `videos/configuration.php`: the normal bootstrap for a current installation does not load that class. Regression fixtures use the real `Configuration`/`ObjectYPT` classes and leave `Configuration` unloaded until the CLI loads it, so a missing dependency cannot be hidden by a test stub.
+
+The independently versioned Encoder provides `install/updatedb.php` (`php install/updatedb.php --help`). Run it as the web server user with the PHP runtime/extensions configured for that Encoder. It resolves the installation relative to its own file, so the working directory does not matter. Back up the database before running it; `--dry-run` lists pending migrations without executing their SQL, but still loads the installation configuration and opens its normal connection.
+
+The command reuses `getUpdatesFiles()`, `Configuration` and `addPrefixIntoQuery()` from the Encoder, applies `update/updateDb.v*.sql` in numeric version order, and reloads the recorded database version after each file. This also avoids replaying historical migration 5.2 after 5.1 has already recorded version 5.2. The existing SQL files and web updater are unchanged. Prefix handling additionally covers legacy `TRUNCATE` and the destination of the 3.9 configuration-table rename.
+
+A per-installation temporary-file lock prevents overlapping CLI updates on the same host. It does not coordinate with the web updater or another host; do not run those concurrently. Success exits with status 0, including when no migrations are pending; failures exit with status 1. SQL errors stop the run before later statements/files execute. The only duplicate-column exception matches the web updater: error 1060 for the exact `retry_count` addition in migration 8.2, needed by early fresh installs recorded as 8.1. Other errors are logged and identify the failing file in the terminal.
+
+Migration files use the web updater's statement convention: a terminating semicolon at the end of a line, with full-line SQL comments skipped. Unfinished statements and missing version advancement cause failure. MySQL DDL and historical operations are not rolled back as a group: inspect the error log and actual schema before retrying a partially applied migration. Old 2.0/2.1 migrations truncate queue/format tables as originally shipped; a dry run is a list, not a safety assessment. No schema version or installer seed is changed by adding this command.
+
+Regression coverage: `php tests/encoder-updatedb-regression.php` in the Encoder repository. The standalone fixture tests run the CLI in a temporary installation, with the real update-discovery/prefix helpers and representative historical SQL files against a simulated connection. They cover ordering, reruns, prefixes, duplicate-column compatibility, failure propagation and bootstrap exits without touching the site's database.
+
 ## Regenerate source references
 
 Requirements: Python standard library, Git and PHP 8.2+. From the wiki checkout, replace the example source path with the actual AVideo checkout:
