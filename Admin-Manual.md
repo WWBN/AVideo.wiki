@@ -210,7 +210,11 @@ Do not change the status just to hide the warning. Confirm which expected file i
 
 Open **Miscellaneous** > **Plugins** to manage every plugin. Plugins add features and may add database tables, scheduled jobs, external services, or permissions.
 
-Some plugins are always on and have no on/off switch: CustomizeUser, CustomizeAdvanced, Layout, PlayerSkins, Permissions, Scheduler, and UserNotifications. You still configure them with **Edit parameters**.
+To find a plugin, type part of its name or description in the search box, or narrow the list with **All**, **Enabled**, **Disabled** or **Deprecated**. Open **Categories** for additional filters (selecting several categories shows plugins that have all of them). **Needs attention** appears when a plugin has a pending update, missing database tables, or a required plugin turned off. **Clear filters** shows everything again.
+
+Green **On** switches identify enabled plugins; gray **Off** switches and shaded rows identify disabled ones. Deprecated plugins have a red-tinted row, side stripe and warning, even if still enabled. Avoid them for new setups. Select **Plugin guide** for the installation guide or **Help** for the screen tour.
+
+Some plugins are always on and show a locked switch: CustomizeUser, CustomizeAdvanced, Layout, PlayerSkins, Permissions, Scheduler, and UserNotifications. You still configure them with **Edit parameters**.
 
 ### Safe plugin workflow
 
@@ -233,9 +237,9 @@ See [Install a Plugin](How-To-Install-a-new-Plugin) and [Reset a Plugin](How-to-
 | --- | --- | --- |
 | Install files | **Upload a Plugin** (ZIP) or copy the folder to `plugin/` on the server | A paid plugin is a ZIP from the [AVideo plugin marketplace](https://streamphp.com/marketplace/) |
 | Install tables | Red **Install tables** button under the plugin name | Shown only when the plugin needs database tables that do not exist yet |
-| Enable/disable | Switch next to the plugin name | Disabling keeps its settings and data |
-| Configure | **Edit parameters** > **Save changes** | Some options appear only after you check **Show Advanced Options** |
-| Update | **Update @version** under the plugin, or **Update All Plugins** at the top | Runs the plugin's database update after newer files were installed; it does not download files |
+| Enable/disable | Switch in the **Status** column | Disabling keeps its settings and data |
+| Configure | **Edit parameters** > **Save changes** | Some options appear only after you check **Show Advanced Options**. Type in the **Search** box to find an option by name or description; changed options are marked **Changed** until you save |
+| Update | **Update** button under the plugin name, or **Update All Plugins** at the top (shown only when a plugin needs it) | Runs the plugin's database update after newer files were installed; it does not download files |
 | Requirements | **Requires** / **Optional** under the plugin name | A red **Requires** means another plugin must be enabled first |
 | Reset | **Edit parameters** > **Code** tab | Erases saved settings; back up first |
 
@@ -349,7 +353,7 @@ Back up the database and files first. Then:
 
 1. **Advanced (server access needed):** run `git pull` in the AVideo folder and in the Encoder folder. If tracked local changes block the pull, follow the reset procedure in the update guide.
 2. In AVideo, open the Main Menu > **Admin Menu** > **Update version** and select **Update Now** for every pending database update.
-3. Open **Miscellaneous** > **Plugins** and select **Update All Plugins** (or the **Update** button under each plugin that shows **please update**).
+3. Open **Miscellaneous** > **Plugins** and select **Update All Plugins** (or the **Update** button under each plugin that shows **run the update**).
 4. Test sign-in, upload, playback, and live.
 
 See [Update AVideo Safely](How-to-Update-your-AVideo-Platform) for the commands and complete sequence.

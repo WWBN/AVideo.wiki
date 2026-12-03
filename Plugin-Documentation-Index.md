@@ -19,7 +19,10 @@ Before installing or changing a plugin, read [Installing a plugin](How-To-Instal
 
 | Control | What it does |
 | --- | --- |
-| Switch on the plugin row | Enables or disables the plugin |
+| Switch in the **Status** column | Green **On** = enabled; gray **Off** and a shaded row = disabled. A locked switch stays On |
+| **Deprecated** filter and red-tinted rows | Identify plugins no longer recommended for new setups; they may still be enabled |
+| **Categories** | Opens additional filters; all selected categories must match |
+| **Plugin guide** / **Help** | Opens the installation guide / starts the screen tour |
 | **Install tables** | Creates the plugin's database tables. Shown when they are missing; click it before enabling. |
 | **Edit parameters** | Opens the plugin options |
 | Other buttons on the row (for example **Edit**, **Run now**) | Open that plugin's own pages |

@@ -16,6 +16,10 @@ Audience: developers, advanced administrators and AI-assisted diagnosis. [Plugin
 
 Confirm the installed plugin version independently of the Streamer version. Configuration defaults below are not a dump of this installation's saved settings.
 
+## Behavior and operational checks
+
+Local defensive review on 2026-12-03 (GHSA-xmc9-vj2h-rhhm, uncommitted Streamer changes; UserNotifications 2.0 and YPTSocket 2.3): socket string sanitizers encode all nested string values, including quotes, and clear notification html/onclick fields. The notification template replaces exact field names once, using literal replacement values; field names are not regular expressions and inserted text is not expanded as another placeholder. Filter buttons use jQuery DOM attribute setters because reading class attributes decodes HTML entities and concatenating those values into fresh HTML would lose the original protection. The initial AJAX notification list keeps its existing server-produced markup. Dates, URLs, AI completion types and Bitcoin invoice ID/status consumers were checked from source and local tests. No real browser, socket server or payment integration was exercised.
+
 ## Dependencies
 
 No literal dependency declaration was extracted. This does not prove the plugin is standalone.

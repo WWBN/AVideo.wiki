@@ -45,7 +45,7 @@ Choose option 2 when only CustomizeUser is broken. Options 1 and especially 3 af
 | Problem | What to do instead of a reset |
 | --- | --- |
 | A missing or incompatible plugin file | Update or reinstall the correct version, see [Install a Plugin](How-To-Install-a-new-Plugin) |
-| The plugin shows **please update** | Select its **Update** button or **Update All Plugins** |
+| The plugin shows **run the update** | Select its **Update** button or **Update All Plugins** |
 | A red **Install tables** button | Select it to create the plugin's tables |
 | A license, API key, or third-party account problem | Check it with that provider |
 | A theme or browser-cache problem | Select **Clear Cache Directory** and test in another browser |

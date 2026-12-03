@@ -18,7 +18,20 @@ Install plugins only from the official marketplace or another source you trust: 
 
 Open **Admin Panel** > **Miscellaneous** > **Plugins** (or Main Menu > **Admin Menu** > **Plugins**). The **Installed Plugins** tab lists every plugin on your server; the **Plugins Store** tab shows what is available in the marketplace.
 
-Next to each plugin name, a label shows its type: green **Free** (included in AVideo), yellow **Premium** (installed separately), and red **Deprecated** (will be removed in a future version; avoid it on new sites). The buttons above the list filter by these labels.
+Use the search box to find a name, description or category. The status buttons show **All**, **Enabled**, **Disabled** or **Deprecated** plugins. **Needs attention** appears when there is a pending database update, missing tables or a missing required plugin. Open **Categories** for additional filters; several selected categories must all match. **Clear filters** returns to the full list.
+
+| Row appearance | What it means |
+| --- | --- |
+| Green switch and **On** | Enabled |
+| Gray switch, **Off** and a gray-shaded row | Disabled; its saved settings and data are kept |
+| Red-tinted row, red side stripe and **Deprecated** warning | No longer recommended; avoid enabling it for new setups. Deprecation is separate from On/Off: an old plugin may still be enabled |
+| Locked **On** switch | Required by AVideo and always enabled; you can still edit its parameters |
+
+The **Free** label means included in AVideo; **Premium** means distributed separately. The **Plugin guide** button opens this page, and **Help** starts a short tour of the controls.
+
+![Find disabled and deprecated plugins, then open category filters](images/visual-guides/plugin-manager-filters.webp)
+
+To repeat the demonstration: select **Disabled** to see gray Off rows, select **Deprecated** to check the warning, then return to **All**. Open **Categories** to narrow the list further. These filters do not enable or disable anything.
 
 ## Before installing
 
@@ -99,7 +112,7 @@ Some plugins only work when another plugin is also enabled. The **Plugins** list
 
 | What you see | Meaning | What to do |
 | --- | --- | --- |
-| **No dependencies** | Works alone | Nothing |
+| No **Requires** or **Optional** line | No dependencies declared by the plugin | Nothing |
 | ✓ **Requires**: *name* | Needs another plugin, and it is already enabled | Nothing |
 | ⚠ **Requires**: *name* (in red) | Needs another plugin that is **not** enabled | Enable the plugin named there |
 | **Optional**: *name* | Works without it. That extra feature only works if the other plugin is enabled. | Enable it only if you want that feature |
@@ -113,7 +126,7 @@ Before disabling a plugin, check whether another plugin lists it under **Require
 - **Free plugins** are updated together with AVideo when you update it (`git pull`). See [Update AVideo](How-to-Update-your-AVideo-Platform).
 - **Paid plugins:** `git pull` does not update them. A yellow **Update Available: v...** label in the plugin list means a newer ZIP is in the [Marketplace](Marketplace-Login#download-a-plugin-you-bought). Download it and install it again with Method 1 or Method 2. Upload replaces the whole plugin folder; do not keep old and new files mixed.
 
-After the new files are in place, the plugin list shows **Installed (@old version) Current Version (@new version), please update** under the plugin. Select the **Update** button below that text to run its database update, or select **Update All Plugins** at the top of the list to update every plugin that needs it. These buttons do not download files; they only apply the database changes of files you already installed.
+After the new files are in place, the plugin list shows **Installed version (old), the files are version (new): run the update** under the plugin name, and **Needs attention** counts it. Select the **Update** button below that text to run its database update, or select **Update All Plugins** at the top of the list to update every plugin that needs it. These buttons do not download files; they only apply the database changes of files you already installed.
 
 Saved settings stay after an update. Removing a plugin folder does not remove its database tables or saved settings.
 
@@ -127,7 +140,7 @@ Saved settings stay after an update. Removing a plugin folder does not remove it
 | The site's **Buy This Plugin** button opens an empty cart | That button only opens the Marketplace. Add the plugin there with **Add to cart**; see [Buy a plugin](Marketplace-Login#buy-a-plugin) |
 | I lost the download link of a plugin I bought | Sign in to the Marketplace and use **Download**; see [Download a plugin you bought](Marketplace-Login#download-a-plugin-you-bought) |
 | **Make sure you have the unzip app on your server** | Run `sudo apt install -y unzip` on the server |
-| No on/off switch next to the plugin | Select **Install tables** first. Some plugins are always on and have no switch (CustomizeUser, CustomizeAdvanced, Layout, PlayerSkins, Permissions, Scheduler, UserNotifications) |
+| The switch cannot be changed | Select **Install tables** first if shown. A locked On switch means the plugin is always enabled (CustomizeUser, CustomizeAdvanced, Layout, PlayerSkins, Permissions, Scheduler, UserNotifications) |
 | The site breaks after enabling a plugin | Turn the plugin off again, then read the AVideo log (Main Menu > **Admin Menu** > **Log file**); see [How to Find Errors](How-to-find-errors-on-AVideo-Platform) |
 | Old settings remain after reinstalling the files | Settings are stored in the database, not in the files. See [Resetting a plugin](How-to-Reset-an-AVideo-Plugin) |
 

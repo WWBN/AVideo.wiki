@@ -60,7 +60,7 @@ Free plugins are part of AVideo and were already updated by `git pull`.
 
 Paid plugins are **not** updated by `git pull`. Download their latest version from the [AVideo marketplace](https://streamphp.com/marketplace/) and install it over the old one (see [Install a plugin](How-To-Install-a-new-Plugin)).
 
-Then open **Plugins** and click **Update** on every plugin that says "please update", or click **Update All Plugins**.
+Then open **Plugins** and click **Update** on every plugin that says "run the update", or click **Update All Plugins** (it appears only when a plugin needs it).
 
 ### Run plugin tables
 
