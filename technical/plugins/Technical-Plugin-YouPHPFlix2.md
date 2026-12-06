@@ -46,6 +46,7 @@ These are direct assignments inside getEmptyDataObject(), not evaluated effectiv
 | --- | --- | --- | --- |
 | `hidePrivateVideos` | `false` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YouPHPFlix2/YouPHPFlix2.php#L49) |
 | `pageDots` | `true` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YouPHPFlix2/YouPHPFlix2.php#L50) |
+| `pageDotsAlign` | `'right'` (select: `left`, `center`, `right`) | Page dots alignment below each carousel. Left/right follow the text direction (swapped in right-to-left languages). | [source](https://github.com/WWBN/AVideo/blob/5284783b3c869087b88573caca9ddc782353dd1c/plugin/YouPHPFlix2/YouPHPFlix2.php#L54) |
 | `Suggested` | `true` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YouPHPFlix2/YouPHPFlix2.php#L51) |
 | `SuggestedCustomTitle` | `'Suggested'` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YouPHPFlix2/YouPHPFlix2.php#L52) |
 | `SuggestedAutoPlay` | `true` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YouPHPFlix2/YouPHPFlix2.php#L53) |
