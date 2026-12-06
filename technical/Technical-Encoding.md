@@ -98,6 +98,12 @@ Seek sprites, poster images and animated previews are different artifacts. [Vide
 
 ## Diagnose by stage
 
+### Local-file conversion fails with `Option user_agent not found`
+
+`get_ffmpeg()` supplies an HTTP user agent for remote inputs. `replaceFFMPEG()` must remove it after replacing the executable when the input is a local file. Otherwise the `Encoder::exec()` fallback used by PHP builds without `pcntl_fork` reintroduces that HTTP-only option immediately before execution. This also affects PHP CLI workers launched from such a web installation.
+
+Check the FFmpeg exit status and require a declared, validated output before packing HLS. A failed conversion must not become a successful ZIP merely because the master playlist and separately extracted audio exist. An uploaded master playlist alone does not establish that its video variants or segments exist on storage. Coverage: Encoder `tests/encoder-local-input-regression.php`, run with `-d disable_functions=pcntl_fork`; it exercises the actual fallback with real FFmpeg and rejects failed/empty HLS packaging. Earlier incomplete uploads require re-encoding from a retained source before scheduling again.
+
 Record Streamer video ID, Encoder job ID, source URL identity without tokens, intended formats, timestamps and the actual callback result. Then check input reachability, process exit/progress, output media, transfer, completion hooks and final playback separately.
 
 The Encoder's own monitor cron detects slow/failed/stuck work and asks the job's Streamer to deliver email. A queue waiting behind a conversion is not automatically a stalled queue. Real conversion, multi-Streamer callbacks and audiovisual playback were not exercised by documentation generation.

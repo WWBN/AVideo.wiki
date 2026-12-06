@@ -17,6 +17,8 @@ Playback URLs follow the video's publication status. Without a valid API secret,
 
 For series details, `program` with `videos_id` and the `playlist`/`relatedVideos` fields of series rows in `video` respect the program's privacy. Members are returned only when the program is public or unlisted, or the caller is its owner, an administrator or uses a valid API secret. Otherwise, `program` refuses access; `video` keeps the series information but returns an empty `playlist` and, when requested, empty `relatedVideos`. The same member visibility check applies to cached video catalogs and the catalogs embedded in Gallery and YouPHPFlix2 `firstPage` responses.
 
+The related-video privacy check also applies when a library item retains a program association after its type changes, including in cached catalogs. Ordinary videos without a program association keep their normal related-video lists.
+
 ### Working React example
 
 If you are building a separate web interface, see the [AVideo React Sample](https://github.com/WWBN/AVideo-React-Sample). It is a working reference frontend that uses the API for video browsing and search, account access, reactions, favorites, comments, and playlists, while using the AVideo embed player for playback. Follow [Build Your Own Frontend](Build-Your-Own-Frontend) for setup notes and production security considerations.

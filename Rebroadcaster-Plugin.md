@@ -84,6 +84,7 @@ A rebroadcast is a normal live, so it is sent to the channel's [Restream](Restre
 | --- | --- |
 | The broadcast did not start | The Scheduler plugin is enabled and its cron runs (see [Scheduler plugin](Scheduler-Plugin)); the schedule is **Active**; the time is right for your time zone. |
 | It started but nothing plays | A normal OBS live works on the same channel; the video plays normally on the site. |
+| The schedule says **Executed**, but this video never appeared live | Check the video itself, including picture and sound. **Executed** records that the broadcast process was launched; an incomplete encoded video can still make it stop. Re-encode that video from its original recording, then create a new schedule after playback works. |
 | I see no live at all, no **LIVE** button | The Live plugin is disabled or has no live server. Rebroadcaster needs both. |
 | One video in a program never plays | Play it on the site. A video that does not play there cannot be broadcast: re-encode or remove it. |
 | The server CPU is at 100% | See [Output quality and server load](#output-quality-and-server-load). Encoder jobs on the same server also use the CPU. |

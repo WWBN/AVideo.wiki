@@ -41,7 +41,9 @@ Adding a video to a program does not change who can watch it. Each video keeps i
 2. In the window that opens, click **Create**.
 3. A new item appears in **My videos**. Edit it like any video: title, description, thumbnail, category and status.
 
-Turning a program into a series does not change the program's own privacy setting. For apps, the [series-details API endpoints](AVideo-Platform-API) return a private program's members only to its owner, an administrator or a trusted integration with a valid API secret.
+Turning a program into a series does not change the program's own privacy setting. For apps, the [series-details API endpoints](AVideo-Platform-API) return a private program's members only to its owner, an administrator or a trusted integration with a valid API secret. The same applies when someone adds the series to another program: the program player lists the series' videos only to people who can see that series' program (it is public or unlisted, or they are its owner or an administrator). Videos outside the viewer's user groups are omitted just as when the program is opened directly. The Netflix-style home page (YouPHPFlix2) follows the same rule: when someone opens the series there, or the home page lists programs, a private program's videos appear only for its owner and administrators. Marking a program with **Add to first page** does not override its privacy: the Gallery and YouPHPFlix2 home pages still check who can see it, including after a public program becomes private. The search-engine version of a series page (PlayerSkins) also lists the program's videos as related videos only under this rule.
+
+Changing the series item's type or link does not make the program public. Its related-video lists still respect the program's privacy while the item remains associated with that program.
 
 To undo it, click **Serie** again and choose **Delete**. Only the series item is removed; the program and its videos stay unchanged.
 

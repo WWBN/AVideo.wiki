@@ -5,8 +5,19 @@ not the independently configured AVideo LoginFacebook and LoginGoogle plugins.
 
 ## Provider configuration
 
-The Marketplace reads the Facebook, Google and optional GitHub IDs and secrets from its deployment's
-`marketplace/configuration.php`. Keep secrets out of commits, reports, browser
+The Marketplace configuration selects the Facebook, Google and optional GitHub
+settings through `DeploymentProviderCredentials`. Store the values outside Git
+and the web root: `/etc/codex-secrets/marketplace-providers.json` on Linux, or
+`%PROGRAMDATA%/AVideo/marketplace-providers.json` on Windows. A deployment can set
+`MARKETPLACE_PROVIDER_CREDENTIALS_FILE` to a protected alternative. Provision the
+file before deploying this configuration; the application rejects missing or
+malformed data. The JSON contains `schema_version: 1` and a `values` object whose
+string keys match the getters in `marketplace/configuration.php`. Preserve the
+separate production/local provider entries and allow the actual PHP service
+identity to read the file (typically `root:www-data`, mode `0640` on Linux).
+
+Moving a credential out of source does not revoke old copies: issuer rotation
+and updates to every consumer remain separate steps. Keep secrets out of commits, reports, browser
 screenshots and command-line arguments. Change the ID and its matching secret
 together. Preserve independently configured environments and unrelated providers.
 
