@@ -2,6 +2,8 @@
 
 You can give a video a password. Viewers must type it before the video plays, on the video page and in embedded players. The feature is part of the CustomizeUser plugin, which is always on.
 
+Other places that can start the video follow the same rule. Autoplay from the previous video opens the video page, which asks for the password. The Live plugin's "latest or live" embed (`plugin/Live/latestOrLive.php`) skips the video and shows the newest one the viewer can play.
+
 ## Check that the feature is on
 
 **Admin Panel → Plugins** → **CustomizeUser** → **Edit parameters**: `userCanProtectVideosWithPassword` must be on (it is on by default).
