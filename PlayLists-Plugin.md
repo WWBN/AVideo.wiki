@@ -53,4 +53,4 @@ Automatic additions use the video's owner and only that owner's programs, includ
 
 Adding a video to a program does not change who can watch it. Each video keeps its own privacy, user group and payment rules.
 
-A scheduled, unpublished or draft video does not become available to viewers just because it is already in a playlist. Its descriptive information may remain visible, while playback stays unavailable. Owners and authorized staff can still use the preview access available to their accounts.
+A scheduled, unpublished or draft video does not become available to viewers just because it is already in a playlist. Playlist pages (the list beside the video, the playlist player, the embedded playlist and the program selector) do not show its title, picture or details to viewers who cannot see it, and a playlist opened without a position starts on the first video they can see. Apps that use the playlist API may still list it, without anything to play. Owners and authorized staff still see it as before.
