@@ -73,6 +73,7 @@ Open **Plugins** → **TopMenu** → **Edit parameters**:
 
 | Problem | What to do |
 | --- | --- |
+| Visitors get "Page not found" on a menu page | The item or its menu has **Status** Inactive. Inactive items, and every item of an Inactive menu, open only for administrators, so you can prepare a page before publishing it. Set both to Active. |
 | My menu does not appear | Check that the menu and its items have **Status** Active, that the menu has at least one item, and clear the cache (left menu → **Clear Cache Directory**). |
 | Menus are not saved | If the TopMenu row shows a red **Install tables** button, click it. |
 | An iframe item shows a blank page | Many sites do not allow being shown inside a frame. Use the **URL** type instead. |
