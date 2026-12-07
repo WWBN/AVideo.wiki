@@ -63,7 +63,7 @@ Restricted titles are left out of the public RSS, MRSS, Roku and Vizio feeds for
 
 The follow-up review also checks original media fields inside playlists, episodes, favorites and watch-later lists, as well as information previews, autoplay and gallery download links. Install the reviewed follow-up changes together with the initial feature; the initial commits alone do not include all these checks.
 
-For protected HLS, the updated VideoHLS plugin checks the requirement before issuing tokens and before serving keys from its cache. A token for another video does not satisfy the rule. The token is added by the website player. Players without the site's login cookie never receive it: mobile/TV apps, Chromecast and AirPlay. Those players cannot open encrypted HLS videos that have a mandatory rule, even for members. Test your apps before enabling a rule on encrypted HLS videos. Also test downloading such a video as MP4: the server converts it itself, without the login cookie, so the download may fail even for members and administrators.
+For protected HLS, VideoHLS checks the requirement before issuing tokens. For key delivery, install the [whitelist correction dated **2026-12-07**](https://gitlab.com/danielnetoDotCom/VideoHLS/-/commit/d77a23467a15e63531a3776b69a799d6219dff42): clients accepted by the existing VideoHLS whitelist can receive keys even for a category with a mandatory rule, without the website login cookie or playback token. This is intentional so Android/TV apps and other approved native players keep working. It also covers the existing IP and referrer whitelist. Other clients still need authorized membership or a valid token for that video; the key cache does not remove that requirement. The exception applies to HLS keys only: website pages, API source listings and payment checks retain their access rules. Verify key delivery and playback on each app; MP4 conversion/download also needs its own test.
 
 ## What a viewer without the membership sees
 
@@ -96,7 +96,7 @@ To check it, sign in as a user without the group, rent one restricted video and 
 When the ad plugin hides ads for paid users (GoogleAds_IMA **Do not show ads for paid users**), any active subscription removes ads from the whole site. For a plan that should remove ads only from its own videos, such as After Dark:
 
 1. Open **Plugins**, find **Subscription** and click **Edit parameters**.
-2. In **Plans that remove ads only from their own videos**, type the plan's ID (for several plans, separate the IDs with commas) and save. To find the ID, open the subscription plans page and copy the link of the plan's button: the number after `plans_id=` is the ID.
+2. With **Subscription 10.1 or newer**, open **Plans that remove ads only from their own videos**, choose the plan by name (for example **After Dark**) and save. The standard dropdown lists the available plans and labels inactive plans. Choose **No plans - subscriptions remove ads site-wide** to keep the default site-wide benefit. Existing multi-plan values remain available as **Current selection**; the Code tab still accepts the legacy comma-separated IDs when several plans are needed. Earlier plugin versions use the text field for plan IDs.
 
 A subscriber who has only that plan sees no ads on the videos of the plan's user groups and normal ads on the other videos. A subscriber who also has an ad-free plan stays ad-free everywhere. Test it on the website and in each app with an account that has only that plan.
 

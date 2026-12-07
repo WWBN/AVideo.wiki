@@ -18,7 +18,7 @@ Confirm the installed plugin version independently of the Streamer version. Conf
 
 ## Behavior and operational checks
 
-Master/variant playlists, media segments and keys form a playback chain. Test the actual player/client and all dependent resources. An accessible master playlist alone does not prove successful playback.
+Master/variant playlists, media segments and keys form a playback chain. Test the actual player/client and all dependent resources. An accessible master playlist alone does not prove successful playback. Maintainer decision 2026-12-07: after validating the key path and video lookup, downloadProtection.php intentionally honors VideoHLS::ignore() before mandatory group checks. Existing UA/IP/referrer and native-player whitelist entries may receive media keys without a browser session/token, including for group-restricted videos. This media-only compatibility exception is deliberate; account/API/payment authentication is unchanged. Non-whitelisted requests retain the membership/token requirement before the legacy key cache or protection-disable lock. See Technical-Playback-Access and the plugin tests/KeyWhitelistTest.php.
 
 ## Dependencies
 

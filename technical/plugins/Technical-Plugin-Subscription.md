@@ -16,6 +16,10 @@ Audience: developers, advanced administrators and AI-assisted diagnosis. [Plugin
 
 Confirm the installed plugin version independently of the Streamer version. Configuration defaults below are not a dump of this installation's saved settings.
 
+## Behavior and operational checks
+
+Subscription 10.1 presents plansThatRemoveAdsOnlyFromTheirVideos with the existing type/options and value dropdown format. Its runtime reader accepts both legacy CSV strings and the new value object. getEmptyDataObject reads the stored selection before the shared loader normalizes types, preserving legacy multi-plan values and removed plan IDs as a Current selection option. Inactive plans are labeled, the no-plan option retains the default site-wide ad benefit, and a missing plan table/failed lookup never discards a saved selection. No Streamer form or plugin base-class change is required. See Technical-Playback-Access and tests/AdFreePlansTest.php; confirm app/provider delivery separately.
+
 ## Dependencies
 
 | Plugin | Required by declaration | Source reason |

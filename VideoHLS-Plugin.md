@@ -65,6 +65,8 @@ How it works:
 
 Always allowed without a token (their players cannot send it, or you allowed them): the AVideo mobile app, Safari and iPhone/iPad, Android (`whitelistAndroid`), Chromecast (`AlwaysAllowChromeCast`), Roku and ExoPlayer-based apps, and anything listed in `IPWhitelist`, `RefferWhitelist` or `UserAgentWhitelist`.
 
+Install the key-handler [whitelist correction dated **2026-12-07**](https://gitlab.com/danielnetoDotCom/VideoHLS/-/commit/d77a23467a15e63531a3776b69a799d6219dff42) when using [mandatory playback rules](Playback-Access-Rules). These same approved clients are intentionally allowed to receive HLS keys for group-restricted categories such as After Dark. Earlier handlers checked the mandatory group before the whitelist and returned 403 even for approved Android/TV clients. Website pages, API source listings and payment checks retain their own access rules.
+
 Limits:
 
 - It is not DRM. It cannot stop screen recording.
