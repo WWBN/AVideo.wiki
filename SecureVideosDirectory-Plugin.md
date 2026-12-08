@@ -64,6 +64,8 @@ The two header whitelists use a JSON list, with brackets and quotes:
 
 The text matches if it appears anywhere in the header. These headers can be faked, so use them only when a specific app needs them, and never put passwords in them.
 
+The whitelists only decide where this plugin allows playing and embedding. They never skip a video's password or its private/paid rules: since the 2026-12-08 correction, a whitelisted site, app or your own pages still show the password form and the private/purchase page like any other visitor. Older versions skipped those checks for whitelisted requests, so update your site.
+
 ## Common problems
 
 | Problem | What to check |
