@@ -10,13 +10,16 @@ VideoHLS is a paid add-on available from the [AVideo plugin marketplace](https:/
 - **The video must be encoded as HLS**: choose **HLS** in the Encoder. The Encoder creates the playlists, the pieces, the resolutions and the encryption key. Videos uploaded as MP4 are not converted to HLS by this plugin.
 - **PHP zip extension and the Apache headers module** on the site server. HLS videos arrive from the Encoder as a ZIP file.
 
-**Advanced (server access needed).** Open a terminal on the server (SSH) and run:
+The plugin description shows a warning only when PHP ZIP is missing or Apache reports that `headers` is disabled. With PHP-FPM or another server, PHP cannot inspect Apache's modules; ask the server administrator to verify header handling separately. An older VideoHLS build may always display the combined installation notice, even when both requirements are already met; update the plugin instead of repeatedly installing packages.
+
+**Advanced (server access needed).** Only install or enable what is missing. On an Apache server, open a terminal (SSH) and run:
 
 ```bash
 sudo a2enmod headers
 sudo apt install php-zip
-sudo systemctl restart apache2
 ```
+
+If the change requires an Apache reload or restart, arrange an approved maintenance window and check active broadcasts/jobs first. When both modules are already loaded, no installation or service restart is needed.
 
 ## HLS compared with separate MP4 files
 
