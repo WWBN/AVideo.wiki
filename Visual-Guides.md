@@ -14,6 +14,7 @@ Your site's theme, enabled plugins and account permissions can change which opti
 | Choose who can find a video | [Video privacy](<Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup#preview-a-status-change>) | A screenshot and short animation of **Video Status** |
 | Find processing or unpublished videos | [Status filter](Video-Statuses#filter-without-changing-a-video) | **All Statuses** filters the list; it does not publish a video |
 | Publish at a future date | [Schedule a release](User-manual#schedule-a-release) | A short animation of **Advanced → Release Date** |
+| Send push notifications to your mobile app | [Mobile app push guide](Mobile-App-Push-Notifications-Guide) | Narrated videos: OneSignal app, iPhone and Android keys, App ID and API key, AVideo Notifications settings |
 | Create a collection | [Create a program from a video](<Program-(Playlist)-to-series#create-a-program-from-a-video>) | A meaningful program name and **Make it public** |
 
 ## Uploads and Encoders

@@ -1,0 +1,132 @@
+{
+  "captured_on": "2026-12-09",
+  "browser": "Google Chrome (Playwright)",
+  "language": "English",
+  "source_environment": "local vlu.me and a demo OneSignal app (vlu.me Push Demo)",
+  "method": "Real Chrome screenshots captured frame by frame; pointer, highlight boxes and blurring of the account e-mail, other apps, the App ID and the API key were added in the page during capture; narration is macOS text-to-speech (Samantha), captions burned in.",
+  "not_saved": "The Apple iOS and Google Android forms show example values and were not saved; no .p8 or Firebase file was uploaded.",
+  "assets": [
+    {
+      "file": "avideo-notifications-plugin.png",
+      "bytes": 344070,
+      "sha256": "9190e3d83ed246e71fa7f3029ffc91f1b8fbd0512aa325a3187ddea548c4dc65",
+      "width": 1280,
+      "height": 800,
+      "frames": 1
+    },
+    {
+      "file": "avideo-onesignal-parameters.png",
+      "bytes": 233375,
+      "sha256": "00e88bb648de79372593858f5b3a0d54d882f4aff7aac04c73a06bc72c23263e",
+      "width": 1280,
+      "height": 800,
+      "frames": 1
+    },
+    {
+      "file": "onesignal-apple-ios-form.png",
+      "bytes": 304707,
+      "sha256": "f3bcd8dbc685210c454b70781aa9cf116dfc9949b2727cc45b4a57d0b60230d5",
+      "width": 1280,
+      "height": 800,
+      "frames": 1
+    },
+    {
+      "file": "onesignal-push-platforms.png",
+      "bytes": 290833,
+      "sha256": "9d36c4cd2225c70413966b7a2782402c773dd4a36a09634196fb1a5ad2ebf2cd",
+      "width": 1280,
+      "height": 800,
+      "frames": 1
+    },
+    {
+      "file": "push-01-create-onesignal-app.mp4",
+      "bytes": 691231,
+      "sha256": "8cd228a0be96cd50293f99f4eb010f2c23c81c8103afb414e7b7a066059cae85",
+      "width": 1280,
+      "height": 896,
+      "codec": "h264",
+      "audio": "aac narration (English)",
+      "duration_seconds": 28.38
+    },
+    {
+      "file": "push-01-create-onesignal-app.webp",
+      "bytes": 140190,
+      "sha256": "ed1cc84f3a06d796cc27cd5dd579d8d2a0bec8aebbcf3344dd196826e40f97a3",
+      "width": 960,
+      "height": 672,
+      "animated": true
+    },
+    {
+      "file": "push-02-connect-ios.mp4",
+      "bytes": 1334640,
+      "sha256": "d2adb1e07b98340ce1aef46bb22fb8f89b4599b5d424c3fd219480af74ea8269",
+      "width": 1280,
+      "height": 896,
+      "codec": "h264",
+      "audio": "aac narration (English)",
+      "duration_seconds": 49.68
+    },
+    {
+      "file": "push-02-connect-ios.webp",
+      "bytes": 353822,
+      "sha256": "5c2e7dec6e8aa1c0b7c9409ed8e39552557c1f88b2e0be8293e5655a56874119",
+      "width": 960,
+      "height": 672,
+      "animated": true
+    },
+    {
+      "file": "push-03-connect-android.mp4",
+      "bytes": 587147,
+      "sha256": "0548e4987a0bf731cf0741948cffd96328c03badb02232cd5b59adbf556a3cb2",
+      "width": 1280,
+      "height": 896,
+      "codec": "h264",
+      "audio": "aac narration (English)",
+      "duration_seconds": 21.6
+    },
+    {
+      "file": "push-03-connect-android.webp",
+      "bytes": 145620,
+      "sha256": "31326225d9313753953dcbd173aae94edb788bef06e3013fcafdc6f23405e118",
+      "width": 960,
+      "height": 672,
+      "animated": true
+    },
+    {
+      "file": "push-04-get-app-id-and-api-key.mp4",
+      "bytes": 1097151,
+      "sha256": "0147966960ce0ed525fdcc1265b9fb8f0ca29b09a62ee3c88fdd0ce34612cf5d",
+      "width": 1280,
+      "height": 896,
+      "codec": "h264",
+      "audio": "aac narration (English)",
+      "duration_seconds": 33.02
+    },
+    {
+      "file": "push-04-get-app-id-and-api-key.webp",
+      "bytes": 353310,
+      "sha256": "525ef400b29407113ed8897a6ee67f0816af23c480fa0587da4896c9e43d7442",
+      "width": 960,
+      "height": 672,
+      "animated": true
+    },
+    {
+      "file": "push-05-configure-avideo.mp4",
+      "bytes": 1815500,
+      "sha256": "8f830665526c9c3d34cff8845ef860ca1cb5885286885f4791e6dbce50339dd3",
+      "width": 1280,
+      "height": 896,
+      "codec": "h264",
+      "audio": "aac narration (English)",
+      "duration_seconds": 59.92
+    },
+    {
+      "file": "push-05-configure-avideo.webp",
+      "bytes": 608568,
+      "sha256": "3aad5d1f9ac5c638eb7ddd53951f15bbe5aba1834e3d946734c1e60d1c37ff45",
+      "width": 960,
+      "height": 672,
+      "animated": true
+    }
+  ]
+}

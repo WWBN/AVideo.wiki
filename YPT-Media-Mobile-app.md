@@ -28,6 +28,10 @@ If the code is generated while signed out, the app can connect to the site witho
 
 Current white-label availability is listed in the [Mobile Apps Marketplace](https://streamphp.com/marketplace/).
 
+## Push notifications
+
+A white-label app can show a push for every new video and live stream. Set it up with OneSignal and the Notifications plugin: see the [mobile app push notifications guide](Mobile-App-Push-Notifications-Guide).
+
 ## Common questions
 
 **Why is Connect Mobile App missing?** Confirm the `MobileYPT` plugin is enabled, then look in the left menu under **Mobile**. The `API` plugin must also be enabled for the app to work.

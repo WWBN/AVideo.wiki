@@ -71,6 +71,8 @@ How AVideo calls it:
 
 [OneSignal](https://onesignal.com/) sends push notifications to browsers and to the mobile app.
 
+For a published mobile app, follow the narrated, step-by-step [mobile app push notifications guide](Mobile-App-Push-Notifications-Guide).
+
 1. Your site must use **HTTPS** (browsers allow push only on HTTPS).
 2. Create an app in OneSignal and set up **Web push** for your site address. AVideo already includes the OneSignal service worker file `OneSignalSDKWorker.js` in its main folder.
 3. Copy the **App ID** and the **REST API key** from your OneSignal app settings.

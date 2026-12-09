@@ -61,6 +61,7 @@
 - [AI](AI-Plugin) · [AI Video Chat](AI-Video-Chat)
 - [Own Jitsi server for Meet](Custom-Jitsi)
 - [Make money](How-To-Make-Money-on-AVideo-Platform)
+- [Mobile app push notifications](Mobile-App-Push-Notifications-Guide)
 
 **Problems**
 - [Find errors](How-to-find-errors-on-AVideo-Platform)
