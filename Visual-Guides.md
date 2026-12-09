@@ -15,6 +15,7 @@ Your site's theme, enabled plugins and account permissions can change which opti
 | Find processing or unpublished videos | [Status filter](Video-Statuses#filter-without-changing-a-video) | **All Statuses** filters the list; it does not publish a video |
 | Publish at a future date | [Schedule a release](User-manual#schedule-a-release) | A short animation of **Advanced → Release Date** |
 | Send push notifications to your mobile app | [Mobile app push guide](Mobile-App-Push-Notifications-Guide) | Narrated videos: OneSignal app, iPhone and Android keys, App ID and API key, AVideo Notifications settings |
+| Create the Apple (.p8) and Firebase (.json) push keys | [Push keys guide](Mobile-App-Push-Credentials-Guide) | Screenshots: Apple Team ID, Key ID and APNs key; Firebase project, Cloud Messaging and service account key |
 | Create a collection | [Create a program from a video](<Program-(Playlist)-to-series#create-a-program-from-a-video>) | A meaningful program name and **Make it public** |
 
 ## Uploads and Encoders
