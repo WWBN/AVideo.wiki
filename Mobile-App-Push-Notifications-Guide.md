@@ -30,7 +30,7 @@ Treat the key files and the API key like passwords: do not post them in public p
 
 ![Creating an app in OneSignal: New App/Website, app name, organization, Push channel and Create App](images/push-guide/push-01-create-onesignal-app.webp)
 
-[Watch with narration: create the OneSignal app (MP4, 28 s)](images/push-guide/push-01-create-onesignal-app.mp4)
+https://github.com/user-attachments/assets/e155f604-7873-4ad0-878b-671350f8f7a9
 
 ## Step 2. Connect your iPhone app (Apple iOS)
 
@@ -47,7 +47,7 @@ OneSignal then shows steps to install its software kit (SDK). **Your app already
 
 ![Apple iOS (APNs) configuration: .p8 key, Key ID, Team ID and App Bundle ID](images/push-guide/push-02-connect-ios.webp)
 
-[Watch with narration: connect the iPhone app (MP4, 50 s)](images/push-guide/push-02-connect-ios.mp4)
+https://github.com/user-attachments/assets/915e1bbe-ba30-4ef5-a22e-fd1ad7cac323
 
 <details>
 <summary>Screenshots of the platform list and the Apple iOS form</summary>
@@ -66,7 +66,7 @@ OneSignal then shows steps to install its software kit (SDK). **Your app already
 
 ![Google Android (FCM) configuration: upload the Service Account JSON file](images/push-guide/push-03-connect-android.webp)
 
-[Watch with narration: connect the Android app (MP4, 22 s)](images/push-guide/push-03-connect-android.mp4)
+https://github.com/user-attachments/assets/3fc67c9a-2e38-45cf-b5e3-af7bf08e1cde
 
 ## Step 4. Copy the App ID and create an API key
 
@@ -81,7 +81,7 @@ Your AVideo site needs two values from OneSignal.
 
 ![API keys and IDs: copy the App ID, Add key, name it AVideo, Create, Copy to clipboard](images/push-guide/push-04-get-app-id-and-api-key.webp)
 
-[Watch with narration: copy the App ID and create the API key (MP4, 33 s)](images/push-guide/push-04-get-app-id-and-api-key.mp4)
+https://github.com/user-attachments/assets/63fb13a8-0c54-48ab-bbdc-a72361ef2968
 
 If you lose the key, you do not need to start over: on the key's row, open the **⋮** menu, choose **Rotate** and copy the new key. Then paste it again in step 5. The old key stops working.
 
@@ -103,7 +103,7 @@ Leave **oneSignalFIREBASE_SENDER_ID** empty and **oneSignalDebugMode** off.
 
 ![AVideo: Miscellaneous, Plugins, turn on Notifications, Edit parameters, fill in the OneSignal options and Save changes](images/push-guide/push-05-configure-avideo.webp)
 
-[Watch with narration: configure AVideo (MP4, 60 s)](images/push-guide/push-05-configure-avideo.mp4)
+https://github.com/user-attachments/assets/0bb78abf-6291-4c05-a938-d354a7815de5
 
 <details>
 <summary>Screenshots of the plugin and its OneSignal options</summary>
