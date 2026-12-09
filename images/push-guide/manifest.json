@@ -127,6 +127,87 @@
       "width": 960,
       "height": 672,
       "animated": true
+    },
+    {
+      "file": "apple-01-team-id.png",
+      "bytes": 76100,
+      "sha256": "38d4d13a395fa583cd372e718715a191a5ad2457b400e858578945ae03168f69",
+      "width": 1280,
+      "height": 800,
+      "frames": 1
+    },
+    {
+      "file": "apple-02-keys-list.png",
+      "bytes": 56187,
+      "sha256": "0432cb2fca0f3758907290bd10ac8cc9d28a7153f8545861f64752d0cbeb1605",
+      "width": 1280,
+      "height": 800,
+      "frames": 1
+    },
+    {
+      "file": "apple-03-new-key.png",
+      "bytes": 115772,
+      "sha256": "80274123c6cf6158edbfdc6d7181d68e9b79f67ae9c48cda91b65d29971f6854",
+      "width": 1280,
+      "height": 800,
+      "frames": 1
+    },
+    {
+      "file": "apple-04-configure-key.png",
+      "bytes": 76601,
+      "sha256": "f33f7dc6817e9ff312931bf12c6c6f381d2efc29d17af3305e59a298a526fe8f",
+      "width": 1280,
+      "height": 800,
+      "frames": 1
+    },
+    {
+      "file": "apple-05-register.png",
+      "bytes": 54902,
+      "sha256": "0c50582f6f0c2649b181e4d59889c5783d70b41135472898fffc481bd085d6d6",
+      "width": 1280,
+      "height": 800,
+      "frames": 1
+    },
+    {
+      "file": "firebase-01-create-project.png",
+      "bytes": 94229,
+      "sha256": "75add1f1f12ac3e276f5e09768f4084b0bf44bbde12b2ba4ad401f61252cc166",
+      "width": 1280,
+      "height": 800,
+      "frames": 1
+    },
+    {
+      "file": "firebase-02-project-settings.png",
+      "bytes": 129700,
+      "sha256": "34c72269fe289170653e68c7c0c8e56b160f64cda4e6b8e6f0fd2a4d3e268d5e",
+      "width": 1280,
+      "height": 800,
+      "frames": 1
+    },
+    {
+      "file": "firebase-03-cloud-messaging.png",
+      "bytes": 117869,
+      "sha256": "63c8c277dd55cc01dd767ab355a9e49c3cf1da0d8693edc236a4800ffcd89d80",
+      "width": 1280,
+      "height": 800,
+      "frames": 1
+    },
+    {
+      "file": "firebase-04-service-accounts.png",
+      "bytes": 125644,
+      "sha256": "8422012539e8c89246830a6b3c6c66185dcf0198c56d7ac922c42d1e2192a295",
+      "width": 1280,
+      "height": 800,
+      "frames": 1
+    },
+    {
+      "file": "firebase-05-generate-key.png",
+      "bytes": 120417,
+      "sha256": "2e680005861accd3c9a968543e0072f449b9167e36ccf6fc768bd29af51cd6ef",
+      "width": 1280,
+      "height": 800,
+      "frames": 1
     }
-  ]
+  ],
+  "credentials_screenshots": "apple-*.png and firebase-*.png: Apple Developer site and Firebase console in English, captured 2026-12-09; names, IDs, e-mails and account details blurred; no Apple key was registered and the Firebase key dialog was cancelled."
 }

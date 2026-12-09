@@ -62,6 +62,7 @@
 - [Own Jitsi server for Meet](Custom-Jitsi)
 - [Make money](How-To-Make-Money-on-AVideo-Platform)
 - [Mobile app push notifications](Mobile-App-Push-Notifications-Guide)
+- [Apple and Firebase push keys](Mobile-App-Push-Credentials-Guide)
 
 **Problems**
 - [Find errors](How-to-find-errors-on-AVideo-Platform)

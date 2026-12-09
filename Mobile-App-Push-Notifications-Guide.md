@@ -2,7 +2,9 @@
 
 Your AVideo mobile app is already published in the App Store and Google Play. This guide turns on **push notifications**: the alerts that appear on your viewers' phones when you publish a new video or start a live stream.
 
-You do not need to change or rebuild the app. You set up a free **OneSignal** account, paste two values into your AVideo site and you are done. Each step has a short narrated video (MP4, with captions) and an animation you can watch right on this page.
+You do not need to change or rebuild the app. You set up a free **OneSignal** account, paste two values into your AVideo site and you are done.
+
+> **Important: you need the Notifications plugin, which is a paid plugin.** Buy it from the [AVideo plugin marketplace](https://streamphp.com/marketplace/) before you start. Without it, your site cannot send any push. Each step has a short narrated video (MP4, with captions) and an animation you can watch right on this page.
 
 > **About the screens.** The examples use a demonstration site (`vlu.me`) and a demonstration OneSignal app called **vlu.me Push Demo**. E-mail addresses, other apps, the App ID and the API key are **blurred on purpose**. On your screen you will see your own values.
 
@@ -13,8 +15,8 @@ You do not need to change or rebuild the app. You set up a free **OneSignal** ac
 | An administrator account on your AVideo site | Your site |
 | The **Notifications** plugin | A paid add-on from the [AVideo plugin marketplace](https://streamphp.com/marketplace/). Check **Plugins** in your admin area: if it is listed, you already have it. |
 | A free **OneSignal** account | Sign up at [onesignal.com](https://onesignal.com/) |
-| For iPhone: a **.p8 key file**, its **Key ID** (10 characters), your Apple **Team ID** and the app's **iOS Bundle ID** | Ask your **app developer** |
-| For Android: a **Firebase Service Account JSON** file | Ask your **app developer** |
+| For iPhone: a **.p8 key file**, its **Key ID** (10 characters), your Apple **Team ID** and the app's **iOS Bundle ID** | The Apple Developer account that published the app: [create them](Mobile-App-Push-Credentials-Guide#part-a-apple-key-p8-for-iphone), or ask your **app developer** |
+| For Android: a **Firebase Service Account JSON** file | Any Google account: [create it](Mobile-App-Push-Credentials-Guide#part-b-firebase-key-json-for-android), or ask your **app developer** |
 
 Treat the key files and the API key like passwords: do not post them in public places, support forums or screenshots.
 
@@ -132,7 +134,7 @@ You can also send a test right away. In **Plugins**, on the **Notifications** ro
 | An `id` with a long code | The test message was sent to all subscribed phones. |
 | `All included players are not subscribed` | Your App ID and API key are correct, but no phone has subscribed yet. Do points 1 and 2 above, then test again. |
 | `Access denied` or `403` | The API key is wrong or was rotated. Create or rotate a key (step 4) and paste it again. |
-| `no PSR-17 factories have been provided` | Your AVideo server is missing a software component needed to send pushes. Contact the person who maintains your server; the OneSignal settings themselves are fine. |
+| `no PSR-17 factories have been provided` | Your AVideo server is missing a software component needed to send pushes. Ask the person who maintains your server to update AVideo to the latest version; the OneSignal settings themselves are fine. |
 
 **Good to know**
 
@@ -156,4 +158,4 @@ Recorded in Chrome on **December 9, 2026**, with the current OneSignal dashboard
 
 The pointer, red highlight boxes and blurring were added in the page during the recording. Narration is synthetic English speech with burned-in captions. The animations are optimized WebP files; the MP4 files have sound and pause/seek controls. See [the asset list](images/push-guide/manifest.json).
 
-Related guides: [Notifications plugin](Notifications-Plugin), [E-mail and push notifications](Email-&-Push-Notification-Guide), [YPT Media mobile app](YPT-Media-Mobile-app), [MobileYPT plugin](MobileYPT-Plugin).
+Related guides: [Apple and Firebase push keys](Mobile-App-Push-Credentials-Guide), [Notifications plugin](Notifications-Plugin), [E-mail and push notifications](Email-&-Push-Notification-Guide), [YPT Media mobile app](YPT-Media-Mobile-app), [MobileYPT plugin](MobileYPT-Plugin).
