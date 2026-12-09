@@ -13,23 +13,26 @@ You can change the theme later in **Admin Panel → Design → Themes** ([Dark a
 
 ## Change the rows and the look
 
-Open the left menu → **Plugins**, find **YouPHPFlix2**, click **Edit parameters**, change the options and click **Save changes**.
+Open the left menu → **Plugins**, find **YouPHPFlix2**, click **Edit parameters**, change the options and click **Save changes**. Each option shows its name, a short explanation and, in grey, its key (the name used in the **Code** tab).
 
-| Option | What it does |
+| Option (key) | What it does |
 | --- | --- |
-| `Suggested`, `Trending`, `DateAdded`, `MostPopular`, `MostWatched`, `SortByName`, `Categories`, `Channels`, `PlayList` | Turn each row on or off. `SortByName` (alphabetical) is off by default. |
-| `...CustomTitle` (for example `TrendingCustomTitle`) | Your own title for that row. |
-| `...AutoPlay` (for example `TrendingAutoPlay`) | The row scrolls by itself every few seconds. |
-| `Favorites`, `WatchLater` | Rows with the logged-in user's Favorites and Watch Later lists. |
-| `maxVideos` | How many videos each row loads (default 20). |
-| `CategoriesShowOnlySuggested` | Show only categories marked as suggested. |
-| `BigVideo` | The large featured title at the top. `RemoveBigVideoDescription` hides its description. |
-| `landscapePosters` | Use wide (landscape) images. Untick it to use portrait posters when the video has one. |
-| `titleLabel`, `titleLabelOverPoster` | Show the video title under or over the poster. |
-| `playVideoOnFullscreen` | Opens videos in a full-screen player. On by default. |
-| `hidePlayButtonIfCannotWatch` | Hides the play button on titles the visitor is not allowed to watch. |
-| `hidePrivateVideos` | Hide videos restricted to user groups from the rows. Off by default (they are listed, but only allowed users can play them). |
-| `useGalleryModeOnCategory` | Category pages use the Gallery layout. On by default. |
+| **Suggested row**, **Trending row**, **Newest videos row**, **Most popular row**, **Most watched row**, **Alphabetical row**, **Category rows**, **Channel rows**, **Series and playlists rows** (`Suggested`, `Trending`, `DateAdded`, `MostPopular`, `MostWatched`, `SortByName`, `Categories`, `Channels`, `PlayList`) | Turn each row on or off. The alphabetical row is off by default. |
+| **... row title** (for example `TrendingCustomTitle`) | Your own title for that row. |
+| **Slide the ... row automatically** (for example `TrendingAutoPlay`) | The row moves to the next page every 10 seconds. |
+| **Favorites row**, **Watch Later row** (`Favorites`, `WatchLater`) | Rows with the logged-in user's Favorites and Watch Later lists. |
+| **Videos per row** (`maxVideos`) | How many videos each row loads (default 20). |
+| **Only suggested categories** (`CategoriesShowOnlySuggested`) | Show only categories marked as suggested. |
+| **Featured video at the top** (`BigVideo`) | The large featured title at the top. **Hide the featured video description** (`RemoveBigVideoDescription`) hides its description. |
+| **Landscape posters** (`landscapePosters`) | Use wide (landscape) images. Turn it off to use portrait posters when the video has one. |
+| **Video title on posters**, **Title over the poster** (`titleLabel`, `titleLabelOverPoster`) | Show the video title under or over the poster. |
+| **Play videos over the first page** (`playVideoOnFullscreenOnIframe`) | Clicking a video plays it in a full-window layer over the home page. On by default. |
+| **Open videos in the player-only page** (`playVideoOnFullscreen`) | Clicking a video opens a page with only the player. Used when the option above is off. |
+| **Hide the play button when the video cannot be watched** (`hidePlayButtonIfCannotWatch`) | Hides the play button on titles the visitor is not allowed to watch. |
+| **Hide private videos** (`hidePrivateVideos`) | Hide videos restricted to user groups from the rows. Off by default (they are listed, but only allowed users can play them). |
+| **Gallery layout on category pages** (`useGalleryModeOnCategory`) | Category pages use the Gallery layout. On by default. |
+
+**Featured video bottom margin** and **Background color (RGB)** are no longer used; they appear only with **Show Deprecated Options**.
 
 ## Series
 

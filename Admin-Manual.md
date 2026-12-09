@@ -238,7 +238,7 @@ See [Install a Plugin](How-To-Install-a-new-Plugin) and [Reset a Plugin](How-to-
 | Install files | **Upload a Plugin** (ZIP) or copy the folder to `plugin/` on the server | A paid plugin is a ZIP from the [AVideo plugin marketplace](https://streamphp.com/marketplace/) |
 | Install tables | Red **Install tables** button under the plugin name | Shown only when the plugin needs database tables that do not exist yet |
 | Enable/disable | Switch in the **Status** column | Disabling keeps its settings and data |
-| Configure | **Edit parameters** > **Save changes** | Some options appear only after you check **Show Advanced Options**. Type in the **Search** box to find an option by name or description; changed options are marked **Changed** until you save |
+| Configure | **Edit parameters** > **Save changes** | The top of the window shows whether the plugin is on, its version and its description with a **Help** link when the plugin has one. Each option shows its name, its key in grey (the name used in the **Code** tab) and, when the plugin provides one, an explanation. Some options appear only after you check **Show Advanced Options**. Type in the **Search** box to find an option by name, key or description; changed options are marked **Changed** until you save |
 | Update | **Update** button under the plugin name, or **Update All Plugins** at the top (shown only when a plugin needs it) | Runs the plugin's database update after newer files were installed; it does not download files |
 | Requirements | **Requires** / **Optional** under the plugin name | A red **Requires** means another plugin must be enabled first |
 | Reset | **Edit parameters** > **Code** tab | Erases saved settings; back up first |
@@ -291,7 +291,7 @@ Video owners are e-mailed automatically when their video fails or gets stuck, an
 
 ## Live-stream administration
 
-Open **Contents** > **Live Stuff** to change the settings of the Live, Chat, Live Users, and Live Links plugins. Enabling the [Live plugin](Live-Plugin) does not install or configure the live server (NGINX with RTMP); that is a separate server task, see [Set up my own Stream Server](Set-up-my-own-Stream-Server). Protect stream keys, watch the free space of the HLS folder on the live server, and test with a normal viewer over HTTPS.
+Open **Contents** > **Live Stuff** to change the settings of the Live, Chat, Live Users, and Live Links plugins. Less common options are hidden: press **More options** at the end of a panel to show them (other settings panels with hidden options have the same button). Enabling the [Live plugin](Live-Plugin) does not install or configure the live server (NGINX with RTMP); that is a separate server task, see [Set up my own Stream Server](Set-up-my-own-Stream-Server). Protect stream keys, watch the free space of the HLS folder on the live server, and test with a normal viewer over HTTPS.
 
 To send a live stream to other platforms at the same time, see [Restream](Restream). To keep the broadcast as a video afterward, see [Record Live Stream](Record-Live-Stream).
 
