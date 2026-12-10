@@ -32,6 +32,10 @@ Literal runtime plugin references: `Scheduler`. These calls do not mean every re
 | `getPluginMenu()` | [AutoPostOnSocialMedia.php:100](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/AutoPostOnSocialMedia/AutoPostOnSocialMedia.php#L100) |
 | `getVideosManagerListButton()` | [AutoPostOnSocialMedia.php:151](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/AutoPostOnSocialMedia/AutoPostOnSocialMedia.php#L151) |
 
+## Behavior and operational checks
+
+post.json.php (one video) and autopost.json.php (a random recent video, then includes post.json.php in the same request) accept only the command line, an administrator session, or the Scheduler callback token. Scheduler::run() adds token=getToken(60, 'SchedulerCallback') to the callback URL that saveSchedule.json.php registers, and both endpoints validate it with isTokenValid($token, 'SchedulerCallback'), like plugin/Scheduler/sendEmail.json.php. Since 2026-12-10 (GHSA-rmw8-79xr-8xpc) the generic page token (globalToken) is refused; before that the endpoints accepted it and refused the salted Scheduler token, so scheduled autoposts did not run. The admin buttons in the video manager (Post On Twitter, Autopost now) use the admin session. Covered by tests/Security/AutoPostOnSocialMediaTokenTest.php. Real posting to the provider requires manual testing with a connected account.
+
 ## Configuration assignments
 
 These are direct assignments inside getEmptyDataObject(), not evaluated effective defaults. Stored plugins.object_data, globals, structured values and conditional branches may alter runtime behavior. Private/default credential values are omitted.
