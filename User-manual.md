@@ -94,7 +94,7 @@ Complete the relevant tabs, then select **Save**. The fields below explain what 
 | --- | --- | --- |
 | Title | Meta Data | A short, clear name for the video |
 | Category | Meta Data | The closest subject offered by the site (hidden if the site fixed your category) |
-| Description | Meta Data | A plain explanation, useful links, chapters, or timestamps |
+| Description | Meta Data | A plain explanation, useful links, chapters, or timestamps; on the watch page a time written as 1:05 or 1:02:30 becomes a link that jumps the player to that moment |
 | Clean Title | SEO | The text used inside the video's URL |
 | Poster / Portrait Poster | Images | The thumbnail shown in listings; portrait poster is used by mobile/vertical layouts |
 | Video Status | Privacy | See [Understand video access](#understand-video-access) below |

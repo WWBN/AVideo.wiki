@@ -122,6 +122,14 @@ When submitting your feed to Apple Podcasts, Spotify, or another directory, use 
 `/rss` URL, or a channel-scoped `.../channel/{channelName}/rss` URL if only one person's videos
 should be published as the podcast.
 
+## MRSS and HLS videos
+
+MRSS needs one file per video. For an HLS video without an MP4 copy, building the MRSS feed
+converts the video to MP4 (`index.mp4`) on the main site's server, even when `autoConvertToMp4`
+(VideoHLS) is off. The copy is kept and reused, but the first feed request after new HLS videos
+can use a lot of CPU. To have the Encoder create the MP4 while it encodes new HLS videos, turn on
+`autoConvertToMp4` (see [Automatically convert videos to MP4 and MP3](Automatically-Convert-Videos-to-MP4-and-MP3)).
+
 ## Caching
 
 Feeds are cached for 12 hours (43200 seconds) per unique combination of query parameters, so a

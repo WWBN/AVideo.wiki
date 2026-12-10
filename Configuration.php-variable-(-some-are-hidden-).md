@@ -21,7 +21,7 @@ Add new lines **above** the last line (`require_once $global['systemRootPath'] .
 | `$global['webSiteRootURL']` | Public address of the site, with the final `/`, for example `'https://video.example.com/'`. See [Change the URL of your installation](Change-the-URL-of-your-installation). |
 | `$global['systemRootPath']` | Folder of the installation on the server, with the final `/`, for example `'/var/www/html/AVideo/'` |
 | `$global['salt']`, `$global['saltV2']` | Secret values used for passwords and security tokens. Never change or share them: users could no longer sign in. `saltV2` is added automatically if missing. |
-| `$global['disableAdvancedConfigurations']` | `1` locks advanced administration: hides the **Advanced Configuration** tab, blocks plugin uploads and plugin parameter editing, and blocks ZIP uploads. Default `0`. |
+| `$global['disableAdvancedConfigurations']` | `1` locks advanced administration: hides the **Advanced Configuration** tab and blocks plugin/ZIP uploads and sensitive administration tools. Plugin settings that control server addresses, file paths or command options keep their saved values, even if a plugin row is renamed. Other settings and plugin On/Off switches remain available. Default `0`. |
 | `$global['videoStorageLimitMinutes']` | Maximum total duration (in minutes) of all videos on the site. New uploads are refused when the limit is reached. `0` = no limit (default). |
 | `$global['disableTimeFix']` | `1` stops AVideo from switching PHP to the visitor's time zone (or the time zone chosen in **CustomizeAdvanced**). Default `0`. |
 | `$global['logfile']` | AVideo log file. Default `videos/avideo.log` in your installation folder. |

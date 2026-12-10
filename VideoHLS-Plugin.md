@@ -112,7 +112,7 @@ The [AI plugin](AI-Plugin) can also create a translated (dubbed) audio track.
 | `Invalid H*P_R*R` | The request did not come from a page of your site (missing or foreign referrer, for example a privacy extension or the file opened directly). |
 | `Playback requires membership in an authorized user group` | The viewer is not in a group allowed to watch this video. |
 
-**Why can people still download the MP4 of an HLS video?** Download protection covers only the encrypted HLS pieces. An MP4 or MP3 copy is a normal file. Copies exist when `autoConvertToMp4` is on, when someone used **Download MP4** (the converted file stays), or when the video also has MP4 files from the Encoder. To stop this, turn off `autoConvertToMp4`, restrict downloads ([Enable Video Download](Enable-Video-Download)) and encode new videos as HLS only.
+**Why can people still download the MP4 of an HLS video?** Download protection covers only the encrypted HLS pieces. An MP4 or MP3 copy is a normal file. Copies exist when `autoConvertToMp4` is on, when someone used **Download MP4** (the converted file stays), when the [MRSS feed](Feeds-(RSS,-MRSS,-Podcast,-Roku,-Vizio)#mrss-and-hls-videos) was requested, or when the video also has MP4 files from the Encoder. To stop this, turn off `autoConvertToMp4`, restrict downloads ([Enable Video Download](Enable-Video-Download)) and encode new videos as HLS only.
 
 **Why is HLS not offered in the Encoder?** Check that VideoHLS is enabled on your site, and that HLS is not hidden by the **CustomizeAdvanced** options `doNotShowEncoderHLS` and `doNotShowEncoderAutomaticHLS`. When HLS is greyed out in the Encoder, point at the warning icon next to it to see the reason.
 
