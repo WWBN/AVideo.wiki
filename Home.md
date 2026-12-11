@@ -32,6 +32,7 @@ This documentation is organized by what you want to accomplish. You do not need 
 - [Install or update a plugin](How-To-Install-a-new-Plugin)
 - [Choose free access, private groups, rentals or subscriptions — visual guide](Video-Access-and-Payment-Guide)
 - [Control video privacy](Videos-Privacy-Options-Active,-Inactive-,-Unlisted-&-UserGroup)
+- [Edit video details, thumbnails and privacy](Editing-Videos)
 - [Embed a video on another site](Video-Embed-URL-for-AVideo)
 - [Get an RSS/Podcast, MRSS, Roku or Vizio feed of your videos](<Feeds-(RSS,-MRSS,-Podcast,-Roku,-Vizio)>)
 - [Back up the site](How-to-make-a-backup)

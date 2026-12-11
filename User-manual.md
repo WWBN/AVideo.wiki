@@ -70,21 +70,21 @@ The browser upload and the encoding are separate stages: closing the window duri
 **Direct upload**, **Embed a video link**, and **Edit** in **My videos** open the video form. It has these tabs:
 
 1. **Direct upload** — only when adding a new direct upload: browse or drag the file here.
-2. **Images** — optional **Poster**, **Portrait Poster**, and mouse-over previews (**WebP**/**GIF**).
-3. **Meta Data** — **Title**, **Category**, and **Description**.
-4. **SEO** — **Clean Title**, used to build the video's URL.
-5. **Privacy** — **Video Status**, an optional **Password Protected** field, the user groups that can see the video, and (if your account allows it) **Allow Download This media**/**Allow Share This media** switches.
-6. **Advanced** — extra fields such as **Release Date** and fields added by enabled plugins.
+2. **Details** — **Title**, **Category**, and **Description**.
+3. **Thumbnails** — **Choose frame**, plus optional **Poster**, **Portrait Poster**, and mouse-over previews (**WebP**/**GIF**).
+4. **Privacy** — grouped into **Visibility** (**Video Status**, **Public Media** and the user groups that can see the video), **Protection** (an optional **Password Protected** field and, when allowed, **Only Paid Users Can see**) and **Sharing and downloads** (**Allow Download This media**/**Allow Share This media**, if your account allows it).
+5. **SEO** — a search result preview and the **Clean Title**, used to build the video's URL.
+6. **Advanced** — **Publishing** (such as **Release Date**), **Audience**, **Owner and statistics**, **Playback** and fields added by enabled plugins.
 
-Fill in the tabs and select **Save**.
+Fill in the tabs and select **Save changes**. The left column previews the title, status and link as you edit; see [Edit a video](Editing-Videos) for the full layout.
 
 ### Fill in the video information
 
-Use **Meta Data** for the title, category and description. This example describes the lesson clearly without putting technical file names in the title:
+Use **Details** for the title, category and description. This example describes the lesson clearly without putting technical file names in the title:
 
 ![Meta Data tab with the AVideo Academy Publishing Your First Video lesson and a concise English description](images/visual-guides/video-metadata.png)
 
-Use **Images** separately to upload a poster. **Portrait Poster** and the mouse-over previews have their own tabs; choosing an ordinary poster does not fill every image type.
+Use **Thumbnails** separately to upload a poster. **Portrait Poster** and the mouse-over previews have their own tabs; choosing an ordinary poster does not fill every image type.
 
 ![Images tab with the original Publish with confidence poster and separate portrait and animated preview tabs](images/visual-guides/video-poster.png)
 
@@ -129,8 +129,8 @@ Check the video manager for its status, release date, category, access groups, a
 
 Open **My videos** (profile menu or Main Menu) to edit content you own. Select **Edit** on a video to:
 
-- Change title, description, and category (**Meta Data**)
-- Replace the poster images (**Images**)
+- Change title, description, and category (**Details**)
+- Replace the poster images (**Thumbnails**)
 - Change the status or user-group access (**Privacy**)
 - Allow or prevent download/sharing (**Privacy**, when your account allows it)
 - Schedule a release (**Advanced** > **Release Date**)
@@ -160,6 +160,15 @@ Type part of the title in **Search**. In this example, **Academy** finds the pre
 Use **All Statuses** when you want only drafts, encoding jobs or another status. This [filter changes the list, not the video's status](Video-Statuses#filter-without-changing-a-video). Select **Edit** on the matching video to change its information.
 
 Administrators and users allowed to moderate videos see every user's videos in this list. To see only your own, open the **All users** menu and choose **My videos**; choose **All users** again to see everything. Other users always see only their own videos, so they do not have this menu.
+
+The list keeps the video title, thumbnail, status and duration together. A colored badge beside the thumbnail identifies the status with an icon and text; hover over it for an explanation. Duration appears in the thumbnail's lower corner when available (for example, **3:24**). Open **Details** beside the status to expand the owner, category, access groups, storage, formats and other information below the title. On narrow phones, this button appears as an information icon. Open **PlayLists** in the same group to manage playlist membership. On phones and smaller tablets, each video appears as a card with its editing actions grouped in a footer; use **Sort by** to order by creation date (down for newest first, up for oldest first) or title (A–Z or Z–A).
+
+- **Edit** opens the full video editor (privacy, category, groups and every other setting). The icons after it are playback, **Copy embed URL**, **Copy embed code**, status switch, featured-placement star, **Edit Likes** (thumbs up/down) and **Delete**, then the three-dot **More Options** menu. Available buttons depend on your account and the video's status. Hover over an icon to see its action. **More Options** stays last: **Title and Description** there is a quick editor for just those fields; it also keeps thumbnails, downloads and enabled plugin tools. If the administrator hides the full editor from your account, **Edit** opens the quick editor instead. Status, Details and PlayLists stay together beside the thumbnail, keeping each row short. Administrators also see a **Live recording** chip with a broadcast icon when a video is linked to its original live session. It opens that broadcast's title, start/end times, recording duration and recorded audience peak without leaving the list. Missing history shows an unavailable message. An absent chip does not prove a normal upload: older or imported recordings may have no saved link.
+- Tick a video's checkbox to show the **Bulk actions** toolbar and selection count. The top checkbox selects or deselects the videos on the current page. Changing pages, searching or refreshing clears the selection; check the count before applying a change.
+- **Clear filters** clears the search, category, status, type, owner and date filters and enables all search fields. It returns to the first page. **Columns** controls additional statistics; **Compact Mode** makes the list denser.
+- The page's top **More Options** contains statistics, sorting and administrative tools available to your account. Upload, Encoder and external-link buttons remain at the top.
+
+For the full tab-by-tab editor guide, including **Privacy → Configure playback access**, separate save controls and **Check downloads**, see [Edit a video](Editing-Videos).
 
 ### Schedule a release
 

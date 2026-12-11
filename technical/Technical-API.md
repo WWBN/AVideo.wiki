@@ -8,6 +8,33 @@ Audience: developers and integration maintainers. Baseline reviewed: 2026-10-29.
 
 The [API plugin reference](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-API) lists actual named methods and request references. OpenAPI generation/documentation is implemented through the plugin's Swagger files/attributes. Confirm the deployed rewrite/router configuration before using a pretty `/api/...` URL.
 
+## Self-service account profile
+
+`POST /api/account_profile` (or JSON POST to `plugin/API/set.json.php` with
+`APIName=account_profile`) reads or edits the caller's own profile. Supply `user`,
+the current real `pass`, `expected_users_id` and `action=read|save`. It requires
+normal successful login, including configured 2FA, plus an explicit credential
+recheck against that same user. APISecret alone and an unrelated ambient session
+are insufficient. There is no GET mutation.
+
+Save fields are limited to `name`, `phone`, `email` and optional `newPassword`
+(12–128 bytes). The response includes only the account's ID, username, name,
+email/verification state, phone and change/notification flags. It omits password,
+session, streaming and provider credentials on success and validation errors.
+The existing account mutation lock serializes credential rechecks and saves.
+An email change clears verification and invalidates older verification/recovery
+links; a password change invalidates older recovery links. Mail delivery failure
+is separate from persistence success. Current email-as-username installations
+manage email changes in their native site workflow.
+
+The Marketplace uses this endpoint for its **Sign-in & security** form. Its
+client derives the expected Tutorials ID from a server-side authenticated
+binding and keeps the previous trusted Marketplace email until the replacement
+is verified. See [Marketplace login](Technical-Marketplace-Login).
+Regression coverage: `tests/Security/ApiAccountProfileTest.php` with controlled
+authentication, storage and email dependencies; real 2FA and mail delivery still
+require deployment-specific validation.
+
 ## Authentication is method-specific
 
 Several metadata methods are intentionally public. Other operations require an APISecret, a user identity, ownership/capabilities, a video password or another specific condition. Do not assume one authorization model applies to every method.

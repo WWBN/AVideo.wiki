@@ -130,8 +130,8 @@ To hide upload options from users, use **Settings** > **General Settings** > **U
 1. Open the upload menu (video camera icon) and select **Encode video and audio**. The Encoder opens in a new window.
 2. On the **From File** tab, select a short test file. Keep the window open until the upload finishes.
 3. Wait for the job to finish in the Encoder queue.
-4. Back in AVideo, open **My videos**, select **Edit** on the new video, and set the title, category (**Meta Data** tab), and status (**Privacy** tab). Use **Unlisted** or **Inactive** while testing.
-5. Select **Save**.
+4. Back in AVideo, open **My videos**, select **Edit** on the new video, and set the title, category (**Details** tab), and status (**Privacy** tab). Use **Unlisted** or **Inactive** while testing.
+5. Select **Save changes**.
 
 Encoding time depends on the video resolution, codec, server CPU, number of resolutions, and other jobs in the queue. A long wait does not mean the process failed.
 

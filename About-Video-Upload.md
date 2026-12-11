@@ -83,7 +83,7 @@ See [Local Encoder: download, setup and when to use it](Local-Encoder).
 
 - The file must already be web-compatible. `.mp4` is only a container: the video and audio codecs inside also matter. MP4 with H.264 video and AAC audio is the safe choice.
 - Only the uploaded quality exists; there are no lower qualities for slow connections.
-- No poster or animated preview is created automatically. Upload them yourself (tab **Images** when you edit the video) or install the [MP4ThumbsAndGif](MP4ThumbsAndGif-Plugin) plugin.
+- No poster or animated preview is created automatically. Upload them yourself (tab **Thumbnails** when you edit the video) or install the [MP4ThumbsAndGif](MP4ThumbsAndGif-Plugin) plugin.
 
 ### 4. Embed a video link
 
@@ -213,9 +213,9 @@ Use direct upload only when you know the file is ready for web playback.
 
 **Accepted files:** MP4 and WebM (video), MP3 and OGG (audio), PDF, JPG, JPEG, PNG, GIF and WebP (images), and ZIP (off by default). Each type can be turned off with `disableMP4Upload`, `disableMP3Upload`, `disablePDFUpload`, `disableImageUpload` and `disableZipUpload`. Rename the menu item with `uploadMP4ButtonLabel`.
 
-**Upload:** click the camera icon → **Direct upload**, click **Browse files** and choose the file. The upload starts at once. Wait for **Upload done**, then review **Meta Data**, **Images** and **Privacy**, and click **Save**.
+**Upload:** click the camera icon → **Direct upload**, click **Browse files** and choose the file. The upload starts at once. Wait for **Upload done**, then review **Details**, **Thumbnails** and **Privacy**, and click **Save changes**.
 
-[Watch direct upload, metadata and privacy (MP4)](images/upload-guides/direct-upload-and-save.mp4). The example saves an original lesson as **Unlisted**. Add a poster separately under **Images → Poster**; see the [animated poster upload](Upload-Visual-Guide#add-a-clear-poster).
+[Watch direct upload, metadata and privacy (MP4)](images/upload-guides/direct-upload-and-save.mp4). The example saves an original lesson as **Unlisted**. Add a poster separately under **Thumbnails → Poster**; see the [animated poster upload](Upload-Visual-Guide#add-a-clear-poster).
 
 Common signs of an incompatible file:
 
@@ -232,7 +232,7 @@ An embedded video stays on the other service. AVideo does not copy it and cannot
 
 Only embed content you are allowed to publish.
 
-Open the camera menu → **Embed a video link**, enter **Video Link**, review **Meta Data** and **Privacy**, then **Save**. See the [hosted-MP4 link animation](Upload-Visual-Guide#5-embed-a-link-keep-the-video-on-its-host).
+Open the camera menu → **Embed a video link**, enter **Video Link**, review **Details** and **Privacy**, then **Save changes**. See the [hosted-MP4 link animation](Upload-Visual-Guide#5-embed-a-link-keep-the-video-on-its-host).
 
 To **download a copy** instead, use the Web Encoder's **Import Video** tab: paste an authorized URL, review the output/category/release options and click **Share**. Follow **Sharing Queue** afterward. The [URL import animation](Upload-Visual-Guide#4-import-a-url-download-a-copy) previews that form without submitting it. Importing and embedding are different workflows.
 
@@ -347,7 +347,7 @@ To undo: `sudo a2disconf avideo-upload`, copy `php.ini.bak` back over `php.ini`,
 | Upload reaches 100% but no Encoder job appears, or the job never finishes | Follow [A video is stuck: check in this order](Private-Encoder#a-video-is-stuck-or-never-finishes-check-in-this-order) |
 | Encoder job fails | Source codec, free disk and CPU/RAM on the Encoder, the error in the queue (see the [message table](Private-Encoder#a-video-is-stuck-or-never-finishes-check-in-this-order)); see also [Encoder problem alerts](Encoder-Problem-Alerts) |
 | **Your site is banned** or **We could not find your streamer site!** in the Encoder | See [Encoder cannot find the Streamer](Encoder-Error-We-could-not-found-your-streamer-site!) |
-| Video finishes but has no image | For direct uploads, see [MP4ThumbsAndGif](MP4ThumbsAndGif-Plugin) or upload the image in the **Images** tab |
+| Video finishes but has no image | For direct uploads, see [MP4ThumbsAndGif](MP4ThumbsAndGif-Plugin) or upload the image in the **Thumbnails** tab |
 
 Uploading the same large file again and again creates duplicate jobs and uses more disk space. Check the queue first.
 

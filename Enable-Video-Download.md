@@ -40,7 +40,7 @@ Each category has an **Allow Download** setting (**Admin Panel → Contents → 
 
 ## Why can a video not be downloaded?
 
-Administrators can open a checker that lists every rule for one video. In **My videos**, click **Download File** on the video row, then the crossed-out download icon. You can also open this address (replace the domain and the video ID):
+Administrators can open a checker that lists every rule for one video. In **My videos**, open the video's **More Options (…) → Download File → Check downloads**. This is a diagnostic checklist, not a download action. It replaces the old **Download disabled** label and crossed-out icon; its presence does not mean that downloads are disabled. See [Edit a video](Editing-Videos#check-download-availability). You can also open this address (replace the domain and the video ID):
 
 `https://your-domain.com/view/downloadChecker.php?videos_id=123`
 

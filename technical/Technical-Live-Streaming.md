@@ -37,6 +37,8 @@ Background restream startup matters because destination checks/startup can delay
 
 Recording control, record completion and subsequent encoding are distinct events. A reconnect can belong to an existing history session while producing a separate physical recording. Compare files with publish events rather than assuming one history row equals exactly one recording.
 
+The video manager's Live hook shows an admin-only **Live recording** chip for rows with a positive `videos.live_transmitions_history_id`. `plugin/Live/view/recordingInfo.php` resolves the history from the requested video, not from the channel's current stream or a supplied history ID. The read-only view requires an administrator and an enabled Live plugin, escapes titles/times, and displays only the original title, start/end timestamps, recording-file duration, recorded audience peak and session ID. It does not serialize stream keys, raw history JSON or transmission settings. Missing videos, unlinked videos and deleted history return an HTTP 404 empty state. A missing end timestamp or nonpositive audience peak is shown as **Not recorded**, rather than interpreted as current live activity or zero audience. Missing provenance does not distinguish ordinary uploads from legacy/imported recordings. No recording, encoding or RTMP callback contract changes are involved.
+
 ## Restream lifetime and identity
 
 Restream sources can remain reloadable after ingest stops. Distinguish a normal source-end condition from a failure during an active broadcast. Process cleanup must identify the current relay and its actively written log; a stale log for the same source URL can belong to an older process.

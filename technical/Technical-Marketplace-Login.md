@@ -87,6 +87,87 @@ the landing page. The dedicated cookie removes that ambiguity without deleting
 other applications' cookies or session files. Existing Marketplace sessions need
 one new sign-in after this update.
 
+## Persistent sign-in and global sign-out
+
+The Marketplace release `2026.12.11.1` adds migration `2026121101` through
+**Admin > System updates**. Deploy the matching code and apply the update before
+expecting persistent sign-in or global sign-out to work. Ordinary sign-in remains
+available without the tables. Preserve published migration checksums; schema
+conflicts must be reconciled rather than silently registered as complete.
+
+`MarketplaceRememberMe` uses the host-only, HttpOnly
+`AVIDEO_MARKETPLACE_REMEMBER` cookie with the session cookie's path, Secure and
+SameSite attributes. The token table stores a selector, a SHA-256 validator hash,
+expiry and the original login marker (`login_at_ms`). Restoring a valid token
+renews the token/cookie for 365 days without rotating its validator, allowing
+parallel initial requests. Password changes at external providers do not revoke
+Marketplace tokens automatically.
+
+The global sign-out form requires POST and the session CSRF token. Token deletion
+and the per-user revocation cutoff commit in one InnoDB transaction; either write
+failing leaves the operation unsuccessful. Restores lock the token until renewal
+commits and preserve its original authentication marker. This prevents both a
+restore and delayed token issuance from bypassing a concurrent sign-out. Open
+sessions, including sessions predating this feature, are rejected on their next
+request when they precede the cutoff. Already-running requests are not cancelled.
+Fresh explicit logins advance past the cutoff; repeated sign-outs also advance
+it, including at millisecond boundaries.
+
+Use an explicitly disposable database server with `UPGRADE_TEST_DB_ALLOW=isolated`
+and `UPGRADE_TEST_DB_*` to run `php tests/test_marketplace_remember_db.php`,
+`php tests/test_marketplace_upgrades.php` and
+`python tests/test_marketplace_remember_http.py /path/to/php`. These use random
+test schemas without marketplace configuration, payment providers or emails.
+The HTTP fixture covers real cookie metadata, browser-session loss, opt-out,
+single-device and global sign-out for root and subdirectory installations.
+`php tests/test_marketplace_signout.php` separately checks the real sign-out
+endpoint's CSRF and error responses with isolated dependencies.
+
+## Registration and profile management
+
+The Marketplace adds in-place registration (`?register=1`) and **My profile**
+(`?account=1`) using its existing Bootstrap/jQuery interface. The POST-only
+`objects/account.json.php` validates the session CSRF token and derives the
+Marketplace account ID from the authenticated session. Profile updates allow
+only first/last name, phone and an HTTP(S) website, using prepared statements.
+They cannot change account identifiers, permissions, purchases or wallet owners.
+
+`TutorialsAccountClient` calls AVideo with JSON POST over certificate-verified
+HTTPS, a bounded timeout/response size, no redirects and no reused remote cookie
+jar. Registration calls `signUp` with `emailVerified=0`; it never treats submitted
+email as proof of account ownership. Verification targets only the ID returned
+by successful registration. Store `tutorials.api_secret` in the existing private
+provider JSON described above, separately for each deployment, never in Git or
+the browser. This secret is used only in server-side Bearer headers.
+
+Native sign-in settings require deploying the new AVideo
+`API::set_api_account_profile()` method. It requires POST, successful normal
+login, explicitly verified current real credentials and a matching
+`expected_users_id`. An API secret alone does not authorize an edit. It exposes
+only the user's allowlisted profile, omitting session and streaming credentials.
+The existing user mutation lock protects the save and credential recheck.
+Changing email resets verification and invalidates old verification/reset links;
+changing password also invalidates old recovery links. Failed verification mail
+does not turn an already-saved change into an apparent failed save.
+
+The Marketplace derives the Tutorials identity only from its own successful
+Tutorials-login session binding, never from stored account identifiers, posted
+IDs or email. OAuth login and persistent-session restoration clear that binding.
+Their account modal retains Profile editing and omits the native security tab
+and form, even when an OAuth login resolves to a legacy `AVideo_<id>` row. A
+Profile-tab link opens native sign-in to establish the binding again; direct
+security requests require it as well. Verified Tutorials sign-ins synchronize email only when it is
+not owned by another local account, clearing the unverified flag without
+overwriting unrelated settings. An unverified replacement email does not replace
+the Marketplace's trusted address. Password changes attempt global Marketplace
+revocation and clearly report partial success if revocation cannot complete.
+
+Run the isolated Marketplace account, endpoint and HTTP transport tests listed
+in its `docs/marketplace-login.md`, and the Streamer's
+`tests/Security/ApiAccountProfileTest.php`. The disposable database test checks
+prepared writes, Unicode, cross-account isolation, JSON and wallet preservation.
+These tests do not send production verification mail or change real passwords.
+
 ## Account resolution
 
 `UserObj::resolveExternalLogin()` first preserves an account's existing provider

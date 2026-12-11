@@ -6,6 +6,8 @@ It is a paid add-on available from the [AVideo plugin marketplace](https://strea
 
 Setup, options and troubleshooting: [Record Live Stream](Record-Live-Stream).
 
+In **My videos**, administrators can recognize linked recordings by the **Live recording** chip beside the status. Open it to see the original broadcast's title, times, recording duration and audience peak when recorded. The Live plugin must be enabled. Older recordings, imports and manually uploaded copies may not retain this link; a missing chip does not identify their origin. If the original history was removed, the summary explains that it is no longer available.
+
 | Related page | Why |
 | --- | --- |
 | [Live plugin](Live-Plugin) | Live streaming and the [Control](Live-Plugin#control) module used to start recordings |

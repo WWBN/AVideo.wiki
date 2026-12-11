@@ -2,6 +2,8 @@
 
 Choose where the video should live and where it should be converted. These demonstrations use original **AVideo Academy** lessons and the real interface in English. Your site's permissions and plugins can change the available buttons.
 
+The current video editor calls its main tabs **Details** and **Thumbnails**; earlier recordings may show **Meta Data** and **Images** for those same sections. See [Edit a video](Editing-Videos) for the current layout, **Save changes** and the privacy/access controls.
+
 | What you have | Choose | What happens |
 | --- | --- | --- |
 | A video file from your phone or editor | **Encode video and audio** | The Web Encoder receives the source, converts it and sends the results to AVideo. |
@@ -77,8 +79,8 @@ Use this for an already compatible file. A safe MP4 choice is H.264 video with A
 
 1. Open the camera menu and choose **Direct upload**.
 2. Click **Browse files** and select the file. **The upload starts immediately.** There is no separate Upload button for the video file on this screen.
-3. Wait for **Upload done**. Open **Meta Data** and review the title, description and category.
-4. Open **Privacy**, review **Video Status** and the other access rules, then **Save**. The example uses **Unlisted** so the lesson can be reviewed by link before it is listed publicly.
+3. Wait for **Upload done**. Open **Details** and review the title, description and category.
+4. Open **Privacy**, review **Video Status** and the other access rules, then **Save changes**. The example uses **Unlisted** so the lesson can be reviewed by link before it is listed publicly.
 
 [Watch the direct upload, metadata and privacy walkthrough (MP4)](images/upload-guides/direct-upload-and-save.mp4)
 
@@ -86,7 +88,7 @@ Direct upload skips conversion and does not create a ladder of smaller qualities
 
 ### Add a clear poster
 
-Edit the lesson, choose **Images → Poster**, select an original or authorized image, and click the image field's upload button. Wait for that image upload to finish.
+Edit the lesson, choose **Thumbnails → Poster**, select an original or authorized image, and click the image field's upload button. Wait for that image upload to finish.
 
 ![Adding and uploading a poster in the video's Images tab](images/upload-guides/add-a-video-poster.webp)
 
@@ -104,7 +106,7 @@ Importing a link creates hosted copies and uses your Encoder and site storage. F
 
 ## 5. Embed a link: keep the video on its host
 
-Choose **Embed a video link** from the camera menu. Enter the **Video Link**, review the title, description and category, choose the viewing access in **Privacy**, then **Save**.
+Choose **Embed a video link** from the camera menu. Enter the **Video Link**, review the title, description and category, choose the viewing access in **Privacy**, then **Save changes**.
 
 Leave **EPG XML Link** empty for an ordinary lesson; that field is for a TV/program-guide workflow.
 

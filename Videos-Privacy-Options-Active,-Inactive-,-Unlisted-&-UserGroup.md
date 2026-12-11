@@ -2,6 +2,8 @@
 
 For illustrated examples of free groups, strict membership, PPV rentals and subscriptions, use the [visual access and payment guide](Video-Access-and-Payment-Guide).
 
+Open **My videos → Edit → Privacy** to find publication status, password and visibility controls together. Administrators also find **Playback access rules → Configure playback access** on this tab. Main video changes use **Save changes**; the separate mandatory-rule window uses **Save rule**. Follow [the current editor walkthrough](Editing-Videos#who-can-watch-use-privacy) to see the controls in context.
+
 Three things decide who can see a video: its **Video Status**, its **user groups**, and optional plugins (password, payment, geo-blocking). "Hidden from lists" and "protected from viewing" are different things, so always test with a signed-out browser and with a normal user account, not only as administrator.
 
 ## Video Status

@@ -54,7 +54,7 @@ The Admin Panel left menu (menu item → what you find there):
   - **Live Stuff** — the settings of the [Live](Live-Plugin), Chat ([Chat2](Chat2-Plugin)), Live Users ([LiveUsers](LiveUsers-Plugin)), and Live Links ([LiveLinks](LiveLinks-Plugin)) plugins. See [Live-stream administration](#live-stream-administration).
   - **Users** — the user list (create, edit, deactivate, make administrator).
   - **Users Groups** — groups used to restrict videos and to give limited admin permissions.
-  - **Categories** — create, edit, and reorder the categories offered on the **Meta Data** tab of the video form.
+  - **Categories** — create, edit, and reorder the categories offered on the **Details** tab of the video form.
   - **Backup** — the paid [Backup](Backup-Plugin) plugin and the free [Clone Site](Clone-Site-Plugin) plugin. See [Backups](#backups).
 - **Design**
   - **First Page Style** — choose the home page style: **Default**, **Netflix** ([YouPHPFlix2](YouPHPFlix2-Plugin)), **Channel** ([FirstPageChannelList](FirstPageChannelList-Plugin)), or **Gallery** ([Gallery](Gallery-Plugin)).
@@ -154,7 +154,7 @@ Deleting a user also deletes their wallet, login history, live history, and simi
 
 ## Manage videos
 
-Open **Contents** > **Videos** (the video manager) to search and edit content, check status, correct information, change access, and find missing files. Select a video's **Edit** button to open the tabbed form used by creators: **Images**, **Meta Data**, **SEO**, **Privacy**, and **Advanced** (the **Direct upload** tab appears only when adding a new direct upload). From the toolbar you can also change **Categories** and **Status**, **Add User Group**, **Remove User Group**, or **Delete** for all checked videos.
+Open **Contents** > **Videos** (the video manager) to search and edit content, check status, correct information, change access, and find missing files. Select a video's **Edit** button to open the tabbed form used by creators: **Details**, **Thumbnails**, **Privacy**, **SEO**, and **Advanced** (the **Direct upload** tab appears only when adding a new direct upload). Administrators find **Playback access rules → Configure playback access** inside **Privacy**; those rules have their own **Save rule** control. See [Edit a video](Editing-Videos) for the visual walkthrough and quick editor. From the toolbar you can also change **Categories** and **Status**, **Add User Group**, **Remove User Group**, or **Delete** for all checked videos.
 
 ### What each status means
 
@@ -180,9 +180,9 @@ The status given to new videos is the CustomizeAdvanced option **Default video s
 
 1. Open **Contents** > **Videos** and find the video.
 2. Preview it when review is required.
-3. Select **Edit** to open the tabbed form; correct **Meta Data** (title, category, description), **Images** (posters), **SEO** (**Clean Title**), or **Privacy** (status, password, user groups, download/share).
+3. Select **Edit** to open the tabbed form; correct **Details** (title, category, description), **Thumbnails** (posters), **SEO** (**Clean Title**), or **Privacy** (status, password, user groups, download/share).
 4. Set **Video Status** to **Active** (or use the toolbar's **Status** button for several checked videos) only after the content and files are ready.
-5. Select **Save**, then test its direct URL as a normal viewer.
+5. Select **Save changes**, then test its direct URL as a normal viewer.
 
 ### A video is not visible
 

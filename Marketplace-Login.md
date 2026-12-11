@@ -11,6 +11,55 @@ The Marketplace has no password of its own. In **Sign in** you can use:
 
 Sign-ins with the same provider-verified e-mail open the same Marketplace account. Accounts created earlier with different e-mails are not merged automatically. When you are signed in, the top bar shows **Sign out** and **Account #...**; use that number when you contact support.
 
+## Create a free account
+
+1. Click **Sign in**, then **Create a free account**. The form opens inside the Marketplace.
+2. Enter your name, email, a username and a password with at least 12 characters. Confirm the password and click **Create account**.
+3. Check your email for the verification link, then choose **Continue to sign in**.
+
+This account also works on AVideo Tutorials. If the username or email is already
+in use, sign in with your existing account or use **Forgot password?**.
+
+## Edit your profile or sign-in settings
+
+Click **My profile** in the top bar:
+
+- **Profile:** edit your name, phone and website, then click **Save profile**.
+- **Sign-in & security:** for an AVideo username, enter your current password and
+  a new email or password, then click **Save sign-in settings**. Leave the new
+  email empty when changing only your password. Verify a new email and sign in
+  again before the Marketplace uses it.
+- If you sign in with Google, GitHub or Facebook, manage that provider's email,
+  password and two-factor authentication with the provider. You can still edit
+  your Marketplace profile here; **Sign-in & security** is hidden.
+
+The native security tab appears after signing in with your AVideo username. If
+your session was restored automatically, use **sign in with your AVideo account**
+in the Profile tab to show those settings again.
+
+Changing your password here ends Marketplace sessions when global sign-out is
+available and asks you to sign in again. If other sessions could not be ended,
+the message says so. Your account number, purchases and wallet stay with your
+existing account. Password recovery continues through **Forgot password?**.
+
+## Stay signed in and sign out
+
+The **Keep me signed in on this device** box is selected by default and applies
+to the tutorials username/password and Google, GitHub and Facebook buttons.
+Leave it selected on your own device to return without signing in again after
+closing the browser. Clear it on a shared computer.
+
+Click **Sign out** in the top bar, then choose:
+
+- **Sign out on this device** to end this browser's login.
+- **Sign out of all devices** to end your Marketplace logins on other browsers
+  and computers too. Their sessions end on the next request.
+
+Persistent sign-in and signing out of all devices require the Marketplace's
+database update. If global sign-out reports that it is unavailable, you remain
+signed in; ask the operator to apply the update, or sign out on this device.
+Changing a tutorials/provider password alone does not end Marketplace logins.
+
 ## I forgot my Marketplace password
 
 1. In the Marketplace **Sign in** window, click **Forgot password?**. It opens the tutorials.avideo.com sign-in page.

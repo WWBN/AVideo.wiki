@@ -14,6 +14,7 @@ Both the basic guides and these technical references live in the **AVideo wiki r
 | Trace a configuration field | [Configuration](https://github.com/WWBN/AVideo/wiki/Technical-Configuration) |
 | Investigate stale reads, tables or migrations | [Database and caching](https://github.com/WWBN/AVideo/wiki/Technical-Database) |
 | Trace uploads, encoding, callbacks and preview images | [Encoding](https://github.com/WWBN/AVideo/wiki/Technical-Encoding) |
+| Trace video-editor saves, thumbnails and stale fields | [Video editor](https://github.com/WWBN/AVideo/wiki/Technical-Video-Editor) |
 | Investigate ingest, HLS, restream or recording | [Live streaming](https://github.com/WWBN/AVideo/wiki/Technical-Live-Streaming) |
 | Investigate file locations, remote objects or playback | [Storage and delivery](https://github.com/WWBN/AVideo/wiki/Technical-Storage) |
 | Build an integration or investigate an API request | [API contracts](https://github.com/WWBN/AVideo/wiki/Technical-API) |

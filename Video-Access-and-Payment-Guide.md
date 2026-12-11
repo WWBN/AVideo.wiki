@@ -48,13 +48,13 @@ For free access to every registered user, follow [signed-in users only](Making-C
 
 ## 3. Always require one of the selected groups
 
-As an administrator, edit the saved video and click **Playback access rules** at the bottom. For a whole library, open the same control in **Categories** instead; subcategories and future videos inherit that rule.
+As an administrator, open the saved video's **Edit → Privacy** tab, find **Playback access rules** and select **Configure playback access**. Save the main video changes first; these rules have a separate **Save rule** button. For a whole library, open **Playback access rules** in **Categories** instead; subcategories and future videos inherit that rule. See [the editor walkthrough](Editing-Videos#who-can-watch-use-privacy).
 
 ![Playback access rules page showing the lesson, saved summary and Mandatory playback rule selector](images/access-guides/mandatory-rule-overview.png)
 
 1. Choose **Require membership in selected user groups**.
 2. Select **Academy Members** and **Academy Partners**. Leave **Academy Team** unselected.
-3. Click **Save** and verify **Current effective rule** after the reload.
+3. Click **Save rule** and verify **Current effective rule** after the reload.
 
 The selected groups in the saved example:
 

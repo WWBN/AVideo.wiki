@@ -26,7 +26,7 @@ An installation without a configured mandatory rule keeps its existing behavior.
 2. Edit the category and click **Playback access rules** beside the category's save/close buttons. Save a new category before opening its rules.
 3. Under **Mandatory playback rule**, choose **Require membership in selected user groups**.
 4. Select the groups that should satisfy the requirement. A viewer needs **at least one**, not all, of the selected groups.
-5. Click **Save**. Check **Current effective rule** at the top after the page reloads.
+5. Click **Save rule**. Check **Current effective rule** at the top after the page reloads.
 
 The rule covers the category's videos, its subcategories, and future videos added there. You do not need to edit every video.
 
@@ -46,7 +46,11 @@ Only administrators can save these rules, including video exceptions. Ordinary u
 
 ## Configure or inspect one video
 
-Edit the saved video, then click **Playback access rules** at the bottom. The summary identifies the category or video that supplies the effective rule. Leave **Inherit** selected for normal maintenance. Choose a different requirement or an explicit exception only when the content should follow a different rule.
+Open **My videos → Edit → Privacy** on the saved video. In **Playback access rules**, select **Configure playback access**. This control is available to administrators and now lives with the other privacy settings, rather than in the editor's footer. Save any main video changes first, then reopen the editor if needed: mandatory rules are saved separately with **Save rule** in their own window.
+
+![Finding Playback access rules from the video's Privacy tab](images/editor-guides/video-privacy.png)
+
+The summary identifies the category or video that supplies the effective rule. Leave **Inherit** selected for normal maintenance. Choose a different requirement or an explicit exception only when the content should follow a different rule. See [Edit a video](Editing-Videos) for the editor's tabs and the separate save controls.
 
 In **Test the saved mandatory rule for user ID**, enter a normal user's ID and click **Test**. Enter **0** to test a visitor. This tests the saved prerequisite using current groups and, when enabled, an eligible existing title purchase. It does not purchase access or bypass the remaining checks. Unsaved changes are not included.
 
