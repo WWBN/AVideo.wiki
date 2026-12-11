@@ -88,9 +88,9 @@ Direct upload skips conversion and does not create a ladder of smaller qualities
 
 ### Add a clear poster
 
-Edit the lesson, choose **Thumbnails → Poster**, select an original or authorized image, and click the image field's upload button. Wait for that image upload to finish.
+Edit the lesson and choose **Thumbnails → Poster**. Drag an original or authorized image onto the box, or click the box and pick it. It is saved right away: wait for **Thumbnail saved**.
 
-![Adding and uploading a poster in the video's Images tab](images/upload-guides/add-a-video-poster.webp)
+![The Thumbnails tab with an empty box ready for an image](images/editor-guides/video-thumbnail-upload.png)
 
 Uploading the poster is a separate action from uploading the video. Review [video information and images](User-manual#fill-in-the-video-information) for the other fields.
 

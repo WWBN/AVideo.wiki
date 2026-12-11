@@ -17,19 +17,21 @@ When you change something, **Unsaved changes** appears at the top and **Save cha
 | Tab | Use it for |
 | --- | --- |
 | **Details** | Title, category and description. Embedded links also have their **Video Link** here. |
-| **Thumbnails** | **Choose frame** takes the poster from a moment of the video. The buttons below upload a **Poster** (1280 x 720), a **Portrait Poster** (540 x 800) and the short animations shown when the mouse is over the video (WebP/GIF). |
+| **Thumbnails** | **Choose frame** takes the poster from a moment of the video. The buttons below set a **Poster** (1280 x 720), a **Portrait Poster** (540 x 800) and the short animations shown when the mouse is over the video (WebP/GIF). An image that is not set yet shows an empty box, for example **No poster yet**. |
 | **Privacy** | Three groups: **Visibility** (video status, **Public Media**, user groups), **Protection** (password, paid users only) and **Sharing and downloads**. Administrators also find **Playback access rules** here. |
 | **SEO** | A **Search result preview**, the **Clean Title** used in the video address, and extra search fields. Open **SEO Tips** for writing advice. |
 | **Advanced** | **Publishing** (release date and other site options), **Audience** (made for kids, rating), **Owner and statistics**, and **Playback** (autoplay next video, trailer, start position, skip intro). |
 
 **Direct upload** appears only when you add a new file. Select the file; the editor prepares its video entry before sending it. Wait for the upload to finish, complete the details and select **Save changes**.
 
-Poster uploads and playback access rules have their own save buttons. **Cancel** does not undo them.
+Thumbnails are saved as soon as you choose them, and playback access rules have their own save button. **Cancel** does not undo them.
 
 ## Save and check your changes
 
 1. Select **Save changes**, then reopen **Edit** to check the title, description and any SEO fields you changed.
-2. For a poster, choose the image and click **Upload** (or the small upload arrow beside that file). Wait for **Done**. Selecting a file only previews it; it does not save it.
+2. For a poster, drag an image onto the box, or click the box or **Choose image** and pick a file. It is saved right away: wait for **Thumbnail saved**, and the new image appears in the box. To replace it, do the same again.
+
+   ![The Thumbnails tab with an empty box ready for an image](images/editor-guides/video-thumbnail-upload.png)
 3. For **Choose frame**, play the video, pause at the desired moment, select **Save this moment as Thumbnail**, then confirm the preview. Wait for **Success**.
 
 Horizontal and portrait posters are separate images. Saving a frame from a portrait video updates its portrait poster. An animated WebP/GIF belongs in the matching mouse-over tab.

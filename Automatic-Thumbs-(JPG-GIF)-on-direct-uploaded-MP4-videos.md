@@ -17,7 +17,7 @@ The Encoder:
 
 Files sent with **Direct upload** are not converted, and **no images are created automatically**. You can:
 
-- upload the images yourself: in **My videos**, edit the video and open the **Images** tab (**Poster**, **Mouse Over Poster (WebP)**, **Mouse Over Poster (GIF)**, and the portrait versions); or
+- upload the images yourself: in **My videos**, edit the video and open the **Thumbnails** tab (**Poster**, **Mouse Over Poster (WebP)**, **Mouse Over Poster (GIF)**, and the portrait versions); or
 - install the [MP4ThumbsAndGif plugin](MP4ThumbsAndGif-Plugin), a paid add-on that asks your Encoder to create the images for you.
 
 MP4ThumbsAndGif uses the Encoder to extract the images, so your site and the Encoder must be able to reach each other. With a public Encoder, your site must have a public address. If your site is on a local network, install an Encoder on that network.

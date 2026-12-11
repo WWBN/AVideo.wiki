@@ -161,12 +161,27 @@ Use **All Statuses** when you want only drafts, encoding jobs or another status.
 
 Administrators and users allowed to moderate videos see every user's videos in this list. To see only your own, open the **All users** menu and choose **My videos**; choose **All users** again to see everything. Other users always see only their own videos, so they do not have this menu.
 
+**More filters** opens more ways to narrow the list. Choose a value in any box; the list updates right away and keeps only the videos that match every choice:
+
+| Filter | Shows |
+| --- | --- |
+| **Suggested** (administrators) | Videos marked, or not marked, as suggested (the star). |
+| **Pin On Channel** | Videos pinned, or not pinned, on their channel. |
+| **Who can watch** | **Public (no user groups)**, **Only user groups**, or one specific group. User groups set on the video's category count too. |
+| **Only for paid users**, **Made for kids**, **Downloads**, **Sharing** | Videos with that option on or off in the editor. |
+| **Series** | Videos that are, or are not, part of a series. |
+| **Views** | **Not watched yet** or **Watched**. |
+| **Duration** | **Under 1 minute**, **1 to 20 minutes**, **Over 20 minutes**, or **Unknown** (duration not read yet). |
+
+Each active filter appears as a chip below the panel, and the **More filters** button shows how many are on. Click a chip to remove that filter.
+
 The list keeps the video title, thumbnail, status and duration together. A colored badge beside the thumbnail identifies the status with an icon and text; hover over it for an explanation. Duration appears in the thumbnail's lower corner when available (for example, **3:24**). Open **Details** beside the status to expand the owner, category, access groups, storage, formats and other information below the title. On narrow phones, this button appears as an information icon. Open **PlayLists** in the same group to manage playlist membership. On phones and smaller tablets, each video appears as a card with its editing actions grouped in a footer; use **Sort by** to order by creation date (down for newest first, up for oldest first) or title (A–Z or Z–A).
 
 - **Edit** opens the full video editor (privacy, category, groups and every other setting). The icons after it are playback, **Copy embed URL**, **Copy embed code**, status switch, featured-placement star, **Edit Likes** (thumbs up/down) and **Delete**, then the three-dot **More Options** menu. Available buttons depend on your account and the video's status. Hover over an icon to see its action. **More Options** stays last: **Title and Description** there is a quick editor for just those fields; it also keeps thumbnails, downloads and enabled plugin tools. If the administrator hides the full editor from your account, **Edit** opens the quick editor instead. Status, Details and PlayLists stay together beside the thumbnail, keeping each row short. Administrators also see a **Live recording** chip with a broadcast icon when a video is linked to its original live session. It opens that broadcast's title, start/end times, recording duration and recorded audience peak without leaving the list. Missing history shows an unavailable message. An absent chip does not prove a normal upload: older or imported recordings may have no saved link.
 - Tick a video's checkbox to show the **Bulk actions** toolbar and selection count. The top checkbox selects or deselects the videos on the current page. Changing pages, searching or refreshing clears the selection; check the count before applying a change.
-- **Clear filters** clears the search, category, status, type, owner and date filters and enables all search fields. It returns to the first page. **Columns** controls additional statistics; **Compact Mode** makes the list denser.
+- **Clear filters** clears the search, category, status, type, owner, date and **More filters** choices and enables all search fields. It returns to the first page. **Columns** controls additional statistics; **Compact Mode** shows about twice as many videos on screen: smaller thumbnails, one-line titles and all row buttons on one line (Edit becomes a pencil icon). The choice is remembered for 7 days.
 - The page's top **More Options** contains statistics, sorting and administrative tools available to your account. Upload, Encoder and external-link buttons remain at the top.
+- Video administrators see **Show first** in **More Options**. It opens **Videos shown first**: search a video by title to add it, drag it (or use the arrows) to set its position, then select **Save order**. Lists sorted by newest first (home page, channels, categories and **My videos**) show these videos first, in that order; every other video follows, newest first. A video moves up only in lists where it already appears. An unlisted video added there also appears in those lists; inactive, draft or processing videos stay hidden. Lists sorted another way (most popular, most watched, title) do not change. The **X** button only takes a video off that list, it does not delete it. This is not the same as **Pin On Channel**, which only affects the channel page.
 
 For the full tab-by-tab editor guide, including **Privacy → Configure playback access**, separate save controls and **Check downloads**, see [Edit a video](Editing-Videos).
 
