@@ -18,6 +18,8 @@ AVideo uses the first of these that is not empty:
 
 So a user who has not filled in a name is shown with their **e-mail address**.
 
+Exception: the **@mention** list (when you type `@` in a comment or chat) never shows an e-mail address. It skips the e-mail, and also a username that is an e-mail address, and shows the channel name instead.
+
 ## Hide some of the User Identification options
 
 To skip some of them, go to **Admin Panel → Plugins** → **CustomizeUser** → **Edit parameters** and turn on:
