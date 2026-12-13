@@ -33,6 +33,8 @@ Other signed-in users can join meetings they are invited to.
 
 ![Copying a meeting link](https://github.com/user-attachments/assets/6f0ca2cd-8b8b-4b58-81e1-5775a177aa53)
 
+If a meeting has a password, guests type it before they join. After 10 wrong passwords in 5 minutes from the same network, the site asks them to wait a few minutes before trying again. The owner and admins do not need the password.
+
 Signed-in participants join with their AVideo name and photo. The meeting owner is the moderator; other participants may wait in the lobby until admitted.
 
 The invitation text comes from the `invitation` parameter (placeholders `{UserName}`, `{topic}`, `{meetLink}`, `{password}`).
