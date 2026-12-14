@@ -140,6 +140,15 @@ by successful registration. Store `tutorials.api_secret` in the existing private
 provider JSON described above, separately for each deployment, never in Git or
 the browser. This secret is used only in server-side Bearer headers.
 
+Provision that field before enabling the native account forms. Its getter lives
+in `TutorialsAccountClient`, so checking only provider names in the main
+configuration misses it. Verify the private file as the real PHP service user,
+preserving the deployment's other values, ownership and protected mode. Keep an
+encrypted recovery copy. Tutorials' read-only `isAPISecretValid` operation can
+validate the Bearer credential; a request to `send_verification_email` with
+`users_id=0` must stop at "Users ID is required" without sending mail. A rendered
+registration page alone proves neither credential readiness nor email delivery.
+
 Native sign-in settings require deploying the new AVideo
 `API::set_api_account_profile()` method. It requires POST, successful normal
 login, explicitly verified current real credentials and a matching
