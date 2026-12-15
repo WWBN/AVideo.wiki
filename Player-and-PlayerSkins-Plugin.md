@@ -24,11 +24,23 @@ Open the left menu → **Plugins**, find **PlayerSkins**, click **Edit parameter
 | `showLogo`, `showLogoOnEmbed` | Add a logo button to the player's control bar that opens your site (on all players / only on embedded players). |
 | `disableEmbedTopInfo` | Hide the title bar on embedded players. |
 | `contextMenuLoop`, `contextMenuCopyVideoURL`, `contextMenuCopyVideoURLCurrentTime`, `contextMenuCopyEmbedCode`, `contextMenuShare` | Items of the right-click menu on the player. |
-| `chromeCast`, `airPlay` | Show the Chromecast and AirPlay buttons. Off by default. |
+| `chromeCast`, `airPlay` | Show the Chromecast and AirPlay buttons. Off by default. See [Chromecast and AirPlay](#chromecast-and-airplay). |
 
 ![PlayerSkins context-menu settings](https://user-images.githubusercontent.com/18009293/94491948-95e31280-01bf-11eb-9d61-035e9e88a093.png)
 
 More player buttons come from small separate plugins: see [Player utility plugins](Player-Utility-Plugins).
+
+## Chromecast and AirPlay
+
+1. Open the left menu → **Plugins**, find **PlayerSkins**, click **Edit parameters**.
+2. Turn on `chromeCast` and/or `airPlay` and click **Save changes**.
+3. If you use the **VideoHLS** plugin, open the left menu → **Plugins**, find **VideoHLS**, click **Edit parameters** and turn on `AlwaysAllowChromeCast`, then click **Save changes**. Without it, the TV may not play HLS videos. See [VideoHLS plugin](VideoHLS-Plugin).
+
+**Chromecast connects, but the video does not play on the TV.** The Chromecast does not play what is on your screen: it downloads the video from your server by itself, without the viewer's login or cookies. AirPlay can work while Chromecast fails. Check:
+
+1. `AlwaysAllowChromeCast` is on in **VideoHLS** (step 3 above).
+2. If your videos come from another server (a CDN or a storage server), that server must send the header `Access-Control-Allow-Origin` for `.m3u8`, `.ts`, `.key` and `.mp4` files. Videos on your own AVideo server already send it.
+3. Your site must open with **https**, and the phone or computer must be on the same network as the Chromecast.
 
 ## Common questions
 
@@ -37,9 +49,3 @@ More player buttons come from small separate plugins: see [Player utility plugin
 **Why did the skin not change?** Clear the cache (left menu → **Clear Cache Directory**) and reload with **Ctrl+F5**. Custom CSS in **Head Code** can also override the skin.
 
 **Why is a player button missing?** Some buttons appear only for some content: for example, the autoplay switch is not shown on live streams. On screens up to 768 pixels wide, the picture-in-picture, logo, seek, loop and autoplay buttons are hidden; untick the matching `hideButtonFromPlayerIfIsSmall...` option to keep one.
-
-**Why does Chromecast connect, but the video does not play on the TV?** The Chromecast does not play what is on your screen: it downloads the video from your server by itself, without the viewer's login or cookies. AirPlay can work while Chromecast fails. Check:
-
-1. If you use the **VideoHLS** plugin, open the left menu → **Plugins**, find **VideoHLS**, click **Edit parameters** and make sure `AlwaysAllowChromeCast` is on. See [VideoHLS plugin](VideoHLS-Plugin).
-2. If your videos come from another server (a CDN or a storage server), that server must send the header `Access-Control-Allow-Origin` for `.m3u8`, `.ts`, `.key` and `.mp4` files. Videos on your own AVideo server already send it.
-3. Your site must open with **https**, and the phone or computer must be on the same network as the Chromecast.
