@@ -40,3 +40,13 @@ Ordinary transaction helpers live in `objects/functionsMySQL.php`. Payment proce
 ## Migration diagnostics
 
 Compare the current schema version, required migration, SQL error log and actual table/column definition. Keep a distinction between a skipped migration, an error during execution, a mismatched plugin package and a stale application read. Do not edit a released migration or delete a production table as routine recovery.
+
+### MySQL and MariaDB migration compatibility
+
+The Streamer web updater (`view/update.php`) and CLI updater (`install/updatedb.php`) share `executeAVideoDatabaseUpdate()` in `objects/functionsUpdate.php`. A single `ALTER TABLE ... ADD COLUMN IF NOT EXISTS ...` is checked against `information_schema.COLUMNS` on the current database, with fresh prepared metadata reads. An existing column is preserved; an absent column is added with portable `ADD COLUMN`. This allows the unchanged 30.4 migration to run on MySQL, which rejects MariaDB's conditional ADD syntax. A concurrent duplicate-column error is accepted only for that guarded addition after confirming the column exists. Unguarded duplicates and unrelated errors still fail.
+
+Only a single column action is adapted; quoted defaults and commas inside types such as `DECIMAL` and `ENUM` are recognized. Multiple ALTER actions and other SQL are passed through unchanged. For other conditional DDL, use portable metadata checks with session `PREPARE`/`EXECUTE`, as in migration 30.2. Raw imports and independently deployed plugin/Encoder runners do not automatically use this helper.
+
+Both Streamer entry points stop on a failed statement, before later statements such as the version update. The CLI returns a nonzero exit status and the web page reports failure instead of completion. DDL can commit independently, so inspect the actual schema before retrying a partially applied migration. The runner correction does not introduce a new schema version: clean installations and upgraded installations still agree on 30.4 and the nullable `categories.age_restricted` column with default 0.
+
+Regression coverage: `tests/Unit/DatabaseUpdateStatementTest.php` and opt-in `tests/Integration/DatabaseUpdateMySQLIntegrationTest.php`, using the installer test database environment variables. The integration test executes the real DAL and historical migrations, checks repeated updates and data preservation, compares the column with `install/database.sql`, and checks SQL failures with mysqli exception reporting both enabled and disabled.

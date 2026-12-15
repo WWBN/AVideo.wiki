@@ -78,7 +78,8 @@ Sign in as administrator and as a normal user, play a video, upload a short vide
 | --- | --- |
 | `git pull` says "Permission denied" or "detected dubious ownership" | Run it as the owner of the folder, as shown above. If parts of the folder belong to the web server user (`www-data`), see [Secure file permissions](Secure-File-Permissions). |
 | `git pull` says "Your local changes to the following files would be overwritten" | Someone edited AVideo's own files on the server. See [Resolving Update Conflicts](#resolving-update-conflicts). |
-| **Update Now** says `Duplicate column name` or `Table ... already exists` | That part is already in the database, usually because the update ran twice (double click, two tabs). Reload **Update version**: if the version went up and nothing is listed, you are done. If the same update stays listed, apply it from the server (below). |
+| **Update Now** says `Duplicate column name` or `Table ... already exists` | That part is already in the database, possibly from an earlier attempt. Reload **Update version**. If the same update stays listed, save the exact error and ask for help before retrying. |
+| Updating from database version **30.3** fails near `IF NOT EXISTS age_restricted` | Download the latest code with `git pull`, then return to **Update version** and click **Update Now** again. The update runner now checks whether the column exists before adding it, on both MySQL and MariaDB. Do not change the database version by hand. |
 | **Update Now** says `Foreign key constraint is incorrectly formed` (errno 150) | [Run plugin tables](#run-plugin-tables) for every plugin, including disabled ones, then click **Update Now** again. |
 | **Update Now** shows another database error | Write down the error and the version. Do not edit the database version. If the site stopped working, restore your backup and ask for help with the exact message. |
 | A blank or almost blank page after updating | Current AVideo needs **PHP 8.2 or newer**; check the version in **Health Check** or ask your host. Make sure `git pull` finished (copying files from another computer can leave old files). Read `videos/avideo.log` and the Apache error log, then clear the cache: **Site Configurations**, tab **Advanced Configuration**, button **Clear Cache Directory**. |
@@ -86,14 +87,14 @@ Sign in as administrator and as a normal user, play a video, upload a short vide
 | The **Admin Menu** disappeared after the update | See [No Admin Menu](Users-Permissions#i-am-signed-in-as-admin-but-there-is-no-admin-menu). |
 | A paid plugin stopped working (for example, notification e-mails stopped) | Update it from the marketplace, then click its **Update** / **Install tables** buttons. |
 
-If you cannot open **Update version** in the browser, or an update keeps failing on a part that already exists, apply the database updates from the server:
+If you cannot open **Update version** in the browser, apply the database updates from the server:
 
 ```bash
 cd /var/www/html/AVideo/install
 sudo -u www-data php updatedb.php
 ```
 
-It applies every waiting database update, in order, and ends with `Done!`. It prints an error for each part that is already in the database (such as `Duplicate column name`) and continues with the rest.
+It applies every waiting database update, in order, and ends with `Done!` only after they succeed. It stops at the first SQL error; check `videos/avideo.log` before retrying. An earlier part of the update may already have changed the schema, so do not edit the database version to skip the error.
 
 ### Resolving Update Conflicts
 
