@@ -37,3 +37,9 @@ More player buttons come from small separate plugins: see [Player utility plugin
 **Why did the skin not change?** Clear the cache (left menu → **Clear Cache Directory**) and reload with **Ctrl+F5**. Custom CSS in **Head Code** can also override the skin.
 
 **Why is a player button missing?** Some buttons appear only for some content: for example, the autoplay switch is not shown on live streams. On screens up to 768 pixels wide, the picture-in-picture, logo, seek, loop and autoplay buttons are hidden; untick the matching `hideButtonFromPlayerIfIsSmall...` option to keep one.
+
+**Why does Chromecast connect, but the video does not play on the TV?** The Chromecast does not play what is on your screen: it downloads the video from your server by itself, without the viewer's login or cookies. AirPlay can work while Chromecast fails. Check:
+
+1. If you use the **VideoHLS** plugin, open the left menu → **Plugins**, find **VideoHLS**, click **Edit parameters** and make sure `AlwaysAllowChromeCast` is on. See [VideoHLS plugin](VideoHLS-Plugin).
+2. If your videos come from another server (a CDN or a storage server), that server must send the header `Access-Control-Allow-Origin` for `.m3u8`, `.ts`, `.key` and `.mp4` files. Videos on your own AVideo server already send it.
+3. Your site must open with **https**, and the phone or computer must be on the same network as the Chromecast.
