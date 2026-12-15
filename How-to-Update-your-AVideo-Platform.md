@@ -8,7 +8,7 @@ Sign in as administrator, open the main menu (☰) and, under **Admin Menu**, cl
 
 | Part of the page | What it tells you |
 | --- | --- |
-| **Code update status** | Compares the code on your server with the latest code on GitHub (branch `master`). **Your code is outdated** means there are newer changes to download with `git pull`. GitHub is checked at most once per hour. |
+| **Code update status** | Compares the code on your server with the latest code on GitHub (branch `master`). **Your code is outdated** means there are newer changes to download with `git pull`. Results are cached for up to one hour; downloading a different commit triggers a fresh check. |
 | **Latest release** | The latest published release, and whether your code is older or newer than it. |
 | **AVideo version (database)** | Your database version. If database updates are waiting, it lists them with an **Update Now** button. |
 
@@ -52,6 +52,8 @@ Using Docker? See [Running AVideo with Docker](Running-AVideo-with-Docker#updati
 2. If updates are listed, click **Update Now**. Repeat until none is left: each click applies the next version, in order.
 3. If you have your own Encoder, sign in to it as administrator, open its **Update** tab and apply any update listed there.
 
+After a successful Streamer update, the page opens the current status again. Refreshing or resubmitting an already completed update does not run that migration again.
+
 `git pull` never updates the database by itself. Do not change the version number in the database by hand to hide an error: that skips a required update.
 
 ## Update plugins and install new tables
@@ -79,6 +81,7 @@ Sign in as administrator and as a normal user, play a video, upload a short vide
 | `git pull` says "Permission denied" or "detected dubious ownership" | Run it as the owner of the folder, as shown above. If parts of the folder belong to the web server user (`www-data`), see [Secure file permissions](Secure-File-Permissions). |
 | `git pull` says "Your local changes to the following files would be overwritten" | Someone edited AVideo's own files on the server. See [Resolving Update Conflicts](#resolving-update-conflicts). |
 | **Update Now** says `Duplicate column name` or `Table ... already exists` | That part is already in the database, possibly from an earlier attempt. Reload **Update version**. If the same update stays listed, save the exact error and ask for help before retrying. |
+| The page shows **Invalid update file** after a completed update, with an unexpected layout | An older version of the page can reject a resubmitted form after the update has already completed. Download the latest code and open **Update version** from the menu again. Current code returns to the status page without repeating the completed migration. |
 | Updating from database version **30.3** fails near `IF NOT EXISTS age_restricted` | Download the latest code with `git pull`, then return to **Update version** and click **Update Now** again. The update runner now checks whether the column exists before adding it, on both MySQL and MariaDB. Do not change the database version by hand. |
 | **Update Now** says `Foreign key constraint is incorrectly formed` (errno 150) | [Run plugin tables](#run-plugin-tables) for every plugin, including disabled ones, then click **Update Now** again. |
 | **Update Now** shows another database error | Write down the error and the version. Do not edit the database version. If the site stopped working, restore your backup and ask for help with the exact message. |

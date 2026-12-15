@@ -33,11 +33,13 @@ Subcategories of a marked category are restricted too.
 
 In **Only in the categories marked as age-restricted** mode:
 
-- Until a visitor confirms the age, marked categories and their videos do not appear on the home page, in searches, in category lists or in the API.
-- Opening a video or category link directly shows the age check.
+- Marked categories still appear in the menu, in searches and on the home page.
+- Until a visitor confirms the age, the pictures of their videos are blurred and do not play a preview when the mouse is over them. This includes the Shorts row on the website.
+- Each blurred picture shows a **18+ Confirm age** button. It opens the age check over the page; **Cancel** (or the Esc key) closes it, and after confirming the page reloads with the normal pictures.
+- Opening one of those videos or the category shows the age check.
 - After the visitor confirms, everything appears normally on that browser.
 
-Mobile and TV apps: the API hides the same videos. An app can ask for them anyway with `ignoreAgeVerification=1`; then each video says whether the app must ask for the age before playing.
+Mobile and TV apps using the official API: the API leaves those videos out of its lists. An app can ask for them anyway with `ignoreAgeVerification=1`; then each video says whether the app must ask for the age before playing. Other app integrations and feeds can list restricted videos too; they must provide their own age check. App/API JSON responses keep the original image URLs.
 
 In **Whole site** mode, every page shows the age check over the content. Lists are not hidden, and search engines can still read the pages.
 
@@ -60,7 +62,7 @@ The date of birth and the confirmation button are self-declarations: the visitor
 ## Problems
 
 - **The age check does not appear**: check that **CustomizeAdvanced** is enabled and that **Age verification** is not **Disabled**. Administrators never see it: test in a private window without signing in.
-- **A category still appears to visitors**: check that **Age-restricted content** is **Yes** in that category (or its parent category), and wait a few minutes for the cache to refresh.
+- **A marked category still appears to visitors**: this is expected. The category stays in menus and searches; opening it shows the age check. Its video thumbnails are blurred until the visitor is verified.
 - **The setting is missing in Categories**: your database is not updated yet. Open **Update version** in the administrator menu and run the update to version 30.4.
 
 Technical details: [Age verification (technical)](https://github.com/WWBN/AVideo/wiki/Technical-Age-Verification).
