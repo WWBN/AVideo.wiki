@@ -78,6 +78,8 @@ Limits:
 
 **If HLS videos stop playing for visitors** (often with a `403` on a `.key` file in the browser's Network panel): your site is probably behind a proxy or CDN (such as Cloudflare) that hides the visitor's real IP. Configure the proxy to pass the real visitor IP, or turn off `verifyTokenIP`. To confirm protection is the cause, turn off `downloadProtection`, clear the cache and test again.
 
+**If Chromecast connects but the TV stays blank:** the Streamer needs the PlayerSkins Chromecast correction, and the paid VideoHLS plugin needs version 25.13 or newer when distributed. Keep `AlwaysAllowChromeCast` enabled. The TV requests playlists, audio, segments and encryption keys from Google's receiver, so the key's CORS response must also allow that receiver; a successful HTTP status alone is not enough. Version 25.13 also lets the TV get the key without the site address the TV never sends (before it, sites without `ByPassRefererCheck` refused the key). Test a real TV after updating both components. Disabling download protection is not required by the CORS correction. See [Cast a video to a TV](Player-and-PlayerSkins-Plugin#cast-a-video-to-a-tv).
+
 ## Add another audio track in the UI
 
 You can add extra audio tracks (for example, other languages) to an HLS video. The video must have been encoded as HLS by Encoder 6.0 or later, and you must be allowed to edit it.

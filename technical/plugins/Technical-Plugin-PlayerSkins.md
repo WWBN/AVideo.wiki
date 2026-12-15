@@ -16,6 +16,10 @@ Audience: developers, advanced administrators and AI-assisted diagnosis. [Plugin
 
 Confirm the installed plugin version independently of the Streamer version. Configuration defaults below are not a dump of this installation's saved settings.
 
+## Behavior and operational checks
+
+Chromecast (`chromeCast`): the player's `techOrder` must be `['chromecast', 'html5']`. After the viewer picks a TV, @silvermine/videojs-chromecast reloads the source, and Video.js gives it to the `chromecast` tech only if that tech is listed; with `['html5']` alone (February 2025 to December 2026) the TV connected but never received the video. The tech is chosen only while a cast session is connected, so normal playback stays on `html5` (tests/player-chromecast-techorder.test.cjs). The TV then loads the playlist, segments and HLS keys itself from Google's receiver page, without the viewer's session, token or the site's Referer: files on a CDN need Access-Control-Allow-Origin, and with VideoHLS download protection the TV needs AlwaysAllowChromeCast and VideoHLS 25.13 or newer (or `$global['ByPassRefererCheck']`), see Technical-Plugin-VideoHLS.
+
 ## Dependencies
 
 No literal dependency declaration was extracted. This does not prove the plugin is standalone.

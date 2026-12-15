@@ -30,6 +30,14 @@ Open the left menu → **Plugins**, find **PlayerSkins**, click **Edit parameter
 
 More player buttons come from small separate plugins: see [Player utility plugins](Player-Utility-Plugins).
 
+## Cast a video to a TV
+
+1. Connect the computer and the Chromecast to the same network, then open a video in Chrome on the computer.
+2. Click the **Cast** button inside the video player and select the TV.
+3. Start playback and check that both picture and sound appear on the TV. Disconnect Cast to return playback to the browser.
+
+If the TV connects but stays blank, update the Streamer with the PlayerSkins Chromecast correction. For encrypted HLS, also install VideoHLS 25.13 or newer when it is available from your plugin distribution. These are separate components; updating only the Streamer does not update a paid plugin. See [VideoHLS download protection](VideoHLS-Plugin#download-protection) and ask the administrator to check the first failing playlist, audio, segment or key request. HTTP 200 alone does not prove the TV can read the response.
+
 ## Common questions
 
 **Can I replace Video.js with another player?** No. Playback, access checks, ads and statistics are built into the AVideo player. A separate front end can use the embed player and the [AVideo API](AVideo-Platform-API).

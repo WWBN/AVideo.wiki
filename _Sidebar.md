@@ -35,6 +35,7 @@
 - [Only for logged-in users](Making-Content-Available-Only-for-Logged-Users-in-AVideo)
 - [Resolutions by user group](Resolutions-by-User-Group)
 - [Mandatory playback access rules](Playback-Access-Rules)
+- [Age verification](Age-Verification)
 - [Storage options](Storage-Options)
 - [Move and protect video files](Moving-videos-directory-and-securing-files-from-direct-access-to-the-video-source-file)
 - [Video does not play](What-to-do-if-your-video-does-not-play)
