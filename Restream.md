@@ -41,6 +41,12 @@ With the **YouTube** button, Google asks which account to use. After you sign in
 
 **Facebook** and **Twitch** work the same way: after you sign in, a page shows the Facebook page (or your own profile) or the Twitch channel that was connected, with its picture and link. Click **Use this page** / **Use this channel**, or **Choose another page** / **Choose another account**. Twitch connects the account logged in on twitch.tv in that browser; to connect another channel, use **Not you?** on the Twitch screen or log out of twitch.tv first.
 
+### Facebook: no Page appears
+
+If the destination screen shows **No Facebook Pages available**, click **Review Facebook access**. On Facebook, choose **Edit settings** if offered, select the Page, and also select the **Business Portfolio that owns or manages it**. Check the portfolio selector and business assets in Meta Business Suite before choosing: allowing an unrelated portfolio can leave the Page list empty even when business access was granted. Confirm that your Facebook account can create content on the Page and finish the connection. Open **Still need help?** for additional checks and the manual connection option.
+
+**My Profile** is a personal-profile destination; it does not select a Facebook Page. If Facebook does not offer business access, the app owner needs to check the app permissions and Meta App Review status. You can also open Live Producer for the Page and add its stream URL and stream key by hand in **Live → Restream**. Keep the stream key private.
+
 ## Check a destination before the live
 
 The **Health** column of the destinations table shows, for each destination:
