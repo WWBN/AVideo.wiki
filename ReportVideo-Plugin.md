@@ -30,7 +30,13 @@ Each user can report the same video only once ("You already reported this video"
 
 ## Block User
 
-A signed-in viewer can click **Block User** under a video. The videos of that channel are then hidden for that viewer only. Click **Unblock User** to undo it. Blocking does not notify anyone and does not affect other viewers.
+A signed-in viewer can click **Block User** under a video. For that viewer only:
+
+- the videos of that channel are hidden;
+- comments and replies written by the blocked user are hidden on video pages and in **My Comments → Posted** (website and mobile apps);
+- the blocked user can no longer post new comments or replies on the viewer's own videos (they see "You cannot comment on this video"). Comments they already posted stay; the video owner can still moderate them in the comments manager.
+
+Click **Unblock User** to undo it. Blocking does not notify anyone and does not affect other viewers. Administrators are never blocked from commenting.
 
 ## Problems
 
