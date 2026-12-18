@@ -165,6 +165,7 @@ Your browser remembers its own choice. The **Change theme** button (left menu an
 
 - **Add** items (links, pages): [TopMenu plugin](How-to-use-TopMenu-Plug-in), menu **Type** = **Left**. Delete or edit old items in the same place (**Plugins** → **TopMenu** → **Create Menus**).
 - **Remove** built-in items: CustomizeAdvanced options (see [question 5](#5-how-do-i-hide-certain-menu-items)).
+- **Open and close**: use the menu button at the top left. On a computer, choose **Compress Menu** at the bottom of the left menu for icons only; use the expand icon in the same place to restore the labels. Closing the menu with the top-left button and opening it again restores the full menu. On phones and tablets the menu opens over the page and closes when you tap outside it, press Esc or choose an item. These drawer actions keep your computer's menu preference.
 
 The **Contact** item opens a form; the address shown in it is the visitor's own. Messages go to the **E-mail** in **Site Settings → Regular Configuration**.
 
@@ -192,6 +193,10 @@ Check, in this order:
 ## 16. How do I choose which rows appear on the home page?
 
 With the Gallery home page: **Plugins** → **Gallery** → **Edit parameters**. Each row has its own switch, for example `BigVideo`, `Shorts`, `Suggested`, `PlayLists`, `Trending`, `DateAdded`, `MostWatched`, `MostPopular`, `SubscribedChannels`, `Categories`. Turn off the rows you do not want, save, and clear the cache. See [Gallery Plugin](Gallery-Plugin).
+
+For the Netflix layout, use **Plugins → YouPHPFlix2 → Edit parameters → Continue watching**. See [Continue watching in Flix](YouPHPFlix2-Plugin#continue-watching).
+
+In Gallery, the **Continue watching** and **For you** rows are built for each signed-in viewer from their own viewing history. See [How Continue watching and For you choose videos](Gallery-Plugin#how-continue-watching-and-for-you-choose-videos).
 
 ---
 

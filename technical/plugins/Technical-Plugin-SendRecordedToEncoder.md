@@ -8,9 +8,9 @@ Audience: developers, advanced administrators and AI-assisted diagnosis. [Plugin
 
 ## Source baseline
 
-- Review date: 2026-10-29. Method: static source analysis; runtime/provider behavior was not exercised.
+- Reviewed locally on 2026-12-18 with FLV and MP4 probe tests. The links below point to the earlier published source baseline.
 - Code ownership: independently versioned plugin repository.
-- Reported version: `13.6`.
+- Reported version: `13.7`.
 - Source revision: `fe2c3ae9411e109d10ed680a24e35a188ef147ce`.
 - Entry class file: [SendRecordedToEncoder.php](https://gitlab.com/danielnetoDotCom/SendRecordedToEncoder/-/blob/fe2c3ae9411e109d10ed680a24e35a188ef147ce/SendRecordedToEncoder.php).
 
@@ -18,7 +18,9 @@ Confirm the installed plugin version independently of the Streamer version. Conf
 
 ## Behavior and operational checks
 
-The on_publish hook can start recording through Live::controlRecordingAsync(). on_record_done processes completed recordings. Correlate each physical recording, live session and Encoder job. Multiple publishes can create separate files; recording presence does not prove conversion/publication succeeded.
+The on_publish hook can start recording through Live::controlRecordingAsync(). Correlate every physical recording, live history ID and Encoder job. Multiple publishes can create separate files. Check conversion and publication separately.
+
+From 13.7, on_record_done captures the exact stream key history before transferring media. saveDVR rejects a mismatched server for chat association. After saving the linked video the plugin calls Chat2::recordChatSegment when available. FFprobe reads the local file duration. The recorder accepts a UTC Nginx d-M-y-H:i:s suffix when its predicted end is within ten seconds of the callback. Otherwise the start estimate uses the callback time minus the measured duration. DVR uses the capture request time minus duration and is labeled approximate. Download-only requests do not create mappings. Processing continues if Chat2 is absent, older or the probe fails. The optional conversion of public chat to comments remains independent of replay.
 
 ## Dependencies
 

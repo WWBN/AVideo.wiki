@@ -15,6 +15,7 @@ Customize is a paid add-on available from the [AVideo plugin marketplace](https:
 | What | Where |
 | --- | --- |
 | About page, footer, description | **Admin Panel → Settings → Remove Branding** → panel **Customize Footer, About and Meta Description** → **Save** |
+| Public policies | **Plugins** → **Customize** → **Customize Site** → tab **Metadata** → **Public Policies** |
 | Site colors | **Admin Panel → Design → Colors** |
 | Everything in one place | **Plugins** → **Customize Site** button on the Customize row (tabs **Metadata**, **Images**, **Colors**) |
 
@@ -23,12 +24,21 @@ Customize is a paid add-on available from the [AVideo plugin marketplace](https:
 | Setting | Result |
 | --- | --- |
 | **Text for About Page** | The text of your site's About page. |
+| **Public Policies** | The content of the public page at `/policies`. It starts with a general video-site policy template and account-deletion instructions. Review and adapt the template to the site's actual practices and applicable requirements before publishing; it is not legal advice. If the saved content is empty, the default template is shown. The deletion section can be linked directly with `/policies#account-and-data-deletion`. |
 | **Text for Footer** | Replaces the default footer "Powered by AVideo ® Platform" on every page. Leave it empty to show the default footer again. |
 | **MetaTag Description** | The short description of your site that search engines and link previews can show. |
 | **Colors** | Change the main colors of the site. Click **Save**; **Reset** returns to the original colors. |
 | **Images** | Replace the default pictures shown when a video, audio, article, PDF, user or ZIP file has no image of its own. |
 
 The site title and logo are not part of this plugin. Change them in **Admin Panel → Settings → Site Settings** (section **Logo and Title**). The same panel **Title and Logo** is also on **Remove Branding**.
+
+## Publish your policies
+
+Open **Customize Site → Metadata**. Review **Public Policies** before enabling Customize. An enabled plugin shows the template when there is no saved policy or the saved content is empty. Start each section with a **Heading 2** title (toolbar menu **Paragraph** → **Heading 2**) and write normal paragraphs below it; the page lists those titles automatically in its **On this page** index. Choose **Save Policies** to change only this page. The separate **Save** button above it updates About, Footer and Description.
+
+While Customize is off, you can save a draft. The public page shows the built-in default template if no saved policy is available; custom saved content is shown when Customize is enabled. To publish custom content, enable Customize and open **View the Policies page** in a signed-out window. Visitors can read `/policies` before signing in or completing the site age check. If you clear the editor and choose **Save Policies**, the default template is shown again.
+
+If the editor reports that the text is too long, shorten it or remove formatting and save again. The previous version remains available.
 
 ## Common problems
 

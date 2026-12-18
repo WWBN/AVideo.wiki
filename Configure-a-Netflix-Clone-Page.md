@@ -20,6 +20,7 @@ Open the left menu → **Plugins**, find **YouPHPFlix2**, click **Edit parameter
 | **Suggested row**, **Trending row**, **Newest videos row**, **Most popular row**, **Most watched row**, **Alphabetical row**, **Category rows**, **Channel rows**, **Series and playlists rows** (`Suggested`, `Trending`, `DateAdded`, `MostPopular`, `MostWatched`, `SortByName`, `Categories`, `Channels`, `PlayList`) | Turn each row on or off. The alphabetical row is off by default. |
 | **... row title** (for example `TrendingCustomTitle`) | Your own title for that row. |
 | **Slide the ... row automatically** (for example `TrendingAutoPlay`) | The row moves to the next page every 10 seconds. |
+| **Continue watching** (`ContinueWatching`) | Show the signed-in viewer's unfinished videos first. Enabled by default. See [Continue watching](YouPHPFlix2-Plugin#continue-watching). |
 | **Favorites row**, **Watch Later row** (`Favorites`, `WatchLater`) | Rows with the logged-in user's Favorites and Watch Later lists. |
 | **Videos per row** (`maxVideos`) | How many videos each row loads (default 20). |
 | **Only suggested categories** (`CategoriesShowOnlySuggested`) | Show only categories marked as suggested. |

@@ -19,7 +19,7 @@ A video appears in the Shorts row when its duration is between the minimum and m
 | `shortMinDurationInSeconds` | 2 | Shortest video, in seconds |
 | `shortMaxDurationInSeconds` | 60 | Longest video, in seconds |
 
-The Shorts row is ordered like the **Trending** list and loads more shorts as the visitor scrolls the row.
+The Shorts row is ordered like the **Trending** list and loads more shorts as the visitor scrolls the row. In Gallery search results, it uses the same search term as the rest of the page. If no shorts match, the row and its controls disappear.
 
 ## Show or hide the row on the home page
 

@@ -8,6 +8,14 @@ It does not choose the home page layout. For that, see [Homepage Layout Options]
 
 Open the left menu → **Plugins**, find **Layout**, click **Edit parameters**, change an option and click **Save changes**.
 
+## Using the left menu
+
+1. Use the menu button at the top left to open or close the menu.
+2. On a computer, choose **Compress Menu** at the bottom of the menu to show icons only. The expand icon in the same place restores the labels. Closing the menu and opening it again also restores the full menu.
+3. On a phone or tablet, the menu opens over the page. Tap outside it, press **Esc** or choose a page to close it. Expanding categories or opening **Change theme** keeps the menu open.
+
+The browser remembers the computer's menu choice. Opening or closing the phone/tablet drawer does not replace that preference.
+
 ## Options
 
 | Option | When turned on |

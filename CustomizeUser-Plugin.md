@@ -65,7 +65,7 @@ More: [User permissions](Users-Permissions).
 | `allowDonationLink`, `allowWalletDirectTransferDonation` | off | Donation buttons; see [YPTWallet: donation from wallet](YPTWallet-Usage#donation-from-wallet) |
 | `donationLinkWhoCanUse` (**Who can use the Donation Link**) | All Users | With **Selected user groups**, only admins and members of user groups with the permission **Can use Donation Link** ([Permissions plugin](Permissions-Plugin)) can set a donation link and show its button |
 | `donationButtonLabel`, `donationWalletButtonLabel`, `defaultDonationMessage` | Donation / Donate from your wallet / Thank you for your great content! | Texts of the donation buttons and the default donation message |
-| `UsersCanCustomizeWalletDirectTransferDonation` | off | Lets each channel owner customize their wallet donation button |
+| `UsersCanCustomizeWalletDirectTransferDonation` | off | Lets creators set suggested wallet amounts, labels, thank-you messages and icons in **My Account → Donations Options**. Viewers confirm the amount separately. |
 | `disableCaptchaOnWalletDirectTransferDonation` | off | Removes the captcha from wallet donations |
 
 ## Locked out after changing an option

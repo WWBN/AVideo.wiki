@@ -77,15 +77,25 @@ Viewers can donate from their wallet to the creator of a video or live. This is 
 
 | Option | What it does |
 | --- | --- |
-| `allowWalletDirectTransferDonation` | Shows the donation button next to the player (off by default) |
+| `allowWalletDirectTransferDonation` | Shows a wallet button by the player and in the local Chat2 header (off by default) |
 | `donationWalletButtonLabel` | Button text (default **Donate from your wallet**) |
 | `UsersCanCustomizeWalletDirectTransferDonation` | Creators get a **Donations Options** tab in **My Account** to create their own buttons (value, label, thank-you message, flying icon) |
-| `defaultDonationMessage` | Default message of a donation |
+| `defaultDonationMessage` | Prefills the optional message. The viewer can change or clear it. |
 | `disableCaptchaOnWalletDirectTransferDonation` | Removes the captcha from the donation form |
 
-The viewer must be logged in and have enough balance. The whole amount goes to the creator's wallet; the site keeps nothing. The creator can then withdraw it (see [Withdrawl funds](#withdrawl-funds)).
+### Send a donation
 
-![Donation from the AVideo wallet](https://user-images.githubusercontent.com/18009293/179529446-97f05cc4-4a9e-4bef-9c93-297ce09affaf.png)
+1. Sign in and select **Donate from your wallet** by the player or the **heart** at the top of the chat. Check the channel name and your wallet balance. On your own channel, the form is a preview.
+2. Pick a suggested amount or enter your own. Picking an amount only fills in the form. You can change or clear the message. **Your name, amount and message may be public in the chat and recording.**
+3. Enter the verification code if requested. Check the total on **Confirm donation** and press it once. **Donation sent!** shows the amount and your updated balance.
+
+If the connection drops before confirmation, check your wallet history before trying again. The full amount goes to the creator's wallet. The creator can [withdraw the funds](#withdrawl-funds).
+
+### Set up your channel's thank-you
+
+When customization is enabled, open **My Account → Donations Options**. Each suggested amount can have a label, a thank-you and a flying icon. Use `{user}` for the viewer's name and `{value}` for the formatted donation. For example, `Thank you, {user}, for supporting us with {value}!` The icon also works with the standard thank-you when the custom text is blank. Without custom amounts, the form suggests 2, 5, 10 and 25 in the site's wallet currency.
+
+See [how a donation appears in the live chat and replay](Chat2-Plugin#donations-in-the-chat).
 
 ### 💲 **Virtual Currency**
 

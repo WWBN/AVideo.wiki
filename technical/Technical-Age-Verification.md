@@ -58,7 +58,7 @@ With native methods, app callers without a cookie are `required` unless the auth
 
 ## Site mode
 
-`CustomizeAdvanced::getFooterCode()` adds `getSiteOverlayHTML()` on home and watch/embed pages: a fixed overlay that blurs the page, locks scrolling and pauses media. It is not shown on sign-in, sign-up, password recovery, e-mail confirmation, help and about pages. Listings are not filtered and pages remain readable by crawlers.
+`CustomizeAdvanced::getFooterCode()` adds `getSiteOverlayHTML()` on home and watch/embed pages: a fixed overlay that blurs the page, locks scrolling and pauses media. It is not shown on sign-in, sign-up, password recovery, e-mail confirmation, help, About, public Policies (`/policies`) or the Didit return page. The Cache plugin skips full-page HTML caching for `view/policies.php` so visitors see policy updates and removals immediately. Listings are not filtered and pages remain readable by crawlers.
 
 ## Cache keys
 

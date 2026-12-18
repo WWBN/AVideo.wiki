@@ -21,6 +21,8 @@ Chat2 is a paid add-on, available from the [AVideo plugin marketplace](https://s
 | **Show on Live Streams** | on | Chat on live pages |
 | **Show on Channel Pages** | on | Chat on user channel pages |
 | **Show on Video Pages** | on | Chat on video pages |
+| **Replay Live Chat on Recordings** | on | Play the public conversation alongside a linked live recording |
+| **Estimate Timing for Older Recordings** | on | Allow a labeled estimate for a single recording with a matching duration and chat |
 | **Show on Embedded Videos** | off | Chat when a video is embedded on another site |
 | **Show on Mobile Devices** | on | Chat on phones and tablets |
 | **Start Minimized** / **Start Minimized on Mobile** | off | The chat opens closed |
@@ -31,7 +33,40 @@ Chat2 is a paid add-on, available from the [AVideo plugin marketplace](https://s
 | **Disable Multiple Chat Rooms** | off | Removes the **More Chat Rooms** option from the chat menu |
 | **Disable Chat Sounds** | off | No sound for new messages |
 
+On a desktop channel page, opening chat makes room for the panel on the right. Minimize it to get the full width back. On screens up to 768 px wide, chat opens over the channel. A hidden chat leaves no empty column.
+
 The Chat2 row in **Admin Panel → Plugins** also has these buttons: **Chat Rooms** (list of rooms), **Manage Attachments** and **API**.
+
+## Customize the chat
+
+Each message is one line: the time, the person's picture and name, then the text. Every person keeps the same name color. The channel owner's name is highlighted with a crown, moderators have a shield, and your own messages have a colored bar on the left. Private conversations keep a different background for your messages.
+
+Select the **Appearance** sliders in the header. Set the text size, choose **Compact layout** or hide avatars and timestamps. Changes appear immediately and stay in this browser. **Reset** restores the site defaults. Use the **…** button on a message to see its available actions.
+
+Scroll up to read earlier messages. **Latest messages** shows the unread count and takes you back to the conversation.
+
+Administrators can set the default font size, compact layout, avatars, timestamps and overlay opacity under **Plugins → Chat2 → Edit parameters**. Leave **Chat Accent Color** empty to use the site theme or enter a color such as `#265EA9`. Existing custom styles still apply.
+
+## Show a transparent chat in OBS
+
+1. Open the public room for your stream and choose **Appearance**.
+2. Under **Transparent overlay**, set **Message background**. Use 0% to leave just the text and avatars over the video.
+3. Click **Copy link**. In OBS, add a **Browser** source and paste the link into its URL field. Other publishers with a browser source can use the same link.
+4. Check the preview and send a test message from the site. Use the link for the correct live session when you start another stream.
+
+The link omits account credentials. A restricted room still requires access in the browser source. To preview additional embed options, use the chat iframe builder and select **Transparent OBS overlay**.
+
+## Watch the chat on a recording
+
+Update Chat2 to **26.0** and SendRecordedToEncoder to **13.7**. Apply the Chat2 table update in **Admin Panel → Plugins**. Enable **Show on Video Pages** and **Replay Live Chat on Recordings**. Record a live stream with the local Chat2 room enabled.
+
+Open the resulting video. **Live chat replay** follows the player when you pause, jump to another point or change speed. The replay is read-only. Private messages stay out of the recording. Scroll up to read earlier messages and use **Follow playback** to catch up.
+
+**Approximate timing** means the exact recording start could not be verified. Older videos qualify only when a single recording is linked to the session, its duration matches within five seconds and public chat exists in that interval. A regular upload, a title containing “live” or a split recording without timing data cannot establish a replay.
+
+On sites with age verification, viewers must complete it before they can read a live chat or its replay. The broadcaster always sees the chat of their own live.
+
+The recorder's **Live Chat to Comments** feature is separate. You can leave it off when you only want synchronized chat.
 
 ## Chat menu for owners and moderators
 
@@ -41,7 +76,7 @@ The channel owner, the chat moderators and administrators see extra actions in t
 - **Poll Opinions** (see below)
 - **Moderators**: choose users who can moderate your chat
 - **Ban From Chat** / **Remove Ban From Chat**, and **Manage Bans**
-- **Clear Chat**
+- **Clear Chat** asks for confirmation. It removes public messages from the current conversation, including its replay. Private messages and other live sessions are preserved.
 - **Allow Attachments**: allow or block images in your room
 - **Embed Codes** and **Links**: copy the code or link to show the chat on another page
 
@@ -63,7 +98,7 @@ The channel owner, the chat moderators and administrators see extra actions in t
 
 Any signed-in viewer can hide the messages of another user:
 
-1. Move the mouse over one of that user's messages and click the **Ignore User** button.
+1. Open **…** on one of that user's messages and click **Ignore User**.
 2. Their messages are hidden and replaced by "*name* ignored".
 3. To show them again, click **Unignore User** on one of the hidden messages.
 
@@ -73,8 +108,11 @@ This only affects your own view. Other people still see the messages.
 
 ## Donations in the chat
 
-- A green **Donate** button appears at the top of the chat when the channel owner has set a donation link. Donation links are turned on with the `allowDonationLink` option of the [CustomizeUser plugin](CustomizeUser-Plugin).
-- When a viewer donates from their wallet, Chat2 posts the donation in the chat. See [Donation from wallet](YPTWallet-Usage#donation-from-wallet).
+Click the **heart** in the chat header to [donate from your wallet](YPTWallet-Usage#donation-from-wallet) when the site offers this option. Picking an amount fills in the form. Check the channel and the total, then choose **Confirm donation**. A separate external donation link can also appear when the channel owner sets one and the site enables `allowDonationLink`.
+
+After a successful wallet donation, the public chat shows the viewer's name, amount and optional message on a card. The channel's thank-you appears below it. The card and its brief animation use the site's primary color or the **Chat Accent Color** you chose. Larger amounts have a slightly stronger side border and background tint. Editing the message or voting on it does not restart the animation. If your device requests reduced motion, you still see the card.
+
+In a recording with **Live chat replay**, the card follows the video time. Seeking back shows it again without replaying the celebration. A new donation made on the recording page stays out of the original live timeline.
 
 ## Image attachments
 
@@ -112,7 +150,7 @@ Room owners open the chat menu (**⋮**) and use the **Allow Attachments** check
 
 ### Delete a user's images
 
-- **In your room**: move the mouse over a message from that user and click the paperclip button (**Delete User Attachments in this Chat**). This removes all of that user's images from your room.
+- In your room, open **…** on a message from that user and click the paperclip button (**Delete User Attachments in this Chat**). This removes all of that user's images from your room.
 
 ![Delete attachments in a room](https://github.com/user-attachments/assets/8c2ce0d8-7c22-4d6a-ad84-34c713a634a8)
 

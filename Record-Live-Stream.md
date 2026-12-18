@@ -62,6 +62,12 @@ sudo /usr/local/nginx/sbin/nginx -t && sudo systemctl reload nginx-rtmp
 
 Broadcasters can also use the **Start Record** and **Stop Record** buttons on the live page while live.
 
+## Keep the chat in sync with the recording
+
+Use SendRecordedToEncoder **13.7** and [Chat2 **26.0**](Chat2-Plugin#watch-the-chat-on-a-recording) with its table update installed. With local Chat2 enabled, the recorder saves the live session and timing for the resulting video. Keep FFprobe available on the Streamer so it can read the recording duration.
+
+Open the finished video and check **Live chat replay**. Pause and seek to verify that the messages follow the player. **Approximate timing** indicates an estimated start, including DVR clips. A recording can finish encoding even if chat timing is unavailable. Copying chat into the comments is optional.
+
 ## Plugin options
 
 | Option | Default | What it does |

@@ -16,6 +16,10 @@ Audience: developers, advanced administrators and AI-assisted diagnosis. [Plugin
 
 Confirm the installed plugin version independently of the Streamer version. Configuration defaults below are not a dump of this installation's saved settings.
 
+## Behavior and operational checks
+
+Wallet donations (local CustomizeUser 4.1, 2026-12-18). The player and Chat2 header share actionButton.php, walletDonation.css and walletDonation.js. POST prepare=1 to donate.json.php while signed in to load the current balance, a short-lived token and a donationId. The form refreshes these only while open. Confirmation rechecks the request, token, configured CAPTCHA, recipient, room when supported, wallet precision and message length. Objects/WalletDonation.php resolves creator presets by index, including zero, and checks expectedValue against the current price. The owner's own form is a preview. Install the updated Streamer and Chat2 together for the full display and room checks. The external donation URL is independent. See tests/Security/WalletDonationTest.php.
+
 ## Dependencies
 
 | Plugin | Required by declaration | Source reason |

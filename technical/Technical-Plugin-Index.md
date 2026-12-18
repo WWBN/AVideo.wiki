@@ -99,7 +99,7 @@ Every plugin reference is stored in this wiki, including independently versioned
 | [Backup](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-Backup) | `4.0` | Backs up database/media data and exposes synchronization, retention and restore operations. |
 | [Blackblaze_B2](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-Blackblaze_B2) | `4.7` | Transfers media to Backblaze B2 and generates public or authorized object URLs. |
 | [CertifyComplete](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-CertifyComplete) | `2.8` | Generates course-completion PDF certificates with configured payment/integration checks. |
-| [Chat2](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-Chat2) | `25.7` | Provides chat rooms, messaging, moderation and real-time transport integration. |
+| [Chat2](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-Chat2) | `26.0` | Provides live chat, moderation, transparent overlays and synchronized recording replay. |
 | [Customize](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-Customize) | `2.0` | Customizes About content, the footer and descriptive site metadata. |
 | [DiskUploadQuota](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-DiskUploadQuota) | `5.2` | Enforces storage quotas and manages quota-plan purchase flows. |
 | [FansSubscriptions](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-FansSubscriptions) | `3.7` | Manages creator subscriptions and associated access/renewal behavior. |
@@ -119,7 +119,7 @@ Every plugin reference is stored in this wiki, including independently versioned
 | [PromoteVideos](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-PromoteVideos) | `2.6` | Adds promoted-video/channel presentation sections. |
 | [Rebroadcaster](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-Rebroadcaster) | `5.1` | Schedules prerecorded videos for live rebroadcast and optional restreaming. |
 | [SecureVideosDirectory](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-SecureVideosDirectory) | `8.7` | Adds controlled file delivery and protection for hosted video sources. |
-| [SendRecordedToEncoder](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-SendRecordedToEncoder) | `13.6` | Starts/stops live recording and sends recordings or DVR clips to the Encoder. |
+| [SendRecordedToEncoder](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-SendRecordedToEncoder) | `13.7` | Starts/stops live recording and sends recordings or DVR clips to the Encoder. |
 | [SignUpAgreement](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-SignUpAgreement) | `3.3` | Presents configured signup and popup agreements. |
 | [Subscription](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-Subscription) | `9.8` | Grants time-limited subscription plans and dynamic user-group membership. |
 | [SubtitleSwitcher](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-SubtitleSwitcher) | `8.4` | Manages subtitle tracks and language selection. |

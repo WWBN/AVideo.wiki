@@ -2,19 +2,35 @@
 
 # Technical: Chat2 plugin
 
-Provides chat rooms, messaging, moderation and real-time transport integration.
+Provides live chat, moderation, transparent overlays and synchronized recording replay.
 
 Audience: developers, advanced administrators and AI-assisted diagnosis. [Plugin catalog](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-Index).
 
 ## Source baseline
 
-- Review date: 2026-10-29. Method: static source analysis; runtime/provider behavior was not exercised.
+- Reviewed locally on 2026-12-18 with MariaDB, Chrome and Socket.IO. The links below point to the earlier published source baseline.
 - Code ownership: independently versioned plugin repository.
-- Reported version: `25.7`.
+- Reported version: `26.0`.
 - Source revision: `a1e36ace0961fad10ef4e94dbd1bc8f6677889c7`.
 - Entry class file: [Chat2.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php).
 
 Confirm the installed plugin version independently of the Streamer version. Configuration defaults below are not a dump of this installation's saved settings.
+
+## Behavior and operational checks
+
+Chat2 26.0 retains chat_messages and adds nullable created_timestamp_ms plus idx_chat_replay and idx_chat_pin. Run the plugin updater so ChatReplay::upgrade() also applies the additive schema changes to existing tables. The new chat_replay_segments table maps videos_id and video_start_ms to an interval of the original live_transmitions_history_id. The start is inclusive and the end exclusive. Playback time in milliseconds equals video_start_ms + message time − recording_start_ms + sync_offset_ms. Earlier rows fall back to created_php_time in seconds. A video deletion cascades to its mapping.
+
+The watch page resolves videos.live_transmitions_history_id, owner or company and room from server records. replay.json.php rechecks viewing status, password and access rules on every request. The client provides videos_id, from, until and optional after and previous. Responses contain up to 40 preceding entries and 200 forward entries in a window of at most 30 seconds. Continue with cursor.at and cursor.id, even when the next ID is smaller. At a whole-second tie, legacy rows with NULL created_timestamp_ms precede precise rows. Each group is ordered by ID. Only public messages are returned. Blocked senders and ignored accounts are filtered. Files and polls appear as labels. The read-only iframe follows Video.js or HTML video time and resets its queue on seek.
+
+enableChatReplay and estimateLegacyReplay default to enabled. Legacy estimation requires one linked recording within five seconds of the finished session duration and matching public messages. Missing or ambiguous timelines leave the current channel chat off that recording. Live delivery uses ID notifications with HTTP reconciliation. Local replay does not require a socket server. Existing external rooms retain their own embed.
+
+Live chat endpoints (getRoom, getChatTotalNew, getSocketMessages, sendMessage and actions) call Chat2::canReadRoom(): the room must belong to the session owner or company, the viewer must pass ban, block, live access and age verification checks. The broadcaster (session owner or room user) is exempt from age verification on their own session, like AgeVerification::requireForLive(); covered by tests/room-access-database.php <history> <other user> on a site with age verification enabled. If the replay schema step fails, ChatReplay::upgrade() logs the error and returns false, so the plugin version stays unchanged and the updater retries instead of stopping. An edit must match the stored live session and public room or private recipient. Authors and public room moderators retain their existing permissions within that conversation. Run php tests/Security/message-edit.php from the Chat2 checkout.
+
+Timing precision measured on the local Docker stack (2026-12-18, Nginx record suffix in UTC): the Nginx suffix has whole-second resolution, so the replay start is truncated and messages appear about 0.6 s later than the frame produced when they were sent, with no drift over the recording. HLS latency can delay a viewer’s reaction relative to the recorded frame. Positive sync_offset_ms delays display and negative values advance it. There is no adjustment screen yet.
+
+The appearance controls use chatFontSize, chatCompact, chatAvatars, chatTimestamps, chatAccent and chatOverlayOpacity. Browser preferences are local. The generated OBS URL combines iframe, bubblesOnly, removeChatTextBox, hideBubbleButtons, noFade and doNotAllowUsersSendMessagesToEachOther with fontSize, avatars, compact, timestamps and bubbleOpacity. No login credentials are copied. Message layout (2026-12-18): addMessage() moves the time before the author and the .message text right after it, so each message reads on one line; actions open on a row below the text. The room owner gets .chat2-owner (accent name chip with crown, also on their own messages) and moderators .chat2-moderator. Own public messages show an inset accent bar; private conversations hide names and keep the me-bubble tint. replay.js uses the same order, marks the owner from the data-room attribute of replay.php and colors names with --chat-hue (user ID × 137 mod 360, the hue of generateReadableColor()). Covered by tests/replay.test.js.
+
+Wallet donations (local Chat2 26.0, 2026-12-18). Chat2::afterDonation() writes the donor's public comment or fallback with super_chat_value and a separate reply by the channel. The thank-you supports {user}, {value} and a badge. Only positive saved amounts receive a donationLabel. Live and replay cards use the theme's primary button color or the configured chatAccent. At 5 and 20 wallet units, the side border thickens and the tint increases. Only a newly notified and reconciled paid message triggers a short burst, with at most one burst per panel at a time. History loads and replay seeks never trigger it. Edit and vote notifications carry update=1 so clients refresh the message without a new unread count or a celebration. Donor comments preserve literal badge and poll text. A separate channel reply can still display a badge. The original live history ID scopes the card to the recording. Video donations always omit live history on both messages, even when a saved button contains a history ID. The card uses the existing amount column and the current wallet format. Earlier messages without an amount are unchanged. Run tests/donation.php, the socket and replay database checks and the Node tests in the Chat2 checkout.
 
 ## Dependencies
 
