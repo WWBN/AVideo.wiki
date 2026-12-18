@@ -34,6 +34,8 @@ Deployment limit verified on 2026-11-30: an automatic restream start already in 
 
 Keep `Live.php`, the callback endpoint and its data-class helpers together. Before deployment, arrange a quiet point with no outstanding restream starts, or design a separate staged rollout that first adds destination fields at the minting sites and drains requests carrying the old format before enabling enforcement. A staged rollout leaves the previous callback behavior in place until enforcement, so it is an operational trade-off rather than a completed security deployment. Waiting only after enforcement does not restore dropped callbacks. Do not accept unbound legacy tokens as a compatibility fallback. No live-server/FFmpeg integration or deployment was performed in this review; choosing an uninterrupted in-flight recovery mechanism requires a separate behavior decision.
 
+latestOrLive embed title (2026-12-18): the message posted to the parent page carries `title` as HTML (Live::getTitleFromKey() adds the live index `<small>(n)</small>`, lock/private icons and a status comment) for parents that insert it as HTML (JosephZ), and `titleText`, the same title as plain text. The page `<title>` and the Gallery Now Playing caption (BigVideoLive.php) use `titleText`; putting `title` in a text context printed its markup on the home page. Covered by tests/Unit/LatestOrLiveTitleTextTest.php.
+
 ## Dependencies
 
 | Plugin | Required by declaration | Source reason |

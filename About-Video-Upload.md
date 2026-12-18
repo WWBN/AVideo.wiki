@@ -59,6 +59,10 @@ See [Local Encoder: download, setup and when to use it](Local-Encoder).
 
 ### 2. Encode video and audio — Web Encoder
 
+If the Web Encoder asks for a valid audio or video file, open the original in a player and check it before uploading again. Changing a filename to end in `.mp4` does not convert the file. For **Import Video**, paste the video page or media link. An image link won't work.
+
+On a public demo with shared accounts, you may see **Too many requests** after several uploads. Wait up to ten minutes before starting another video. Existing videos can still finish processing.
+
 **Pros**
 
 - Accepts most video and audio formats from phones, cameras and editing programs.
