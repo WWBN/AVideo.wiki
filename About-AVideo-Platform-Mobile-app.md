@@ -15,14 +15,8 @@ You could use this app on any AVideo Platform instance: enter the URL of your AV
 * The Android app used the phone camera to broadcast a live stream.
 * The iOS version did not support live broadcasting.
 
-### You can find our Android app [here](https://play.google.com/store/apps/details?id=platform.avideo.com)
+### Which app should I install now?
 
-#### Or you can scan this QR Code:
-
-<img src="https://platform.avideo.com/website/assets/151/images/frame.png"  width="300px"  />
-
-### About the iOS Version of AVideo Platform App.
-
-The old iOS app is not maintained. Use [YPT Media](YPT-Media-Mobile-app) on iOS and Android.
+Use the [current app download links](YPT-Media-Mobile-app#download). Look for **Live Streamer** by YPT on Google Play or **YPT Media** on the App Store. To connect, open **Mobile → Connect Mobile App** on your AVideo site.
 
 Site settings for the older AVideo mobile apps are in the [MobileManager plugin](MobileManager-Plugin). See also [Mobile App (Deprecated – Ionic Angular)](<Mobile-App-(Deprecated-–-Ionic-Angular)>).

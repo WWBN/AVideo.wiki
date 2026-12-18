@@ -17,7 +17,7 @@ Go to **Admin Panel → Plugins**, find **MobileManager**, and click **Edit para
 | `hideViewsCounter`, `hideLikes`, `disableComments` | Hide those items in the app. |
 | `EULA` | End-user license text shown in the app. |
 | `themeDark`, `portraitImage`, `netflixStyle` and the `netflix...` options | Look of the app's home screen. |
-| `playStoreApp`, `appleStoreApp` | Store links for the app. |
+| `playStoreApp`, `appleStoreApp` | Store links used in the web app manifest. The default Android link opens [Live Streamer by YPT](YPT-Media-Mobile-app#download). Keep your own store links if you have a branded app. |
 | `pwa_background_color`, `pwa_display`, `pwa_scope` | Background color, display mode and scope of your site's web app manifest (used when a visitor installs the site from the browser). |
 
 Use HTTPS. Never put administrator passwords or the API secret inside an app you distribute.

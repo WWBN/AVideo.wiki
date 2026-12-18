@@ -2,7 +2,7 @@
 
 MobileYPT connects your AVideo site to the **YPT Media** mobile app. The plugin is free and included in AVideo, and it needs the [API plugin](API-Plugin). See [YPT Media mobile app](YPT-Media-Mobile-app) for how users connect the app.
 
-When enabled, the left menu shows a **Mobile** section with **Connect Mobile App**.
+When enabled, the left menu shows a **Mobile** section with **Connect Mobile App**. The [app download](YPT-Media-Mobile-app#download) is listed as **Live Streamer** by YPT on Google Play and **YPT Media** on the App Store.
 
 ## Settings
 
