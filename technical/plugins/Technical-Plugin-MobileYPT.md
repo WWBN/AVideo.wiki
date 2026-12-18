@@ -16,6 +16,10 @@ Audience: developers, advanced administrators and AI-assisted diagnosis. [Plugin
 
 Confirm the installed plugin version independently of the Streamer version. Configuration defaults below are not a dump of this installation's saved settings.
 
+## Site-specific mobile downloads
+
+Connect Mobile App uses `androidAppName`, `androidAppUrl`, `iosAppName` and `iosAppUrl` in MobileYPT. Each URL takes precedence over the matching custom MobileManager `playStoreApp` or `appleStoreApp`, then the standard listing. The web app manifest remains independent. The Marketplace `/mobile/qrcode/` GET endpoint accepts those four fields. For one listing, `getAppUrl` selects the platform by store. Percent-encode the complete URL as one query value. Use an HTTPS `play.google.com/store/apps/details?id=...` or `apps.apple.com/.../app/.../id...` listing. The platform-specific URL wins over `getAppUrl`. The QR and Open App use the same `ypt.me/deep-links/` URL with `fallbackAndroid` and `fallbackiOS`. Both services validate store links independently. Deploy the redirect handler and Marketplace before enabling custom links in the Streamer. Regenerate the code after changing settings. Never share a signed-in QR or the full connection URL.
+
 ## Dependencies
 
 Local socket expiry review (2026-12-01, uncommitted Streamer changes): `getConfiguration.json.php` supplies an ordinary socket token even when configuration is requested by an admin, preserving the account identity and long-lived mobile connection while excluding administrative presence. This uses the optional fourth argument of `getEncryptedInfo()` and must ship with that Streamer helper. Existing ordinary/anonymous tokens remain accepted. Previously cached admin-bearing configuration URLs need a one-time configuration reload. HTTP admin permissions are unchanged. See [YPTSocket technical behavior](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-YPTSocket); native app execution was not tested.

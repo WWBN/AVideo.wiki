@@ -1,8 +1,10 @@
-# Live Streamer for Android and YPT Media for iOS
+# Connect the AVideo mobile app
 
-The AVideo mobile app has a different name in each store. You can watch videos and live streams, listen to audio, manage playlists, receive notifications and access supported pay-per-view content.
+You can watch videos and live streams, listen to audio, manage playlists, receive notifications and access supported pay-per-view content.
 
 ## Download
+
+Open **Mobile → Connect Mobile App** on your site and use the store badge for your phone. Some sites offer [their own app](MobileYPT-Plugin#use-your-own-app). The standard downloads are listed below.
 
 - **Android** — [Live Streamer by YPT on Google Play](https://play.google.com/store/apps/details?id=ypt.livestreamer)
 - **iPhone and iPad** — [YPT Media on the App Store](https://apps.apple.com/us/app/ypt-media/id6446800479)
@@ -19,7 +21,7 @@ The AVideo mobile app has a different name in each store. You can watch videos a
 2. Open the left menu (☰).
 3. In the **Mobile** section, select **Connect Mobile App**.
 4. Keep the window open and note the temporary code (`XXXX-XXXX`).
-5. If you need the app, scan the QR code with your phone camera or tap **Open App** on your phone. Install **Live Streamer** on Android or **YPT Media** on iOS. If you already have the app, open it directly.
+5. If you need the app, scan the QR code with your phone camera or tap **Open App** on your phone. Install the app shown for your site. If you already have it, open it directly.
 6. On the app's login screen, select **Code** if prompted, enter the temporary code and tap **Login**.
 7. Confirm that the expected site and account appear, then play a video.
 
@@ -50,4 +52,4 @@ A white-label app can show a push for every new video and live stream. Set it up
 
 **Why does a video work on the website but not in the app?** Check media format, privacy/payment rights, HTTPS, API access, app version, and the failed request in AVideo logs.
 
-**Why does Google Play show Live Streamer?** This is the Android name for the app. If an older QR code opens an unavailable listing, use the [download link above](#download) and generate a fresh connection code.
+**Why does Google Play show Live Streamer?** This is the standard Android app. If you expected a different app, reopen **Connect Mobile App** and check the Google Play badge. Ask the site owner to verify the link if it still looks wrong.
