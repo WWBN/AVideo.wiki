@@ -13,7 +13,7 @@ Go to **Admin Panel → Plugins**, find **API**, and click **Edit parameters**.
 
 | Option | What it does |
 | --- | --- |
-| `APISecret` | The server-wide secret for trusted integrations. A random value is created automatically. Change it if it leaks. |
+| `APISecret` | The server-wide secret for trusted integrations. If you never saved it, the default is derived from the site's installation salt. On sites first installed with version 29.0 or older, set your own long random value (see [GHSA-cgxg-w55c-w2m3](https://github.com/WWBN/AVideo/security/advisories/GHSA-cgxg-w55c-w2m3)). Change it if it leaks, then update the integrations that use it. |
 | `documentationAllowedIPs` (**Documentation allowed IPs**) | IP addresses that may open the API documentation without signing in. Empty = administrators only. It does not give access to the API itself. |
 | `standAloneFFMPEG` | Address of an external FFmpeg server, if you use one (see [External FFmpeg server](External-FFMPEG-Server-Setup)). |
 
