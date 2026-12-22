@@ -35,6 +35,20 @@ Treat the stream key like a password. To change it, click **Reset Key** on the l
 
 Set the **Title** and **Description** and click **Save Stream Settings** before you start streaming in OBS.
 
+### Several lives at the same time
+
+With **Allow Multiple Lives Per User** on (the default), you can broadcast more than one live at a time, for example one camera per room. Each live uses your stream key with a different number at the end (for example `-2`).
+
+The **Default title** in **Stream Settings** is used by every live that has no title of its own. Those lives show their number after the title, for example *My Show (2)*. If the default title is empty, your channel name is shown instead.
+
+To give one live its own title:
+
+1. On your live page, find the **Individual Stream Titles** box under **Stream Settings**. It lists the lives that are on now, the ones that already have a title and the next one you can start.
+2. Click **Edit** next to the live, type the title and click **Save** (or press Enter). The live keeps broadcasting; viewers see the new title on the site.
+3. To go back to the default title, click **Use default title**.
+
+A title stays with that number: it is used again the next time you broadcast on it, also after **Reset Key** or on another live server. Lives started by a schedule, a playlist or the [Rebroadcaster](Rebroadcaster-Plugin) keep the title those features give them.
+
 ### Good starting settings for OBS
 
 | Setting | Value |
@@ -73,6 +87,7 @@ Use the [YPT Media app](YPT-Media-Mobile-app): sign in to your site in the app, 
 | OBS cannot connect | Check that the live server runs and port 1935 is open. See [Common NGINX RTMP errors](Common-NGINX-RTMP-Live-Server-Installation-Error-and-How-to-Resolve-It). |
 | OBS connects, then disconnects after a few seconds | AVideo refused the stream: copy **both** the Server URL and the key again from the live page (after **Reset Key** the old Server URL no longer works). Then [check the callback](Common-NGINX-RTMP-Live-Server-Installation-Error-and-How-to-Resolve-It#check-that-the-callback-reaches-avideo). |
 | OBS is connected but nothing plays | See [A live stream does not play](What-to-do-if-your-live-does-not-play). |
+| All my simultaneous lives have the same title with a number | Give each live its own title in **Individual Stream Titles** (see [Several lives at the same time](#several-lives-at-the-same-time)). |
 | The title or description does not change | Click **Save Stream Settings** and reload the page. If the title changes back by itself, a [Rebroadcaster](Rebroadcaster-Plugin) broadcast on your channel replaced it with a video title. |
 | The camera or microphone does not open | Use HTTPS, allow the browser permission, close other apps using the camera. |
 | Viewers see buffering | Use 720p, 30 FPS, about 2,500 Kbps (table above); test the broadcaster's upload speed. More: [Viewers say the live buffers](What-to-do-if-your-live-does-not-play#viewers-say-the-live-buffers-or-keeps-loading). |

@@ -38,7 +38,7 @@ The Scheduler checks every minute. A broadcast with a start time in the past or 
 What happens:
 
 - The live appears on the channel of the user who **created the schedule**. An admin who schedules another user's video broadcasts it on the admin's own channel.
-- The live title is the video title. It is also saved as the **Title** in that channel's live **Stream Settings**, so check the title before your next OBS live.
+- The live title is the video title. Your other lives and the **Title** in your live **Stream Settings** keep their own titles (with current Rebroadcaster and Live plugins; older versions replaced the **Stream Settings** title with the video title).
 - The video plays once, from start to end, then the live ends.
 - The broadcast is not recorded again as a new video.
 
@@ -88,5 +88,5 @@ A rebroadcast is a normal live, so it is sent to the channel's [Restream](Restre
 | I see no live at all, no **LIVE** button | The Live plugin is disabled or has no live server. Rebroadcaster needs both. |
 | One video in a program never plays | Play it on the site. A video that does not play there cannot be broadcast: re-encode or remove it. |
 | The server CPU is at 100% | See [Output quality and server load](#output-quality-and-server-load). Encoder jobs on the same server also use the CPU. |
-| My live title changed by itself | A rebroadcast on your channel replaced it with the video title. Change it in **Stream Settings** and click **Save Stream Settings**. |
+| My live title changed by itself | An older Rebroadcaster or Live plugin replaced it with the video title of a rebroadcast. Update both plugins, then change it in **Stream Settings** and click **Save Stream Settings**. |
 | Logs | `videos/Rebroadcaster.log` and the files in `videos/rebroadcastVideoLogs/` (kept for 24 hours). |

@@ -60,6 +60,8 @@ This inventory distinguishes implementation files from an API specification. Inc
 Tables named in available CREATE TABLE statements: `RebroadcasterSchedule`.
 Apply installation/update behavior through the owning plugin; this reference is not a script for running historical migrations manually.
 
+Stream titles: `rebroadcastVideo()` saves the title of the published stream (the video title, or the title passed by PlayLists/VideoPlaylistScheduler) in `videos/rebroadcastStreamTitles/<sha1 of the stream name>.json` (`setStreamTitle()`, kept 7 days, removed by `executeEveryDay()`). The stream name is the last segment of the RTMP URL (`getStreamNameFromRTMPURL()`): `Live::getServerURL()` keeps the key in a query string (`?s=...&webSiteRootURL=...`), so the URL path is only the application. Core `LiveTransmition::getRebroadcastTitle()` reads it from `keyExists()` for the history, listings and recordings; without a saved title it uses the video title of an `-RB-` key, and with an older Rebroadcaster (no `getStreamTitle()`) it keeps the channel title that plugin still writes. It no longer writes `live_transmitions.title`, which is the default title of every live of the user: a simultaneous ordinary stream and its recording showed the video title. That old write is kept only when the Live plugin lacks `LiveTransmition::READS_REBROADCAST_STREAM_TITLES`. Coverage: `tests/Unit/LiveRebroadcastStreamTitleTest.php`.
+
 ## Main-file named symbols
 
 Visibility and implementation semantics must be checked in source. Nonempty string defaults are represented as <string>. This is a symbol reference, not a stable public API promise.

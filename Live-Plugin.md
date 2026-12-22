@@ -28,7 +28,7 @@ If the live server is on the same machine as AVideo, the default values are usua
 | **HLS Path URL** (`hls_path`) | `/HLS/live` | Folder AVideo cleans when a live is stopped. |
 | **Disable DVR** (`disableDVR`) | off | Turns off rewinding a live. The DVR length is `hls_playlist_length` in `nginx.conf` (60 minutes in the AVideo file). |
 | **Save Live is the Default** (`saveLiveIsTheDefault`) | on | Default value of the **Auto record this live** switch on the live page. Recording must be set up: [Record Live Stream](Record-Live-Stream). |
-| **Allow Multiple Lives Per User** (`allowMultipleLivesPerUser`) | on | Lets a user run several lives at the same time. |
+| **Allow Multiple Lives Per User** (`allowMultipleLivesPerUser`) | on | Lets a user run several lives at the same time. Each one can have its own title: [Several lives at the same time](How-to-make-a-live-stream#several-lives-at-the-same-time). |
 | **Button Title** (`button_title`) | `LIVE` | Text of the top menu button that opens the live page. |
 | **Live Protection** (`protectLive`) | off | See [Protect your live stream](#protect-your-live-stream). |
 | **Adaptive mode** (`useAadaptiveMode`) | off | See [More simultaneous connected users (adaptive mode)](#more-simultaneous-connected-users-adaptive-mode). |

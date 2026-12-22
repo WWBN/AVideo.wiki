@@ -60,6 +60,10 @@ For a short edit, open the video's **More Options (…) → Title and Descriptio
 
 **Full editor** opens all settings, including **Privacy**. Your administrator can hide it; then **Edit** opens the quick editor instead.
 
+## Keep a menu action at hand
+
+In **My videos**, open **More Options (…)** and select the pin button beside **Title and Description**, **Custom Thumbnail**, **Download** or a plugin action that shows one. The action then appears with the icons of every video where it is available, so you no longer need to open the menu. Up to 3 actions can be pinned; they follow your account to any browser. Select the pin again to unpin, or **Restore default** to remove them all.
+
 ## Check download availability
 
 Administrators can open **More Options (…) → Download File → Check downloads**. This shows a checklist of the site, owner and video download settings. It does not download the video.
