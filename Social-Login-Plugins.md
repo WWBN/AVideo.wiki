@@ -1,6 +1,6 @@
 # Social and external login plugins
 
-These plugins add "Sign in with ..." buttons (or an extra sign-in form) to the AVideo sign-in page. They are free and included in AVideo, except **LoginLDAP** and **LoginLDAP_DYNA**, which are paid add-ons available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
+These plugins add "Sign in with ..." buttons (or an extra sign-in form) to the AVideo sign-in page. They are free and included in AVideo, except **LoginLDAP**, a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/), and **LoginLDAP_DYNA**, which is not in the marketplace at the moment.
 
 After signing in, open your profile picture to see which provider you used. [Learn how the sign-in indicator works](LoginSocialPlatforms-Plugin#which-account-did-i-use).
 

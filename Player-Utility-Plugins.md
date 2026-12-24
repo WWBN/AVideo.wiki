@@ -1,6 +1,6 @@
 # Player utility plugins
 
-These small plugins add buttons or behaviors to the video player. All are free except VideoHLSOverlay.
+These small plugins add buttons or behaviors to the video player. All are free and included in AVideo, except VideoHLSOverlay.
 
 To use one: open the left menu → **Plugins**, find it, turn it on, and (if it has options) click **Edit parameters** → change options → **Save changes**. Then reload a video page. Turn on one plugin at a time and test on a computer and on a phone.
 
@@ -13,7 +13,7 @@ To use one: open the left menu → **Plugins**, find it, turn it on, and (if it 
 | [TheaterButton](TheaterButton-Plugin) | Adds a button that switches the video page between the normal layout and a wide "theater" layout. Not shown on phones or in embedded players. | `show_switch_button` (default on), `compress_is_default` (see the plugin page). |
 | [VideoLandscapeFullscreen](VideoLandscapeFullscreen-Plugin) | On phones and tablets, goes full screen when the device is turned sideways. | **Enter on Rotate**, **Always in Landscape Mode**, **iOS**. |
 | [VideoLogoOverlay](VideoLogoOverlay-Plugin) | Shows a logo over the video. | Logo image, position, opacity, link, `useUserChannelImageAsLogo`. |
-| [VideoHLSOverlay](VideoHLSOverlay-Plugin) | Shows images and text over HLS videos. Paid add-on. | See its page. |
+| [VideoHLSOverlay](VideoHLSOverlay-Plugin) | Shows images and text over HLS videos. Separate add-on, not in the marketplace at the moment. | See its page. |
 | [VR360](VR360-Plugin) | Plays 360° videos so viewers can look around. You turn it on per video. | None. |
 
 ## Common questions

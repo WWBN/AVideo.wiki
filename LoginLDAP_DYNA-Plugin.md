@@ -1,6 +1,6 @@
 # LoginLDAP_DYNA plugin
 
-LoginLDAP_DYNA creates AVideo users and user groups from a CSV file exported from a directory. It does **not** add a sign-in button: users still sign in with [LoginLDAP](Configure-LDAP-Plugin). It is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
+LoginLDAP_DYNA creates AVideo users and user groups from a CSV file exported from a directory. It does **not** add a sign-in button: users still sign in with [LoginLDAP](Configure-LDAP-Plugin). It is not included in AVideo and is not in the [AVideo plugin marketplace](https://streamphp.com/marketplace/) at the moment; this page is for sites that already have it.
 
 It was built for one specific export format. Use it only if your file matches the format below.
 

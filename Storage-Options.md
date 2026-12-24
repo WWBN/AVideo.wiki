@@ -7,7 +7,7 @@ By default AVideo keeps every video in the `videos/` folder of your server. When
 | Option | What you need | What is moved | Guide |
 | --- | --- | --- | --- |
 | Local disk | Nothing | Nothing (default) | — |
-| Another disk on the same server | Server access (SSH) | The whole `videos/` folder | [Move and protect video files](Moving-videos-directory-and-securing-files-from-direct-access-to-the-video-source-file) |
+| Another disk on the same server | Server access (SSH) | The whole `videos/` folder | [Which choice fits you](Can-I-store-my-videos-in-another-location), [Move and protect video files](Moving-videos-directory-and-securing-files-from-direct-access-to-the-video-source-file) |
 | AVideo CDN Storage | CDN plugin (free) + the paid AVideo CDN service | MP4, WebM, MP3, HLS, PDF and ZIP files | [CDN Storage](CDN-Storage) |
 | Your own storage servers | YPTStorage plugin (paid) + [AVideo-Storage](https://github.com/WWBN/AVideo-Storage) servers that you run | Whole videos, including HLS | [YPTStorage plugin](YPTStorage-Plugin) |
 | Amazon S3 or S3-compatible (Wasabi and others) | AWS_S3 plugin (paid) + an S3 account | MP4, WebM and MP3 only. HLS stays on your server | [AWS S3](Use-AWS-S3-on-AVideo-Platform) |

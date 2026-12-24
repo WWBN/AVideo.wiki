@@ -2,7 +2,7 @@
 
 The Wix plugin lets you sell AVideo pay-per-view (PPV) access in a **Wix store**. When a Wix order is paid, AVideo gives the buyer the matching PPV plan.
 
-It is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
+It is not included in AVideo and is not in the [AVideo plugin marketplace](https://streamphp.com/marketplace/) at the moment; this page is for sites that already have it.
 
 # Requirements
 

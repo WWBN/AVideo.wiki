@@ -27,7 +27,7 @@ Use the search box to find a name, description or category. The status buttons s
 | Red-tinted row, red side stripe and **Deprecated** warning | No longer recommended; avoid enabling it for new setups. Deprecation is separate from On/Off: an old plugin may still be enabled |
 | Locked **On** switch | Required by AVideo and always enabled; you can still edit its parameters |
 
-The **Free** label means included in AVideo; **Premium** means distributed separately. The **Plugin guide** button opens this page, and **Help** starts a short tour of the controls.
+The **Free** label means included in AVideo; **Premium** means distributed separately. The **Plugin guide** button opens this page, the **Setup guide** button beside each plugin's name opens that plugin's own guide, and **Help** starts a short tour of the controls.
 
 ![Find disabled and deprecated plugins, then open category filters](images/visual-guides/plugin-manager-filters.webp)
 

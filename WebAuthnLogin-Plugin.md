@@ -1,6 +1,6 @@
 # WebAuthnLogin plugin
 
-WebAuthnLogin is meant to let users sign in with a passkey (fingerprint, face or device PIN) instead of a password. It is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
+WebAuthnLogin is meant to let users sign in with a passkey (fingerprint, face or device PIN) instead of a password. It is not included in AVideo and is not in the [AVideo plugin marketplace](https://streamphp.com/marketplace/) at the moment; this page is for sites that already have it.
 
 ## Current status: experimental
 

@@ -37,6 +37,7 @@
 - [Mandatory playback access rules](Playback-Access-Rules)
 - [Age verification](Age-Verification)
 - [Storage options](Storage-Options)
+- [Install Apache XSendFile](Install-Apache-XSendFIle)
 - [Move and protect video files](Moving-videos-directory-and-securing-files-from-direct-access-to-the-video-source-file)
 - [Video does not play](What-to-do-if-your-video-does-not-play)
 
@@ -60,6 +61,8 @@
 - [All plugins](Plugin-Documentation-Index)
 - [Install a plugin](How-To-Install-a-new-Plugin)
 - [Reset a plugin](How-to-Reset-an-AVideo-Plugin)
+- [Player plugins](Player-Utility-Plugins)
+- [Advertising](AVideo-Platform-Advertising)
 - [AI](AI-Plugin) · [AI Video Chat](AI-Video-Chat)
 - [Own Jitsi server for Meet](Custom-Jitsi)
 - [Make money](How-To-Make-Money-on-AVideo-Platform)
@@ -84,4 +87,5 @@
 - [Free server in 10 minutes](Create-a-Web-Server-Video-Sharing-for-Free-in-10-minutes)
 - [CDN for videos only](Using-CDN-for-Videos-Only)
 - [WebRTC server](<WebRTC-Server-(Deprecated)>)
+- [Free AVideo Platform app](About-AVideo-Platform-Mobile-app)
 - [Ionic mobile app](<Mobile-App-(Deprecated-–-Ionic-Angular)>)

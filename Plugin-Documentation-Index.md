@@ -15,6 +15,22 @@ Plugins add optional features to AVideo, such as subscriptions, pay-per-view, ad
 
 Before installing or changing a plugin, read [Installing a plugin](How-To-Install-a-new-Plugin).
 
+**Shortcut:** in **Admin Panel → Plugins**, the **Setup guide** button beside a plugin's name opens its guide. It is also in the **Edit parameters** window.
+
+## Find a plugin by subject
+
+- [Advertising and monetization](#advertising-and-monetization)
+- [Payments, wallet and selling content](#payments-wallet-and-selling-content)
+- [Video, player and content](#video-player-and-content)
+- [Layout, pages and discovery](#layout-pages-and-discovery)
+- [Live, meetings and real-time features](#live-meetings-and-real-time-features)
+- [Storage, delivery, backup and performance](#storage-delivery-backup-and-performance)
+- [Accounts, login, privacy and security](#accounts-login-privacy-and-security)
+- [Notifications, integrations, mobile and developer features](#notifications-integrations-mobile-and-developer-features)
+- [Deprecated plugins](#deprecated-plugins) and [plugins not sold in the marketplace](#plugins-not-sold-in-the-marketplace)
+
+You can also press **Ctrl+F** (**Cmd+F** on a Mac) and type the plugin name.
+
 ## Plugin controls in Admin Panel → Plugins
 
 | Control | What it does |
@@ -23,6 +39,7 @@ Before installing or changing a plugin, read [Installing a plugin](How-To-Instal
 | **Deprecated** filter and red-tinted rows | Identify plugins no longer recommended for new setups; they may still be enabled |
 | **Categories** | Opens additional filters; all selected categories must match |
 | **Plugin guide** / **Help** | Opens the installation guide / starts the screen tour |
+| **Setup guide** | Opens the wiki page of that plugin. Plugins made for one customer do not have it. |
 | **Install tables** | Creates the plugin's database tables. Shown when they are missing; click it before enabling. |
 | **Edit parameters** | Opens the plugin options |
 | Other buttons on the row (for example **Edit**, **Run now**) | Open that plugin's own pages |
@@ -58,7 +75,6 @@ Before installing or changing a plugin, read [Installing a plugin](How-To-Instal
 | `FansSubscriptions` | Paid | Fans subscribe to a creator to watch that creator's selected videos | [FansSubscriptions](FansSubscriptions-Plugin) |
 | `Gift` | Paid | Buy a subscription or pay-per-view access as a gift (needs Subscription or PayPerView) | [Gift](Gift-Plugin) |
 | `DiskUploadQuota` | Paid | Upload space limit per user; more space can be sold with Stripe | [DiskUploadQuota](DiskUploadQuota-plugin) |
-| `Wix` | Paid | Receives Wix sales (webhook) to give pay-per-view access | [Wix](Wix-Plugin) |
 
 ## Video, player and content
 
@@ -68,10 +84,9 @@ Before installing or changing a plugin, read [Installing a plugin](How-To-Instal
 | `PlayLists` | Free | Playlists (programs), series, Watch Later and Favorite | [PlayLists](PlayLists-Plugin), [Programs and series](<Program-(Playlist)-to-series>) |
 | `VideoPlaylistScheduler` | Paid | Calendar to play programs as scheduled live streams (needs Live, PlayLists, Rebroadcaster) | [VideoPlaylistScheduler](VideoPlaylistScheduler-plugin) |
 | `VideoHLS` | Paid | Encrypted multi-bitrate HLS video and download protection | [VideoHLS](VideoHLS-Plugin) |
-| `VideoHLSOverlay` | Paid | Images and text over HLS videos | [VideoHLSOverlay](VideoHLSOverlay-Plugin) |
 | `VideoOffline` | Paid | Users save videos on their device to watch later | [VideoOffline](VideoOffline-Plugin) |
 | `VideoResolutionSwitcher` | Paid | Resolution menu for MP4 and WEBM videos | [VideoResolutionSwitcher](VideoResolutionSwitcher-Plugin) |
-| `SubtitleSwitcher` | Paid | Subtitles for videos, with automatic transcription | [SubtitleSwitcher](SubtitleSwitcher-Plugin) |
+| `SubtitleSwitcher` | Paid | Subtitles for videos, with automatic transcription | [SubtitleSwitcher](SubtitleSwitcher-Plugin), [automatic transcription](Video-Transcription-for-the-SubtitleSwitcher-Plugin) |
 | `VideoThumbnails` | Paid | Preview pictures when hovering the progress bar | [VideoThumbnails](VideoThumbnails-Plugin) |
 | `MP4ThumbsAndGif` | Paid | Poster image and animated GIF for directly uploaded MP4 files, made by the Encoder | [MP4ThumbsAndGif](MP4ThumbsAndGif-Plugin) |
 | `VideoTags` | Free | Tags grouped by type, tag pages and tag subscriptions | [VideoTags](VideoTags-Plugin) |
@@ -99,12 +114,12 @@ See also [Player utility plugins](Player-Utility-Plugins).
 | Plugin | Free or paid | What it does | Guide |
 | --- | --- | --- | --- |
 | `Gallery` | Free | Home page as a gallery of rows | [Gallery](Gallery-Plugin) |
-| `YouPHPFlix2` | Free | Netflix-style home page | [YouPHPFlix2](YouPHPFlix2-Plugin) |
+| `YouPHPFlix2` | Free | Netflix-style home page | [YouPHPFlix2](YouPHPFlix2-Plugin), [full setup](Configure-a-Netflix-Clone-Page) |
 | `FirstPageChannelList` | Free | Home page as a list of channels | [FirstPageChannelList](FirstPageChannelList-Plugin) |
 | `Layout` | Free | Layout and theme fine-tuning | [Layout](Layout-Plugin) |
 | `Customize` | Paid | About page, footer, site description, images and colors | [Customize](Customize-Plugin) |
-| `CustomizeAdvanced` | Free | Many advanced site-wide options | [CustomizeAdvanced](CustomizeAdvanced-Plugin) |
-| `TopMenu` | Free | Your own menus at the top of the site | [TopMenu](TopMenu-Plugin) |
+| `CustomizeAdvanced` | Free | Many advanced site-wide options | [CustomizeAdvanced](Advanced-Customization-Plugin) |
+| `TopMenu` | Free | Your own menus at the top of the site | [TopMenu](How-to-use-TopMenu-Plug-in) |
 | `Livesearch` | Paid | Search suggestions while typing | [LiveSearch](LiveSearch-Plugin) |
 | `PredefinedCategory` | Free | Default category and user groups for new videos | [PredefinedCategory](PredefinedCategory-Plugin) |
 | `MessageOfTheDay` | Paid | Scheduled or daily messages to all or selected users | [MessageOfTheDay](MessageOfTheDay-Plugin) |
@@ -119,10 +134,10 @@ See also [Player utility plugins](Player-Utility-Plugins).
 | `LiveLinks` | Free | Adds external live streams from any HLS link (needs Live) | [LiveLinks](LiveLinks-Plugin) |
 | `LiveUsers` | Paid | Shows who is online and watching (needs Live) | [LiveUsers](LiveUsers-Plugin) |
 | `Rebroadcaster` | Paid | Broadcasts recorded videos as a scheduled live stream | [Rebroadcaster](Rebroadcaster-Plugin) |
-| `SendRecordedToEncoder` | Paid | Sends recorded live streams to the Encoder to become videos | [SendRecordedToEncoder](SendRecordedToEncoder-Plugin) |
+| `SendRecordedToEncoder` | Paid | Sends recorded live streams to the Encoder to become videos | [SendRecordedToEncoder](SendRecordedToEncoder-Plugin), [full setup](Record-Live-Stream) |
 | `WebRTC` | Free | Go live from the browser camera with one click | [WebRTC](WebRTC-plugin) |
 | `Meet` | Free | Video meetings and conferences | [Meet](Meet-Plugin) |
-| `YPTSocket` | Free | Real-time connection (WebSocket) used by chat, notifications and live features | [YPTSocket](YPTSocket-Plugin) |
+| `YPTSocket` | Free | Real-time connection (WebSocket) used by chat, notifications and live features | [YPTSocket](Socket-Plugin) |
 | `Chat2` | Paid | Chat for lives, channels and videos | [Chat2](Chat2-Plugin) |
 | `ZoomMeetingRecorder` | Paid | Imports Zoom cloud recordings as videos | [ZoomMeetingRecorder](ZoomMeetingRecorder-Plugin) |
 
@@ -130,8 +145,8 @@ See also [Player utility plugins](Player-Utility-Plugins).
 
 | Plugin | Free or paid | What it does | Guide |
 | --- | --- | --- | --- |
-| `AWS_S3` | Paid | Stores videos on Amazon S3 | [AWS_S3](AWS_S3-Plugin) |
-| `Blackblaze_B2` | Paid | Stores videos on Backblaze B2 | [Blackblaze_B2](Blackblaze_B2-Plugin) |
+| `AWS_S3` | Paid | Stores videos on Amazon S3 | [AWS_S3](AWS_S3-Plugin), [full setup](Use-AWS-S3-on-AVideo-Platform), [Wasabi](How-do-I-use-the-AWS-S3-plugin-with-Wasabi) |
+| `Blackblaze_B2` | Paid | Stores videos on Backblaze B2 | [Blackblaze_B2](BackBlaze-B2-plugin) |
 | `FTP_Storage` | Paid | Stores videos on another server with FTP or FTPS | [FTP_Storage](FTP_Storage-Plugin) |
 | `YPTStorage` | Paid | Stores videos on a remote AVideo Storage server | [YPTStorage](YPTStorage-Plugin) |
 | `CDN` | Free (the CDN service is paid) | StreamPHP CDN delivery and CDN Storage | [CDN](CDN-Plugin), [CDN Storage](CDN-Storage) |
@@ -150,7 +165,7 @@ See also [Player utility plugins](Player-Utility-Plugins).
 | `UserConnections` | Free | Friend requests and connections between users | [UserConnections](UserConnections-Plugin) |
 | `LoginControl` | Free | Two-step login by e-mail and single-device login | [LoginControl](LoginControl-Plugin) |
 | `UserOTPLogin` | Paid | Two-step login with authenticator app codes (TOTP) | [UserOTPLogin](UserOTPLogin-Plugin) |
-| `WebAuthnLogin` | Paid | Login with passkeys or security keys (WebAuthn) | [WebAuthnLogin](WebAuthnLogin-Plugin) |
+| `LoginSocialPlatforms` | Free | Sign in with Google, Facebook, Apple, Microsoft and others through YPT Login; no developer accounts needed | [LoginSocialPlatforms](LoginSocialPlatforms-Plugin) |
 | `LoginApple` | Free | Sign in with Apple | [LoginApple](LoginApple-Plugin) |
 | `LoginFacebook` | Free | Sign in with Facebook | [LoginFacebook](LoginFacebook-Plugin) |
 | `LoginGoogle` | Free | Sign in with Google | [LoginGoogle](LoginGoogle-Plugin) |
@@ -158,8 +173,7 @@ See also [Player utility plugins](Player-Utility-Plugins).
 | `LoginTwitter` | Free | Sign in with Twitter (X) | [LoginTwitter](LoginTwitter-Plugin) |
 | `LoginWordPress` | Free | Sign in with a WordPress account | [LoginWordPress](LoginWordPress-Plugin) |
 | `LoginYahoo` | Free | Sign in with Yahoo | [LoginYahoo](LoginYahoo-Plugin) |
-| `LoginLDAP` | Paid | Sign in with LDAP / Active Directory | [LoginLDAP](LoginLDAP-Plugin), [Configure LDAP](Configure-LDAP-Plugin) |
-| `LoginLDAP_DYNA` | Paid | Syncs users and groups from a file | [LoginLDAP_DYNA](LoginLDAP_DYNA-Plugin) |
+| `LoginLDAP` | Paid | Sign in with LDAP / Active Directory | [LoginLDAP](Configure-LDAP-Plugin) |
 | `SignUpAgreement` | Paid | Agreement on the sign-up form and pop-up agreements | [SignUpAgreement](SignUpAgreement-Plugin) |
 | `Audit` | Free | Logs every insert, update and delete in the database | [Audit](Audit-Plugin) |
 | `ReportVideo` | Free | **Report** button for videos and **Block User** button | [ReportVideo](ReportVideo-Plugin) |
@@ -200,6 +214,17 @@ Feeds for TV apps and podcasts are not a plugin: see [Feeds (RSS, MRSS, Podcast,
 | Plugin | Status | Guide |
 | --- | --- | --- |
 | `BlockonomicsYPT` | Free, still in the code but marked deprecated. Do not use it for new sites. | [BlockonomicsYPT (deprecated)](<BlockonomicsYPT-Plugin-(Deprecated)>) |
+
+## Plugins not sold in the marketplace
+
+These add-ons are not included in AVideo and are not in the [marketplace](https://streamphp.com/marketplace/) at the moment. Their guides are kept for sites that already have them.
+
+| Plugin | What it does | Guide |
+| --- | --- | --- |
+| `LoginLDAP_DYNA` | Creates users and groups from a CSV file | [LoginLDAP_DYNA](LoginLDAP_DYNA-Plugin) |
+| `VideoHLSOverlay` | Images and text over HLS videos | [VideoHLSOverlay](VideoHLSOverlay-Plugin) |
+| `WebAuthnLogin` | Sign in with a passkey. Experimental: not finished, do not rely on it. | [WebAuthnLogin](WebAuthnLogin-Plugin) |
+| `Wix` | Receives Wix sales (webhook) to give pay-per-view access | [Wix](Wix-Plugin) |
 
 Some plugin folders you may find on a server are private, customer-specific or for testing. They are not listed here.
 
