@@ -72,6 +72,16 @@ printf '#!/bin/sh\nsystemctl restart avideo-socket\n' | sudo tee /etc/letsencryp
 sudo chmod 755 /etc/letsencrypt/renewal-hooks/deploy/restart-avideo-socket.sh
 ```
 
+### Restart after you update AVideo
+
+The socket server keeps the code it loaded when it started. After you update AVideo to YPTSocket 2.4 or newer, restart it, or new visitors cannot connect until it restarts:
+
+```bash
+sudo systemctl restart avideo-socket
+```
+
+If the Scheduler plugin is active, the plugin update (Admin Panel > Plugins) also schedules this restart.
+
 ### Open the port
 
 If you use UFW and it is active (`sudo ufw status`):

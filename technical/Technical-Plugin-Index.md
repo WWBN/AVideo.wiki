@@ -89,7 +89,7 @@ Every plugin reference is stored in this wiki, including independently versioned
 | [WWBNIndex](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-WWBNIndex) | `1.0` | Connects content to the WWBN indexing integration. |
 | [YouPHPFlix2](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-YouPHPFlix2) | `1.1` | Supplies the Flix-style homepage with category rows/carousels. |
 | [YouTubeAPI](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-YouTubeAPI) | `1.0` | Provides YouTube search/gallery integration; video publishing belongs to SocialMediaPublisher. |
-| [YPTSocket](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-YPTSocket) | `2.3` | Provides real-time socket integration and event notifications. |
+| [YPTSocket](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-YPTSocket) | `2.4` | Provides real-time socket integration and event notifications. |
 | [YPTWallet](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-YPTWallet) | `6.3` | Maintains wallet balances, payment idempotency and transaction-scoped fulfillment. |
 
 ## Independently versioned plugins
