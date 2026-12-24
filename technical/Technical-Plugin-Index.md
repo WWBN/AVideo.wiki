@@ -150,6 +150,4 @@ Every plugin reference is stored in this wiki, including independently versioned
 | [SecondLife](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-SecondLife) | `1.0` | Provides installation-specific presentation integration. |
 | [TestOnly](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-TestOnly) | `1.0` | Provides installation-specific test/development integration. |
 | [Vdatait](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-Vdatait) | `1.0` | Provides installation-specific frontend/integration behavior. |
-| [VideoHLSOverlay](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-VideoHLSOverlay) | `1.1` | Provides a local HLS image/text overlay integration. |
-| [WebAuthnLogin](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-WebAuthnLogin) | `1.0` | Provides an installation-specific WebAuthn/passkey login integration. |
 | [Wix](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-Wix) | `1.1` | Processes a local Wix order/webhook integration for supported access plans. |

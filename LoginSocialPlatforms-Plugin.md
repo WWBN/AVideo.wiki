@@ -26,6 +26,16 @@ Requirements:
 - Your site must be reachable on the internet at the address in its configuration, and be listed (not private) in the AVideo site directory. The first sign-in registers the site there automatically.
 - HTTPS is strongly recommended.
 
+## See which providers people use
+
+As a site administrator, open **Plugins**, find **LoginSocialPlatforms** and choose **Usage report**. On an older installation, run **Update** for this plugin first. Version 1.3 starts collecting statistics when its table is installed.
+
+1. Select a date range within the last 90 days (UTC) and a provider, then choose **Apply**. The default period is 30 days.
+2. Compare daily activity and sign-ins by provider. Open **Daily breakdown** for the numbers or choose **CSV** to download the filtered tables.
+3. Read **Sign-ins** as completed logins and **Unique accounts** as the number of different local accounts that signed in. One account signing in three times with two providers counts once in the total. **New accounts** counts registrations through this plugin. **New links** counts providers connected to existing accounts. Either can require verification before sign-in completes.
+
+Only administrators of this site can see its report. Separate login plugins and earlier activity are excluded. The YPT Login operator has a separate report with totals across sites. Older sites can report fewer details.
+
 ## Which account did I use?
 
 Open your profile picture in the top right. Under the account name and email, look for **Signed in with Facebook**, **Signed in with Google** or **Signed in with password**. When the provider confirms an email, the menu also shows a masked address such as `a***@example.org`. It may differ from your AVideo email.
@@ -40,6 +50,17 @@ This line describes the current session. Other accounts you have linked are not 
 - **Administrator accounts cannot use these buttons**: they must sign in with username and password.
 - If two-step verification (LoginControl) is on, it is still required.
 - Name, first and last name, email and photo are filled in only where the account has them empty. Nothing the user already set is overwritten.
+
+## Switch from the older login plugins
+
+LoginGoogle, LoginFacebook, LoginApple, LoginLinkedin, LoginTwitter and LoginYahoo are deprecated. They still work, and this plugin is the recommended choice for new sites. To switch:
+
+1. Check that the provider is in the [active providers](https://auth.ypt.me/). Yahoo is not offered here, so keep **LoginYahoo** if your users need it.
+2. If your users sign in through the AVideo mobile app, keep the older plugin: the app does not use the YPT Login buttons yet.
+3. Turn on **LoginSocialPlatforms**, then turn off the older plugin for that provider. While the older one is on, its button is the one shown.
+4. Test with a regular account in a private window.
+
+Users find their account again when the provider confirms the same email. Someone whose old account has no email may get a new account. X does not confirm the email, so people who used **LoginTwitter** get a new account: keep that plugin if they need their old one.
 
 ## Limitations
 

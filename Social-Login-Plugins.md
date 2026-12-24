@@ -2,17 +2,19 @@
 
 These plugins add "Sign in with ..." buttons (or an extra sign-in form) to the AVideo sign-in page. They are free and included in AVideo, except **LoginLDAP**, a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/), and **LoginLDAP_DYNA**, which is not in the marketplace at the moment.
 
+**For a new site, use [LoginSocialPlatforms](LoginSocialPlatforms-Plugin).** The separate Google, Facebook, Apple, LinkedIn, Twitter and Yahoo plugins are deprecated. They still work on sites that use them. See [how to switch](LoginSocialPlatforms-Plugin#switch-from-the-older-login-plugins).
+
 After signing in, open your profile picture to see which provider you used. [Learn how the sign-in indicator works](LoginSocialPlatforms-Plugin#which-account-did-i-use).
 
 | Plugin | Users sign in with |
 | --- | --- |
 | [LoginSocialPlatforms](LoginSocialPlatforms-Plugin) | Choose which available YPT Login providers to offer in **Edit parameters**. No developer credentials are needed on your site. |
-| [LoginGoogle](LoginGoogle-Plugin) | Google |
-| [LoginFacebook](LoginFacebook-Plugin) | Facebook |
-| [LoginApple](LoginApple-Plugin) | Apple |
-| [LoginLinkedin](LoginLinkedin-Plugin) | LinkedIn |
-| [LoginTwitter](LoginTwitter-Plugin) | Twitter / X |
-| [LoginYahoo](LoginYahoo-Plugin) | Yahoo |
+| [LoginGoogle](LoginGoogle-Plugin) | Google (deprecated) |
+| [LoginFacebook](LoginFacebook-Plugin) | Facebook (deprecated) |
+| [LoginApple](LoginApple-Plugin) | Apple (deprecated) |
+| [LoginLinkedin](LoginLinkedin-Plugin) | LinkedIn (deprecated) |
+| [LoginTwitter](LoginTwitter-Plugin) | Twitter / X (deprecated) |
+| [LoginYahoo](LoginYahoo-Plugin) | Yahoo (deprecated) |
 | [LoginWordPress](LoginWordPress-Plugin) | WordPress.com, or your own WordPress site |
 | [LoginLDAP](LoginLDAP-Plugin) | LDAP / Active Directory (see [Configure LDAP](Configure-LDAP-Plugin)) |
 | [LoginLDAP_DYNA](LoginLDAP_DYNA-Plugin) | Not a sign-in button: creates users and groups from a CSV file |

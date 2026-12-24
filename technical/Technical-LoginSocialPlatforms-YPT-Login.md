@@ -1,6 +1,6 @@
 # Technical LoginSocialPlatforms (YPT Login broker)
 
-Updated on 2026-12-24 for Streamer plugin `LoginSocialPlatforms` version `1.2` and broker `YPT-ME/ypt-login` (private repository). Verify deployed code independently.
+Updated on 2026-12-24 for Streamer plugin `LoginSocialPlatforms` version `1.3` and broker `YPT-ME/ypt-login` 1.1.0 (private repository). Verify deployed code independently.
 
 `plugin/LoginSocialPlatforms/` lets a site offer social sign-in through the shared broker at `https://auth.ypt.me` instead of its own provider apps. The broker runs Hybridauth with one app per provider and keeps no user profiles: the identity exists only inside a single-use code valid for 60 seconds.
 
@@ -23,6 +23,16 @@ Before deploying the broker, ensure every site has `plugin/LoginSocialPlatforms/
 | `Objects/LoginSocialPlatformsUserStore.php` | The store over `User` and `sqlDAL` |
 | `Objects/LoginSocialPlatformsBroker.php` | Broker URL, `providers.json` and JWKS caches, code exchange |
 | `brokerKeys.json` | Embedded copy of the broker's public JWKS, used when the broker is unreachable |
+
+## Usage reports and retention
+
+Install or update LoginSocialPlatforms to create `loginsocialplatforms_usage` using `install/install.sql` or `install/updateV1.3.sql`. If a restored database lacks this table, the enabled plugin attempts the idempotent install on the first usage event or administrator report. This does not recover deleted local statistics. The plugin manager opens `plugin/LoginSocialPlatforms/report.php`. The page and its `format=csv` export require an enabled plugin and a local administrator. Both accept `from`, `to` (inclusive UTC dates within 90 days) and `provider`. Scheduled daily plugin maintenance removes older rows. Ensure the daily job runs.
+
+`Objects/LoginSocialPlatformsUsage.php` counts starts, cancellations, errors, new accounts, links and sign-ins. A sign-in requires a successful login with the resolved user ID. Additional verification may leave a callback incomplete. Counts exclude standalone plugins. The distinct count uses a site-specific HMAC derived from the site salt, site URL and local account ID. An unavailable private salt prevents distinct counting, and changing it during the period can count the same account twice.
+
+On exchange the plugin requests `outcomes=1`. A compatible broker returns a single-use receipt good for 10 minutes. The callback can send a best-effort `POST /outcome` with the receipt, site URL, result and optional account HMAC. No raw local ID, email or name is sent in this report. Set `$global['loginAVideoReportOutcomes'] = false;` in `videos/configuration.php` to disable these confirmations while keeping local statistics. Old versions on either side still sign in.
+
+Broker operators with verified addresses in `ADMIN_EMAILS` can use `/admin` and `/admin/usage.csv` with the same filters plus `site`. Results use the original exchange day. Local counts use the event day. The broker hashes the supplied pseudonym again with the site and clears hashes older than the 90-day window on exchange or report access. It retains aggregate counts. Earlier daily token totals have an unknown site and no confirmed results. Missing confirmations count as unreported. Distinct totals across providers are calculated per site and cannot identify the same person across sites.
 
 ## Sign-in method in the profile menu
 

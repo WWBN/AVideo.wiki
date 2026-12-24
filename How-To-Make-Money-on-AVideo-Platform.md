@@ -32,7 +32,7 @@ Write down your rules in plain words for your creators: the site's percentage, m
 | Subscription | Members pay every period | A library of premium videos | [Subscription](Subscription-Plugin) + [YPTWallet](YPTWallet-Usage) |
 | Pay per view | A viewer pays for one video or live | Films, courses, events | [PayPerView](PayPerView-Plugin), [PayPerView Live](PayPerView-Live-Plugin) + [YPTWallet](YPTWallet-Usage) |
 | Video ads | Advertisers, through your ad network | A free catalog with many visitors | [GoogleAds IMA](GoogleAds_IMA---Videos-Ads-on-your-page) or [AD Server](AD_Server-Plugin) |
-| Banner and overlay ads | Advertisers, through your ad network or sponsors | Any free site | [ADs](ADs-plugin), [AD Overlay](AD_Overlay-Plugin) |
+| Banner and overlay ads | Advertisers, through your ad network or sponsors | Any free site | [ADs](ADs-plugin), [AD Overlay](AD_Overlay-Plugin) (deprecated) |
 | AI services | Users pay per AI request | Transcription, translation and other AI tools | [AI plugin](AI-Plugin) + [YPTWallet](YPTWallet-Usage) |
 | Reward creators by views | You pay creators | Attracting creators | [MonetizeUsers](MonetizeUsers-Plugin) + [YPTWallet](YPTWallet-Usage) |
 | Donations | Fans support a creator | Communities, independent creators | [CustomizeUser](CustomizeUser-Plugin) + [YPTWallet](YPTWallet-Usage) |
@@ -51,7 +51,7 @@ Use [PayPerView](PayPerView-Plugin) for videos and [PayPerView Live](PayPerView-
 | Advertising plugin | What it gives you |
 | --- | --- |
 | [ADs](ADs-plugin) | Banners (AdSense code or your images) in fixed places on your pages |
-| [AD Overlay](AD_Overlay-Plugin) | Ad code over the video |
+| [AD Overlay](AD_Overlay-Plugin) | Ad code over the video (deprecated) |
 | [GoogleAds IMA](GoogleAds_IMA---Videos-Ads-on-your-page) | Video ads from any VAST/VMAP ad network |
 | [AD Server](AD_Server-Plugin) | Your own videos as video ads, with campaigns |
 | [AD_Server_Location](AD_Server_Location-Plugin) | Shows an AD Server campaign only in chosen countries |
@@ -67,7 +67,7 @@ The [AI plugin](AI-Plugin) charges users from their wallet for AI requests. You 
 
 - [MonetizeUsers](MonetizeUsers-Plugin) pays creators a fixed amount per qualifying view. Read [how video views are counted](How-Video-Count-Works).
 - [PayPerView](PayPerView-Plugin) and [FansSubscriptions](FansSubscriptions-Plugin) let creators sell their own content, with a share for the site.
-- [AD Overlay](AD_Overlay-Plugin) and [ADs](ADs-plugin) can let creators show their own ads on their videos.
+- [ADs](ADs-plugin) and [AD Overlay](AD_Overlay-Plugin) (deprecated) can let creators show their own ads on their videos.
 
 See also [options for paying content producers](Options-for-Paying-Content-Producers).
 

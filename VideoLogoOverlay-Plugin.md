@@ -20,4 +20,4 @@ VideoLogoOverlay is a free plugin that shows a logo on top of the video while it
 
 The logo is only a picture over the video. It does not stop anyone from copying or recording the video.
 
-See also: [Player utility plugins](Player-Utility-Plugins) · [VideoHLSOverlay](VideoHLSOverlay-Plugin) · [AD Overlay](AD_Overlay-Plugin)
+See also: [Player utility plugins](Player-Utility-Plugins) · [AD Overlay](AD_Overlay-Plugin)

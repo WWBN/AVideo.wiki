@@ -20,6 +20,8 @@ Open **Admin Panel** > **Miscellaneous** > **Plugins** (or Main Menu > **Admin M
 
 Use the search box to find a name, description or category. The status buttons show **All**, **Enabled**, **Disabled** or **Deprecated** plugins. **Needs attention** appears when there is a pending database update, missing tables or a missing required plugin. Open **Categories** for additional filters; several selected categories must all match. **Clear filters** returns to the full list.
 
+**Group by** organizes the list: **Status** (enabled first, then disabled), **Category**, **Free / Premium** or **No groups**. Deprecated plugins are always last, even if they are enabled. Click a group title to close or open it. Your browser remembers these choices. While you search or filter, every group stays open.
+
 | Row appearance | What it means |
 | --- | --- |
 | Green switch and **On** | Enabled |

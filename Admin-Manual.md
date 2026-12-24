@@ -210,7 +210,7 @@ Do not change the status just to hide the warning. Confirm which expected file i
 
 Open **Miscellaneous** > **Plugins** to manage every plugin. Plugins add features and may add database tables, scheduled jobs, external services, or permissions.
 
-To find a plugin, type part of its name or description in the search box, or narrow the list with **All**, **Enabled**, **Disabled** or **Deprecated**. Open **Categories** for additional filters (selecting several categories shows plugins that have all of them). **Needs attention** appears when a plugin has a pending update, missing database tables, or a required plugin turned off. **Clear filters** shows everything again.
+To find a plugin, type part of its name or description in the search box, or narrow the list with **All**, **Enabled**, **Disabled** or **Deprecated**. Open **Categories** for additional filters (selecting several categories shows plugins that have all of them). **Needs attention** appears when a plugin has a pending update, missing database tables, or a required plugin turned off. **Clear filters** shows everything again. Use **Group by** to organize the list by status, category or Free / Premium, or choose **No groups**. Deprecated plugins are always last.
 
 Green **On** switches identify enabled plugins; gray **Off** switches and shaded rows identify disabled ones. Deprecated plugins have a red-tinted row, side stripe and warning, even if still enabled. Avoid them for new setups. Select **Plugin guide** for the installation guide or **Help** for the screen tour.
 

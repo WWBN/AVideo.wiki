@@ -1,5 +1,7 @@
 # LoginTwitter plugin
 
+> **Deprecated.** For a new site, use [LoginSocialPlatforms](LoginSocialPlatforms-Plugin): it needs no developer account, ID or key. If your users already sign in with this plugin, keep it: X does not confirm the email, so after a switch they would get a new account.
+
 Adds a **Twitter / X** button to the AVideo sign-in page. Free and included in AVideo. The site must use HTTPS. Access to the X API depends on your X developer plan.
 
 ## Set it up

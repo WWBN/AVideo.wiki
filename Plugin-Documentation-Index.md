@@ -49,7 +49,7 @@ You can also press **Ctrl+F** (**Cmd+F** on a Mac) and type the plugin name.
 
 | Plugin | Free or paid | What it does | Guide |
 | --- | --- | --- | --- |
-| `AD_Overlay` | Free | Simple overlays on the player during playback, like YouTube annotations | [AD_Overlay](AD_Overlay-Plugin) |
+| `AD_Overlay` | Free | Simple overlays on the player during playback, like YouTube annotations. Deprecated: use `ADs` or `GoogleAds_IMA` | [AD_Overlay](AD_Overlay-Plugin) |
 | `AD_Server` | Free | Your own VAST video ad server | [AD_Server](AD_Server-Plugin) |
 | `AD_Server_Location` | Free | Shows each AD_Server campaign only in chosen countries, regions or cities (needs AD_Server) | [AD_Server_Location](AD_Server_Location-Plugin) |
 | `ADs` | Free | Banner ads on the site (AdSense or similar) | [ADs](ADs-plugin) |
@@ -166,13 +166,13 @@ See also [Player utility plugins](Player-Utility-Plugins).
 | `LoginControl` | Free | Two-step login by e-mail and single-device login | [LoginControl](LoginControl-Plugin) |
 | `UserOTPLogin` | Paid | Two-step login with authenticator app codes (TOTP) | [UserOTPLogin](UserOTPLogin-Plugin) |
 | `LoginSocialPlatforms` | Free | Sign in with Google, Facebook, Apple, Microsoft and others through YPT Login; no developer accounts needed | [LoginSocialPlatforms](LoginSocialPlatforms-Plugin) |
-| `LoginApple` | Free | Sign in with Apple | [LoginApple](LoginApple-Plugin) |
-| `LoginFacebook` | Free | Sign in with Facebook | [LoginFacebook](LoginFacebook-Plugin) |
-| `LoginGoogle` | Free | Sign in with Google | [LoginGoogle](LoginGoogle-Plugin) |
-| `LoginLinkedin` | Free | Sign in with LinkedIn | [LoginLinkedin](LoginLinkedin-Plugin) |
-| `LoginTwitter` | Free | Sign in with Twitter (X) | [LoginTwitter](LoginTwitter-Plugin) |
+| `LoginApple` | Free | Sign in with Apple. Deprecated: use `LoginSocialPlatforms` | [LoginApple](LoginApple-Plugin) |
+| `LoginFacebook` | Free | Sign in with Facebook. Deprecated: use `LoginSocialPlatforms` | [LoginFacebook](LoginFacebook-Plugin) |
+| `LoginGoogle` | Free | Sign in with Google. Deprecated: use `LoginSocialPlatforms` | [LoginGoogle](LoginGoogle-Plugin) |
+| `LoginLinkedin` | Free | Sign in with LinkedIn. Deprecated: use `LoginSocialPlatforms` | [LoginLinkedin](LoginLinkedin-Plugin) |
+| `LoginTwitter` | Free | Sign in with Twitter (X). Deprecated: use `LoginSocialPlatforms` | [LoginTwitter](LoginTwitter-Plugin) |
 | `LoginWordPress` | Free | Sign in with a WordPress account | [LoginWordPress](LoginWordPress-Plugin) |
-| `LoginYahoo` | Free | Sign in with Yahoo | [LoginYahoo](LoginYahoo-Plugin) |
+| `LoginYahoo` | Free | Sign in with Yahoo. Deprecated: use `LoginSocialPlatforms` (it has no Yahoo) | [LoginYahoo](LoginYahoo-Plugin) |
 | `LoginLDAP` | Paid | Sign in with LDAP / Active Directory | [LoginLDAP](Configure-LDAP-Plugin) |
 | `SignUpAgreement` | Paid | Agreement on the sign-up form and pop-up agreements | [SignUpAgreement](SignUpAgreement-Plugin) |
 | `Audit` | Free | Logs every insert, update and delete in the database | [Audit](Audit-Plugin) |
@@ -222,8 +222,6 @@ These add-ons are not included in AVideo and are not in the [marketplace](https:
 | Plugin | What it does | Guide |
 | --- | --- | --- |
 | `LoginLDAP_DYNA` | Creates users and groups from a CSV file | [LoginLDAP_DYNA](LoginLDAP_DYNA-Plugin) |
-| `VideoHLSOverlay` | Images and text over HLS videos | [VideoHLSOverlay](VideoHLSOverlay-Plugin) |
-| `WebAuthnLogin` | Sign in with a passkey. Experimental: not finished, do not rely on it. | [WebAuthnLogin](WebAuthnLogin-Plugin) |
 | `Wix` | Receives Wix sales (webhook) to give pay-per-view access | [Wix](Wix-Plugin) |
 
 Some plugin folders you may find on a server are private, customer-specific or for testing. They are not listed here.

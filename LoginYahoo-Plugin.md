@@ -1,5 +1,7 @@
 # LoginYahoo plugin
 
+> **Deprecated.** For a new site, use [LoginSocialPlatforms](LoginSocialPlatforms-Plugin): it needs no developer account, ID or key. It does not offer Yahoo, so keep this plugin if your users sign in with Yahoo.
+
 Adds a **Yahoo** button to the AVideo sign-in page. Free and included in AVideo. The site must use HTTPS.
 
 ## Set it up

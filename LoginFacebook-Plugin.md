@@ -1,5 +1,7 @@
 # LoginFacebook plugin
 
+> **Deprecated.** Use [LoginSocialPlatforms](LoginSocialPlatforms-Plugin) instead: it needs no developer account, ID or key. Sites that already use this plugin can keep it. See [how to switch](LoginSocialPlatforms-Plugin#switch-from-the-older-login-plugins).
+
 Adds a **Facebook** button to the AVideo sign-in page. Free and included in AVideo. The site must use HTTPS.
 
 ## Set it up

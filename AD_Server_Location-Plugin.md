@@ -39,5 +39,5 @@ If the viewer's country cannot be found, location rules are ignored and all camp
 | Plugin | Added value |
 | --- | --- |
 | [AD Server](AD_Server-Plugin) | Creates the campaigns this plugin filters |
-| [AD Overlay](AD_Overlay-Plugin) | Adds ad code over the player |
+| [AD Overlay](AD_Overlay-Plugin) | Adds ad code over the player (deprecated) |
 | [GoogleAds IMA](GoogleAds_IMA---Videos-Ads-on-your-page) | Shows video ads from an ad network |

@@ -893,14 +893,6 @@
       "source_modified": false
     },
     {
-      "name": "VideoHLSOverlay",
-      "kind": "local",
-      "version": "1.1",
-      "revision": null,
-      "remote": "",
-      "source_modified": false
-    },
-    {
       "name": "VideoLandscapeFullscreen",
       "kind": "streamer",
       "version": "1.0",
@@ -986,14 +978,6 @@
       "version": "1.0 (inherited; verify package)",
       "revision": "7d48f2dfc0289236718a3f9fba7c5ffecff4a37f",
       "remote": "https://github.com/WWBN/AVideo",
-      "source_modified": false
-    },
-    {
-      "name": "WebAuthnLogin",
-      "kind": "local",
-      "version": "1.0",
-      "revision": null,
-      "remote": "",
       "source_modified": false
     },
     {
@@ -3424,7 +3408,6 @@
     "plugin/VideoHLS/playerStart.js": "5f4500cf159940302a59118e43c9e178d95fd8abcdc295f32a53600e2da4382c",
     "plugin/VideoHLS/tools/convertToMP4.php": "6815678bf2ea79768d46fb0a27d3a6f2c4b4dd469706a3e8300d36e028c29c16",
     "plugin/VideoHLS/tools/prepareHLSDownload.php": "4ecd5250d6d0a0cdf07e4670292ce6d32cb597a1ae6121a3f569996cb94da1a0",
-    "plugin/VideoHLSOverlay/VideoHLSOverlay.php": "587f0101af970175cd1884ee67d62e68f26dec70f385a19cb5bc4b41aa22714e",
     "plugin/VideoLandscapeFullscreen/VideoLandscapeFullscreen.php": "e38290115faddb6786858eed828debefba7744a8ebd0a3adb20f66e8b325c29b",
     "plugin/VideoLogoOverlay/VideoLogoOverlay.php": "5507fa0c05ff3dd9ffb4127055ca99dbf8f8ab9fc512a7b27715106f0ee94f15",
     "plugin/VideoLogoOverlay/page/editor.php": "9bc7d11b3f02b9bad2a239d02afa1f6d4b297ecb15ea94869e9a260c666a8a42",
@@ -3588,18 +3571,6 @@
     "plugin/WWBNIndex/modal.php": "444ff2f6f45026259b3f693293552d290e8016c2063bc9f6792203c36663c4d2",
     "plugin/WWBNIndex/script.js": "47143f2da66855fe2d123ffa82e54632532d0e48058096505b3f8a05a7f5a75d",
     "plugin/WWBNIndex/submitIndex.php": "173fcb0736f6958c9a2766075b9e52d40ea2d0964629b99a591099a331e07ceb",
-    "plugin/WebAuthnLogin/Objects/Webauthn_credentials.php": "5ba1d79bb4f44770a5fccd0a7325f06cc93404711d07a2cf87d1a2084653e132",
-    "plugin/WebAuthnLogin/View/Webauthn_credentials/add.json.php": "12c7c7b92bfbf0dc6e0b06af66799e30c5b85a33c0ff835824cd7988298d932d",
-    "plugin/WebAuthnLogin/View/Webauthn_credentials/delete.json.php": "f8950324925549404d6d8c4ef61bf7fda9909d3700eb227eeb1aaad3ae318e13",
-    "plugin/WebAuthnLogin/View/Webauthn_credentials/index.php": "b4c6e1c3f1c13a04d79e29a449f610255f8c25e40021bbc59289ea56a6a55767",
-    "plugin/WebAuthnLogin/View/Webauthn_credentials/index_body.php": "30692f3ab2a1119eb1c4754ea1a8d47deb2462e406dd4e1d6f3d111ce3dd938c",
-    "plugin/WebAuthnLogin/View/Webauthn_credentials/list.json.php": "c63c153986acdc89b09e2fb7ed2b38dedd2c9b6a97e9c42b820311c061273be7",
-    "plugin/WebAuthnLogin/View/editor.php": "3cc3bb85e9b39f3844a17b4c0f96a1fa2000dd1ae431c881744bde552a4b9f4a",
-    "plugin/WebAuthnLogin/View/loginForm.php": "ecd198e9bbb84985f06f32ece2332f16adf39104de4d0e5215c3c419cedfc1d2",
-    "plugin/WebAuthnLogin/WebAuthnLogin.php": "61f0e00fcefddd5c5044a210cad9a0f68e427e1200707c97532df2b3992b5b17",
-    "plugin/WebAuthnLogin/install/install.sql": "41b95edf62a755b00b2d78f9c964933c2eb52bb95773bb1a4862f3c4cf4c9e50",
-    "plugin/WebAuthnLogin/script.js": "adab3229a773f355a3b86f5f6246685a9857aad780bb9d91d131caedc1d3e5d3",
-    "plugin/WebAuthnLogin/server.json.php": "3db3250b2342a6b98e4f33035731737976305909ffa0f33f71d3478ff480303f",
     "plugin/WebRTC/WebRTC.php": "f5ac56f448dbf5297ab8d709d82725fe4b2de88ff1492e505681fd99ea500899",
     "plugin/WebRTC/api.js": "ad43d72ce00f32e074fb038d69af53f158b0321d8afa33553afe3b724942b471",
     "plugin/WebRTC/call/callUser.php": "50e14c227047328f393de258cf405cfa1d62fe04bfaab77562b0e019ab322de0",
@@ -4351,7 +4322,6 @@
     "technical/plugins/Technical-Plugin-Video_Location_Block.md",
     "technical/plugins/Technical-Plugin-VideoDocuments.md",
     "technical/plugins/Technical-Plugin-VideoHLS.md",
-    "technical/plugins/Technical-Plugin-VideoHLSOverlay.md",
     "technical/plugins/Technical-Plugin-VideoLandscapeFullscreen.md",
     "technical/plugins/Technical-Plugin-VideoLogoOverlay.md",
     "technical/plugins/Technical-Plugin-VideoOffline.md",
@@ -4363,7 +4333,6 @@
     "technical/plugins/Technical-Plugin-VideoVoteSystem.md",
     "technical/plugins/Technical-Plugin-VimeoAPI.md",
     "technical/plugins/Technical-Plugin-VR360.md",
-    "technical/plugins/Technical-Plugin-WebAuthnLogin.md",
     "technical/plugins/Technical-Plugin-WebRTC.md",
     "technical/plugins/Technical-Plugin-Wix.md",
     "technical/plugins/Technical-Plugin-WWBNIndex.md",

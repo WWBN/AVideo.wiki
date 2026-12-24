@@ -3,7 +3,7 @@ AVideo has four kinds of ads. Each kind is a plugin that you turn on in **Admin 
 | Kind of ad | Where it shows | Plugin |
 | --- | --- | --- |
 | Banners: AdSense (or similar) code, or your own images | Fixed places on the pages, such as the top of the page or beside the video | [ADs](ADs-plugin) (free) |
-| Overlay: ad code or your own HTML | Over the video while it plays | [AD_Overlay](AD_Overlay-Plugin) (free) |
+| Overlay: ad code or your own HTML | Over the video while it plays | [AD_Overlay](AD_Overlay-Plugin) (free, deprecated) |
 | Video ads from an ad network (VAST/VMAP tags) | Before, during or after videos, and before lives | [GoogleAds_IMA](GoogleAds_IMA---Videos-Ads-on-your-page) (paid add-on from the [AVideo plugin marketplace](https://streamphp.com/marketplace/)) |
 | Your own videos used as ads | Before, during or after videos, and before lives | [AD_Server](AD_Server-Plugin) (free) |
 
@@ -27,7 +27,7 @@ Shows banners in fixed positions on your pages. Each position can use ad code or
 
 # AD_Overlay Plugin
 
-Shows ad code over the video while it plays. You can let creators use their own code. See [AD_Overlay plugin](AD_Overlay-Plugin).
+**Deprecated: do not use it on a new site.** Shows ad code over the video while it plays. You can let creators use their own code. See [AD_Overlay plugin](AD_Overlay-Plugin).
 
 # Google IMA plugin
 

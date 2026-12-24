@@ -31,5 +31,5 @@ To stop blocking visitors, disable the plugin.
 | Plugin | Added value |
 | --- | --- |
 | [AD Server](AD_Server-Plugin) | Run your own video ad campaigns |
-| [AD Overlay](AD_Overlay-Plugin) | Show ad code over videos |
+| [AD Overlay](AD_Overlay-Plugin) | Show ad code over videos (deprecated) |
 | [GoogleAds IMA](GoogleAds_IMA---Videos-Ads-on-your-page) | Add video ads from an ad network |

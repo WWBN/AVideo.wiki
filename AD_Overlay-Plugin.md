@@ -1,5 +1,7 @@
 # AD Overlay plugin
 
+> **Deprecated.** Do not start using it on a new site. Use [ADs](ADs-plugin) for banners on the page, or [GoogleAds IMA](GoogleAds_IMA---Videos-Ads-on-your-page) for video ads. Neither shows a banner over the video. Sites that already use AD Overlay can keep it.
+
 AD Overlay shows ad code (for example a Google AdSense banner) over the video player while the video plays. The viewer can close it with the **x** button. You can also let creators use their own ad code on their videos. The plugin is free.
 
 Compare all ad types in the [AVideo advertising overview](AVideo-Platform-Advertising).

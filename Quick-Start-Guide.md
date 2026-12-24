@@ -189,7 +189,7 @@ Already active after installation: **Gallery** (the home page style) and the plu
 | Faster delivery beyond one origin server | [AVideo CDN](CDN-Plugin) |
 | A library that should not depend on one disk | [CDN Storage](CDN-Storage) for managed remote storage |
 | Paid members or individual purchases | [Subscription](Subscription-Plugin), [PayPerView](PayPerView-Plugin), and [Wallet](YPTWallet-Usage) |
-| Advertising | [Advertising overview](AVideo-Platform-Advertising), [AD Server](AD_Server-Plugin), and [AD Overlay](AD_Overlay-Plugin) |
+| Advertising | [Advertising overview](AVideo-Platform-Advertising), [AD Server](AD_Server-Plugin), and [ADs](ADs-plugin) |
 | Live streaming | [Live](Live-Plugin), [Restream](Restream), and [Record Live Stream](Record-Live-Stream) |
 | Recorded videos shown as a live channel | [Rebroadcaster](Rebroadcaster-Plugin) |
 | Branded mobile access | [Mobile Manager](MobileManager-Plugin) and [Mobile app](MobileYPT-Plugin) |

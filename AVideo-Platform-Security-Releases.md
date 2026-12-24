@@ -46,8 +46,6 @@ Include the AVideo version, the steps to reproduce, what an attacker gains, and 
 | [SecureVideosDirectory](SecureVideosDirectory-Plugin) | Blocks direct access to video files | It is not DRM |
 | [MaintenanceMode](MaintenanceMode-Plugin) | Closes the site to visitors during maintenance | It does not isolate a compromised server |
 
-[WebAuthnLogin](WebAuthnLogin-Plugin) is experimental and does not protect accounts yet.
-
 ## File ownership and permissions
 
 There is no single ownership command that fits every installation. Before changing anything:
