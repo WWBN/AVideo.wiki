@@ -43,6 +43,7 @@ Every plugin reference is stored in this wiki, including independently versioned
 | [Layout](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-Layout) | `1.1` | Builds shared layout, navigation, search controls and asset organization. |
 | [Live](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-Live) | `15.3` | Coordinates RTMP ingest callbacks, session history, HLS playback and restream control. |
 | [LiveLinks](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-LiveLinks) | `4.4` | Lists and displays externally hosted live streams. |
+| [LoginSocialPlatforms](https://github.com/WWBN/AVideo/wiki/Technical-LoginSocialPlatforms-YPT-Login) | `1.1` | Lets each site choose which providers to offer through YPT Login (auth.ypt.me). |
 | [LoginApple](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-LoginApple) | `1.0` | Adds Apple provider settings to the shared login integration. |
 | [LoginControl](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-LoginControl) | `3.0` | Controls configured account-login restrictions and related administration. |
 | [LoginFacebook](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-LoginFacebook) | `1.0` | Adds Facebook provider settings to the shared login integration. |

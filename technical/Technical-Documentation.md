@@ -21,6 +21,7 @@ Both the basic guides and these technical references live in the **AVideo wiki r
 | Configure Marketplace OAuth or diagnose a lost login session | [Marketplace login](https://github.com/WWBN/AVideo/wiki/Technical-Marketplace-Login) |
 | Diagnose Search verification contention and cache behavior | [Site verification concurrency](https://github.com/WWBN/AVideo/wiki/Technical-Site-Verification) |
 | Trace social sign-in and provider account bindings | [Social login](https://github.com/WWBN/AVideo/wiki/Technical-Social-Login) |
+| Trace sign-in through the YPT Login broker (auth.ypt.me) | [LoginSocialPlatforms (YPT Login)](https://github.com/WWBN/AVideo/wiki/Technical-LoginSocialPlatforms-YPT-Login) |
 | Investigate payment credit or purchased access | [Payments](https://github.com/WWBN/AVideo/wiki/Technical-Payments) |
 | Configure mandatory playback groups and category inheritance | [Playback access](https://github.com/WWBN/AVideo/wiki/Technical-Playback-Access) |
 | Trace the age gate, restricted categories and their cache keys | [Age verification](https://github.com/WWBN/AVideo/wiki/Technical-Age-Verification) |

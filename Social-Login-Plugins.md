@@ -2,8 +2,11 @@
 
 These plugins add "Sign in with ..." buttons (or an extra sign-in form) to the AVideo sign-in page. They are free and included in AVideo, except **LoginLDAP** and **LoginLDAP_DYNA**, which are paid add-ons available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/).
 
+After signing in, open your profile picture to see which provider you used. [Learn how the sign-in indicator works](LoginSocialPlatforms-Plugin#which-account-did-i-use).
+
 | Plugin | Users sign in with |
 | --- | --- |
+| [LoginSocialPlatforms](LoginSocialPlatforms-Plugin) | Choose which available YPT Login providers to offer in **Edit parameters**. No developer credentials are needed on your site. |
 | [LoginGoogle](LoginGoogle-Plugin) | Google |
 | [LoginFacebook](LoginFacebook-Plugin) | Facebook |
 | [LoginApple](LoginApple-Plugin) | Apple |

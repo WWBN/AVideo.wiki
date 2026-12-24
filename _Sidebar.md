@@ -42,6 +42,7 @@
 
 **Users**
 - [Social login](Social-Login-Plugins)
+- [Sign in with YPT Login](LoginSocialPlatforms-Plugin)
 - [Marketplace sign-in](Marketplace-Login)
 - [Permissions](Users-Permissions)
 - [Affiliates and companies](User-Affiliates-and-Companies)
