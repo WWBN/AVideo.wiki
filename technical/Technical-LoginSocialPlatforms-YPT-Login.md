@@ -1,6 +1,6 @@
 # Technical LoginSocialPlatforms (YPT Login broker)
 
-Updated on 2026-12-22 for Streamer plugin `LoginSocialPlatforms` version `1.1` and broker `YPT-ME/ypt-login` 1.0.0 (private repository). Verify deployed code independently.
+Updated on 2026-12-24 for Streamer plugin `LoginSocialPlatforms` version `1.2` and broker `YPT-ME/ypt-login` (private repository). Verify deployed code independently.
 
 `plugin/LoginSocialPlatforms/` lets a site offer social sign-in through the shared broker at `https://auth.ypt.me` instead of its own provider apps. The broker runs Hybridauth with one app per provider and keeps no user profiles: the identity exists only inside a single-use code valid for 60 seconds.
 
@@ -79,7 +79,7 @@ The broker sets `email_verified` per provider:
 - Facebook: confirmed whenever an email is returned. Accounts created with a phone number have no email.
 - Discord: the `verified` field.
 - GitHub: a verified entry of `/user/emails`.
-- Microsoft: **never** verified.
+- Microsoft and X (Twitter) always return `email_verified=false` from the broker. Account matching uses the provider ID only.
 
 ## Ban check (broker)
 
@@ -109,11 +109,13 @@ Profile: name, first and last name, email (only a verified one, only when the ac
 
 ## Buttons
 
-**Edit parameters** stores eight booleans in the existing plugin data object. The fields are `enableGoogle`, `enableFacebook`, `enableApple`, `enableLinkedIn`, `enableMicrosoft`, `enableTwitch`, `enableDiscord` and `enableGitHub`. Missing fields default to true. No schema change is required.
+**Edit parameters** stores nine booleans in the existing plugin data object. The fields are `enableGoogle`, `enableFacebook`, `enableApple`, `enableLinkedIn`, `enableMicrosoft`, `enableTwitch`, `enableDiscord`, `enableGitHub` and `enableTwitter`. New installations default to true. On upgrade from 1.1, a missing `enableTwitter` follows automatic discovery only if all previous providers were enabled. A custom selection, including an empty selection, keeps X off until explicitly enabled. No schema change is required.
+
+The X (Twitter) provider uses ID `twitter`, callback `/callback/twitter` and OAuth 2.0 with PKCE. The broker calls `GET /2/users/me` for the profile. Check API billing before setting `X_CLIENT_ID` and `X_CLIENT_SECRET` on the broker. Leave them unset to keep the provider out of the public catalog. The standalone `LoginTwitter` plugin takes precedence when enabled.
 
 `LoginAVideoBroker::selectedProviders()` returns `null` when all switches are on, preserving automatic discovery. Once any switch is off, only explicitly supported, selected providers are eligible. An empty selection suppresses the form. The view and `start.php` share the same filter. `getStartProviders()` returns `null` when discovery fails so the visitor sees a temporary service error. A valid list without the requested provider shows “This login is disabled”. `getButtons()` and `getProviders()` still return an empty array on discovery failure.
 
-The list comes from `https://auth.ypt.me/providers.json`: `id`, `label`, `icon`, `color` and `avideo_plugin`. The plugin validates each field and caches nonempty lists for one hour. An explicit empty array hides all broker buttons. The plugin retries after one minute and keeps the empty result for up to one hour if the refresh fails. Without a valid cache, an unavailable or malformed response hides the broker buttons for that request. The next request retries immediately. A provider is hidden when its own AVideo login plugin is enabled (the `avideo_plugin` from the broker or the plugin's own map). The brand color goes into a validated `--loginavideo-color` custom property. Apple and Microsoft use the text color so they stay visible on dark themes. The `prefers-reduced-motion` rules of `auth.css` apply.
+The list comes from `https://auth.ypt.me/providers.json`: `id`, `label`, `icon`, `color` and `avideo_plugin`. The plugin validates each field and caches nonempty lists for one hour. An explicit empty array hides all broker buttons. The plugin retries after one minute and keeps the empty result for up to one hour if the refresh fails. Without a valid cache, an unavailable or malformed response hides the broker buttons for that request. The next request retries immediately. A provider is hidden when its own AVideo login plugin is enabled (the `avideo_plugin` from the broker or the plugin's own map). The brand color goes into a validated `--loginavideo-color` custom property. Apple, Microsoft and X use the text color so they stay visible on dark themes. The `prefers-reduced-motion` rules of `auth.css` apply.
 
 `AVideoPlugin::getLogin()` returns strings for form plugins. The provider loops in `objects/login.json.php` and `plugin/MobileManager/oauth2.php` now skip non-array entries; before, a string entry caused a PHP 8 `TypeError`, which also affected LoginLDAP and LoginWordPress.
 

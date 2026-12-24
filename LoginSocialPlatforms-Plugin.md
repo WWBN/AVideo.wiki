@@ -13,9 +13,11 @@ The shared service at [auth.ypt.me](https://auth.ypt.me/) confirms the visitor's
 3. Open the sign-in page in a private browser window to check the buttons.
 4. Choose a button and complete sign-in with a regular account. Once you return to your site, open **My Account** to confirm that you are signed in. Starting with a private window keeps your administrator session open.
 
-**To offer only Google through LoginSocialPlatforms**, leave **Google** on and turn off Facebook, Apple, LinkedIn, Microsoft, Twitch, Discord and GitHub. When Google is available, visitors see one full-width **Sign in with Google** button. With several providers, the buttons share the available space. With all switches off, the YPT Login section disappears.
+**To offer only Google through LoginSocialPlatforms**, leave **Google** on and turn off every other provider. When Google is available, visitors see one full-width **Sign in with Google** button. With several providers, the buttons share the available space. With all switches off, the YPT Login section disappears.
 
-All switches are on by default. Check [active providers](https://auth.ypt.me/) if a selected button is missing. These settings apply only to LoginSocialPlatforms on this site. Username and password sign-in and separate login plugins keep their own settings.
+New installations start with all switches on. Version 1.2 adds **X (Twitter)**. If you had turned off any provider before upgrading, X starts off too. Check [active providers](https://auth.ypt.me/) before enabling it. A switch alone cannot make an unavailable provider appear.
+
+To show **LinkedIn**, leave its switch on. If **LoginLinkedin** is already enabled, it supplies the button instead. Username and password sign-in and separate login plugins keep their own settings.
 
 Your site caches the shared provider list for up to an hour. If a provider shows an app restriction after you click its button, you can switch off just that provider in **Edit parameters** while the issue is resolved.
 
