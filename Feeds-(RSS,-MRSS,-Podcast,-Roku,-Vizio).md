@@ -132,7 +132,8 @@ can use a lot of CPU. To have the Encoder create the MP4 while it encodes new HL
 
 ## Caching
 
-Feeds are cached for 12 hours (43200 seconds) per unique combination of query parameters, so a
+Feeds are cached for 12 hours (43200 seconds) per unique combination of query parameters (and,
+for logged-in users, per user, because each user can see different videos), so a
 new video may take up to that long to appear. To refresh sooner, an administrator can click
 **Clear Cache Directory** in the left menu (**Admin Menu**). This keeps feed generation fast even
 for large sites.
