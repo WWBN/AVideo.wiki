@@ -108,7 +108,7 @@ Then continue with [Allow imports from YouTube](#allow-imports-from-youtube-and-
    | **Encoder URL** | `https://encoder.your-domain.com/` |
    | **Your AVideo site URL** | `https://your-domain.com/` (the exact address, without redirects) |
    | **Administrator username** / **Administrator password** | An administrator account of your AVideo site |
-   | **Allowed Streamers** | `https://your-domain.com/` (if left empty, any AVideo site can use your Encoder) |
+   | **Allowed Streamers** | `https://your-domain.com/` (if left empty, any AVideo site can use your Encoder, and people confirm the site with one click when they open it from AVideo) |
 
    Click **Install Encoder**. The installer checks the administrator account with your AVideo site, so the site must be online and reachable from this server.
 
@@ -132,7 +132,7 @@ The Encoder's **Import Video** tab uses `yt-dlp`, and the Encoder looks for it a
 
 ## Check that it works
 
-1. In AVideo, click the upload button (camera icon) and choose **Encode video and audio**. The Encoder opens and signs you in.
+1. In AVideo, click the upload button (camera icon) and choose **Encode video and audio**. The Encoder opens and signs you in. If **Allowed Streamers** is empty, the Encoder only fills in the sign-in form: check that **Streamer Site** is your site and click **Sign in**. A sign-in link can come from any page, so the Encoder signs in without a click only to a site it lists.
 2. In the **From File** tab, upload a short video.
 3. Watch it in the **Sharing Queue** tab until it finishes.
 4. Open **My videos** in AVideo: the video must have an image, play, and show the expected qualities.
