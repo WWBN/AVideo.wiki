@@ -23,7 +23,6 @@ Every plugin reference is stored in this wiki, including independently versioned
 | [AuthorizeNet](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-AuthorizeNet) | `1.2` | Integrates Authorize.Net checkout, customer profiles, subscriptions and reconciliation. |
 | [AutoPostOnSocialMedia](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-AutoPostOnSocialMedia) | `1.0` | Posts video announcements to the social integration implemented in its current source. |
 | [BitLy](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-BitLy) | `1.0` | Creates and caches shortened links using Bitly. |
-| [BlockonomicsYPT](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-BlockonomicsYPT) | `1.0` | Implements the legacy Blockonomics Bitcoin integration. |
 | [Bookmark](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-Bookmark) | `1.0 (inherited; verify package)` | Adds timed bookmarks, chapter markup, structured data and VTT chapter tracks. |
 | [BTCPayments](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-BTCPayments) | `1.1` | Creates and reconciles Bitcoin invoices through the AVideo BTC marketplace. |
 | [BulkEmbed](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-BulkEmbed) | `1.2` | Adds bulk embedding/import UI with API-key and permission checks. |
@@ -89,7 +88,7 @@ Every plugin reference is stored in this wiki, including independently versioned
 | [WWBNIndex](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-WWBNIndex) | `1.0` | Connects content to the WWBN indexing integration. |
 | [YouPHPFlix2](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-YouPHPFlix2) | `1.1` | Supplies the Flix-style homepage with category rows/carousels. |
 | [YouTubeAPI](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-YouTubeAPI) | `1.0` | Provides YouTube search/gallery integration; video publishing belongs to SocialMediaPublisher. |
-| [YPTSocket](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-YPTSocket) | `2.4` | Provides real-time socket integration and event notifications. |
+| [YPTSocket](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-YPTSocket) | `2.5` | Provides real-time socket integration and event notifications. |
 | [YPTWallet](https://github.com/WWBN/AVideo/wiki/Technical-Plugin-YPTWallet) | `6.3` | Maintains wallet balances, payment idempotency and transaction-scoped fulfillment. |
 
 ## Independently versioned plugins

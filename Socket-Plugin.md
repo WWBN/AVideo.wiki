@@ -22,7 +22,9 @@ It needs a small server program that runs all the time on your AVideo server. Br
 | **SSL Certificate Key File** (`server_key_file`) | `/etc/letsencrypt/live/your-domain/privkey.pem` | Private key of that certificate. |
 | **Enable Meeting Calls** (`enableCalls`) | off | User-to-user calls. Needs the [Meet plugin](Meet-Plugin). |
 
-Tick **Show Advanced Options** to see the rest (**Force not to use wss (non secure)**, for setups where a reverse proxy provides HTTPS, and the online-users counters).
+Tick **Show Advanced Options** for online-user counters. Only administrators see the connection panel.
+
+**Updating from an older version?** YPTSocket 2.5 always uses the Node.js socket server. The old PHP server and its options (`socketIO`, `forceNonSecure`, `allow_self_signed`) were removed, and saved values are ignored. The socket server needs HTTPS: check that the certificate settings above point to valid files.
 
 ## Start the server and keep it running
 
@@ -74,13 +76,15 @@ sudo chmod 755 /etc/letsencrypt/renewal-hooks/deploy/restart-avideo-socket.sh
 
 ### Restart after you update AVideo
 
-The socket server keeps the code it loaded when it started. After you update AVideo to YPTSocket 2.4 or newer, restart it, or new visitors cannot connect until it restarts:
+After you update to YPTSocket 2.5, restart the socket server once:
 
 ```bash
 sudo systemctl restart avideo-socket
 ```
 
 If the Scheduler plugin is active, the plugin update (Admin Panel > Plugins) also schedules this restart.
+
+After that, the socket server loads new AVideo code by itself, usually within a minute or two while the site is in use. Restart it by hand only to get a new version of the `yptsocket` program, which is downloaded when the service starts.
 
 ### Open the port
 
@@ -100,7 +104,7 @@ Also open TCP 2053 in your hosting provider's firewall, if it has one.
    sudo php /var/www/html/AVideo/plugin/YPTSocket/test.php
    ```
 
-   Good lines look like `Sucess: Port 2053 is open on localhost`, `Sucess: Domain your-domain is resolving` and `SSL is valid for your-domain`.
+   Good lines look like `Sucess: Port 2053 is open on localhost`, `Sucess: Domain your-domain is resolving` `SSL is valid for your-domain` and `CONNECTION SUCCESS https://your-domain:2053`.
 
 2. Open your site as admin. In **Admin Panel → Plugins**, the YPTSocket description shows the connection status icon.
 3. Open the site from another network (for example a phone without Wi-Fi) to be sure the port is reachable from outside.
@@ -118,7 +122,7 @@ If the server is down, the [Scheduler plugin](Scheduler-Plugin) also tries to re
 | Two socket processes | Two start methods are active. Keep only the service. |
 | Live viewer count stays at 0, chat messages do not appear | The browser is not connected to the socket. Check the connection status icon (step 2 above) and the browser console (F12). |
 | The socket keeps restarting | The Scheduler watchdog restarts it whenever the socket port does not answer on this server, for example when the socket runs behind a proxy or on another machine. Run it as the service above and turn off `watchDogSocket` (**Admin Panel → Plugins**, **Scheduler** row, **Edit parameters**). |
-| The site is behind a reverse proxy (Cloudflare, HAProxy, NGINX) | The proxy must pass WebSocket connections on the socket port to this server. If the proxy provides HTTPS, tick **Force not to use wss (non secure)** so the socket server runs without its own certificate. Cloudflare proxies port 2053 by default. |
+| The site is behind a reverse proxy (Cloudflare, HAProxy, NGINX) | The proxy must pass WebSocket connections on the socket port to this server. On HTTPS sites, check that the secure WebSocket endpoint has a valid certificate and the proxy forwards the upgrade request. Cloudflare proxies port 2053 by default. |
 | The server is not an x86-64 machine (for example ARM) | The `yptsocket` program is built for Linux x86-64. On other machines `server.php` needs Node.js and the AVideo-Socket source code in `plugin/YPTSocket/AVideo-Socket` (with its npm packages). |
 
 The socket server only carries messages. It does not carry video: live video uses the [live server](Set-up-my-own-Stream-Server).
