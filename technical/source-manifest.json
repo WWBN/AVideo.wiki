@@ -6,10 +6,10 @@
     "source_files": 3169,
     "php_files": 2584,
     "named_symbols": 10422,
-    "plugins": 132,
+    "plugins": 130,
     "streamer_plugins": 80,
     "independent_plugins": 40,
-    "local_plugins": 12
+    "local_plugins": 10
   },
   "plugins": [
     {

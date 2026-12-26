@@ -22,6 +22,8 @@ Submission and completion are asynchronous. Trace the requested action, callback
 
 Creator tools require AI permission (`AI::canUseAI()`) and edit permission for the requested video (`Video::canEdit()`: the owner or its affiliate company, a site administrator, or a Videos Admin from the Permissions plugin). The AI page (`page.php`) and the fragments it loads by AJAX check both before reading the video's AI data, including `tabs/shorts.ajax.php` (Shorts suggestions with transcript excerpts) and `tabs/langs.php` (subtitle languages already created). The standalone `shorts.php` page applies the same checks as `page.php` (login, video id, AI plugin enabled, `AI::canUseAI()` and `Video::canEdit()`) before it renders the Shorts tab, and then pins the checked id with `setVideos_id()` so the tab shows that same video. Permission fixes in these files do not change the AI plugin version (`6.1`); check the endpoint source, not the version label.
 
+Companion widget next to Chat2 (2026-12-25): companionWidget.js watches the body classes set by Chat2 (Chat2StaticRight, Chat2StaticMobile, chat2Collapsed) and the size of #yptchat2. With the side panel open it sets --companion-dock-x to the panel width, and the floating Companion panel is kept in the free area; the saved position is not changed and returns when Chat2 closes. On phones, where Chat2 is part of the page, the dock moves below or above it only while they overlap. Renaming those classes in Chat2 breaks this. Covered by tests/Integration/companionWidget.js.
+
 ## Dependencies
 
 | Plugin | Required by declaration | Source reason |

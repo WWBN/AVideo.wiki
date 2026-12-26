@@ -15,7 +15,7 @@ The plugin is free and included with AVideo.
    The post is saved with the type "image".
 2. Open **My videos** and edit that post.
 3. Open the **Image Gallery** tab. This tab only appears for image posts.
-4. Click **Browse files** and add the other images. Accepted files: JPG, PNG, GIF, WEBP and MP4.
+4. Click **Browse files** (or drag a file into the box) and add the other images, one at a time. Accepted files: JPG, PNG, GIF, WEBP and MP4.
 5. Set the title, category and status as for any video, and save.
 
 Open the post: instead of a single image, visitors see the gallery slideshow. Clicking an image opens it larger.

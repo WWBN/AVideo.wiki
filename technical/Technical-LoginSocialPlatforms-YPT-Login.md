@@ -1,6 +1,6 @@
 # Technical LoginSocialPlatforms (YPT Login broker)
 
-Updated on 2026-12-24 for Streamer plugin `LoginSocialPlatforms` version `1.3` and broker `YPT-ME/ypt-login` 1.1.0 (private repository). Verify deployed code independently.
+Updated on 2026-12-24 for Streamer plugin `LoginSocialPlatforms` version `1.4` and broker `YPT-ME/ypt-login` version `1.2.0` (private repository). Verify deployed versions and enabled providers independently.
 
 `plugin/LoginSocialPlatforms/` lets a site offer social sign-in through the shared broker at `https://auth.ypt.me` instead of its own provider apps. The broker runs Hybridauth with one app per provider and keeps no user profiles: the identity exists only inside a single-use code valid for 60 seconds.
 
@@ -41,6 +41,8 @@ The broker callback and standalone OAuth login in `objects/login.json.php` pass 
 The menu reads `$_SESSION['signInMethod']` only for the matching user. Sign-out clears the value, and a fresh login replaces it. Unknown methods, restored sessions without a recorded method and user impersonation show no indicator. The label has no role in authentication, authorization or account matching.
 
 ## Provider review on one site
+
+Reviewers can open `https://auth.ypt.me/?review=tiktok` and choose **Sign in with TikTok** to start on the registered website. The destination comes from `PROVIDER_REVIEW_SITE`. Only providers in that site's review catalog get a review button.
 
 For a provider awaiting approval, the broker operator can set `PROVIDER_REVIEW_SITE` to one HTTPS site root and prefix the provider's credentials with `REVIEW_`. Leave the corresponding public credentials unset. Open `plugin/LoginSocialPlatforms/start.php?provider=facebook&review=1` on that site. This link limits the destination site, not the visitor. Anyone who knows it can attempt login subject to the provider's own restrictions.
 
@@ -89,7 +91,7 @@ The broker sets `email_verified` per provider:
 - Facebook: confirmed whenever an email is returned. Accounts created with a phone number have no email.
 - Discord: the `verified` field.
 - GitHub: a verified entry of `/user/emails`.
-- Microsoft and X (Twitter) always return `email_verified=false` from the broker. Account matching uses the provider ID only.
+- Microsoft, X (Twitter), TikTok and Steam always return `email_verified=false` from the broker. Account matching uses the provider ID only.
 
 ## Ban check (broker)
 
@@ -119,13 +121,17 @@ Profile: name, first and last name, email (only a verified one, only when the ac
 
 ## Buttons
 
-**Edit parameters** stores nine booleans in the existing plugin data object. The fields are `enableGoogle`, `enableFacebook`, `enableApple`, `enableLinkedIn`, `enableMicrosoft`, `enableTwitch`, `enableDiscord`, `enableGitHub` and `enableTwitter`. New installations default to true. On upgrade from 1.1, a missing `enableTwitter` follows automatic discovery only if all previous providers were enabled. A custom selection, including an empty selection, keeps X off until explicitly enabled. No schema change is required.
+**Edit parameters** stores eleven booleans in the existing plugin data object. The fields are `enableGoogle`, `enableFacebook`, `enableApple`, `enableLinkedIn`, `enableMicrosoft`, `enableTwitch`, `enableDiscord`, `enableGitHub`, `enableTwitter`, `enableTikTok` and `enableSteam`. New installations default to true. Missing switches for X (added in 1.2), TikTok and Steam (added in 1.4) follow automatic discovery only if all previous providers were enabled. A custom selection, including an empty selection, keeps newly added providers off until explicitly enabled. No schema change is required.
 
 The X (Twitter) provider uses ID `twitter`, callback `/callback/twitter` and OAuth 2.0 with PKCE. The broker calls `GET /2/users/me` for the profile. Check API billing before setting `X_CLIENT_ID` and `X_CLIENT_SECRET` on the broker. Leave them unset to keep the provider out of the public catalog. The standalone `LoginTwitter` plugin takes precedence when enabled.
 
+[TikTok Login Kit for Web](https://developers.tiktok.com/docs/en/login-kit-web) uses ID `tiktok`, redirect URI `https://auth.ypt.me/callback/tiktok` and scope `user.info.basic`. The broker uses the app-specific `open_id`, display name and avatar. Keep sandbox credentials separate from the approved production app. Changing app IDs can change account bindings. Use `REVIEW_TIKTOK_CLIENT_KEY` and `REVIEW_TIKTOK_CLIENT_SECRET` with `PROVIDER_REVIEW_SITE` for a restricted test site. The TikTok sandbox also requires an authorized test account. Only set `TIKTOK_CLIENT_KEY` and `TIKTOK_CLIENT_SECRET` for public sign-in after approval.
+
+[Steam OpenID](https://partner.steamgames.com/doc/features/auth) uses ID `steam` and a GET callback at `/callback/steam`. The broker verifies the assertion with Steam and uses the 64-bit SteamID as a string. It generates a display label from the last six digits. No profile API, Web API key or email is involved. Set `REVIEW_STEAM_ENABLED=1` for the configured review site or `STEAM_ENABLED=1` for public sign-in. Both default to off.
+
 `LoginAVideoBroker::selectedProviders()` returns `null` when all switches are on, preserving automatic discovery. Once any switch is off, only explicitly supported, selected providers are eligible. An empty selection suppresses the form. The view and `start.php` share the same filter. `getStartProviders()` returns `null` when discovery fails so the visitor sees a temporary service error. A valid list without the requested provider shows “This login is disabled”. `getButtons()` and `getProviders()` still return an empty array on discovery failure.
 
-The list comes from `https://auth.ypt.me/providers.json`: `id`, `label`, `icon`, `color` and `avideo_plugin`. The plugin validates each field and caches nonempty lists for one hour. An explicit empty array hides all broker buttons. The plugin retries after one minute and keeps the empty result for up to one hour if the refresh fails. Without a valid cache, an unavailable or malformed response hides the broker buttons for that request. The next request retries immediately. A provider is hidden when its own AVideo login plugin is enabled (the `avideo_plugin` from the broker or the plugin's own map). The brand color goes into a validated `--loginavideo-color` custom property. Apple, Microsoft and X use the text color so they stay visible on dark themes. The `prefers-reduced-motion` rules of `auth.css` apply.
+The list comes from `https://auth.ypt.me/providers.json`: `id`, `label`, `icon`, `color` and `avideo_plugin`. The plugin validates each field and caches nonempty lists for one hour. An explicit empty array hides all broker buttons. The plugin retries after one minute and keeps the empty result for up to one hour if the refresh fails. Without a valid cache, an unavailable or malformed response hides the broker buttons for that request. The next request retries immediately. A provider is hidden when its own AVideo login plugin is enabled (the `avideo_plugin` from the broker or the plugin's own map). The brand color goes into a validated `--loginavideo-color` custom property. Apple, Microsoft, X, TikTok and Steam use the text color so they stay visible on dark themes. The `prefers-reduced-motion` rules of `auth.css` apply.
 
 `AVideoPlugin::getLogin()` returns strings for form plugins. The provider loops in `objects/login.json.php` and `plugin/MobileManager/oauth2.php` now skip non-array entries; before, a string entry caused a PHP 8 `TypeError`, which also affected LoginLDAP and LoginWordPress.
 

@@ -25,6 +25,8 @@ Your site connects to Companion automatically the first time you use it. You do 
 
 The chat now appears on the video page.
 
+When the [live chat](Chat2-Plugin) is also open, the AI chat button moves beside it, so both can be used at the same time. It goes back to the corner when the live chat is closed.
+
 To remove it, turn off **Enable on player**.
 
 ## What it costs

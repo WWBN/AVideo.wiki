@@ -78,7 +78,7 @@ If sending fails and the job offers **Try again**, use that action on the existi
 Use this for an already compatible file. A safe MP4 choice is H.264 video with AAC audio when the video has sound; the `.mp4` extension alone does not prove compatibility.
 
 1. Open the camera menu and choose **Direct upload**.
-2. Click **Browse files** and select the file. **The upload starts immediately.** There is no separate Upload button for the video file on this screen.
+2. Click **Browse files** and select the file, or drag one file into the box. **The upload starts immediately.** There is no separate Upload button for the video file on this screen.
 3. Wait for **Upload done**. Open **Details** and review the title, description and category.
 4. Open **Privacy**, review **Video Status** and the other access rules, then **Save changes**. The example uses **Unlisted** so the lesson can be reviewed by link before it is listed publicly.
 

@@ -32,7 +32,6 @@ Literal runtime plugin references: `CDN`, `CustomizeUser`, `Live`, `VideoResolut
 | --- | --- |
 | `getTags()` | [VideoHLS.php:9](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L9) |
 | `getDataObjectAdvanced()` | [VideoHLS.php:42](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L42) |
-| `getDataObjectDeprecated()` | [VideoHLS.php:56](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L56) |
 | `getHeadCode()` | [VideoHLS.php:90](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L90) |
 | `getFooterCode()` | [VideoHLS.php:113](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L113) |
 | `dataSetup()` | [VideoHLS.php:778](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L778) |
@@ -60,7 +59,6 @@ These are direct assignments inside getEmptyDataObject(), not evaluated effectiv
 | `DenyIfUserAgentIsNotWhitelist` | `false` | — | [source](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L76) |
 | `TSFilesCDN` | `''` | — | [source](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L77) |
 | `overrideNative` | `false` | — | [source](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L78) |
-| `returnAllSources` | `false` | — | [source](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L79) |
 | `saveMP4CopyOnCDNStorageToAllowDownload` | `true` | — | [source](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L80) |
 | `saveMP3CopyOnCDNStorageToAllowDownload` | `true` | — | [source](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L81) |
 | `p2p_media_loader` | `false` | — | [source](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L82) |
@@ -117,7 +115,6 @@ Visibility and implementation semantics must be checked in source. Nonempty stri
 | `getName()` | [32](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L32) |
 | `getUUID()` | [37](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L37) |
 | `getDataObjectAdvanced()` | [42](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L42) |
-| `getDataObjectDeprecated()` | [56](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L56) |
 | `getEmptyDataObject()` | [63](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L63) |
 | `getHeadCode()` | [90](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L90) |
 | `getFooterCode()` | [113](https://gitlab.com/danielnetoDotCom/VideoHLS/-/blob/244073b7c386ee186fb837efd441086a4541beae/VideoHLS.php#L113) |

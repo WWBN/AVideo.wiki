@@ -27,7 +27,6 @@ Chat2 is a paid add-on, available from the [AVideo plugin marketplace](https://s
 | **Show on Mobile Devices** | on | Chat on phones and tablets |
 | **Start Minimized** / **Start Minimized on Mobile** | off | The chat opens closed |
 | **Show Chat Only for Logged Users** | off | Visitors who are not signed in do not see the chat |
-| **Separate Chat per Lives** | on | Each live stream gets a new, empty chat. Turn off to keep one chat per channel. |
 | **Allow Direct Messages** | on | Users can send private messages to each other |
 | **Enable Voice/Video Calls** | on | Users can call each other (needs YPTSocket) |
 | **Disable Multiple Chat Rooms** | off | Removes the **More Chat Rooms** option from the chat menu |
@@ -39,9 +38,11 @@ The Chat2 row in **Admin Panel → Plugins** also has these buttons: **Chat Room
 
 ## Customize the chat
 
-Each message is one line: the time, the person's picture and name, then the text. Every person keeps the same name color. The channel owner's name is highlighted with a crown, moderators have a shield, and your own messages have a colored bar on the left. Private conversations keep a different background for your messages.
+Messages appear in bubbles. Your own messages are on the right, in the site color. Messages from other people are on the left, with their picture and name. When someone sends several messages in a row, the name and picture appear only on the first one. Every person keeps the same name color. The channel owner's name is highlighted with a crown and moderators have a shield. The transparent OBS overlay and the replay show one line per message.
 
 Select the **Appearance** sliders in the header. Set the text size, choose **Compact layout** or hide avatars and timestamps. Changes appear immediately and stay in this browser. **Reset** restores the site defaults. Use the **…** button on a message to see its available actions.
+
+Every message shows a **Like** and a **Dislike** button with their totals on the lower edge of the bubble. Click to vote, and click the same button again to remove your vote. The totals change on everyone's screen right away when the [YPTSocket plugin](YPTSocket-Plugin) is running. You must be signed in to vote. Visitors who are not signed in only see the totals. On your own messages you only see the totals. The transparent OBS overlay does not show them.
 
 Scroll up to read earlier messages. **Latest messages** shows the unread count and takes you back to the conversation.
 
@@ -140,11 +141,11 @@ This needs **Use User Groups for Attachments** on and the [Permissions plugin](P
 
 ![Can attach files permission](https://github.com/user-attachments/assets/847f2690-b9fc-4a61-862d-5a2dca8ace17)
 
-Administrators and the owner of a room can always attach images in that room.
+Administrators and the owner of a room do not need this permission.
 
 ### Allow or block images in your room
 
-Room owners open the chat menu (**⋮**) and use the **Allow Attachments** checkbox.
+Room owners open the chat menu (**⋮**) and use the **Allow Attachments** checkbox. When it is off, nobody can send images in the room, including the owner and administrators.
 
 ![Allow Attachments checkbox](https://github.com/user-attachments/assets/c5e3cfdc-aff6-40f6-9c8b-f6290fe3273a)
 

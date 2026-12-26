@@ -38,7 +38,7 @@ To create subtitles automatically, use the [AI plugin](AI-Plugin#automatic-trans
 | `disableHTMLTrackTags` | Does not add the subtitle tracks to the page HTML. | Off |
 | `disableOnAPI` | Does not send subtitles in API responses (mobile apps). | Off |
 
-`automaticTranscript` and `automaticTranscriptModelPath` are deprecated (old Vosk transcription). They appear only when you tick **Show Deprecated Options**.
+Opening or adding a video no longer starts a Vosk job. Existing subtitle tracks remain available.
 
 ## Problems
 

@@ -27,7 +27,6 @@ Confirm the installed plugin version independently of the Streamer version. Conf
 | Override | Implementation |
 | --- | --- |
 | `getTags()` | [GoogleAds_IMA.php:23](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L23) |
-| `getDataObjectDeprecated()` | [GoogleAds_IMA.php:88](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L88) |
 | `getDataObjectAdvanced()` | [GoogleAds_IMA.php:92](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L92) |
 | `getHeadCode()` | [GoogleAds_IMA.php:222](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L222) |
 | `afterVideoJS()` | [GoogleAds_IMA.php:253](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L253) |
@@ -46,7 +45,6 @@ These are direct assignments inside getEmptyDataObject(), not evaluated effectiv
 | `adTagUrlForKids` | Computed/structured; inspect source | AD Tag URL For Kids: This will be used when the video is made for kids | [source](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L137) |
 | `doNotShowAdsForPaidUsers` | `true` | Do not show ads for paid users | [source](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L140) |
 | `disableVastProxy` | `true` | Disable VAST Proxy: By default, external VAST URLs are proxied through your server to avoid CORS issues. Disable this if ads are not playing and your ad server supports direct browser access. | [source](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L143) |
-| `prerollLive` | `true` | Pre Roll Live Stream | [source](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L146) |
 | `start` | `true` | Show AD on Start | [source](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L148) |
 | `mid25Percent` | `true` | Show AD on 25% of the video | [source](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L150) |
 | `mid50Percent` | `true` | Show AD on 50% of the video | [source](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L152) |
@@ -89,7 +87,6 @@ Visibility and implementation semantics must be checked in source. Nonempty stri
 | `shouldProxyVastURL($url)` | [49](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L49) |
 | `getVastProxyURL($url)` | [72](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L72) |
 | `getUUID()` | [82](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L82) |
-| `getDataObjectDeprecated()` | [88](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L88) |
 | `getDataObjectAdvanced()` | [92](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L92) |
 | `getEmptyDataObject()` | [113](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L113) |
 | `isToShowAds()` | [199](https://gitlab.com/danielnetoDotCom/GoogleAds_IMA/-/blob/d99f83ab9685cbd79bdf5357e50730af50786b02/GoogleAds_IMA.php#L199) |

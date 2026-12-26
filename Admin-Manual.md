@@ -174,7 +174,7 @@ Open **Contents** > **Videos** (the video manager) to search and edit content, c
 | FansOnly | Restricted to subscribers of the [FansSubscriptions plugin](FansSubscriptions-Plugin) | Automatic, when that plugin is enabled |
 | Broken Missing files | One or more expected media files are absent; see [Broken/Missing Files](Understanding-the-Broken-Missing-Files-Status) | Automatic |
 
-The status given to new videos is the CustomizeAdvanced option **Default video status**. To review every video before it is public, turn on `makeVideosInactiveAfterEncode` or `makeVideosUnlistedAfterEncode` in **Settings** > **General Settings** > **Encoder**.
+Choose **Settings > General Settings > Encoder > Default video status**. Select **Inactive** to review new videos before publication. **Unlisted** keeps them out of public lists but allows anyone with the link to watch.
 
 ### Approve or correct a video
 

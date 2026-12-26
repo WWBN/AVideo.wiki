@@ -15,7 +15,9 @@ The shared service at [auth.ypt.me](https://auth.ypt.me/) confirms the visitor's
 
 **To offer only Google through LoginSocialPlatforms**, leave **Google** on and turn off every other provider. When Google is available, visitors see one full-width **Sign in with Google** button. With several providers, the buttons share the available space. With all switches off, the YPT Login section disappears.
 
-New installations start with all switches on. Version 1.2 adds **X (Twitter)**. If you had turned off any provider before upgrading, X starts off too. Check [active providers](https://auth.ypt.me/) before enabling it. A switch alone cannot make an unavailable provider appear.
+New installations start with all switches on. Version 1.2 added **X (Twitter)**. Version 1.4 adds **TikTok** and **Steam** switches. If you turned off any provider before upgrading, new switches start off too. Check [active providers](https://auth.ypt.me/) before enabling a switch. A button appears only when the shared service offers that provider.
+
+TikTok and Steam sign-in do not supply an email address. Visitors should keep using the same provider to return to their account. Signing in with another provider can create a separate account.
 
 To show **LinkedIn**, leave its switch on. If **LoginLinkedin** is already enabled, it supplies the button instead. Username and password sign-in and separate login plugins keep their own settings.
 

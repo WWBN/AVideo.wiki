@@ -37,7 +37,6 @@ Literal runtime plugin references: `AuthorizeNet`, `BTCPayments`, `Gift`, `PayPa
 | `getTags()` | [YPTWallet.php:18](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/YPTWallet.php#L18) |
 | `updateScript()` | [YPTWallet.php:49](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/YPTWallet.php#L49) |
 | `getDataObjectAdvanced()` | [YPTWallet.php:58](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/YPTWallet.php#L58) |
-| `getDataObjectDeprecated()` | [YPTWallet.php:100](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/YPTWallet.php#L100) |
 | `getDataObjectExperimental()` | [YPTWallet.php:109](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/YPTWallet.php#L109) |
 | `getHTMLMenuRight()` | [YPTWallet.php:777](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/YPTWallet.php#L777) |
 | `profileTabName($users_id)` | [YPTWallet.php:790](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/YPTWallet.php#L790) |
@@ -123,8 +122,6 @@ This inventory distinguishes implementation files from an API specification. Inc
 | [plugins/YPTWalletBTC/YPTWalletBTC.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/plugins/YPTWalletBTC/YPTWalletBTC.php) | class/helper implementation | — |
 | [plugins/YPTWalletBTC/confirmButton.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/plugins/YPTWalletBTC/confirmButton.php) | PHP page/include/worker; inspect caller | `plans_id`, `ppvlive_schedule_id` |
 | [plugins/YPTWalletBTC/requestPayment.json.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/plugins/YPTWalletBTC/requestPayment.json.php) | JSON entry point; inspect caller and guard | `plans_id`, `plugin`, `ppvlive_schedule_id`, `value`, `videos_id` |
-| [plugins/YPTWalletBlockonomics/YPTWalletBlockonomics.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/plugins/YPTWalletBlockonomics/YPTWalletBlockonomics.php) | class/helper implementation | — |
-| [plugins/YPTWalletBlockonomics/confirmButton.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/plugins/YPTWalletBlockonomics/confirmButton.php) | PHP page/include/worker; inspect caller | `plans_id` |
 | [plugins/YPTWalletPayPal/YPTWalletPayPal.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/plugins/YPTWalletPayPal/YPTWalletPayPal.php) | class/helper implementation | — |
 | [plugins/YPTWalletPayPal/cancel_url.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/plugins/YPTWalletPayPal/cancel_url.php) | PHP page/include/worker; inspect caller | `invoice` |
 | [plugins/YPTWalletPayPal/confirmButton.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/plugins/YPTWalletPayPal/confirmButton.php) | PHP page/include/worker; inspect caller | `plans_id`, `ppvlive_schedule_id` |
@@ -190,7 +187,6 @@ Visibility and implementation semantics must be checked in source. Nonempty stri
 | `getPluginVersion()` | [44](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/YPTWallet.php#L44) |
 | `updateScript()` | [49](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/YPTWallet.php#L49) |
 | `getDataObjectAdvanced()` | [58](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/YPTWallet.php#L58) |
-| `getDataObjectDeprecated()` | [100](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/YPTWallet.php#L100) |
 | `getDataObjectExperimental()` | [109](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/YPTWallet.php#L109) |
 | `getEmptyDataObject()` | [117](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/YPTWallet.php#L117) |
 | `getBalance($users_id)` | [190](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/YPTWallet.php#L190) |
@@ -375,16 +371,6 @@ Declared classes: `YPTWalletBTC`.
 | --- | --- |
 | `getAprovalButton()` | [8](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/plugins/YPTWalletBTC/YPTWalletBTC.php#L8) |
 | `getEmptyDataObject()` | [16](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/plugins/YPTWalletBTC/YPTWalletBTC.php#L16) |
-
-### plugins/YPTWalletBlockonomics/YPTWalletBlockonomics.php
-
-Declared classes: `YPTWalletBlockonomics`.
-
-| Named symbol | Source |
-| --- | --- |
-| `getAprovalLink()` | [14](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/plugins/YPTWalletBlockonomics/YPTWalletBlockonomics.php#L14) |
-| `getAprovalButton()` | [29](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/plugins/YPTWalletBlockonomics/YPTWalletBlockonomics.php#L29) |
-| `getEmptyDataObject()` | [34](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTWallet/plugins/YPTWalletBlockonomics/YPTWalletBlockonomics.php#L34) |
 
 ### plugins/YPTWalletPayPal/YPTWalletPayPal.php
 

@@ -35,7 +35,6 @@ Literal runtime plugin references: `Scheduler`, `Subscription`, `VideoHLS`. Thes
 | Override | Implementation |
 | --- | --- |
 | `getTags()` | [CustomizeAdvanced.php:17](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L17) |
-| `getDataObjectDeprecated()` | [CustomizeAdvanced.php:42](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L42) |
 | `getDataObjectExperimental()` | [CustomizeAdvanced.php:53](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L53) |
 | `getDataObjectAdvanced()` | [CustomizeAdvanced.php:59](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L59) |
 | `navBar()` | [CustomizeAdvanced.php:602](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L602) |
@@ -88,7 +87,6 @@ These are direct assignments inside getEmptyDataObject(), not evaluated effectiv
 | `encoderButtonLabel` | `""` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L210) |
 | `showLocalEncoder` | `true` | Show Local Encoder: Show the Local Encoder download page in upload screens and recommend it when URL imports fail. The Web Encoder remains required for AVideo media services. | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L211) |
 | `doNotShowEmbedButton` | `false` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L213) |
-| `embedBackgroundColor` | `"white"` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L214) |
 | `embedButtonLabel` | `""` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L215) |
 | `embedCodeTemplate` | Computed/structured; inspect source | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L216) |
 | `embedCodeTemplateObject` | Computed/structured; inspect source | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L217) |
@@ -116,8 +114,6 @@ These are direct assignments inside getEmptyDataObject(), not evaluated effectiv
 | `doNotShowLeftMenuAudioAndVideoButtons` | `false` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L254) |
 | `doNotShowWebsiteOnContactForm` | `false` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L255) |
 | `doNotUseXsendFile` | `false` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L256) |
-| `makeVideosInactiveAfterEncode` | `false` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L257) |
-| `makeVideosUnlistedAfterEncode` | `false` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L258) |
 | `defaultVideoStatus` | Computed/structured; inspect source | Default video status: When you submit a video that will be the default status | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L280) |
 | `usePermalinks` | `false` | Do not show video title on URL: This option is not good for SEO, but makes the URL clear | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L283) |
 | `canonicalURLType` | Computed/structured; inspect source | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L289) |
@@ -125,7 +121,6 @@ These are direct assignments inside getEmptyDataObject(), not evaluated effectiv
 | `removeBrowserChannelLinkFromMenu` | `false` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L292) |
 | `removeBrowserChannelPerGroupLinkFromMenu` | `true` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L293) |
 | `browserChannelPerGroupLinkFromMenuLabel` | `'Channels by Group'` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L294) |
-| `EnableMinifyJS` | `false` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L295) |
 | `disableShareAndPlaylist` | `false` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L296) |
 | `disableShareOnly` | `false` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L297) |
 | `disableEmailSharing` | `false` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L298) |
@@ -155,12 +150,10 @@ These are direct assignments inside getEmptyDataObject(), not evaluated effectiv
 | `autoHideNavbar` | `true` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L343) |
 | `autoHideNavbarInSeconds` | `0` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L344) |
 | `videosCDN` | `""` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L345) |
-| `useFFMPEGToGenerateThumbs` | `false` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L346) |
 | `thumbsWidthPortrait` | `170` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L347) |
 | `thumbsHeightPortrait` | `250` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L348) |
 | `thumbsWidthLandscape` | `640` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L349) |
 | `thumbsHeightLandscape` | `360` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L350) |
-| `usePreloadLowResolutionImages` | `false` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L351) |
 | `showImageDownloadOption` | `false` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L352) |
 | `doNotDisplayViews` | `false` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L353) |
 | `doNotDisplayLikes` | `false` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L354) |
@@ -282,7 +275,6 @@ Visibility and implementation semantics must be checked in source. Nonempty stri
 | `getName()` | [30](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L30) |
 | `getUUID()` | [34](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L34) |
 | `getPluginVersion()` | [38](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L38) |
-| `getDataObjectDeprecated()` | [42](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L42) |
 | `getDataObjectExperimental()` | [53](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L53) |
 | `getDataObjectAdvanced()` | [59](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L59) |
 | `getEmptyDataObject()` | [186](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/CustomizeAdvanced/CustomizeAdvanced.php#L186) |

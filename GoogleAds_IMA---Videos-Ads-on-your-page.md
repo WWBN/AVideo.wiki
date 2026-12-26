@@ -27,7 +27,6 @@ https://company1.example/vast.xml;https://company2.example/vast.xml
 | **Pre AD Tag** (`preAdTagUrl`) | A tag played first in every ad break | empty |
 | **Do not show ads for paid users** (`doNotShowAdsForPaidUsers`) | Users with an active [Subscription](Subscription-Plugin) plan see no ads | on |
 | **Disable VAST Proxy** (`disableVastProxy`) | When unchecked, tags from other domains are loaded through your server (helps when the browser blocks the ad server) | on |
-| **Pre Roll Live Stream** (`prerollLive`) | Shows ads on lives and LiveLinks | on |
 | **Show AD on Start** (`start`) | Ad before the video | on |
 | **Show AD on 25% / 50% / 75% of the video** (`mid25Percent`, `mid50Percent`, `mid75Percent`) | Ads in the middle of the video | on |
 | **Show AD at the end of the video** (`end`) | Ad after the video | on |
@@ -54,7 +53,7 @@ The rules:
 - **Two or three numbers**: `0` and `-1` work as above. The last number that is not `-1` is the repeat interval (put it last). Other numbers are single ad times.
 - **Four or more numbers**: ads play only at those exact seconds and do not repeat. Do not use `-1` in this case.
 
-On **lives**, only these rules apply (the percentage positions are ignored), and a pre-roll is always added.
+On **lives**, only these rules apply (the percentage positions are ignored), and a pre-roll is always added. If you previously disabled **Pre Roll Live Stream**, review your ad policy before upgrading. That switch no longer applies to live streams or LiveLinks. Paid-user exemptions still apply.
 
 ### Different ad tags
 
@@ -127,7 +126,7 @@ Go to **Admin Panel → Plugins**, find **GoogleAds_IMA** and click **Advertisin
 | The sample test tag works, but your tag does not | Ask your ad provider: is the tag approved, are there ads for this country and device (no "no-fill")? |
 | No tag works | Is the plugin enabled? Is an ad blocker on? Is the viewer a paid user? Is a percentage position or time checked? Look at errors in the browser console. Try unchecking **Disable VAST Proxy**. |
 | Ads appear for one account but not another | The other account may be a paid user (Subscription or PayPerView). |
-| Ads on videos but not on lives | Turn on **Pre Roll Live Stream**. |
+| Ads on videos but not on lives | Live streams and LiveLinks use the same IMA setup. Check your ad tag and the paid-user exemption. |
 | Ads work on phones but not on a computer | Usually an ad blocker or browser privacy setting on the computer. Test in a private window without extensions. |
 | Ads stopped after an update | Update AVideo and **every** plugin (download paid plugins again from the marketplace). An outdated plugin can break the player's JavaScript; look for errors in the browser console. |
 | A video or channel never shows ads | Check **Do NOT Show Video Ads on this video / on this channel** in the video edit form. |

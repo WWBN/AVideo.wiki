@@ -211,9 +211,9 @@ Feeds for TV apps and podcasts are not a plugin: see [Feeds (RSS, MRSS, Podcast,
 
 ## Deprecated plugins
 
-| Plugin | Status | Guide |
-| --- | --- | --- |
-| `BlockonomicsYPT` | Free, still in the code but marked deprecated. Do not use it for new sites. | [BlockonomicsYPT (deprecated)](<BlockonomicsYPT-Plugin-(Deprecated)>) |
+Use the **Deprecated** filter in the plugin manager to see the plugins still installed on your site. For new sites, use [LoginSocialPlatforms](LoginSocialPlatforms-Plugin) for supported social providers and [ADs](ADs-Plugin) for banners.
+
+[BlockonomicsYPT](<BlockonomicsYPT-Plugin-(Deprecated)>) and its wallet button have been removed. Use [BTCPayments](BTCPayments-Plugin) for Bitcoin.
 
 ## Plugins not sold in the marketplace
 

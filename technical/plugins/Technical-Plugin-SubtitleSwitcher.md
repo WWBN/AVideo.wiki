@@ -27,9 +27,6 @@ Literal runtime plugin references: `User_Location`. These calls do not mean ever
 | Override | Implementation |
 | --- | --- |
 | `getTags()` | [SubtitleSwitcher.php:10](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L10) |
-| `getDataObjectDeprecated()` | [SubtitleSwitcher.php:46](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L46) |
-| `onNewVideo($videos_id)` | [SubtitleSwitcher.php:90](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L90) |
-| `getStart()` | [SubtitleSwitcher.php:166](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L166) |
 | `getVideoTags($videos_id)` | [SubtitleSwitcher.php:203](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L203) |
 | `getVideosManagerListButton()` | [SubtitleSwitcher.php:272](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L272) |
 | `getHeadCode()` | [SubtitleSwitcher.php:279](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L279) |
@@ -47,8 +44,6 @@ These are direct assignments inside getEmptyDataObject(), not evaluated effectiv
 | `defaultSubtitleIsOff` | `false` | — | [source](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L60) |
 | `defaultSubtitleLanguage` | `"en"` | — | [source](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L61) |
 | `defaultSubtitleLanguageUseUserLocation` | `true` | — | [source](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L62) |
-| `automaticTranscript` | `true` | — | [source](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L63) |
-| `automaticTranscriptModelPath` | `''` | — | [source](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L64) |
 | `disableHTMLTrackTags` | `false` | — | [source](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L65) |
 | `disableOnAPI` | `false` | — | [source](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L66) |
 | `useBigButtonForCC` | Computed/structured; inspect source | — | [source](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L70) |
@@ -91,16 +86,13 @@ Visibility and implementation semantics must be checked in source. Nonempty stri
 | `getDescription()` | [23](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L23) |
 | `getName()` | [36](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L36) |
 | `getUUID()` | [41](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L41) |
-| `getDataObjectDeprecated()` | [46](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L46) |
 | `getEmptyDataObject()` | [53](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L53) |
 | `getDefaultVTTFile($videos_id)` | [77](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L77) |
 | `getDefaultVTTFileFromFilename($filename)` | [84](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L84) |
-| `onNewVideo($videos_id)` | [90](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L90) |
 | `isTranscriberInstalled()` | [98](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L98) |
 | `isValidVTTFile($filename)` | [103](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L103) |
 | `transcribe($videos_id, $async = true)` | [119](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L119) |
 | `isTranscribeProcessRunning()` | [150](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L150) |
-| `getStart()` | [166](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L166) |
 | `getDefaultLanguage()` | [184](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L184) |
 | `getVideoTags($videos_id)` | [203](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L203) |
 | `utf8($text)` | [241](https://gitlab.com/danielnetoDotCom/SubtitleSwitcher/-/blob/0c6be0bec13c678a0a641731886800c20686a77b/SubtitleSwitcher.php#L241) |

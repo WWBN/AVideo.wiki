@@ -217,7 +217,7 @@ Use direct upload only when you know the file is ready for web playback.
 
 **Accepted files:** MP4 and WebM (video), MP3 and OGG (audio), PDF, JPG, JPEG, PNG, GIF and WebP (images), and ZIP (off by default). Each type can be turned off with `disableMP4Upload`, `disableMP3Upload`, `disablePDFUpload`, `disableImageUpload` and `disableZipUpload`. Rename the menu item with `uploadMP4ButtonLabel`.
 
-**Upload:** click the camera icon → **Direct upload**, click **Browse files** and choose the file. The upload starts at once. Wait for **Upload done**, then review **Details**, **Thumbnails** and **Privacy**, and click **Save changes**.
+**Upload:** click the camera icon → **Direct upload**, click **Browse files** (or drag the file into the box on a computer) and choose the file. The upload starts at once and shows its progress; if the site refuses the file, the reason appears next to its name. Wait for **Upload done**, then review **Details**, **Thumbnails** and **Privacy**, and click **Save changes**.
 
 [Watch direct upload, metadata and privacy (MP4)](images/upload-guides/direct-upload-and-save.mp4). The example saves an original lesson as **Unlisted**. Add a poster separately under **Thumbnails → Poster**; see the [animated poster upload](Upload-Visual-Guide#add-a-clear-poster).
 

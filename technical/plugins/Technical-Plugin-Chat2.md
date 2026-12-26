@@ -22,13 +22,15 @@ Chat2 26.0 retains chat_messages and adds nullable created_timestamp_ms plus idx
 
 The watch page resolves videos.live_transmitions_history_id, owner or company and room from server records. replay.json.php rechecks viewing status, password and access rules on every request. The client provides videos_id, from, until and optional after and previous. Responses contain up to 40 preceding entries and 200 forward entries in a window of at most 30 seconds. Continue with cursor.at and cursor.id, even when the next ID is smaller. At a whole-second tie, legacy rows with NULL created_timestamp_ms precede precise rows. Each group is ordered by ID. Only public messages are returned. Blocked senders and ignored accounts are filtered. Files and polls appear as labels. The read-only iframe follows Video.js or HTML video time and resets its queue on seek.
 
-enableChatReplay and estimateLegacyReplay default to enabled. Legacy estimation requires one linked recording within five seconds of the finished session duration and matching public messages. Missing or ambiguous timelines leave the current channel chat off that recording. Live delivery uses ID notifications with HTTP reconciliation. Local replay does not require a socket server. Existing external rooms retain their own embed.
+enableChatReplay and estimateLegacyReplay default to enabled. Legacy estimation requires one linked recording within five seconds of the finished session duration and matching public messages. Missing or ambiguous timelines leave the current channel chat off that recording. Live delivery uses ID notifications with HTTP reconciliation. Local replay does not require a socket server.
 
 Live chat endpoints (getRoom, getChatTotalNew, getSocketMessages, sendMessage and actions) call Chat2::canReadRoom(): the room must belong to the session owner or company, the viewer must pass ban, block, live access and age verification checks. The broadcaster (session owner or room user) is exempt from age verification on their own session, like AgeVerification::requireForLive(); covered by tests/room-access-database.php <history> <other user> on a site with age verification enabled. If the replay schema step fails, ChatReplay::upgrade() logs the error and returns false, so the plugin version stays unchanged and the updater retries instead of stopping. An edit must match the stored live session and public room or private recipient. Authors and public room moderators retain their existing permissions within that conversation. Run php tests/Security/message-edit.php from the Chat2 checkout.
 
 Timing precision measured on the local Docker stack (2026-12-18, Nginx record suffix in UTC): the Nginx suffix has whole-second resolution, so the replay start is truncated and messages appear about 0.6 s later than the frame produced when they were sent, with no drift over the recording. HLS latency can delay a viewer’s reaction relative to the recorded frame. Positive sync_offset_ms delays display and negative values advance it. There is no adjustment screen yet.
 
-The appearance controls use chatFontSize, chatCompact, chatAvatars, chatTimestamps, chatAccent and chatOverlayOpacity. Browser preferences are local. The generated OBS URL combines iframe, bubblesOnly, removeChatTextBox, hideBubbleButtons, noFade and doNotAllowUsersSendMessagesToEachOther with fontSize, avatars, compact, timestamps and bubbleOpacity. No login credentials are copied. Message layout (2026-12-18): addMessage() moves the time before the author and the .message text right after it, so each message reads on one line; actions open on a row below the text. The room owner gets .chat2-owner (accent name chip with crown, also on their own messages) and moderators .chat2-moderator. Own public messages show an inset accent bar; private conversations hide names and keep the me-bubble tint. replay.js uses the same order, marks the owner from the data-room attribute of replay.php and colors names with --chat-hue (user ID × 137 mod 360, the hue of generateReadableColor()). Covered by tests/replay.test.js.
+The appearance controls use chatFontSize, chatCompact, chatAvatars, chatTimestamps, chatAccent and chatOverlayOpacity. Retired settings (backgroundImage, minWidth, maxWidth, height, opacityDefault, opacityHover, noFadeoutBallons, requestsTimeout, layout, openChatButtonStyle, allowUsersToUseTheirOwnEmbed, disableLocalChatServer) are dropped from saved values by Chat2::getDataObject(). A site that still wants an image behind the messages sets it in customStyle, for example `.chat2-ui #divChatPanel { background: url(...) }`. Browser preferences are local. The generated OBS URL combines iframe, bubblesOnly, removeChatTextBox, hideBubbleButtons, noFade and doNotAllowUsersSendMessagesToEachOther with fontSize, avatars, compact, timestamps and bubbleOpacity. No login credentials are copied. Message layout (2026-12-18): addMessage() moves the time before the author and the .message text right after it, so each message reads on one line; actions open on a row below the text. The room owner gets .chat2-owner (accent name chip with crown, also on their own messages) and moderators .chat2-moderator. That one-line layout now applies only to the overlay (iframe) and the replay. Since 2026-12-25 index.php adds the body class chat2-bubbles when iframe is not set: .me-bubble sits on the right with the accent tint, .them-bubble on the left with avatar and name, and addMessage() places the time after the text. groupChatMessages(), run by a MutationObserver on #chatScreen, marks consecutive messages of one author with .chat2-grouped (donation cards never join a block); the hidden name stays available to screen readers. replay.js uses the same order, marks the owner from the data-room attribute of replay.php and colors names with --chat-hue (user ID × 137 mod 360, the hue of generateReadableColor()). Covered by tests/replay.test.js.
+
+Message votes (2026-12-25): the .chat2-votes group stays outside the actions menu, on the lower edge of the bubble, and always shows both totals (own messages: read-only). View/Chat_votes/vote.json.php accepts only vote 1 or -1 and only when ChatMessage::canVote() allows it (public message: Chat2::canReadRoom() for the stored room and live session; private message: its two participants). It returns likes and dislikes for the voter; Chat_votes::saveVote() notifies the other viewers with update=1 and socket.js re-reads the message. Visitors who are not signed in receive the totals without buttons (printChatVoteTotals()). The OBS overlay (bubblesOnly) hides the votes. Covered by tests/votes.test.js and tests/Security/message-edit.php.
 
 Wallet donations (local Chat2 26.0, 2026-12-18). Chat2::afterDonation() writes the donor's public comment or fallback with super_chat_value and a separate reply by the channel. The thank-you supports {user}, {value} and a badge. Only positive saved amounts receive a donationLabel. Live and replay cards use the theme's primary button color or the configured chatAccent. At 5 and 20 wallet units, the side border thickens and the tint increases. Only a newly notified and reconciled paid message triggers a short burst, with at most one burst per panel at a time. History loads and replay seeks never trigger it. Edit and vote notifications carry update=1 so clients refresh the message without a new unread count or a celebration. Donor comments preserve literal badge and poll text. A separate channel reply can still display a badge. The original live history ID scopes the card to the recording. Video donations always omit live history on both messages, even when a saved button contains a history ID. The card uses the existing amount column and the current wallet format. Earlier messages without an amount are unchanged. Run tests/donation.php, the socket and replay database checks and the Node tests in the Chat2 checkout.
 
@@ -45,7 +47,6 @@ Literal runtime plugin references: `Live`, `YPTSocket`. These calls do not mean 
 | Override | Implementation |
 | --- | --- |
 | `getTags()` | [Chat2.php:30](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L30) |
-| `getDataObjectDeprecated()` | [Chat2.php:60](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L60) |
 | `getHeadCode()` | [Chat2.php:177](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L177) |
 | `getFooterCode()` | [Chat2.php:195](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L195) |
 | `getMobileInfo()` | [Chat2.php:512](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L512) |
@@ -53,7 +54,6 @@ Literal runtime plugin references: `Live`, `YPTSocket`. These calls do not mean 
 | `afterDonation($from_users_id, $how_much, $videos_id, $users_id, $extraParameters)` | [Chat2.php:532](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L532) |
 | `onUserSocketConnect()` | [Chat2.php:593](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L593) |
 | `onUserSocketDisconnect()` | [Chat2.php:599](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L599) |
-| `getMyAccount($users_id)` | [Chat2.php:638](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L638) |
 | `getChannelPageButtons($users_id)` | [Chat2.php:659](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L659) |
 | `getPermissionsOptions()` | [Chat2.php:664](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L664) |
 
@@ -63,10 +63,7 @@ These are direct assignments inside getEmptyDataObject(), not evaluated effectiv
 
 | Field | Literal default or expression type | Literal source label/help | Evidence |
 | --- | --- | --- | --- |
-| `backgroundImage` | Computed/structured; inspect source | — | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L72) |
-| `backgroundColor` | Computed/structured; inspect source | — | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L73) |
 | `charLimit` | `255` | — | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L74) |
-| `separateChatPerLive` | `true` | Separate Chat per Lives: This option makes each livestream a separate chat.So if for some reason your live disconnect and you connect again the chat will be reset. If you uncheck it and you want to reset the chat, you just need to reset the live key | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L75) |
 | `showOnChannel` | `true` | Show on Channel Pages: Display chat on user channel pages | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L77) |
 | `showOnLive` | `true` | Show on Live Streams: Display chat during live streaming sessions | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L79) |
 | `showOnUserVideos` | `true` | Show on Video Pages: Display chat on individual video pages | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L81) |
@@ -74,28 +71,17 @@ These are direct assignments inside getEmptyDataObject(), not evaluated effectiv
 | `showOnMobile` | `true` | Show on Mobile Devices: Display chat on mobile devices and tablets | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L85) |
 | `startMinimized` | `false` | Start Minimized: Chat will start in minimized state by default | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L87) |
 | `startMinimizedOnMobile` | `false` | Start Minimized on Mobile: Chat will start minimized on mobile devices | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L89) |
-| `minWidth` | `'350px'` | — | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L91) |
-| `maxWidth` | `'2000px'` | — | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L92) |
-| `height` | `'90vh'` | — | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L93) |
-| `opacityDefault` | `90` | — | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L94) |
-| `opacityHover` | `100` | — | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L95) |
-| `noFadeoutBallons` | `false` | — | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L96) |
 | `onlineSecondsTolerance` | `30` | — | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L97) |
-| `requestsTimeout` | `3000` | — | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L98) |
 | `showChatOnlyForLoggedUsers` | `false` | Show Chat Only for Logged Users: Only logged-in users can see and participate in chat | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L99) |
 | `disableHoverEffect` | `true` | Disable Hover Effect: Disable opacity changes when hovering over chat | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L101) |
 | `disableAttachments` | `false` | Disable Attachments Globally: Completely disable file attachments across all chats | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L103) |
 | `disableMoreChatRooms` | `false` | Disable Multiple Chat Rooms: Prevent users from creating or accessing multiple chat rooms | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L105) |
 | `disableChatSound` | `false` | Disable Chat Sounds: Disable notification sounds for new messages | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L107) |
-| `allowUsersToUseTheirOwnEmbed` | `false` | Allow Custom Embed URLs: Allow users to use their own chat server embed URLs | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L109) |
 | `allowUsersSendMessagesToEachOther` | `true` | Allow Direct Messages: Allow users to send direct messages to each other | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L111) |
 | `enableCalls` | `true` | Enable Voice/Video Calls: Enable voice and video calling features in chat | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L113) |
 | `useUserGroupsForAttachments` | `false` | Use User Groups for Attachments: When enabled, attachment permissions will be controlled by user groups. When disabled, all logged users can attach files (if room owner allows it). | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L115) |
 | `noAttachmentPermissionMessage` | Computed/structured; inspect source | No Attachment Permission Message: Message shown to users who don\'t have permission to attach files when they click the attachment button | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L118) |
-| `layout` | Computed/structured; inspect source | — | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L125) |
 | `maxUploadFilesize` | Computed/structured; inspect source | — | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L133) |
-| `disableLocalChatServer` | `false` | Disable Local Chat Server: Disable the local chat server functionality | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L135) |
-| `openChatButtonStyle` | `""` | Open Chat Button Style: Custom CSS styles for the chat open button | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L138) |
 | `customStyle` | Computed/structured; inspect source | — | [source](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L145) |
 
 ## Files and request surface
@@ -105,12 +91,10 @@ This inventory distinguishes implementation files from an API specification. Inc
 | File | Source role | Direct request fields observed |
 | --- | --- | --- |
 | [Chat2.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php) | plugin entry class | `c`, `channelName`, `embed`, `iframe`, `link`, `live_schedule`, `live_transmitions_history_id`, `noChat`, `noFade`, `showCollapseButtons`, `u`, `v`, `videoName` |
-| [EmbedServerForm.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/EmbedServerForm.php) | PHP page/include/worker; inspect caller | — |
 | [Objects/ChatBan.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/ChatBan.php) | class/helper implementation | — |
 | [Objects/ChatMessage.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/ChatMessage.php) | class/helper implementation | — |
 | [Objects/ChatMessageLog.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/ChatMessageLog.php) | class/helper implementation | — |
 | [Objects/ChatOnlineStatus.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/ChatOnlineStatus.php) | class/helper implementation | — |
-| [Objects/Chat_channels.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_channels.php) | class/helper implementation | — |
 | [Objects/Chat_moderators.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_moderators.php) | class/helper implementation | — |
 | [Objects/Chat_poll_options.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_poll_options.php) | class/helper implementation | — |
 | [Objects/Chat_poll_votes.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_poll_votes.php) | class/helper implementation | — |
@@ -123,12 +107,6 @@ This inventory distinguishes implementation files from an API specification. Inc
 | [View/Chat_ban/index_body.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/View/Chat_ban/index_body.php) | PHP page/include/worker; inspect caller | `room_users_id` |
 | [View/Chat_ban/index_head.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/View/Chat_ban/index_head.php) | PHP page/include/worker; inspect caller | — |
 | [View/Chat_ban/list.json.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/View/Chat_ban/list.json.php) | JSON entry point; inspect caller and guard | `draw`, `room_users_id` |
-| [View/Chat_channels/add.json.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/View/Chat_channels/add.json.php) | JSON entry point; inspect caller and guard | `id`, `name`, `status`, `url`, `users_id` |
-| [View/Chat_channels/delete.json.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/View/Chat_channels/delete.json.php) | JSON entry point; inspect caller and guard | `id` |
-| [View/Chat_channels/index.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/View/Chat_channels/index.php) | PHP page/include/worker; inspect caller | — |
-| [View/Chat_channels/index_body.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/View/Chat_channels/index_body.php) | PHP page/include/worker; inspect caller | — |
-| [View/Chat_channels/index_head.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/View/Chat_channels/index_head.php) | PHP page/include/worker; inspect caller | — |
-| [View/Chat_channels/list.json.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/View/Chat_channels/list.json.php) | JSON entry point; inspect caller and guard | — |
 | [View/Chat_moderators/add.json.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/View/Chat_moderators/add.json.php) | JSON entry point; inspect caller and guard | `created_php_time`, `id`, `json`, `moderator_users_id`, `modified_php_time`, `room_users_id`, `status` |
 | [View/Chat_moderators/addModerator.json.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/View/Chat_moderators/addModerator.json.php) | JSON entry point; inspect caller and guard | `id`, `is_checked`, `moderator_users_id`, `room_users_id` |
 | [View/Chat_moderators/addModerator.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/View/Chat_moderators/addModerator.php) | PHP page/include/worker; inspect caller | — |
@@ -174,7 +152,6 @@ This inventory distinguishes implementation files from an API specification. Inc
 | [View/Chat_votes/vote.json.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/View/Chat_votes/vote.json.php) | JSON entry point; inspect caller and guard | `chat_messages_id`, `vote` |
 | [View/attachmentManagement.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/View/attachmentManagement.php) | PHP page/include/worker; inspect caller | — |
 | [View/bans.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/View/bans.php) | PHP page/include/worker; inspect caller | — |
-| [View/editor.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/View/editor.php) | PHP page/include/worker; inspect caller | — |
 | [_static.js](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/_static.js) | browser/worker JavaScript; verify loader | — |
 | [_staticInPlayer.js](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/_staticInPlayer.js) | browser/worker JavaScript; verify loader | — |
 | [actions.json.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/actions.json.php) | JSON entry point; inspect caller and guard | `ban`, `chat_messages_id`, `clear`, `live_transmitions_history_id`, `pin`, `removeBan`, `room_users_id` |
@@ -184,14 +161,11 @@ This inventory distinguishes implementation files from an API specification. Inc
 | [css/addChatTextBox.css.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/css/addChatTextBox.css.php) | PHP page/include/worker; inspect caller | — |
 | [css/bubblesOnly.css.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/css/bubblesOnly.css.php) | PHP page/include/worker; inspect caller | — |
 | [css/chatTextBoxAlwaysON.css.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/css/chatTextBoxAlwaysON.css.php) | PHP page/include/worker; inspect caller | — |
-| [css/css.backup.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/css/css.backup.php) | PHP page/include/worker; inspect caller | `addChatTextBox`, `bubblesOnly`, `iframe`, `noFade` |
 | [css/default.css.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/css/default.css.php) | PHP page/include/worker; inspect caller | — |
 | [css/iframe.css.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/css/iframe.css.php) | PHP page/include/worker; inspect caller | `noFade` |
-| [css/inPlayerLayout.css.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/css/inPlayerLayout.css.php) | PHP page/include/worker; inspect caller | — |
 | [css/minimalMode.css.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/css/minimalMode.css.php) | PHP page/include/worker; inspect caller | — |
 | [css/noFade.css.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/css/noFade.css.php) | PHP page/include/worker; inspect caller | — |
 | [css/removeChatTextBox.css.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/css/removeChatTextBox.css.php) | PHP page/include/worker; inspect caller | — |
-| [css/test_1.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/css/test_1.php) | PHP page/include/worker; inspect caller | `addChatTextBox`, `bubblesOnly`, `hideBubbleButtons`, `iframe`, `noFade` |
 | [deleteUserAttachmentsGlobally.json.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/deleteUserAttachmentsGlobally.json.php) | JSON entry point; inspect caller and guard | `from_users_id` |
 | [deleteUserAttachmentsInRoom.json.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/deleteUserAttachmentsInRoom.json.php) | JSON entry point; inspect caller and guard | `room_users_id`, `users_id` |
 | [functions.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/functions.php) | PHP page/include/worker; inspect caller | — |
@@ -217,7 +191,6 @@ This inventory distinguishes implementation files from an API specification. Inc
 | [manageAttachmentSettings.json.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/manageAttachmentSettings.json.php) | JSON entry point; inspect caller and guard | `enabled` |
 | [onUserSocketConnect.js](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/onUserSocketConnect.js) | browser/worker JavaScript; verify loader | — |
 | [onUserSocketDisconnect.js](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/onUserSocketDisconnect.js) | browser/worker JavaScript; verify loader | — |
-| [saveEmbedServer.json.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/saveEmbedServer.json.php) | JSON entry point; inspect caller and guard | `EmbedURL` |
 | [script.global.js](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/script.global.js) | browser/worker JavaScript; verify loader | — |
 | [script.js](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/script.js) | browser/worker JavaScript; verify loader | — |
 | [sendMessage.json.php](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/sendMessage.json.php) | JSON entry point; inspect caller and guard | `chat_messages_id`, `live_transmitions_history_id`, `message`, `room_users_id`, `users_id` |
@@ -228,6 +201,7 @@ This inventory distinguishes implementation files from an API specification. Inc
 ## Data and migrations
 
 Tables named in available CREATE TABLE statements: `chat_ban`, `chat_channels`, `chat_external_servers`, `chat_message_log`, `chat_messages`, `chat_moderators`, `chat_online_status`, `chat_poll_options`, `chat_poll_votes`, `chat_polls`, `chat_user_ignores`, `chat_users`, `chat_votes`.
+The external chat server was removed on 2026-12-25: `chat_channels` and `chat_external_servers` stay in the database of existing sites but no code reads them.
 Apply installation/update behavior through the owning plugin; this reference is not a script for running historical migrations manually.
 
 ## Main-file named symbols
@@ -242,7 +216,6 @@ Visibility and implementation semantics must be checked in source. Nonempty stri
 | `getName()` | [45](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L45) |
 | `getUUID()` | [50](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L50) |
 | `getPluginVersion()` | [55](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L55) |
-| `getDataObjectDeprecated()` | [60](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L60) |
 | `getEmptyDataObject()` | [68](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L68) |
 | `shouldShowCaller()` | [150](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L150) |
 | `getHeadCode()` | [177](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L177) |
@@ -252,7 +225,6 @@ Visibility and implementation semantics must be checked in source. Nonempty stri
 | `getChatRoomLinkWithlive_transmitions_history_id($live_transmitions_history_id)` | [300](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L300) |
 | `getChatRoomLink($room_users_id, $iframe = 0, $noFade = 0, $bubblesOnly = 0, $getLogin = false, $addChatTextBox = 0, $removeChatTextBox = 0)` | [307](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L307) |
 | `getLive_transmitions_history_id()` | [319](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L319) |
-| `roomHasServer($room_users_id)` | [344](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L344) |
 | `startMinimized()` | [360](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L360) |
 | `showChat()` | [382](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L382) |
 | `getRoomId()` | [414](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L414) |
@@ -265,11 +237,8 @@ Visibility and implementation semantics must be checked in source. Nonempty stri
 | `afterDonation($from_users_id, $how_much, $videos_id, $users_id, $extraParameters)` | [532](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L532) |
 | `onUserSocketConnect()` | [593](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L593) |
 | `onUserSocketDisconnect()` | [599](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L599) |
-| `setEmbedURL($users_id, $url)` | [605](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L605) |
-| `getEmbedURL($users_id)` | [615](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L615) |
 | `setAttachmentsEnabled($users_id, $enabled)` | [622](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L622) |
 | `getAttachmentsEnabled($users_id)` | [629](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L629) |
-| `getMyAccount($users_id)` | [638](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L638) |
 | `getUserChatButton($users_id)` | [650](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L650) |
 | `getChannelPageButtons($users_id)` | [659](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L659) |
 | `getPermissionsOptions()` | [664](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L664) |
@@ -297,7 +266,6 @@ Visibility and implementation semantics must be checked in source. Nonempty stri
 | `checkRequestParameters()` | [859](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L859) |
 | `checkParameters($getLogin = false)` | [868](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L868) |
 | `getURL($getLogin = false)` | [899](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L899) |
-| `getCustomURLOrDefaultChatURL($getLogin = false)` | [918](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Chat2.php#L918) |
 
 ## Supporting PHP declarations
 
@@ -421,28 +389,6 @@ Declared classes: `ChatOnlineStatus`.
 | `setModified($modified)` | [69](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/ChatOnlineStatus.php#L69) |
 | `updateStatus($users_id, $status='<string>')` | [73](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/ChatOnlineStatus.php#L73) |
 | `getLatestActiveUsers($limit=40)` | [84](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/ChatOnlineStatus.php#L84) |
-
-### Objects/Chat_channels.php
-
-Declared classes: `Chat_channels`.
-
-| Named symbol | Source |
-| --- | --- |
-| `getSearchFieldsNames()` | [9](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_channels.php#L9) |
-| `getTableName()` | [13](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_channels.php#L13) |
-| `getAllUsers()` | [17](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_channels.php#L17) |
-| `setId($id)` | [37](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_channels.php#L37) |
-| `setName($name)` | [41](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_channels.php#L41) |
-| `setUrl($url)` | [46](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_channels.php#L46) |
-| `setUsers_id($users_id)` | [50](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_channels.php#L50) |
-| `setStatus($status)` | [54](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_channels.php#L54) |
-| `getId()` | [59](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_channels.php#L59) |
-| `getName()` | [63](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_channels.php#L63) |
-| `getUrl()` | [67](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_channels.php#L67) |
-| `getUsers_id()` | [71](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_channels.php#L71) |
-| `getStatus()` | [75](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_channels.php#L75) |
-| `getAll()` | [80](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_channels.php#L80) |
-| `getFromUsersId($users_id)` | [109](https://gitlab.com/danielnetoDotCom/Chat2/-/blob/a1e36ace0961fad10ef4e94dbd1bc8f6677889c7/Objects/Chat_channels.php#L109) |
 
 ### Objects/Chat_moderators.php
 

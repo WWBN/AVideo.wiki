@@ -38,7 +38,7 @@ latestOrLive embed title (2026-12-18): the message posted to the parent page car
 
 Individual Stream Titles (2026-12-21, Live `15.4`, migration `install/updateV15.4.sql`): with `allowMultipleLivesPerUser` the streams of one user are `<key>-<live_index>`. `live_transmitions.title` stays the default title; table `live_stream_titles` (unique `users_id` + `live_index`, plain text, `live_index` `utf8mb4_bin`) holds an optional title per stream, so it survives restarts, reconnections, **Reset Key** and a change of live server (two servers running the same index at the same time share it). `LiveTransmition::keyExists()` is the single place that applies it: it replaces `title` with the escaped custom title, keeps `default_title` and sets `stream_title_is_custom`; PlayLists schedule (`-ps-`), Rebroadcaster (`-RB-`), VideoPlaylistScheduler and `_<playlists_id>` keys never use it (`LiveStreamTitle::getCustomizableIndexFromKey()`). Every consumer of `keyExists()` inherits it: on_publish history title, stats cards, socket ON payloads, recordings (SendRecordedToEncoder), API `activeLives`. `Live::getTitleFromKey()` priority: custom title (no `(n)` suffix), the caller/default title (with `(n)`), the channel name (`channelName`, else the user name, else `Live`), so a card is never empty or number-only; `getTitleTextFromKey()` is its plain-text form (page `<title>`, Open Graph, embed). Pitfall: `LiveTransmition::getFromDbByUser()`/`getFromRequest()` `key_with_index` comes from the latest history row of the user, i.e. any of the simultaneous streams; `view/modeYoutubeLive.php` used it for title, description and live controls and showed live 1 metadata on the live 4 page. Use the key from `setLiveKey(..., $_REQUEST['live_index'])` for the stream being watched. Editing: Live panel box `tabs/tabStreamTitles.php` + `view/streamTitles.js`, endpoints `saveStreamTitle.json.php` (POST + `globalToken`, `User::canStream()`, admin may pass `users_id`; also rewrites the title of the active history rows of that stream and calls `deleteStatsNotifications()` without `$clearFirstPage`: `clearCache()` runs `Live::checkAllFromStats()`, which finished streams that were still starting) and `streamTitles.json.php` (read-only list, never a key). No new socket message: socket live callbacks can come from any peer, so open pages update titles only from the trusted stats AJAX (`menuRight.php` `updateLiveTitlesFromServerStats()`); on socket sites other viewers see a changed title on their next load. The restream key request (`view/Live_restreams/getLiveKey.json.php`) sends the custom title as plain text when the history row belongs to the destination owner. Covered by `tests/Unit/LiveStreamTitleTest.php`, `tests/Security/LiveStreamTitleEndpointTest.php` and `tests/Unit/LiveRestreamYouTubeKeyEndpointTest.php`.
 
-Observed on vlu.me before the [simultaneous stream status changes](Technical-Live-Streaming#live-status-of-simultaneous-streams). With four simultaneous streams, `Live::getLiveApplicationArray()` and `finishAllFromStats()` marked live streams as finished whenever `isLiveAndIsReadyFromKey()` (cached 90 s) or the stats request (`requestStatsTimout` 4 s) failed under load; `unfinishAllFromStats()` reopened them later. The updated reconciliation uses the exact published name on the corresponding server and a 60-second grace period.
+Observed on vlu.me before the [simultaneous stream status changes](Technical-Live-Streaming#live-status-of-simultaneous-streams). With four simultaneous streams, `Live::getLiveApplicationArray()` and `finishAllFromStats()` marked live streams as finished whenever `isLiveAndIsReadyFromKey()` (cached 90 s) or the stats request (4 s) failed under load; `unfinishAllFromStats()` reopened them later. The updated reconciliation uses the exact published name on the corresponding server and a 60-second grace period.
 
 ## Dependencies
 
@@ -59,7 +59,6 @@ Literal runtime plugin references: `CustomizeAdvanced`, `CustomizeUser`, `LiveUs
 | `getLivePanel()` | [Live.php:91](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L91) |
 | `getLiveApplicationArray()` | [Live.php:98](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L98) |
 | `getDataObjectAdvanced()` | [Live.php:425](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L425) |
-| `getDataObjectDeprecated()` | [Live.php:488](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L488) |
 | `getDataObjectExperimental()` | [Live.php:508](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L508) |
 | `getHeadCode()` | [Live.php:718](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L718) |
 | `getFooterCode()` | [Live.php:782](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L782) |
@@ -84,7 +83,6 @@ These are direct assignments inside getEmptyDataObject(), not evaluated effectiv
 | `topCopyKeysButtonTitle` | Private setting; value omitted | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L529) |
 | `hideTopCopyKeysButton` | Private setting; value omitted | Hide Top Copy Live Keys Button: This will hide the "Copy Live Keys" button on the top menu bar | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L530) |
 | `button_title` | `"LIVE"` | Button Title: This is the title that will appear in your button to enter in the Live panel | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L533) |
-| `server_type` | Computed/structured; inspect source | Server type: If is set to public you do not need to configure anything | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L538) |
 | `server` | Computed/structured; inspect source | RTMP Server URL: Usually it is | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L540) |
 | `playerServer` | Computed/structured; inspect source | Player URL: This is a URL to your NGINX server, this URL will be used by the HTML5 player, If your site is HTTPS your player URL MUST be HTTPS as well, usually it is | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L542) |
 | `stats` | Computed/structured; inspect source | Stats Page URL: When you installed the NGINX you also install the stat.xsl, we will use it to grab the information when you have livestreams running, usually it is | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L544) |
@@ -140,9 +138,6 @@ These are direct assignments inside getEmptyDataObject(), not evaluated effectiv
 | `playLiveInFullScreen` | `false` | Play Livestream in Full Screen | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L655) |
 | `playLiveInFullScreenOnIframe` | `false` | Play Livestream in Full Screen on IFrame | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L657) |
 | `hls_path` | `"/HLS/live"` | HLS Path URL: Used only when we stop a Live, we use this path to delete the files | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L659) |
-| `requestStatsTimout` | `4` | Stats Timout: If a remote server (stats page) does not respond we stop waiting after this timeout | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L661) |
-| `cacheStatsTimout` | `60` | Stats Cache Timeout: we will cache the result, this will save some resources | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L663) |
-| `requestStatsInterval` | `60` | Stats Request Interval: how many seconds until request the stats again | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L665) |
 | `callbackSecret` | Private setting; value omitted | RTMP Callback Secret: Required only when your NGINX server is external (not localhost/Docker). Set any strong random string here and add it to your nginx.conf callbacks: on_publish http://your-avideo.com/plugin/Live/on_publish.php?secret=YOUR_SECRET; on_publish_done http://your-avideo.com/plugin/Live/on_publish_done.php?secret=YOUR_SECRET; on_record_done http://your-avideo.com/plugin/Live/on_record_done.php?secret=YOUR_SECRET; — Leave empty if NGINX runs on localhost or Docker. | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L667) |
 | `streamDeniedMsg` | `"You can not stream live videos"` | Denied Message: We will show this message when a user is not allowed so watch a livestream | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L669) |
 | `allowMultipleLivesPerUser` | `true` | Allow Multiple Lives Per User: Your users will be able to make unlimited livestreams | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L671) |
@@ -357,7 +352,6 @@ Visibility and implementation semantics must be checked in source. Nonempty stri
 | `getLiveApplicationArray()` | [98](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L98) |
 | `getLiveApplicationModelArray($array)` | [264](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L264) |
 | `getDataObjectAdvanced()` | [425](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L425) |
-| `getDataObjectDeprecated()` | [488](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L488) |
 | `getDataObjectExperimental()` | [508](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L508) |
 | `getEmptyDataObject()` | [516](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L516) |
 | `getHeadCode()` | [718](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L718) |
@@ -370,8 +364,7 @@ Visibility and implementation semantics must be checked in source. Nonempty stri
 | `getPlayerDestinationHost()` | [838](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L838) |
 | `getPlayerDestinationPort()` | [845](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L845) |
 | `getServer($live_servers_id = -1)` | [855](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L855) |
-| `getAPPName()` | [873](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L873) |
-| `getControlOrPublic($key, $live_servers_id = 0)` | [891](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L891) |
+| `getAPPName($live_servers_id = -1)` | [873](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L873) |
 | `getDropURL($key, $live_servers_id = 0)` | [916](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L916) |
 | `getIsRecording($key, $live_servers_id = 0)` | [932](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L932) |
 | `getStartRecordURL($key, $live_servers_id = 0)` | [946](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L946) |
@@ -390,7 +383,7 @@ Visibility and implementation semantics must be checked in source. Nonempty stri
 | `getRTMPLinkWithOutKeyFromKey($key)` | [1282](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1282) |
 | `getKeyFromUser($users_id, $doNotCheckUser = false)` | [1289](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1289) |
 | `getDynamicKey($key)` | [1307](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1307) |
-| `getPlayerServer($ignoreCDN = false)` | [1316](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1316) |
+| `getPlayerServer($ignoreCDN = false, $live_servers_id = null)` | [1316](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1316) |
 | `getUseAadaptiveMode()` | [1339](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1339) |
 | `getRemoteFile()` | [1352](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1352) |
 | `getRemoteFileFromLiveServersID($live_servers_id)` | [1357](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1357) |
@@ -402,7 +395,7 @@ Visibility and implementation semantics must be checked in source. Nonempty stri
 | `getDisableGifThumbs()` | [1465](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1465) |
 | `getStatsURL($live_servers_id = 0)` | [1471](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1471) |
 | `getStatsObject($live_servers_id = 0, $force_recreate = false, $tries = 0)` | [1484](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1484) |
-| `createCacheStatsObject($live_servers_id = 0, $requestStatsTimout = 15)` | [1547](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1547) |
+| `createCacheStatsObject($live_servers_id = 0, $timeout = 15)` | [1547](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1547) |
 | `isStatsAccessible($live_servers_id)` | [1600](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1600) |
 | `get_data($url, $timeout)` | [1612](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1612) |
 | `logStatsXMLFailure($url, $live_servers_id, $timeout, $data, $statsResponse)` | [1662](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1662) |
@@ -414,7 +407,7 @@ Visibility and implementation semantics must be checked in source. Nonempty stri
 | `stopLive($users_id)` | [1726](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1726) |
 | `stopLiveFromkey($key)` | [1740](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1740) |
 | `startRecording($users_id)` | [1786](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1786) |
-| `getApplicationName()` | [1803](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1803) |
+| `getApplicationName($live_servers_id = -1)` | [1803](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1803) |
 | `stopRecording($users_id)` | [1816](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1816) |
 | `getLinkToLiveFromUsers_id($users_id, $live_schedule_id = 0)` | [1833](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1833) |
 | `getLinkToLiveFromUsers_idAndLiveServer($users_id, $live_servers_id, $live_index = null, $live_schedule_id = 0)` | [1839](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Live.php#L1839) |
@@ -678,9 +671,7 @@ Declared classes: `LiveTransmitionHistory`.
 | `getUsers_id()` | [83](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Objects/LiveTransmitionHistory.php#L83) |
 | `setId($id)` | [88](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Objects/LiveTransmitionHistory.php#L88) |
 | `getFinished()` | [93](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Objects/LiveTransmitionHistory.php#L93) |
-| `getDomain()` | [98](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Objects/LiveTransmitionHistory.php#L98) |
 | `getJson()` | [103](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Objects/LiveTransmitionHistory.php#L103) |
-| `setDomain($domain)` | [108](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Objects/LiveTransmitionHistory.php#L108) |
 | `setJson($json)` | [113](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Objects/LiveTransmitionHistory.php#L113) |
 | `setTitle($title)` | [118](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Objects/LiveTransmitionHistory.php#L118) |
 | `setDescription($description)` | [126](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/Live/Objects/LiveTransmitionHistory.php#L126) |
