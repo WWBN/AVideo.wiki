@@ -2,7 +2,7 @@
 
 VideoPlaylistScheduler turns playlists into a TV-style schedule. On a weekly calendar you book time slots for a playlist (a "show"); at each slot, AVideo plays the playlist's videos (episodes) as a live stream. Booked slots repeat every week.
 
-![Calendar](https://github.com/user-attachments/assets/488cc015-928b-4269-b3d3-ae86d4dfd832)
+![Calendar with a show booked on three evenings](images/live-guides/videoplaylistscheduler-calendar.webp)
 
 It is a paid add-on available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/). To compare it with the other ways of playing videos live, see [Which option do I need?](Rebroadcaster-Plugin#which-option-do-i-need)
 
@@ -32,7 +32,7 @@ The calendar shows your local time zone. The list under the calendar changes it;
 4. Choose **On finish** (what happens after the last episode): **Loop** (start again from the first), **Stop**, or **Repeat Last**.
 5. Click **Save**.
 
-![Playback mode](https://github.com/user-attachments/assets/2b7a2d9e-9466-4a07-8df2-d89d688179b6)
+![Playback mode and On finish](images/live-guides/videoplaylistscheduler-playback-mode.webp)
 
 The **Note** tab adds a text note (HTML allowed) to selected slots.
 
@@ -67,9 +67,9 @@ This needs the [Permissions plugin](Permissions-Plugin).
 2. Under **Group Permissions**, tick **Can use calendar** (VideoPlaylistScheduler) and save.
 3. Add the users to that group. They also need **Can Stream Videos**.
 
-![Can use calendar permission](https://github.com/user-attachments/assets/d8b1b555-233e-4498-b915-8b09cc10ba9d)
+![Can use calendar permission](images/live-guides/videoplaylistscheduler-can-use-calendar.webp)
 
-![Schedule to play live button](https://github.com/user-attachments/assets/4b3abd69-4bd9-4738-b348-6304f92ce4c3)
+![Schedule to play live button](images/live-guides/videoplaylistscheduler-schedule-button.webp)
 
 Users can edit and delete only the shows they created.
 
