@@ -4,7 +4,7 @@ Gift lets a user buy a [Subscription](Subscription-Plugin) plan or a [PayPerView
 
 This is a separately distributed commercial add-on. See the [AVideo plugin marketplace](https://streamphp.com/marketplace/) or contact AVideo for package availability. A catalog entry does not necessarily mean the package is available for purchase.
 
-![Gift purchase option](https://github.com/WWBN/AVideo/assets/18009293/1c2aaf58-c852-4edb-8987-c5f059ff2261)
+![Buy as a Gift button on the buy page](images/gift-guides/gift-buy-as-gift.webp)
 
 ## Requirements
 
@@ -33,7 +33,7 @@ This is a separately distributed commercial add-on. See the [AVideo plugin marke
 
 Once initialized, **Edit** on the Gift row lists all gifts. Keep YPTWallet and the selected plan plugin enabled and up to date.
 
-![Gift choices](https://github.com/WWBN/AVideo/assets/18009293/2d94f0a3-75a5-4db7-a594-ffa43135f8de)
+![Gift parameters](images/gift-guides/gift-parameters.webp)
 
 ## Buy a gift in the UI
 
@@ -46,17 +46,20 @@ The buyer address comes from the signed-in account. One purchase creates **one g
 
 The Scheduler attempts delivery on its next run. Delivery depends on the mail service and can take longer. Keep the code/link private: it can be claimed by the signed-in account that redeems it. The form currently offers no scheduled-delivery selector.
 
-![Gift details and purchase](https://github.com/WWBN/AVideo/assets/18009293/3124eee3-1b2a-4193-97db-b2bafd07ea41)
+![Gift details and purchase](images/gift-guides/gift-form.webp)
 
 The buyer sees their gifts and their status (**Active**, **Email Sent**, **Redeemed**, **Canceled**) in **My Account**, tab **My Gifts**.
 
-![Gift history and status](https://github.com/WWBN/AVideo/assets/18009293/c7e276ff-0583-4f75-8030-a265754c02a9)
+![Gift history and status](images/gift-guides/gift-my-gifts.webp)
 
 ## Recipient workflow
 
 1. Open the gift e-mail and click the link. It opens `https://your-site.com/plugin/Gift/View/redeem.php?code=...` on the site's own domain.
 2. Sign in, or create an account.
-3. Click **Verify Code**, then confirm the redemption.
+3. With the code in the link, the page checks it and shows **Confirm Redemption** (otherwise enter the code and click **Verify Code**). Click **Redeem Now**.
+
+   ![Confirm the redemption](images/gift-guides/gift-redeem.webp)
+
 4. The plan is activated on the recipient's account. Check that the access works.
 
 ## Common questions

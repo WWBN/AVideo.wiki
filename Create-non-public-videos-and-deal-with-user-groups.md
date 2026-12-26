@@ -87,9 +87,9 @@ To let only signed-in users watch new videos:
 
    ![User Groups Form with the name Registered Viewers](images/access-guides/new-user-group.webp)
 
-2. **Link new videos automatically** with the [PredefinedCategory](PredefinedCategory-Plugin#usergroup-predefinition) plugin, so every new video is linked to **Registered Viewers**.
+2. **Link new videos automatically** with the [PredefinedCategory](PredefinedCategory-Plugin#usergroup-predefinition) plugin, so every new video is linked to **Registered Viewers**: **Plugins** → **PredefinedCategory** → **Default Category**, column **Site Default User Group**. Changes are saved as soon as you tick a group.
 
-   ![PredefinedCategory user group](https://github.com/WWBN/AVideo/assets/18009293/5950a587-ff91-4f4e-ace3-c32ab902ad6d)
+   ![PredefinedCategory: Site Default User Group](images/access-guides/predefinedcategory-user-group.webp)
 
 3. **Add new users automatically**: in CustomizeUser, set `userDefaultUserGroup` to **Registered Viewers**.
 

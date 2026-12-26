@@ -19,6 +19,14 @@ Customize is a paid add-on available from the [AVideo plugin marketplace](https:
 | Site colors | **Admin Panel → Design → Colors** |
 | Everything in one place | **Plugins** → **Customize Site** button on the Customize row (tabs **Metadata**, **Images**, **Colors**) |
 
+The **Customize Site** window has three tabs:
+
+![Customize Site, Metadata tab](images/customize-guides/customize-metadata.webp)
+
+![Customize Site, Images tab](images/customize-guides/customize-images.webp)
+
+![Customize Site, Colors tab with Reset and Save](images/customize-guides/customize-colors.webp)
+
 ## What each setting does
 
 | Setting | Result |
