@@ -41,7 +41,7 @@ You can link user groups to a category: every video in that category is then res
 
 In the video form, these groups appear with the label **Category User Group**.
 
-![Linking a category to user groups](https://user-images.githubusercontent.com/18009293/152188704-7e8c847b-7558-4b3e-9951-f7499db942d5.gif)
+![Category Form, User Groups tab: Academy Members turned on for the category](images/access-guides/category-user-groups.webp)
 
 The category option **Privacy: Private** is something else: it only stops other users from adding videos to the category. It does not make videos private.
 
@@ -85,7 +85,7 @@ To let only signed-in users watch new videos:
 
 1. **Create a user group** named **Registered Viewers**.
 
-   ![Creating the group](https://github.com/WWBN/AVideo/assets/18009293/3b3f1d03-1df6-408e-8e76-54870c24bd2f)
+   ![User Groups Form with the name Registered Viewers](images/access-guides/new-user-group.webp)
 
 2. **Link new videos automatically** with the [PredefinedCategory](PredefinedCategory-Plugin#usergroup-predefinition) plugin, so every new video is linked to **Registered Viewers**.
 
@@ -93,7 +93,7 @@ To let only signed-in users watch new videos:
 
 3. **Add new users automatically**: in CustomizeUser, set `userDefaultUserGroup` to **Registered Viewers**.
 
-   ![Default user group in CustomizeUser](https://github.com/WWBN/AVideo/assets/18009293/b8e08d6d-c296-492a-a4bd-f6299dbab9f9)
+   ![CustomizeUser parameter userDefaultUserGroup (User default user group)](images/access-guides/user-default-user-group.webp)
 
 For existing users and videos, see the bulk commands in [Making content available only for logged users](Making-Content-Available-Only-for-Logged-Users-in-AVideo).
 
