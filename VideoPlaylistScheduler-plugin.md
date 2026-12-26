@@ -83,7 +83,7 @@ Users can edit and delete only the shows they created.
 | `playCalendarLive` | on | Turns the scheduled playback on or off. |
 | **Rebroadcast to Users_Id** | 0 | If set to a user ID, every scheduled episode is also broadcast on that user's channel. |
 
-![Plugin options](https://github.com/user-attachments/assets/4e5ef2c1-2129-4b98-8b08-ea48b2b0031a)
+![VideoPlaylistScheduler parameters: afterCompleteChangeStatusTo, playCalendarLive and rebroadcastAlltoUsersId](images/live-guides/videoplaylistscheduler-options.webp)
 
 ## Common questions
 
