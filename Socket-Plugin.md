@@ -76,7 +76,7 @@ sudo chmod 755 /etc/letsencrypt/renewal-hooks/deploy/restart-avideo-socket.sh
 
 ### Restart after you update AVideo
 
-After you update to YPTSocket 2.5, restart the socket server once:
+After you update to YPTSocket 2.5 or 2.6, restart the socket server once. YPTSocket 2.6 works best with socket server version 65, which is downloaded at that restart:
 
 ```bash
 sudo systemctl restart avideo-socket

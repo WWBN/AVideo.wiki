@@ -36,7 +36,9 @@ If the live server is on the same machine as AVideo, the default values are usua
 | **Disable Restream** (`disableRestream`) | off | See [Restream](#restream). |
 | **Automatically end offline live sessions every hour** (`autoFishLiveEveryHour`) | off | Marks a live as finished if its playlist can no longer be loaded. |
 
-The plugin row in **Admin Panel → Plugins** also has these buttons: **Edit Live Servers**, **Mark all as finished**, **Delete History** and **Test Stats** (checks the Stats Page URL).
+The plugin row in **Admin Panel → Plugins** also has these buttons: **Edit Live Servers**, **Mark all as finished**, **Delete History** and **Test Stats** (checks the Stats Page URL). For the default Docker server, **Test Stats** checks the internal NGINX address used by the site.
+
+Use your own configured live server or the **Edit Live Servers** list. The former public server option is gone. If you used it, check the RTMP, player, stats and control addresses before going live. For remote recordings, check **Get Remote File URL** on the server that receives the stream.
 
 ## Optional features
 
@@ -86,7 +88,7 @@ location /control {
 
 Two settings use it (both under **Show Advanced Options**):
 
-- **Control URL** (`controlURL`), default `https://your-site/plugin/Live/standAloneFiles/control.json.php`: the AVideo script that receives the command and checks the token.
+- **Control URL** (`controlURL`) defaults to `https://your-site/plugin/Live/standAloneFiles/control.json.php`. Keep this address accessible so the site can check recording status. Docker sends start, stop and disconnect commands directly to its bundled live server. In **Edit Live Servers**, enter a different **Control URL** only for a live server on another machine.
 - **Control Server** (`controlServer`), default `http://localhost:8080/`: where that script sends the command.
 
 If NGINX runs on another server, set **Control Server** to `http://LIVE-SERVER-IP:8080/` and add the AVideo server IP to `location /control` (`allow 203.0.113.10;` above `deny all;`). Never remove `deny all;`: anyone who can open `/control` can stop your streams.

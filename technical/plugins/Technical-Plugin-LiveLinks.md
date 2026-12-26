@@ -16,6 +16,10 @@ Audience: developers, advanced administrators and AI-assisted diagnosis. [Plugin
 
 Confirm the installed plugin version independently of the Streamer version. Configuration defaults below are not a dump of this installation's saved settings.
 
+## Behavior and operational checks
+
+Removing a live link from open pages (LiveLinks 4.4-4.5, Streamer `82c8c11544` and `b1a2f49b93`, 2026-12-25): `LiveLinksTable::save()` re-reads the stored owner and status with `getFromDb()` before writing. After a successful save, a link that was active (`a`) and is now anything else (`i`, NULL, empty or another value) calls `LiveLinks::notifySocketToRemoveLiveLinks()`, which sends only `{"liveLinks_id": <int>}` with callback `socketRemoveLiveLinks` to every socket client, anonymous ones included; a successful `delete()` does the same. Saving an active link calls `Live::notifySocketStats()` instead. `clearLiveLinkStats()` runs first: it drops the request cache of the live list, calls `deleteStatsNotifications()` and removes `tmp/firstPage/`. When the Cache plugin is enabled it also deletes the database copies whose name starts with `firstPage` at once; if that returns false (the helper skips a prefix cleared in the last 10 seconds) it queues the same prefix for the Cache cron. It never calls `clearCache()`, which runs `Live::checkAllFromStats()`, and a failing cleanup never blocks the save, delete or message. In the browser, `plugin/YPTSocket/script.js` accepts the message only through `sanitizeSocketRemoveLiveLinks()` (a positive integer id) and `plugin/LiveLinks/view/socket.js` removes the matching card. `delete_liveLink.json.php` returns the real result. Coverage: `tests/Security/SocketLiveLinkRemovalTest.php`, `plugin/YPTSocket/tests/client.test.js`. Not tested in a real browser.
+
 ## Dependencies
 
 | Plugin | Required by declaration | Source reason |
