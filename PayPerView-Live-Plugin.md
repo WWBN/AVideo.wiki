@@ -10,13 +10,13 @@ It is a paid add-on available from the [AVideo plugin marketplace](https://strea
 2. Click **Edit parameters** on the PayPerViewLive row to change the texts (`payPerViewLabel`, `payPerViewBuyLabel`, `thanksForPurchase`) and the reminder e-mail (`reminderText`).
 3. Click **Edit** on the same row to manage plans, events and purchases. It has three tabs: **Plans**, **Live Schedule** and **Purchases**.
 
-![Plugin configuration](https://user-images.githubusercontent.com/18009293/99105721-c8a36780-25c1-11eb-949f-ef6087122e4f.png)
+![PayPerViewLive row in the plugin list, with Edit parameters and Edit](images/payment-guides/ppvlive-plugin-row.webp)
 
 ## 1. Create plans (admin)
 
 A plan is a ticket type: a price and how long access lasts.
 
-![Plans tab](https://github.com/user-attachments/assets/f4c7f58d-23d7-4ce9-9edb-14f509a9c1e2)
+![Plans tab, Create form with an example 24-hour ticket](images/payment-guides/ppvlive-create-plan.webp)
 
 1. Open the **Plans** tab and click **New**.
 2. Fill in:
@@ -33,7 +33,7 @@ Example: **Value** `10`, **Hours Valid** `3`, **Percentage Site Owner** `30`, **
 
 ### As an admin, for any broadcaster
 
-![Live Schedule tab](https://github.com/user-attachments/assets/0af968f6-e678-4200-bea1-d30d20475d65)
+![Live Schedule tab: plan, broadcaster, start and end times, and when selling starts](images/payment-guides/ppvlive-live-schedule.webp)
 
 1. Open the **Live Schedule** tab and click **New**.
 2. Choose the **Plans**, the **Users** (the broadcaster), **Live Starts**, **Live Ends**, **Status** and **Start Sell In** (when tickets go on sale; it cannot be later than the start).
@@ -41,13 +41,13 @@ Example: **Value** `10`, **Hours Valid** `3`, **Percentage Site Owner** `30`, **
 
 ### As a broadcaster, on the live page
 
-![Choose a PPV Plan panel](https://github.com/user-attachments/assets/791d4fe6-5985-4535-bfa8-fd355c027e13)
+![Choose a PPV Plan panel on the live page](images/payment-guides/ppvlive-choose-plan-panel.webp)
 
 1. Click the **LIVE** button to open your live page and find the **Choose a PPV Plan** panel.
 2. In the **New PPV** tab, choose one of the plans created by the admin, add a **Description**, and under **Start Selling** choose **Start Now** or **Schedule** (then set **Live Starts** and **Start Sell In**).
 3. Click **Save Plan**. Your events are listed in the **Saved PPV** tab, where you can edit or delete them.
 
-![Start selling now or later](https://user-images.githubusercontent.com/18009293/99106265-bd9d0700-25c2-11eb-88dd-b884453a8adb.png)
+![Start Selling option and Save Plan button](images/payment-guides/ppvlive-start-selling.webp)
 
 ## What viewers see
 
