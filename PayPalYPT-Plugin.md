@@ -7,23 +7,20 @@ Start with PayPal **Sandbox** (test money) and test every flow before you accept
 ## Configure it
 
 1. In the [PayPal Developer Dashboard](https://developer.paypal.com/dashboard/applications/sandbox), create **your own** app under **Sandbox**.
-
-![Create a PayPal application](https://user-images.githubusercontent.com/18009293/156456090-12b42707-1b8d-457c-859e-c64ec2bf8c37.gif)
-
 2. Copy its **Client ID** and **Secret**.
 3. In AVideo, go to **Admin Panel → Plugins**, enable **PayPalYPT** and click **Edit parameters**. If the plugin asks for an update, run it.
 4. Replace `ClientID` and `ClientSecret` with your app's values. The values that come with the plugin belong to a **shared public test app** used by many sites: do not use them.
 5. Leave `disableSandbox` (Live payments) unchecked for a Sandbox app, and save.
 6. In the YPTWallet parameters, turn on `enablePlugin_YPTWalletPayPal` so the PayPal button appears.
 
-![Enable PayPal in YPTWallet](https://user-images.githubusercontent.com/18009293/156451863-ae39a08a-cf84-41bc-bf03-32345c216e5b.png)
+![YPTWallet parameters filtered by enablePlugin, with Enable plugin YPT wallet pay pal turned on](images/payment-guides/yptwallet-enable-paypal.webp)
 
 7. On the PayPalYPT row, click **Check configuration**, then **Run checks**. Fix everything under **Action required**.
 8. Click **Configure webhook automatically**. AVideo creates or completes the webhook for your site only, and saves its ID. It never deletes webhooks.
 9. Make test purchases with a Sandbox **Personal** buyer account (see below).
 10. To go live, create a **Live** app, save its Client ID and Secret, check `disableSandbox`, then run **Check configuration** and **Configure webhook automatically** again.
 
-![Switching from sandbox to live PayPal](https://user-images.githubusercontent.com/18009293/156451688-17bb7b67-5f3a-43bb-91ce-e6cd95f60ec7.png)
+![PayPalYPT parameters: REST app Client ID and secret (values hidden) and the Live payments (disableSandbox) switch](images/payment-guides/paypalypt-parameters.webp)
 
 | Option | What it does |
 | --- | --- |
