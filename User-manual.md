@@ -330,7 +330,7 @@ Most items are in the profile menu (your photo at the top right) and in the **Ma
 | Upload menu (video camera icon) | Add, import, or embed a video when your account has permission |
 | Dashboard | Statistics of your videos, when the site allows it |
 | My Subscribers | People who subscribed to your channel (only if you can upload) |
-| My Comments | Comments you wrote |
+| My Comments | Read your comments and, if you can upload, comments on your videos. Use **Download** to export a list as HTML or CSV. |
 | Watch Later | Return to videos saved for later |
 | Favorite | Find videos marked as favorites |
 | Organize Program | Create playlists and set their order |

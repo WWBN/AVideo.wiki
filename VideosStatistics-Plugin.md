@@ -31,7 +31,7 @@ These records are also used by other features. Keep them long enough for what yo
 
 ## Watch history for users
 
-Signed-in users open **Videos History** in the left menu (or the **Videos History** tab in **My Account**). They can remove single entries or click **Delete All**.
+Signed-in users open **Videos History** in the left menu (or the **Videos History** tab in **My Account**). Use **Search** to find a video by title. Remove a single entry from its row. **Delete All** clears your entire history, even when search results are filtered.
 
 Deleting history removes those statistics records for that user. Their saved playback position for those videos is lost, and their CertifyComplete course progress can go down.
 

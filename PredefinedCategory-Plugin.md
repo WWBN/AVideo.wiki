@@ -12,10 +12,10 @@ The plugin is free and included with AVideo.
 
 ## Default category
 
-The window has two parts:
+Choose a site default or give a specific uploader a different default.
 
 - **Site Default Category**: the category given to new videos.
-- **Default Category per User**: search for a user under **Users**, select the user, then pick a category for that user. Choose **Use Site Default Category** to remove the user's own default.
+- **Default Category per User**: type a name in **Search User** and select a result to enable the category list. Pick the category for that user. Clearing the search disables the list again. Choose **Use Site Default Category** to remove the user's own default.
 
 | Rule | Applies to |
 | --- | --- |

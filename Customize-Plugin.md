@@ -27,8 +27,8 @@ Customize is a paid add-on available from the [AVideo plugin marketplace](https:
 | **Public Policies** | The content of the public page at `/policies`. It starts with a general video-site policy template and account-deletion instructions. Review and adapt the template to the site's actual practices and applicable requirements before publishing; it is not legal advice. If the saved content is empty, the default template is shown. The deletion section can be linked directly with `/policies#account-and-data-deletion`. |
 | **Text for Footer** | Replaces the default footer "Powered by AVideo ® Platform" on every page. Leave it empty to show the default footer again. |
 | **MetaTag Description** | The short description of your site that search engines and link previews can show. |
-| **Colors** | Change the main colors of the site. Click **Save**; **Reset** returns to the original colors. |
-| **Images** | Replace the default pictures shown when a video, audio, article, PDF, user or ZIP file has no image of its own. |
+| **Colors** | Select a swatch or type a color code. **Brand Primary** controls buttons and links. Click **Save** to use the **Default** light theme with these colors. Your dark theme stays unchanged. Click **Reset** and confirm to restore the original colors. |
+| **Images** | Choose an **Image type**, upload a picture or pick one from the library, adjust the crop and click **Save**. When the status shows **Custom image**, **Restore default image** removes that replacement after confirmation. The button stays disabled for a **Default image**. |
 
 The site title and logo are not part of this plugin. Change them in **Admin Panel → Settings → Site Settings** (section **Logo and Title**). The same panel **Title and Logo** is also on **Remove Branding**.
 
@@ -45,7 +45,7 @@ If the editor reports that the text is too long, shorten it or remove formatting
 | Problem | What to do |
 | --- | --- |
 | My change does not appear | Clear the cache (left menu → **Clear Cache Directory**) and reload with **Ctrl+F5**. |
-| My colors do not appear | Custom colors are used only while the light **Default** theme is shown. Check **Admin Panel → Design → Themes**, and test in a private window (a visitor may have picked another theme or dark mode). |
+| My colors do not appear | Check that Customize is enabled and **Edit parameters** has `showCustomCSS` on. Custom colors appear on the **Default** light theme. Check **Admin Panel → Design → Themes**, and test in a private window (a visitor may have picked another theme or dark mode). |
 | **Remove Branding** shows "Buy the Customize plugin now" | The plugin is not installed. |
 | The page layout broke after saving the footer or About text | The HTML in that text is broken. Edit the text again and remove the broken part. |
 

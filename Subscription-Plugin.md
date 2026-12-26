@@ -36,7 +36,11 @@ Fill in:
 - **Mark as Most Popular** (optional badge on the plans page)
 - The **user groups** the subscriber will join
 
-Save. The **Reports** button on the Subscription row shows your subscription numbers.
+Click **Save**. To reuse a plan, click its pencil icon, change the details and choose **Save as** to create a copy. **Clear** starts a new entry. On smaller screens the list appears below the form.
+
+On **Subscriptions**, select the user from the suggestions, choose a plan and check the expiration date before saving.
+
+The **Reports** button on the Subscription row shows your subscription numbers.
 
 ![Subscription Plans page with the monthly Academy plan selected](images/access-guides/subscription-editor-overview.png)
 

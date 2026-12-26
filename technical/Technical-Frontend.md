@@ -23,6 +23,28 @@ Core pages use shared PHP views and `Page` helpers. Plugins add assets/markup th
 
 Use the [source references](https://github.com/WWBN/AVideo/wiki/Technical-Reference-Index) for exact declarations and overloads. Not every similarly named utility is a stable public interface.
 
+## Reusing management components
+
+The standard page head loads `view/css/main.css` and `view/css/avideoDataTable.css`. Use these classes in the Streamer and plugin views. The video manager keeps its own filters and bulk actions in `content-manager.css`.
+
+| Task | Shared pattern |
+| --- | --- |
+| Title and actions | Use `Page::getPanelHeader($title, $icon, $actionsHtml, $subheading)` for a translated plain-text title, an icon class and optional trusted button markup. Pass `true` for an h2. Separately distributed plugins supporting older core versions can use the same `panel-heading content-page-header`, `content-heading` and `content-toolbar` classes. Keep joined controls in Bootstrap button groups. |
+| Long option lists | Group native radio buttons or checkboxes in a labelled fieldset. Use `content-choices` for the scrollable list. |
+| Editing a list | Place the form and a div containing the table inside `content-editor`. They stack when the available width shrinks, including in the admin panel. |
+| Tabs and buttons | Add `content-tabs` to Bootstrap 3 `nav nav-tabs`. Use one primary action, default secondary actions and translated labels for icon buttons. |
+| Wide tables | Use `avideoDataTable()` with `avideoControls: true` for standard controls. The default layout scrolls only the table. For a native DataTables 1.x layout use `dom: window.avideoTableLayout`. Keep native scroll options or custom layouts when required. Wrap related row commands in `avideo-table-actions`. |
+
+See the Categories view and the Bookmark editor for examples. Test switching between records, clearing after an edit and returning to a filtered tab. A form reset alone can retain hidden record IDs.
+
+The My Comments page includes `view/videoComments.php` with `commentListsOnly` enabled to share rendering and interactions. Use the comment and video data attributes for cards that can appear on multiple tabs. Keep pagination and retry state local to each list.
+
+### Customize colors and images
+
+The Customize plugin and Streamer ship separately. The color editor posts changed fields to `page/colorsSave.json.php`. Reset uses the same writer with the bundled SCSS. The writer compiles with scssphp, stages the CSS returned by `getCss()` and replaces `videos/cache/custom.css` after a successful save. Startup rebuilds a missing or empty file. The shared header looks up Customize in the current scope, including inside `Page::getHead()`. Check for an enabled plugin, `showCustomCSS`, the classic Bootstrap layout, the Default light theme and a nonempty stylesheet.
+
+For placeholders, the Images tab uses the shared responsive Croppie editor. Initialize each crop when its pane becomes visible. Save the selected type with its original pixel dimensions and refresh the preview when restoring a default. Test direct upload, library selection, save, reload and restore on an unused placeholder.
+
 ## Player behavior
 
 The existing player is shared by video pages and enabled player plugins. Additional controls, advertisements, subtitles, quality selectors, previews, overlays and media-session behavior can interact. Find the hook or initialization stage that adds a feature before creating another player instance.
