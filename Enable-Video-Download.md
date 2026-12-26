@@ -8,7 +8,7 @@ By default, viewers cannot download videos. When downloads are allowed, a **Down
 2. Open the **Advanced Configuration** tab.
 3. Turn on **Allow download video** and save.
 
-![image](https://user-images.githubusercontent.com/18009293/131700259-0a42987d-2ffa-4a8f-be73-740dce83045a.png)
+![Site Configurations, Advanced Configuration tab: Allow download video turned on](images/download-guides/allow-download-video.webp)
 
 This is the main switch. When it is off, videos and audio cannot be downloaded from the video page, and the options below have no effect.
 
@@ -16,7 +16,7 @@ This is the main switch. When it is off, videos and audio cannot be downloaded f
 
 These options are in **Admin Panel → Plugins → CustomizeUser → Edit parameters**.
 
-![image](https://user-images.githubusercontent.com/18009293/131702249-0fbc7d68-484c-4904-8ce2-5dc01758e56d.png)
+![CustomizeUser parameters filtered by download: nonAdminCannotDownload, userCanAllowFilesDownload and userCanAllowFilesDownloadSelectPerVideo](images/download-guides/customizeuser-download-options.webp)
 
 ### nonAdminCannotDownload
 
@@ -26,13 +26,13 @@ Only administrators can download.
 
 Each content owner decides whether all of their videos can be downloaded, with the switch **Allow Download My Videos** (shown in **My Account** and at the top of **My videos**). It is off until the owner turns it on.
 
-![image](https://user-images.githubusercontent.com/18009293/131702803-cf0b0df1-fe19-485c-a7b5-b14cbf106aaf.png)
+![My videos with the Allow Download My Videos switch at the top](images/download-guides/allow-download-my-videos.webp)
 
 ### userCanAllowFilesDownloadSelectPerVideo
 
-The content owner must allow each video separately: edit the video, open the **Privacy** tab and turn on **Allow Download This media**.
+The content owner must allow each video separately: edit the video, open the **Privacy** tab and turn on **Allow Download This media**. The switch appears only when **Allow Download My Videos** is also on for that owner.
 
-![image](https://user-images.githubusercontent.com/18009293/131704758-5a65e8f8-8371-4328-bbd7-1fb490db46df.png)
+![Video settings, Privacy: Allow Download This media under Sharing and downloads](images/download-guides/allow-download-this-media.webp)
 
 ### Categories
 
