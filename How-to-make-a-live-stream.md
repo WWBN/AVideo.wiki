@@ -13,11 +13,11 @@ You can broadcast live on AVideo from streaming software such as OBS, from the b
 1. Set up the [Live plugin](Live-Plugin) and its live server. Use HTTPS on the site.
 2. Give the broadcaster permission: **Admin Panel → Contents → Users**, edit the user, enable **Can Stream Videos**.
 
-   ![Can Stream Videos option](https://user-images.githubusercontent.com/18009293/191079740-e5bc9289-64da-4f7b-8d17-3130e385ef82.png)
+   ![User form with Can Stream Videos turned on](images/live-guides/can-stream-videos.webp)
 
 3. Optional: to let every new account broadcast, enable **newUsersCanStream** in the **CustomizeUser** plugin (**Admin Panel → Plugins**, **CustomizeUser** row, **Edit parameters**).
 
-   ![newUsersCanStream option](https://user-images.githubusercontent.com/18009293/191080083-29f9ca5e-8993-405a-9876-300d7fa476e0.png)
+   ![CustomizeUser parameters filtered by stream, showing New users can stream](images/live-guides/new-users-can-stream.webp)
 
 4. Do a private test before announcing an event.
 
@@ -29,7 +29,7 @@ You can broadcast live on AVideo from streaming software such as OBS, from the b
 4. In OBS open **Settings → Stream**, choose **Service: Custom**, paste the Server URL into **Server** and the Stream name/key into **Stream Key**.
 5. Click **Start Streaming** in OBS. After a few seconds the live appears on your channel.
 
-![RTMP settings on the live page](https://github.com/user-attachments/assets/5b03ea50-c904-429b-b4fc-a16c7c390607)
+![Stream Software tab with the RTMP Server URL and Stream name/key fields (values hidden)](images/live-guides/rtmp-settings.webp)
 
 Treat the stream key like a password. To change it, click **Reset Key** on the live page, then copy **both** the Server URL and the new key into OBS again: the Server URL contains a code that must match the key.
 
@@ -70,7 +70,7 @@ This needs the [WebRTC plugin](WebRTC-plugin).
 2. Allow the browser to use the camera and microphone.
 3. Check the preview and start the broadcast.
 
-![Webcam broadcast](https://github.com/user-attachments/assets/0a49aaf5-8ebf-4f7b-8105-52b0dbeae9d6)
+![Webcam tab with the Live studio camera preview](images/live-guides/webcam-studio.webp)
 
 The camera only works on HTTPS sites.
 
