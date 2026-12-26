@@ -16,6 +16,8 @@ Audience: developers, advanced administrators and AI-assisted diagnosis. [Plugin
 
 Confirm the installed plugin version independently of the Streamer version. Configuration defaults below are not a dump of this installation's saved settings.
 
+Current state (Livesearch `4.3`, GitLab `d63071e`, 2026-12-24): the result list is built by `livesearch.js` with DOM methods (`textContent`, attribute setters), never by concatenating HTML, and styled by `livesearch.css`, which follows the site theme (light and dark). `footer.php` loads both files. `myVideos.json.php` returns only `id`, `title`, `channelName`, `category_name` and `filename` for each row; the thumbnail and link are derived from them in the browser. Coverage: `tests/livesearch.test.cjs` (node) and `tests/LivesearchRowsTest.php` in the plugin repository. The tables below keep the `4.1` baseline.
+
 ## Dependencies
 
 No literal dependency declaration was extracted. This does not prove the plugin is standalone.

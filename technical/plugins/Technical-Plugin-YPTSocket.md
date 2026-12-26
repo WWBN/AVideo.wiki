@@ -18,15 +18,19 @@ Confirm the installed plugin version independently of the Streamer version. Conf
 
 ## Behavior and operational checks
 
+Current state (YPTSocket 2.5, Streamer `b7011b70e1` / `8d6105b387`, 2026-12-24): only the Node.js server (`plugin/YPTSocket/AVideo-Socket`, binary `dist/yptsocket`) exists. The PHP Ratchet servers (`Message.php`, `MessageSQLite.php`, `MessageSQLiteV2.php`, `server.php.php`, `server2.php`, `server3.php`, `db.php`, `sql.sql`) and the options `socketIO`, `forceNonSecure` and `allow_self_signed` were removed, together with the `ratchet/*`, `react/*` and `evenement` Composer packages. `server.php` only runs `server.node.php`, which starts the installed binary when the GitHub version check fails. Older review notes below that mention the PHP servers describe the code at that time. The tables keep the `7d48f2df` baseline but omit the removed files and options.
+
+Worker reload protocol (YPTSocket 2.6, Streamer `b1a2f49b93`; AVideo-Socket `c84da28`, server version 65, 2026-12-25): `worker.php` is the long-running PHP helper that `PHPWorker.js` feeds one JSON line at a time. `YPTSocketCodeWatcher` checks `plugin/YPTSocket/*.php` and `objects/functions*.php` at most every 30 seconds and needs two matching changed scans. Node 65 sends `workerProtocol: 2` in every request. After the answer that follows a confirmed change, the worker writes exactly one line `{"id":null,"error":false,"msg":"Worker retiring","retiring":true,"response":null}` and exits without reading anything else. Node then puts the unanswered request back at the front of the queue (at most 3 times, then `PHP worker restarted too often`), starts a new worker at once and kills a retiring worker that has not exited after 2 seconds. Any other exit, error or timeout fails the active request and never replays it, because it may already have run. Unexpected exits and failed starts restart after 100 ms, doubling to 5 seconds, and reset after a good answer. Node 61 to 64 (no `workerProtocol`) keep the older one-second drain; parents with digit-only request ids (older AVideo-Socket, AVideo-NodeAPIBoost) never get a retiring worker. Inside the worker, a `Throwable` in an action returns an error answer (an `Error` only says `Internal Server Error` and is logged with `_error_log()`), and output buffers left open by an action are discarded so they cannot hold back later answers. Known limits: an answer that `json_encode()` cannot encode waits for the request timeout; plugin output without a newline can break the line protocol; a Node event-loop stall over 2 seconds right after the exit can fail (not replay) a request. Coverage: `tests/Unit/SocketRestartOnCodeChangeTest.php` and AVideo-Socket `tests/queue.test.js` (90 tests, run on Windows and Linux Node 20/22).
+
 Local GHSA-g3p9-f8wp-3wj4 review on 2026-12-01: `getEncryptedInfo()` defaults to a 12-hour token. Both socket servers validate through CLI PHP, where `getRealIpAddr()` returns loopback. The maintainer retains acceptance of expired ordinary/anonymous tokens for long-lived clients. Admin tokens are refused after their inner token deadline; `getDecryptedInfo()` exposes that validated deadline as `socketTokenExpiresAt`, replacing any value carried in the envelope. The admin claim used for expiry and room membership comes from the same decrypted envelope; the inner token itself contains the salt and times, not an independent admin claim.
 
-The independently versioned Node source at `plugin/YPTSocket/AVideo-Socket` does not cache admin validation results. Node and all three Ratchet implementations schedule an admin connection close at the validated deadline, even for receive-only connections; ordinary messages cannot extend an existing admin timer. Fresh admin messages replace the timer. The browser fetches a fresh token every 11 hours and sends the existing non-mutating `TESTING` echo to renew server authorization without closing the transport. Every reconnect also fetches a token. Server-side PHP senders still mint fresh tokens per message. The one-argument `verifyTokenSocket()` behavior remains compatible. The Ratchet implementations (`Message.php`, `MessageSQLite.php`, `MessageSQLiteV2.php`, used when `socketIO` is off) need `cboden/ratchet`, which the Streamer `composer.json` no longer requires since c7e819c483 (2025-03-27); with a current `vendor/` they cannot load, so only the Node server runs and their timer changes are not exercised at runtime.
+The independently versioned Node source at `plugin/YPTSocket/AVideo-Socket` does not cache admin validation results. Node schedules an admin connection close at the validated deadline, even for receive-only connections; ordinary messages cannot extend an existing admin timer. Fresh admin messages replace the timer. The browser fetches a fresh token every 11 hours and sends the existing non-mutating `TESTING` echo to renew server authorization without closing the transport. Every reconnect also fetches a token. Server-side PHP senders still mint fresh tokens per message. The one-argument `verifyTokenSocket()` behavior remains compatible. The PHP Ratchet servers (`Message.php`, `MessageSQLite.php`, `MessageSQLiteV2.php`) were removed in YPTSocket 2.5; only the Node server exists.
 
 Both MobileYPT and MobileManager configuration endpoints explicitly mint ordinary socket tokens with `getEncryptedInfo(0, '', 'browser', false)`, retaining the account identity even for an admin. This limits socket presence privileges only; HTTP administration permissions are unchanged. The Mobile App client (`src/providers/user/user.ts` in the app repository) reuses its configuration URL and does not consume admin-only `users_uri` presence. Ordinary/anonymous tokens already held by apps remain usable. An app retaining an older admin-bearing configuration URL must reload configuration once; an old admin token cannot safely retain indefinite admin access.
 
 Local GHSA-8372-493j-w5px review on 2026-12-03: Node and both SQLite socket servers send the public `users_id_online` list (`users_id`, `identification`, `selfURI`, `page_title`) to all clients, anonymous ones included; only `users_uri` (IP, browser, OS) is admin-only. App pages are opened with `user` + `pass` (`_user_hash_`, e.g. `embedChatUrlMobile` from `objects/login.json.php`). `removeSocketSelfURICredentials()` removes `pass`, `password`, `encodedPass` and the first-party password-reset credential `recoverpass` from the presence URL. It runs when `getEncryptedInfo()` issues a token, when `getDecryptedInfo()` validates an older token for the Node worker or PHP server, and after all three PHP servers select their handshake URL. It handles relative/query-only URLs, encoded/array parameter names and fields beyond `max_input_vars`; other query fields retain their original order, duplicate keys and encoding, and the port/path/fragment are preserved. URLs without these parameters are byte-for-byte unchanged. The page URL used for HTTP login/recovery is unchanged; presence links no longer carry those credentials. Poll routing, user IDs, CLI senders and ordinary mobile configuration tokens retain their contracts.
 
-This credential cleanup needs no Node code or binary release: Node uses the URL returned by PHP validation and ignores a handshake `webSocketSelfURI` override. Long-running PHP socket processes/workers must load the updated code; already registered connections, Node validation caches and persisted PHP connection rows are not retroactively rewritten. Plan reconnection/worker refresh during deployment; old credentials already disclosed remain valid until their own expiry or revocation. No deployment or restart was performed. The socket inspector is admin-only. The presence protocol remains unchanged. Coverage: `SocketSelfURICredentialsTest.php`, `SocketTokenExpiryTest.php` and the separate Node `tests/queue.test.js`. Ratchet handshakes are executed with simulated transport/database dependencies; real socket/native-app integration remains unverified.
+This credential cleanup needs no Node code or binary release: Node uses the URL returned by PHP validation and ignores a handshake `webSocketSelfURI` override. Long-running PHP socket processes/workers must load the updated code; already registered connections, Node validation caches and persisted PHP connection rows are not retroactively rewritten. Plan reconnection/worker refresh during deployment; old credentials already disclosed remain valid until their own expiry or revocation. No deployment or restart was performed. The socket inspector is admin-only. The presence protocol remains unchanged. Coverage: `SocketSelfURICredentialsTest.php`, `SocketTokenExpiryTest.php` and the separate Node `tests/queue.test.js`. The removed Ratchet handshakes were executed with simulated dependencies at the time; real socket/native-app integration remains unverified.
 
 Deploy the Streamer PHP/client/mobile endpoint changes together with the separate Node source changes and, for Linux x86-64 installations using the downloaded executable, a rebuilt/released Node binary. Updating Streamer PHP alone does not fix an older binary's cache or open-connection lifetime. No release, deployment, restart or real-site request was performed. Plugin version remains `2.3`; reviewed baselines were Streamer `62cd8f91faa680c33bdfcce284165f743c1e2c27` and Node `0b25e81486f9965d3e403f1b6dda0d20640db51e` with local changes. Regression coverage: `tests/Security/SocketTokenExpiryTest.php`, browser `tests/client.test.js`, and separate Node `tests/queue.test.js`. Full native-app, actual worker bootstrap/log destinations, TLS/socket and deployed binary behavior require integration verification.
 
@@ -72,7 +76,6 @@ These are direct assignments inside getEmptyDataObject(), not evaluated effectiv
 | `showTotalOnlineUsersPerLive` | `true` | Show Total Online Users Per Live | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/YPTSocket.php#L129) |
 | `showTotalOnlineUsersPerLiveLink` | `true` | Show Total Online Users Per LiveLink | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/YPTSocket.php#L131) |
 | `enableCalls` | `false` | Enable Meeting Calls: This feature requires the meet plugin enabled | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/YPTSocket.php#L133) |
-| `socketIO` | `true` | — | [source](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/YPTSocket.php#L136) |
 
 ## Files and request surface
 
@@ -80,13 +83,9 @@ This inventory distinguishes implementation files from an API specification. Inc
 
 | File | Source role | Direct request fields observed |
 | --- | --- | --- |
-| [Message.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php) | class/helper implementation | — |
-| [MessageSQLite.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php) | class/helper implementation | — |
-| [MessageSQLiteV2.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php) | class/helper implementation | — |
 | [YPTSocket.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/YPTSocket.php) | plugin entry class | — |
 | [caller.js](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/caller.js) | browser/worker JavaScript; verify loader | — |
 | [crontab.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/crontab.php) | PHP page/include/worker; inspect caller | — |
-| [db.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php) | PHP page/include/worker; inspect caller | — |
 | [footer.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/footer.php) | PHP page/include/worker; inspect caller | — |
 | [footerCaller.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/footerCaller.php) | PHP page/include/worker; inspect caller | — |
 | [functions.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/functions.php) | class/helper implementation | `webSocketLiveKey`, `webSocketSelfURI`, `webSocketVideos_id` |
@@ -96,14 +95,10 @@ This inventory distinguishes implementation files from an API specification. Inc
 | [send.json.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/send.json.php) | JSON entry point; inspect caller and guard | — |
 | [server.node.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/server.node.php) | PHP page/include/worker; inspect caller | — |
 | [server.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/server.php) | PHP page/include/worker; inspect caller | — |
-| [server.php.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/server.php.php) | PHP page/include/worker; inspect caller | — |
-| [server2.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/server2.php) | PHP page/include/worker; inspect caller | — |
-| [server3.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/server3.php) | PHP page/include/worker; inspect caller | — |
 | [serverCertbot.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/serverCertbot.php) | PHP page/include/worker; inspect caller | — |
 | [serverRestart.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/serverRestart.php) | PHP page/include/worker; inspect caller | — |
 | [setSocketConfig.json.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/setSocketConfig.json.php) | JSON entry point; inspect caller and guard | — |
 | [socketInfo.js](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/socketInfo.js) | browser/worker JavaScript; verify loader | — |
-| [sql.sql](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/sql.sql) | schema/migration SQL | — |
 | [stopServer.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/stopServer.php) | PHP page/include/worker; inspect caller | — |
 | [test.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/test.php) | class/helper implementation | — |
 | [userOnlineLabel.php](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/userOnlineLabel.php) | PHP page/include/worker; inspect caller | — |
@@ -153,131 +148,6 @@ Visibility and implementation semantics must be checked in source. Nonempty stri
 
 These symbols are grouped by source file; inspect the class declaration and visibility before calling them.
 
-### Message.php
-
-Declared classes: `Message`.
-
-| Named symbol | Source |
-| --- | --- |
-| `__construct($loop)` | [23](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L23) |
-| `onOpen(ConnectionInterface $conn)` | [34](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L34) |
-| `setTimeout(ConnectionInterface $conn)` | [135](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L135) |
-| `removeAutoEvalCodeOnHTMLRecursive(&$data)` | [146](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L146) |
-| `onClose(ConnectionInterface $conn)` | [160](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L160) |
-| `onMessage(ConnectionInterface $from, $msg)` | [205](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L205) |
-| `shouldPropagateInfo($client)` | [277](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L277) |
-| `msgToResourceId($msg, $resourceId, $type = "")` | [287](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L287) |
-| `onError(ConnectionInterface $conn, \Exception $e)` | [365](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L365) |
-| `msgToUsers_id($msg, $users_id, $type = "")` | [375](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L375) |
-| `msgToSelfURI($msg, $pattern, $type = "")` | [404](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L404) |
-| `getTotals($_client)` | [421](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L421) |
-| `getLivesTotal()` | [501](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L501) |
-| `isLiveUsersEnabled()` | [533](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L533) |
-| `msgToDevice_id($msg, $yptDeviceId)` | [541](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L541) |
-| `msgToAll(ConnectionInterface $from, $msg, $type = "", $includeMe = false)` | [555](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L555) |
-| `msgToAllSameVideo($videos_id, $msg)` | [562](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L562) |
-| `msgToAllSameLive($live_key, $msg)` | [580](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L580) |
-| `msgToArray(&$json)` | [603](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L603) |
-| `makeSureIsArray($msg)` | [608](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L608) |
-| `getTags()` | [625](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L625) |
-| `isUserLive($users_id)` | [629](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L629) |
-| `_log_message($msg, $type = "")` | [635](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/Message.php#L635) |
-
-### MessageSQLite.php
-
-Declared classes: `Message`.
-
-| Named symbol | Source |
-| --- | --- |
-| `__construct()` | [33](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L33) |
-| `onOpen(ConnectionInterface $conn)` | [39](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L39) |
-| `onClose(ConnectionInterface $conn)` | [152](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L152) |
-| `setClient(ConnectionInterface $conn, $client)` | [171](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L171) |
-| `unsetClient(ConnectionInterface $conn, $client)` | [187](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L187) |
-| `getTotalFromVars()` | [204](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L204) |
-| `getTotals()` | [222](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L222) |
-| `onMessage(ConnectionInterface $from, $msg)` | [240](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L240) |
-| `removeAutoEvalCodeOnHTMLRecursive(&$data)` | [288](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L288) |
-| `shouldPropagateInfo($row)` | [302](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L302) |
-| `getShouldPropagateInfoLastMessage()` | [316](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L316) |
-| `msgToResourceId($msg, $resourceId, $type = "", $totals = array())` | [321](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L321) |
-| `onError(ConnectionInterface $conn, \Exception $e)` | [415](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L415) |
-| `msgToUsers_id($msg, $users_id, $type = "")` | [420](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L420) |
-| `msgToSelfURI($msg, $pattern, $type = "")` | [448](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L448) |
-| `getLivesTotal()` | [462](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L462) |
-| `isLiveUsersEnabled()` | [480](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L480) |
-| `msgToAll(ConnectionInterface $from, $msg, $type = "", $includeMe = false)` | [488](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L488) |
-| `msgToAllLogged(ConnectionInterface $from, $msg, $type = "", $includeMe = false)` | [518](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L518) |
-| `msgToAllSameVideo($videos_id, $msg)` | [538](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L538) |
-| `msgToAllSameLive($live_key, $live_servers_id, $msg)` | [556](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L556) |
-| `msgToArray(&$json)` | [576](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L576) |
-| `makeSureIsArray($msg)` | [581](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L581) |
-| `getTags()` | [598](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L598) |
-| `isUserLive($users_id)` | [602](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L602) |
-| `isValidSelfURI($selfURI)` | [606](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L606) |
-| `_log_message($msg, $type = "")` | [621](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLite.php#L621) |
-
-### MessageSQLiteV2.php
-
-Declared classes: `Message`.
-
-| Named symbol | Source |
-| --- | --- |
-| `__construct()` | [38](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L38) |
-| `onOpen(ConnectionInterface $conn)` | [46](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L46) |
-| `onClose(ConnectionInterface $conn)` | [170](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L170) |
-| `removeAutoEvalCodeOnHTMLRecursive(&$data)` | [190](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L190) |
-| `setClient(ConnectionInterface $conn, $client)` | [205](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L205) |
-| `unsetClient(ConnectionInterface $conn, $client)` | [222](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L222) |
-| `getTotalFromVars()` | [240](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L240) |
-| `getTotals()` | [259](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L259) |
-| `onMessage(ConnectionInterface $from, $msg)` | [278](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L278) |
-| `isDeviceCommandLine($yptDeviceId)` | [330](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L330) |
-| `shouldPropagateInfo($row)` | [335](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L335) |
-| `getShouldPropagateInfoLastMessage()` | [353](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L353) |
-| `msgToResourceId($msg, $resourceId, $type = "", $totals = array())` | [359](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L359) |
-| `onError(ConnectionInterface $conn, \Exception $e)` | [462](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L462) |
-| `msgToUsers_id($msg, $users_id, $type = "")` | [480](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L480) |
-| `msgToSelfURI($msg, $pattern, $type = "")` | [509](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L509) |
-| `getLivesTotal()` | [524](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L524) |
-| `isLiveUsersEnabled()` | [543](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L543) |
-| `msgToAll($msg, $type = \SocketMessageType::UNDEFINED)` | [552](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L552) |
-| `initPeriodicTask()` | [557](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L557) |
-| `_msgToAll($msg, $type = "")` | [575](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L575) |
-| `msgToAllSameVideo($videos_id, $msg)` | [686](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L686) |
-| `msgToAllSameLive($live_key, $live_servers_id, $msg)` | [705](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L705) |
-| `msgToArray(&$json)` | [730](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L730) |
-| `makeSureIsArray($msg)` | [736](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L736) |
-| `getTags()` | [754](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L754) |
-| `isUserLive($users_id)` | [759](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L759) |
-| `isValidSelfURI($selfURI)` | [764](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L764) |
-| `_log_message($msg, $type = "")` | [779](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/MessageSQLiteV2.php#L779) |
-
-### db.php
-
-| Named symbol | Source |
-| --- | --- |
-| `dbInsertConnection($array)` | [19](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L19) |
-| `dbGetRowFromResourcesId($resourceId)` | [75](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L75) |
-| `dbDeleteConnection($resourceId)` | [84](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L84) |
-| `dbGetAll()` | [90](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L90) |
-| `dbGetTotalInVideos()` | [98](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L98) |
-| `dbGetTotalInLive()` | [108](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L108) |
-| `dbGetTotalInLiveLink()` | [118](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L118) |
-| `dbGetClassToUpdate()` | [128](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L128) |
-| `dbGetAllResourcesIdFromUsersId($users_id)` | [148](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L148) |
-| `dbGetAllResourceIdFromSelfURI($selfURI)` | [157](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L157) |
-| `dbGetAllResourceIdAndSelfURI()` | [173](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L173) |
-| `dbGetAllResourcesIdFromVideosId($videos_id)` | [186](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L186) |
-| `dbGetAllResourcesIdFromLive($live_key, $live_servers_id)` | [195](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L195) |
-| `dbGetDBTotals()` | [204](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L204) |
-| `dbGetTotalUniqueDevices()` | [267](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L267) |
-| `dbGetTotalConnections()` | [278](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L278) |
-| `dbGetUniqueUsers()` | [288](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L288) |
-| `dbGetTotalUniqueUsers()` | [302](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L302) |
-| `dbGetTotalPerVideosId()` | [307](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L307) |
-| `dbIsUserOnLine($users_id)` | [318](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/db.php#L318) |
-
 ### functions.php
 
 Declared classes: `SocketMessageType`.
@@ -298,20 +168,6 @@ Declared classes: `SocketMessageType`.
 | --- | --- |
 | `downloadURL($url, $timeout = 60)` | [40](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/server.node.php#L40) |
 | `killStalePhpWorkers()` | [81](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/server.node.php#L81) |
-
-### server.php.php
-
-| Named symbol | Source |
-| --- | --- |
-| `riseSQLiteError()` | [39](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/server.php.php#L39) |
-| `findValidCertificate($url)` | [63](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/server.php.php#L63) |
-| `isCertificateValid($certPath)` | [92](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/server.php.php#L92) |
-
-### server3.php
-
-| Named symbol | Source |
-| --- | --- |
-| `broadcastMessages($server, $clients, $messages)` | [11](https://github.com/WWBN/AVideo/blob/7d48f2dfc0289236718a3f9fba7c5ffecff4a37f/plugin/YPTSocket/server3.php#L11) |
 
 ### test.php
 
