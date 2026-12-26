@@ -93,17 +93,17 @@ Site-wide autoplay and player appearance defaults are controlled by the AVideo a
 
 The CustomizeAdvanced plugin also has embed options (`embedControls`, `embedAutoplay`, `embedLoop`, `embedStartMuted`, `embedShowinfo`) used for some embed links AVideo builds. The parameters in the embed address are what the player actually reads.
 
-![Embed options in CustomizeAdvanced](https://user-images.githubusercontent.com/18009293/156472206-9d68564e-4468-45f7-95bc-42080f55bc4d.png)
+![CustomizeAdvanced embed options: embedControls, embedAutoplay, embedLoop, embedStartMuted, embedShowinfo](images/embed-guides/customizeadvanced-embed-options.webp)
 
 #### Control = 1 (All controls)
 
-![image](https://user-images.githubusercontent.com/18009293/156479666-00c60d31-977f-46c5-b190-86512023a84a.png)
+![Embedded player with controls=1: all buttons in the control bar](images/embed-guides/controls-all.webp)
 
 #### Control = -1 (Basic controls only)
 
 Shows only essential controls: play/pause, volume, progress bar (seekable), resolution selector, and fullscreen button. Hides all other advanced controls.
 
-![image](https://user-images.githubusercontent.com/18009293/156479700-a9d89d63-222b-4bb7-9bf0-d12ee40ee67a.png)
+![Embedded player with controls=-1: only play/pause, volume, progress and fullscreen](images/embed-guides/controls-basic.webp)
 
 #### Control = -2 (Restrictive mode)
 
@@ -121,14 +121,14 @@ You can get the embed code from the video player page. The embed code includes p
 
 By default, each video has a share button. Open it and go to the **Share Code** tab to copy the embed code (**Embed (Iframe)**).
 
-![image](https://github.com/user-attachments/assets/df882cdd-8439-4899-839e-99a6931cb47e)
+![Share panel, Share Code tab with the Embed (Iframe) code and Copy to Clipboard](images/embed-guides/share-code-tab.webp)
 
 #### Interactive Embed Options Menu
 
 The Share Code tab includes an **interactive "Embed Options" menu** that allows you to customize the embed code without manually editing URL parameters. 
 Select the options you want and the interface updates the embed code with the matching parameters.
 
-![chrome-capture-2025-10-31](https://github.com/user-attachments/assets/3b572820-52c4-4c3f-aeb7-3ae9619faf14)
+![Embed Options menu in the Share Code tab](images/embed-guides/embed-options-menu.webp)
 
 You can also copy the embed code by right-clicking on the video itself (when the PlayerSkins option `contextMenuCopyEmbedCode` is on).
 
@@ -136,13 +136,13 @@ You can also copy the embed code by right-clicking on the video itself (when the
 
 In **My videos**, each video has a **Copy embed code** button and a **Copy embed URL** button. They use the `/vEmbed/VIDEO_ID` address. The administrator can hide them with the CustomizeAdvanced option `disableCopyEmbed`.
 
-![chrome-capture-2024-6-12](https://github.com/user-attachments/assets/79171b2c-5fc1-4b74-91e8-0e6f46ce51f0)
+![My videos row actions, including the embed code button](images/embed-guides/copy-embed-buttons.webp)
 
 ### Customizing the HTML Code
 
 To change the HTML of the embed code (the iframe), open the left menu → **Plugins** → **CustomizeAdvanced** → **Edit parameters**, tick **Show Advanced Options**, and edit `embedCodeTemplate`. Keep the placeholders: `{embedURL}` is replaced with the embed address and `{videoLengthInSeconds}` with the video length.
 
-![image](https://github.com/user-attachments/assets/8c5f9953-767a-4230-a24f-d6d7151f9585)
+![CustomizeAdvanced parameters filtered by embed, showing embedCodeTemplate](images/embed-guides/embed-code-template.webp)
 
 ## Common questions
 
