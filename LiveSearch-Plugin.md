@@ -2,7 +2,7 @@
 
 The LiveSearch plugin shows matching videos while a visitor types in the site search box. Each suggestion shows the thumbnail, title, channel and category; clicking it opens the video.
 
-![Live search results while typing](https://github.com/WWBN/AVideo/assets/18009293/03e22536-9a85-4228-8661-306cc57438b9)
+![Live search suggestions for "garden": thumbnail, title, channel and category of each video](images/livesearch/livesearch-results.webp)
 
 LiveSearch is a paid add-on, available from the [AVideo plugin marketplace](https://streamphp.com/marketplace/). In the plugin list its name is **Livesearch**.
 
