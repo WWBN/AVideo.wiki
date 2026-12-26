@@ -86,14 +86,14 @@ The channel owner, the chat moderators and administrators see extra actions in t
 1. Open the chat menu (**⋮**) and select **Poll Opinions**.
 2. Fill in **Poll Question** and at least two **Poll Options**. Click **Add Option** for more answers. You can drag the answers to change their order.
 
-![Poll form](https://github.com/user-attachments/assets/4271bd17-8ba3-4aff-b319-5d7b2ff50a63)
+![Poll form](images/chat2-guides/chat2-poll-form.webp)
 
 3. Click **Create Poll**, then open the **My Polls** tab.
-4. Click the green **Add to Chat Room** button next to the poll. The poll appears in the chat and viewers vote in real time.
+4. Click the green **Add to Chat Room** button next to the poll. The poll appears in the chat and viewers vote in real time. The poll goes to the chat room of the account that created it, so create it while signed in as the channel owner.
 
-![Poll in the chat](https://github.com/user-attachments/assets/f98e8c48-0340-4697-a29b-80cb157124b9)
+![Poll in the chat](images/chat2-guides/chat2-poll-in-chat.webp)
 
-![Add to Chat Room button](https://github.com/user-attachments/assets/c34154a3-e969-42a2-aef2-e9cb36610cd7)
+![Add to Chat Room button](images/chat2-guides/chat2-poll-add-to-room.webp)
 
 ## Ignore a user
 
@@ -105,7 +105,7 @@ Any signed-in viewer can hide the messages of another user:
 
 This only affects your own view. Other people still see the messages.
 
-![Ignoring and unignoring a user](https://github.com/user-attachments/assets/666166bd-2873-42b3-921a-1ff24a40e723)
+![Ignoring and unignoring a user](images/chat2-guides/chat2-ignore-user.webp)
 
 ## Donations in the chat
 
@@ -128,7 +128,7 @@ In **Admin Panel → Plugins → Chat2 → Edit parameters**:
 - **Use User Groups for Attachments**: when off (default), every signed-in user can attach images in rooms that allow it. When on, only user groups with the **Can attach files** permission can.
 - **No Attachment Permission Message**: the text shown to users who are not allowed.
 
-![Attachment settings](https://github.com/user-attachments/assets/8bba8fb6-b8f9-4fdd-a1f3-c59e628de6b5)
+![Attachment settings](images/chat2-guides/chat2-attachment-settings.webp)
 
 ### Allow a user group to attach images
 
@@ -139,7 +139,7 @@ This needs **Use User Groups for Attachments** on and the [Permissions plugin](P
 3. Tick **Can attach files** (shown with a **Chat2** button) and save.
 4. Add the users to that group.
 
-![Can attach files permission](https://github.com/user-attachments/assets/847f2690-b9fc-4a61-862d-5a2dca8ace17)
+![Can attach files permission](images/chat2-guides/chat2-can-attach-files.webp)
 
 Administrators and the owner of a room do not need this permission.
 
@@ -147,17 +147,17 @@ Administrators and the owner of a room do not need this permission.
 
 Room owners open the chat menu (**⋮**) and use the **Allow Attachments** checkbox. When it is off, nobody can send images in the room, including the owner and administrators.
 
-![Allow Attachments checkbox](https://github.com/user-attachments/assets/c5e3cfdc-aff6-40f6-9c8b-f6290fe3273a)
+![Allow Attachments checkbox](images/chat2-guides/chat2-allow-attachments.webp)
 
 ### Delete a user's images
 
 - In your room, open **…** on a message from that user and click the paperclip button (**Delete User Attachments in this Chat**). This removes all of that user's images from your room.
 
-![Delete attachments in a room](https://github.com/user-attachments/assets/8c2ce0d8-7c22-4d6a-ad84-34c713a634a8)
+![Delete attachments in a room](images/chat2-guides/chat2-delete-room-attachments.webp)
 
 - **Everywhere (administrators)**: in **Admin Panel → Plugins**, click **Manage Attachments** on the Chat2 row, choose the user and click **Delete ALL Attachments**. This removes all of that user's images from every chat and cannot be undone.
 
-![Delete all attachments of a user](https://github.com/user-attachments/assets/87a1f25a-31a5-420a-8a6f-5e139a62fd7f)
+![Delete all attachments of a user](images/chat2-guides/chat2-manage-attachments.webp)
 
 ## Problems
 
